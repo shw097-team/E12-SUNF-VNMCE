@@ -1,0 +1,63 @@
+test_authority_bool_rank_rejected (__main__.GateTests.test_authority_bool_rank_rejected) ... ok
+test_authority_missing_rejected (__main__.GateTests.test_authority_missing_rejected) ... ok
+test_authority_ok (__main__.GateTests.test_authority_ok) ... ok
+test_authority_swap_rejected (__main__.GateTests.test_authority_swap_rejected) ... ok
+test_effect_admit_ok (__main__.GateTests.test_effect_admit_ok) ... ok
+test_effect_applied_without_readback_holds (__main__.GateTests.test_effect_applied_without_readback_holds) ... ok
+test_effect_bool_policy_denies (__main__.GateTests.test_effect_bool_policy_denies) ... ok
+test_effect_expired_grant_denies (__main__.GateTests.test_effect_expired_grant_denies) ... ok
+test_effect_idempotency_conflict_quarantines (__main__.GateTests.test_effect_idempotency_conflict_quarantines) ... ok
+test_effect_idempotent_noop (__main__.GateTests.test_effect_idempotent_noop) ... ok
+test_effect_missing_grant_denies (__main__.GateTests.test_effect_missing_grant_denies) ... ok
+test_effect_missing_invariant_denies (__main__.GateTests.test_effect_missing_invariant_denies) ... ok
+test_effect_not_applied_retry_once (__main__.GateTests.test_effect_not_applied_retry_once) ... ok
+test_effect_not_applied_second_attempt_holds (__main__.GateTests.test_effect_not_applied_second_attempt_holds) ... ok
+test_effect_payload_mismatch_denies (__main__.GateTests.test_effect_payload_mismatch_denies) ... ok
+test_effect_retry_unauthorized_denies (__main__.GateTests.test_effect_retry_unauthorized_denies) ... ok
+test_effect_scope_expansion_denies (__main__.GateTests.test_effect_scope_expansion_denies) ... ok
+test_effect_self_issued_grant_denies (__main__.GateTests.test_effect_self_issued_grant_denies) ... ok
+test_effect_unknown_safe_hold (__main__.GateTests.test_effect_unknown_safe_hold) ... ok
+test_gate_case_mismatch_rejected (__main__.GateTests.test_gate_case_mismatch_rejected) ... ok
+test_gate_expired_rejected (__main__.GateTests.test_gate_expired_rejected) ... ok
+test_gate_local_only_rejected (__main__.GateTests.test_gate_local_only_rejected) ... ok
+test_gate_ok (__main__.GateTests.test_gate_ok) ... ok
+test_gate_self_issued_rejected (__main__.GateTests.test_gate_self_issued_rejected) ... ok
+test_handoff_bad_digest_rejected (__main__.GateTests.test_handoff_bad_digest_rejected) ... ok
+test_handoff_cannot_assert_authority (__main__.GateTests.test_handoff_cannot_assert_authority) ... ok
+test_handoff_cannot_carry_grant (__main__.GateTests.test_handoff_cannot_carry_grant) ... ok
+test_handoff_expired_rejected (__main__.GateTests.test_handoff_expired_rejected) ... ok
+test_handoff_ok (__main__.GateTests.test_handoff_ok) ... ok
+test_handoff_same_domain_rejected (__main__.GateTests.test_handoff_same_domain_rejected) ... ok
+test_handoff_unmapped_type_rejected (__main__.GateTests.test_handoff_unmapped_type_rejected) ... ok
+test_lkg_missing_readback_rejected (__main__.GateTests.test_lkg_missing_readback_rejected) ... ok
+test_lkg_ok (__main__.GateTests.test_lkg_ok) ... ok
+test_lkg_untested_rejected (__main__.GateTests.test_lkg_untested_rejected) ... ok
+test_qualification_expired_rejected (__main__.GateTests.test_qualification_expired_rejected) ... ok
+test_qualification_ok (__main__.GateTests.test_qualification_ok) ... ok
+test_qualification_self_issued_rejected (__main__.GateTests.test_qualification_self_issued_rejected) ... ok
+test_release_duplicate_gate_fails (__main__.GateTests.test_release_duplicate_gate_fails) ... ok
+test_release_eligible_when_all_true (__main__.GateTests.test_release_eligible_when_all_true) ... ok
+test_release_integer_is_not_bool (__main__.GateTests.test_release_integer_is_not_bool) ... ok
+test_release_local_marker_fails (__main__.GateTests.test_release_local_marker_fails) ... ok
+test_release_missing_required_gate_fails (__main__.GateTests.test_release_missing_required_gate_fails) ... ok
+test_release_owner_ack_false_fails (__main__.GateTests.test_release_owner_ack_false_fails) ... ok
+test_schema_examples_validate (__main__.GateTests.test_schema_examples_validate) ... ok
+test_schema_extra_field_rejected (__main__.GateTests.test_schema_extra_field_rejected) ... FAIL
+test_stale_closure (__main__.GateTests.test_stale_closure) ... ok
+test_work_packages_cycle_rejected (__main__.GateTests.test_work_packages_cycle_rejected) ... ok
+test_work_packages_ok (__main__.GateTests.test_work_packages_ok) ... ok
+test_work_packages_self_dep_rejected (__main__.GateTests.test_work_packages_self_dep_rejected) ... ok
+test_work_packages_unknown_dep_rejected (__main__.GateTests.test_work_packages_unknown_dep_rejected) ... ok
+
+======================================================================
+FAIL: test_schema_extra_field_rejected (__main__.GateTests.test_schema_extra_field_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Projects\Agent_Workspace\E12 & SUNF-VNMCE_Workspace\AES_CKRS_LOOP_SUNF_HMGF_BLUEPRINT_2026-12-24\harness\test_sunf_gate.py", line 121, in test_schema_extra_field_rejected
+    self.assertTrue(any('extra' in e for e in g.validate_json_schema_subset(schema,x)))
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 50 tests in 0.051s
+
+FAILED (failures=1)

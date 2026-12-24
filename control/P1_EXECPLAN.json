@@ -1,0 +1,182 @@
+{
+  "plan_id": "P-SUNF-VNMCE-V2-HMGF-BLUEPRINT-R1",
+  "plan_version": 1,
+  "goal_id": "G-SUNF-VNMCE-V2-HMGF-BLUEPRINT-20261224",
+  "status": "ACTIVE",
+  "change_reason": "新 SESSION：以現行 CANONICAL PLAN 為主契約骨架，收斂完整 SUNF-VNMCE V2.0-HMGF 工程整合藍圖，補齊上位契約、證據、harness、審查與公開發布。",
+  "tasks": [
+    {
+      "id": "S00",
+      "lane": "main-control",
+      "depends_on": [],
+      "write_scope": [
+        "control/",
+        "README.md",
+        "assurance/toolchain/"
+      ],
+      "expected": "GoalCard、PLAN、TASKS、scope/registry、AES/CKRS 工具版本與 doctor 收據完成。",
+      "acceptance_ref": "acceptance://s00/control",
+      "rollback_ref": "只保留唯讀控制檔，不啟動下游。"
+    },
+    {
+      "id": "S01",
+      "lane": "main-inventory",
+      "depends_on": [
+        "S00"
+      ],
+      "write_scope": [
+        "research/source-manifest.json",
+        "research/session-inventory.json",
+        "research/inheritance-ledger.json"
+      ],
+      "expected": "六份核心來源、前 RUN CANONICAL PLAN、SESSION 目錄與工具鏈之 SHA/bytes/lines 清冊完成。",
+      "acceptance_ref": "acceptance://s01/inventory",
+      "rollback_ref": "重建清冊；不動來源。"
+    },
+    {
+      "id": "S02A",
+      "lane": "subagent-sunf-upper",
+      "depends_on": [
+        "S00"
+      ],
+      "write_scope": [
+        "research/lanes/sunf_upper/"
+      ],
+      "expected": "獨立深讀 SUNF 討論、CANONICAL 與 E10/SUNF 藍圖，輸出上位契約（handoff/effect-readback/ECP-TQAEP/LKG/責任邊界）及精確定位。",
+      "acceptance_ref": "acceptance://s02a/sunf-upper",
+      "rollback_ref": "保留 raw lane 報告，不進入主稿。"
+    },
+    {
+      "id": "S02B",
+      "lane": "subagent-e12-engineering",
+      "depends_on": [
+        "S00"
+      ],
+      "write_scope": [
+        "research/lanes/e12_engineering/"
+      ],
+      "expected": "獨立深讀 E12-CRE/KAF 討論與 CANONICAL PLAN，整理 E12-KAF、CTFE、AES/PA-ASES/FDE 與 SUNF 的接入骨架及衝突。",
+      "acceptance_ref": "acceptance://s02b/e12-engineering",
+      "rollback_ref": "保留 raw lane 報告，不進入主稿。"
+    },
+    {
+      "id": "S02C",
+      "lane": "subagent-lower-profiles",
+      "depends_on": [
+        "S00"
+      ],
+      "write_scope": [
+        "research/lanes/lower_profiles/"
+      ],
+      "expected": "獨立深讀 12-EDD、HY-LTK、道德經與 HQMCF-QFC，整理從屬 Profile 能力、限制與不可越權清單。",
+      "acceptance_ref": "acceptance://s02c/lower-profiles",
+      "rollback_ref": "保留 raw lane 報告，不進入主稿。"
+    },
+    {
+      "id": "S02D",
+      "lane": "subagent-assurance-redteam",
+      "depends_on": [
+        "S00"
+      ],
+      "write_scope": [
+        "research/lanes/assurance_redteam/"
+      ],
+      "expected": "獨立進行契約、安全、LKG、反例、證據等級與過度宣稱紅隊，輸出 blocking findings 與 schema/test 建議。",
+      "acceptance_ref": "acceptance://s02d/assurance-redteam",
+      "rollback_ref": "保留 raw lane 報告與未解 risk。"
+    },
+    {
+      "id": "S03",
+      "lane": "main-jit-research",
+      "depends_on": [
+        "S01",
+        "S02A",
+        "S02B",
+        "S02C",
+        "S02D"
+      ],
+      "write_scope": [
+        "research/brief.json",
+        "research/jit-state.json",
+        "research/searches/",
+        "research/research-report.md",
+        "research/report-audit.json"
+      ],
+      "expected": "CKRS brief + O0–O8 dynamic DAG 真跑；O4 真缺口觸發 O1b/O3b；O6 有依據觸發；canonical research report 與 strict audit 完成。",
+      "acceptance_ref": "acceptance://s03/jit-research",
+      "rollback_ref": "保留 JIT raw；未關 gap 不得進主稿。"
+    },
+    {
+      "id": "S04",
+      "lane": "main-blueprint",
+      "depends_on": [
+        "S03"
+      ],
+      "write_scope": [
+        "deliverables/"
+      ],
+      "expected": "完整《SUNF-VNMCE V2.0-HMGF_工程整合藍圖》及 00–06 支持章節完成，所有上位契約章節明確裁決。",
+      "acceptance_ref": "acceptance://s04/blueprint",
+      "rollback_ref": "舊 CANONICAL 保持唯讀；重建單章。"
+    },
+    {
+      "id": "S05",
+      "lane": "main-contracts",
+      "depends_on": [
+        "S04"
+      ],
+      "write_scope": [
+        "deliverables/contracts/",
+        "bundle/"
+      ],
+      "expected": "strict schema、examples、六成員 strict bundle 與 digest 建立。",
+      "acceptance_ref": "acceptance://s05/contracts",
+      "rollback_ref": "棄衍生 bundle；保留舊 manifest。"
+    },
+    {
+      "id": "S06",
+      "lane": "main-harness",
+      "depends_on": [
+        "S04",
+        "S05"
+      ],
+      "write_scope": [
+        "harness/",
+        "assurance/",
+        "evidence/"
+      ],
+      "expected": "harness 重算來源/藍圖/schema/bundle/DAG/JIT，正負 tests、dynamic-loop audit 真跑並保存 stdout/exit code。",
+      "acceptance_ref": "acceptance://s06/harness",
+      "rollback_ref": "保留失敗 raw；修補後重跑，不覆寫舊 evidence。"
+    },
+    {
+      "id": "S07",
+      "lane": "fresh-reviewer",
+      "depends_on": [
+        "S04",
+        "S06"
+      ],
+      "write_scope": [
+        "assurance/fresh-review-*.md"
+      ],
+      "expected": "fresh-context reviewer 對抗式審查；Main 修正所有 blocker 後最終 verdict 可接受且限制明列。",
+      "acceptance_ref": "acceptance://s07/review",
+      "rollback_ref": "退回受影響章節；不得帶 blocker 宣稱完成。"
+    },
+    {
+      "id": "S08",
+      "lane": "main-publish",
+      "depends_on": [
+        "S07"
+      ],
+      "write_scope": [
+        "README.md",
+        "assurance/github/",
+        "control/task-completions.json"
+      ],
+      "expected": "公開 GitHub repo 建立、push、commit/remote readback、secret scan、delivery manifest、goal 完成與最終本地狀態。",
+      "acceptance_ref": "acceptance://s08/publish",
+      "rollback_ref": "保留本地 repo 與 commit；不通則明列 GitHub blocker。"
+    }
+  ]
+}

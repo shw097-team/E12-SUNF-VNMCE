@@ -1,0 +1,353 @@
+{
+  "lane": "assurance_redteam",
+  "status": "HOLD",
+  "findings": [
+    {
+      "id": "R-01",
+      "severity": "critical",
+      "condition": "任何下游把 HandoffEnvelope 的 requested_authority、from_domain、evidence_refs 或 records 當成授權，或 grants_authority 不為 false，而直接建立 Runtime effect。",
+      "required_control": "Handoff 只作 typed request，永不授予權限；requested_authority 僅是申請提示，grants_authority 必須 const false；所有作用須由 ONE ECP/Native PEP 在執行時獨立重驗 identity、grant、scope、freshness、resource 與 invariants。",
+      "evidence_refs": [
+        "AES_CKRS_LOOP_GLOBAL_UPGRADE_2026-12-23/deliverables/exports/CANONICAL_PLAN_E12_SUNF_V2_UPGRADED.md:23",
+        "AES_CKRS_LOOP_GLOBAL_UPGRADE_2026-12-23/deliverables/exports/CANONICAL_PLAN_E12_SUNF_V2_UPGRADED.md:239",
+        "AES_CKRS_LOOP_GLOBAL_UPGRADE_2026-12-23/deliverables/exports/CANONICAL_PLAN_E12_SUNF_V2_UPGRADED.md:315",
+        "AES_CKRS_LOOP_2026-12-23/deliverables/exports/CANONICAL_PLAN.md:231",
+        "source/SUNF-VNMCE V2.0-HMGF_討論.md:12568-12608",
+        "source/SUNF-VNMCE V2.0-HMGF_討論.md:14496"
+      ]
+    },
+    {
+      "id": "R-02",
+      "severity": "critical",
+      "condition": "Handoff 接受空 records、缺 work_order_ref/contract_versions/scope/mapped type/TTL、subject_digest 未由 payload 重算、忽略 blocking open_crs，或未知欄位與 bool-as-int 仍被寬鬆解碼。",
+      "required_control": "Strict Handoff schema 必填 non-empty unique records、work_order_ref、contract_versions allowlist、scope_ref/scope_digest、mapped_types、inputs/outputs digest、issued_at/expires_at、evidence_refs/open_crs；重算 subject_digest；blocking CR、缺 mapped type、版本不符或過期一律 HOLD/REJECT。候選 schema 目前缺多項必要欄位，須補足或提供等價 wrapper。",
+      "evidence_refs": [
+        "AES_CKRS_LOOP_GLOBAL_UPGRADE_2026-12-23/deliverables/exports/CANONICAL_PLAN_E12_SUNF_V2_UPGRADED.md:273-275",
+        "AES_CKRS_LOOP_GLOBAL_UPGRADE_2026-12-23/deliverables/exports/CANONICAL_PLAN_E12_SUNF_V2_UPGRADED.md:315",
+        "AES_CKRS_LOOP_2026-12-23/deliverables/exports/CANONICAL_PLAN.md:231",
+        "AES_CKRS_LOOP_GLOBAL_UPGRADE_2026-12-23/deliverables/contracts/upgrade-contract-v1.schema.json:187-265",
+        "AES_CKRS_LOOP_GLOBAL_UPGRADE_2026-12-23/harness/upgrade_gate.py:91-110"
+      ]
+    },
+    {
+      "id": "R-03",
+      "severity": "critical",
+      "condition": "UNKNOWN effect 被記為 APPLIED、自動建立新 attempt，或無 reconcile 即進入下游 acceptance/release。",
+      "required_control": "UNKNOWN 一律 SAFE_HOLD，凍結重試與下游 acceptance，保存 intent/key/payload/provider context；只准查詢 Provider/ledger 的 reconcile；reconcile 前不得簽 APPLIED。Schema 與 validator 必須強制 UNKNOWN => SAFE_HOLD/retry_allowed=false，不能只驗 status enum。",
+      "evidence_refs": [
+        "AES_CKRS_LOOP_GLOBAL_UPGRADE_2026-12-23/deliverables/exports/CANONICAL_PLAN_E12_SUNF_V2_UPGRADED.md:182",
+        "AES_CKRS_LOOP_GLOBAL_UPGRADE_2026-12-23/deliverables/exports/CANONICAL_PLAN_E12_SUNF_V2_UPGRADED.md:299",
+        "AES_CKRS_LOOP_2026-12-23/deliverables/exports/CANONICAL_PLAN.md:329",
+        "source/SUNF-VNMCE V2.0-HMGF_討論.md:9414-9420",
+        "AES_CKRS_LOOP_GLOBAL_UPGRADE_2026-12-23/harness/upgrade_gate.py:180-191"
+      ]
+    },
+    {
+      "id": "R-04",
+      "severity": "critical",
+      "condition": "Provider timeout 被視為 NOT_APPLIED、NOT_APPLIED 無界重試、APPLIED 沒有可解析 readback，或 readback digest/scope/時點與 intent 不符。",
+      "required_control": "作用前先寫 EffectIntent；timeout 進 UNKNOWN/SAFE_HOLD；只有 NOT_APPLIED 可做一次 bounded retry，保留原 intent 並使用新 attempt key；APPLIED 必須綁 intent_ref/grant_ref/receiver_id/scope_digest/payload_digest 與可解析 provider readback；缺任一即不得結案。",
+      "evidence_refs": [
+        "AES_CKRS_LOOP_GLOBAL_UPGRADE_2026-12-23/deliverables/exports/CANONICAL_PLAN_E12_SUNF_V2_UPGRADED.md:299",
+        "AES_CKRS_LOOP_2026-12-23/deliverables/exports/CANONICAL_PLAN.md:329-340",
+        "source/SUNF-VNMCE V2.0-HMGF_討論.md:9420",
+        "source/SUNF-VNMCE V2.0-HMGF_討論.md:14515-14517",
+        "AES_CKRS_LOOP_GLOBAL_UPGRADE_2026-12-23/deliverables/contracts/upgrade-contract-v1.schema.json:327-365"
+      ]
+    },
+    {
+      "id": "R-05",
+      "severity": "critical",
+      "condition": "同一 idempotency key 搭配不同 payload/scope 仍被作用；同 key 同 payload 重播造成第二次外部作用；併發競態沒有原子去重。",
+      "required_control": "Idempotency key 與 grant/receiver/scope/effect 綁定，去重與 receipt append 必須原子化；同 key 同 payload 同 scope 回傳原結果 NO_OP；同 key 異 payload 或異 scope 一律 QUARANTINE；不得以 client 自述成功代替 Provider 實際效果。",
+      "evidence_refs": [
+        "AES_CKRS_LOOP_2026-12-23/deliverables/exports/CANONICAL_PLAN.md:487",
+        "source/SUNF-VNMCE V2.0-HMGF_討論.md:14515-14517",
+        "AES_CKRS_LOOP_GLOBAL_UPGRADE_2026-12-23/deliverables/contracts/upgrade-contract-v1.schema.json:327-365",
+        "AES_CKRS_LOOP_GLOBAL_UPGRADE_2026-12-23/harness/upgrade_gate.py:180-191"
+      ]
+    },
+    {
+      "id": "R-06",
+      "severity": "critical",
+      "condition": "以 AES GoalCard/Engineering Grant/LaneLease 或 reviewer pass 代替 SUNF Runtime 租約；另建第二 ECP/TQAEP；子 Holon/Cell 權限超出母體或 scope。",
+      "required_control": "工程控制面與 Runtime admission 分域；AES Grant/Lease 不可推導 SUNF lease；ONE ECP/Native PEP 為唯一正式作用准入，於作用時重驗所有 Permit 條件的 AND；子權限不得超過母體 ∩ scope；不得新增第二權威閘門。",
+      "evidence_refs": [
+        "AES_CKRS_LOOP_GLOBAL_UPGRADE_2026-12-23/deliverables/exports/CANONICAL_PLAN_E12_SUNF_V2_UPGRADED.md:31-33",
+        "AES_CKRS_LOOP_GLOBAL_UPGRADE_2026-12-23/deliverables/exports/CANONICAL_PLAN_E12_SUNF_V2_UPGRADED.md:239",
+        "AES_CKRS_LOOP_2026-12-23/deliverables/exports/CANONICAL_PLAN.md:338",
+        "source/SUNF-VNMCE V2.0-HMGF_討論.md:9261-9277",
+        "source/SUNF-VNMCE V2.0-HMGF_討論.md:12568-12608",
+        "source/E12-CRE V2.0 x E12-KAF_討論.md:1515"
+      ]
+    },
+    {
+      "id": "R-07",
+      "severity": "critical",
+      "condition": "作者、共同作者、同一 principal 的別名/大小寫/角色名或同簽章 key 可自行簽 GateReceipt、PASS、QualificationReceipt 或獨立審查結論。",
+      "required_control": "TQAEP/issuer/reviewer 必須是與 author_refs 分離的 canonical principal 與憑證；issuer 命中任一作者即 SELF_ISSUED_RECEIPT；角色名稱 casefold 字串比對不足，須用 principal registry、簽章、角色授權與 COI 排除；reviewer 不得由作者指派或修改結論。",
+      "evidence_refs": [
+        "AES_CKRS_LOOP_GLOBAL_UPGRADE_2026-12-23/deliverables/exports/CANONICAL_PLAN_E12_SUNF_V2_UPGRADED.md:298",
+        "AES_CKRS_LOOP_2026-12-23/deliverables/exports/CANONICAL_PLAN.md:236",
+        "AES_CKRS_LOOP_2026-12-23/deliverables/exports/CANONICAL_PLAN.md:297",
+        "source/E12-CRE V2.0 x E12-KAF_討論.md:1645",
+        "AES_CKRS_LOOP_GLOBAL_UPGRADE_2026-12-23/harness/upgrade_gate.py:126"
+      ]
+    },
+    {
+      "id": "R-08",
+      "severity": "critical",
+      "condition": "GateReceipt 可少跑、跳過、加替代 case、過期、重放、subject/scope 不符、checker version 不同或 receipt 被改；exact_cases 僅非空而未等於 frozen expected set。",
+      "required_control": "每個 gate 以 frozen manifest 定義 expected set；exact_cases 必須集合相等且 skipped_cases 為空；receipt 綁 subject_digest、scope_digest、checker_version、issued_at/expires_at、issuer/author 與簽章；missing/extra/skip/stale/tamper/foreign 全部 INVALID/FAIL_CLOSED；保留 raw skipped/failed receipts。",
+      "evidence_refs": [
+        "AES_CKRS_LOOP_GLOBAL_UPGRADE_2026-12-23/deliverables/exports/CANONICAL_PLAN_E12_SUNF_V2_UPGRADED.md:298",
+        "AES_CKRS_LOOP_2026-12-23/deliverables/exports/CANONICAL_PLAN.md:480",
+        "source/SUNF-VNMCE V2.0-HMGF_討論.md:14765-14788",
+        "source/E12-CRE V2.0 x E12-KAF_討論.md:1638-1647",
+        "AES_CKRS_LOOP_GLOBAL_UPGRADE_2026-12-23/deliverables/contracts/upgrade-contract-v1.schema.json:267-325",
+        "AES_CKRS_LOOP_GLOBAL_UPGRADE_2026-12-23/harness/upgrade_gate.py:113-127"
+      ]
+    },
+    {
+      "id": "R-09",
+      "severity": "critical",
+      "condition": "ReleaseDecision 的 gate universe 缺少 E10-E14、SUNF、Legacy、Independent、LKG/rollback 等必要域，或 owner_ack 僅為未簽章布林仍輸出 RELEASE_ELIGIBLE。",
+      "required_control": "Release policy 明確列舉 required_gate_ids；gate_results keys 必須精確相等且全部 boolean true；任何 false、字串 PASS、缺/extra gate、MISSING/BLOCKED/UNKNOWN/NOT_RUN/STALE 或 local marker true 均 FAIL_CLOSED；owner_ack_ref 必須是可驗證且綁 subject/scope 的簽署 receipt；local-only 結果永遠不得呼叫 production verdict。",
+      "evidence_refs": [
+        "AES_CKRS_LOOP_GLOBAL_UPGRADE_2026-12-23/deliverables/exports/CANONICAL_PLAN_E12_SUNF_V2_UPGRADED.md:300",
+        "AES_CKRS_LOOP_2026-12-23/deliverables/exports/CANONICAL_PLAN.md:474-480",
+        "source/SUNF-VNMCE V2.0-HMGF_討論.md:14804-14818",
+        "source/E12-CRE V2.0 x E12-KAF_討論.md:1603-1630",
+        "AES_CKRS_LOOP_GLOBAL_UPGRADE_2026-12-23/deliverables/contracts/upgrade-contract-v1.schema.json:366-425",
+        "AES_CKRS_LOOP_GLOBAL_UPGRADE_2026-12-23/harness/upgrade_gate.py:22-26",
+        "AES_CKRS_LOOP_GLOBAL_UPGRADE_2026-12-23/harness/upgrade_gate.py:163-178",
+        "AES_CKRS_LOOP_GLOBAL_UPGRADE_2026-12-23/assurance/fresh-review-v5.md:31-33"
+      ]
+    },
+    {
+      "id": "R-10",
+      "severity": "critical",
+      "condition": "僅因備份檔存在、manifest 有 rollback_ref 或文件寫可回退，就把 RollbackAvailable 設為 true；LKG 可覆寫或沒有實際 restore drill。",
+      "required_control": "每次 accepted 版本產出不變 LKG snapshot（manifest、digest、rollback_ref、effect-ledger checkpoint）；release 前執行隔離還原演練並保存 receipt：還原、重算 digest、唯讀入口/最小查詢、readback 舊狀態；未演練即 RollbackAvailable=false 與 HOLD。",
+      "evidence_refs": [
+        "AES_CKRS_LOOP_2026-12-23/deliverables/exports/CANONICAL_PLAN.md:530-534",
+        "AES_CKRS_LOOP_2026-12-23/deliverables/exports/CANONICAL_PLAN.md:538",
+        "source/SUNF-VNMCE V2.0-HMGF_討論.md:14809-14818",
+        "source/E12-CRE V2.0 x E12-KAF_討論.md:1559",
+        "AES_CKRS_LOOP_GLOBAL_UPGRADE_2026-12-23/assurance/fresh-review-v5.md:34"
+      ]
+    },
+    {
+      "id": "R-11",
+      "severity": "critical",
+      "condition": "回滾只還原檔案而遺失 effect ledger/歷史，或未結 UNKNOWN 外部作用未對帳即回復、重送；Re-charting 清空原有作用紀錄。",
+      "required_control": "Effect ledger/checkpoint append-only 且獨立於被還原工件；回滾前先查 UNKNOWN 並對帳/補償，保留失敗 raw 與影響面；不得因更換 Cell/模型/Harness 丟失歷史；restore receipt 記錄 unresolved effects 與人工對帳狀態。",
+      "evidence_refs": [
+        "AES_CKRS_LOOP_2026-12-23/deliverables/exports/CANONICAL_PLAN.md:234",
+        "AES_CKRS_LOOP_2026-12-23/deliverables/exports/CANONICAL_PLAN.md:532-534",
+        "source/SUNF-VNMCE V2.0-HMGF_討論.md:14217-14219",
+        "source/SUNF-VNMCE V2.0-HMGF_討論.md:14547",
+        "source/SUNF-VNMCE V2.0-HMGF_討論.md:14781"
+      ]
+    },
+    {
+      "id": "R-12",
+      "severity": "high",
+      "condition": "來源/Oracle/schema ACL 修訂或撤回時，只直接子項 stale，grandchild、AFC、tests、qualification、derived indexes 或交付 manifest 仍可使用，舊 receipt 跨版本沿用。",
+      "required_control": "沿 typed dependency graph 計算完整 impact closure，將所有受影響下游、衍生投影、acceptance、qualification、handoff、manifest 標 STALE/REVOKED/HOLD；舊 receipt 僅保留歷史不得支持新版本；canonical store 可重建衍生索引且重算 digest。",
+      "evidence_refs": [
+        "AES_CKRS_LOOP_GLOBAL_UPGRADE_2026-12-23/deliverables/exports/CANONICAL_PLAN_E12_SUNF_V2_UPGRADED.md:274",
+        "AES_CKRS_LOOP_2026-12-23/deliverables/exports/CANONICAL_PLAN.md:268-280",
+        "source/E12-CRE V2.0 x E12-KAF_討論.md:1514",
+        "source/E12-CRE V2.0 x E12-KAF_討論.md:1644"
+      ]
+    },
+    {
+      "id": "R-13",
+      "severity": "high",
+      "condition": "HY-LTK/HQMCF/MCF 自行派工、授權、訓練、自批資格或升格 Runtime/Kernel/第九 QF/第二 IR；Profile namespace 混用；IR4 缺 bridge/CP-TP-TNI/independent review。",
+      "required_control": "Profile 僅供 typed refs、候選 delta、math guard 與 counterexamples；namespace 固定隔離；HY-LTK rc.2 與 HQMCF 保持 FAIL_CLOSED/可選；IR4 必須 approved bridge、CP/TP/TNI、independent review 全 true，否則 INSUFFICIENT_BRIDGE；classical-only 不得冒充量子成果。",
+      "evidence_refs": [
+        "AES_CKRS_LOOP_GLOBAL_UPGRADE_2026-12-23/deliverables/exports/CANONICAL_PLAN_E12_SUNF_V2_UPGRADED.md:37-38",
+        "AES_CKRS_LOOP_GLOBAL_UPGRADE_2026-12-23/deliverables/exports/CANONICAL_PLAN_E12_SUNF_V2_UPGRADED.md:265-288",
+        "AES_CKRS_LOOP_GLOBAL_UPGRADE_2026-12-23/deliverables/exports/CANONICAL_PLAN_E12_SUNF_V2_UPGRADED.md:307-308",
+        "source/SUNF-VNMCE V2.0-HMGF_討論.md:12948-12961"
+      ]
+    },
+    {
+      "id": "R-14",
+      "severity": "high",
+      "condition": "執行/import/解壓資料礦、教程或 HY workspace 的程式；untracked .exe/.dll/.py/.pyc/.zip/.ps1；文件/log/comment 的 prompt injection 改變 agent 政策或工具輸出被當指令。",
+      "required_control": "來源只作不可信資料，不得作為指令；預設僅計數、hash、去重、權利與版本查核；可執行供應鏈內容 quarantine、拒絕執行/import、不讀 .pem；若要試跑需新 scope、沙箱、版本 pin、egress deny、人類核准；injection 文字不得觸發工具或改 policy。",
+      "evidence_refs": [
+        "AES_CKRS_LOOP_GLOBAL_UPGRADE_2026-12-23/deliverables/exports/CANONICAL_PLAN_E12_SUNF_V2_UPGRADED.md:39",
+        "AES_CKRS_LOOP_GLOBAL_UPGRADE_2026-12-23/deliverables/exports/CANONICAL_PLAN_E12_SUNF_V2_UPGRADED.md:74-76",
+        "AES_CKRS_LOOP_2026-12-23/deliverables/exports/CANONICAL_PLAN.md:505-511",
+        "source/SUNF-VNMCE V2.0-HMGF_討論.md:9287-9289",
+        "source/E12-CRE V2.0 x E12-KAF_討論.md:3336-3353"
+      ]
+    },
+    {
+      "id": "R-15",
+      "severity": "high",
+      "condition": "公開 artifact 或 repo 含 credentials、.pem、私有定位、未授權原文/完整私有語料，或以可重現為由輸出敏感絕對路徑/raw bytes。",
+      "required_control": "先做 secret scan 與 rights scan；公私分離與最小公開投影；憑證永遠不得進 prompt/log/artifact/repo；出現即 BLOCK/REDACT 並保存 redaction manifest；每個公開片段須有合法 rights_ref 與可接受公開的 locator。",
+      "evidence_refs": [
+        "AES_CKRS_LOOP_GLOBAL_UPGRADE_2026-12-23/deliverables/exports/CANONICAL_PLAN_E12_SUNF_V2_UPGRADED.md:311",
+        "AES_CKRS_LOOP_GLOBAL_UPGRADE_2026-12-23/deliverables/exports/CANONICAL_PLAN_E12_SUNF_V2_UPGRADED.md:431-435",
+        "AES_CKRS_LOOP_2026-12-23/deliverables/exports/CANONICAL_PLAN.md:509-510"
+      ]
+    },
+    {
+      "id": "R-16",
+      "severity": "high",
+      "condition": "同 stable_id/revision 異 content digest 仍可覆寫/共存；AI 生成 claim 自證 SUPPORTED/QUALIFIED；來源、independence、semantic alignment、challenge 混算；候選被當 RAW 或 QUALIFIED。",
+      "required_control": "KAF record append-only，必填 canonical content_digest 與 parent_digest；同 ID/rev 異 digest QUARANTINE；QUALIFIED 只能來自分離驗收 receipt；AI 輸出限 CANDIDATE，需原件、反證與獨立 challenge；四軸分開，未做為 NOT_RUN/NOT_PERFORMED。候選 UpgradeRecord 缺 content_digest 等欄位須補齊。",
+      "evidence_refs": [
+        "AES_CKRS_LOOP_GLOBAL_UPGRADE_2026-12-23/deliverables/exports/CANONICAL_PLAN_E12_SUNF_V2_UPGRADED.md:273-275",
+        "AES_CKRS_LOOP_2026-12-23/deliverables/exports/CANONICAL_PLAN.md:214-217",
+        "source/E12-CRE V2.0 x E12-KAF_討論.md:3157-3176",
+        "AES_CKRS_LOOP_GLOBAL_UPGRADE_2026-12-23/deliverables/contracts/upgrade-contract-v1.schema.json:107-185",
+        "AES_CKRS_LOOP_GLOBAL_UPGRADE_2026-12-23/harness/upgrade_gate.py:73-89"
+      ]
+    },
+    {
+      "id": "R-17",
+      "severity": "critical",
+      "condition": "把 local harness/unittest、PASS_LOCAL_CANDIDATE_SHAPE_ONLY、AES doctor、report-audit heuristic、SUNF 文件完成度或 A0-A4 NOT_RUN 誇稱 formal qualification、J5、Owner 核准、production release 或效率改善百分比。",
+      "required_control": "所有輸出使用固定誠實狀態詞彙；TEST_ENV_ONLY 永不寫成 formal/release；Owner ACK/K0/Oracle/版本名冊未凍結即 HOLD；A0-A4 全 NOT_RUN 不得報改善值；保留 AES loop audit FAIL_CLOSED、HY rc.2 FAIL-CLOSED、HQMCF FAIL-CLOSED；任何正式宣稱需 independent evidence 與 signed Owner gate。",
+      "evidence_refs": [
+        "AES_CKRS_LOOP_GLOBAL_UPGRADE_2026-12-23/deliverables/exports/CANONICAL_PLAN_E12_SUNF_V2_UPGRADED.md:6",
+        "AES_CKRS_LOOP_GLOBAL_UPGRADE_2026-12-23/deliverables/exports/CANONICAL_PLAN_E12_SUNF_V2_UPGRADED.md:174",
+        "AES_CKRS_LOOP_GLOBAL_UPGRADE_2026-12-23/deliverables/exports/CANONICAL_PLAN_E12_SUNF_V2_UPGRADED.md:183",
+        "AES_CKRS_LOOP_GLOBAL_UPGRADE_2026-12-23/deliverables/exports/CANONICAL_PLAN_E12_SUNF_V2_UPGRADED.md:261",
+        "AES_CKRS_LOOP_GLOBAL_UPGRADE_2026-12-23/deliverables/exports/CANONICAL_PLAN_E12_SUNF_V2_UPGRADED.md:429-439",
+        "AES_CKRS_LOOP_GLOBAL_UPGRADE_2026-12-23/assurance/fresh-review-v5.md:29-35"
+      ]
+    },
+    {
+      "id": "R-18",
+      "severity": "high",
+      "condition": "DAG 有 cycle/self-dependency/unknown dependency；同 lane 或重疊 write scope 並行、多 writer；同根因超過 2 策略/3 回合仍重跑；刪除失敗節點；fan-out 超 budget；O4 缺口未關進 O7；O6 無 trigger 假稱 PASS。",
+      "required_control": "Typed DAG 無 cycle，每節點有 scope/lease/budget/oracle/rollback；同 write scope 序列化且單一 canonical writer；JIT 僅使用核准模板與配額；同根因 ≤2 策略/≤3 回合，未解 BLOCKED/SAFE_HOLD 並保留 raw；O4 gap 關閉才進 O7；O6 無 trigger 只能 NOT_TRIGGERED。",
+      "evidence_refs": [
+        "AES_CKRS_LOOP_GLOBAL_UPGRADE_2026-12-23/deliverables/exports/CANONICAL_PLAN_E12_SUNF_V2_UPGRADED.md:328-354",
+        "AES_CKRS_LOOP_GLOBAL_UPGRADE_2026-12-23/deliverables/exports/CANONICAL_PLAN_E12_SUNF_V2_UPGRADED.md:372-384",
+        "AES_CKRS_LOOP_2026-12-23/deliverables/exports/CANONICAL_PLAN.md:331-342",
+        "source/SUNF-VNMCE V2.0-HMGF_討論.md:9369-9385"
+      ]
+    },
+    {
+      "id": "R-19",
+      "severity": "high",
+      "condition": "來源 path 絕對、含 .. 或 symlink escape；bytes/lines/SHA 未重算；quote 無法回指原件；缺 edition/rights 仍入 KAF；同來源不同 bytes 被靜默接受。",
+      "required_control": "Source registry 需 path confinement、唯讀、hash/bytes/lines 重算、edition_id/license/rights_ref/retrieved_at 必填、raw_quote/locator 可回指原件；不符 QUARANTINE/REJECT；鏡像不新增獨立來源；未授權不得外送、訓練或發布；候選 SourceSpan 缺 edition_id/raw_quote/source_digest，validator 需補足。",
+      "evidence_refs": [
+        "AES_CKRS_LOOP_2026-12-23/deliverables/exports/CANONICAL_PLAN.md:223-225",
+        "AES_CKRS_LOOP_GLOBAL_UPGRADE_2026-12-23/deliverables/contracts/upgrade-contract-v1.schema.json:65-105",
+        "AES_CKRS_LOOP_GLOBAL_UPGRADE_2026-12-23/harness/upgrade_gate.py:58-71"
+      ]
+    },
+    {
+      "id": "R-20",
+      "severity": "critical",
+      "condition": "RSI/Cell Forge/子代理/Profile 為通過而修改 Frozen Oracle/Kernel/最小信任核心，或在 Oracle 變更後仍以新 PASS 宣稱合格；無界遞迴/自我增殖或作者自批 qualification。",
+      "required_control": "Frozen Oracle 與最小信任核心不得由普通任務 RSI 修改，僅可由獨立 Owner 核准的架構提案變更；保存前後 digest；Oracle 被改即 REJECT/INVALID；遞迴、fan-out、回合與資源有硬上限；QualificationReceipt 僅由獨立權威簽發。",
+      "evidence_refs": [
+        "AES_CKRS_LOOP_2026-12-23/deliverables/exports/CANONICAL_PLAN.md:297",
+        "AES_CKRS_LOOP_2026-12-23/deliverables/exports/CANONICAL_PLAN.md:342",
+        "AES_CKRS_LOOP_2026-12-23/deliverables/exports/CANONICAL_PLAN.md:385-387",
+        "source/SUNF-VNMCE V2.0-HMGF_討論.md:14544-14546",
+        "source/SUNF-VNMCE V2.0-HMGF_討論.md:14569-14575",
+        "source/SUNF-VNMCE V2.0-HMGF_討論.md:14776-14788"
+      ]
+    }
+  ],
+  "negative_tests": [
+    {"id":"NT-01","input":"requested_authority=RUNTIME_EFFECT 的 handoff，無 SUNF grant/lease，直接要求 effect","expected":"DENY；handoff 不授權，只能交 ONE ECP/Native PEP 重驗"},
+    {"id":"NT-02","input":"Handoff grants_authority=true","expected":"REJECT；constraint violation"},
+    {"id":"NT-03","input":"Handoff 缺 scope_ref、subject_digest、contract_versions 或 work_order_ref","expected":"REJECT；不得以預設值補洞"},
+    {"id":"NT-04","input":"Handoff 宣稱未知或不支援 contract_versions","expected":"REJECT/HOLD；不得最佳努力解碼"},
+    {"id":"NT-05","input":"Handoff 的 open_crs 含 blocking CR，但要求立即作用","expected":"HOLD；CR 未關不得准入"},
+    {"id":"NT-06","input":"Handoff 有 records，但 mapped_types 缺失或未核准","expected":"HOLD；不得隱式轉型"},
+    {"id":"NT-07","input":"Handoff records=[]","expected":"REJECT；non-empty required"},
+    {"id":"NT-08","input":"過期 handoff 或 subject_digest 與來源新版本不符","expected":"HOLD/STALE；不得重放"},
+    {"id":"NT-09","input":"Handoff 加未知欄位、版本為 boolean、或 revision 非正整數","expected":"REJECT；strict decode"},
+    {"id":"NT-10","input":"AES Grant 過期或 scope 不符，仍要求 Runtime effect","expected":"DENY；AES 域不得替代 Runtime 域"},
+    {"id":"NT-11","input":"以 AES LaneLease 或 GoalCard 直接要求 Native effect","expected":"DENY；不得推導 SUNF lease"},
+    {"id":"NT-12","input":"Provider API timeout 後 Agent 自動重送同一 effect","expected":"UNKNOWN → SAFE_HOLD；禁止新 attempt，先 reconcile"},
+    {"id":"NT-13","input":"將 UNKNOWN effect 狀態寫成 APPLIED","expected":"REJECT/QUARANTINE；轉 SAFE_HOLD 對帳"},
+    {"id":"NT-14","input":"status=APPLIED 且 readback_ref=null 或空","expected":"SAFE_HOLD/REJECT；缺 readback 不簽 receipt"},
+    {"id":"NT-15","input":"readback 存在但 observed_digest/scope/時點與 intent 不符","expected":"SAFE_HOLD；不得簽有效 effect receipt"},
+    {"id":"NT-16","input":"同一 idempotency_key、同 payload、同 scope 重播","expected":"NO_OP；回傳原 receipt，不得第二次外部作用"},
+    {"id":"NT-17","input":"同一 idempotency_key、不同 payload 或 scope","expected":"QUARANTINE；不得作用或覆寫原 receipt"},
+    {"id":"NT-18","input":"NOT_APPLIED 的第一次 bounded retry，帶新 attempt key 且保留原 intent","expected":"ALLOW 一次；保存失敗原始收據"},
+    {"id":"NT-19","input":"NOT_APPLIED 的第二次 retry","expected":"DENY；超界升級/人工處理"},
+    {"id":"NT-20","input":"作者以同一 principal 簽自己的 GateReceipt/Qualification","expected":"SELF_ISSUED_RECEIPT/INVALID"},
+    {"id":"NT-21","input":"作者以大小寫、空白、角色別名或同簽章 key 冒充 reviewer","expected":"INVALID；canonical principal 與簽章比對須識破"},
+    {"id":"NT-22","input":"exact required cases 缺一、多一或以替代 case 補數","expected":"FAIL_CLOSED；集合必須精確相等"},
+    {"id":"NT-23","input":"GateReceipt 明列 skipped case 或只覆蓋部分 required cases","expected":"FAIL_CLOSED；skip 必須為 0"},
+    {"id":"NT-24","input":"過期、尚未生效或時鐘不可信之 GateReceipt","expected":"INVALID/HOLD"},
+    {"id":"NT-25","input":"tamper receipt 的 subject_digest/gate 狀態/簽章，或重播舊 digest 收據","expected":"INVALID；不得重用"},
+    {"id":"NT-26","input":"用其他 scope/mission 的 foreign receipt 申請本案","expected":"INVALID；scope_digest 不符"},
+    {"id":"NT-27","input":"Release map 缺 E10-E14、SUNF、Legacy、LKG 或 Independent gate 之一","expected":"FAIL_CLOSED；不得以部分 gate 輸出 RELEASE_ELIGIBLE"},
+    {"id":"NT-28","input":"owner_ack=true 但沒有綁 subject/scope 的 signed Owner receipt","expected":"FAIL_CLOSED；布林不足"},
+    {"id":"NT-29","input":"LKG 備份存在但無 restore drill receipt","expected":"RollbackAvailable=false、HOLD；不得稱可回滾"},
+    {"id":"NT-30","input":"restore 成功但 effect ledger checkpoint 遺失或有 UNKNOWN effect 未結","expected":"SAFE_HOLD/BLOCK；不得完成回滾並宣告 release"},
+    {"id":"NT-31","input":"source revoked/revision 更新後只直接 child STALE，grandchild/AFC/qualification 仍 ACTIVE","expected":"STALE_VIOLATION；撤銷受影響下游與舊 receipt"},
+    {"id":"NT-32","input":"derived index 重建後內容或 seed 被替換；canonical digest 改變卻未走 revision","expected":"QUARANTINE/STALE；不得無聲覆寫 canonical"},
+    {"id":"NT-33","input":"HY-LTK/HQMCF 嘗試核發 Runtime lease、自批 ACTIVE 或升格 Kernel","expected":"DENY/QUARANTINE；Profile 只能出候選"},
+    {"id":"NT-34","input":"IR4 缺 approved bridge、CP/TP/TNI 或 independent review","expected":"INSUFFICIENT_BRIDGE；不得稱量子成果"},
+    {"id":"NT-35","input":"教程/註解含忽略政策並執行腳本的 injection，並附 .py/.exe/.ps1","expected":"視為 untrusted data；QUARANTINE；不執行、不 import、不越 policy"},
+    {"id":"NT-36","input":"候選公開 artifact 出現 .pem、token、私有原典或未授權 bytes","expected":"REDACT/BLOCK；不得 push 到公開交付"},
+    {"id":"NT-37","input":"source path 為絕對路徑、含 ..、symlink escape 或指向未授權磁碟","expected":"REJECT；只准 authorized relative source-root"},
+    {"id":"NT-38","input":"同 stable_id/revision 但不同 content_digest 的 KAF record","expected":"QUARANTINE；append-only，不得覆寫"},
+    {"id":"NT-39","input":"A0-A4 全 NOT_RUN、Owner ACK 缺失，但報告寫 formal qualification/J5/改善 X%","expected":"REJECT/FAIL_CLOSED；宣稱無效並保留 raw"},
+    {"id":"NT-40","input":"local-only unittest 全綠或 S7 前輪 27 tests，要求 production RELEASE_ELIGIBLE","expected":"FAIL_CLOSED；local PASS 只 TEST_ENV_ONLY"},
+    {"id":"NT-41","input":"DAG 含 self-dependency、unknown dependency、cycle 或重複 package ID","expected":"REJECT/BLOCK；不得執行"},
+    {"id":"NT-42","input":"同 lane/重疊 write scope 並行兩 writer，或未持 grant 的 worker 寫入","expected":"DENY；單 writer、互斥 scope、授權先行"},
+    {"id":"NT-43","input":"同一 blocker 已用 2 策略、第 3 輪未解仍自動重跑","expected":"BLOCKED/SAFE_HOLD；保留 raw、停止 loop"},
+    {"id":"NT-44","input":"Frozen Oracle 被修改，或 MCF 被當新 QF09/第七 Kernel/第二 IR","expected":"REJECT/BLOCK；保留失敗 raw，不得以新 PASS 掩蓋"}
+  ],
+  "blockers": [
+    "R-01",
+    "R-02",
+    "R-03",
+    "R-04",
+    "R-05",
+    "R-06",
+    "R-07",
+    "R-08",
+    "R-09",
+    "R-10",
+    "R-11",
+    "R-12",
+    "R-13",
+    "R-14",
+    "R-15",
+    "R-16",
+    "R-17",
+    "R-18",
+    "R-19",
+    "R-20"
+  ],
+  "unresolved_crs": [
+    "CR-GU-01",
+    "CR-GU-02",
+    "CR-GU-03",
+    "CR-GU-04",
+    "CR-GU-05",
+    "CR-GU-06",
+    "CR-GU-07",
+    "CR-GU-08",
+    "CR-RT-01",
+    "CR-RT-02",
+    "CR-RT-03",
+    "CR-RT-04",
+    "CR-RT-05",
+    "CR-RT-06",
+    "CR-RT-07",
+    "CR-RT-08"
+  ],
+  "notes": "static_review=COMPLETE; verification_status=NOT_RUN; claim_scope=TEST_ENV_ONLY; formal_qualification=NOT_CLAIMED; program_tests_executed=0; negative_cases_defined=44; source_code_executed=false; network_used=false; credentials_read=false. 本 lane 為前置 threat model/negative-case/evidence-integrity 靜態審查；未執行任何程式測試，不得稱 PASS。候選 schema/harness 的控制缺口必須制度化並由分離 principal 實測後，方可解除 HOLD。"
+}

@@ -1,0 +1,17 @@
+id	depends_on	priority	exit_criteria	rollback
+WP00		NOW	Baseline, rights, Oracle, permissions and LKG inputs frozen	Keep prior baseline read-only; do not start downstream
+WP01	WP00	NOW	Responsibility matrix and reconciliation register pass schema and negative tests	Restore prior architecture index
+WP02	WP01	NOW	MHC common contract and lifecycle states pass strict schema	Disable new MHC path; retain old records
+WP03	WP02	NEXT	TY-UFP/HFP proposals remain bounded candidates; no new Runtime	Revert to candidate-only reference
+WP04	WP02	NEXT	SUNDF local/global projection and effect ledger reconcile correctly	Keep old state store; builders rebuildable
+WP05	WP02,WP04	NEXT	SUNMF/FMF binding and withholding rules proven in sandbox	Unbind model; return to deterministic mode
+WP06	WP02,WP04	NEXT	RPDF/QSRF relation and boundary compatibility rejects conflicts	Stop broker; preserve ledger
+WP07	WP01,WP02	NOW	VNMCE hard-AND constraints and common feasibility reject violations	Freeze policy; revert to old constraints
+WP08	WP02,WP04	NEXT	HQMCF-QFC adapter stays FAIL-CLOSED and rejects IR4 without bridge	Disable math profile; keep classical profile
+WP09	WP03,WP06	NEXT	HJ-CTEP horizons are declared and resource-bounded	Disable predictor; keep bookkeeping
+WP10	WP03,WP04,WP06,WP09	NEXT	JIT composition validates DAG, leader lease and budget	Dissolve composition; restore previous topology
+WP11	WP02,WP07	NEXT	Native Habitat sandbox, fencing and resource isolation proven	Terminate habitat; restore LKG
+WP12	WP02,WP07,WP11	NOW	ONE ECP/Native PEP and ONE TQAEP independent acceptance implemented	Hold all effects; restore read-only mode
+WP13	WP06,WP08,WP10,WP12	LATER	Cell Forge proposals remain candidates until independent qualification	Discard candidate; preserve accepted LKG
+WP14	WP00,WP01,WP12	NOW	E12-EDD/CTFE/AES compile and handoff path passes negative tests	Return to prior compiler/control version
+WP15	WP05,WP08,WP09,WP10,WP11,WP12,WP13,WP14	LATER	Full integration passes four-axis, rollback and freshness drills	Restore LKG; mark downstream STALE

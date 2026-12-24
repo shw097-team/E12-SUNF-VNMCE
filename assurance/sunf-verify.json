@@ -1,0 +1,158 @@
+{
+  "schema_version": 1,
+  "kind": "SUNF_HMGF_VERIFY_RECEIPT",
+  "claim_scope": "TEST_ENV_ONLY",
+  "host_authenticity_verified": false,
+  "formal_qualification": false,
+  "ok": true,
+  "checks": {
+    "source_manifest_recompute": {
+      "ok": true,
+      "detail": {
+        "entries": 12,
+        "mismatches": []
+      }
+    },
+    "session_inventory_recompute": {
+      "ok": true,
+      "detail": {
+        "source": {
+          "files": 64,
+          "bytes": 35128846,
+          "expected": [
+            64,
+            35128846
+          ]
+        },
+        "資料庫/SWNF GENIE": {
+          "files": 2953,
+          "bytes": 407955505,
+          "expected": [
+            2953,
+            407955505
+          ]
+        },
+        "E12-CRE_Workspace/HY-LTK_Workspace": {
+          "files": 5796,
+          "bytes": 770325182,
+          "expected": [
+            5796,
+            770325182
+          ]
+        },
+        "SUNF-VNMCE V2.0-HMGF_Workspace": {
+          "files": 0,
+          "bytes": 0,
+          "expected": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "strict_schema_and_examples": {
+      "ok": true,
+      "detail": {
+        "defs": 11,
+        "examples": 9,
+        "errors": {}
+      }
+    },
+    "strict_bundle_six_members": {
+      "ok": true,
+      "detail": {
+        "files": [
+          "bundle.json",
+          "dag.tsv",
+          "packs/PACK01.md",
+          "packs/PACK02.md",
+          "packs/PACK03.md",
+          "packs/PACK04.md"
+        ],
+        "content_digest": "f12e9a5711555a7d93239bac2d0dddb5116c1b132088ba7cb7f2b2c4a2dfe7b4",
+        "bundle_digest": "8cdf7bdb2762526cf27e8074bca5f9569b638462165777f2f85f3ac4d74631ec",
+        "errors": []
+      }
+    },
+    "bundle_dag_acyclic_complete": {
+      "ok": true,
+      "detail": {
+        "count": 16,
+        "errors": []
+      }
+    },
+    "jit_dynamic_dag_complete": {
+      "ok": true,
+      "detail": {
+        "status": "COMPLETE",
+        "gaps": [],
+        "gap_rounds": 1,
+        "triggered": true,
+        "nodes": {
+          "O0": "DONE",
+          "O1": "DONE",
+          "O2": "DONE",
+          "O3": "DONE",
+          "O4": "DONE",
+          "O5": "DONE",
+          "O6": "DONE",
+          "O7": "DONE",
+          "O8": "DONE",
+          "O1b": "DONE",
+          "O3b": "DONE"
+        },
+        "errors": []
+      }
+    },
+    "ckrs_strict_report_audit": {
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "missing_dimensions": [],
+        "locator_count": 13,
+        "explicit_valid": 3,
+        "errors": []
+      }
+    },
+    "evaluation_arms_all_not_run": {
+      "ok": true,
+      "detail": {
+        "arms": [
+          {
+            "id": "A0",
+            "status": "NOT_RUN"
+          },
+          {
+            "id": "A1",
+            "status": "NOT_RUN"
+          },
+          {
+            "id": "A2",
+            "status": "NOT_RUN"
+          },
+          {
+            "id": "A3",
+            "status": "NOT_RUN"
+          },
+          {
+            "id": "A4",
+            "status": "NOT_RUN"
+          }
+        ]
+      }
+    },
+    "blueprint_required_chapters": {
+      "ok": true,
+      "detail": {
+        "bytes": 83978,
+        "lines": 836,
+        "missing_tokens": [],
+        "sha256": "68f7e726b16d56ff1fc78944272f47a3532fbf229e9b64ad8558708ddb21a954"
+      }
+    }
+  },
+  "limitations": [
+    "Structural and deterministic checks only.",
+    "Does not prove semantic truth, independent qualification, production Runtime behavior, Owner approval, or GitHub remote readback."
+  ]
+}

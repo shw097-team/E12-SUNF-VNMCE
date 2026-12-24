@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "kind": "WorkPackage",
+  "id": "M3",
+  "priority": "NOW",
+  "depends_on": [
+    "M1",
+    "M2"
+  ],
+  "exit_criteria": [
+    "typed handoff passes negative tests"
+  ],
+  "rollback": "revoke lease and restore inventory"
+}

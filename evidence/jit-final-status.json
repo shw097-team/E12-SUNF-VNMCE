@@ -1,0 +1,136 @@
+{
+  "ok": true,
+  "kind": "OutcomeJitDag",
+  "status": "COMPLETE",
+  "state_sha256": "accf1521ba3bf7f24dfb4a12ae3f009dd63d630c47e50c9b1ee18dceee9427f9",
+  "canonical_report": "research-report.md",
+  "requested_dimensions": [
+    "findings",
+    "evidence",
+    "limitations"
+  ],
+  "next_actions": [],
+  "required_missing": [],
+  "triggered": true,
+  "gaps": [],
+  "gap_rounds": 1,
+  "nodes": [
+    {
+      "id": "O0",
+      "status": "DONE",
+      "depends_on": [],
+      "purpose": "corpus map and prompt obligations",
+      "optional": false
+    },
+    {
+      "id": "O1",
+      "status": "DONE",
+      "depends_on": [
+        "O0"
+      ],
+      "purpose": "parallel targeted retrieval",
+      "optional": false
+    },
+    {
+      "id": "O2",
+      "status": "DONE",
+      "depends_on": [
+        "O1"
+      ],
+      "purpose": "coverage outline across requested dimensions",
+      "optional": false
+    },
+    {
+      "id": "O3",
+      "status": "DONE",
+      "depends_on": [
+        "O2"
+      ],
+      "purpose": "deep read and cross-document synthesis",
+      "optional": false
+    },
+    {
+      "id": "O4",
+      "status": "DONE",
+      "depends_on": [
+        "O3"
+      ],
+      "purpose": "coverage gap check",
+      "optional": false
+    },
+    {
+      "id": "O5",
+      "status": "DONE",
+      "depends_on": [
+        "O3"
+      ],
+      "purpose": "material-claim provenance and evidence axes",
+      "optional": false
+    },
+    {
+      "id": "O6",
+      "status": "DONE",
+      "depends_on": [
+        "O4",
+        "O5"
+      ],
+      "purpose": "triggered challenge or independent check",
+      "optional": true
+    },
+    {
+      "id": "O7",
+      "status": "DONE",
+      "depends_on": [
+        "O4",
+        "O5",
+        "O6"
+      ],
+      "purpose": "single canonical report finalization",
+      "optional": false
+    },
+    {
+      "id": "O8",
+      "status": "DONE",
+      "depends_on": [
+        "O7"
+      ],
+      "purpose": "coverage, citations, manifest, budget and consistency check",
+      "optional": false
+    },
+    {
+      "id": "O1b",
+      "status": "DONE",
+      "depends_on": [
+        "O4"
+      ],
+      "purpose": "JIT targeted re-read for reported coverage gaps",
+      "optional": true
+    },
+    {
+      "id": "O3b",
+      "status": "DONE",
+      "depends_on": [
+        "O1b"
+      ],
+      "purpose": "JIT deep read/synthesis for coverage gaps, then O4 recheck",
+      "optional": true
+    }
+  ],
+  "budget_profile": {
+    "reference_baseline": "native",
+    "soft_multipliers": {
+      "wall": 1.5,
+      "total_tokens": 2.0
+    },
+    "hard_stop_policy": "stop_or_degrade_before_overrun; never invent telemetry",
+    "token_allocation_targets": {
+      "core_reading_reasoning_report": 0.6,
+      "evidence_and_citations": 0.15,
+      "triggered_verification": 0.1,
+      "orchestration_and_artifacts_max": 0.1
+    },
+    "enforcement": "ADVISORY_UNLESS_HOST_BUDGET_LEDGER_ENFORCED"
+  },
+  "budget_snapshot": null,
+  "artifact_count": 21
+}

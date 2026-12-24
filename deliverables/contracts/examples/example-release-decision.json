@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "kind": "ReleaseDecision",
+  "subject_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+  "scope_digest": "2222222222222222222222222222222222222222222222222222222222222222",
+  "gate_packet_digest": "1111111111111111111111111111111111111111111111111111111111111111",
+  "required_gates": [
+    {
+      "gate_id": "AES-ENGINEERING",
+      "passed": true,
+      "receipt_ref": "receipt:demo:AES-ENGINEERING"
+    },
+    {
+      "gate_id": "E12-DOMAIN-COMPILER",
+      "passed": true,
+      "receipt_ref": "receipt:demo:E12-DOMAIN-COMPILER"
+    },
+    {
+      "gate_id": "SUNF-NATIVE-EFFECT",
+      "passed": true,
+      "receipt_ref": "receipt:demo:SUNF-NATIVE-EFFECT"
+    },
+    {
+      "gate_id": "TQAEP-INDEPENDENT",
+      "passed": true,
+      "receipt_ref": "receipt:demo:TQAEP-INDEPENDENT"
+    },
+    {
+      "gate_id": "REGRESSION",
+      "passed": true,
+      "receipt_ref": "receipt:demo:REGRESSION"
+    },
+    {
+      "gate_id": "LKG-RESTORE",
+      "passed": true,
+      "receipt_ref": "receipt:demo:LKG-RESTORE"
+    }
+  ],
+  "owner_ack": {
+    "confirmed": true,
+    "ack_ref": "owner-ack:demo:001",
+    "subject_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+    "scope_digest": "2222222222222222222222222222222222222222222222222222222222222222"
+  },
+  "local_only_marker": false,
+  "release_scope": "scope:demo",
+  "decided_at": "2026-12-24T00:00:00Z"
+}

@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "kind": "FreshReviewRepairLedger",
+  "review_ref": "assurance/fresh-review-v1.md",
+  "repaired_at": "2026-12-24",
+  "repairs": [
+    {
+      "id": "F-01",
+      "severity": "BLOCKER",
+      "issue": "JIT O6/O7/O8 claimed complete before CKRS recorded them",
+      "resolution": "Use real fresh-review v1 as O6 triggered challenge evidence, then mark O6/O7/O8 through CKRS CLI only after actual repair and audits",
+      "status": "VERIFIED_BY_FRESH_REVIEW_V3"
+    },
+    {
+      "id": "F-02",
+      "severity": "BLOCKER",
+      "issue": "sunf-verify receipt bound to previous blueprint hash",
+      "resolution": "Rebuild bundle against current blueprint and rerun harness/sunf_verify.py; receipt will carry current bytes/SHA",
+      "status": "VERIFIED_BY_FRESH_REVIEW_V3"
+    },
+    {
+      "id": "F-03",
+      "severity": "HIGH",
+      "issue": "QualificationReceipt exact-set/skipped restrictions weaker than blueprint",
+      "resolution": "Schema v1.2 adds expected_cases_manifest_ref plus skipped_cases maxItems=0; validate_qualification now enforces exact required cases, no duplicates, empty skipped, manifest ref; new negative tests added",
+      "status": "VERIFIED_BY_FRESH_REVIEW_V3"
+    },
+    {
+      "id": "F-04",
+      "severity": "MEDIUM",
+      "issue": "ReleaseDecision allowed unknown gate ids despite blueprint",
+      "resolution": "Schema v1.2 enumerates the six candidate gate ids; evaluate_release rejects unknown gate and new negative test added",
+      "status": "VERIFIED_BY_FRESH_REVIEW_V3"
+    },
+    {
+      "id": "F-05",
+      "severity": "LOW",
+      "issue": "Blueprint said 14 chapters while README said 15 and actual is section 0-15",
+      "resolution": "Unified wording to section 0-15, sixteen chapters (section 4-8 are the five SUNF upper contract chapters) in blueprint and README",
+      "status": "VERIFIED_BY_FRESH_REVIEW_V3"
+    }
+  ],
+  "review_v3_ref": "assurance/fresh-review-v3.md",
+  "final_verdict": "ACCEPT_WITH_LIMITATIONS",
+  "verified_at": "2026-12-24"
+}

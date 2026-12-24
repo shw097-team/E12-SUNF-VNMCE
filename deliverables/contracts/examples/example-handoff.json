@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "kind": "HandoffEnvelope",
+  "handoff_id": "ho:demo:001",
+  "from_domain": "FDE",
+  "to_domain": "SUNF-VNMCE",
+  "work_order_ref": "wo:demo:001",
+  "subject_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+  "scope_ref": "scope:demo",
+  "scope_digest": "2222222222222222222222222222222222222222222222222222222222222222",
+  "contract_versions": [
+    {
+      "contract": "sunf-hmgf-contract-v1",
+      "version": "1.1.0-candidate"
+    }
+  ],
+  "mapped_types": [
+    "WorkOrder",
+    "EffectIntent"
+  ],
+  "inputs": [
+    "bundle:demo"
+  ],
+  "outputs": [
+    "candidate:demo"
+  ],
+  "evidence_refs": [
+    "evidence:demo"
+  ],
+  "open_crs": [],
+  "requested_authority": "RUNTIME_EFFECT",
+  "authority_granted": false,
+  "issued_at": "2026-12-24T00:00:00Z",
+  "expires_at": "2027-12-24T00:00:00Z"
+}

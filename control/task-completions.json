@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "kind": "TaskCompletionLedger",
+  "goal_id": "G-SUNF-VNMCE-V2-HMGF-BLUEPRINT-20261224",
+  "plan_id": "P-SUNF-VNMCE-V2-HMGF-BLUEPRINT-R1",
+  "completed_at": "2026-12-24T03:51:43.104456+00:00",
+  "tasks": [
+    {
+      "id": "S00",
+      "status": "DONE",
+      "evidence": [
+        "control/G0_GOAL_CARD.json",
+        "control/P1_EXECPLAN.json",
+        "assurance/toolchain/aes-doctor.json",
+        "assurance/toolchain/ckrs-version.json"
+      ]
+    },
+    {
+      "id": "S01",
+      "status": "DONE",
+      "evidence": [
+        "research/source-manifest.json",
+        "research/session-inventory.json",
+        "research/inheritance-ledger.json"
+      ]
+    },
+    {
+      "id": "S02A",
+      "status": "DONE",
+      "evidence": [
+        "research/lanes/sunf_upper/REPORT.md",
+        "research/lanes/sunf_upper/result.json"
+      ]
+    },
+    {
+      "id": "S02B",
+      "status": "DONE",
+      "evidence": [
+        "research/lanes/e12_engineering/REPORT.md",
+        "research/lanes/e12_engineering/result.json"
+      ]
+    },
+    {
+      "id": "S02C",
+      "status": "DONE",
+      "evidence": [
+        "research/lanes/lower_profiles/REPORT.md",
+        "research/lanes/lower_profiles/result.json"
+      ]
+    },
+    {
+      "id": "S02D",
+      "status": "DONE",
+      "evidence": [
+        "research/lanes/assurance_redteam/REPORT.md",
+        "research/lanes/assurance_redteam/result.json"
+      ]
+    },
+    {
+      "id": "S03",
+      "status": "DONE",
+      "evidence": [
+        "research/jit-state.json",
+        "research/report-audit.json",
+        "research/evidence-ledger.json",
+        "research/gap-closure-note.md"
+      ]
+    },
+    {
+      "id": "S04",
+      "status": "DONE",
+      "evidence": [
+        "deliverables/SUNF-VNMCE_V2.0-HMGF_工程整合藍圖.md",
+        "research/research-report.md"
+      ]
+    },
+    {
+      "id": "S05",
+      "status": "DONE",
+      "evidence": [
+        "deliverables/contracts/sunf-hmgf-contract-v1.schema.json",
+        "bundle/bundle.json",
+        "bundle/dag.tsv"
+      ]
+    },
+    {
+      "id": "S06",
+      "status": "DONE",
+      "evidence": [
+        "evidence/unit-tests.txt",
+        "assurance/sunf-verify.json",
+        "assurance/secret-scan.json"
+      ]
+    },
+    {
+      "id": "S07",
+      "status": "DONE",
+      "evidence": [
+        "assurance/fresh-review-v1.md",
+        "assurance/fresh-review-v2.md",
+        "assurance/fresh-review-v3.md",
+        "research/fresh-review-repair-ledger.json"
+      ]
+    },
+    {
+      "id": "S08",
+      "status": "DONE",
+      "evidence": [
+        "README.md",
+        "assurance/github/remote-readback.json"
+      ]
+    }
+  ],
+  "limits": [
+    "All local verification is TEST_ENV_ONLY. No formal qualification, Owner ACK, J5, production Runtime or release."
+  ]
+}

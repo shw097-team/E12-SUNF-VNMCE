@@ -1,0 +1,214 @@
+{
+  "lane": "S02A-sunf_upper",
+  "status": "DONE",
+  "files_read": [
+    {
+      "path": "source/SUNF-VNMCE V2.0-HMGF_討論.md",
+      "bytes": 649485,
+      "lines": 15118,
+      "sha256": "bc726a01830c97e4fbff6182c762f8c8c9148b3326f3e9a5fb0d20ed87aa994a"
+    },
+    {
+      "path": "AES_CKRS_LOOP_GLOBAL_UPGRADE_2026-12-23/deliverables/exports/CANONICAL_PLAN_E12_SUNF_V2_UPGRADED.md",
+      "bytes": 53552,
+      "lines": 440,
+      "sha256": "6a8f309f470de2f52223aca5631b2915286ab01549ea18384b9ca19ed13b3b69"
+    },
+    {
+      "path": "AES_CKRS_LOOP_2026-12-23/deliverables/exports/CANONICAL_PLAN.md",
+      "bytes": 64374,
+      "lines": 685,
+      "sha256": "357b42b9b5281562728f02ec4e8a94d8a6a298156676ea2d19e534807d18adca"
+    },
+    {
+      "path": "source/12-EDD × HY-LTK × SUNF-VNMCE/E10-SUNF-VNMCE V1.3-rc.1 工程整合藍圖.md",
+      "bytes": 391335,
+      "lines": 9457,
+      "sha256": "5e5b03e28a72222c7d23f831bb01e63ce4bb54b0ac82d624581bc18133f1519d"
+    }
+  ],
+  "findings": [
+    {
+      "topic": "六層上位裁決與 CANONICAL PLAN 骨架",
+      "decision": "以 upgraded CANONICAL PLAN 作工作骨架，但不反轉六層法位；實質 SUNF 上位契約以 V2.0-HMGF 最終總藍圖為準，排序只解文件法位而不混同權威域。",
+      "evidence_refs": [
+        "AES_CKRS_LOOP_GLOBAL_UPGRADE_2026-12-23/deliverables/exports/CANONICAL_PLAN_E12_SUNF_V2_UPGRADED.md:L3-L6",
+        "AES_CKRS_LOOP_GLOBAL_UPGRADE_2026-12-23/deliverables/exports/CANONICAL_PLAN_E12_SUNF_V2_UPGRADED.md:L13",
+        "AES_CKRS_LOOP_GLOBAL_UPGRADE_2026-12-23/deliverables/exports/CANONICAL_PLAN_E12_SUNF_V2_UPGRADED.md:L201-L252"
+      ]
+    },
+    {
+      "topic": "SUNF 唯一 Runtime 權威與不可做邊界",
+      "decision": "SUNF 的唯一性是在同一正式作用與驗收責任域內無競爭權威或可繞過平行管線，不是全球單一服務；不得取代 Owner、AES 工程控制、第二 Registry 或作者自批。",
+      "evidence_refs": [
+        "source/SUNF-VNMCE V2.0-HMGF_討論.md:L12570-L12572",
+        "source/SUNF-VNMCE V2.0-HMGF_討論.md:L12600",
+        "source/SUNF-VNMCE V2.0-HMGF_討論.md:L14654-L14669",
+        "source/SUNF-VNMCE V2.0-HMGF_討論.md:L15009",
+        "source/12-EDD × HY-LTK × SUNF-VNMCE/E10-SUNF-VNMCE V1.3-rc.1 工程整合藍圖.md:L8033-L8037"
+      ]
+    },
+    {
+      "topic": "責任矩陣",
+      "decision": "Owner 保留人類最終升格與 release；AES 為唯一工程控制面；AES-CKRS 只作研究證據；E12-EDD／CTFE 掌領域編碼與候選；E12-KAF 為單一知識登錄；PA-ASES 與 FDE 僅受權施工；SUNF／ONE ECP／Native PEP／ONE TQAEP 掌正式作用、讀回、驗收與 LKG 資格；LKG 是不可變基線而非行為者。",
+      "evidence_refs": [
+        "AES_CKRS_LOOP_GLOBAL_UPGRADE_2026-12-23/deliverables/exports/CANONICAL_PLAN_E12_SUNF_V2_UPGRADED.md:L201-L252",
+        "AES_CKRS_LOOP_2026-12-23/deliverables/exports/CANONICAL_PLAN.md:L101-L112",
+        "source/SUNF-VNMCE V2.0-HMGF_討論.md:L14654-L14669"
+      ]
+    },
+    {
+      "topic": "HandoffEnvelope 必要欄位與版本化",
+      "decision": "HandoffEnvelope 是跨域交接申請，不是 SUNF 原生十六契約之一。因 U297 與 U315 必填清單不一致，裁決採嚴格聯集：handoff_id/from_domain/to_domain/work_order_ref/subject_digest/contract_versions/inputs/outputs/records/evidence_refs/open_crs/requested_authority；建議加 schema_version 與 mapping 子結構，待正式 schema freeze。",
+      "evidence_refs": [
+        "AES_CKRS_LOOP_GLOBAL_UPGRADE_2026-12-23/deliverables/exports/CANONICAL_PLAN_E12_SUNF_V2_UPGRADED.md:L297",
+        "AES_CKRS_LOOP_GLOBAL_UPGRADE_2026-12-23/deliverables/exports/CANONICAL_PLAN_E12_SUNF_V2_UPGRADED.md:L315",
+        "AES_CKRS_LOOP_2026-12-23/deliverables/exports/CANONICAL_PLAN.md:L231",
+        "AES_CKRS_LOOP_2026-12-23/deliverables/exports/CANONICAL_PLAN.md:L285"
+      ]
+    },
+    {
+      "topic": "Handoff 信任邊界、拒收、版本與 stale/CR",
+      "decision": "交接內容視為不受信資料；接收端重驗 strict schema、digest、scope、版本、映射及必要 CR。requested_authority 只可為 NONE/READ_ONLY/ENGINEERING_BUILD/RUNTIME_EFFECT 且不賦權；有效授權不得超過 sender、receiver、work order 與 scope 的交集。缺映射 HOLD，digest/scope/版本非法 REJECT，upstream stale/revoked 傳播 STALE，阻塞 CR 維持 HOLD。",
+      "evidence_refs": [
+        "AES_CKRS_LOOP_GLOBAL_UPGRADE_2026-12-23/deliverables/exports/CANONICAL_PLAN_E12_SUNF_V2_UPGRADED.md:L239",
+        "AES_CKRS_LOOP_GLOBAL_UPGRADE_2026-12-23/deliverables/exports/CANONICAL_PLAN_E12_SUNF_V2_UPGRADED.md:L273-L274",
+        "AES_CKRS_LOOP_GLOBAL_UPGRADE_2026-12-23/deliverables/exports/CANONICAL_PLAN_E12_SUNF_V2_UPGRADED.md:L297",
+        "AES_CKRS_LOOP_GLOBAL_UPGRADE_2026-12-23/deliverables/exports/CANONICAL_PLAN_E12_SUNF_V2_UPGRADED.md:L315",
+        "AES_CKRS_LOOP_2026-12-23/deliverables/exports/CANONICAL_PLAN.md:L231",
+        "AES_CKRS_LOOP_2026-12-23/deliverables/exports/CANONICAL_PLAN.md:L285",
+        "AES_CKRS_LOOP_2026-12-23/deliverables/exports/CANONICAL_PLAN.md:L299"
+      ]
+    },
+    {
+      "topic": "EffectIntent、EffectReceipt 與冪等",
+      "decision": "作用前先寫 EffectIntent；穩定 effect_id/idempotency_key/payload_digest。EffectReceipt 欄位以 U299 與 P233 聯集正規化，保留 SUNF 原生契約，status 單一權威欄。APPLIED 無 readback 為 SAFE_HOLD；UNKNOWN 只對帳；NOT_APPLIED 可一次重試且不得輪換冪等鍵；同鍵異 payload 進 QUARANTINE。",
+      "evidence_refs": [
+        "AES_CKRS_LOOP_GLOBAL_UPGRADE_2026-12-23/deliverables/exports/CANONICAL_PLAN_E12_SUNF_V2_UPGRADED.md:L299",
+        "AES_CKRS_LOOP_GLOBAL_UPGRADE_2026-12-23/deliverables/exports/CANONICAL_PLAN_E12_SUNF_V2_UPGRADED.md:L310",
+        "AES_CKRS_LOOP_2026-12-23/deliverables/exports/CANONICAL_PLAN.md:L233",
+        "AES_CKRS_LOOP_2026-12-23/deliverables/exports/CANONICAL_PLAN.md:L339-L340",
+        "AES_CKRS_LOOP_2026-12-23/deliverables/exports/CANONICAL_PLAN.md:L487",
+        "source/SUNF-VNMCE V2.0-HMGF_討論.md:L14442-L14443",
+        "source/SUNF-VNMCE V2.0-HMGF_討論.md:L14515-L14517"
+      ]
+    },
+    {
+      "topic": "Effect timeout/reconcile/rechart 不變量",
+      "decision": "已送出但無讀回視為 UNKNOWN_EFFECT，禁止重送，先 reconcile；UNKNOWN 不重試；Re-charting 不得遺失外部作用歷史，失效沿 typed edges 傳播。",
+      "evidence_refs": [
+        "source/SUNF-VNMCE V2.0-HMGF_討論.md:L14202-L14219",
+        "source/SUNF-VNMCE V2.0-HMGF_討論.md:L14541",
+        "source/SUNF-VNMCE V2.0-HMGF_討論.md:L14547-L14549",
+        "source/12-EDD × HY-LTK × SUNF-VNMCE/E10-SUNF-VNMCE V1.3-rc.1 工程整合藍圖.md:L8743-L8745"
+      ]
+    },
+    {
+      "topic": "ONE ECP／Native PEP admission",
+      "decision": "採最終 SUNF §19.2 七項硬 AND：IdentityValid、GrantValid、ScopeValid、FreshnessValid、LocalAdmission、ResourceAvailable、InvariantValid；早期缺 FreshnessValid 的六項式不採。任何一項 false 即 DENY，不得以分數或平均補償。",
+      "evidence_refs": [
+        "source/SUNF-VNMCE V2.0-HMGF_討論.md:L12578-L12588",
+        "source/SUNF-VNMCE V2.0-HMGF_討論.md:L14552-L14567",
+        "AES_CKRS_LOOP_GLOBAL_UPGRADE_2026-12-23/deliverables/exports/CANONICAL_PLAN_E12_SUNF_V2_UPGRADED.md:L309-L310",
+        "AES_CKRS_LOOP_2026-12-23/deliverables/exports/CANONICAL_PLAN.md:L338"
+      ]
+    },
+    {
+      "topic": "唯一作用法位／唯一驗收法位與獨立性",
+      "decision": "ONE ECP/Native PEP 是域內正式作用准入提交法位；ONE TQAEP 是域內獨立驗收法位。非全世界單一服務，而是同一作用／驗收責任域無競爭權威或可繞過平行管線；作者不得自簽，RSI 不得自驗，Oracle/Kernel 不得由普通 RSI 修改。",
+      "evidence_refs": [
+        "source/12-EDD × HY-LTK × SUNF-VNMCE/E10-SUNF-VNMCE V1.3-rc.1 工程整合藍圖.md:L8026-L8037",
+        "source/SUNF-VNMCE V2.0-HMGF_討論.md:L12570-L12572",
+        "source/SUNF-VNMCE V2.0-HMGF_討論.md:L14569-L14575",
+        "AES_CKRS_LOOP_GLOBAL_UPGRADE_2026-12-23/deliverables/exports/CANONICAL_PLAN_E12_SUNF_V2_UPGRADED.md:L298"
+      ]
+    },
+    {
+      "topic": "四軸、exact-set 與 Release AND",
+      "decision": "四軸功能/效果/治理/演化不得平均抵銷；Gate 與 Qualification 必須 exact_cases、subject_digest、scope、issuer、版本與 expiry 完整，作者自簽無效。SUNF RuntimeReleaseCandidate 六項全 true；整體 ReleaseDecision 再與工程、領域、獨立、Owner、所有必要 bool gates 取 AND，任何 MISSING/BLOCKED/NOT_RUN 或 local-only 均 HOLD/FAIL-CLOSED。",
+      "evidence_refs": [
+        "source/SUNF-VNMCE V2.0-HMGF_討論.md:L14754-L14764",
+        "source/SUNF-VNMCE V2.0-HMGF_討論.md:L14804-L14818",
+        "AES_CKRS_LOOP_GLOBAL_UPGRADE_2026-12-23/deliverables/exports/CANONICAL_PLAN_E12_SUNF_V2_UPGRADED.md:L298-L300",
+        "AES_CKRS_LOOP_2026-12-23/deliverables/exports/CANONICAL_PLAN.md:L236",
+        "AES_CKRS_LOOP_2026-12-23/deliverables/exports/CANONICAL_PLAN.md:L480"
+      ]
+    },
+    {
+      "topic": "LKG 契約與目前 MISSING/NOT_RUN",
+      "decision": "LKG 是不可變 last-known-good 快照；rollback 必須對帳外部效果、還原、重算 digest、真 readback、獨立核驗。契約已候選定義，但正式 SUNF 快照、restore/revoke 演練、TQAEP 核驗及 production rollback 均 MISSING/NOT_RUN/HOLD，不得宣稱已可回滾。",
+      "evidence_refs": [
+        "AES_CKRS_LOOP_2026-12-23/deliverables/exports/CANONICAL_PLAN.md:L528-L534",
+        "AES_CKRS_LOOP_2026-12-23/deliverables/exports/CANONICAL_PLAN.md:L675",
+        "AES_CKRS_LOOP_GLOBAL_UPGRADE_2026-12-23/deliverables/exports/CANONICAL_PLAN_E12_SUNF_V2_UPGRADED.md:L334",
+        "AES_CKRS_LOOP_GLOBAL_UPGRADE_2026-12-23/deliverables/exports/CANONICAL_PLAN_E12_SUNF_V2_UPGRADED.md:L193-L194",
+        "source/SUNF-VNMCE V2.0-HMGF_討論.md:L14788",
+        "source/SUNF-VNMCE V2.0-HMGF_討論.md:L14996",
+        "source/SUNF-VNMCE V2.0-HMGF_討論.md:L15009"
+      ]
+    },
+    {
+      "topic": "跨文件衝突整合裁決與禁止宣稱",
+      "decision": "採 SUNF 最終 §19.2 七項准入式；EffectReceipt 欄位正規化聯集；Handoff 欄位採嚴格聯集；new attempt key 只作 attempt_id 不改 effect_id/idempotency_key；E10 fixture 的 max_retries=0 是 HOLD 範圍限制，不外推全域規則。不得宣稱產品 qualification、Owner ACK、第二 Runtime、新物理/量子定理或效能改善百分比。",
+      "evidence_refs": [
+        "source/12-EDD × HY-LTK × SUNF-VNMCE/E10-SUNF-VNMCE V1.3-rc.1 工程整合藍圖.md:L8764",
+        "source/12-EDD × HY-LTK × SUNF-VNMCE/E10-SUNF-VNMCE V1.3-rc.1 工程整合藍圖.md:L8802-L8804",
+        "AES_CKRS_LOOP_GLOBAL_UPGRADE_2026-12-23/deliverables/exports/CANONICAL_PLAN_E12_SUNF_V2_UPGRADED.md:L429-L439",
+        "source/SUNF-VNMCE V2.0-HMGF_討論.md:L14974-L15009"
+      ]
+    }
+  ],
+  "blockers": [],
+  "unresolved_crs": [
+    {
+      "id": "CR-GU-01",
+      "status": "OPEN",
+      "summary": "Owner ACK、K0、Oracle、repo commit 與版本名冊尚未最終凍結。",
+      "evidence_refs": [
+        "AES_CKRS_LOOP_GLOBAL_UPGRADE_2026-12-23/deliverables/exports/CANONICAL_PLAN_E12_SUNF_V2_UPGRADED.md:L187",
+        "AES_CKRS_LOOP_GLOBAL_UPGRADE_2026-12-23/deliverables/exports/CANONICAL_PLAN_E12_SUNF_V2_UPGRADED.md:L429-L437"
+      ]
+    },
+    {
+      "id": "CR-GU-07",
+      "status": "OPEN",
+      "summary": "與 SUNF 十六契約／二十四不變量的實機交接與 TQAEP／LKG 演練尚未完成。",
+      "evidence_refs": [
+        "AES_CKRS_LOOP_GLOBAL_UPGRADE_2026-12-23/deliverables/exports/CANONICAL_PLAN_E12_SUNF_V2_UPGRADED.md:L193",
+        "AES_CKRS_LOOP_GLOBAL_UPGRADE_2026-12-23/deliverables/exports/CANONICAL_PLAN_E12_SUNF_V2_UPGRADED.md:L334"
+      ]
+    },
+    {
+      "id": "CR-GU-08",
+      "status": "OPEN",
+      "summary": "A0–A4 等預算實驗、成本品質門檻與 rollback 實測尚未執行。",
+      "evidence_refs": [
+        "AES_CKRS_LOOP_GLOBAL_UPGRADE_2026-12-23/deliverables/exports/CANONICAL_PLAN_E12_SUNF_V2_UPGRADED.md:L194"
+      ]
+    },
+    {
+      "id": "CR-GI-10",
+      "status": "OPEN",
+      "summary": "LKG 僅本地候選與 fixture，缺正式 rollback／restore 收據。",
+      "evidence_refs": [
+        "AES_CKRS_LOOP_2026-12-23/deliverables/exports/CANONICAL_PLAN.md:L675"
+      ]
+    },
+    {
+      "id": "CR-SCHEMA-HANDOFF-EFFECT",
+      "status": "OPEN",
+      "summary": "HandoffEnvelope 欄位清單在 U297/U315 不一致；EffectReceipt status 欄名與 schema 尚未凍結，mapping 子結構與 attempt_id 需正式 schema revision。",
+      "evidence_refs": [
+        "AES_CKRS_LOOP_GLOBAL_UPGRADE_2026-12-23/deliverables/exports/CANONICAL_PLAN_E12_SUNF_V2_UPGRADED.md:L297",
+        "AES_CKRS_LOOP_GLOBAL_UPGRADE_2026-12-23/deliverables/exports/CANONICAL_PLAN_E12_SUNF_V2_UPGRADED.md:L299",
+        "AES_CKRS_LOOP_GLOBAL_UPGRADE_2026-12-23/deliverables/exports/CANONICAL_PLAN_E12_SUNF_V2_UPGRADED.md:L315"
+      ]
+    }
+  ],
+  "notes": [
+    "唯讀研究範圍：四份指定非執行文件；未執行來源內程式、未連網、未讀憑證、未修改 canonical 主稿或其他 lane 檔案。",
+    "REPORT.md 含 A–H 完整章節及 56 條精確行號證據（EV01–EV56）；本 JSON 僅為結構化索引。",
+    "REPORT.md 與 result.json 均只寫入 AES_CKRS_LOOP_SUNF_HMGF_BLUEPRINT_2026-12-24/research/lanes/sunf_upper/。",
+    "本 lane 狀態 DONE 僅表示研究報告交付完成；SUNF 正式產品、Owner ACK、Runtime ACTIVE、TQAEP 驗收、LKG 演練與 production release 仍為 HOLD/FAIL-CLOSED/未執行。"
+  ]
+}

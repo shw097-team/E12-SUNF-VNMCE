@@ -1,0 +1,259 @@
+{
+  "schema_version": 1,
+  "kind": "EvidenceLedger",
+  "created_at": "2026-12-24T03:31:19.456774+00:00",
+  "claim_ceiling": "CANDIDATE_SUPPORT_ONLY",
+  "note": "CKRS VERIFIED requires independent origins plus semantic alignment and triggered challenge; this run does not have two independent origins for project self-descriptions. Therefore no claim is labelled VERIFIED. Axes are kept separate.",
+  "claims": [
+    {
+      "id": "CL-BP-01",
+      "statement": "Owner remains final promotion authority; AES is engineering control plane; SUNF is sole Runtime responsibility domain; Crypto/other AI sources cannot replace Owner ACK.",
+      "source_locators": [
+        "source/SUNF-VNMCE V2.0-HMGF_討論.md:14654-14669",
+        "AES_CKRS_LOOP_GLOBAL_UPGRADE_2026-12-23/deliverables/exports/CANONICAL_PLAN_E12_SUNF_V2_UPGRADED.md:187-201"
+      ],
+      "axes": {
+        "provenance": {
+          "status": "LOCATOR_CHECKED",
+          "evidence": [
+            "source/SUNF-VNMCE V2.0-HMGF_討論.md:14654-14669",
+            "AES_CKRS_LOOP_GLOBAL_UPGRADE_2026-12-23/deliverables/exports/CANONICAL_PLAN_E12_SUNF_V2_UPGRADED.md:187-201"
+          ]
+        },
+        "independence": {
+          "status": "SAME_PROJECT_LINEAGE_NOT_INDEPENDENT"
+        },
+        "semantic_alignment": {
+          "status": "DIRECT_EXCERPT_CHECKED_FOR_KEY_CLAIMS",
+          "not_a_proof_of_entailment": true
+        },
+        "challenge": {
+          "status": "INTERNAL_REDTEAM_REVIEW",
+          "independent_external_challenge": "NOT_RUN"
+        }
+      },
+      "disposition": "SUPPORTED_CANDIDATE_NOT_VERIFIED",
+      "note": "internal cross-read plus red-team; same project lineage, not independent external validation"
+    },
+    {
+      "id": "CL-BP-02",
+      "statement": "HandoffEnvelope is a typed request and must not grant authority; mapped type/scope/digest/version/TTL blockers apply.",
+      "source_locators": [
+        "AES_CKRS_LOOP_GLOBAL_UPGRADE_2026-12-23/deliverables/exports/CANONICAL_PLAN_E12_SUNF_V2_UPGRADED.md:297-315",
+        "source/E12-CRE V2.0 x E12-KAF_討論.md:555-559"
+      ],
+      "axes": {
+        "provenance": {
+          "status": "LOCATOR_CHECKED",
+          "evidence": [
+            "AES_CKRS_LOOP_GLOBAL_UPGRADE_2026-12-23/deliverables/exports/CANONICAL_PLAN_E12_SUNF_V2_UPGRADED.md:297-315",
+            "source/E12-CRE V2.0 x E12-KAF_討論.md:555-559"
+          ]
+        },
+        "independence": {
+          "status": "SAME_PROJECT_LINEAGE_NOT_INDEPENDENT"
+        },
+        "semantic_alignment": {
+          "status": "DIRECT_EXCERPT_CHECKED_FOR_KEY_CLAIMS",
+          "not_a_proof_of_entailment": true
+        },
+        "challenge": {
+          "status": "INTERNAL_REDTEAM_REVIEW",
+          "independent_external_challenge": "NOT_RUN"
+        }
+      },
+      "disposition": "SUPPORTED_CANDIDATE_NOT_VERIFIED",
+      "note": "schema v1.1 false authority_granted and 56 local tests; not formal qualification"
+    },
+    {
+      "id": "CL-BP-03",
+      "statement": "Effect requires prior EffectIntent; APPLIED needs actual readback; UNKNOWN must not retry; NOT_APPLIED allows one bounded retry with unchanged idempotency key.",
+      "source_locators": [
+        "source/SUNF-VNMCE V2.0-HMGF_討論.md:14442-14517",
+        "AES_CKRS_LOOP_GLOBAL_UPGRADE_2026-12-23/deliverables/exports/CANONICAL_PLAN_E12_SUNF_V2_UPGRADED.md:299-310",
+        "source/12-EDD × HY-LTK × SUNF-VNMCE_全域工程整合藍圖.md:306-314"
+      ],
+      "axes": {
+        "provenance": {
+          "status": "LOCATOR_CHECKED",
+          "evidence": [
+            "source/SUNF-VNMCE V2.0-HMGF_討論.md:14442-14517",
+            "AES_CKRS_LOOP_GLOBAL_UPGRADE_2026-12-23/deliverables/exports/CANONICAL_PLAN_E12_SUNF_V2_UPGRADED.md:299-310",
+            "source/12-EDD × HY-LTK × SUNF-VNMCE_全域工程整合藍圖.md:306-314"
+          ]
+        },
+        "independence": {
+          "status": "SAME_PROJECT_LINEAGE_NOT_INDEPENDENT"
+        },
+        "semantic_alignment": {
+          "status": "DIRECT_EXCERPT_CHECKED_FOR_KEY_CLAIMS",
+          "not_a_proof_of_entailment": true
+        },
+        "challenge": {
+          "status": "INTERNAL_REDTEAM_REVIEW",
+          "independent_external_challenge": "NOT_RUN"
+        }
+      },
+      "disposition": "SUPPORTED_CANDIDATE_NOT_VERIFIED",
+      "note": "local gate tests only; no real Receiver/Provider or actual effect attempted"
+    },
+    {
+      "id": "CL-BP-04",
+      "statement": "ONE ECP/Native PEP admission is seven hard-AND predicates; no score can compensate a missing predicate.",
+      "source_locators": [
+        "source/SUNF-VNMCE V2.0-HMGF_討論.md:14552-14567"
+      ],
+      "axes": {
+        "provenance": {
+          "status": "LOCATOR_CHECKED",
+          "evidence": [
+            "source/SUNF-VNMCE V2.0-HMGF_討論.md:14552-14567"
+          ]
+        },
+        "independence": {
+          "status": "SAME_PROJECT_LINEAGE_NOT_INDEPENDENT"
+        },
+        "semantic_alignment": {
+          "status": "DIRECT_EXCERPT_CHECKED_FOR_KEY_CLAIMS",
+          "not_a_proof_of_entailment": true
+        },
+        "challenge": {
+          "status": "INTERNAL_REDTEAM_REVIEW",
+          "independent_external_challenge": "NOT_RUN"
+        }
+      },
+      "disposition": "SUPPORTED_CANDIDATE_NOT_VERIFIED",
+      "note": "quoted candidate SUNF specification; not deployed or independently certified"
+    },
+    {
+      "id": "CL-BP-05",
+      "statement": "ONE TQAEP acceptance requires independent principal, exact case set, non-expired signed receipt, and four-axis AND; local harness/AES engineering acceptance cannot replace it.",
+      "source_locators": [
+        "source/SUNF-VNMCE V2.0-HMGF_討論.md:14754-14763",
+        "AES_CKRS_LOOP_GLOBAL_UPGRADE_2026-12-23/deliverables/exports/CANONICAL_PLAN_E12_SUNF_V2_UPGRADED.md:297-315",
+        "source/E12-CRE V2.0 x E12-KAF_討論.md:1167-1181"
+      ],
+      "axes": {
+        "provenance": {
+          "status": "LOCATOR_CHECKED",
+          "evidence": [
+            "source/SUNF-VNMCE V2.0-HMGF_討論.md:14754-14763",
+            "AES_CKRS_LOOP_GLOBAL_UPGRADE_2026-12-23/deliverables/exports/CANONICAL_PLAN_E12_SUNF_V2_UPGRADED.md:297-315",
+            "source/E12-CRE V2.0 x E12-KAF_討論.md:1167-1181"
+          ]
+        },
+        "independence": {
+          "status": "SAME_PROJECT_LINEAGE_NOT_INDEPENDENT"
+        },
+        "semantic_alignment": {
+          "status": "DIRECT_EXCERPT_CHECKED_FOR_KEY_CLAIMS",
+          "not_a_proof_of_entailment": true
+        },
+        "challenge": {
+          "status": "INTERNAL_REDTEAM_REVIEW",
+          "independent_external_challenge": "NOT_RUN"
+        }
+      },
+      "disposition": "SUPPORTED_CANDIDATE_NOT_VERIFIED",
+      "note": "schema/gate unit tests; no signed TQAEP receipt exists"
+    },
+    {
+      "id": "CL-BP-06",
+      "statement": "LKG is an immutable accepted snapshot; RollbackAvailable requires restore drill, digest recomputation, readback, and effect-ledger/history preservation.",
+      "source_locators": [
+        "AES_CKRS_LOOP_GLOBAL_UPGRADE_2026-12-23/deliverables/exports/CANONICAL_PLAN_E12_SUNF_V2_UPGRADED.md:271-274",
+        "source/SUNF-VNMCE V2.0-HMGF_討論.md:14202-14219"
+      ],
+      "axes": {
+        "provenance": {
+          "status": "LOCATOR_CHECKED",
+          "evidence": [
+            "AES_CKRS_LOOP_GLOBAL_UPGRADE_2026-12-23/deliverables/exports/CANONICAL_PLAN_E12_SUNF_V2_UPGRADED.md:271-274",
+            "source/SUNF-VNMCE V2.0-HMGF_討論.md:14202-14219"
+          ]
+        },
+        "independence": {
+          "status": "SAME_PROJECT_LINEAGE_NOT_INDEPENDENT"
+        },
+        "semantic_alignment": {
+          "status": "DIRECT_EXCERPT_CHECKED_FOR_KEY_CLAIMS",
+          "not_a_proof_of_entailment": true
+        },
+        "challenge": {
+          "status": "INTERNAL_REDTEAM_REVIEW",
+          "independent_external_challenge": "NOT_RUN"
+        }
+      },
+      "disposition": "SUPPORTED_CANDIDATE_NOT_VERIFIED",
+      "note": "proposed contract only; production LKG and restore drill NOT_RUN"
+    },
+    {
+      "id": "CL-BP-07",
+      "statement": "HY-LTK rc.2 and HQMCF V7 are FAIL-CLOSED subordinate candidates; they cannot become Runtime, Kernel, QF09 or a second IR.",
+      "source_locators": [
+        "source/HY-LTK/HY-LTK_藍圖_2026-12-14_rc2.md:7-10",
+        "source/HY-LTK/HY-LTK_藍圖_2026-12-14_rc2.md:136",
+        "source/HY-LTK/HY-LTK_藍圖_2026-12-14_rc2.md:369-389",
+        "source/HQMCF-QFC V7.0-MCF_藍圖.md:6-13",
+        "source/HQMCF-QFC V7.0-MCF_藍圖.md:77",
+        "source/HQMCF-QFC V7.0-MCF_藍圖.md:1735"
+      ],
+      "axes": {
+        "provenance": {
+          "status": "LOCATOR_CHECKED",
+          "evidence": [
+            "source/HY-LTK/HY-LTK_藍圖_2026-12-14_rc2.md:7-10",
+            "source/HY-LTK/HY-LTK_藍圖_2026-12-14_rc2.md:136",
+            "source/HY-LTK/HY-LTK_藍圖_2026-12-14_rc2.md:369-389",
+            "source/HQMCF-QFC V7.0-MCF_藍圖.md:6-13",
+            "source/HQMCF-QFC V7.0-MCF_藍圖.md:77",
+            "source/HQMCF-QFC V7.0-MCF_藍圖.md:1735"
+          ]
+        },
+        "independence": {
+          "status": "SAME_PROJECT_LINEAGE_NOT_INDEPENDENT"
+        },
+        "semantic_alignment": {
+          "status": "DIRECT_EXCERPT_CHECKED_FOR_KEY_CLAIMS",
+          "not_a_proof_of_entailment": true
+        },
+        "challenge": {
+          "status": "INTERNAL_REDTEAM_REVIEW",
+          "independent_external_challenge": "NOT_RUN"
+        }
+      },
+      "disposition": "SUPPORTED_CANDIDATE_NOT_VERIFIED",
+      "note": "direct source read; no rerun of HY/HQMCF tests"
+    },
+    {
+      "id": "CL-BP-08",
+      "statement": "The blueprint is a research/engineering candidate only; formal product qualification, J5, host attestation, Owner ACK and production release remain HOLD/FAIL-CLOSED.",
+      "source_locators": [
+        "AES_CKRS_LOOP_GLOBAL_UPGRADE_2026-12-23/deliverables/exports/CANONICAL_PLAN_E12_SUNF_V2_UPGRADED.md:429-439",
+        "source/SUNF-VNMCE V2.0-HMGF_討論.md:14972-15015"
+      ],
+      "axes": {
+        "provenance": {
+          "status": "LOCATOR_CHECKED",
+          "evidence": [
+            "AES_CKRS_LOOP_GLOBAL_UPGRADE_2026-12-23/deliverables/exports/CANONICAL_PLAN_E12_SUNF_V2_UPGRADED.md:429-439",
+            "source/SUNF-VNMCE V2.0-HMGF_討論.md:14972-15015"
+          ]
+        },
+        "independence": {
+          "status": "SAME_PROJECT_LINEAGE_NOT_INDEPENDENT"
+        },
+        "semantic_alignment": {
+          "status": "DIRECT_EXCERPT_CHECKED_FOR_KEY_CLAIMS",
+          "not_a_proof_of_entailment": true
+        },
+        "challenge": {
+          "status": "INTERNAL_REDTEAM_REVIEW",
+          "independent_external_challenge": "NOT_RUN"
+        }
+      },
+      "disposition": "LIMITATION_ESTABLISHED",
+      "note": "strongest verifiable conclusion from this run"
+    }
+  ]
+}

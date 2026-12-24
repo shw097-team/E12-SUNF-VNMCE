@@ -1,0 +1,398 @@
+{
+  "schema_version": 1,
+  "kind": "ResearchBrief",
+  "created_at": "2026-12-24T03:15:03.560042+00:00",
+  "question": "以 CANONICAL PLAN 為主契約骨架，整合 SUNF-VNMCE V2.0-HMGF_討論與 E12-CRE V2.0 x E12-KAF_討論及全部上位來源，收斂 SUNF handoff、effect/readback、ONE ECP/Native PEP、ONE TQAEP、LKG 與責任邊界，形成完整可用且可審計的 SUNF-VNMCE V2.0-HMGF 工程整合藍圖。",
+  "language": "zh-Hant",
+  "scope": {
+    "scope_id": "E12-SUNF-VNMCE-SUNF-HMGF-BLUEPRINT-20261224",
+    "status": "RESOLVED",
+    "authorized_roots": [
+      "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace",
+      "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\source",
+      "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\AES_CKRS_LOOP_GLOBAL_UPGRADE_2026-12-23",
+      "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\AES_CKRS_LOOP_2026-12-23",
+      "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\AES_CKRS_LOOP_E12_FOLDER_2026-12-23",
+      "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\AES_CKRS_LOOP_HQMCF_2026-12-23",
+      "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\AES_CKRS_LOOP_SUNF_HMGF_BLUEPRINT_2026-12-24"
+    ],
+    "authorized_sources": [
+      "source 六份上位核心文件",
+      "全域升級 CANONICAL PLAN 及支持章節",
+      "三個前 RUN 的研究方案與收據",
+      "本次 Run 產物"
+    ],
+    "budget": {
+      "wall": 4500,
+      "token": 250000,
+      "cost": 0,
+      "retry": 2,
+      "subagent": 5,
+      "experiment": 5
+    },
+    "privacy": "Public repo 僅含非敏感研究、契約、程式、收據；憑證、私有原典全文、未授權 bytes、大量外部資料不推送。",
+    "execution_limits": {
+      "max_parallel_lanes": 5,
+      "retries_per_root_cause": 2,
+      "rounds_per_root_cause": 3
+    }
+  },
+  "status": "READY_FOR_RESEARCH",
+  "time_window": {
+    "status": "UNSPECIFIED",
+    "kind": null,
+    "start": null,
+    "end": null,
+    "source_text": null
+  },
+  "research_mode": "adaptive",
+  "default_mode": "adaptive",
+  "deliverable_manifest": {
+    "research_mode": "adaptive",
+    "canonical_report": "research-report.md",
+    "required_files": [
+      "research-report.md"
+    ],
+    "required_sections": [
+      "summary",
+      "findings",
+      "evidence",
+      "limitations"
+    ],
+    "evidence_ledger": false,
+    "source_manifest": false,
+    "coverage_matrix": false,
+    "reverse_audit": false,
+    "native_subagents": "when_needed",
+    "lazy_artifacts": [
+      "evidence-ledger.md",
+      "coverage-matrix.csv",
+      "source-manifest.json",
+      "reverse-audit.md",
+      "intent-quotes.md"
+    ],
+    "artifact_policy": "materialize_only_when_requested_or_gap_requires",
+    "cost_policy": "outcome-driven: reserve >=60% core reading/synthesis/report; lazy artifacts; triggered verification"
+  },
+  "outcome_contract": {
+    "schema_version": 1,
+    "kind": "OutcomeContract",
+    "objective": "以 CANONICAL PLAN 為主契約骨架，整合 SUNF-VNMCE V2.0-HMGF_討論與 E12-CRE V2.0 x E12-KAF_討論及全部上位來源，收斂 SUNF handoff、effect/readback、ONE ECP/Native PEP、ONE TQAEP、LKG 與責任邊界，形成完整可用且可審計的 SUNF-VNMCE V2.0-HMGF 工程整合藍圖。",
+    "language": "zh-Hant",
+    "research_mode": "adaptive",
+    "requested_dimensions": [
+      "findings",
+      "evidence",
+      "limitations"
+    ],
+    "minimum_depth": "multi_lane",
+    "evidence_policy": {
+      "citations": "exact_readable_locator_and_excerpt",
+      "min_independent_origins_for_verified": 2,
+      "semantic_alignment_required_for_material_verified": true,
+      "semantic_alignment_if_absent": "NOT_PERFORMED",
+      "challenge_policy": "trigger_only",
+      "preserve_contrary_evidence": true,
+      "missing_source_is_not_zero_results": true
+    },
+    "budget_profile": {
+      "reference_baseline": "native",
+      "soft_multipliers": {
+        "wall": 1.5,
+        "total_tokens": 2.0
+      },
+      "hard_stop_policy": "stop_or_degrade_before_overrun; never invent telemetry",
+      "token_allocation_targets": {
+        "core_reading_reasoning_report": 0.6,
+        "evidence_and_citations": 0.15,
+        "triggered_verification": 0.1,
+        "orchestration_and_artifacts_max": 0.1
+      },
+      "enforcement": "ADVISORY_UNLESS_HOST_BUDGET_LEDGER_ENFORCED"
+    },
+    "canonical_report": "research-report.md",
+    "required_sections": [
+      "summary",
+      "findings",
+      "evidence",
+      "limitations"
+    ],
+    "lazy_artifacts": [
+      "evidence-ledger.md",
+      "coverage-matrix.csv",
+      "source-manifest.json",
+      "reverse-audit.md",
+      "intent-quotes.md"
+    ],
+    "artifact_policy": "materialize_only_when_requested_or_gap_requires",
+    "coverage_obligations": {
+      "requested_dimensions": [
+        "findings",
+        "evidence",
+        "limitations"
+      ],
+      "source_inventory_required": true,
+      "later_or_contrary_sources_required": true,
+      "minimum_depth": "multi_lane",
+      "audit_thresholds": {
+        "min_locators": 12,
+        "min_distinct_source_files": 3,
+        "min_source_coverage_ratio": 0.25,
+        "strict_coverage_recommended": true,
+        "min_source_coverage_note": "ratio of referenced filenames to authorized source inventory; advisory heuristic, not proof of reading"
+      }
+    },
+    "dynamic_dag": {
+      "controller": "ckrs jit-init / jit-advance / jit-status",
+      "executable": true,
+      "static_bundle_is_dag": false,
+      "nodes": [
+        {
+          "id": "O0",
+          "purpose": "corpus map and prompt obligations",
+          "trigger": "always"
+        },
+        {
+          "id": "O1",
+          "purpose": "parallel targeted retrieval",
+          "trigger": "always"
+        },
+        {
+          "id": "O2",
+          "purpose": "coverage outline across requested dimensions",
+          "trigger": "always"
+        },
+        {
+          "id": "O3",
+          "purpose": "deep read and cross-document synthesis",
+          "trigger": "always"
+        },
+        {
+          "id": "O4",
+          "purpose": "coverage gap check",
+          "trigger": "always"
+        },
+        {
+          "id": "O1b",
+          "purpose": "JIT targeted re-read on coverage gap",
+          "trigger": "gap_detected",
+          "optional": true
+        },
+        {
+          "id": "O3b",
+          "purpose": "JIT gap synthesis then O4 recheck",
+          "trigger": "gap_detected",
+          "optional": true
+        },
+        {
+          "id": "O5",
+          "purpose": "material-claim provenance and evidence axes",
+          "trigger": "when_material_claims"
+        },
+        {
+          "id": "O6",
+          "purpose": "triggered challenge or independent check",
+          "trigger": "contrary_or_high_risk_or_decision_flip",
+          "optional": true
+        },
+        {
+          "id": "O7",
+          "purpose": "single canonical report finalization",
+          "trigger": "always"
+        },
+        {
+          "id": "O8",
+          "purpose": "coverage, citations, manifest, budget and consistency check",
+          "trigger": "always"
+        }
+      ]
+    },
+    "completion_criteria": [
+      "canonical report covers every requested dimension or records an explicit gap",
+      "run report-audit and resolve missing dimensions / coverage gaps before finalization",
+      "material findings bind to readable original locators and exact excerpts",
+      "material claims keep provenance, independence, semantic alignment and challenge distinct",
+      "coverage records HIT/NO_MATCH/unavailable/skipped honestly",
+      "limits, alternatives and contrary evidence are preserved",
+      "single canonical report is self-sufficient; lazy artifacts are materialized only when required",
+      "challenge runs only on trigger; semantic alignment is never claimed when NOT_PERFORMED"
+    ]
+  },
+  "dag_profile": {
+    "controller": "ckrs jit-init / jit-advance / jit-status",
+    "executable": true,
+    "static_bundle_is_dag": false,
+    "nodes": [
+      {
+        "id": "O0",
+        "purpose": "corpus map and prompt obligations",
+        "trigger": "always"
+      },
+      {
+        "id": "O1",
+        "purpose": "parallel targeted retrieval",
+        "trigger": "always"
+      },
+      {
+        "id": "O2",
+        "purpose": "coverage outline across requested dimensions",
+        "trigger": "always"
+      },
+      {
+        "id": "O3",
+        "purpose": "deep read and cross-document synthesis",
+        "trigger": "always"
+      },
+      {
+        "id": "O4",
+        "purpose": "coverage gap check",
+        "trigger": "always"
+      },
+      {
+        "id": "O1b",
+        "purpose": "JIT targeted re-read on coverage gap",
+        "trigger": "gap_detected",
+        "optional": true
+      },
+      {
+        "id": "O3b",
+        "purpose": "JIT gap synthesis then O4 recheck",
+        "trigger": "gap_detected",
+        "optional": true
+      },
+      {
+        "id": "O5",
+        "purpose": "material-claim provenance and evidence axes",
+        "trigger": "when_material_claims"
+      },
+      {
+        "id": "O6",
+        "purpose": "triggered challenge or independent check",
+        "trigger": "contrary_or_high_risk_or_decision_flip",
+        "optional": true
+      },
+      {
+        "id": "O7",
+        "purpose": "single canonical report finalization",
+        "trigger": "always"
+      },
+      {
+        "id": "O8",
+        "purpose": "coverage, citations, manifest, budget and consistency check",
+        "trigger": "always"
+      }
+    ]
+  },
+  "budget": {
+    "categories": {
+      "wall": {
+        "limit": 4500,
+        "used": null,
+        "unit": "seconds",
+        "state": "PROJECTED_NOT_ENFORCED"
+      },
+      "token": {
+        "limit": 250000,
+        "used": null,
+        "unit": "tokens",
+        "state": "PROJECTED_NOT_ENFORCED"
+      },
+      "cost": {
+        "limit": 0,
+        "used": null,
+        "unit": "usd",
+        "state": "PROJECTED_NOT_ENFORCED"
+      },
+      "retry": {
+        "limit": 2,
+        "used": null,
+        "unit": "count",
+        "state": "PROJECTED_NOT_ENFORCED"
+      },
+      "subagent": {
+        "limit": 5,
+        "used": null,
+        "unit": "count",
+        "state": "PROJECTED_NOT_ENFORCED"
+      },
+      "experiment": {
+        "limit": 5,
+        "used": null,
+        "unit": "count",
+        "state": "PROJECTED_NOT_ENFORCED"
+      }
+    },
+    "enforcement": "ADVISORY",
+    "is_enforced": false,
+    "projection_only": true,
+    "paid_effects_allowed": false
+  },
+  "budget_projection": {
+    "categories": {
+      "wall": {
+        "limit": 4500,
+        "used": null,
+        "unit": "seconds",
+        "state": "PROJECTED_NOT_ENFORCED"
+      },
+      "token": {
+        "limit": 250000,
+        "used": null,
+        "unit": "tokens",
+        "state": "PROJECTED_NOT_ENFORCED"
+      },
+      "cost": {
+        "limit": 0,
+        "used": null,
+        "unit": "usd",
+        "state": "PROJECTED_NOT_ENFORCED"
+      },
+      "retry": {
+        "limit": 2,
+        "used": null,
+        "unit": "count",
+        "state": "PROJECTED_NOT_ENFORCED"
+      },
+      "subagent": {
+        "limit": 5,
+        "used": null,
+        "unit": "count",
+        "state": "PROJECTED_NOT_ENFORCED"
+      },
+      "experiment": {
+        "limit": 5,
+        "used": null,
+        "unit": "count",
+        "state": "PROJECTED_NOT_ENFORCED"
+      }
+    },
+    "is_advisory": true,
+    "is_enforced": false
+  },
+  "budget_enforcement": "ADVISORY",
+  "budget_is_enforced": false,
+  "depth": "multi_lane",
+  "complexity_markers": [],
+  "subquestions": [
+    "以 CANONICAL PLAN 為主契約骨架",
+    "整合 SUNF-VNMCE V2.0-HMGF_討論與 E12-CRE V2.0 x E12-KAF_討論及全部上位來源",
+    "收斂 SUNF handoff、effect/readback、ONE ECP/Native PEP、ONE TQAEP、LKG 與責任邊界",
+    "形成完整可用且可審計的 SUNF-VNMCE V2.0-HMGF 工程整合藍圖"
+  ],
+  "output": [
+    "report",
+    "evidence",
+    "counterevidence",
+    "limitations"
+  ],
+  "completion_criteria": [
+    "canonical report covers every requested dimension or records an explicit gap",
+    "run report-audit and resolve missing dimensions / coverage gaps before finalization",
+    "material findings bind to readable original locators and exact excerpts",
+    "material claims keep provenance, independence, semantic alignment and challenge distinct",
+    "coverage records HIT/NO_MATCH/unavailable/skipped honestly",
+    "limits, alternatives and contrary evidence are preserved",
+    "single canonical report is self-sufficient; lazy artifacts are materialized only when required",
+    "challenge runs only on trigger; semantic alignment is never claimed when NOT_PERFORMED"
+  ]
+}
