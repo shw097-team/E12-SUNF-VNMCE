@@ -1,6 +1,6 @@
 # E12 & SUNF-VNMCE — SUNF-VNMCE V2.0-HMGF 工程整合藍圖 v3
 
-**公開 repo 名稱**：`E12-SUNF-VNMCE-V3`（GitHub repo 名稱不接受 `&` 與空白，故將指定名稱「E12 & SUNF-VNMCE」合法化並以 `-V3` 與前版 `E12-SUNF-VNMCE` 區隔；owner：`shw097-team`）  
+**公開 repo**：<https://github.com/shw097-team/E12-SUNF-VNMCE-V3>（GitHub repo 名稱不接受 `&` 與空白，故將指定名稱「E12 & SUNF-VNMCE」合法化為 `E12-SUNF-VNMCE-V3`，並與前版 `E12-SUNF-VNMCE` 區隔；owner：`shw097-team`）  
 **Goal**：`G-SUNF-HMGF-BLUEPRINT-V3-20261224`｜**Mission**：`sunf-hmgf-blueprint-v3-20261224`｜**Plan**：`P-SUNF-HMGF-BLUEPRINT-V3-R1`  
 **日期**：2026-12-24（Asia/Taipei）  
 **狀態**：研究整合 `COMPLETE（LIMITED）`；架構選型 `RECOMMENDED`；工程方案 `CANDIDATE`；正式產品 `HOLD`；正式發布 `FAIL-CLOSED`；本機收據 `TEST_ENV_ONLY`；`host_authenticity_verified=false`；Owner ACK `MISSING`；formal qualification `false`。
