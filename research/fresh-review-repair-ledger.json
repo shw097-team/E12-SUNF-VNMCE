@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "kind": "FreshReviewRepairLedger",
+  "review_ref": "assurance/fresh-review-v1.md",
+  "review_verdict": "REJECT",
+  "repair_round": "v3-repair-1",
+  "claim_scope": "TEST_ENV_ONLY",
+  "blocking_findings": [
+    {
+      "id": "B-01",
+      "title": "JIT/verify state misreported as triggered, complete and PASS",
+      "status": "RESOLVED",
+      "resolution": "Closed CKRS dynamic JIT honestly through jit-advance: O6 DONE with triggered=true citing fresh-review-v1; O7/O8 DONE; jit-status is COMPLETE with required_missing=[]. Re-ran harness/sunf_verify.py: ok=true. Blueprint JIT narrative corrected from stale v2 wording to actual v3 O4 gap -> O1b/O3b -> O6 fresh-review challenge -> O7/O8.",
+      "evidence": [
+        "research/jit-state.json",
+        "evidence/jit-O6.json",
+        "evidence/jit-O7.json",
+        "evidence/jit-O8.json",
+        "evidence/jit-final-status.json",
+        "assurance/sunf-verify.json"
+      ]
+    },
+    {
+      "id": "B-02",
+      "title": "AAT-01..10 claimed validated although behavioral AAT-07/08 were not run",
+      "status": "RESOLVED",
+      "resolution": "Blueprint now states AAT-01..10 are definitions/static checks only; all numbered behavioral AAT cases are NOT_RUN and AAT-07/08 have no implementation. CR-BP-12, section 12.4, research report limitation 8, bundle PACK04 and WP wording corrected. Verification text now says AAT definition-presence + heading static checks, not AAT behavioral pass.",
+      "evidence": [
+        "deliverables/SUNF-VNMCE_V2.0-HMGF_工程整合藍圖.md",
+        "deliverables/sections_v3/12_3_antianchoring.md",
+        "research/research-report.md",
+        "bundle/bundle.json"
+      ]
+    },
+    {
+      "id": "B-03",
+      "title": "Claimed fresh-review, delivery-manifest and repo/readback artifacts absent",
+      "status": "IN_PROGRESS",
+      "resolution": "Fresh-review v1 and README now exist; JIT/verify and secret scan exist. Public repo creation, delivery manifest, remote readback and task-completions remain to be completed before final closeout.",
+      "evidence": [
+        "README.md",
+        "assurance/fresh-review-v1.md",
+        "control/TASKS.md"
+      ]
+    }
+  ],
+  "non_blocking_findings": [
+    {
+      "id": "N-01",
+      "status": "RESOLVED",
+      "resolution": "sunf_gate JSON const/enum equality is JSON-type-strict (boolean is not equal to 0/1); added negative tests; test count now 103."
+    },
+    {
+      "id": "N-02",
+      "status": "RESOLVED",
+      "resolution": "validate_handoff rejects unknown fields with HANDOFF_UNKNOWN_FIELD:<key>; added negative test."
+    },
+    {
+      "id": "N-03",
+      "status": "RESOLVED",
+      "resolution": "AuthorityBinding schema_version const and example updated from 1 to 3; verifier checks all 13 definitions carry schema_version const 3; added test."
+    },
+    {
+      "id": "N-04",
+      "status": "MITIGATED",
+      "resolution": "Immutable lane snapshots preserved; POST_READ_DRIFT.md notes added under aes_equivalence and upper_contracts; canonical blueprint/report/evidence ledger use current v1_audit.py:988-1083 and current SHA."
+    },
+    {
+      "id": "N-05",
+      "status": "RESOLVED",
+      "resolution": "Local absolute workspace paths normalized to @WORKSPACE@ / @AES_WORKSPACE@ tokens; verifier resolves tokens locally; path-normalization ledger and fresh-review normalization receipt saved."
+    },
+    {
+      "id": "N-06",
+      "status": "MITIGATED",
+      "resolution": "Initial brief retained without retroactive mutation; research/brief-scope-resolution.json records resolved scope binding and explains NEEDS_SCOPE origin."
+    },
+    {
+      "id": "N-07",
+      "status": "RETAINED_LIMITATION",
+      "resolution": "Report audit is structural/coverage only and explicitly not semantic proof; no stronger claim made."
+    }
+  ],
+  "limitations": [
+    "Fresh-context review is process separation, not cryptographic signature, host attestation, J5, formal qualification or Owner ACK.",
+    "All local checks remain TEST_ENV_ONLY."
+  ]
+}

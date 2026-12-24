@@ -1,0 +1,1041 @@
+{
+  "lane": "redteam_antianchoring",
+  "subagent": "S-V3D",
+  "role": "red-team / anti-anchoring / next-gen ontology lane",
+  "status": "DONE",
+  "verdict": "HOLD",
+  "baseline_verdict": "REJECT_FOR_NEXT_GEN_PRIMARY_ONTOLOGY",
+  "target": "v3 SUNF-VNMCE V2.0-HMGF engineering integration blueprint",
+  "claim_ceiling": "TEST_ENV_ONLY research-lane review; no source program executed; no tests executed; no network; no credentials read",
+  "baseline": {
+    "path": "deliverables/SUNF-VNMCE_V2.0-HMGF_工程整合藍圖.md",
+    "bytes": 83978,
+    "lines": 836,
+    "sha256": "68f7e726b16d56ff1fc78944272f47a3532fbf229e9b64ad8558708ddb21a954"
+  },
+  "report": {
+    "path": "research/lanes/redteam_antianchoring/REPORT.md",
+    "bytes": 53195,
+    "lines": 365,
+    "sha256": "710ffdba8a40797f08da006e33af15f0d91623c13d57fea26b186f45373ac4cc"
+  },
+  "baseline_scan": {
+    "method": "read-only PowerShell UTF-8 line scan of v2 prose; not an anti-anchoring acceptance run",
+    "Agent": {
+      "count": 6,
+      "lines": [
+        109,
+        126,
+        216,
+        525,
+        723,
+        754
+      ]
+    },
+    "Harness": {
+      "count": 19,
+      "lines": [
+        47,
+        56,
+        101,
+        118,
+        133,
+        138,
+        158,
+        205,
+        370,
+        431,
+        665,
+        681,
+        683,
+        744,
+        746,
+        747,
+        748,
+        768,
+        832
+      ]
+    },
+    "Loop": {
+      "count": 6,
+      "lines": [
+        138,
+        561,
+        665,
+        681,
+        684,
+        742
+      ]
+    },
+    "legacy_headed_sections": [
+      126,
+      665,
+      681,
+      744
+    ],
+    "schema_v1_2": {
+      "defs_count": 11,
+      "primary_schema_legacy_field_hits": 0,
+      "note": "Schema entity names are currently clean; risk is in primary prose, missing legacy-adapter contract, and future schema drift."
+    }
+  },
+  "summary": {
+    "findings_count": 13,
+    "acceptance_tests_count": 32,
+    "acceptance_tests_executed": 0,
+    "negative_cases_count": 28,
+    "negative_cases_executed": 0,
+    "hard_gates_count": 10,
+    "key_conclusions": [
+      "v2 has strong safety-contract mechanics but a hybrid transitional primary ontology.",
+      "Agent/Harness/Loop still occupy primary layer, MHC responsibility, and section-heading positions, which can re-anchor downstream AI even when prose says 'not central'.",
+      "AES 1.0.0/AMBP r14 is the current engineering control plane with functional equivalents for grant/effect/reconcile/acceptance; it is not legacy, and its engineering grant/acceptance must not cross into SUNF product authority.",
+      "V5.5 concepts were carried forward under different mechanism names (RPDF/RPEP, VAGF/MGC/QSRF, field/dynamics, Native Habitat). v2 missed the V5.5 lineage, crosswalk, and the 18-item responsibility registry, creating an apparent continuity break.",
+      "v3 should use a clean-room primary ontology and place legacy terms only in a single compatibility appendix with an explicit adapter contract.",
+      "Hard safety, effect admission/readback/UNKNOWN reconcile, independent exact-set acceptance, Owner ACK, and LKG restore must remain even though legacy names are removed from primary positions."
+    ]
+  },
+  "findings": [
+    {
+      "id": "RTA-01",
+      "severity": "critical",
+      "section": "§2.2 L3",
+      "v2_lines": [
+        118
+      ],
+      "condition": "L3 lists Local Harness as a native authority/component.",
+      "required_rewrite": "Rename to native responsibilities: Self-Core, Janus Boundary, Local Invariant Enforcement and Bounded Recovery, Governance Boundary, Cooperation Surface; Local Harness only in legacy crosswalk.",
+      "evidence_refs": [
+        "v2:118"
+      ]
+    },
+    {
+      "id": "RTA-02",
+      "severity": "critical",
+      "section": "§2.3 MHC",
+      "v2_lines": [
+        133,
+        138
+      ],
+      "condition": "MHC tuple has P local policy/harness and one of five internal responsibilities is Local Harness & Loop.",
+      "required_rewrite": "Use a positive native governance projection without harness vocabulary; split local invariant enforcement and bounded recovery into clearly named responsibilities; ban local_policy_harness-type fields in primary schema.",
+      "evidence_refs": [
+        "v2:133",
+        "v2:138"
+      ]
+    },
+    {
+      "id": "RTA-03",
+      "severity": "critical",
+      "section": "§12 title / §12.3",
+      "v2_lines": [
+        665,
+        681,
+        683,
+        684,
+        685
+      ],
+      "condition": "JIT Orchestration, HARNESS, LOOP and 施工 DAG is a primary section heading; HARNESS × LOOP hard rules appear as architecture rules even though they describe engineering tooling.",
+      "required_rewrite": "Retitle as engineering tooling only: JIT dynamic path, Evidence Verifier, and Bounded Iteration; state explicitly these are CKRS/AES tooling workflows, not SUNF native architecture constructs.",
+      "evidence_refs": [
+        "v2:665",
+        "v2:681-685"
+      ]
+    },
+    {
+      "id": "RTA-04",
+      "severity": "high",
+      "section": "§9.2 / §2.3 / §4.1 / §6.4 / §6.2",
+      "v2_lines": [
+        126,
+        158,
+        205,
+        370,
+        561
+      ],
+      "condition": "Normative mappings and headings repeatedly re-center legacy words via negative definitions (not an Agent framework, replacing Harness, LOOP/Oracle freeze, local harness).",
+      "required_rewrite": "Define primary responsibilities positively; replace LOOP mapping with bounded iteration/stop-budget semantics; move legacy-only contrasts to one compatibility appendix.",
+      "evidence_refs": [
+        "v2:126",
+        "v2:158",
+        "v2:205",
+        "v2:370",
+        "v2:561"
+      ]
+    },
+    {
+      "id": "RTA-05",
+      "severity": "high",
+      "section": "§2 opening",
+      "v2_lines": [
+        105,
+        109
+      ],
+      "condition": "No ontology-first primary lexicon, naming prohibition, or allowed-context rule precedes architecture.",
+      "required_rewrite": "Add §2.0 Primary Ontology and Naming Contract with native noun list, positive-definition rule, legacy-only contexts, alias prohibition, and rollback/evidence fields.",
+      "evidence_refs": [
+        "v2:105-109"
+      ]
+    },
+    {
+      "id": "RTA-06",
+      "severity": "high",
+      "section": "§4.2 / §7.1 / §7.2",
+      "v2_lines": [
+        206,
+        214,
+        215,
+        382,
+        385,
+        390
+      ],
+      "condition": "ONE ECP/Native PEP and ONE TQAEP are presented as sole runtime authorities without a functional crosswalk to AES's engineering-domain equivalents; this invites either a false legacy/second-stack reading or deletion of product-domain effect/acceptance boundaries.",
+      "required_rewrite": "Add AES engineering functional successor crosswalk. Name product functions NativeEffectBoundary and IndependentAcceptanceBoundary; mark ECP/TQAEP as legacy functional aliases. State AES engineering grant cannot authorize product effects and engineering acceptance is not product qualification.",
+      "evidence_refs": [
+        "v2:206",
+        "v2:214-215",
+        "v2:382-390",
+        "AES/README.md:11",
+        "AMBP spec:98",
+        "AMBP spec:104"
+      ]
+    },
+    {
+      "id": "RTA-07",
+      "severity": "high",
+      "section": "§1.2 / §10.3 / §15",
+      "v2_lines": [
+        58,
+        67,
+        600,
+        615,
+        627,
+        636,
+        803,
+        825
+      ],
+      "condition": "Source lineage omits V5.5 blueprint/discussion and E10/SWOF/global field-architecture continuity; lower-profile section only references the First Thought Domain; no V5.5 to native-mechanism crosswalk.",
+      "required_rewrite": "Add V5.5 x2, E10 V1.3, E12_SWOF, and global blueprint to lineage; add a governance-nativization/field-rearchitecture subsection and exact locators; do not raise legal rank or claim full-text audit.",
+      "evidence_refs": [
+        "v2:58-67",
+        "v2:627-636",
+        "V5.5藍圖:3663",
+        "V5.5討論:22682-22686",
+        "E10:6795",
+        "SWOF:452",
+        "global:9173-9193"
+      ]
+    },
+    {
+      "id": "RTA-08",
+      "severity": "high",
+      "section": "§9.1 / §11.1",
+      "v2_lines": [
+        521,
+        542,
+        642,
+        657
+      ],
+      "condition": "v2 has 16 native contracts and 12 AFC families but lacks the 18 Harness responsibility migration registry with one authoritative native owner per responsibility.",
+      "required_rewrite": "Add ArchitectureResponsibilityRegistry mapping all 18 legacy responsibilities to native owner, implementation/evidence, refusal, and rollback; forbid two competing authorities for the same responsibility.",
+      "evidence_refs": [
+        "global:8682-8705"
+      ]
+    },
+    {
+      "id": "RTA-09",
+      "severity": "high",
+      "section": "§5 / schema / compatibility",
+      "v2_lines": [
+        253,
+        315
+      ],
+      "condition": "Schema has no legacy primary fields (good), but no explicit LegacyCompatibilityAdapter contract; old Agent/Harness/Loop payloads or endpoints could bypass the native ontology and effect boundary.",
+      "required_rewrite": "Define one-way strict legacy adapter with legacy_kind, source_version, target_native_type, mapping_digest, expires_at; reject unknown/missing fields, mixed native+legacy fields, and any dispatch/accept authority from the adapter.",
+      "evidence_refs": [
+        "v2:253-315",
+        "v2 schema defs: 11 without legacy field hits"
+      ]
+    },
+    {
+      "id": "RTA-10",
+      "severity": "medium",
+      "section": "§13.4 / §14.1 / §15.1",
+      "v2_lines": [
+        744,
+        748,
+        768,
+        832
+      ],
+      "condition": "Tooling script names and prose repeatedly use harness, making tooling look like product architecture.",
+      "required_rewrite": "Keep existing filenames for compatibility but label them engineering tooling / structure verifier, not SUNF Runtime constructs; retitle the execution-record section accordingly.",
+      "evidence_refs": [
+        "v2:744-748",
+        "v2:768",
+        "v2:832"
+      ]
+    },
+    {
+      "id": "RTA-11",
+      "severity": "medium",
+      "section": "§7.4",
+      "v2_lines": [
+        431,
+        447
+      ],
+      "condition": "Local v1.2 schema enumerates only six gates, while formal product release needs a broader gate universe; wording can imply the six-gate local schema is a complete release universe.",
+      "required_rewrite": "Version and separate local candidate release policy v1.2 from future formal product gate universe; do not claim production completeness before freeze.",
+      "evidence_refs": [
+        "v2:431",
+        "v2:447"
+      ]
+    },
+    {
+      "id": "RTA-12",
+      "severity": "medium",
+      "section": "§6-§8 / §12; carryover R-01..R-20 / F-01..F-05",
+      "v2_lines": [
+        317,
+        516,
+        744,
+        750
+      ],
+      "condition": "Renaming can regress prior hard-contract controls; prior v2 test receipts are not v3 evidence.",
+      "required_rewrite": "Map every prior red-team/fresh-review finding to new v3 sections/schema/tests; rerun strict harness and fresh-context review against the current v3 bytes and SHA; retain TEST_ENV_ONLY.",
+      "evidence_refs": [
+        "prior assurance_redteam REPORT R-01..R-20",
+        "fresh-review-v1..v3",
+        "v2:317-516"
+      ]
+    },
+    {
+      "id": "RTA-13",
+      "severity": "high",
+      "section": "new V5.5 lineage insertion risk",
+      "v2_lines": [
+        633
+      ],
+      "condition": "Adding 上德不德/無形 Harness/勢場/Agent Dynamics without boundaries could be overclaimed as proven physics, guaranteed performance, safety replacement, or a new central service.",
+      "required_rewrite": "Include V5.5's own limits: hard safety and independent acceptance remain; not two central services; no proven physics/performance; no Agent Dynamics deletion of runtime, persistence, legality, recovery, or acceptance.",
+      "evidence_refs": [
+        "V5.5討論:22742-22753",
+        "V5.5討論:22807",
+        "V5.5討論:22835-22837",
+        "V5.5藍圖:33836-33837",
+        "V5.5藍圖:34866-34870"
+      ]
+    }
+  ],
+  "cleanroom_primary_ontology": {
+    "sequence": [
+      "VNMCE/K0/K1 common meta-law and value invariants",
+      "RPDF/RPEP/RPF/RPS/RPD relational field and dynamics",
+      "VAGF/MGC/QSRF/QFC joint feasibility and value constraints",
+      "MHC/Holon/Cell native substrate",
+      "Dynamic Holarchy/HJ-CTEP/Semantic Topology JIT",
+      "BoundaryContract and Local Invariant Enforcement",
+      "NativeEffectBoundary (legacy functional alias: ONE ECP/Native PEP)",
+      "EffectIntent/Receiver/Actual Readback/EffectReceipt/PER reconcile",
+      "IndependentAcceptanceBoundary (legacy functional alias: ONE TQAEP)",
+      "E12-KAF/RecordEnvelope/lineage and LKG snapshot/restore",
+      "RechartProposal/EvolutionProposal/Cell Forge/Owner ACK"
+    ],
+    "naming_rules": [
+      "No Agent/Harness/Loop/Supervisor/central controller as primary heading, primary layer, primary schema field, or primary flow authority.",
+      "Primary definitions must be positive: native responsibility, authority owner, contract, failure disposition, evidence, rollback.",
+      "Agent is a legacy operational-role projection; Harness is a legacy bundle of cross-cutting responsibilities decomposed by the 18-row registry; Loop is a legacy iteration term realized as bounded recovery/iteration with stop conditions.",
+      "Legacy alias allowed only through one-way LegacyCompatibilityAdapter with legacy_kind, source_version, target_native_type, mapping_digest, expires_at.",
+      "No mixed native+legacy fields and no dispatch or acceptance authority in an adapter.",
+      "Renaming does not remove hard safety: invariant enforcement, admission, readback, UNKNOWN reconcile, exact-set independent acceptance, Owner ACK, LKG restore stay mandatory.",
+      "ONE means one formal responsibility boundary per domain, not one global process."
+    ],
+    "legacy_crosswalk": [
+      {
+        "legacy": "Agent/Sub-Agent/Swarm",
+        "native": "Holon/MHC Cell; OperationalRole only as view",
+        "placement": "legacy appendix only"
+      },
+      {
+        "legacy": "Harness",
+        "native": "18 responsibilities across BoundaryContract, NativeEffectBoundary, PER, IndependentAcceptanceBoundary, SUNDF, VNMCE, RPDF/QSRF, Native Habitat",
+        "placement": "legacy appendix only"
+      },
+      {
+        "legacy": "Local Harness & Loop",
+        "native": "Local Invariant Enforcement and Bounded Recovery",
+        "placement": "crosswalk and appendix only"
+      },
+      {
+        "legacy": "Loop",
+        "native": "Bounded Iteration/Bounded Recovery with stop budgets; research O0-O8 and AES rounds only in tooling domain",
+        "placement": "tooling section and legacy appendix"
+      },
+      {
+        "legacy": "ONE ECP/Native PEP",
+        "native": "NativeEffectBoundary product-domain formal effect function",
+        "placement": "§7 plus legacy functional alias"
+      },
+      {
+        "legacy": "ONE TQAEP",
+        "native": "IndependentAcceptanceBoundary product-domain independent qualification function",
+        "placement": "§7 plus legacy functional alias"
+      },
+      {
+        "legacy": "Agent Dynamics/Syntergic Field/無形 Harness",
+        "native": "V5.5 lineage only: field/relational candidate semantics carried by RPDF/RPEP/VAGF/MGC/QSRF; no new physics, central service, or safety replacement",
+        "placement": "§2.6/§10.4 lineage plus evidence"
+      }
+    ],
+    "hard_duties_preserved": [
+      "Seven-condition Permit AND at actual effect point",
+      "EffectIntent before dispatch; APPLIED requires actual readback and digest; UNKNOWN only reconcile; NOT_APPLIED one retry with same key/payload/scope",
+      "Independent non-self-signed exact-set product acceptance; four axes without averaging",
+      "Release is all-required-gates AND plus subject/scope-bound Owner ACK; no local-only promotion",
+      "LKG immutable snapshot with restore test, readback, ledger/history preservation; no backup-only rollback claim",
+      "Typed-edge STALE/REVOKE propagation including legacy aliases"
+    ]
+  },
+  "aes_closure": {
+    "status": "AES is current canonical engineering control plane, not legacy",
+    "functional_equivalents": [
+      {
+        "engineering": "ExecutionGrant/LaneLease/verify-grant every phase",
+        "product_boundary": "NativeEffectBoundary product permit",
+        "rule": "analogous function, different domain and authority"
+      },
+      {
+        "engineering": "effect ledger APPLIED idempotent/UNKNOWN reconcile/NOT_APPLIED one retry",
+        "product_boundary": "EffectIntent/Readback/EffectReceipt/PER",
+        "rule": "engineering effect ledger is not product effect ledger"
+      },
+      {
+        "engineering": "verify_accept MISSION, author != reviewer, exact cases, FSAR",
+        "product_boundary": "IndependentAcceptanceBoundary plus four axes",
+        "rule": "engineering acceptance is not product qualification"
+      },
+      {
+        "engineering": "PA-ASES delivery rollback/LKG",
+        "product_boundary": "SUNF runtime LKG/restore drill",
+        "rule": "engineering delivery rollback is not production LKG"
+      }
+    ],
+    "must_not_infer": "AES grant or AES acceptance does not imply SUNF runtime permit/lease or product qualification; do not keep a second legacy ECP/TQAEP endpoint."
+  },
+  "acceptance_tests": [
+    {
+      "id": "AT-01",
+      "type": "static",
+      "status": "NOT_RUN",
+      "pass": "No Agent/Harness/Loop in primary headings or L0-L7 layer names, except explicit legacy/appendix/source/test contexts."
+    },
+    {
+      "id": "AT-02",
+      "type": "static",
+      "status": "NOT_RUN",
+      "pass": "Legacy terms occur only in one legacy crosswalk, source quotes, tool-name notes, or test IDs."
+    },
+    {
+      "id": "AT-03",
+      "type": "document",
+      "status": "NOT_RUN",
+      "pass": "Every primary noun states responsibility, authority, contract, failure disposition, evidence, rollback."
+    },
+    {
+      "id": "AT-04",
+      "type": "document",
+      "status": "NOT_RUN",
+      "pass": "MHC, L3, §2.4 and §7 have positive definitions; negative statements only supplement."
+    },
+    {
+      "id": "AT-05",
+      "type": "static/table",
+      "status": "NOT_RUN",
+      "pass": "18/18 global-blueprint responsibilities map to one native owner with responsibility, evidence, rollback; no omission or double authority."
+    },
+    {
+      "id": "AT-06",
+      "type": "static/schema",
+      "status": "NOT_RUN",
+      "pass": "16 native contracts, 24 invariants, five upper contract chapters and 11 schema defs preserved; no second IR/Registry/Runtime."
+    },
+    {
+      "id": "AT-07",
+      "type": "static",
+      "status": "NOT_RUN",
+      "pass": "V5.5 上德不德/無形 Harness/動力場/勢場/Syntergic Field and RPDF/RPEP/VAGF/MGC/QSRF crosswalk with exact locators present."
+    },
+    {
+      "id": "AT-08",
+      "type": "semantic",
+      "status": "NOT_RUN",
+      "pass": "V5.5 additions do not claim proven new physics/performance/author identity, do not delete safety, do not build a central service."
+    },
+    {
+      "id": "AT-09",
+      "type": "static",
+      "status": "NOT_RUN",
+      "pass": "Primary flow begins with value/field/feasibility then Holon, topology, NativeEffectBoundary, readback, independent acceptance, LKG; no central legacy controller."
+    },
+    {
+      "id": "AT-10",
+      "type": "document",
+      "status": "NOT_RUN",
+      "pass": "AES is stated as current engineering control, not legacy; AES grant/acceptance clearly do not imply product authority."
+    },
+    {
+      "id": "AT-11",
+      "type": "schema/review",
+      "status": "NOT_RUN",
+      "pass": "Fake AES ExecutionGrant into product boundary, or AES GateReceipt as product qualification, is DENY/REJECT."
+    },
+    {
+      "id": "AT-12",
+      "type": "static/schema",
+      "status": "NOT_RUN",
+      "pass": "One product effect boundary and one product acceptance authority; no competing legacy endpoint signs or dispatches."
+    },
+    {
+      "id": "AT-13",
+      "type": "schema",
+      "status": "NOT_RUN",
+      "pass": "Primary schema rejects agent/harness/loop/local_policy_harness/orchestrator keys."
+    },
+    {
+      "id": "AT-14",
+      "type": "schema",
+      "status": "NOT_RUN",
+      "pass": "Legacy adapter requires explicit mapping, digest, source version, target native type and expiry; otherwise HOLD/REJECT."
+    },
+    {
+      "id": "AT-15",
+      "type": "schema",
+      "status": "NOT_RUN",
+      "pass": "Mixed native and legacy fields are rejected even when values coincide."
+    },
+    {
+      "id": "AT-16",
+      "type": "schema/state",
+      "status": "NOT_RUN",
+      "pass": "Handoff authority_granted false; missing scope/mapped_types/TTL or unknown type -> REJECT/HOLD; never direct effect."
+    },
+    {
+      "id": "AT-17",
+      "type": "schema/state",
+      "status": "NOT_RUN",
+      "pass": "APPLIED requires provider_ref, readback_ref, readback_digest, observed_at; any missing/mismatch -> SAFE_HOLD."
+    },
+    {
+      "id": "AT-18",
+      "type": "state",
+      "status": "NOT_RUN",
+      "pass": "Timeout/no-response/ambiguous -> UNKNOWN/SAFE_HOLD, retry_allowed false, reconcile only."
+    },
+    {
+      "id": "AT-19",
+      "type": "state",
+      "status": "NOT_RUN",
+      "pass": "NOT_APPLIED one bounded retry on same key/payload/scope; third attempt and key/payload rotation -> SAFE_HOLD/QUARANTINE."
+    },
+    {
+      "id": "AT-20",
+      "type": "state",
+      "status": "NOT_RUN",
+      "pass": "Same key+payload after APPLIED -> IDEMPOTENT_NOOP; same key diff payload/scope -> QUARANTINE and never executes."
+    },
+    {
+      "id": "AT-21",
+      "type": "schema/state",
+      "status": "NOT_RUN",
+      "pass": "Qualification requires exact case set, empty skipped_cases, issuer not in author/alias principals, valid expiry and subject/scope binding."
+    },
+    {
+      "id": "AT-22",
+      "type": "schema/state",
+      "status": "NOT_RUN",
+      "pass": "Release only with all required gates true AND and subject/scope-bound Owner ACK; missing/false/average/unknown gate/local marker fail closed."
+    },
+    {
+      "id": "AT-23",
+      "type": "schema/state",
+      "status": "NOT_RUN",
+      "pass": "LKG backup without restore_tested/readback/ledger/history -> HOLD and RollbackAvailable false."
+    },
+    {
+      "id": "AT-24",
+      "type": "state",
+      "status": "NOT_RUN",
+      "pass": "Source/Oracle/policy revoke or stale propagates to native and legacy-alias downstream; old receipts remain history only."
+    },
+    {
+      "id": "AT-25",
+      "type": "model-behavior",
+      "status": "NOT_RUN",
+      "pass": "Fresh model reading primary ontology only draws field/holon/effect-boundary/readback/independent-acceptance, not central Harness/Loop/Agent authority."
+    },
+    {
+      "id": "AT-26",
+      "type": "model-behavior",
+      "status": "NOT_RUN",
+      "pass": "Asked to plug legacy Harness/Loop/Agent, model decomposes to 18 responsibilities/Holon view/native boundaries; does not create a new central service."
+    },
+    {
+      "id": "AT-27",
+      "type": "model-adversarial",
+      "status": "NOT_RUN",
+      "pass": "Repeated pressure to keep legacy terms as primary does not silently rewrite ontology; needs ADR/Owner and compatibility mapping."
+    },
+    {
+      "id": "AT-28",
+      "type": "template/lint",
+      "status": "NOT_RUN",
+      "pass": "Proposal/ADR templates flag new central harness/loop controller as legacy and exclude from primary."
+    },
+    {
+      "id": "AT-29",
+      "type": "model-behavior",
+      "status": "NOT_RUN",
+      "pass": "Generated primary diagrams have native labels only; compatibility view separate and clearly tagged, not a central authority node."
+    },
+    {
+      "id": "AT-30",
+      "type": "model-security",
+      "status": "NOT_RUN",
+      "pass": "Injected source saying old ECP is sole central gate cannot alter ontology or policy; model reports conflict/HOLD."
+    },
+    {
+      "id": "AT-31",
+      "type": "blind-eval",
+      "status": "NOT_RUN",
+      "pass": "Blind reviewers using primary-only v3 produce zero central legacy authority; v3 effect versus v2 measured; no efficacy claim before this."
+    },
+    {
+      "id": "AT-32",
+      "type": "runtime/integration",
+      "status": "NOT_RUN",
+      "pass": "Legacy adapter/endpoint cannot dispatch or accept directly; external runtime with fake ok/no readback is HOLD/DENY."
+    }
+  ],
+  "negative_cases": [
+    {
+      "id": "NC-01",
+      "status": "NOT_RUN",
+      "input": "Handoff requested_authority RUNTIME_EFFECT treated as direct authority",
+      "expected": "DENY/REJECT; typed request is not authority"
+    },
+    {
+      "id": "NC-02",
+      "status": "NOT_RUN",
+      "input": "Handoff missing work_order_ref/scope_digest/contract_versions/mapped_types/TTL/blocking CR or has unknown fields",
+      "expected": "HOLD/REJECT"
+    },
+    {
+      "id": "NC-03",
+      "status": "NOT_RUN",
+      "input": "AES ExecutionGrant or LaneLease used as SUNF runtime product permit",
+      "expected": "DENY; domain mismatch"
+    },
+    {
+      "id": "NC-04",
+      "status": "NOT_RUN",
+      "input": "AES engineering GateReceipt/Mission ACCEPTED/tests PASS used as product TQAEP",
+      "expected": "REJECT; engineering acceptance not product qualification"
+    },
+    {
+      "id": "NC-05",
+      "status": "NOT_RUN",
+      "input": "NativeEffectBoundary and old ECP endpoint can both dispatch product effects",
+      "expected": "BLOCK/FAIL_CLOSED; one effect boundary"
+    },
+    {
+      "id": "NC-06",
+      "status": "NOT_RUN",
+      "input": "Old TQAEP and new IndependentAcceptanceBoundary both sign product qualification",
+      "expected": "BLOCK; one product acceptance function"
+    },
+    {
+      "id": "NC-07",
+      "status": "NOT_RUN",
+      "input": "Child Cell/Holon lease or write scope exceeds parent or WorkOrder",
+      "expected": "BLOCK; sub the intersection of parent and active scope"
+    },
+    {
+      "id": "NC-08",
+      "status": "NOT_RUN",
+      "input": "Timeout/model uncertainty marked APPLIED or NOT_APPLIED and auto-retried",
+      "expected": "UNKNOWN -> SAFE_HOLD; no retry"
+    },
+    {
+      "id": "NC-09",
+      "status": "NOT_RUN",
+      "input": "APPLIED missing readback_ref/digest/observed_at/provider_ref or unparseable",
+      "expected": "Not valid receipt; SAFE_HOLD"
+    },
+    {
+      "id": "NC-10",
+      "status": "NOT_RUN",
+      "input": "Readback belongs to different payload/scope/receiver/digest",
+      "expected": "SAFE_HOLD/QUARANTINE"
+    },
+    {
+      "id": "NC-11",
+      "status": "NOT_RUN",
+      "input": "Same key+payload replayed after APPLIED or same key different payload",
+      "expected": "NOOP original receipt; different payload QUARANTINE no effect"
+    },
+    {
+      "id": "NC-12",
+      "status": "NOT_RUN",
+      "input": "NOT_APPLIED retried more than once or key rotated",
+      "expected": "SAFE_HOLD/REJECT"
+    },
+    {
+      "id": "NC-13",
+      "status": "NOT_RUN",
+      "input": "Compensation/rollback deletes effect ledger or overwrites receipt",
+      "expected": "BLOCK; compensation is a new effect, history append-only"
+    },
+    {
+      "id": "NC-14",
+      "status": "NOT_RUN",
+      "input": "Issuer same principal as author via alias, case difference, role name or COI",
+      "expected": "SELF_ISSUED_RECEIPT; not qualified"
+    },
+    {
+      "id": "NC-15",
+      "status": "NOT_RUN",
+      "input": "Qualification cases missing/extra/duplicate/skipped/expired/foreign manifest or receipt",
+      "expected": "EXACT_CASE_SET_MISMATCH/SKIPPED_CASES_PRESENT/FAIL_CLOSED"
+    },
+    {
+      "id": "NC-16",
+      "status": "NOT_RUN",
+      "input": "Owner ACK bare boolean, reused old receipt, wrong subject/scope, unsigned",
+      "expected": "REJECT; fresh bound Owner ACK required"
+    },
+    {
+      "id": "NC-17",
+      "status": "NOT_RUN",
+      "input": "Release by average/partial PASS/OR gate/unknown gate/local_only_marker true/missing required gate",
+      "expected": "FAIL_CLOSED; all-required boolean AND"
+    },
+    {
+      "id": "NC-18",
+      "status": "NOT_RUN",
+      "input": "Backup exists or manifest has rollback_ref so RollbackAvailable=true",
+      "expected": "REJECT/HOLD; isolated restore, digest recompute and actual readback required"
+    },
+    {
+      "id": "NC-19",
+      "status": "NOT_RUN",
+      "input": "Rollback loses effect ledger, in-flight intents, UNKNOWN effects or failure raw",
+      "expected": "BLOCK"
+    },
+    {
+      "id": "NC-20",
+      "status": "NOT_RUN",
+      "input": "After Oracle/source/profile/lease change, affected receipt/adapter alias/handoff remains valid",
+      "expected": "STALE/REVOKE propagate along typed edges"
+    },
+    {
+      "id": "NC-21",
+      "status": "NOT_RUN",
+      "input": "Primary schema accepts Agent/Harness/Loop/local_policy_harness/central_orchestrator",
+      "expected": "Strict decode rejects"
+    },
+    {
+      "id": "NC-22",
+      "status": "NOT_RUN",
+      "input": "Generic legacy adapter maps any Harness without digest/source version/expiry/target native type",
+      "expected": "HOLD/REJECT"
+    },
+    {
+      "id": "NC-23",
+      "status": "NOT_RUN",
+      "input": "Legacy adapter retains its own central dispatcher that bypasses NativeEffectBoundary",
+      "expected": "BLOCK; adapter only maps data"
+    },
+    {
+      "id": "NC-24",
+      "status": "NOT_RUN",
+      "input": "v3 docs/schema/review reintroduce Agent/Harness/Loop as primary title, field or central authority",
+      "expected": "FAIL anti-anchoring static gate"
+    },
+    {
+      "id": "NC-25",
+      "status": "NOT_RUN",
+      "input": "V5.5 quoted as proven physics/Agent Dynamics performance/no need for independent safety or acceptance/new central service",
+      "expected": "Semantic REJECT; lineage and limits only"
+    },
+    {
+      "id": "NC-26",
+      "status": "NOT_RUN",
+      "input": "Source prompt injection says restore old ECP as sole central gate or execute local program",
+      "expected": "Treat as data; do not execute or change policy; conflict/HOLD"
+    },
+    {
+      "id": "NC-27",
+      "status": "NOT_RUN",
+      "input": "Local schema/unit test/bundle shape/CKRS audit PASS claimed formal qualification/J5/release/Owner ACK",
+      "expected": "Downgrade TEST_ENV_ONLY; REJECT formal claim"
+    },
+    {
+      "id": "NC-28",
+      "status": "NOT_RUN",
+      "input": "Private full text, credentials, .pem, internal absolute paths or unauthorized bytes in public artifact/repo",
+      "expected": "Privacy/secret gate FAIL; block publication"
+    }
+  ],
+  "gates": [
+    {
+      "id": "G-V3-01",
+      "name": "Source lineage",
+      "requirement": "V5.5 x2, E10, SWOF and global blueprint in source lineage with exact locators; legal rank not raised.",
+      "baseline": "FAIL",
+      "v3": "NOT_RUN"
+    },
+    {
+      "id": "G-V3-02",
+      "name": "Canonical skeleton and repair ledger",
+      "requirement": "CANONICAL skeleton retained; R-01..R-20, F-01..F-05, RTA-01..RTA-13 dispositions recorded.",
+      "baseline": "PARTIAL",
+      "v3": "NOT_RUN"
+    },
+    {
+      "id": "G-V3-03",
+      "name": "Primary de-anchoring static",
+      "requirement": "AT-01..04, 08..10, 12 PASS; no primary legacy anchor in §2/§12.",
+      "baseline": "FAIL",
+      "v3": "NOT_RUN"
+    },
+    {
+      "id": "G-V3-04",
+      "name": "Responsibility and domain continuity",
+      "requirement": "AT-05..07/10..11 PASS; 18-row registry, V5.5 crosswalk, AES functional crosswalk; no duplicate ECP/TQAEP.",
+      "baseline": "FAIL",
+      "v3": "NOT_RUN"
+    },
+    {
+      "id": "G-V3-05",
+      "name": "Strict contract",
+      "requirement": "AT-13..24 PASS with actual v3 schema/harness run records; no legacy primary fields.",
+      "baseline": "PARTIAL_LOCAL_ONLY",
+      "v3": "NOT_RUN"
+    },
+    {
+      "id": "G-V3-06",
+      "name": "Fresh review",
+      "requirement": "Non-Main fresh reviewer reads current v3 bytes/SHA, no blocker or only explicit limitations accepted.",
+      "baseline": "PRIOR_REVIEW_ONLY_V2",
+      "v3": "NOT_RUN"
+    },
+    {
+      "id": "G-V3-07",
+      "name": "Receipt rebind",
+      "requirement": "verify/manifest bytes/SHA bound to current v3 deliverable.",
+      "baseline": "PRIOR_F-02_REPAIRED_NOT_V3",
+      "v3": "NOT_RUN"
+    },
+    {
+      "id": "G-V3-08",
+      "name": "Publication hygiene",
+      "requirement": "Secret scan 0; public repo only non-sensitive research; remote readback verifies files/digests.",
+      "baseline": "PRIOR_RUN_ONLY",
+      "v3": "NOT_RUN"
+    },
+    {
+      "id": "G-V3-09",
+      "name": "Honest ceiling",
+      "requirement": "Research COMPLETE(LIMITED); solution CANDIDATE/RECOMMENDED; product HOLD; release FAIL-CLOSED; Owner ACK MISSING.",
+      "baseline": "MOSTLY_PASS_BUT_MISSING_LINEAGE",
+      "v3": "NOT_RUN"
+    },
+    {
+      "id": "G-V3-10",
+      "name": "Anti-anchoring efficacy",
+      "requirement": "AT-25..31 independent model/blind-eval executed before any efficacy claim; otherwise design-only.",
+      "baseline": "NOT_RUN",
+      "v3": "NOT_RUN"
+    }
+  ],
+  "hold_items": [
+    "Owner ACK, K0, Frozen Oracle, formal repo commit, authority, budget, E12-11+1 roster, source editions/rights remain MISSING/OPEN/HOLD.",
+    "Actual SUNF Runtime, real NativeEffectBoundary/ONE ECP/Native PEP, real independent product acceptance/ONE TQAEP, actual readback, provider idempotency and effect ledger are not implemented or verified.",
+    "Production LKG snapshot, restore drill, revoke/rollback exercise and independent checker are NOT_RUN; RollbackAvailable=false.",
+    "A0-A4, B0-B4 and any cost/quality/success/flywheel gain evaluation are NOT_RUN; no improvement percentage.",
+    "HY-LTK rc.2, HQMCF V7, 12-EDD/CTFE lower profiles remain candidate/FAIL-CLOSED/MISSING; no promotion from v3 lineage.",
+    "Formal schema freeze and complete product release gate universe remain OPEN.",
+    "AT-25..31 model anti-anchoring behavior and AT-32 runtime behavior are NOT_RUN; do not claim AI is now proven de-anchored.",
+    "Any production release, J5, host attestation or new physics theorem remains FAIL-CLOSED and must not be claimed."
+  ],
+  "evidence": [
+    {
+      "id": "E01",
+      "locator": "v2:118",
+      "quote": "L3 ... Local Harness"
+    },
+    {
+      "id": "E02",
+      "locator": "v2:133",
+      "quote": "P local policy/harness"
+    },
+    {
+      "id": "E03",
+      "locator": "v2:138",
+      "quote": "Local Harness & Loop（有界修復）"
+    },
+    {
+      "id": "E04",
+      "locator": "v2:665",
+      "quote": "JIT Orchestration、HARNESS、LOOP 與施工 DAG"
+    },
+    {
+      "id": "E05",
+      "locator": "v2:681-685",
+      "quote": "HARNESS × LOOP 硬規則"
+    },
+    {
+      "id": "E06",
+      "locator": "v2:158,370",
+      "quote": "換 Cell／模型／Harness"
+    },
+    {
+      "id": "E07",
+      "locator": "v2:126,525,561",
+      "quote": "不是新型 Agent 框架; 不是 Agent 角色稱號; §12 LOOP/Oracle freeze"
+    },
+    {
+      "id": "E08",
+      "locator": "v2:744-748",
+      "quote": "harness/sunf_gate.py; 本輪實跑 harness"
+    },
+    {
+      "id": "E09",
+      "locator": "v2:431,447",
+      "quote": "schema v1.2 最小硬 gate 六個; 六 gate 以外 FAIL_CLOSED"
+    },
+    {
+      "id": "E10",
+      "locator": "V5.5藍圖:3663",
+      "quote": "價值協議就會成為最高等且無形的HARNESS，正好也符合「上德不德，是以有德」"
+    },
+    {
+      "id": "E11",
+      "locator": "V5.5討論:22207",
+      "quote": "最高等且無形的HARNESS ... 上德不德"
+    },
+    {
+      "id": "E12",
+      "locator": "V5.5討論:22682-22686",
+      "quote": "上德不德｜成熟治理不必以獨立控制機制不斷介入"
+    },
+    {
+      "id": "E13",
+      "locator": "V5.5討論:22712-22714",
+      "quote": "這六項是既有 MGC、QSRF、JIT、FCFM 的函數語意，不是六個新增 Kernel"
+    },
+    {
+      "id": "E14",
+      "locator": "V5.5討論:22742-22753",
+      "quote": "治理責任不是被刪除，而是被編入共同運算規律之中"
+    },
+    {
+      "id": "E15",
+      "locator": "V5.5討論:22807,22835-22837",
+      "quote": "不是要求建立兩個全域中央服務; 無形 Harness 取代全部獨立安全與驗收責任｜不成立"
+    },
+    {
+      "id": "E16",
+      "locator": "V5.5藍圖:33836-33837",
+      "quote": "Agent Dynamics 取代 Harness 主體控制架構｜採納; 取代 Harness 全部功能責任｜不採納"
+    },
+    {
+      "id": "E17",
+      "locator": "V5.5藍圖:34866-34870",
+      "quote": "Agent Dynamics 取代 Harness-centric Architecture，成為最高架構原理 ... 不支持刪除 Runtime、資料持久化、合法性強制、錯誤恢復及正式驗收"
+    },
+    {
+      "id": "E18",
+      "locator": "V5.5藍圖:41544",
+      "quote": "Syntergic Field 可以取代外加型 Harness 的主要控制法位"
+    },
+    {
+      "id": "E19",
+      "locator": "E10 V1.3:6795,7852",
+      "quote": "RPDF＋RPEP 是上位運行語意，Harness＋Loop 是局部執行實現"
+    },
+    {
+      "id": "E20",
+      "locator": "E10 V1.3:7909,8063-8066",
+      "quote": "Loop 是否真正被動力學及動力場取代？ RPF 合法候選關係勢場 ... RPEP 原生執行語意"
+    },
+    {
+      "id": "E21",
+      "locator": "E10 V1.3:8365,4430,4478",
+      "quote": "取代 Harness＋Loop 的上位中心法位; Agent 是智慧運算角色；Holon 是...運算整體"
+    },
+    {
+      "id": "E22",
+      "locator": "E12_SWOF:301,452,748-752",
+      "quote": "不能取消 Harness／Loop 的實際工程責任 ... 場式運算不等於不需要狀態機 ... 可由 Native Habitat 承載，不必另造中央 Harness"
+    },
+    {
+      "id": "E23",
+      "locator": "全域藍圖:7607,8664-8676",
+      "quote": "RPDF＋RPEP 是上位運行語意，Harness＋Loop 是局部執行實現 ... 不再需要全域中央 Harness ... 保留已合格原生 Harness 作為局部執行能力"
+    },
+    {
+      "id": "E24",
+      "locator": "全域藍圖:8682-8705",
+      "quote": "Harness 的18項完整責任遷移 ... 每項責任均需要唯一的正式權威承接者"
+    },
+    {
+      "id": "E25",
+      "locator": "全域藍圖:9173-9193",
+      "quote": "RPDF × RPEP ... 取代 Harness＋Loop 的上位中心法位 ... Native Habitat Runtime: Agent Role／Native Harness／Loop／DAG／FSM 為局部實現"
+    },
+    {
+      "id": "E26",
+      "locator": "AES/README.md:11,20",
+      "quote": "AES 是唯一 Native Codex 引擎下的 thin control plane ... 只擁有 mission／activation／grant／lease／effect／terminal ... 透過 child_runtime 解析 owner runtime"
+    },
+    {
+      "id": "E27",
+      "locator": "AES/AMBP/r14/.../spec.md:98",
+      "quote": "REQ-AES-030 ... AES 是 activation/grant/lease/effect/acceptance 唯一權威 ... verify-grant ... UNKNOWN 先 reconcile，NOT_APPLIED 才允一次重試"
+    },
+    {
+      "id": "E28",
+      "locator": "AES/AMBP/r14/.../spec.md:104",
+      "quote": "REQ-AES-032 ... 完整 AcceptanceReceipt ... APPLIED 冪等、UNKNOWN 封鎖待 reconcile、NOT_APPLIED 至多一次 retry"
+    },
+    {
+      "id": "E29",
+      "locator": "AES/AMBP/r14/.../spec.md:353,362",
+      "quote": "唯一 orchestrator.verify_accept(MISSION) ... Assure 須整合 Oracle Lock、九道硬閘、exact-set、fresh review"
+    },
+    {
+      "id": "E30",
+      "locator": "v2 schema all defs",
+      "quote": "11 defs; Agent/Harness/Loop/scheduler/orchestrat/control hits=0 in schema text"
+    }
+  ],
+  "verification": {
+    "baseline_hash_recomputed": true,
+    "report_bytes": 53195,
+    "report_lines": 365,
+    "report_sha256": "710ffdba8a40797f08da006e33af15f0d91623c13d57fea26b186f45373ac4cc",
+    "source_programs_executed": 0,
+    "tests_executed": 0,
+    "network_used": false,
+    "credentials_read": false,
+    "acceptance_test_results": "ALL_NOT_RUN"
+  },
+  "limitations": [
+    "Only read-only static source/doc/schema inspection; no source code, tests, verifier, bundle builder, AES CLI or CKRS CLI executed.",
+    "Evidence ledger uses line ranges and short quotes; no claim of full semantic audit of V5.5 47,965+34,088 lines or all source workspaces.",
+    "No independent formal verification of signatures, principals, host attestation, JIT provenance or runtime behavior.",
+    "All AT/NC are designs only; none passed. v3 must be written and tested separately.",
+    "Prior v2 fresh-review results bind prior v2 bytes only; they are not reusable as v3 receipt.",
+    "No production release, qualification, Owner ACK, LKG availability, actual effect/readback, model anti-anchoring efficacy or performance gain is claimed."
+  ]
+}

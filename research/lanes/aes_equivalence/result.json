@@ -1,0 +1,196 @@
+{
+  "lane": "aes_equivalence",
+  "status": "DONE",
+  "findings": [
+    {
+      "topic": "ECP／Native PEP 功能等價",
+      "verdict": "EQUIVALENT_BY_FUNCTION：AES 控制面＋Native Host 作用邊界已承接舊 ECP 的授權、scope、lease、effect 狀態與記錄功能；不是 AES 單獨執行業務作用。",
+      "evidence_refs": [
+        "AES/src/aes/orchestrator.py:3-6",
+        "AES/src/aes/orchestrator.py:481-555",
+        "AES/src/aes/orchestrator.py:635-668",
+        "AES/AMBP/openspec/changes/build-aes/specs/aes/spec.md:98",
+        "AES/AMBP/openspec/changes/build-aes/specs/aes/spec.md:101",
+        "WS/source/12-EDD × HY-LTK × SUNF-VNMCE/E10-SUNF-VNMCE/E10-SUNF-VNMCE V1.3-rc.1 工程整合藍圖.md:3971-3977"
+      ],
+      "blueprint_patch": "v3 §4／§7 將 ONE ECP／Native PEP 降級為 LEGACY_ALIAS_ONLY，正名為 AES Execution Admission Gate（AES-EAG）；責任＝AES activation／ticket／grant／lease／verify-grant／effect guard＋Native Host 實際作用邊界。不得再列為獨立權威或第二套 lease DB。"
+    },
+    {
+      "topic": "TQAEP 功能等價",
+      "verdict": "EQUIVALENT_BY_FUNCTION：AES RRR／ABAR／FSAR、verify_accept、final_gate 與 PA assure exact-set／consume 已承接獨立審查、readback 綁定、exact-set、stale 與 acceptance 控制功能。",
+      "evidence_refs": [
+        "AES/src/aes/stages_v1.py:47-108",
+        "AES/src/aes/stages_v1.py:139-229",
+        "AES/src/aes/orchestrator.py:1048-1161",
+        "AES/src/aes/v1_audit.py:872-967",
+        "AES-PA-ASES/src/pa_ases/assure.py:23-56",
+        "AES-PA-ASES/src/pa_ases/assure.py:59-140",
+        "AES-PA-ASES/src/pa_ases/assure.py:171-355",
+        "WS/source/12-EDD × HY-LTK × SUNF-VNMCE/E10-SUNF-VNMCE/E10-SUNF-VNMCE V1.3-rc.1 工程整合藍圖.md:2420-2424"
+      ],
+      "blueprint_patch": "v3 §4／§7 將 ONE TQAEP 降級為 LEGACY_ALIAS_ONLY，正名為 AES Independent Assurance Gate（AES-IAG）；不再另建 TQAEP 簽發器、Registry、DB 或第二 terminal writer。"
+    },
+    {
+      "topic": "非自簽、fresh context、唯讀／不得修補／不得寫 terminal",
+      "verdict": "IMPLEMENTED_AS_DIGEST_SEALED_CONTRACT：AES reviewer receipt 與 acceptance 均拒絕同 maker/reviewer context，且要求 fresh、read-only、no-repair、no-terminal；Mission terminal 唯一寫入者為 orchestrator.verify_accept。",
+      "evidence_refs": [
+        "AES/src/aes/stages_v1.py:76-77",
+        "AES/src/aes/stages_v1.py:97-108",
+        "AES/src/aes/stages_v1.py:170-178",
+        "AES/src/aes/orchestrator.py:1015-1045",
+        "AES/src/aes/orchestrator.py:1265-1305",
+        "AES/AMBP/MASTER-BLUEPRINT.md:90",
+        "AES/AMBP/openspec/changes/build-aes/specs/aes/spec.md:353"
+      ],
+      "blueprint_patch": "v3 §7 保留非自簽與唯一 terminal writer；把「角色名稱比較」升級為 context/principal 分離欄位說明，但不得誤稱現行 digest 已等於密碼學簽章。"
+    },
+    {
+      "topic": "exact-set／Oracle／skip 防護",
+      "verdict": "IMPLEMENTED_LOCAL_STRUCTURAL：AES verify_accept 檢查 exact_cases 非空唯一並綁 frozen required set；PA assure readiness/run_exact_set/consume 拒絕缺件、重複、foreign generator、skip、synthetic echo、oracle/raw tamper。",
+      "evidence_refs": [
+        "AES/src/aes/orchestrator.py:1072-1076",
+        "AES/src/aes/orchestrator.py:1140-1141",
+        "AES-PA-ASES/src/pa_ases/assure.py:23-56",
+        "AES-PA-ASES/src/pa_ases/assure.py:59-140",
+        "AES-PA-ASES/src/pa_ases/assure.py:171-240",
+        "AES-PA-ASES/src/pa_ases/assure.py:269-300",
+        "AES-PA-ASES/src/pa_ases/assure.py:320-349",
+        "AES/AMBP/openspec/changes/build-aes/specs/aes/spec.md:230",
+        "AES/AMBP/openspec/changes/build-aes/specs/aes/spec.md:233"
+      ],
+      "blueprint_patch": "v3 §7 以 AES-IAG exact-set 與 `consume` 為唯一 acceptance 證據入口；release gate 仍不得允許 MISSING／PARTIAL／SKIPPED／STALE 或以 digest 相等代替實際 qualification。"
+    },
+    {
+      "topic": "UNKNOWN／NOT_APPLIED／effect 狀態機",
+      "verdict": "PARTIAL_IMPLEMENTATION：RoundGuard 已實作 APPLIED 重用、UNKNOWN 禁止重送且只可 reconcile、NOT_APPLIED 一次 retry；但現行 schema 未綁 readback digest、grant/lease、payload digest 或 idempotency key。",
+      "evidence_refs": [
+        "AES/src/aes/round_guard.py:147-156",
+        "AES/src/aes/round_guard.py:447-474",
+        "AES/src/aes/round_guard.py:476-522",
+        "AES/AMBP/openspec/changes/build-aes/specs/aes/spec.md:104",
+        "AES/AMBP/openspec/changes/build-aes/specs/aes/spec.md:359"
+      ],
+      "blueprint_patch": "v3 §6 分開「現況 effects 表」與「目標 EffectReceipt」；新增 additive schema 欄位 idempotency_key、payload_digest、scope_digest、grant_id、lease_id、ticket_id、receiver_id、readback_ref/digest/observed_at、provider_receipt_ref、reconciled_at；同鍵異 payload 強制 QUARANTINE。"
+    },
+    {
+      "topic": "EffectReceipt 與 readback 欄位完備性",
+      "verdict": "GAP_FOR_V3：v2 §6 要求的 observed_outcome、readback digest、provider receipt、reconciled_at 等在現行 RoundGuard effects 表不存在；需列 additive migration／negative tests，不得宣稱已實機完成。",
+      "evidence_refs": [
+        "AES/src/aes/round_guard.py:147-156",
+        "AES/src/aes/round_guard.py:509-522",
+        "AES/AMBP/openspec/changes/build-aes/specs/aes/spec.md:104",
+        "WS/AES_CKRS_LOOP_SUNF_HMGF_BLUEPRINT_2026-12-24/deliverables/SUNF-VNMCE V2.0-HMGF_工程整合藍圖.md:321-369"
+      ],
+      "blueprint_patch": "v3 §6 將 v2 的 EffectReceipt 作為 target contract；RoundGuard 現況僅標 partial effect state guard；補正 readback-required APPLIED_VERIFIED 與 reconcile evidence 規則，列 OPEN CR。"
+    },
+    {
+      "topic": "LKG／InstallLKG 與 RuntimeLKG 邊界",
+      "verdict": "PARTIAL_LOCAL_IMPLEMENTATION：PA delivery_v1 已有套件 install LKG（installed.lkg 備份、逐檔 readback、rollback 後 verify），但不含 Runtime effect ledger／restore drill／獨立核驗，不能稱 SUNF Runtime LKG。",
+      "evidence_refs": [
+        "AES-PA-ASES/src/pa_ases/delivery_v1.py:118-208",
+        "AES-PA-ASES/src/pa_ases/delivery_v1.py:211-257",
+        "AES-PA-ASES/src/pa_ases/delivery_v1.py:260-287",
+        "AES-PA-ASES/README.md:35-37",
+        "AES/AMBP/openspec/changes/build-aes/specs/aes/spec.md:110",
+        "WS/AES_CKRS_LOOP_SUNF_HMGF_BLUEPRINT_2026-12-24/deliverables/SUNF-VNMCE V2.0-HMGF_工程整合藍圖.md:455-489"
+      ],
+      "blueprint_patch": "v3 §8 拆為 InstallLKG（PA delivery_v1，局部套件回滾）與 RuntimeLKG（候選，restore_tested=false）；要求 effect ledger checkpoint、真實 restore readback、獨立 review 均在 CR 關閉前保持 HOLD。"
+    },
+    {
+      "topic": "v2 藍圖重複權威衝突",
+      "verdict": "BLOCKER_FOR_V3：v2 將 ONE ECP／Native PEP 與 ONE TQAEP 寫成獨立作用／驗收法位，並要求 AES 不取代 TQAEP，與 AES fullstack 已承接功能矩陣衝突，會迫使後續 AI 重建第二套權威。",
+      "evidence_refs": [
+        "WS/AES_CKRS_LOOP_SUNF_HMGF_BLUEPRINT_2026-12-24/deliverables/SUNF-VNMCE V2.0-HMGF_工程整合藍圖.md:20",
+        "WS/AES_CKRS_LOOP_SUNF_HMGF_BLUEPRINT_2026-12-24/deliverables/SUNF-VNMCE V2.0-HMGF_工程整合藍圖.md:24",
+        "WS/AES_CKRS_LOOP_SUNF_HMGF_BLUEPRINT_2026-12-24/deliverables/SUNF-VNMCE V2.0-HMGF_工程整合藍圖.md:206",
+        "WS/AES_CKRS_LOOP_SUNF_HMGF_BLUEPRINT_2026-12-24/deliverables/SUNF-VNMCE V2.0-HMGF_工程整合藍圖.md:214-227",
+        "WS/AES_CKRS_LOOP_SUNF_HMGF_BLUEPRINT_2026-12-24/deliverables/SUNF-VNMCE V2.0-HMGF_工程整合藍圖.md:331-344",
+        "WS/AES_CKRS_LOOP_SUNF_HMGF_BLUEPRINT_2026-12-24/deliverables/SUNF-VNMCE V2.0-HMGF_工程整合藍圖.md:380-396",
+        "WS/AES_CKRS_LOOP_SUNF_HMGF_BLUEPRINT_2026-12-24/deliverables/SUNF-VNMCE V2.0-HMGF_工程整合藍圖.md:571-575"
+      ],
+      "blueprint_patch": "v3 §4 establish 單一 AES 控制權威＋兩個 scope_class（ENGINEERING_BUILD／RUNTIME_EFFECT）；舊 ONE ECP／Native PEP、ONE TQAEP 全部標 LEGACY_ALIAS_ONLY；移除獨立授權／驗收 actor rows 與獨立 event authority。"
+    },
+    {
+      "topic": "密碼學簽章／principal registry／COI",
+      "verdict": "NOT_IMPLEMENTED：現行 receipt 是 canonical digest 封存與 context 比較，不是密碼學簽章；v2 要求的 signature_ref、issuer authority、principal registry、COI 排除仍需 additive CR。",
+      "evidence_refs": [
+        "AES/src/aes/stages_v1.py:97-108",
+        "AES/src/aes/stages_v1.py:135",
+        "AES/src/aes/orchestrator.py:1057-1061",
+        "AES/src/aes/orchestrator.py:1115-1117",
+        "WS/AES_CKRS_LOOP_SUNF_HMGF_BLUEPRINT_2026-12-24/deliverables/SUNF-VNMCE V2.0-HMGF_工程整合藍圖.md:390-396"
+      ],
+      "blueprint_patch": "v3 §7 保留非自簽、exact-set、digest/expiry 綁定；新增簽章與 principal/COI 條款作為 OPEN CR；未完成前 acceptance claim ceiling 只能是 TEST_ENV_ONLY／local structural，不得稱正式 TQAEP 簽章。"
+    },
+    {
+      "topic": "Handoff／mapped types 命名",
+      "verdict": "NEEDS_CANONICAL_RENAMING：HandoffEnvelope 仍是 request 且 authority_granted=false；但 mapped_types 應指向 AES canonical objects，而不是以 ONE ECP／TQAEP 作為至端權威名稱。",
+      "evidence_refs": [
+        "WS/AES_CKRS_LOOP_GLOBAL_UPGRADE_2026-12-23/deliverables/exports/CANONICAL_PLAN_E12_SUNF_V2_UPGRADED.md:297-300",
+        "WS/AES_CKRS_LOOP_GLOBAL_UPGRADE_2026-12-23/deliverables/exports/CANONICAL_PLAN_E12_SUNF_V2_UPGRADED.md:315",
+        "WS/AES_CKRS_LOOP_SUNF_HMGF_BLUEPRINT_2026-12-24/deliverables/SUNF-VNMCE V2.0-HMGF_工程整合藍圖.md:251-274",
+        "WS/AES_CKRS_LOOP_SUNF_HMGF_BLUEPRINT_2026-12-24/deliverables/SUNF-VNMCE V2.0-HMGF_工程整合藍圖.md:290-298"
+      ],
+      "blueprint_patch": "v3 §5 mapped_types 改列 AESExecutionGrant、AESLaneLease、AESDispatchTicket、AESEffectIntent、AESEffectReceipt、AESReviewerReceipt、AESAcceptanceReceipt、AESInstallLKGReceipt、AESRuntimeLKGManifestCandidate；舊 ECP／TQAEP 僅可存在 legacy mapper registry。"
+    },
+    {
+      "topic": "單一控制權威＋兩個 scope class 的安全邊界",
+      "verdict": "RECOMMENDED_ARCHITECTURE：同一 AES 控制權威下用 ENGINEERING_BUILD／RUNTIME_EFFECT 分 scope、分 grant、分 TTL、分 evidence，可同時避免第二 authority 與跨域授權擴張。",
+      "evidence_refs": [
+        "AES/src/aes/orchestrator.py:526-555",
+        "AES/src/aes/orchestrator.py:635-668",
+        "AES/src/aes/round_guard.py:1-11",
+        "AES/AMBP/openspec/changes/build-aes/specs/aes/spec.md:98",
+        "WS/AES_CKRS_LOOP_SUNF_HMGF_BLUEPRINT_2026-12-24/deliverables/SUNF-VNMCE V2.0-HMGF_工程整合藍圖.md:220-235"
+      ],
+      "blueprint_patch": "v3 §4.3 將 strict dual-domain 改寫為 same AES authority / two non-derivable scope classes；ENGINEERING_BUILD grant 不得推導 RUNTIME_EFFECT grant，兩者共用同一個 AES ledger 與唯一 writer，不得互相簽 acceptance。"
+    },
+    {
+      "topic": "不可誇稱邊界",
+      "verdict": "CLAIM_CEILING_REQUIRED：本 lane 僅唯讀來源比對，未執行程式或測試；AES fullstack 是控制／保證功能承接，非 SUNF Runtime、非 production LKG、非正式 qualification。",
+      "evidence_refs": [
+        "AES/README.md:7",
+        "AES/README.md:11",
+        "AES/src/aes/round_guard.py:1-11",
+        "AES/src/aes/orchestrator.py:3-6",
+        "AES/AMBP/MASTER-BLUEPRINT.md:5",
+        "WS/AES_CKRS_LOOP_SUNF_HMGF_BLUEPRINT_2026-12-24/deliverables/SUNF-VNMCE V2.0-HMGF_工程整合藍圖.md:768-777",
+        "WS/AES_CKRS_LOOP_SUNF_HMGF_BLUEPRINT_2026-12-24/deliverables/SUNF-VNMCE V2.0-HMGF_工程整合藍圖.md:836"
+      ],
+      "blueprint_patch": "v3 §14 狀態矩陣與 §15 結論保留 TEST_ENV_ONLY、host_authenticity_verified=false、Runtime 未建、effect readback/LKG drill/signature/owner ACK 未完成；不得把功能等價改寫成正式產品驗證完成。"
+    }
+  ],
+  "blockers": [
+    "B-01：v2 藍圖把 ONE ECP／Native PEP 與 ONE TQAEP 定義為獨立作用／驗收法位，與 AES 已承接功能矩陣衝突；Main 必須在 v3 §4／§7 完成 legacy alias 收斂。",
+    "B-02：現行 AES RoundGuard effects 表缺少 v2 §6 所需的 grant/lease、idempotency key、payload/scope digest、readback 與 provider receipt 欄位；需 additive schema 與 negative tests。",
+    "B-03：現行 AES reviewer／acceptance receipt 是 canonical digest 封存，不是密碼學簽章；signature_ref、principal registry、trust anchor、issuer authority、COI 排除尚未實作。",
+    "B-04：PA delivery_v1 只實作套件 install LKG，未覆蓋 Runtime effect ledger checkpoint、Runtime restore drill 或獨立核驗；SUNF Runtime LKG 仍不成立。",
+    "B-05：SUNF Runtime 本體與 RUNTIME_EFFECT scope 的 real effect/readback/Native Host enforcement 尚未實作；本 lane 僅確認 AES 控制／保證功能等價。"
+  ],
+  "unresolved_crs": [
+    "CR-V3-AES-01：AES 單一控制權威＋ENGINEERING_BUILD／RUNTIME_EFFECT scope_class 的授權、TTL、grant／lease schema 與 negative tests。",
+    "CR-V3-AES-02：EffectReceipt additive migration（idempotency_key、payload_digest、scope_digest、grant_id、lease_id、ticket_id、receiver_id、provider_receipt_ref、readback_ref/digest/observed_at、reconciled_at）。",
+    "CR-V3-AES-03：TQAEP 級密碼學簽章／principal registry／issuer authority／COI 排除與 acceptance scope／domain 綁定。",
+    "CR-V3-AES-04：InstallLKG 與 RuntimeLKG 命名、manifest、effect ledger checkpoint、restore drill 與獨立核驗邊界。",
+    "CR-V3-AES-05：v3 legacy alias 淘汰路徑（ONE ECP／Native PEP、ONE TQAEP 僅保留於 mapper／compatibility 文件）與版本化相容規則。"
+  ],
+  "files_read": [
+    "@AES_WORKSPACE@\\AES\\README.md",
+    "@AES_WORKSPACE@\\AES\\RELEASE-v1.0.0.md",
+    "@AES_WORKSPACE@\\AES\\CLOSEOUT.md",
+    "@AES_WORKSPACE@\\AES\\HANDOFF.md",
+    "@AES_WORKSPACE@\\AES\\AGENTS.md",
+    "@AES_WORKSPACE@\\AES\\AMBP\\openspec\\changes\\build-aes\\specs\\aes\\spec.md",
+    "@AES_WORKSPACE@\\AES\\AMBP\\MASTER-BLUEPRINT.md",
+    "@AES_WORKSPACE@\\AES\\src\\aes\\orchestrator.py",
+    "@AES_WORKSPACE@\\AES\\src\\aes\\round_guard.py",
+    "@AES_WORKSPACE@\\AES\\src\\aes\\stages_v1.py",
+    "@AES_WORKSPACE@\\AES\\src\\aes\\v1_audit.py",
+    "@AES_WORKSPACE@\\AES-PA-ASES\\README.md",
+    "@AES_WORKSPACE@\\AES-PA-ASES\\src\\pa_ases\\assure.py",
+    "@AES_WORKSPACE@\\AES-PA-ASES\\src\\pa_ases\\delivery_v1.py",
+    "@WORKSPACE@\\AES_CKRS_LOOP_SUNF_HMGF_BLUEPRINT_2026-12-24\\deliverables\\SUNF-VNMCE V2.0-HMGF_工程整合藍圖.md",
+    "@WORKSPACE@\\AES_CKRS_LOOP_GLOBAL_UPGRADE_2026-12-23\\deliverables\\exports\\CANONICAL_PLAN_E12_SUNF_V2_UPGRADED.md",
+    "@WORKSPACE@\\source\\12-EDD × HY-LTK × SUNF-VNMCE\\E10-SUNF-VNMCE\\E10-SUNF-VNMCE V1.3-rc.1 工程整合藍圖.md"
+  ]
+}

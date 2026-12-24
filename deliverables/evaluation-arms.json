@@ -1,0 +1,170 @@
+{
+  "schema_version": 1,
+  "kind": "EvaluationArms",
+  "created_at": "2026-12-24T00:00:00Z",
+  "arms": [
+    {
+      "id": "A0",
+      "configuration": "current authoritative baseline/manual+tools",
+      "status": "NOT_RUN",
+      "budget": {
+        "mode": "equal_budget_owner_locked",
+        "total_limit": null,
+        "note": "Owner locks finite limit after A0 baseline; no fabricated number."
+      },
+      "metrics": [
+        "qualified_delivery_rate",
+        "first_pass_rate",
+        "cost_per_qualified_delivery",
+        "wall_time",
+        "human_intervention",
+        "rework",
+        "provenance_accuracy",
+        "counterexample_retention",
+        "stale_propagation_accuracy",
+        "security_violations",
+        "unknown_unreconciled",
+        "gate_skips",
+        "data_leaks",
+        "rollback_success_rate",
+        "maintenance_burden"
+      ]
+    },
+    {
+      "id": "A1",
+      "configuration": "baseline + AES-CKRS evidence loop",
+      "status": "NOT_RUN",
+      "budget": {
+        "mode": "equal_budget_owner_locked",
+        "total_limit": null,
+        "note": "Owner locks finite limit after A0 baseline; no fabricated number."
+      },
+      "metrics": [
+        "qualified_delivery_rate",
+        "first_pass_rate",
+        "cost_per_qualified_delivery",
+        "wall_time",
+        "human_intervention",
+        "rework",
+        "provenance_accuracy",
+        "counterexample_retention",
+        "stale_propagation_accuracy",
+        "security_violations",
+        "unknown_unreconciled",
+        "gate_skips",
+        "data_leaks",
+        "rollback_success_rate",
+        "maintenance_burden"
+      ]
+    },
+    {
+      "id": "A2",
+      "configuration": "A1 + 12-EDD/E12-CTFE candidate compilation + AFC",
+      "status": "NOT_RUN",
+      "budget": {
+        "mode": "equal_budget_owner_locked",
+        "total_limit": null,
+        "note": "Owner locks finite limit after A0 baseline; no fabricated number."
+      },
+      "metrics": [
+        "qualified_delivery_rate",
+        "first_pass_rate",
+        "cost_per_qualified_delivery",
+        "wall_time",
+        "human_intervention",
+        "rework",
+        "provenance_accuracy",
+        "counterexample_retention",
+        "stale_propagation_accuracy",
+        "security_violations",
+        "unknown_unreconciled",
+        "gate_skips",
+        "data_leaks",
+        "rollback_success_rate",
+        "maintenance_burden"
+      ]
+    },
+    {
+      "id": "A3",
+      "configuration": "A2 + E12-KAF + PA-ASES/FDE + SUNF read-only handoff; HQMCF ablation",
+      "status": "NOT_RUN",
+      "budget": {
+        "mode": "equal_budget_owner_locked",
+        "total_limit": null,
+        "note": "Owner locks finite limit after A0 baseline; no fabricated number."
+      },
+      "metrics": [
+        "qualified_delivery_rate",
+        "first_pass_rate",
+        "cost_per_qualified_delivery",
+        "wall_time",
+        "human_intervention",
+        "rework",
+        "provenance_accuracy",
+        "counterexample_retention",
+        "stale_propagation_accuracy",
+        "security_violations",
+        "unknown_unreconciled",
+        "gate_skips",
+        "data_leaks",
+        "rollback_success_rate",
+        "maintenance_burden"
+      ]
+    },
+    {
+      "id": "A4",
+      "configuration": "minimal-gate ablation of A3",
+      "status": "NOT_RUN",
+      "budget": {
+        "mode": "equal_budget_owner_locked",
+        "total_limit": null,
+        "note": "Owner locks finite limit after A0 baseline; no fabricated number."
+      },
+      "metrics": [
+        "qualified_delivery_rate",
+        "first_pass_rate",
+        "cost_per_qualified_delivery",
+        "wall_time",
+        "human_intervention",
+        "rework",
+        "provenance_accuracy",
+        "counterexample_retention",
+        "stale_propagation_accuracy",
+        "security_violations",
+        "unknown_unreconciled",
+        "gate_skips",
+        "data_leaks",
+        "rollback_success_rate",
+        "maintenance_burden"
+      ]
+    }
+  ],
+  "baselines": [
+    {
+      "id": "B0",
+      "name": "SWOF/traditional Agent OS",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "B1",
+      "name": "SWNF",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "B2",
+      "name": "SUNF-VNMCE V1.3",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "B3",
+      "name": "SUNF x HMGF V1.1",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "B4",
+      "name": "SUNF x HMGF V2.0",
+      "status": "NOT_RUN"
+    }
+  ],
+  "note": "All NOT_RUN. No improvement percentage, cost saving, success rate, or flywheel gain is claimed."
+}

@@ -1,0 +1,17 @@
+id	depends_on	priority	ontology_phase	exit_criteria	rollback
+WP00		NOW	GEN2_NATIVE	Baseline, authority, rights, Oracle, permissions and LKG inputs frozen	Keep prior baseline read-only; do not start downstream
+WP01	WP00	NOW	GEN2_NATIVE	Authority matrix and legacy-to-native alias registry pass schema/negative tests	Restore prior architecture index
+WP02	WP01	NOW	GEN2_NATIVE	MHC/Holon common contracts and clean-room ontology meet static definition checks; AAT-07/08 behavioral acceptance NOT_RUN	Disable new MHC path; retain old records
+WP03	WP02	NEXT	GEN2_NATIVE	TY-UFP/HFP proposals remain bounded candidates; no new Runtime	Revert to candidate-only reference
+WP04	WP02	NEXT	GEN2_NATIVE	SUNDF local/global projection and AES RoundGuard effect reconciliation align	Keep old state store; builders rebuildable
+WP05	WP02,WP04	NEXT	GEN2_NATIVE	SUNMF/FMF binding and withholding rules proven in sandbox	Unbind model; return to deterministic mode
+WP06	WP02,WP04	NEXT	GEN2_NATIVE	RPDF/QSRF relation field and boundary compatibility reject conflicts	Stop broker; preserve ledger
+WP07	WP01,WP02	NOW	GEN2_NATIVE	VNMCE hard-AND constraints and common feasibility reject violations	Freeze policy; revert to old constraints
+WP08	WP02,WP04	NEXT	COMPATIBILITY_ADAPTER	HQMCF-QFC adapter stays FAIL-CLOSED and rejects IR4 without bridge	Disable math profile; keep classical profile
+WP09	WP03,WP06	NEXT	GEN2_NATIVE	HJ-CTEP horizons are declared and resource-bounded	Disable predictor; keep bookkeeping
+WP10	WP03,WP04,WP06,WP09	NEXT	GEN2_NATIVE	Semantic Topology JIT validates DAG, lease and budget	Dissolve composition; restore previous topology
+WP11	WP02,WP07	NEXT	GEN2_NATIVE	Native Habitat sandbox, fencing and resource isolation proven	Terminate habitat; restore LKG
+WP12	WP02,WP07,WP11	NOW	COMPATIBILITY_ADAPTER	AES execution admission + independent assurance wired to FDE/PA; no parallel ECP/TQAEP	Hold all effects; restore read-only mode
+WP13	WP06,WP08,WP10,WP12	LATER	GEN2_NATIVE	Cell Forge proposals remain candidates until independent qualification	Discard candidate; preserve accepted LKG
+WP14	WP00,WP01,WP12	NOW	COMPATIBILITY_ADAPTER	E12-EDD/CTFE/AES canonical compile+handoff+verify_accept passes negative tests	Return to prior compiler/control version
+WP15	WP05,WP08,WP09,WP10,WP11,WP12,WP13,WP14	LATER	GEN2_NATIVE	Full integration passes AAT-01..10 behavioral acceptance, four-axis, rollback and freshness drills	Restore LKG; mark downstream STALE

@@ -1,0 +1,30 @@
+{
+  "scope_id": "E12-SUNF-VNMCE-V3-20261224",
+  "status": "RESOLVED",
+  "authorized_roots": [
+    "@WORKSPACE@",
+    "@AES_WORKSPACE@",
+    "@AES_WORKSPACE@\\AES",
+    "@AES_WORKSPACE@\\AES-PA-ASES",
+    "@AES_WORKSPACE@\\AES-CKRS",
+    "@WORKSPACE@\\AES_CKRS_LOOP_SUNF_HMGF_BLUEPRINT_2026-12-24"
+  ],
+  "budget": {
+    "wall": 5400,
+    "token": 280000,
+    "cost": 0,
+    "retry": 2,
+    "subagent": 6,
+    "experiment": 5
+  },
+  "execution_limits": {
+    "max_parallel_lanes": 5,
+    "retries_per_root_cause": 2,
+    "rounds_per_root_cause": 3
+  },
+  "privacy": "公開 repo 只收非敏感研究、schema、程式與收據；憑證不進 prompt/repo/log。",
+  "path_tokens": {
+    "@WORKSPACE@": "E12 & SUNF-VNMCE workspace root",
+    "@AES_WORKSPACE@": "sibling AES workspace root"
+  }
+}

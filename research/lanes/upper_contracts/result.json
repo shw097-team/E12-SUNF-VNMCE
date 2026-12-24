@@ -1,0 +1,559 @@
+{
+  "lane": "V3-02C-upper_contracts",
+  "task_id": "V3-02C",
+  "status": "DONE",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "product_status": "HOLD / FAIL-CLOSED",
+  "deliverables": {
+    "REPORT.md": {
+      "bytes": 128805,
+      "lines": 894,
+      "sha256": "9defffc5fdd9ab0182b88659f77b84cd470455547d85b0b8772324bb5c4fba3e",
+      "sections": [
+        "0 Executive summary (8 v3 decisions)",
+        "1 Method / read scope / non-claims",
+        "2 Rewrite spine and fixed vocabulary (LegacyAlias)",
+        "3 Contract I: responsibility boundary, functional equivalence matrices A/B, authority matrix, dual-domain interface, double-authority bans",
+        "4 Contract II: HandoffEnvelope v3, aes_canonical_binding, digest formulas, state machine, rejection matrix",
+        "5 Contract III: EffectIntent/EffectReceipt v3, RoundGuard API mapping, guard+contract state machines, rules C1-C12, rejection matrix",
+        "6 Contract IV: Permit mapping, 4-layer independent acceptance stack, sequence, Gate/Qualification/Release v3 changes, rejection matrix",
+        "7 Contract V: two-layer LKG, LKGManifest v3 fields, delivery_binding, promotion/rollback mapping, STALE, rejection matrix",
+        "8 Schema v3 delta (defs, required, enums, cross-field rules), 12 positive + 48 negative designed tests (NOT_RUN)",
+        "9 Section-by-section v2 -> v3 blueprint diff for main",
+        "10 OPEN CRs CR-V3C-01..12 and ordered instructions to main",
+        "11 Evidence ledger E-01..E-88 (88 locators)",
+        "12 Final status and non-claims"
+      ]
+    }
+  },
+  "files_read": [
+    {
+      "path": "AES_CKRS_LOOP_SUNF_HMGF_BLUEPRINT_V3_2026-12-24/deliverables/SUNF-VNMCE_V2.0-HMGF_工程整合藍圖.md",
+      "bytes": 83978,
+      "lines": 836,
+      "sha256": "68f7e726b16d56ff1fc78944272f47a3532fbf229e9b64ad8558708ddb21a954",
+      "read_scope": "sections 4-8 (lines 175-516), section 15 (lines 803-836), headings"
+    },
+    {
+      "path": "AES_CKRS_LOOP_SUNF_HMGF_BLUEPRINT_V3_2026-12-24/deliverables/contracts/sunf-hmgf-contract-v1.schema.json",
+      "bytes": 24472,
+      "lines": 1010,
+      "sha256": "07b8a5a35cdf58d62cb4ea64f0ee5989f80bd587380c39fe909ea17cac7eb214",
+      "read_scope": "full"
+    },
+    {
+      "path": "AES_CKRS_LOOP_SUNF_HMGF_BLUEPRINT_V3_2026-12-24/harness/sunf_gate.py",
+      "bytes": 20322,
+      "lines": 301,
+      "sha256": "941283dcbbee75ed5e33a0dbddfe15ff9b36947d430a9581ac031d19fb38ebd9",
+      "read_scope": "full"
+    },
+    {
+      "path": "AES_CKRS_LOOP_SUNF_HMGF_BLUEPRINT_V3_2026-12-24/harness/test_sunf_gate.py",
+      "bytes": 15576,
+      "lines": 144,
+      "sha256": "59d557d3ae72910efbe5c41389e26e3fd2c5ebbae0d63bebb783c651def8dfde",
+      "read_scope": "test method names and structure only; not executed"
+    },
+    {
+      "path": "AES_CKRS_LOOP_GLOBAL_UPGRADE_2026-12-23/deliverables/exports/CANONICAL_PLAN_E12_SUNF_V2_UPGRADED.md",
+      "bytes": 53552,
+      "lines": 440,
+      "sha256": "6a8f309f470de2f52223aca5631b2915286ab01549ea18384b9ca19ed13b3b69",
+      "read_scope": "headings and lines 197-330 (section 03 and start of 04)"
+    },
+    {
+      "path": "source/SUNF-VNMCE V2.0-HMGF_討論.md",
+      "bytes": 649485,
+      "lines": 15118,
+      "sha256": "bc726a01830c97e4fbff6182c762f8c8c9148b3326f3e9a5fb0d20ed87aa994a",
+      "read_scope": "lines 14202-14219, 14429-14567, 14654-14669, 14754-14818"
+    },
+    {
+      "path": "source/E12-CRE V2.0 x E12-KAF_討論.md",
+      "bytes": 176826,
+      "lines": 3692,
+      "sha256": "662811742d284df722da18aa919f01e50f48cc410b18467031a6891ba4c60f42",
+      "read_scope": "lines 1167-1183, 1368-1376"
+    },
+    {
+      "path": "AES_CKRS_LOOP_SUNF_HMGF_BLUEPRINT_2026-12-24/research/lanes/assurance_redteam/REPORT.md",
+      "bytes": 48934,
+      "lines": 532,
+      "sha256": "669484a2382c70d3003f49de86f1ceb6ecd9d08ff1bf34d1d01e2dc78090d45e",
+      "read_scope": "risk register R-01..R-20 (lines 134-265) and schema invariants 5.2-5.6 (lines 278-375)"
+    },
+    {
+      "path": "AES_CKRS_LOOP_SUNF_HMGF_BLUEPRINT_2026-12-24/assurance/fresh-review-v1.md",
+      "bytes": 8460,
+      "lines": 94,
+      "sha256": "8a10b59d941bcd51d38d32d2fc043dea136fbb78fde7e34c5ccb5474ecca2cbe",
+      "read_scope": "lines 1-60"
+    },
+    {
+      "path": "AES_CKRS_LOOP_SUNF_HMGF_BLUEPRINT_2026-12-24/assurance/fresh-review-v2.md",
+      "bytes": 6204,
+      "lines": 69,
+      "sha256": "2790fb2161b0627edf0dc2fb29e1f246a55a88e0176db9165a70a76172f7cf07",
+      "read_scope": "lines 1-41"
+    },
+    {
+      "path": "AES_CKRS_LOOP_SUNF_HMGF_BLUEPRINT_2026-12-24/assurance/fresh-review-v3.md",
+      "bytes": 4078,
+      "lines": 46,
+      "sha256": "8b1bfebfc0fd5f2adc39f88683171b21ee589729729a29a51637830976be42d2",
+      "read_scope": "full"
+    },
+    {
+      "path": "../AES_Workspace/AES/src/aes/round_guard.py",
+      "bytes": 31285,
+      "lines": 557,
+      "sha256": "a4ceb27b97cdd457c2f8c028e32d32aa98fe92b9b022c660b8d907394a3258dd",
+      "read_scope": "lines 1-66, 171-186, 439-530"
+    },
+    {
+      "path": "../AES_Workspace/AES/src/aes/orchestrator.py",
+      "bytes": 74763,
+      "lines": 1339,
+      "sha256": "eca1c95c80c6fb6878827de4857b25af8a0ca4fcbd889d796d4e1bcc2d3a9445",
+      "read_scope": "lines 1-32, 111-129, 316-325, 481-497, 597-708, 831-910, 1048-1309"
+    },
+    {
+      "path": "../AES_Workspace/AES/src/aes/stages_v1.py",
+      "bytes": 14800,
+      "lines": 338,
+      "sha256": "59c4ec79293da8f924b2154e59f76514460df8d8455cfa24b339a65b7ba9b03d",
+      "read_scope": "lines 1-30, 47-232"
+    },
+    {
+      "path": "../AES_Workspace/AES/src/aes/v1_audit.py",
+      "bytes": 44180,
+      "lines": 967,
+      "sha256": "8235dbf67776b6f5b5681bc19664cd55b5e569ba5bc4257d091012250c43f397",
+      "read_scope": "lines 1-40, 872-967"
+    },
+    {
+      "path": "../AES_Workspace/AES/core/policies/effects.md",
+      "bytes": 2241,
+      "lines": 10,
+      "sha256": "6bf7d80cd12b62eb15e1a9f09e03f9030f000df7b62e60939d8e3b7a019cbefc",
+      "read_scope": "full"
+    },
+    {
+      "path": "../AES_Workspace/AES/core/policies/authority.md",
+      "bytes": 2547,
+      "lines": 12,
+      "sha256": "79868345431a0c0df2cf9e8df9233cfc96a9f5567bb752815e722dcf76d28a2f",
+      "read_scope": "full"
+    },
+    {
+      "path": "../AES_Workspace/AES/core/policies/qualification.md",
+      "bytes": 2151,
+      "lines": 17,
+      "sha256": "15cc97e4011f6b9cdb813aae11e9b08a989eacac67f2fa703142093109981641",
+      "read_scope": "full"
+    },
+    {
+      "path": "../AES_Workspace/AES/core/release-pin.json",
+      "bytes": 335,
+      "lines": 11,
+      "sha256": "361fff55abe17fdcf39073ead3b5b987dc7abf1bbb50bf59dbbc84d06b2afccb",
+      "read_scope": "full"
+    },
+    {
+      "path": "../AES_Workspace/AES/core/ledger-pin.json",
+      "bytes": 231,
+      "lines": 6,
+      "sha256": "4c9599f48f5ebc6583b1ab7d567e9049792eac449ac29b6006edf16e0df3106c",
+      "read_scope": "full"
+    },
+    {
+      "path": "../AES_Workspace/AES-PA-ASES/src/pa_ases/assure.py",
+      "bytes": 20332,
+      "lines": 435,
+      "sha256": "2e0a136c3be1f3208fac04c6f489fc4ee9cb207fb8597fbabf64bd6cf112800d",
+      "read_scope": "full"
+    },
+    {
+      "path": "../AES_Workspace/AES-PA-ASES/src/pa_ases/deliver.py",
+      "bytes": 36957,
+      "lines": 783,
+      "sha256": "16ca1d5694d3ad618b6dcd75a75f5d510a0f34d71961bf9128be7f5c59cd1c02",
+      "read_scope": "lines 95-162, 420-470, 528-566 and function list"
+    },
+    {
+      "path": "../AES_Workspace/AES-PA-ASES/src/pa_ases/delivery_v1.py",
+      "bytes": 11222,
+      "lines": 287,
+      "sha256": "8d64a13ea89a7367a5c5703ee43ef55dad8eefeafba4c0280d09e2c675fe5810",
+      "read_scope": "lines 1-40, 118-135, 211-229, 260-283 and function list"
+    },
+    {
+      "path": "../AES_Workspace/AES-PA-ASES/delivery/ROLLBACK.md",
+      "bytes": 560,
+      "lines": 17,
+      "sha256": "81fe976958c6b91b88d404d91daf3d7803c4671003f89356c10408d5e53b4290",
+      "read_scope": "full"
+    },
+    {
+      "path": "../AES_Workspace/AES-PA-ASES/delivery/RELEASE-2026-12-24-V1.md",
+      "bytes": 1165,
+      "lines": 12,
+      "sha256": "4a022a4986de41cec97ff3fea1204edf9711743991359281d06e6a43e6415364",
+      "read_scope": "full"
+    },
+    {
+      "path": "../AES_Workspace/AES-PA-ASES/delivery/BX09-TASKREF-LKG.json",
+      "bytes": 819,
+      "lines": 34,
+      "sha256": "72bd98e7206d716296df916a933429b0a12665b6af347aacef4ef3c1c7718b30",
+      "read_scope": "full"
+    }
+  ],
+  "ref_legend": {
+    "V2": "AES_CKRS_LOOP_SUNF_HMGF_BLUEPRINT_V3_2026-12-24/deliverables/SUNF-VNMCE_V2.0-HMGF_工程整合藍圖.md (identical to v2 run; sha256 68f7e726...a954)",
+    "SCH": "AES_CKRS_LOOP_SUNF_HMGF_BLUEPRINT_V3_2026-12-24/deliverables/contracts/sunf-hmgf-contract-v1.schema.json",
+    "GATE": "AES_CKRS_LOOP_SUNF_HMGF_BLUEPRINT_V3_2026-12-24/harness/sunf_gate.py",
+    "CANON": "AES_CKRS_LOOP_GLOBAL_UPGRADE_2026-12-23/deliverables/exports/CANONICAL_PLAN_E12_SUNF_V2_UPGRADED.md",
+    "SUNF": "source/SUNF-VNMCE V2.0-HMGF_討論.md",
+    "CRE": "source/E12-CRE V2.0 x E12-KAF_討論.md",
+    "RT": "AES_CKRS_LOOP_SUNF_HMGF_BLUEPRINT_2026-12-24/research/lanes/assurance_redteam/REPORT.md",
+    "AES-orchestrator": "../AES_Workspace/AES/src/aes/orchestrator.py",
+    "AES-round_guard": "../AES_Workspace/AES/src/aes/round_guard.py",
+    "AES-stages_v1": "../AES_Workspace/AES/src/aes/stages_v1.py",
+    "AES-v1_audit": "../AES_Workspace/AES/src/aes/v1_audit.py",
+    "PA-assure": "../AES_Workspace/AES-PA-ASES/src/pa_ases/assure.py",
+    "PA-deliver": "../AES_Workspace/AES-PA-ASES/src/pa_ases/deliver.py",
+    "PA-delivery_v1": "../AES_Workspace/AES-PA-ASES/src/pa_ases/delivery_v1.py"
+  },
+  "files_read_note": "bytes/lines/sha256 in files_read are read-time snapshots of this read-only lane. The v2-identical blueprint snapshot (83,978 bytes, sha256 68f7e726...a954) is still preserved unchanged at AES_CKRS_LOOP_SUNF_HMGF_BLUEPRINT_2026-12-24/deliverables/SUNF-VNMCE_V2.0-HMGF_工程整合藍圖.md. While this lane was running, main concurrently updated several files in the V3 run; the rows below record the drift observed at 2026-12-24 13:48 local against the read-time snapshot.",
+  "post_read_drift_observed": [
+    "AES_CKRS_LOOP_SUNF_HMGF_BLUEPRINT_V3_2026-12-24/deliverables/SUNF-VNMCE_V2.0-HMGF_工程整合藍圖.md: now 122,059 bytes / 1,060 lines (read-time snapshot was the v2-identical 83,978 bytes / 836 lines / sha256 68f7e726...a954; v2 run copy unchanged)",
+    "AES_CKRS_LOOP_SUNF_HMGF_BLUEPRINT_V3_2026-12-24/harness/sunf_gate.py: now 24,271 bytes / 342 lines (read-time 20,322 / 301 / sha256 941283dc...)",
+    "AES_CKRS_LOOP_SUNF_HMGF_BLUEPRINT_V3_2026-12-24/harness/test_sunf_gate.py: now 24,399 bytes / 213 lines (read-time 15,576 / 144 / sha256 59d557d3...)",
+    "AES_Workspace/AES/src/aes/v1_audit.py: now 48,913 bytes / 1,083 lines (read-time 44,180 / 967 / sha256 8235dbf6...)",
+    "AES_Workspace/AES/core/release-pin.json: same 335 bytes but different sha256 now (read-time 361fff55...)",
+    "AES_CKRS_LOOP_SUNF_HMGF_BLUEPRINT_V3_2026-12-24/deliverables/contracts/sunf-hmgf-contract-v3.schema.json: main created this file (31,908 bytes) after this lane's read; this lane did not create or verify it"
+  ],
+  "findings": [
+    {
+      "id": "V3C-01",
+      "topic": "Responsibility boundary: AES fullstack functionally inherits ECP/TQAEP; old names become non-authority LegacyAlias",
+      "decision": "Remove ONE ECP/Native PEP and ONE TQAEP from the authority matrix as separate authorities. They are LegacyAlias function names: ECP function = AES orchestrator activation/ticket/grant/verify_grant + RoundGuard effect state machine + Native Host/FDE guard; TQAEP function = stages_v1 RRR/ABAR/FSAR + orchestrator.verify_accept + v1_audit.final_gate + PA assure. The double-authority ban list is fixed in report section 3.4.",
+      "evidence_refs": [
+        "V2:214-215",
+        "SUNF:14669",
+        "CANON:201",
+        "CRE:1169-1183",
+        "RT:169-175",
+        "AES-orchestrator:1-7",
+        "AES-round_guard:1-11"
+      ]
+    },
+    {
+      "id": "V3C-02",
+      "topic": "ECP functional equivalence matrix A (9 functions)",
+      "decision": "Map each ECP function to concrete AES code: activation/ticket/grant/verify_grant (orchestrator 111-129, 481-497, 597-708); effect_begin/complete/unknown/reconcile (round_guard 447-522); fencing in grant/lease check (656-662); self-issued grant ban (round_guard 89). Residual native duties: actual Provider/OS enforcement and real readback facts; guard SQLite is not a security boundary.",
+      "evidence_refs": [
+        "AES-orchestrator:111-129",
+        "AES-orchestrator:316-325",
+        "AES-orchestrator:597-708",
+        "AES-round_guard:447-522",
+        "AES-round_guard:1-5",
+        "AES-policies-effects:4-6"
+      ]
+    },
+    {
+      "id": "V3C-03",
+      "topic": "TQAEP functional equivalence stack B (4 layers)",
+      "decision": "Independent assurance is realised by L1 RRR/ABAR(12 axes)/FSAR reviewer separation (stages_v1), L2 single-writer verify_accept (orchestrator 1048-1309), L3 fail-closed v1_audit.final_gate (13 audits + checker negatives + FSAR review), L4 PA-ASES assure readiness/run_exact_set/consume/gate_run/check_aggregate/verify_producer. Cryptographic signature, principal registry and host attestation remain OPEN.",
+      "evidence_refs": [
+        "AES-stages_v1:12-28",
+        "AES-stages_v1:76-77",
+        "AES-stages_v1:97-108",
+        "AES-stages_v1:170-182",
+        "AES-stages_v1:203-231",
+        "AES-orchestrator:1048-1106",
+        "AES-v1_audit:872-967",
+        "PA-assure:23-56",
+        "PA-assure:59-168",
+        "PA-assure:171-356",
+        "PA-assure:358-424"
+      ]
+    },
+    {
+      "id": "V3C-04",
+      "topic": "Dual-domain precise interface and double-authority bans",
+      "decision": "AES grant/lease never becomes a Runtime permit; SUNF domain keeps only contract semantics, state ontology, Provider readback facts; engineering ACCEPTANCE_BINDING never substitutes for EffectReceipt readback; six explicit bans and the bounded effective-authority intersection are restated.",
+      "evidence_refs": [
+        "V2:218-235",
+        "V2:344",
+        "CANON:201",
+        "SUNF:14530",
+        "SUNF:14541",
+        "CRE:1179-1181",
+        "CRE:1368-1376",
+        "RT:169-175"
+      ]
+    },
+    {
+      "id": "V3C-05",
+      "topic": "HandoffEnvelope v3 digest and AES canonical binding",
+      "decision": "Add required aes_canonical_binding (aes_version, build_revision, release_pin_digest, release_zip_sha256, ledger_pin_digest, ledger_digest, ambp_bundle_digest, pa_bundle_revision, pa_bundle_digest, bound_subject_digest, bound_scope_digest) and envelope_digest; define domain-prefixed SHA-256 formulas for subject/scope/envelope; pin mismatch is STALE->HOLD, internal inconsistency/tamper is REJECT, request authority never granted (authority_granted const false).",
+      "evidence_refs": [
+        "SCH:79-235",
+        "V2:253-274",
+        "GATE:53-78",
+        "CANON:297",
+        "CANON:315",
+        "AES-release-pin:4-10",
+        "AES-ledger-pin:4-5",
+        "RT:134-148"
+      ]
+    },
+    {
+      "id": "V3C-06",
+      "topic": "Handoff v3 schema surface: SUNF-16 enums, extended ban list, conditional readback plan, state machine",
+      "decision": "contract_versions[].contract and mapped_types[] restricted to the 16 SUNF native contracts; readback_plan_ref required when mapped_types contains EffectIntent or requested_authority is RUNTIME_EFFECT; ban grant_id/lease_id/activation_id and legacy alias fields; v3 state machine adds binding STALE->HOLD, tamper REJECT, QUARANTINE on same-ID different digest, legacy field rejection.",
+      "evidence_refs": [
+        "SUNF:14431-14446",
+        "SCH:79-235",
+        "GATE:53-78",
+        "V2:276-313"
+      ]
+    },
+    {
+      "id": "V3C-07",
+      "topic": "EffectIntent v3: attempt integer replaced by attempt_id + retry_count; mission_id; stable effect_id formula",
+      "decision": "Remove attempt; require mission_id, attempt_id (non-empty string), retry_count 0/1; effect_id must follow AES effects.md stable identity formula (sha256 over scope, goal_digest, logical_operation, target, semantic_input_digest); grant_ref is AES EXECUTION_GRANT.grant_id; retry must keep effect_id/idempotency_key/payload_digest/scope_digest and change attempt_id; legacy attempt field rejected with LEGACY_ATTEMPT_FIELD.",
+      "evidence_refs": [
+        "SCH:238-330",
+        "V2:323",
+        "AES-policies-effects:4",
+        "AES-round_guard:447-474",
+        "AES-orchestrator:597-708"
+      ]
+    },
+    {
+      "id": "V3C-08",
+      "topic": "EffectReceipt v3: guard_state, attempt_id, retry_count, reconcile_evidence_ref, nullable reconciled_at, receipt_digest; APPLIED != APPLIED_VERIFIED",
+      "decision": "Receipt adds guard_state (APPLIED/UNKNOWN/NOT_APPLIED; IN_FLIGHT cannot have a receipt), must equal observed_outcome else QUARANTINE; retry_count 0/1; reconcile_evidence_ref non-empty for NOT_APPLIED and for reconciled APPLIED; reconciled_at must be null for UNKNOWN and non-null for terminal outcomes; receipt_digest canonical; guard APPLIED alone is not a verified receipt: readback_ref/digest/observed_at + provider_receipt_ref + observed_digest are all required for APPLIED_VERIFIED.",
+      "evidence_refs": [
+        "SCH:332-437",
+        "V2:323-329",
+        "GATE:101-124",
+        "AES-round_guard:476-522",
+        "SUNF:14517"
+      ]
+    },
+    {
+      "id": "V3C-09",
+      "topic": "RoundGuard API mapping and GuardError-to-contract disposition table",
+      "decision": "Exact mapping of effect_begin/effect_complete/effect_unknown/effect_reconcile/effect_status preconditions, returns and error codes to contract outcomes: UNKNOWN_BLOCKS_RECONCILE -> SAFE_HOLD; EFFECT_IN_FLIGHT -> HOLD; RETRY_EXHAUSTED -> SAFE_HOLD; STALE_ATTEMPT/ATTEMPT_REQUIRED -> DENY/REJECT; NOT_RECONCILABLE -> HOLD; INVALID_OUTCOME/EVIDENCE_REQUIRED -> REJECT; EFFECT_MISSION_MISMATCH -> QUARANTINE. Note reconcile takes no attempt_id and guard does not store readback or idempotency_key, so ledger layer must enforce key/payload/scope conflict before calling guard.",
+      "evidence_refs": [
+        "AES-round_guard:447-474",
+        "AES-round_guard:476-492",
+        "AES-round_guard:494-507",
+        "AES-round_guard:509-522",
+        "AES-round_guard:524-529",
+        "AES-policies-effects:4-6",
+        "RT:156-181"
+      ]
+    },
+    {
+      "id": "V3C-10",
+      "topic": "Admission Permit mapping: SUNF seven-term hard AND to AES checks plus residual",
+      "decision": "Permit formula unchanged; each term mapped to AES code (verify_grant checks, plan revision, lease fencing, one active activation, max_rounds=3 / two strategies per root cause, self-issued ban etc.) with honest residual: host authenticity false, clock/fencing external, host telemetry unknown/null is not zero, Frozen Oracle remains Owner.",
+      "evidence_refs": [
+        "SUNF:14556-14567",
+        "V2:331-344",
+        "AES-orchestrator:620-668",
+        "AES-orchestrator:698",
+        "AES-round_guard:10-11",
+        "AES-round_guard:213",
+        "AES-policies-effects:3-9"
+      ]
+    },
+    {
+      "id": "V3C-11",
+      "topic": "GateReceipt / QualificationReceipt / ReleaseDecision v3: gate rename AES-ASSURANCE-INDEPENDENT, review_profile and context separation, release_class, PRODUCTION fail-closed",
+      "decision": "GateReceipt adds review_profile (RRR/ABAR/FSAR), reviewer/maker context ids, receipt_digest and issuer_authority allowlist (legacy names rejected). QualificationReceipt adds acceptance_scope, round_no 1..3, plan_digest, context ids, assurance_authority, receipt_digest; keeps F-03 manifest/exact-set/skipped constraints. ReleaseDecision gate enum replaces TQAEP-INDEPENDENT with AES-ASSURANCE-INDEPENDENT and adds release_class; PRODUCTION always FAIL_CLOSED (R-09 universe still OPEN); LOCAL_TEST_ONLY pass returns CANDIDATE_MATCH_TEST_ENV_ONLY only.",
+      "evidence_refs": [
+        "SCH:540-636",
+        "SCH:684-693",
+        "GATE:146-192",
+        "V2:390-447",
+        "RT:182-195",
+        "FR1:48-56",
+        "FR3:30-32"
+      ]
+    },
+    {
+      "id": "V3C-12",
+      "topic": "LKG v3: two layers, delivery_binding to AES release pin / ledger pin / PA manifest+install+rollback receipts, drill receipt, owner ack, unresolved UNKNOWN must be 0",
+      "decision": "LKGManifest adds lkg_layer, delivery_binding (11 subfields), effect_ledger_checkpoint_digest, unresolved_unknown_effects, rollback_drill_receipt_ref/digest, owner_ack_ref/digest, derived_index_build_refs, optional kept_failed_ref. DELIVERY_ARTIFACT_LKG never substitutes for RUNTIME_BASELINE_LKG; RUNTIME_BASELINE_LKG yields HOLD (not deployed); PASS_LOCAL_LKG and PA delivery rollbacks are artifact-level evidence only; rollback keeps effect ledger, history and unresolved UNKNOWN handling.",
+      "evidence_refs": [
+        "SCH:744-840",
+        "V2:453-516",
+        "PA-deliver:95-160",
+        "PA-deliver:420-470",
+        "PA-deliver:528-566",
+        "PA-delivery_v1:211-229",
+        "PA-delivery_v1:260-283",
+        "PA-ROLLBACK.md",
+        "PA-RELEASE-2026-12-24-V1.md",
+        "RT:196-213"
+      ]
+    },
+    {
+      "id": "V3C-13",
+      "topic": "LKG rollback mapping: v2 ten-step procedure bound to AES verify_grant/lease fencing, RoundGuard UNKNOWN reconcile and PA deliver rollback",
+      "decision": "Each v2 rollback step is mapped: STOP_NEW_EFFECTS via lease fencing and verify_grant DENY; CHECKPOINT via effect_ledger_checkpoint_digest and append-only guard rows; RECONCILE_UNKNOWN only by effect_reconcile(outcome in {APPLIED,NOT_APPLIED}, evidence non-empty); SELECT_LKG/RESTORE_ISOLATED/VERIFY_DIGEST/READBACK_MIN via PA verify_install(previous) -> rename -> verify_install(dest) -> rollback-receipt (kept_failed preserved, STORAGE_FAILED reverts); ATOMIC_POINTER/SMOKE_AND_RECONCILE/REVIEW retained.",
+      "evidence_refs": [
+        "V2:472-482",
+        "AES-round_guard:464-465",
+        "AES-round_guard:509-522",
+        "AES-orchestrator:656-662",
+        "PA-deliver:528-566",
+        "PA-delivery_v1:260-283",
+        "SUNF:14217-14219"
+      ]
+    },
+    {
+      "id": "V3C-14",
+      "topic": "Schema v3 delta and minimum positive/negative test design",
+      "decision": "Defines v3 defs: new LegacyAlias and AesCanonicalBinding; changed HandoffEnvelope, EffectIntent, EffectReceipt, GateReceipt, QualificationReceipt, ReleaseDecision, LKGManifest; unchanged four defs only version bump. Lists cross-field gate rules and 12 positive (P-01..P-12) + 48 negative (N-01..N-48) designed tests. All NOT_RUN; schema file not created by this lane.",
+      "evidence_refs": [
+        "SCH:42-1010",
+        "GATE:53-244",
+        "V2:253-516",
+        "FR3:5"
+      ]
+    },
+    {
+      "id": "V3C-15",
+      "topic": "Section-by-section v2 -> v3 blueprint diff for main",
+      "decision": "Section 9 lists exact changes for v2 sections 4.2/4.3/4.4/5.2-5.5/6.1-6.5/7.1-7.5/8.1-8.5/15, and lists v2 sections that must not change (0,1,2,3,9,10,11,12,13,14). Key rewrite: 7.1 no longer says ONE ECP cannot accept AES LaneLease; it accepts only guard-verified active grant/lane_lease rows and fencing token, never caller-supplied LaneLease objects or requested_authority.",
+      "evidence_refs": [
+        "V2:175-516",
+        "V2:803-836",
+        "AES-orchestrator:597-708",
+        "AES-round_guard:447-529"
+      ]
+    },
+    {
+      "id": "V3C-16",
+      "topic": "Claim ceiling, non-claims and OPEN CRs CR-V3C-01..12",
+      "decision": "Lane delivery only; no source program executed, no tests run, no schema v3 file created, no fresh review of v3; product remains TEST_ENV_ONLY/HOLD/FAIL-CLOSED. Twelve OPEN CRs recorded for main/schema owner/Owner.",
+      "evidence_refs": [
+        "RT:239-244",
+        "AES-policies-authority:9",
+        "AES-policies-qualification:10-15",
+        "FR3:5"
+      ]
+    }
+  ],
+  "blockers": [
+    {
+      "id": "BL-V3C-01",
+      "scope": "downstream main",
+      "text": "Schema v3, updated gate/tests/examples, bundle, JIT rebind and sunf-verify rebind are not implemented or executed by this lane (CR-V3C-01, CR-V3C-09)."
+    },
+    {
+      "id": "BL-V3C-02",
+      "scope": "Owner",
+      "text": "Production gate universe, Owner ACK signing and formal release authority remain undefined; PRODUCTION release is FAIL_CLOSED (CR-V3C-04)."
+    },
+    {
+      "id": "BL-V3C-03",
+      "scope": "Owner / platform",
+      "text": "Canonical principal registry, cryptographic signing and host authenticity attestation are absent; AES receipts report host_authenticity_verified=false (CR-V3C-05)."
+    },
+    {
+      "id": "BL-V3C-04",
+      "scope": "main",
+      "text": "Actual AMBP bundle digest and PA bundle digest for aes_canonical_binding must be filled from the real toolchain receipts; this lane did not read those bundle files and does not fabricate values (CR-V3C-02)."
+    },
+    {
+      "id": "BL-V3C-05",
+      "scope": "runtime",
+      "text": "No SUNF Runtime, no real effect/readback, no RUNTIME_BASELINE_LKG and no restore drill exist; RollbackAvailable remains false (CR-V3C-08)."
+    },
+    {
+      "id": "BL-V3C-06",
+      "scope": "main / AES adapter",
+      "text": "scope.targets subset-of-grant check, ledger-layer idempotency key/payload conflict check, and contract-layer binding of round_guard.effect_reconcile are designed but not wired or tested (CR-V3C-06, CR-V3C-07)."
+    }
+  ],
+  "unresolved_crs": [
+    {
+      "id": "CR-V3C-01",
+      "text": "schema v3 not created; gate/tests/examples not updated",
+      "owner": "main + schema owner"
+    },
+    {
+      "id": "CR-V3C-02",
+      "text": "ambp_bundle_digest and pa_bundle_digest values not filled",
+      "owner": "main"
+    },
+    {
+      "id": "CR-V3C-03",
+      "text": "domain-prefixed canonicalisation and raw-vs-canonical pin digest not frozen",
+      "owner": "schema owner"
+    },
+    {
+      "id": "CR-V3C-04",
+      "text": "production gate universe and Owner ACK signature undefined (R-09)",
+      "owner": "Owner + main"
+    },
+    {
+      "id": "CR-V3C-05",
+      "text": "principal registry / cryptographic signatures / host attestation absent",
+      "owner": "Owner + platform"
+    },
+    {
+      "id": "CR-V3C-06",
+      "text": "EffectIntent scope.targets subset-of-grant adapter not implemented",
+      "owner": "main"
+    },
+    {
+      "id": "CR-V3C-07",
+      "text": "round_guard.effect_reconcile has no attempt_id and evidence is a free string; guard does not store readback or idempotency_key; ledger layer required",
+      "owner": "main + AES owner"
+    },
+    {
+      "id": "CR-V3C-08",
+      "text": "no RUNTIME_BASELINE_LKG; PASS_LOCAL_LKG is historical artifact-level only",
+      "owner": "main"
+    },
+    {
+      "id": "CR-V3C-09",
+      "text": "v3 harness run, bundle, JIT, sunf-verify rebind and fresh review not done",
+      "owner": "main"
+    },
+    {
+      "id": "CR-V3C-10",
+      "text": "attribution wording: AES docs never claim replacing ONE TQAEP; use functional-inheritance + LegacyAlias wording only",
+      "owner": "main"
+    },
+    {
+      "id": "CR-V3C-11",
+      "text": "red-team gaps outside the five upper contracts remain (R-12..R-16, R-18..R-20; broader KAF/rights/JIT/Oracle areas)",
+      "owner": "main + other lanes"
+    },
+    {
+      "id": "CR-V3C-12",
+      "text": "owner/schema-owner decision on LegacyAlias placement in schema and historical alias display policy",
+      "owner": "Owner + schema owner"
+    }
+  ],
+  "notes": [
+    "Lane delivery DONE means research and design delivered only; no source program was executed or imported, no tests or verifier were run, no network was used and no credential was read.",
+    "Report contains five contract sections (3-7), field tables for HandoffEnvelope/aes_canonical_binding/EffectIntent/EffectReceipt/LKGManifest/delivery_binding/schema definitions, state machines for handoff and effect guard+contract layers, rejection matrices per contract, per-section v2->v3 diff, schema v3 delta, 12 positive + 48 negative designed tests (all NOT_RUN), and 88 locators (E-01..E-88; well above the required 25).",
+    "Only files written: research/lanes/upper_contracts/REPORT.md and research/lanes/upper_contracts/result.json. The report hash/size in deliverables were computed before the result.json write; the two files are the only lane artifacts.",
+    "AES docs contain no literal claim that AES replaces ONE ECP or ONE TQAEP; the functional-inheritance conclusion is this lane's analysis from code and policy text and must be attributed as such in the blueprint.",
+    "AES guard APPLIED is not APPLIED_VERIFIED; readback triple plus provider_receipt_ref and observed_digest remain mandatory at the SUNF contract layer.",
+    "PA delivery rollbacks (PAASES_ROLLBACK_RECEIPT / AES_V1_ROLLBACK_RECEIPT / PASS_LOCAL_LKG) are artifact-level evidence only and never qualify as SUNF Runtime LKG.",
+    "Fresh review v3 (ACCEPT_WITH_LIMITATIONS) applies to the v2 run deliverables only; v3 deliverables require a new fresh review after main implements schema/gate updates."
+  ]
+}

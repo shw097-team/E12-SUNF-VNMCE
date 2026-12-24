@@ -1,0 +1,15 @@
+{
+  "schema_version": 3,
+  "kind": "WorkPackage",
+  "id": "M3",
+  "priority": "NOW",
+  "ontology_phase": "GEN2_NATIVE",
+  "depends_on": [
+    "M1",
+    "M2"
+  ],
+  "exit_criteria": [
+    "typed handoff passes AAT and negative tests"
+  ],
+  "rollback": "revoke grant and restore LKG"
+}

@@ -1,0 +1,186 @@
+{
+  "schema_version": 3,
+  "kind": "SUNF_HMGF_V3_VERIFY_RECEIPT",
+  "claim_scope": "TEST_ENV_ONLY",
+  "host_authenticity_verified": false,
+  "formal_qualification": false,
+  "ok": true,
+  "checks": {
+    "source_manifest_recompute": {
+      "ok": true,
+      "detail": {
+        "entries": 26,
+        "mismatches": []
+      }
+    },
+    "session_inventory_recompute": {
+      "ok": true,
+      "detail": {
+        "source": {
+          "files": 65,
+          "bytes": 36542820,
+          "expected": [
+            65,
+            36542820
+          ],
+          "stored": [
+            65,
+            36542820
+          ]
+        },
+        "資料庫/SWNF GENIE": {
+          "files": 2953,
+          "bytes": 407955505,
+          "expected": [
+            2953,
+            407955505
+          ],
+          "stored": [
+            2953,
+            407955505
+          ]
+        },
+        "E12-CRE_Workspace/HY-LTK_Workspace": {
+          "files": 5796,
+          "bytes": 770325182,
+          "expected": [
+            5796,
+            770325182
+          ],
+          "stored": [
+            5796,
+            770325182
+          ]
+        },
+        "SUNF-VNMCE V2.0-HMGF_Workspace": {
+          "files": 0,
+          "bytes": 0,
+          "expected": [
+            0,
+            0
+          ],
+          "stored": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "strict_schema_v3_and_examples": {
+      "ok": true,
+      "detail": {
+        "defs": 13,
+        "all_schema_versions_3": true,
+        "examples": 13,
+        "errors": {}
+      }
+    },
+    "legacy_alias_compatibility_only": {
+      "ok": true,
+      "detail": {
+        "example-legacy-alias-ecp.json": []
+      }
+    },
+    "strict_bundle_six_members": {
+      "ok": true,
+      "detail": {
+        "files": [
+          "bundle.json",
+          "dag.tsv",
+          "packs/PACK01.md",
+          "packs/PACK02.md",
+          "packs/PACK03.md",
+          "packs/PACK04.md"
+        ],
+        "content_digest": "f2c77c2a96836c07cc33a9c1c7ff500ac735af622f88eff7438ed4d0b245fcc5",
+        "bundle_digest": "1f0eb33e96885fa693469658cea6984d645842e759d727e59584092e040c324a",
+        "errors": []
+      }
+    },
+    "bundle_dag_acyclic_ontology_phase": {
+      "ok": true,
+      "detail": {
+        "count": 16,
+        "errors": [],
+        "phases": [
+          "COMPATIBILITY_ADAPTER",
+          "GEN2_NATIVE"
+        ]
+      }
+    },
+    "jit_dynamic_dag_complete": {
+      "ok": true,
+      "detail": {
+        "status": "COMPLETE",
+        "gap_rounds": 1,
+        "triggered": true,
+        "nodes": {
+          "O0": "DONE",
+          "O1": "DONE",
+          "O2": "DONE",
+          "O3": "DONE",
+          "O4": "DONE",
+          "O5": "DONE",
+          "O6": "DONE",
+          "O7": "DONE",
+          "O8": "DONE",
+          "O1b": "DONE",
+          "O3b": "DONE"
+        },
+        "errors": []
+      }
+    },
+    "ckrs_strict_report_audit": {
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "missing_dimensions": [],
+        "locator_count": 13,
+        "explicit_valid": 3,
+        "errors": []
+      }
+    },
+    "evaluation_arms_all_not_run": {
+      "ok": true,
+      "detail": {
+        "arms": [
+          {
+            "id": "A0",
+            "status": "NOT_RUN"
+          },
+          {
+            "id": "A1",
+            "status": "NOT_RUN"
+          },
+          {
+            "id": "A2",
+            "status": "NOT_RUN"
+          },
+          {
+            "id": "A3",
+            "status": "NOT_RUN"
+          },
+          {
+            "id": "A4",
+            "status": "NOT_RUN"
+          }
+        ]
+      }
+    },
+    "blueprint_v3_required_and_cleanroom": {
+      "ok": true,
+      "detail": {
+        "bytes": 123372,
+        "lines": 1062,
+        "sha256": "4e5cd76c896033432512110663b8c033be985b64513dbd7720b835142d75c312",
+        "missing_tokens": [],
+        "legacy_primary_headings_present": [],
+        "missing_aat": []
+      }
+    }
+  },
+  "limitations": [
+    "Structural and deterministic checks only.",
+    "Does not prove semantic truth, independent qualification, production SUNF behavior, Owner ACK, or GitHub readback."
+  ]
+}

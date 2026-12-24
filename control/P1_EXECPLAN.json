@@ -1,0 +1,180 @@
+{
+  "plan_id": "P-SUNF-HMGF-BLUEPRINT-V3-R1",
+  "plan_version": 1,
+  "goal_id": "G-SUNF-HMGF-BLUEPRINT-V3-20261224",
+  "status": "ACTIVE",
+  "change_reason": "v2.0 藍圖修補：修正 ECP/TQAEP 功能承接、納入 V5.5 詞彙 lineage、重構 clean-room ontology，去除 legacy anchoring，更新 AES 1.0.0 loop1 evidence。",
+  "tasks": [
+    {
+      "id": "V3-00",
+      "lane": "main-control",
+      "depends_on": [],
+      "write_scope": [
+        "control/",
+        "assurance/toolchain/"
+      ],
+      "expected": "Goal/PLAN/TASKS/scope/registry、本地 AES/CKRS 工具與收據。",
+      "acceptance_ref": "acceptance://v3-00",
+      "rollback_ref": "保留前版 v2 唯讀；还原本任務 lane 衍生物。"
+    },
+    {
+      "id": "V3-01",
+      "lane": "main-inventory",
+      "depends_on": [
+        "V3-00"
+      ],
+      "write_scope": [
+        "research/source-manifest.json",
+        "research/session-inventory.json",
+        "research/inheritance-ledger.json"
+      ],
+      "expected": "新舊來源、AES active 文件/code、前版 v2 blueprint 清冊與 lineage。",
+      "acceptance_ref": "acceptance://v3-01",
+      "rollback_ref": "保留前版 v2 唯讀；还原本任務 lane 衍生物。"
+    },
+    {
+      "id": "V3-02A",
+      "lane": "subagent-aes-equivalence",
+      "depends_on": [
+        "V3-00"
+      ],
+      "write_scope": [
+        "research/lanes/aes_equivalence/"
+      ],
+      "expected": "以功能原意比對 AES v1.0.0/AMBP 對舊 ECP/TQAEP 的承接與去重，提出責任、schema 與五契約修正。",
+      "acceptance_ref": "acceptance://v3-02a",
+      "rollback_ref": "保留前版 v2 唯讀；还原本任務 lane 衍生物。"
+    },
+    {
+      "id": "V3-02B",
+      "lane": "subagent-ontology-lineage",
+      "depends_on": [
+        "V3-00"
+      ],
+      "write_scope": [
+        "research/lanes/ontology_lineage/"
+      ],
+      "expected": "比對 V5.5 上德不德/無形 HARNESS 與 E10/E12-EDD/E12_SWOF/全域藍圖的詞彙承接鏈，產出 crosswalk 與斷裂診斷。",
+      "acceptance_ref": "acceptance://v3-02b",
+      "rollback_ref": "保留前版 v2 唯讀；还原本任務 lane 衍生物。"
+    },
+    {
+      "id": "V3-02C",
+      "lane": "subagent-upper-contracts",
+      "depends_on": [
+        "V3-00"
+      ],
+      "write_scope": [
+        "research/lanes/upper_contracts/"
+      ],
+      "expected": "重寫 Handoff/Effect-Readback/執行准入與獨立驗收/LKG/責任邊界，使與 AES canonical function 對齊且不重複權威。",
+      "acceptance_ref": "acceptance://v3-02c",
+      "rollback_ref": "保留前版 v2 唯讀；还原本任務 lane 衍生物。"
+    },
+    {
+      "id": "V3-02D",
+      "lane": "subagent-redteam-antianchoring",
+      "depends_on": [
+        "V3-00"
+      ],
+      "write_scope": [
+        "research/lanes/redteam_antianchoring/"
+      ],
+      "expected": "紅隊檢查 duplicate authority、legacy anchoring、overclaim、schema 風險，提出 clean-room ontology-first 結構與 negative tests。",
+      "acceptance_ref": "acceptance://v3-02d",
+      "rollback_ref": "保留前版 v2 唯讀；还原本任務 lane 衍生物。"
+    },
+    {
+      "id": "V3-03",
+      "lane": "main-jit-research",
+      "depends_on": [
+        "V3-01",
+        "V3-02A",
+        "V3-02B",
+        "V3-02C",
+        "V3-02D"
+      ],
+      "write_scope": [
+        "research/brief.json",
+        "research/jit-state.json",
+        "research/research-report.md",
+        "research/report-audit.json"
+      ],
+      "expected": "CKRS brief、O0–O8 dynamic DAG、O4 gap→O1b/O3b、O6 challenge、strict report audit。",
+      "acceptance_ref": "acceptance://v3-03",
+      "rollback_ref": "保留前版 v2 唯讀；还原本任務 lane 衍生物。"
+    },
+    {
+      "id": "V3-04",
+      "lane": "main-blueprint",
+      "depends_on": [
+        "V3-03"
+      ],
+      "write_scope": [
+        "deliverables/SUNF-VNMCE_V2.0-HMGF_工程整合藍圖.md"
+      ],
+      "expected": "完整修補版藍圖 v3（含 ontology-first 重寫與跨版本 crosswalk）。",
+      "acceptance_ref": "acceptance://v3-04",
+      "rollback_ref": "保留前版 v2 唯讀；还原本任務 lane 衍生物。"
+    },
+    {
+      "id": "V3-05",
+      "lane": "main-contracts",
+      "depends_on": [
+        "V3-04"
+      ],
+      "write_scope": [
+        "deliverables/contracts/",
+        "bundle/"
+      ],
+      "expected": "schema v3、examples、strict six-member bundle。",
+      "acceptance_ref": "acceptance://v3-05",
+      "rollback_ref": "保留前版 v2 唯讀；还原本任務 lane 衍生物。"
+    },
+    {
+      "id": "V3-06",
+      "lane": "main-harness",
+      "depends_on": [
+        "V3-04",
+        "V3-05"
+      ],
+      "write_scope": [
+        "harness/",
+        "deterministic-verify",
+        "assurance/"
+      ],
+      "expected": "更新 gate/tests/verifier/secret scan，真正執行與保存 stdout/exit。",
+      "acceptance_ref": "acceptance://v3-06",
+      "rollback_ref": "保留前版 v2 唯讀；还原本任務 lane 衍生物。"
+    },
+    {
+      "id": "V3-07",
+      "lane": "fresh-reviewer",
+      "depends_on": [
+        "V3-04",
+        "V3-06"
+      ],
+      "write_scope": [
+        "assurance/fresh-review-*.md"
+      ],
+      "expected": "fresh-context 對抗審查、blocker 修復、最終 verdict。",
+      "acceptance_ref": "acceptance://v3-07",
+      "rollback_ref": "保留前版 v2 唯讀；还原本任務 lane 衍生物。"
+    },
+    {
+      "id": "V3-08",
+      "lane": "main-publish",
+      "depends_on": [
+        "V3-07"
+      ],
+      "write_scope": [
+        "README.md",
+        "assurance/github/",
+        "control/task-completions.json"
+      ],
+      "expected": "全新公開 repo 建立、push、remote readback、goal closeout。",
+      "acceptance_ref": "acceptance://v3-08",
+      "rollback_ref": "保留前版 v2 唯讀；还原本任務 lane 衍生物。"
+    }
+  ]
+}

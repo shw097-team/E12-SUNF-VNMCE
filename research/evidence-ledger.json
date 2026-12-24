@@ -1,0 +1,207 @@
+{
+  "schema_version": 3,
+  "kind": "EvidenceLedger",
+  "created_at": "2026-12-24T05:46:54.169415+00:00",
+  "claim_ceiling": "CANDIDATE_SUPPORT_ONLY_NOT_CKRS_VERIFIED",
+  "note": "No claim marked VERIFIED: all project self-descriptions are same-lineage; local code/static read not external measurement. Four evidence axes kept separate.",
+  "claims": [
+    {
+      "id": "V3-CL-01",
+      "statement": "AES 1.0.0/AMBP r14 functionally absorbs legacy ECP/Native PEP and TQAEP control/assurance functions across AES orchestrator/RoundGuard/stages_v1/v1_audit/PA assure/Native Host boundary.",
+      "source_locators": [
+        "AES/src/aes/orchestrator.py:3-5,597-690,1048-1309",
+        "AES/src/aes/round_guard.py:438-529",
+        "AES/src/aes/stages_v1.py:47-110",
+        "AES/src/aes/v1_audit.py:988-1083",
+        "AES-PA-ASES/src/pa_ases/assure.py:23-60"
+      ],
+      "axes": {
+        "provenance": {
+          "status": "LOCATOR_AND_HASH_CHECKED"
+        },
+        "independence": {
+          "status": "SAME_PROJECT_LINEAGE_NOT_INDEPENDENT"
+        },
+        "semantic_alignment": {
+          "status": "DIRECT_EXCERPT_OR_CODE_READ_FOR_KEY_CLAIMS"
+        },
+        "challenge": {
+          "status": "INTERNAL_REDTEAM_AND_FRESH_REVIEW"
+        }
+      },
+      "disposition": "SUPPORTED_LOCAL_FUNCTIONAL_MAPPING",
+      "limitation": "same project lineage; not external independent certification"
+    },
+    {
+      "id": "V3-CL-02",
+      "statement": "Single AES control authority must use scope_class ENGINEERING_BUILD vs RUNTIME_EFFECT with separate grants/TTL/evidence and no automatic cross-scope qualification.",
+      "source_locators": [
+        "AES/AMBP/openspec/changes/build-aes/specs/aes/spec.md:98,104,323,359",
+        "research/lanes/aes_equivalence/REPORT.md"
+      ],
+      "axes": {
+        "provenance": {
+          "status": "LOCATOR_AND_HASH_CHECKED"
+        },
+        "independence": {
+          "status": "SAME_PROJECT_LINEAGE_NOT_INDEPENDENT"
+        },
+        "semantic_alignment": {
+          "status": "DIRECT_EXCERPT_OR_CODE_READ_FOR_KEY_CLAIMS"
+        },
+        "challenge": {
+          "status": "INTERNAL_REDTEAM_AND_FRESH_REVIEW"
+        }
+      },
+      "disposition": "RECOMMENDED_ARCHITECTURE_CANDIDATE",
+      "limitation": "safety boundary from AES evidence, not yet implemented as RUNTIME_EFFECT adapter"
+    },
+    {
+      "id": "V3-CL-03",
+      "statement": "V5.5 上德不德/無形 HARNESS/動力場/勢場 is carried forward under RPDF/RPEP, VAGF/MGC/QSRF, Semantic Topology JIT, and MHC/Holon; never literal primary schema.",
+      "source_locators": [
+        "道德經&VNMCE_道德經解碼字典V5.5_藍圖.md:33510-33589,33836-33837,41544",
+        "E10-SUNF-VNMCE V1.3-rc.1 工程整合藍圖.md:6795,7909,8063,8365,8694",
+        "E12_SWOF升級／算法函數代碼_蒸餾_討論.md:301,450-472,748",
+        "12-EDD × HY-LTK × SUNF-VNMCE_全域工程整合藍圖.md:7607,8658-8678,9173-9193"
+      ],
+      "axes": {
+        "provenance": {
+          "status": "LOCATOR_AND_HASH_CHECKED"
+        },
+        "independence": {
+          "status": "SAME_PROJECT_LINEAGE_NOT_INDEPENDENT"
+        },
+        "semantic_alignment": {
+          "status": "DIRECT_EXCERPT_OR_CODE_READ_FOR_KEY_CLAIMS"
+        },
+        "challenge": {
+          "status": "INTERNAL_REDTEAM_AND_FRESH_REVIEW"
+        }
+      },
+      "disposition": "SUPPORTED_CROSSWALK_CANDIDATE",
+      "limitation": "semantic lineage reading; no physical/historical proof"
+    },
+    {
+      "id": "V3-CL-04",
+      "statement": "Harness has four distinct scopes: VNEH concept origin, native/local bounded guard, double CTFE assurance, and AES engineering verification harness; they must be scope-tagged.",
+      "source_locators": [
+        "research/lanes/ontology_lineage/REPORT.md"
+      ],
+      "axes": {
+        "provenance": {
+          "status": "LOCATOR_AND_HASH_CHECKED"
+        },
+        "independence": {
+          "status": "SAME_PROJECT_LINEAGE_NOT_INDEPENDENT"
+        },
+        "semantic_alignment": {
+          "status": "DIRECT_EXCERPT_OR_CODE_READ_FOR_KEY_CLAIMS"
+        },
+        "challenge": {
+          "status": "INTERNAL_REDTEAM_AND_FRESH_REVIEW"
+        }
+      },
+      "disposition": "SUPPORTED_CROSSWALK_CANDIDATE",
+      "limitation": "from local lineage lane; no external independent review"
+    },
+    {
+      "id": "V3-CL-05",
+      "statement": "Primary GEN2 ontology is MHC/Cell/Holon + RPDF/RPEP + VAGF/MGC/QSRF + Semantic Topology JIT + AES EAG/IAG/effect/LKG; Agent/Harness/Loop only compatibility projections.",
+      "source_locators": [
+        "research/lanes/redteam_antianchoring/REPORT.md",
+        "research/lanes/upper_contracts/REPORT.md"
+      ],
+      "axes": {
+        "provenance": {
+          "status": "LOCATOR_AND_HASH_CHECKED"
+        },
+        "independence": {
+          "status": "SAME_PROJECT_LINEAGE_NOT_INDEPENDENT"
+        },
+        "semantic_alignment": {
+          "status": "DIRECT_EXCERPT_OR_CODE_READ_FOR_KEY_CLAIMS"
+        },
+        "challenge": {
+          "status": "INTERNAL_REDTEAM_AND_FRESH_REVIEW"
+        }
+      },
+      "disposition": "RECOMMENDED_CLEANROOM_CANDIDATE",
+      "limitation": "architecture design; no measured efficiency claim"
+    },
+    {
+      "id": "V3-CL-06",
+      "statement": "Effect/Readback target schema is additive beyond current AES RoundGuard fields; UNKNOWN reconcile/one retry and readback triple are required, but readback-bound fields are not all implemented yet.",
+      "source_locators": [
+        "AES/src/aes/round_guard.py:438-529",
+        "AES/AMBP/openspec/changes/build-aes/specs/aes/spec.md:26,50,359"
+      ],
+      "axes": {
+        "provenance": {
+          "status": "LOCATOR_AND_HASH_CHECKED"
+        },
+        "independence": {
+          "status": "SAME_PROJECT_LINEAGE_NOT_INDEPENDENT"
+        },
+        "semantic_alignment": {
+          "status": "DIRECT_EXCERPT_OR_CODE_READ_FOR_KEY_CLAIMS"
+        },
+        "challenge": {
+          "status": "INTERNAL_REDTEAM_AND_FRESH_REVIEW"
+        }
+      },
+      "disposition": "PARTIAL_IMPLEMENTATION_TARGET_REQUIRED",
+      "limitation": "must not claim full readback enforcement"
+    },
+    {
+      "id": "V3-CL-07",
+      "statement": "AES review/acceptance receipts are digest-sealed with context separation, not cryptographic signatures; principal registry/COI/external trust anchor remain open.",
+      "source_locators": [
+        "AES/src/aes/stages_v1.py:47-110,139-201",
+        "AES/src/aes/v1_audit.py:988-1083",
+        "research/lanes/aes_equivalence/REPORT.md"
+      ],
+      "axes": {
+        "provenance": {
+          "status": "LOCATOR_AND_HASH_CHECKED"
+        },
+        "independence": {
+          "status": "SAME_PROJECT_LINEAGE_NOT_INDEPENDENT"
+        },
+        "semantic_alignment": {
+          "status": "DIRECT_EXCERPT_OR_CODE_READ_FOR_KEY_CLAIMS"
+        },
+        "challenge": {
+          "status": "INTERNAL_REDTEAM_AND_FRESH_REVIEW"
+        }
+      },
+      "disposition": "LIMITATION_ESTABLISHED",
+      "limitation": "signature_ref fields are candidate requirement only"
+    },
+    {
+      "id": "V3-CL-08",
+      "statement": "PA delivery_v1 provides local install readback and InstallLKG rollback; SUNF product RuntimeLKG and production rollback remain NOT_RUN/HOLD.",
+      "source_locators": [
+        "AES/README.md",
+        "AES/RELEASE-v1.0.0.md",
+        "research/lanes/aes_equivalence/REPORT.md"
+      ],
+      "axes": {
+        "provenance": {
+          "status": "LOCATOR_AND_HASH_CHECKED"
+        },
+        "independence": {
+          "status": "SAME_PROJECT_LINEAGE_NOT_INDEPENDENT"
+        },
+        "semantic_alignment": {
+          "status": "DIRECT_EXCERPT_OR_CODE_READ_FOR_KEY_CLAIMS"
+        },
+        "challenge": {
+          "status": "INTERNAL_REDTEAM_AND_FRESH_REVIEW"
+        }
+      },
+      "disposition": "LIMITATION_ESTABLISHED",
+      "limitation": "no production LKG claim"
+    }
+  ]
+}

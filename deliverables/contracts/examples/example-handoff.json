@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "kind": "HandoffEnvelope",
+  "handoff_id": "ho:v3:001",
+  "from_domain": "FDE",
+  "to_domain": "SUNF-VNMCE",
+  "work_order_ref": "wo:v3:001",
+  "aes_manifest_ref": "aes-manifest:sha256:0000000000000000000000000000000000000000000000000000000000000000",
+  "subject_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+  "scope_ref": "scope:v3",
+  "scope_digest": "2222222222222222222222222222222222222222222222222222222222222222",
+  "contract_versions": [
+    {
+      "contract": "sunf-hmgf-contract-v3",
+      "version": "3.0.0-candidate"
+    }
+  ],
+  "ontology_version": "GEN2_ONTOLOGY_V3",
+  "mapped_types": [
+    "WorkOrder",
+    "EffectIntent"
+  ],
+  "records": [
+    "record:v3:001"
+  ],
+  "inputs": [
+    "bundle:v3"
+  ],
+  "outputs": [
+    "projection:v3"
+  ],
+  "evidence_refs": [
+    "evidence:v3"
+  ],
+  "open_crs": [],
+  "requested_authority": "RUNTIME_EFFECT",
+  "authority_granted": false,
+  "issued_at": "2026-12-24T00:00:00Z",
+  "expires_at": "2027-12-24T00:00:00Z"
+}

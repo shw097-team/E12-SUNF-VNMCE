@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "kind": "ReleaseDecision",
+  "subject_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+  "scope_digest": "2222222222222222222222222222222222222222222222222222222222222222",
+  "gate_packet_digest": "1111111111111111111111111111111111111111111111111111111111111111",
+  "required_gates": [
+    {
+      "gate_id": "AES-EXECUTION-GRANT",
+      "passed": true,
+      "receipt_ref": "receipt:v3:AES-EXECUTION-GRANT"
+    },
+    {
+      "gate_id": "AES-EFFECT-RECONCILE",
+      "passed": true,
+      "receipt_ref": "receipt:v3:AES-EFFECT-RECONCILE"
+    },
+    {
+      "gate_id": "AES-FSAR-INDEPENDENT",
+      "passed": true,
+      "receipt_ref": "receipt:v3:AES-FSAR-INDEPENDENT"
+    },
+    {
+      "gate_id": "AES-VERIFY-ACCEPT-MISSION",
+      "passed": true,
+      "receipt_ref": "receipt:v3:AES-VERIFY-ACCEPT-MISSION"
+    },
+    {
+      "gate_id": "PA-ASS-SURE-EXACT-SET",
+      "passed": true,
+      "receipt_ref": "receipt:v3:PA-ASS-SURE-EXACT-SET"
+    },
+    {
+      "gate_id": "AES-LKG-ROLLBACK",
+      "passed": true,
+      "receipt_ref": "receipt:v3:AES-LKG-ROLLBACK"
+    }
+  ],
+  "owner_ack": {
+    "confirmed": true,
+    "ack_ref": "owner-ack:v3",
+    "subject_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+    "scope_digest": "2222222222222222222222222222222222222222222222222222222222222222"
+  },
+  "local_only_marker": false,
+  "release_scope": "scope:v3",
+  "decided_at": "2026-12-24T00:00:00Z"
+}
