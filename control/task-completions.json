@@ -1,0 +1,139 @@
+{
+  "schema_version": 1,
+  "kind": "TaskCompletionLedger",
+  "goal_id": "G-SUNF-HMGF-BLUEPRINT-V3-20261224",
+  "plan_id": "P-SUNF-HMGF-BLUEPRINT-V3-R1",
+  "completed_at": "2026-12-24T06:23:15.776770+00:00",
+  "claim_scope": "TEST_ENV_ONLY",
+  "tasks": [
+    {
+      "id": "V3-00",
+      "status": "DONE",
+      "evidence": [
+        "control/G0_GOAL_CARD.json",
+        "control/P1_EXECPLAN.json",
+        "assurance/toolchain/aes-version.json",
+        "assurance/toolchain/aes-doctor.stdout.json",
+        "assurance/toolchain/ckrs-version.json"
+      ]
+    },
+    {
+      "id": "V3-01",
+      "status": "DONE",
+      "evidence": [
+        "research/source-manifest.json",
+        "research/session-inventory.json",
+        "research/inheritance-ledger.json",
+        "research/path-normalization-ledger.json"
+      ]
+    },
+    {
+      "id": "V3-02A",
+      "status": "DONE",
+      "evidence": [
+        "research/lanes/aes_equivalence/REPORT.md",
+        "research/lanes/aes_equivalence/result.json",
+        "research/lanes/aes_equivalence/POST_READ_DRIFT.md"
+      ]
+    },
+    {
+      "id": "V3-02B",
+      "status": "DONE",
+      "evidence": [
+        "research/lanes/ontology_lineage/REPORT.md",
+        "research/lanes/ontology_lineage/result.json"
+      ]
+    },
+    {
+      "id": "V3-02C",
+      "status": "DONE",
+      "evidence": [
+        "research/lanes/upper_contracts/REPORT.md",
+        "research/lanes/upper_contracts/result.json",
+        "research/lanes/upper_contracts/POST_READ_DRIFT.md"
+      ]
+    },
+    {
+      "id": "V3-02D",
+      "status": "DONE",
+      "evidence": [
+        "research/lanes/redteam_antianchoring/REPORT.md",
+        "research/lanes/redteam_antianchoring/result.json"
+      ]
+    },
+    {
+      "id": "V3-03",
+      "status": "DONE",
+      "evidence": [
+        "research/brief.json",
+        "research/brief-scope-resolution.json",
+        "research/scope.json",
+        "research/jit-state.json",
+        "evidence/jit-final-status.json",
+        "research/report-audit.json",
+        "research/evidence-ledger.json",
+        "research/gap-closure-note-v3.md"
+      ]
+    },
+    {
+      "id": "V3-04",
+      "status": "DONE",
+      "evidence": [
+        "deliverables/SUNF-VNMCE_V2.0-HMGF_工程整合藍圖.md",
+        "research/research-report.md",
+        "deliverables/sections_v3/"
+      ]
+    },
+    {
+      "id": "V3-05",
+      "status": "DONE",
+      "evidence": [
+        "deliverables/contracts/sunf-hmgf-contract-v3.schema.json",
+        "deliverables/contracts/examples/",
+        "bundle/bundle.json",
+        "bundle/dag.tsv",
+        "bundle/packs/"
+      ]
+    },
+    {
+      "id": "V3-06",
+      "status": "DONE",
+      "evidence": [
+        "harness/sunf_gate.py",
+        "harness/test_sunf_gate.py",
+        "evidence/unit-tests.txt",
+        "assurance/sunf-verify.json",
+        "assurance/secret-scan.json",
+        "harness/build_bundle.py",
+        "harness/sunf_verify.py",
+        "harness/secret_scan.py"
+      ]
+    },
+    {
+      "id": "V3-07",
+      "status": "DONE",
+      "evidence": [
+        "assurance/fresh-review-v1.md",
+        "research/fresh-review-repair-ledger.json",
+        "assurance/fresh-review-v2.md"
+      ]
+    },
+    {
+      "id": "V3-08",
+      "status": "DONE",
+      "evidence": [
+        "README.md",
+        "assurance/github/remote-readback.json",
+        "research/delivery-manifest.json",
+        "control/TASKS.md"
+      ]
+    }
+  ],
+  "limits": [
+    "All local verification is TEST_ENV_ONLY; host_authenticity_verified=false; formal_qualification=false.",
+    "No formal qualification, Owner ACK, J5, production SUNF Runtime, RuntimeLKG or production release.",
+    "AAT-01..10 numbered behavioral acceptance is NOT_RUN; AAT-07/08 have no implementation.",
+    "GitHub remote readback is byte/SHA proof for the recorded content commit; the root final readback records the subsequent metadata HEAD.",
+    "Fresh-context review is process separation, not cryptographic signature or host attestation."
+  ]
+}

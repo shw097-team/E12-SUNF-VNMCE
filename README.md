@@ -11,7 +11,7 @@
 
 1. **主藍圖**：[`deliverables/SUNF-VNMCE_V2.0-HMGF_工程整合藍圖.md`](deliverables/SUNF-VNMCE_V2.0-HMGF_工程整合藍圖.md) — §0–§15 十六章；§4–§8 為五個 SUNF 上位契約章。
 2. **研究報告**：[`research/research-report.md`](research/research-report.md) — Functions／Evidence／Limitations 與 strict CKRS audit（[`research/report-audit.json`](research/report-audit.json)）。
-3. **Fresh-context reviews**：[`assurance/fresh-review-v1.md`](assurance/fresh-review-v1.md)（首次 `REJECT`、3 blocking findings）及後續修補複核；修補帳見 [`research/fresh-review-repair-ledger.json`](research/fresh-review-repair-ledger.json)。
+3. **Fresh-context reviews**：[`assurance/fresh-review-v1.md`](assurance/fresh-review-v1.md)（首次 `REJECT`、3 blocking findings）→ 修補 → [`assurance/fresh-review-v2.md`](assurance/fresh-review-v2.md)（`ACCEPT`、0 blocking；reviewed commit `a983aba…`）；修補帳見 [`research/fresh-review-repair-ledger.json`](research/fresh-review-repair-ledger.json)。
 4. **四條唯讀研究 lane**：
    - [`research/lanes/aes_equivalence/REPORT.md`](research/lanes/aes_equivalence/REPORT.md) — AES 1.0.0 功能承接 ECP／Native PEP／TQAEP；v2 衝突與 blocker。
    - [`research/lanes/ontology_lineage/REPORT.md`](research/lanes/ontology_lineage/REPORT.md) — V5.5「上德不德／無形 HARNESS／動力場／勢場」跨版本 crosswalk。
@@ -82,7 +82,15 @@ v3 一級法位改為 `L0 VNMCE invariants／Owner scope／effect boundary → L
 - **Bundle**：六成員（`bundle.json`＋4 PACK＋`dag.tsv`），members／content digest／bundle digest／canonical blueprint SHA 檢查通過；`dag.tsv` 16 WP 無環，含 `ontology_phase`。
 - **Report audit**：CKRS strict coverage `ok=true`，missing dimensions `[]`；結構／grep 覆蓋不等於語義真值或全文逐句閱讀。
 - **Secret scan**：公開前 pattern scan 0 findings（僅 pattern-based，不能絕對證明）。
-- **Fresh review**：v1 `REJECT`（B-01 JIT／verify 狀態、B-02 AAT 過度宣稱、B-03 交付物缺失）；所有 blocking 已修補／完成，v2 複核結果見 `assurance/fresh-review-v2.md`（若尚未產生則以 v1 的 blocker 狀態為準，不以本文宣稱取代收據）。
+- **Fresh review**：v1 `REJECT`（B-01 JIT／verify 狀態、B-02 AAT 過度宣稱、B-03 交付物缺失）；Main 逐項修補後，fresh-context reviewer v2 獨立重跑 103 tests、`sunf_verify.py` 與 CKRS `jit-status`，回傳 **`ACCEPT`、0 blocking**（B-01/B-02/B-03 全部 PASS）。Review context separation 僅為 process separation，不是密碼學簽章／host attestation／J5。
+
+### Fresh-review v2 非阻斷註記（依 reviewer 原文，不修改已審 hash）
+
+1. **NB-01（editorial chronology）**：藍圖 §12.1 將 fresh-review v2 寫在 O7/O8 之前；實際 persisted event 是 O6/O7/O8 先 DONE，v2 為後續複核。JIT 狀態與證據正確，列為下次編輯文字修正，不動已受審藍圖 hash。
+2. **NB-02（readback scope）**：repo 內 `assurance/github/remote-readback.json` 證明的是內容 commit；後續 metadata commit 以此模式記錄，最終 commit readback 由 workspace 根 `FINAL_REMOTE_READBACK_V3_2026-12-24.json` 補足。
+3. **NB-03（ignored cache）**：`harness/__pycache__/*.pyc` 為未追蹤／被忽略的本機快取，從未進入 Git；交付前清除。
+4. **NB-04（event-time digests）**：`research/jit-state.json.artifacts[]` 是 CKRS 事件時 SHA，不是 current-file digest map；current manifest／bundle 才是現行 digest 權威。
+5. **NB-05（prospective wording）**：部分 WorkPackage future exit criteria 使用「passes AAT」現在式；其為前瞻退出條件，本輪 AAT 行為驗收仍 `NOT_RUN`，不得誤讀為已通過。
 
 ## 重跑（於本目錄）
 

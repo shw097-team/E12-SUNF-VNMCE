@@ -12,5 +12,5 @@
 | V3-04 | main-blueprint | V3-03 | DONE | deliverables/SUNF-VNMCE_V2.0-HMGF_工程整合藍圖.md |
 | V3-05 | main-contracts | V3-04 | DONE | deliverables/contracts/sunf-hmgf-contract-v3.schema.json, bundle/ |
 | V3-06 | main-harness | V3-04,V3-05 | DONE | harness/ (103 tests), assurance/sunf-verify.json (ok=true) |
-| V3-07 | fresh-reviewer | V3-04,V3-06 | REPAIRED_AWAITING_V2 | assurance/fresh-review-v1.md (REJECT), research/fresh-review-repair-ledger.json |
-| V3-08 | main-publish | V3-07 | READBACK_OK_AWAITING_V2_AND_FINAL_MANIFEST | README.md, public repo shw097-team/E12-SUNF-VNMCE-V3, assurance/github/remote-readback.json, research/delivery-manifest.json |
+| V3-07 | fresh-reviewer | V3-04,V3-06 | DONE | assurance/fresh-review-v1.md (REJECT), research/fresh-review-repair-ledger.json, assurance/fresh-review-v2.md (ACCEPT) |
+| V3-08 | main-publish | V3-07 | DONE | README.md, public repo shw097-team/E12-SUNF-VNMCE-V3, assurance/github/remote-readback.json, research/delivery-manifest.json, control/task-completions.json |

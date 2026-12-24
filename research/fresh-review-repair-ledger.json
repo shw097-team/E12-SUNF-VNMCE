@@ -86,5 +86,38 @@
   "limitations": [
     "Fresh-context review is process separation, not cryptographic signature, host attestation, J5, formal qualification or Owner ACK.",
     "All local checks remain TEST_ENV_ONLY."
-  ]
+  ],
+  "v2_review_ref": "assurance/fresh-review-v2.md",
+  "v2_verdict": "ACCEPT",
+  "v2_reviewed_commit_sha": "a983aba3dbb091d6ffefed1c1f9fc00e23bd89ae",
+  "v2_blocking_findings": [],
+  "v2_resolved_v1_blockers": {
+    "B-01": "PASS",
+    "B-02": "PASS",
+    "B-03": "PASS"
+  },
+  "v2_non_blocking_disposition": [
+    {
+      "id": "NB-01",
+      "disposition": "Documented in README; editorial chronology wording left unchanged after review to preserve reviewed blueprint hash."
+    },
+    {
+      "id": "NB-02",
+      "disposition": "Post-commit remote readback recorded in assurance/github/remote-readback.json and workspace-root final readback; no network claim in reviewer v2."
+    },
+    {
+      "id": "NB-03",
+      "disposition": "Ignored __pycache__ removed from workspace; it was never tracked or committed."
+    },
+    {
+      "id": "NB-04",
+      "disposition": "JIT artifacts[] preserved as historical event-time digests; current manifests/bundle carry current digests."
+    },
+    {
+      "id": "NB-05",
+      "disposition": "Prospective WorkPackage exit criteria documented as future requirements; current AAT behavioral status remains NOT_RUN."
+    }
+  ],
+  "repair_status": "CLOSED",
+  "updated_at": "2026-12-24T06:23:15.776770+00:00"
 }
