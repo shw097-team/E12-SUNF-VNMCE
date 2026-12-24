@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "kind": "AES_ACTIVATION_RECEIPT_V2",
+  "ok": true,
+  "status": "LOCAL_TEST_ENV_ONLY",
+  "activation_id": "act2-aa30c5b147f7417e",
+  "profile": "aes-joint",
+  "mission_id": "e12-sunf-master-research-20261224",
+  "mode": "M2",
+  "goal_binding_digest": "575622da30e099ffd55426871c566ea99a5a5848ce411df2d3cb47ccf3b15338",
+  "goal_digest": "2ef0d54fefad296366618f824a63d880f42c8862db385b9886696dec85e7661c",
+  "plan_id": "P-E12-SUNF-MASTER-RESEARCH",
+  "plan_revision": 2,
+  "plan_digest": "c322dcd7c1d96e61f3092bd7e7af4c7a96c2bc4e5651b92db7952aa7e5c33639",
+  "lane_matrix_digest": "8c1c9fd1f94a318ca1e82c3d0ffdaefec0aa366fbb330e243d0b2085b6fa6a28",
+  "host_capability_digest": "45dbe1a7b798baecbb67c77f0ac2619bf624be1d88241c2226268f71b663ca76",
+  "ckrs_binding_digest": null,
+  "lanes": [
+    {
+      "lane_id": "main-canonical",
+      "role": "implementer",
+      "write_scope": [
+        "control/",
+        "research/source-inventory.json",
+        "research/scope.json",
+        "research/registry.json",
+        "research/brief.json",
+        "research/jit-state.json",
+        "research/synthesis/",
+        "research/research-report.md",
+        "research/report-audit.json",
+        "research/query-summary.json",
+        "research/delivery-manifest.json",
+        "deliverables/",
+        "README.md",
+        "assurance/",
+        "harness/",
+        "evidence/"
+      ],
+      "read_only": false,
+      "canonical_writer": false,
+      "worktree": ".worktrees/main-canonical",
+      "base_commit": "8e994b5",
+      "agent_id": "main"
+    },
+    {
+      "lane_id": "lane-primary",
+      "role": "researcher",
+      "write_scope": [
+        "research/lane_sunf/"
+      ],
+      "read_only": true,
+      "canonical_writer": false,
+      "worktree": ".worktrees/lane-primary",
+      "base_commit": "8e994b5",
+      "agent_id": "pending-subagent-A"
+    },
+    {
+      "lane_id": "lane-blueprints",
+      "role": "researcher",
+      "write_scope": [
+        "research/lane_blueprints/"
+      ],
+      "read_only": true,
+      "canonical_writer": false,
+      "worktree": ".worktrees/lane-blueprints",
+      "base_commit": "8e994b5",
+      "agent_id": "pending-subagent-B"
+    },
+    {
+      "lane_id": "lane-legacy",
+      "role": "researcher",
+      "write_scope": [
+        "research/lane_legacy/"
+      ],
+      "read_only": true,
+      "canonical_writer": false,
+      "worktree": ".worktrees/lane-legacy",
+      "base_commit": "8e994b5",
+      "agent_id": "pending-subagent-C"
+    }
+  ],
+  "lane_waves": [
+    3,
+    1
+  ],
+  "authorized_by": "main",
+  "host_authenticity_verified": false,
+  "claim_ceiling": "TEST_ENV_ONLY_NOT_ATTESTATION",
+  "created_at": "2026-12-24T10:33:12Z",
+  "digest": "82aff037aa981619452e03059884fd6f61e9d24291a2959ccf4d09d4af11965f"
+}

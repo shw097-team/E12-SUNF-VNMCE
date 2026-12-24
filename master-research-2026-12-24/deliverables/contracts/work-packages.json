@@ -1,0 +1,162 @@
+{
+  "schema_version": 1,
+  "kind": "CANDIDATE_WORK_PACKAGE_DAG",
+  "claim_ceiling": "PLANNING_ONLY_NOT_EXECUTED",
+  "work_packages": [
+    {
+      "id": "W0",
+      "priority": "NOW",
+      "title": "Baseline freeze and namespace decision",
+      "depends_on": [],
+      "exit_criteria": [
+        "freeze source 65/64-unique manifest",
+        "freeze authority hierarchy and terminology",
+        "Owner approves E12-11+1/PRIOR namespace and K0/Oracle"
+      ],
+      "rollback": "keep old read-only baseline"
+    },
+    {
+      "id": "W1",
+      "priority": "NOW",
+      "title": "Single source/evidence registry and rights ledger",
+      "depends_on": [
+        "W0"
+      ],
+      "exit_criteria": [
+        "each source has hash/version/rights/duplicate status",
+        "no unapproved code execution",
+        "CR IDs recorded"
+      ],
+      "rollback": "discard derived index; originals intact"
+    },
+    {
+      "id": "W2",
+      "priority": "NOW",
+      "title": "Minimal append-only E12-KAF registry (single store, five views)",
+      "depends_on": [
+        "W1"
+      ],
+      "exit_criteria": [
+        "record envelope schema and negative tests",
+        "append-only revision/parent digest",
+        "stale propagation; 5 logical asset views"
+      ],
+      "rollback": "restore prior read-only index"
+    },
+    {
+      "id": "W3",
+      "priority": "NOW",
+      "title": "First vertical slice: one authorized source to SUNF read-only handoff",
+      "depends_on": [
+        "W1",
+        "W2"
+      ],
+      "exit_criteria": [
+        "SourceSpan→claim→IR/AFC candidate→KAF record→local tests/negative cases→fresh review→read-only HandoffEnvelope",
+        "only TEST_ENV_ONLY, no native effect"
+      ],
+      "rollback": "remove candidate slice and mark downstream STALE"
+    },
+    {
+      "id": "W4",
+      "priority": "NEXT",
+      "title": "E12-CTFE + Engineering Navigator reference implementation",
+      "depends_on": [
+        "W2",
+        "W3"
+      ],
+      "exit_criteria": [
+        "D0-D7/IR0-4 fixtures; REUSE/ADAPT/COMPOSE/EXTEND/RESEARCH/REJECT cases; no forced executable mapping"
+      ],
+      "rollback": "revert to candidate-only specification"
+    },
+    {
+      "id": "W5",
+      "priority": "NEXT",
+      "title": "SUNF typed handoff/admission harness and rollback drill",
+      "depends_on": [
+        "W3"
+      ],
+      "exit_criteria": [
+        "16 contracts mapping; 24 invariants tests; effect id/idempotency/UNKNOWN reconcile; independent reviewer; LKG drill"
+      ],
+      "rollback": "revoke candidate handoff, retain LKG"
+    },
+    {
+      "id": "W6",
+      "priority": "NEXT",
+      "title": "HY-LTK candidate reference adapter",
+      "depends_on": [
+        "W1",
+        "W4"
+      ],
+      "exit_criteria": [
+        "rc2 §§1-8/base hash validated; 10 stale patterns blocked; no dispatcher/trainer/authority"
+      ],
+      "rollback": "disable adapter; keep read-only documents"
+    },
+    {
+      "id": "W7",
+      "priority": "NEXT",
+      "title": "Optional HQMCF math guard/adapter",
+      "depends_on": [
+        "W4"
+      ],
+      "exit_criteria": [
+        "QF01-08 mapping, IR4 requires bridge/CP-TP-TNI/independent review; all V7 gates remain explicit"
+      ],
+      "rollback": "classical-only candidate; math guard disabled"
+    },
+    {
+      "id": "W8",
+      "priority": "LATER",
+      "title": "A0-A4 equal-budget evaluation and value proof",
+      "depends_on": [
+        "W3",
+        "W4",
+        "W5",
+        "W6",
+        "W7"
+      ],
+      "exit_criteria": [
+        "pre-registered tasks/holdout/budgets; cost and quality; safety hard gates; no invented percentages"
+      ],
+      "rollback": "return to A0/A1 baseline"
+    },
+    {
+      "id": "W9",
+      "priority": "REJECT",
+      "title": "Direct source-code execution or automatic promotion from candidate to production",
+      "depends_on": [],
+      "exit_criteria": [],
+      "rollback": "quarantine; require new scope, sandbox, rights, independent acceptance"
+    }
+  ],
+  "evaluations": [
+    {
+      "id": "A0",
+      "status": "NOT_RUN",
+      "purpose": "current CANON/manual-tool baseline"
+    },
+    {
+      "id": "A1",
+      "status": "NOT_RUN",
+      "purpose": "+ CKRS evidence loop"
+    },
+    {
+      "id": "A2",
+      "status": "NOT_RUN",
+      "purpose": "+ E12-CTFE IR/AFC candidates"
+    },
+    {
+      "id": "A3",
+      "status": "NOT_RUN",
+      "purpose": "+ E12-KAF + AES/FDE + SUNF read-only handoff"
+    },
+    {
+      "id": "A4",
+      "status": "NOT_RUN",
+      "purpose": "minimum-gate ablation"
+    }
+  ]
+}

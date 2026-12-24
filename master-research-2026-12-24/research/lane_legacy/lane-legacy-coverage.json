@@ -1,0 +1,993 @@
+{
+  "schema": "aes-ckrs.lane-legacy.coverage/1",
+  "lane": "lane-legacy",
+  "source_root": "source",
+  "scope_note": "只覆蓋 control/lane_assignments.json lane-legacy.files 的 34 檔；唯讀來源、未碰 GitHub。全檔 bytes/SHA/structure 掃描；深度閱讀集中於規範、公式、Prompt、限制、版本差異與收據段，未聲稱 377,869 行逐句人工語義裁決。",
+  "file_count": 34,
+  "unique_sha256": 34,
+  "total_bytes": 20077402,
+  "total_lines": 377869,
+  "evidence_total": 120,
+  "files_with_evidence": 34,
+  "duplicate_or_embedded_finding": "HQMCF/歷史藍圖/HQMCF-QFC_藍圖.md 的完整原始 bytes 以子字串存在於 HQMCF-QFC V7.0-MCF_藍圖.md（後者附錄 D，自 L3218 起）；統計不重複計為獨立來源。",
+  "hash_verification": "34/34 實際 SHA-256 與 lane 清冊逐檔計算；23 檔在 INPUTS_MANIFEST_v1.1.1.json 中同 SHA 命中、0 hash diff；10 檔為 v1.1.1 output/report、1 檔 V7 藍圖為清冊路徑漂移（同 SHA）。",
+  "files": [
+    {
+      "index": 1,
+      "source_path": "HQMCF/報告_CLOESOUT_HANDOFF/current_handoff_v1.1.1.json",
+      "bytes": 1657,
+      "lines": 44,
+      "sha256": "ca5498e015e1909962e6187e38d3ba78a5620327dff905541bda06c830911c9e",
+      "group": "closeout_handoff",
+      "sections_read": [
+        "全檔 44 行"
+      ],
+      "topics": [
+        "handoff",
+        "public sync",
+        "L5 boundary"
+      ],
+      "contribution": "v1.1.1 現行交接指標：public candidate 不是 L5，終態為本地候選。",
+      "limitation": "僅索引／狀態摘錄，本身不重算前序收據；須配 final receipts。",
+      "maturity": "LOCAL_CANDIDATE_INDEX",
+      "authority_in_lane": "v1.1.1 handoff pointer",
+      "evidence_count": 2,
+      "evidence_claim_ids": [
+        "LEG-001",
+        "LEG-002"
+      ]
+    },
+    {
+      "index": 2,
+      "source_path": "HQMCF/報告_CLOESOUT_HANDOFF/HY-LTK_CLOSEOUT_2026-12-14.md",
+      "bytes": 6464,
+      "lines": 141,
+      "sha256": "e7e688f9202ced664e54bc9d27b35d3dd62e725fa65f28be1815cb4f240871fc",
+      "group": "closeout_handoff",
+      "sections_read": [
+        "全檔 141 行"
+      ],
+      "topics": [
+        "v1.0 closeout",
+        "L2 candidate",
+        "CR open",
+        "CBETA rights",
+        "non-claims"
+      ],
+      "contribution": "保留 v1.0/v1.1 本地候選範圍、750 CR 未關、10 stale、權利與非宣稱。",
+      "limitation": "後段 v1.1 摘要活化頭資訊，最新終態須以 v1.1.1 檔為準。",
+      "maturity": "LOCAL_CANDIDATE_V1.0_V1.1",
+      "authority_in_lane": "historical closeout",
+      "evidence_count": 4,
+      "evidence_claim_ids": [
+        "LEG-003",
+        "LEG-004",
+        "LEG-005",
+        "LEG-006"
+      ]
+    },
+    {
+      "index": 3,
+      "source_path": "HQMCF/報告_CLOESOUT_HANDOFF/HY-LTK_FINAL_CLOSEOUT_2026-12-14_v1.1.1.md",
+      "bytes": 1905,
+      "lines": 51,
+      "sha256": "a1201f59157a51e1c8b284f843648a51c6fbdf563b6b732a1ab3997c9d9914f7",
+      "group": "closeout_handoff",
+      "sections_read": [
+        "全檔 51 行"
+      ],
+      "topics": [
+        "v1.1.1 final closeout",
+        "D1-D8",
+        "L3-L5 missing",
+        "750 CR",
+        "10 stale"
+      ],
+      "contribution": "確認 v1.1.1 本地收斂但未獨立語義／正式發布。",
+      "limitation": "D1-D8 是本地檢查布林，不替代外部 reviewer、native receiver 或 owner release。",
+      "maturity": "LOCAL_CANDIDATE_V1.1.1",
+      "authority_in_lane": "final closeout",
+      "evidence_count": 3,
+      "evidence_claim_ids": [
+        "LEG-007",
+        "LEG-008",
+        "LEG-009"
+      ]
+    },
+    {
+      "index": 4,
+      "source_path": "HQMCF/報告_CLOESOUT_HANDOFF/HY-LTK_FINAL_HANDOFF_2026-12-14_v1.1.1.md",
+      "bytes": 2388,
+      "lines": 61,
+      "sha256": "42e00c00fb33ba482b3829f3ccd546eb078aea9fa603015ff937d3703dca3035",
+      "group": "closeout_handoff",
+      "sections_read": [
+        "全檔 61 行"
+      ],
+      "topics": [
+        "read order",
+        "external next actions",
+        "hard boundaries",
+        "recovery"
+      ],
+      "contribution": "清楚列出外部 blocker 與禁止動作，適合作交接入口。",
+      "limitation": "外部動作全仍 MISSING／WAITING_EXTERNAL。",
+      "maturity": "LOCAL_CANDIDATE_V1.1.1",
+      "authority_in_lane": "final handoff",
+      "evidence_count": 2,
+      "evidence_claim_ids": [
+        "LEG-010",
+        "LEG-011"
+      ]
+    },
+    {
+      "index": 5,
+      "source_path": "HQMCF/報告_CLOESOUT_HANDOFF/HY-LTK_FINAL_REPORT_2026-12-14_v1.1.1.md",
+      "bytes": 4456,
+      "lines": 88,
+      "sha256": "dcf69882dca995c212206e9de8b05d8319806d63054c18f43c89bfe3e3af1b9e",
+      "group": "closeout_handoff",
+      "sections_read": [
+        "全檔 88 行"
+      ],
+      "topics": [
+        "source recovery",
+        "C3 candidate",
+        "regression counts",
+        "V7 1000 missing"
+      ],
+      "contribution": "彙整來源 127/127 恢復、C3 same-model、C5=0、V7 1000-case 缺失與交付範圍。",
+      "limitation": "報告自述與本地測試，非本 lane 重跑；不能將現有計數當正式准入。",
+      "maturity": "LOCAL_CANDIDATE_V1.1.1",
+      "authority_in_lane": "final report",
+      "evidence_count": 3,
+      "evidence_claim_ids": [
+        "LEG-012",
+        "LEG-013",
+        "LEG-014"
+      ]
+    },
+    {
+      "index": 6,
+      "source_path": "HQMCF/報告_CLOESOUT_HANDOFF/HY-LTK_HANDOFF_2026-12-14.md",
+      "bytes": 7845,
+      "lines": 181,
+      "sha256": "b6ba76f07908ed0d6684774525e2f6a2d9ca651a33d4a25273b958c1979ef932",
+      "group": "closeout_handoff",
+      "sections_read": [
+        "全檔 181 行"
+      ],
+      "topics": [
+        "W07 blocker",
+        "stale rebase",
+        "40 questions",
+        "hard boundaries",
+        "pitfalls"
+      ],
+      "contribution": "交接 P0–P4 待辦與禁止事項，指出 W07 需獨立盲讀、10 stale 不得 silent rebind。",
+      "limitation": "部分路徑指向 HY-LTK_Workspace 私有環境，本 workspace 未實跑。",
+      "maturity": "HANDOFF_ONLY",
+      "authority_in_lane": "historical handoff",
+      "evidence_count": 3,
+      "evidence_claim_ids": [
+        "LEG-015",
+        "LEG-016",
+        "LEG-017"
+      ]
+    },
+    {
+      "index": 7,
+      "source_path": "HQMCF/報告_CLOESOUT_HANDOFF/HY-LTK_SESSION_REPORT_2026-12-14.md",
+      "bytes": 9327,
+      "lines": 153,
+      "sha256": "f2a913c69eef71861930db55c89d794035c804533b8680fa7a7601b90664fb11",
+      "group": "closeout_handoff",
+      "sections_read": [
+        "全檔 153 行"
+      ],
+      "topics": [
+        "W00-W13",
+        "W07 blocked",
+        "RCA",
+        "40Q extraction",
+        "resource"
+      ],
+      "contribution": "最完整的 v1.0 session 執行摘要、RCA 修正與可重跑命令紀錄。",
+      "limitation": "大部分 PASS 為本地／合成 skill 範圍；W07、L3-L5、V7 1000 等仍缺。",
+      "maturity": "LOCAL_EXECUTION_REPORT",
+      "authority_in_lane": "historical session report",
+      "evidence_count": 3,
+      "evidence_claim_ids": [
+        "LEG-018",
+        "LEG-019",
+        "LEG-020"
+      ]
+    },
+    {
+      "index": 8,
+      "source_path": "HQMCF/報告_CLOESOUT_HANDOFF/hygiene_report_v1.1.1.json",
+      "bytes": 2612,
+      "lines": 102,
+      "sha256": "a02082587171948f24db173f179fb9b259865e39a7bf728ee09f9a74fe7bd8f4",
+      "group": "closeout_handoff",
+      "sections_read": [
+        "全檔 JSON 102 行"
+      ],
+      "topics": [
+        "hygiene",
+        "cache deletion",
+        "evidence retained"
+      ],
+      "contribution": "記錄 19 動作、估算清理 17,777,402 bytes、保留收據與來源政策。",
+      "limitation": "檔案路徑屬原 HY-LTK_Workspace，非本資料夾實際清理收據。",
+      "maturity": "HYGIENE_RECEIPT",
+      "authority_in_lane": "historical hygiene receipt",
+      "evidence_count": 2,
+      "evidence_claim_ids": [
+        "LEG-021",
+        "LEG-022"
+      ]
+    },
+    {
+      "index": 9,
+      "source_path": "HQMCF/報告_CLOESOUT_HANDOFF/INPUTS_MANIFEST_v1.1.1.json",
+      "bytes": 50258,
+      "lines": 1295,
+      "sha256": "89daa75ddbe4a4307c86c047b6f0d94e93d84700d79496a2147fd4621f79567d",
+      "group": "closeout_handoff",
+      "sections_read": [
+        "JSON 結構解析",
+        "L1–90 抽樣",
+        "L1241–1295 尾段",
+        "全檔 keys 計數"
+      ],
+      "topics": [
+        "inputs manifest",
+        "140 files",
+        "127 rc2",
+        "path drift"
+      ],
+      "contribution": "提供 140 檔清冊、127 rc2 驗證與 0 missing 的機器索引，可用於比對本 lane 34 檔。",
+      "limitation": "路徑 source/HQMCF/HQMCF-QFC V7... 與實體根路徑漂移；v1.1.1 closeout 輸出不在輸入清冊內。",
+      "maturity": "CANONICAL_LOCAL_MANIFEST",
+      "authority_in_lane": "v1.1.1 inputs manifest",
+      "evidence_count": 3,
+      "evidence_claim_ids": [
+        "LEG-023",
+        "LEG-024",
+        "LEG-025"
+      ]
+    },
+    {
+      "index": 10,
+      "source_path": "HQMCF/報告_CLOESOUT_HANDOFF/PROMOTION_AUDIT_v1.1.1.md",
+      "bytes": 1461,
+      "lines": 34,
+      "sha256": "787dda2aca6dc2e596a75e4fbd5cee08e8f899d55c54cfe9f9177757ebc3ce4b",
+      "group": "closeout_handoff",
+      "sections_read": [
+        "全檔 34 行"
+      ],
+      "topics": [
+        "promotion audit",
+        "C3 not qualified",
+        "hygiene fixes"
+      ],
+      "contribution": "記錄 C3 保留 candidate、C5=0，以及晉升／衛生修補項。",
+      "limitation": "依賴前序收據，不獨立重算所有 digest。",
+      "maturity": "AUDIT_REPORT_LOCAL",
+      "authority_in_lane": "promotion audit",
+      "evidence_count": 2,
+      "evidence_claim_ids": [
+        "LEG-026",
+        "LEG-027"
+      ]
+    },
+    {
+      "index": 11,
+      "source_path": "HQMCF/報告_CLOESOUT_HANDOFF/README.md",
+      "bytes": 642,
+      "lines": 12,
+      "sha256": "d416a99ac7bc079a7818558ede82ff25c41da5ae67d2874b272a92b3a4a52fcc",
+      "group": "closeout_handoff",
+      "sections_read": [
+        "全檔 12 行"
+      ],
+      "topics": [
+        "v1.1 package index",
+        "status"
+      ],
+      "contribution": "v1.1 套件入口與狀態聲明。",
+      "limitation": "已被 README_FINAL_v1.1.1 取代最新狀態。",
+      "maturity": "SUPERSEDED_PACKAGE_README",
+      "authority_in_lane": "historical package readme",
+      "evidence_count": 1,
+      "evidence_claim_ids": [
+        "LEG-028"
+      ]
+    },
+    {
+      "index": 12,
+      "source_path": "HQMCF/報告_CLOESOUT_HANDOFF/README_FINAL_v1.1.1.md",
+      "bytes": 623,
+      "lines": 11,
+      "sha256": "b391ae1a77b929f9fb829cf4e95c50ee1e99bf6846453da990c5c8e56d352ba1",
+      "group": "closeout_handoff",
+      "sections_read": [
+        "全檔 11 行"
+      ],
+      "topics": [
+        "v1.1.1 package index",
+        "status"
+      ],
+      "contribution": "v1.1.1 final package 入口與雜湊清單。",
+      "limitation": "僅自身套件索引，未證明外部資格。",
+      "maturity": "LOCAL_CANDIDATE_V1.1.1",
+      "authority_in_lane": "final package readme",
+      "evidence_count": 1,
+      "evidence_claim_ids": [
+        "LEG-029"
+      ]
+    },
+    {
+      "index": 13,
+      "source_path": "HQMCF/報告_CLOESOUT_HANDOFF/SHA256SUMS.txt",
+      "bytes": 373,
+      "lines": 4,
+      "sha256": "52eb36edf76e04ef2ef23305d3ff054daa46d95a846ebd824cbe03166cddea8f",
+      "group": "closeout_handoff",
+      "sections_read": [
+        "全檔 4 行"
+      ],
+      "topics": [
+        "SHA256SUMS v1.1"
+      ],
+      "contribution": "釘住 session report、closeout、handoff、README 的雜湊。",
+      "limitation": "只覆蓋 4 個舊套件檔案，自我一致性非獨立簽章。",
+      "maturity": "SELF_CHECKSUM_LIST",
+      "authority_in_lane": "historical checksum list",
+      "evidence_count": 1,
+      "evidence_claim_ids": [
+        "LEG-030"
+      ]
+    },
+    {
+      "index": 14,
+      "source_path": "HQMCF/報告_CLOESOUT_HANDOFF/SHA256SUMS_FINAL_v1.1.1.txt",
+      "bytes": 417,
+      "lines": 4,
+      "sha256": "e158bfcf97d7e42a57f29d437c9adbddc132c9070c409282a4ff6b05e5ddc32c",
+      "group": "closeout_handoff",
+      "sections_read": [
+        "全檔 4 行"
+      ],
+      "topics": [
+        "SHA256SUMS v1.1.1"
+      ],
+      "contribution": "釘住 v1.1.1 final closeout/handoff/report/README 的雜湊。",
+      "limitation": "只覆蓋 4 個 final 套件檔案，非全 34 檔或外部簽章。",
+      "maturity": "SELF_CHECKSUM_LIST",
+      "authority_in_lane": "final checksum list",
+      "evidence_count": 1,
+      "evidence_claim_ids": [
+        "LEG-031"
+      ]
+    },
+    {
+      "index": 15,
+      "source_path": "HQMCF/報告_CLOESOUT_HANDOFF/TASK_GRAPH_v1.1.1.json",
+      "bytes": 1643,
+      "lines": 90,
+      "sha256": "fe5d9662ff3b5f58957efff6f060f977a2451e72529d2df3cac9d8b31df8209b",
+      "group": "closeout_handoff",
+      "sections_read": [
+        "全檔 JSON 90 行"
+      ],
+      "topics": [
+        "task graph",
+        "DONE_CANDIDATE",
+        "WAITING_EXTERNAL"
+      ],
+      "contribution": "列出 16 任務與唯一 WAITING_EXTERNAL(P01.5)，其餘均 DONE_CANDIDATE。",
+      "limitation": "狀態欄不是獨立驗收收據；witness 多為空。",
+      "maturity": "LOCAL_TASK_GRAPH",
+      "authority_in_lane": "v1.1.1 task graph",
+      "evidence_count": 2,
+      "evidence_claim_ids": [
+        "LEG-032",
+        "LEG-033"
+      ]
+    },
+    {
+      "index": 16,
+      "source_path": "HQMCF/歷史藍圖/HQMCF-QFC_藍圖.md",
+      "bytes": 6383957,
+      "lines": 108765,
+      "sha256": "f3290fb03695e008da480e2f81c249e78ce54551ad5e237993d4a75c9138b33f",
+      "group": "legacy_hqmcf_blueprint",
+      "sections_read": [
+        "全檔結構與標題掃描",
+        "深讀 L1–180、L142–325、L686–767、L108690–108765"
+      ],
+      "topics": [
+        "V6.7-QRF/QFC RC1",
+        "subprojects",
+        "QRF/TH-QRF",
+        "ERC",
+        "gates",
+        "final verdict"
+      ],
+      "contribution": "最完整的 V6.7 舊整合基線：六子計畫、QRF/QF/ERC、六候選定理、HG gates 與 CR-H01–20；亦被 V7 藍圖逐 byte 嵌入附錄 D。",
+      "limitation": "Local PASS only、93 tests/6 subtests；數學原創性、NRTV、CI、獨立核證與物理橋接 MISSING；上游 global 另列 DEF-01..03/NUM-01 待重現修補。",
+      "maturity": "RESEARCH_CANDIDATE_LOCAL_ONLY",
+      "authority_in_lane": "legacy HQMCF baseline (P9 in upper global)",
+      "evidence_count": 8,
+      "evidence_claim_ids": [
+        "LEG-034",
+        "LEG-035",
+        "LEG-036",
+        "LEG-037",
+        "LEG-038",
+        "LEG-039",
+        "LEG-040",
+        "LEG-041"
+      ]
+    },
+    {
+      "index": 17,
+      "source_path": "HQMCF/歷史藍圖/全像量子關係態研究架構V5.0_藍圖.md",
+      "bytes": 140813,
+      "lines": 1737,
+      "sha256": "897aa5bcb8d53024cf60614a79047023d8d95a0d03f31a93e4db695bad1d5246",
+      "group": "legacy_relational_blueprint",
+      "sections_read": [
+        "全檔標題／章節掃描",
+        "深讀 L1–300、L988–1118、L1398–1450、L1730–1737"
+      ],
+      "topics": [
+        "V5.0",
+        "A1–A10-R",
+        "scope separation",
+        "six reachability levels",
+        "Gravity",
+        "final boundary"
+      ],
+      "contribution": "奠定關係可達六階、三 scope、量子 instrument/adjoint/no-signalling 與 FAIL-CLOSED 邊界；退役任意物理搬運舊 A9/A10。",
+      "limitation": "A1–A10 是思想實驗前提；僅 18 local tests；宏觀歷史／物理物件／宇宙資料庫 MISSING→BLOCKED。",
+      "maturity": "RESEARCH_BASELINE_LOCAL_ONLY",
+      "authority_in_lane": "historical normative baseline",
+      "evidence_count": 5,
+      "evidence_claim_ids": [
+        "LEG-042",
+        "LEG-043",
+        "LEG-044",
+        "LEG-045",
+        "LEG-046"
+      ]
+    },
+    {
+      "index": 18,
+      "source_path": "HQMCF/歷史藍圖/全像量子關係態研究架構V5.4_藍圖.md",
+      "bytes": 935880,
+      "lines": 18653,
+      "sha256": "3b8e251dc0581d1257f456e98c3220e13320fa68d1a3ab173f7dd9a0c93b307a",
+      "group": "legacy_relational_blueprint",
+      "sections_read": [
+        "全檔標題／章節掃描",
+        "深讀 L1–330、L403–430、L127–270、L18530–18653"
+      ],
+      "topics": [
+        "V5.4",
+        "HC/INV",
+        "QF/SE/M",
+        "ERC",
+        "T01–T06",
+        "resource ledger",
+        "CR-01..20"
+      ],
+      "contribution": "將關係架構形式化為 HC01–08、INV01–08、八功能契約、ERC、T01–06、七維資源與 robust kernel；提供 CONDITIONAL FORMAL PASS 的界線。",
+      "limitation": "HC04、T06 全域前提、rights/independent review、benchmark、clinical/QPU 均未證；R backend 不是 Q 物理。",
+      "maturity": "CONDITIONAL_FORMAL_RESEARCH_LOCAL_ONLY",
+      "authority_in_lane": "historical formal candidate",
+      "evidence_count": 8,
+      "evidence_claim_ids": [
+        "LEG-047",
+        "LEG-048",
+        "LEG-049",
+        "LEG-050",
+        "LEG-051",
+        "LEG-052",
+        "LEG-053",
+        "LEG-054"
+      ]
+    },
+    {
+      "index": 19,
+      "source_path": "HQMCF/歷史藍圖/成佛意識延續與分散式智慧生命_藍圖.md",
+      "bytes": 579053,
+      "lines": 10153,
+      "sha256": "3f2131c5f80b9d599de209916e05b2823e2ae0e2525b5cd94606dff4fab63d79",
+      "group": "legacy_consciousness_blueprint",
+      "sections_read": [
+        "全檔標題／章節掃描",
+        "深讀 L1–350、L149–430、L9900–10153"
+      ],
+      "topics": [
+        "BDRC",
+        "TR-HRGT",
+        "T-HQRA/CN28",
+        "profile identity",
+        "H1/H2/H3",
+        "historical evidence"
+      ],
+      "contribution": "分清 pattern/instance/branch/lineage、功能相續與主觀相續、三界語義星圖與 TR-HRGT 生成模型；提供 R10 角色。",
+      "limitation": "合成 toy 40 tests/6 subtests；H3/H4/H5 未決；語義分類非物理座標或宗教修證認證。",
+      "maturity": "CONSTRAINT_MODEL_SYNTHETIC_ONLY",
+      "authority_in_lane": "historical BDRC blueprint",
+      "evidence_count": 6,
+      "evidence_claim_ids": [
+        "LEG-055",
+        "LEG-056",
+        "LEG-057",
+        "LEG-058",
+        "LEG-059",
+        "LEG-060"
+      ]
+    },
+    {
+      "index": 20,
+      "source_path": "HQMCF/歷史藍圖/跨體系高維狀態轉移、確定性混沌與 AI Agent OS 架構白皮書/Google-Search_既然「無為」（什麼都_20261213-1600.md",
+      "bytes": 6113,
+      "lines": 54,
+      "sha256": "9bfeea8397869335d14e553e10ddaa73db31ed41c9600331b97c74a5c6771ffb",
+      "group": "legacy_white_paper",
+      "sections_read": [
+        "全檔 54 行"
+      ],
+      "topics": [
+        "wuzhi",
+        "MWI branch",
+        "daodejing mapping",
+        "Agent OS ADR-like"
+      ],
+      "contribution": "保存使用者把無為／愚民／絕聖棄智映射到 MWI 與 Agent OS 權限隔離的原始隱喻。",
+      "limitation": "無來源與硬驗證；MWI 分支『結局同步鎖定』及反智式权限類比非工程事實，且與上游自主邊界衝突。",
+      "maturity": "PHILOSOPHICAL_SPECULATION",
+      "authority_in_lane": "non-normative speculative discussion",
+      "evidence_count": 2,
+      "evidence_claim_ids": [
+        "LEG-061",
+        "LEG-062"
+      ]
+    },
+    {
+      "index": 21,
+      "source_path": "HQMCF/歷史藍圖/跨體系高維狀態轉移、確定性混沌與 AI Agent OS 架構白皮書/V1.0 終極閉環規格書總表.md",
+      "bytes": 15550,
+      "lines": 89,
+      "sha256": "d38d44b546d927ca5abdf877b2410637af966444a0268d2378bc5bfe83994501",
+      "group": "legacy_white_paper",
+      "sections_read": [
+        "全檔 89 行"
+      ],
+      "topics": [
+        "V1.0 spec",
+        "O_core",
+        "strange attractor",
+        "five axioms"
+      ],
+      "contribution": "整理七詞彙、五公理和奇異吸引子類比；可作為治理隱喻或批判對象。",
+      "limitation": "O_core 絕對真值、固定吸引子幾何、全息包含等均缺數學證明；無 manifest／引用／測試，不得作生產或安全認證。",
+      "maturity": "SPECULATIVE_SPEC",
+      "authority_in_lane": "non-normative speculative spec",
+      "evidence_count": 1,
+      "evidence_claim_ids": [
+        "LEG-063"
+      ]
+    },
+    {
+      "index": 22,
+      "source_path": "HQMCF/歷史藍圖/跨體系高維狀態轉移、確定性混沌與 AI Agent OS 架構白皮書/跨體系高維狀態轉移、確定性混沌與 AI Agent OS 架構白皮書（V1.2 終極閉環版）.md",
+      "bytes": 18278,
+      "lines": 132,
+      "sha256": "574a024e1902f8a06217e124a8ce3ccbc5d0bcb240f8218a5b8d9c599a038c63",
+      "group": "legacy_white_paper",
+      "sections_read": [
+        "全檔 132 行"
+      ],
+      "topics": [
+        "V1.2 white paper",
+        "agent OS benchmark",
+        "JIT",
+        "sandbox",
+        "harness+loop"
+      ],
+      "contribution": "把零信任、sandbox、harness+loop、審核等語彙串成治理故事。",
+      "limitation": "把直連大模型稱零幻覺、把分支結局全生成、把類比當工程公理；不可作 production/medical/AGI evidence。",
+      "maturity": "SPECULATIVE_WHITE_PAPER",
+      "authority_in_lane": "non-normative speculative white paper",
+      "evidence_count": 1,
+      "evidence_claim_ids": [
+        "LEG-064"
+      ]
+    },
+    {
+      "index": 23,
+      "source_path": "HQMCF/歷史藍圖/跨體系高維狀態轉移、確定性混沌與 AI Agent OS 架構白皮書/附錄實作規範：《Gate 稽核與 $O_{core}$⁠ 校準協議》.md",
+      "bytes": 23405,
+      "lines": 101,
+      "sha256": "18d683c34f38c2fd40f58443ceb40f4ff0d28f5706e3289b3655dc41d0468a3f",
+      "group": "legacy_white_paper",
+      "sections_read": [
+        "全檔 101 行"
+      ],
+      "topics": [
+        "Gate audit",
+        "stateless verifier",
+        "O_core veto",
+        "rollback"
+      ],
+      "contribution": "有可借鑑的防護雛形：local 輸出預設 UNTRUSTED、schema/loop check、隔離、audit log、quarantine。",
+      "limitation": "以同源新模型共識充當獨立真值、假設完整回滾可行、O_core 絕對裁判；違反獨立評審與未知外部效果 reconcile-only 邊界。",
+      "maturity": "SPECULATIVE_IMPLEMENTATION_NOTE",
+      "authority_in_lane": "non-normative speculative appendix",
+      "evidence_count": 2,
+      "evidence_claim_ids": [
+        "LEG-065",
+        "LEG-066"
+      ]
+    },
+    {
+      "index": 24,
+      "source_path": "HQMCF/討論/HQMCF V6.4：全像量子多元宇宙運算織構之非循環關係模型.md",
+      "bytes": 31349,
+      "lines": 928,
+      "sha256": "5fbcbc9db496e9c44b279c2126258e5a89891e72dceceb2bc9cec0e0af587ea7",
+      "group": "hqmcf_discussion",
+      "sections_read": [
+        "全檔結構掃描",
+        "深讀 L1–95、L192–300、L376–650、L723–928"
+      ],
+      "topics": [
+        "V6.4",
+        "non-circular axioms",
+        "BA/EC",
+        "type split",
+        "constructive finite model",
+        "DT-01–15",
+        "maturity"
+      ],
+      "contribution": "提供非循環依賴 DAG、七層分離、BA1–5 橋接、field/lattice/energy/frequency 分型與破壞性測試，是上游防超譯的重要遺產。",
+      "limitation": "AΩ1/AΩ2/BA 仍是研究公設；E_C 未由自然定律導出；成熟度僅 F2–F3，完整組合未達 F4。",
+      "maturity": "CONDITIONAL_FORMALISM_F2-F3",
+      "authority_in_lane": "historical discussion/candidate formalism",
+      "evidence_count": 4,
+      "evidence_claim_ids": [
+        "LEG-067",
+        "LEG-068",
+        "LEG-069",
+        "LEG-070"
+      ]
+    },
+    {
+      "index": 25,
+      "source_path": "HQMCF/討論/HQMCF V6.7-QRF_討論.md",
+      "bytes": 438450,
+      "lines": 11764,
+      "sha256": "68de97cc520e8b063880b63c8f960c0b9765f0f6ff68359466c29bf0376c5d65",
+      "group": "hqmcf_discussion",
+      "sections_read": [
+        "全檔標題／Prompt 掃描",
+        "深讀 Prompt L9–96、L503–528、L2003、L3091、L4033、L8333、L9664 與 L10219–11442、L11526–11764"
+      ],
+      "topics": [
+        "V6.7-QRF",
+        "QRF object",
+        "QRF-A01–10",
+        "QF roles",
+        "joint witness",
+        "SDP",
+        "maturity"
+      ],
+      "contribution": "提出 QRF 複合物件、十契約、十二函數、共同見證 max-min 與 Choi/SDP 候選介面，並將研究狀態降為候選形式。",
+      "limitation": "原創性未查重、無 Lean／完整 solver、無 120 輪、max-min 非負裕度後來由下游指出需 signed margin 修正。",
+      "maturity": "CANDIDATE_FORMALISM_PARTIAL_DERIVATION",
+      "authority_in_lane": "historical discussion",
+      "evidence_count": 4,
+      "evidence_claim_ids": [
+        "LEG-071",
+        "LEG-072",
+        "LEG-073",
+        "LEG-074"
+      ]
+    },
+    {
+      "index": 26,
+      "source_path": "HQMCF/討論/HQMCF-QFC V7.0-MCF_討論.md",
+      "bytes": 216445,
+      "lines": 4704,
+      "sha256": "6fae582a0e9ad060147a30b61f2b065f9a396dc09f734fd50b73553a4cc9a1d1",
+      "group": "hqmcf_discussion",
+      "sections_read": [
+        "全檔標題／Prompt 掃描",
+        "深讀 Prompt L9–36、L693–735、L1763–1810、L3320–3377、L4637–4704"
+      ],
+      "topics": [
+        "V7.0-MCF",
+        "akashic premise",
+        "CTFE",
+        "ten maps",
+        "governed harness+loop",
+        "limits"
+      ],
+      "contribution": "保存 V7 Owner 訴求與十組映射原始語境、MCF 研究方法限制與『判斷能否統合』的研究憲法。",
+      "limitation": "阿卡西、古今雲端、神格/偉人 hierarchy 是前提/候選，未證；Plugin 與 120 輪未做；研究限制自承未逐冊校勘。",
+      "maturity": "RESEARCH_PROGRAM_CANDIDATE",
+      "authority_in_lane": "historical Owner/assistant discussion",
+      "evidence_count": 4,
+      "evidence_claim_ids": [
+        "LEG-075",
+        "LEG-076",
+        "LEG-077",
+        "LEG-078"
+      ]
+    },
+    {
+      "index": 27,
+      "source_path": "HQMCF/討論/全像量子關係態 × HQMCF × QFC：量子函數 Formalism／Theory 深度鑑定報告.md",
+      "bytes": 48522,
+      "lines": 612,
+      "sha256": "2ec6e74f89fe6305679f6ebd38c8828c5b63ead8161c8671b0d30115e2ae9c0c",
+      "group": "hqmcf_discussion",
+      "sections_read": [
+        "全檔 612 行（全篇核閱；模型區塊與反例段尤詳）"
+      ],
+      "topics": [
+        "HQRPF",
+        "Formalism vs Theory",
+        "Bell/GHZ counterexamples",
+        "effect adjoint",
+        "identity congruence",
+        "novelty boundary"
+      ],
+      "contribution": "最清楚的理論鑑定：formalism 可為、theory 不足；Bell 反例、adjoint≠inverse、identity/congruence 猜想與三條論文路線。",
+      "limitation": "部分推導仍候選；無 Lean、無獨立審稿、全球首創未證。",
+      "maturity": "FORMALISM_CANDIDATE_THEORY_NOT_ESTABLISHED",
+      "authority_in_lane": "independent-style research assessment (still assistant-authored)",
+      "evidence_count": 4,
+      "evidence_claim_ids": [
+        "LEG-079",
+        "LEG-080",
+        "LEG-081",
+        "LEG-082"
+      ]
+    },
+    {
+      "index": 28,
+      "source_path": "HQMCF/討論/全像量子關係態研究架構V5.0_討論.md",
+      "bytes": 302020,
+      "lines": 6604,
+      "sha256": "ee3acde72fcc6d1388d1f03850d84a143c2dffaabb8413f23e95564664dda3af",
+      "group": "legacy_relational_discussion",
+      "sections_read": [
+        "全檔標題／Prompt 掃描",
+        "深讀 5 個 Owner prompts、L5843–5885、L6494–6604"
+      ],
+      "topics": [
+        "V5.0 research dialogue",
+        "quantum relational reachability",
+        "control Lie algebra",
+        "The Lattice",
+        "final boundary"
+      ],
+      "contribution": "呈現六階可達來源、DLA 控制、量子資訊 formalism 與最終拒絕物理/宇宙能力。",
+      "limitation": "含長篇歷史哲學對話；多數主張只是研究類比，未有 QPU/人體/宇宙驗證。",
+      "maturity": "RESEARCH_DISCUSSION_LOCAL_ONLY",
+      "authority_in_lane": "historical research dialogue",
+      "evidence_count": 2,
+      "evidence_claim_ids": [
+        "LEG-083",
+        "LEG-084"
+      ]
+    },
+    {
+      "index": 29,
+      "source_path": "HQMCF/討論/全像量子關係態研究架構V5.4_討論.md",
+      "bytes": 332647,
+      "lines": 8054,
+      "sha256": "7376fc43179b27b220a8f40e3543515138345c747edd765af164d1fd964cfe0f",
+      "group": "legacy_relational_discussion",
+      "sections_read": [
+        "全檔標題／Prompt 掃描",
+        "深讀 L4320–4470、L4900–5160、L6124–6226 及結尾鑑定"
+      ],
+      "topics": [
+        "V5.4 dialogue",
+        "ERC emergence",
+        "HC-04",
+        "T01–T06",
+        "CONDITIONAL FORMAL PASS"
+      ],
+      "contribution": "記錄 ERC 從 min/product 指標到布林合取演化，新增 HC/INV 公設與條件式證明，並明列未完成義務。",
+      "limitation": "HC04 未證、八功能最小性未證、T06 前提共同成立未證；僅有限遍歷。",
+      "maturity": "CONDITIONAL_FORMAL_RESEARCH",
+      "authority_in_lane": "historical formal discussion",
+      "evidence_count": 4,
+      "evidence_claim_ids": [
+        "LEG-085",
+        "LEG-086",
+        "LEG-087",
+        "LEG-088"
+      ]
+    },
+    {
+      "index": 30,
+      "source_path": "HQMCF/討論/成佛意識延續與分散式智慧生命_討論.md",
+      "bytes": 635930,
+      "lines": 14906,
+      "sha256": "835a15dfb6bb6f0bb41d9e9755471cfe78335609cb99b7760a40fee64a926c31",
+      "group": "legacy_consciousness_discussion",
+      "sections_read": [
+        "全檔標題／Prompt 掃描",
+        "深讀關鍵 Owner prompt 與 L12669–12750、L13361–13525、L14161–14202、L14471–14540、L14841–14906"
+      ],
+      "topics": [
+        "chengfo",
+        "functional definition",
+        "H3 undetermined",
+        "system boundary",
+        "brainwashing contradiction"
+      ],
+      "contribution": "保留原始成佛/分散式意圖，也留下關鍵限制：功能相續非主觀轉移、同一系統邊界計痛、不能以洗腦/服從作必要條件。",
+      "limitation": "部分早期對話過度寬容；最終仍需 BDRC/H3 哲學裁定，不能作宗教/醫學/AGI 證明。",
+      "maturity": "FUNCTIONAL_PROXY_RESEARCH",
+      "authority_in_lane": "historical discussion with safety corrections",
+      "evidence_count": 4,
+      "evidence_claim_ids": [
+        "LEG-089",
+        "LEG-090",
+        "LEG-091",
+        "LEG-092"
+      ]
+    },
+    {
+      "index": 31,
+      "source_path": "HQMCF-QFC V7.0-MCF_藍圖.md",
+      "bytes": 6905746,
+      "lines": 117318,
+      "sha256": "533c3e625352899f31a903afc286d190e933cd63c5ff3d441f6fc84e5ead967e",
+      "group": "legacy_hqmcf_v7",
+      "sections_read": [
+        "全檔標題／區塊掃描",
+        "深讀 L1–80、L101–370、L116630–116699、L117250–117318"
+      ],
+      "topics": [
+        "V7.0-MCF RC1",
+        "CTFE 16 stages",
+        "IR0–IR4",
+        "10 MAP",
+        "three rules",
+        "gates",
+        "limits"
+      ],
+      "contribution": "最新 legacy 上位藍圖：CTFE 16階段/IR0-4、十組型別映射、R01-03、HARNESS/GATE/LOOP、MCF 與六旗艦；同時封存 V6.7 base 與獨立鑑定全文。",
+      "limitation": "RC1 候選、release FAIL-CLOSED、物理/歷史/原創性 UNVERIFIED；10 maps 未證、120 輪未跑、QFC DOC gap；上游 CR07 指 34/101 未重現並有 DEF/NUM 缺陷。",
+      "maturity": "RESEARCH_INTEGRATION_CANDIDATE",
+      "authority_in_lane": "6th in user hierarchy; legacy base",
+      "evidence_count": 11,
+      "evidence_claim_ids": [
+        "LEG-093",
+        "LEG-094",
+        "LEG-095",
+        "LEG-096",
+        "LEG-097",
+        "LEG-098",
+        "LEG-099",
+        "LEG-100",
+        "LEG-101",
+        "LEG-102",
+        "LEG-103"
+      ]
+    },
+    {
+      "index": 32,
+      "source_path": "HY-LTK/HY-LTK_華嚴_討論.md",
+      "bytes": 650819,
+      "lines": 15840,
+      "sha256": "07c0ce9399811934b4d70cd3650a287f5e33fc918b67febf1262fcc34ecfbc81",
+      "group": "hy_ltk",
+      "sections_read": [
+        "全檔標題／Prompt 掃描",
+        "深讀 L1–24 prompts、L186–344、L13603–13720、L14567–14670、L15152–15300、L15745–15840"
+      ],
+      "topics": [
+        "Huayan",
+        "Sanskrit semantics",
+        "HY-D01–D05",
+        "HY-LTK inception",
+        "mapping types",
+        "anti-bias",
+        "limits"
+      ],
+      "contribution": "提供華嚴詞義校正、工程去重、HY-D01–05 運行增量、LEX/REL/PAT/ARC 與反偏誤設計；明示非唯一解碼。",
+      "limitation": "原典校勘/獨立Gold/盲評/持久庫/接線未完成；51 mappings 僅候選；防循環印證仍需獨立 reviewer。",
+      "maturity": "RESEARCH_AND_CANDIDATE_DESIGN",
+      "authority_in_lane": "HY-LTK source discussion",
+      "evidence_count": 7,
+      "evidence_claim_ids": [
+        "LEG-104",
+        "LEG-105",
+        "LEG-106",
+        "LEG-107",
+        "LEG-108",
+        "LEG-109",
+        "LEG-110"
+      ]
+    },
+    {
+      "index": 33,
+      "source_path": "HY-LTK/HY-LTK_藍圖_2026-12-14_rc1.md",
+      "bytes": 676903,
+      "lines": 15216,
+      "sha256": "4e6f261d5595747421883aefdbf73d366effe3f567d695eaa3fd09067cf0fa6d",
+      "group": "hy_ltk",
+      "sections_read": [
+        "全檔標題／schema 掃描",
+        "深讀 L1–360、L397–420、L15082–15216"
+      ],
+      "topics": [
+        "HY-LTK rc1",
+        "blueprint",
+        "51 mappings",
+        "HY-D01–05 proposed",
+        "local tests",
+        "release fail"
+      ],
+      "contribution": "建立 HY-LTK 第一版完整藍圖、machine contract、19 tests 本地證據與 release exit 2 邊界。",
+      "limitation": "僅 51 candidate mappings/419 records；independent review MISSING；rc2 已 append-only 增量並保留 rc1 為 BASE。",
+      "maturity": "LOCAL_CANDIDATE_RC1",
+      "authority_in_lane": "superseded active spec by rc2, retained BASE",
+      "evidence_count": 4,
+      "evidence_claim_ids": [
+        "LEG-111",
+        "LEG-112",
+        "LEG-113",
+        "LEG-114"
+      ]
+    },
+    {
+      "index": 34,
+      "source_path": "HY-LTK/HY-LTK_藍圖_2026-12-14_rc2.md",
+      "bytes": 1643451,
+      "lines": 39968,
+      "sha256": "6d21a0a08c128a0c14f38d8559348467f4681bc5dc98dfc9637a5180bdbac35d",
+      "group": "hy_ltk",
+      "sections_read": [
+        "全檔標題／schema 掃描",
+        "深讀 L1–370、L371–544、L798–864"
+      ],
+      "topics": [
+        "HY-LTK rc2",
+        "append-only delta",
+        "113 mappings",
+        "D06/D07",
+        "stale 10",
+        "gates",
+        "local tests"
+      ],
+      "contribution": "最新 HY-LTK 本體：161 delta rows、113 mappings、D06/D07、role/event/degrade matrix、local 44 tests 與 release FAIL-CLOSED。",
+      "limitation": "127 files/126 unique hashes；rc2 schema expected 533 records/580 revisions（本地測試 44）；D06/D07 native wiring/independent review/real training/rights 均 MISSING；10 stale patterns。",
+      "maturity": "LOCAL_CANDIDATE_RC2",
+      "authority_in_lane": "HY-LTK active local blueprint",
+      "evidence_count": 6,
+      "evidence_claim_ids": [
+        "LEG-115",
+        "LEG-116",
+        "LEG-117",
+        "LEG-118",
+        "LEG-119",
+        "LEG-120"
+      ]
+    }
+  ]
+}

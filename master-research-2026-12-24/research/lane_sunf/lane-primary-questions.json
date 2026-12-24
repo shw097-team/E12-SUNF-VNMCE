@@ -1,0 +1,291 @@
+{
+  "lane": "lane_sunf / lane-primary",
+  "generated_for": "AES、AES-CKRS LOOP 研究任務 / AES 1.0.0 / CKRS 0.7.0",
+  "status_policy": "僅列衝突、缺口、待裁決與 Main 需要回應的 re-read 問題；不自行變更上位或 canonical 規格。",
+  "owner": "Main (canonical writer) / 最終由使用者/Owner 裁決",
+  "question_count": 14,
+  "questions": [
+    {
+      "id": "Q-01",
+      "type": "authority/owner",
+      "priority": "P0",
+      "question": "六層上位順位只有任務授權效力，並沒有 Owner 核章全部藍圖；Main 報告是否已明確分開『任務委託裁決約束』與『Owner 正式核准／凍結』？",
+      "why_it_matters": "CANON 自承僅作本任務裁決約束且不宣稱 Owner 已核章；SUNF 與 E12 亦自述候選、未經 Owner 批准。若寫成正式批准會越權。",
+      "source_refs": [
+        {
+          "path": "AES_CKRS_LOOP_GLOBAL_UPGRADE_2026-12-23/deliverables/exports/CANONICAL_PLAN_E12_SUNF_V2_UPGRADED.md",
+          "lines": "3-4, 13, 141, 431"
+        },
+        {
+          "path": "source/SUNF-VNMCE V2.0-HMGF_討論.md",
+          "lines": "15009, 15015-15033"
+        },
+        {
+          "path": "source/E12-CRE V2.0 x E12-KAF_討論.md",
+          "lines": "3661-3665"
+        }
+      ],
+      "recommended_main_action": "在總報告的 authority/maturity 章節逐字保留：任務層法位與 Owner 核准是兩個維度；所有設計仍待 Owner ACK/K0。",
+      "status": "OPEN_FOR_MAIN"
+    },
+    {
+      "id": "Q-02",
+      "type": "namespace/roster",
+      "priority": "P0",
+      "question": "『11+1』的 +1 是現代數理／科學研究域，不是第十二經；且 E10-10T／E12-11+1／PRIOR-11+1 三種名冊並存。Main 應採用哪個 namespace 作統一投影，並如何標示 HOLD？",
+      "why_it_matters": "E12 明定 11部典籍＋1研究域；CANON 指出三方 namespace 不可合算、名冊 HOLD，PRIOR 只有 legacy 佔位。",
+      "source_refs": [
+        {
+          "path": "source/E12-CRE V2.0 x E12-KAF_討論.md",
+          "lines": "332-353"
+        },
+        {
+          "path": "source/SUNF-VNMCE V2.0-HMGF_討論.md",
+          "lines": "14315-14332"
+        },
+        {
+          "path": "AES_CKRS_LOOP_GLOBAL_UPGRADE_2026-12-23/deliverables/exports/CANONICAL_PLAN_E12_SUNF_V2_UPGRADED.md",
+          "lines": "142-143, 263-271"
+        }
+      ],
+      "recommended_main_action": "總報告以 E12-11+1 作為候選投影時明註 +1 非經典、名冊 HOLD；列為 CR-GU-02，不混算 E10-10T/PRIOR。",
+      "status": "OPEN_FOR_MAIN"
+    },
+    {
+      "id": "Q-03",
+      "type": "conflict/QFC-HQMCF",
+      "priority": "P0",
+      "question": "SUNF 最終方案把 HQMCF-QFC 八功能族寫入 35篇核心運算能力並作 QF01-08 原生整合，但 CANON 把 hqmcf-qfc-mcf 列為可選數理 Profile／domain guard、FAIL-CLOSED。兩者如何分層才不矛盾？",
+      "why_it_matters": "若不拆開『八功能族的架構角色分類』與『HQMCF-QFC/MCF 的正式資格與 profile 範圍』，會把候選 math guard 寫成已核准核心 Runtime 能力，或反過來漏掉 SUNF 最高位的 QFC 功能分類。",
+      "source_refs": [
+        {
+          "path": "source/SUNF-VNMCE V2.0-HMGF_討論.md",
+          "lines": "13876-13898, 15043"
+        },
+        {
+          "path": "AES_CKRS_LOOP_GLOBAL_UPGRADE_2026-12-23/deliverables/exports/CANONICAL_PLAN_E12_SUNF_V2_UPGRADED.md",
+          "lines": "271, 286-288, 307"
+        }
+      ],
+      "recommended_main_action": "新增明確 crosswalk：QF01-08 可作 SUNF 功能責任分類（描述性核心 schema 候選），但不自動賦予 HQMCF-QFC/MCF Qualification、IR4 或 Runtime 權威；HQMCF 仍 FAIL-CLOSED/可選。",
+      "status": "OPEN_FOR_MAIN"
+    },
+    {
+      "id": "Q-04",
+      "type": "conflict/KAF-vs-SUNDF",
+      "priority": "P0",
+      "question": "E12-KAF 是單一研究資產 Registry，SUNF 的 SUNDF 是 Runtime 正式狀態權威。兩者交界（observation/effect/qualification receipt、修訂與 STALE）由誰持有 canonical 記錄？",
+      "why_it_matters": "若未定義 typed handoff 與狀態分界，容易變成第二個事實權威。CANON 已畫兩者不同責任，但尚未給出欄位級交接映射。",
+      "source_refs": [
+        {
+          "path": "source/E12-CRE V2.0 x E12-KAF_討論.md",
+          "lines": "2975-3032, 3163-3176, 3485-3503"
+        },
+        {
+          "path": "source/SUNF-VNMCE V2.0-HMGF_討論.md",
+          "lines": "13952-13976, 14972-14980"
+        },
+        {
+          "path": "AES_CKRS_LOOP_GLOBAL_UPGRADE_2026-12-23/deliverables/exports/CANONICAL_PLAN_E12_SUNF_V2_UPGRADED.md",
+          "lines": "224-236, 315"
+        }
+      ],
+      "recommended_main_action": "要求 Main 在整合報告提出 KAF↔SUNDF boundary contract：KAF保存候選/研究血緣與qualified asset records；SUNDF保留正式狀態/effect/receipt；跨越只經 typed envelope，不雙寫同一事實。",
+      "status": "OPEN_FOR_MAIN"
+    },
+    {
+      "id": "Q-05",
+      "type": "conflict/status-vocab",
+      "priority": "P0",
+      "question": "E12-KAF 的知識狀態 RAW／CANDIDATE／SUPPORTED／QUALIFIED／CONFLICTED／STALE／REJECTED／SUPERSEDED，如何對映 CANON 固定狀態詞彙？",
+      "why_it_matters": "詞彙不一致會使 schema、Gate、KAF 投影與報告結論互相矛盾；尤其 SUPPORTED/QUALIFIED 容易被誤讀為正式 PASS。",
+      "source_refs": [
+        {
+          "path": "source/E12-CRE V2.0 x E12-KAF_討論.md",
+          "lines": "3163-3176"
+        },
+        {
+          "path": "AES_CKRS_LOOP_GLOBAL_UPGRADE_2026-12-23/deliverables/exports/CANONICAL_PLAN_E12_SUNF_V2_UPGRADED.md",
+          "lines": "255-261, 273-274, 294-303"
+        }
+      ],
+      "recommended_main_action": "建立語彙對照表；RAW=來源層、SUPPORTED/CONFLICTED/REJECTED/SUPERSEDED 僅研究資產狀態、QUALIFIED 需獨立 Gate 與 profile scope；CANON 的 PASS/ACTIVE/RELEASED 禁令仍保留。",
+      "status": "OPEN_FOR_MAIN"
+    },
+    {
+      "id": "Q-06",
+      "type": "version-drift",
+      "priority": "P0",
+      "question": "E12 討論記錄 AES 0.9.0／CKRS 0.6.0；CANON 自述 AES 1.0.0 r14／CKRS 0.7.0。Main 是否已將前者視為歷史時序，而非現行工具狀態？",
+      "why_it_matters": "直接混用會把『0.9.0 當年公開收據』寫成 v2.0 的現行工具事實；CANON 也只是一份本地文件自述。",
+      "source_refs": [
+        {
+          "path": "source/E12-CRE V2.0 x E12-KAF_討論.md",
+          "lines": "1037, 1092-1106"
+        },
+        {
+          "path": "AES_CKRS_LOOP_GLOBAL_UPGRADE_2026-12-23/deliverables/exports/CANONICAL_PLAN_E12_SUNF_V2_UPGRADED.md",
+          "lines": "399-401"
+        }
+      ],
+      "recommended_main_action": "在報告另列 toolchain timeline：E12 的 0.9.0/0.6.0＝歷史討論基線；CANON 的 1.0.0/0.7.0＝被升級方案自述；若要稱目前環境，須另讀 assurance/version 收據並由 Main 驗證。",
+      "status": "OPEN_FOR_MAIN"
+    },
+    {
+      "id": "Q-07",
+      "type": "untracked-models",
+      "priority": "P0",
+      "question": "SUNF 最終方案把 MCRM V4.0／CEL／ECA／BMAE-ADR V1.1／HSTR／QRAE／HECM／PCRO／HRA／PER／DCL／HMGF 等收斂為 14 個研究剖面；CANON 幾乎未逐一處理。Main 要保留、封存或標 OUT_OF_SCOPE？",
+      "why_it_matters": "最高位討論的核心演進正是由這些模型迭代到 HMGF V2.0；若 CANON 遺漏且總報告直接忽略，會丟失上位原意與反證歷史。",
+      "source_refs": [
+        {
+          "path": "source/SUNF-VNMCE V2.0-HMGF_討論.md",
+          "lines": "13394-13457, 15049-15064"
+        },
+        {
+          "path": "AES_CKRS_LOOP_GLOBAL_UPGRADE_2026-12-23/deliverables/exports/CANONICAL_PLAN_E12_SUNF_V2_UPGRADED.md",
+          "lines": "19-22, 102-111"
+        }
+      ],
+      "recommended_main_action": "建立『上位模型→從屬視圖/Profile』對照矩陣，標明皆非新 Runtime；歷史/物理假說列候選證據，不當事實。",
+      "status": "OPEN_FOR_MAIN"
+    },
+    {
+      "id": "Q-08",
+      "type": "scope-adoption",
+      "priority": "P1",
+      "question": "SUNF 最終方案列 16 契約／24 不變量／48 AFC 候選入口／16 WP／9 階段／20 ADR Domain；CANON 只明列 16 契約/24 不變量交接，並未完整承接其餘數量。整合報告是否要正式納入，或僅作參考？",
+      "why_it_matters": "若不說明採納層級，會把 SUNF 方案的豐富設計誤當成 CANON 已批准實作範圍。",
+      "source_refs": [
+        {
+          "path": "source/SUNF-VNMCE V2.0-HMGF_討論.md",
+          "lines": "14377-14400, 14423-14449, 14521-14550, 14719-14750, 14824-14858, 15009"
+        },
+        {
+          "path": "AES_CKRS_LOOP_GLOBAL_UPGRADE_2026-12-23/deliverables/exports/CANONICAL_PLAN_E12_SUNF_V2_UPGRADED.md",
+          "lines": "313-315, 324-341"
+        }
+      ],
+      "recommended_main_action": "由 Main 明確指定『文獻級整合』或『schema 級納入』；未有 Owner 核准前只列候選、不稱已導入 E12-KAF 或 SUNF Runtime。",
+      "status": "OPEN_FOR_MAIN"
+    },
+    {
+      "id": "Q-09",
+      "type": "history-evidence-boundary",
+      "priority": "P1",
+      "question": "MCRM/BMAE-ADR/HSTR 的歷史命題（二分心智、全球架構升級、邵雍雲端 API/MCP）及 Taiyi 反例，報告是否已保持在 UNVERIFIED/候選層，不寫成歷史事實或科學定理？",
+      "why_it_matters": "SUNF 有大量強烈歷史/量子/意識隱喻，但其自身反證與最終限制已降為研究剖面；脫離限定會被放大成偽科學結論。",
+      "source_refs": [
+        {
+          "path": "source/SUNF-VNMCE V2.0-HMGF_討論.md",
+          "lines": "5937-5982, 6222-6237, 6322-6382, 13457, 15049-15064"
+        },
+        {
+          "path": "source/E12-CRE V2.0 x E12-KAF_討論.md",
+          "lines": "2261-2275"
+        }
+      ],
+      "recommended_main_action": "使用『工程隱喻/候選研究假說』措辭，附反證；量子運算採 R/QI/Q 分型，無物理/實機證據不得宣稱 Q。",
+      "status": "OPEN_FOR_MAIN"
+    },
+    {
+      "id": "Q-10",
+      "type": "tech-and-toolchain",
+      "priority": "P1",
+      "question": "E12-KAF 明列大量工具候選（QMD、SQLite、Tree-sitter、SCIP、DuckDB、Parquet、Docling、GraphRAG 等），但未完成版本/授權/TRC 資格；Main 是否只在技術選型章節按候選列示，並列工具資格缺口？",
+      "why_it_matters": "E12-KAF 自己說未完成十卷教程全文、最新版/社群熱度與 TRC 資格；CANON 亦未批准部署任何 E12-KAF 服務。",
+      "source_refs": [
+        {
+          "path": "source/E12-CRE V2.0 x E12-KAF_討論.md",
+          "lines": "3237-3298, 3369-3388, 3638, 3655-3665"
+        },
+        {
+          "path": "AES_CKRS_LOOP_GLOBAL_UPGRADE_2026-12-23/deliverables/exports/CANONICAL_PLAN_E12_SUNF_V2_UPGRADED.md",
+          "lines": "44-45, 431-437"
+        }
+      ],
+      "recommended_main_action": "報告分『已存在可用輪子候選』『尚未資格化的域內工具』；要求 Main 列 TRC/Tool Obligation 與證據缺口，不寫已部署。",
+      "status": "OPEN_FOR_MAIN"
+    },
+    {
+      "id": "Q-11",
+      "type": "scope-of-canonical",
+      "priority": "P1",
+      "question": "CANON 僅自述本地結構收據且 AES loop audit FAIL_CLOSED、A0-A4 全 NOT_RUN；Main 是否避免把 CANON 的 HARness/CKRS strict audit 寫成產品 Qualification 或模型效益？",
+      "why_it_matters": "harnes 只證 shape/schema/負例，不代表語義真值、產品可用性或效率提升。",
+      "source_refs": [
+        {
+          "path": "AES_CKRS_LOOP_GLOBAL_UPGRADE_2026-12-23/deliverables/exports/CANONICAL_PLAN_E12_SUNF_V2_UPGRADED.md",
+          "lines": "351-367, 390-409, 429-439"
+        }
+      ],
+      "recommended_main_action": "在成熟度表固定四層：研究/候選、本機結構、工程交付、產品Runtime/Release；只認最嚴格的實際證據，嚴禁改寫 TEST_ENV_ONLY。",
+      "status": "OPEN_FOR_MAIN"
+    },
+    {
+      "id": "Q-12",
+      "type": "crosswalk/PROFILE-NAMING",
+      "priority": "P1",
+      "question": "E12 的 B01-B08/D09-D11/S12 與 SUNF 最終方案的 P-B01…/P-D11/P-S12 命名不同，且子視圖 BMAE/HFP/HMGF 等跨來源不增第13經。Main 要提供別名對照嗎？",
+      "why_it_matters": "同義不同前綴容易造成 profile namespace、artifact 血緣與 cross-source 查詢誤配。",
+      "source_refs": [
+        {
+          "path": "source/E12-CRE V2.0 x E12-KAF_討論.md",
+          "lines": "330-353"
+        },
+        {
+          "path": "source/SUNF-VNMCE V2.0-HMGF_討論.md",
+          "lines": "14315-14332"
+        },
+        {
+          "path": "AES_CKRS_LOOP_GLOBAL_UPGRADE_2026-12-23/deliverables/exports/CANONICAL_PLAN_E12_SUNF_V2_UPGRADED.md",
+          "lines": "263-271"
+        }
+      ],
+      "recommended_main_action": "建立 alias map（去掉 P- 前綴視為同源 profile）並註明跨來源視圖不新增經典；任何正式凍結仍待 Owner。",
+      "status": "OPEN_FOR_MAIN"
+    },
+    {
+      "id": "Q-13",
+      "type": "workpackage-namespace",
+      "priority": "P1",
+      "question": "CANON 保留 GI-WP00–15 為 canonical 工作包命名空間；E12 有 CRE-W00-11 與 KAF-W00-11；SUNF 有 WP00-15。Main 是否統一映射，避免出現第二施工排程器？",
+      "why_it_matters": "三套 WP 編號皆為候選工作視圖；若 Main 混用或重建 DAG，會違反 CANON 的單一施工控制面與不新增第二排程器。",
+      "source_refs": [
+        {
+          "path": "source/E12-CRE V2.0 x E12-KAF_討論.md",
+          "lines": "2697-2718, 3589-3606"
+        },
+        {
+          "path": "source/SUNF-VNMCE V2.0-HMGF_討論.md",
+          "lines": "14717-14750"
+        },
+        {
+          "path": "AES_CKRS_LOOP_GLOBAL_UPGRADE_2026-12-23/deliverables/exports/CANONICAL_PLAN_E12_SUNF_V2_UPGRADED.md",
+          "lines": "343-347"
+        }
+      ],
+      "recommended_main_action": "以 GI-WP 作 canonical ID，CRE/KAF/SUNF WP 僅別名／視圖；最終報告避免把多組 WP 當成已核准施工依賴。",
+      "status": "OPEN_FOR_MAIN"
+    },
+    {
+      "id": "Q-14",
+      "type": "re-read-confirmation",
+      "priority": "P2",
+      "question": "本 lane 已全讀 E12/CANON 與 SUNF 第 11-12 輪；SUNF 第 1-10 輪為全提示詞、全標題、核心裁決/反例/限制重點讀。Main 是否需補讀前 10 輪所有段落以支援逐字引用外部研究？",
+      "why_it_matters": "SUNF 前 10 輪仍含大量公式、反例、表格與引用；本 lane 未逐行讀所有段落，如 Main 要引用前 10 輪的具體外部研究/公式，需定點回讀。",
+      "source_refs": [
+        {
+          "path": "source/SUNF-VNMCE V2.0-HMGF_討論.md",
+          "lines": "1-11889（已讀分段，見 coverage JSON；未逐行全段）"
+        },
+        {
+          "path": "lane-primary-coverage.json",
+          "lines": "read ranges"
+        }
+      ],
+      "recommended_main_action": "若需引用特定前 10 輪未讀行段，再派 re-read 或由 Main 直接讀取；本報告已以 evidence JSON 綁定所有引用行，未引用未驗證段落。",
+      "status": "OPEN_FOR_MAIN"
+    }
+  ]
+}

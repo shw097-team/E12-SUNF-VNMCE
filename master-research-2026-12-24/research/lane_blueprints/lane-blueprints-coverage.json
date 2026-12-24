@@ -1,0 +1,963 @@
+{
+ "schema_version": 1,
+ "lane": "lane-blueprints",
+ "generated_by": "AES/CKRS LOOP research sub-agent B",
+ "source_root": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\source",
+ "file_count": 29,
+ "totals": {
+  "bytes": 15639107,
+  "lines": 347650,
+  "chars": 8275570
+ },
+ "unique_sha256": 28,
+ "duplicate_groups": [
+  {
+   "sha256": "3a6beee1fe3c5d0f3ee166a0761265355aae6497a4eb7ff2688a6f2fddc92b25",
+   "indices": [
+    0,
+    16
+   ]
+  }
+ ],
+ "embedded_relations": [
+  {
+   "container": 0,
+   "child": 2,
+   "approx_range": "L815–10269（附錄 A）"
+  },
+  {
+   "container": 0,
+   "child": 11,
+   "approx_range": "L10283–13479（附錄 B U01）"
+  },
+  {
+   "container": 0,
+   "child": 12,
+   "approx_range": "L13493–22591（附錄 B U03）"
+  },
+  {
+   "container": 0,
+   "child": 28,
+   "approx_range": "L22607–24392（附錄 B U04）"
+  },
+  {
+   "container": 0,
+   "child": null,
+   "approx_range": "L24396–27436（附錄 B U05，不在本 lane 29 檔內）"
+  },
+  {
+   "container": 17,
+   "child": 1,
+   "approx_range": "L1537–5331（附錄 A）"
+  },
+  {
+   "container": 17,
+   "child": 0,
+   "approx_range": "L5336–6144 只保全 P24 主文 L1–802（附錄 B）"
+  },
+  {
+   "container": 13,
+   "child": 14,
+   "approx_range": "L4090 起（附錄 D）"
+  },
+  {
+   "container": 13,
+   "child": 15,
+   "approx_range": "L5393 起（附錄 D）"
+  },
+  {
+   "container": 14,
+   "child": 28,
+   "approx_range": "L3361 起"
+  }
+ ],
+ "authority_order_reference": [
+  "1. SUNF-VNMCE V2.0-HMGF_討論（本 lane 未讀）",
+  "2. E12-CRE V2.0 x E12-KAF_討論（本 lane 未讀）",
+  "3. 12-EDD × HY-LTK × SUNF-VNMCE_全域工程整合藍圖 V1.4-rc.1（index 0/16）",
+  "4. 12-EDD_12經統一工程解碼字典_藍圖 V1.4-rc.1（index 17）",
+  "5. 《道德經》第一思想領域：道的本體論_SWNF工程解密轉譯（index 28）",
+  "6. HQMCF-QFC V7.0-MCF_藍圖（不在本 lane，見 lane-legacy）"
+ ],
+ "files": [
+  {
+   "index": 0,
+   "lane": "lane-blueprints",
+   "source_path": "12-EDD × HY-LTK × SUNF-VNMCE/12-EDD × HY-LTK × SUNF-VNMCE_全域工程整合藍圖.md",
+   "bytes": 1413974,
+   "lines": 28856,
+   "lines_method": "Python split('\\n') 計數（含末尾空元素）",
+   "chars": 796287,
+   "sha256": "3a6beee1fe3c5d0f3ee166a0761265355aae6497a4eb7ff2688a6f2fddc92b25",
+   "group": "core_blueprint",
+   "authority_priority_rank_in_lane": 3,
+   "version_or_date": "候選 V1.4-rc.1（2026-12-22），基線 E10 V1.3-rc.1；FAIL-CLOSED/CANDIDATE/HOLD",
+   "read_sections": [
+    "L1–140（封面、Inputs、OIRP、Authority、Web Research 起）",
+    "L136–330（四 PACK、R01–15、11+1 Profiles、D0–D7）",
+    "L330–530（事件矩陣、權限、Degrade、飛輪、AMBP/ADR、reference fixture）",
+    "L529–812（波次、E01–14、測試、CR、machine blocks、原始保全）",
+    "全檔標題抽取（1,731 個 # 標題）；附錄分界定位 L809/10273/13483/22595/24396/27437"
+   ],
+   "read_method": "全檔標題抽取 + 關鍵詞全文檢索 + 指定章節逐段閱讀（非逐行語意驗證）",
+   "topics": [
+    "E12-EDD×HY-LTK×SUNF-VNMCE 全域整合",
+    "11經+1 Profile",
+    "R01–R15 需求",
+    "D0–D7 雙階段編譯",
+    "AFC 三元組",
+    "事件/效果對帳",
+    "E01–E14 Gates",
+    "W00–W10 施工",
+    "E12-ADR-01–14",
+    "CR01–19",
+    "machine_summary/change_plan/checkrun_contract/dag"
+   ],
+   "contribution": "本 lane 最高階整合藍圖（第3順位）：把 E10 V1.3-rc.1 與 E10-EDD 升級為 E12 的 11+1、AFC 資產、導航器與可驗證 gates；唯一明確 supersession 是道德經計數；附錄 A/B 保全 E10 V1.3、U01/U03/U04/U05 原文。",
+   "limitations": "候選、HOLD；全量語意未驗；附錄 A/B/C 為原文保全與重複（非新證據）；E01–E14 多 MISSING；8 個本地 fixture 只是參考機制；AES 0.9.0/CKRS 0.6 vs 0.7/PA 0.4 的 runtime pin 為歷史狀態。",
+   "duplicate": "與 index 16 byte-identical；內嵌 index 2/11/12/28 及 U05 全文"
+  },
+  {
+   "index": 1,
+   "lane": "lane-blueprints",
+   "source_path": "12-EDD × HY-LTK × SUNF-VNMCE/E10-SUNF-VNMCE/E10-EDD_十經統一工程解碼字典_藍圖.md",
+   "bytes": 625482,
+   "lines": 3797,
+   "lines_method": "Python split('\\n') 計數（含末尾空元素）",
+   "chars": 505429,
+   "sha256": "6724a64104e85fbc43d15a81a13dd5918d1f386362c7872191c2edff0ded8a2e",
+   "group": "dictionary_blueprint",
+   "authority_priority_rank_in_lane": null,
+   "version_or_date": "E10-EDD V1.3-rc.1（2026-12-16）；FAIL-CLOSED 候選施工規格",
+   "read_sections": [
+    "L1–124（封面、Inputs S01–S24、PACK01–04、12 模組、根定義）",
+    "L114–119 施工順序與 1075 候選清冊起點",
+    "全檔標題大綱（87 個 #）"
+   ],
+   "read_method": "全檔標題抽取 + 關鍵詞全文檢索 + 指定章節逐段閱讀（非逐行語意驗證）",
+   "topics": [
+    "十經統一工程解碼字典",
+    "12 模組",
+    "1075 候選清冊",
+    "根定義",
+    "HPEI",
+    "CTFE IR0–4",
+    "T01–T08 施工"
+   ],
+   "contribution": "E10 基線字典（十經、道德經為共同基底不計入）；V1.4 12-EDD 的歷史前置版本；在 index 17 附錄 A 逐字保全。",
+   "limitations": "已被 E12-EDD 11經+1 取代範圍定義（道德經計入、+1 加入）；1075 列含非詞條列、未語意去重；原典版本多 MISSING。",
+   "duplicate": "被 index 17 附錄 A（起始 L1537）逐字保全"
+  },
+  {
+   "index": 2,
+   "lane": "lane-blueprints",
+   "source_path": "12-EDD × HY-LTK × SUNF-VNMCE/E10-SUNF-VNMCE/E10-SUNF-VNMCE V1.3-rc.1 工程整合藍圖.md",
+   "bytes": 391335,
+   "lines": 9457,
+   "lines_method": "Python split('\\n') 計數（含末尾空元素）",
+   "chars": 233575,
+   "sha256": "5e5b03e28a72222c7d23f831bb01e63ce4bb54b0ac82d624581bc18133f1519d",
+   "group": "core_blueprint",
+   "authority_priority_rank_in_lane": null,
+   "version_or_date": "E10-SUNF-VNMCE V1.3-rc.1（2026-12-16）；FAIL-CLOSED/CANDIDATE/HOLD",
+   "read_sections": [
+    "L1–66（封面、Inputs S01–S23、權威、PACK01 使命）",
+    "L7860–7990（Harness 18 責任、Loop 六類、四模式）",
+    "L8010–8060（DC01–06、Node/Edge/Hyperedge）",
+    "L8453–8640（AR 退化、反例、14 飛輪、ΔSynergy、APC01–22、E10-ADR-041–058）",
+    "L8800–8838（G01–G14、fixture 512、CR）",
+    "全檔標題大綱（564 個 #）"
+   ],
+   "read_method": "全檔標題抽取 + 關鍵詞全文檢索 + 指定章節逐段閱讀（非逐行語意驗證）",
+   "topics": [
+    "E10-SUNF-VNMCE 基線",
+    "SUNMF/SUNDF",
+    "APC01–22",
+    "Harness 18",
+    "Loop 6",
+    "四運行模式",
+    "DC01–06",
+    "AR01–20",
+    "FL01–14",
+    "G01–14",
+    "RPDF/RPEP 上位法位",
+    "太乙/皇極"
+   ],
+   "contribution": "E12 藍圖的 base_revision / base_sha256；提供 APC、18+6、四模式、DC、14 飛輪、G gates 與歷史 ADR 的凍結基線；在 index 0 附錄 A 保全。",
+   "limitations": "全部 gate MISSING；自我陳述多為設計；其「不因 AIF/SLF/周易改稱 E11/E12」已被 Owner E12-EDD 指示取代；AIF/RPDF 被吸納為視角而非新 Runtime。",
+   "duplicate": "被 index 0 附錄 A（L815–10269）逐字保全"
+  },
+  {
+   "index": 3,
+   "lane": "lane-blueprints",
+   "source_path": "12-EDD × HY-LTK × SUNF-VNMCE/E10-SUNF-VNMCE/原意&討論/Autonomous Intelligence Fabric（AIF）_討論.md",
+   "bytes": 303889,
+   "lines": 7194,
+   "lines_method": "Python split('\\n') 計數（含末尾空元素）",
+   "chars": 175268,
+   "sha256": "4273d2bfb23517ec76b6ae2c35a99495843ab7ccfbe59b59154597154f7ab827",
+   "group": "discussion",
+   "authority_priority_rank_in_lane": null,
+   "version_or_date": "AIF_設計討論（Created 2026-12-15, Exported 2026-12-16）；無正式版號",
+   "read_sections": [
+    "L1–60（Owner Prompt、Response 開頭）",
+    "L2645–2665（三項問題直接答案）",
+    "L2795–2815（AIF 命名/定位）",
+    "L4011–4022（AIF 報告標題）",
+    "L5448–5498（AIF 最終架構全景）",
+    "L7095–7193（AIF 更完整？/最終定案）",
+    "全檔標題與 AIF 關鍵詞定位（153 個 #）"
+   ],
+   "read_method": "全檔標題抽取 + 關鍵詞全文檢索 + 指定章節逐段閱讀（非逐行語意驗證）",
+   "topics": [
+    "Autonomous Intelligence Fabric",
+    "Relational-Native×Value-Native×Field-Centric",
+    "AIF-EDL",
+    "Ψ=External×Internal×Federated",
+    "World-Self Coupled Federated Model Fabric",
+    "跨古籍工程解碼"
+   ],
+   "contribution": "概念上位名稱與統一設計典範來源；提出 AIF 作為架構總名、Ψ/ℰ/Υ 的模型承載規格；被 E10 V1.3-rc.1 吸納為『多視角自主智慧架構』（非上級架構）。",
+   "limitations": "概念/討論層；大量候選名稱與 Blueprint/ADR（EWMF/ISMF/AIF-MF/24 子函數/16 BP/18 ADR）未批准、未實作；未納入 E12 V1.4 主文（清單列 Missing）。",
+   "duplicate": "無 byte duplicate；部分概念與 index 5/6/7 重疊"
+  },
+  {
+   "index": 4,
+   "lane": "lane-blueprints",
+   "source_path": "12-EDD × HY-LTK × SUNF-VNMCE/E10-SUNF-VNMCE/原意&討論/E10-SUNF-VNMCE_討論.md",
+   "bytes": 484449,
+   "lines": 12713,
+   "lines_method": "Python split('\\n') 計數（含末尾空元素）",
+   "chars": 263653,
+   "sha256": "d731c8c2230c8289cd5004d5b2e9c7a6aac4ea85281c643e9dcd959612ff46a3",
+   "group": "discussion",
+   "authority_priority_rank_in_lane": null,
+   "version_or_date": "E10-SUNF-VNMCE_討論（12–16 共 12,712 行；含楞嚴經…→V1.1→V1.2→V1.3-rc.1 多回合）",
+   "read_sections": [
+    "L7129–7175（E10-SWNF-VNMCE 總體裁決）",
+    "L8864–8890（E10-SUNF-VNMCE V1.1 核心裁決）",
+    "L12167–12200（V1.3-rc.1 剖面/架構）",
+    "L12647–12712（最終鑑定矩陣、架構定位）",
+    "全檔標題大綱（782 個 #）"
+   ],
+   "read_method": "全檔標題抽取 + 關鍵詞全文檢索 + 指定章節逐段閱讀（非逐行語意驗證）",
+   "topics": [
+    "楞嚴經十卷細綱",
+    "八部佛典工程分工",
+    "E10-SWNF-VNMCE",
+    "太乙/皇極→SUNF",
+    "多宇宙",
+    "APC",
+    "V1.1→V1.3 微重構",
+    "多向飛輪"
+   ],
+   "contribution": "Owner 原始設計討論的豐富母體；記錄 SUNF 命名、多宇宙價值協同、AI 為中心→場域原生等轉折；V1.3 的行號來源。",
+   "limitations": "對話式、多輪回覆、部分被後續版本取代；歷史 AI 評估不等於 Owner 批准；大量史料性陳述 (佛經原典) 未核。",
+   "duplicate": "無；其後段與 index 2 大量重疊（為 V1.3 藍圖的討論來源）"
+  },
+  {
+   "index": 5,
+   "lane": "lane-blueprints",
+   "source_path": "12-EDD × HY-LTK × SUNF-VNMCE/E10-SUNF-VNMCE/原意&討論/HQCD(Holographic Quantum Causal Dynamics)_GOOGLE討論.md",
+   "bytes": 61427,
+   "lines": 916,
+   "lines_method": "Python split('\\n') 計數（含末尾空元素）",
+   "chars": 32231,
+   "sha256": "3ccdc3c1f90618bda0c328dd6e3d18e67ad24ade50e11e47d5ec3c7c0e29cdbe",
+   "group": "google_origin",
+   "authority_priority_rank_in_lane": null,
+   "version_or_date": "Google AI 模式對話整合（26 輪，2026-12-15 09:46–10:29；擷取 10:31–10:34）",
+   "read_sections": [
+    "L1–95（封面、主線、術語演進、最終定調、目錄）"
+   ],
+   "read_method": "全檔標題抽取 + 關鍵詞全文檢索 + 指定章節逐段閱讀（非逐行語意驗證）",
+   "topics": [
+    "引導 vs 約束",
+    "Harness/Steering",
+    "勢/Attractor Dynamics",
+    "Ψ-ℰ-Υ",
+    "Agent Dynamics",
+    "道德經符號化"
+   ],
+   "contribution": "Ψ-ℰ-Υ 與 Agent Dynamics 的原始概念出處；為 HQCD 討論（P16/index legacy）之前身。",
+   "limitations": "Google AI 對話彙整（AI 回覆非逐字全文）；物理/哲學類比非工程驗證；26 輪頁面內容非 Owner 原始；無專案實作。",
+   "duplicate": "與 index 6 第 1–26 輪為同源對話（index 6 為接續版）"
+  },
+  {
+   "index": 6,
+   "lane": "lane-blueprints",
+   "source_path": "12-EDD × HY-LTK × SUNF-VNMCE/E10-SUNF-VNMCE/原意&討論/Lattice Syntergic Field_GOOGLE討論.md",
+   "bytes": 110015,
+   "lines": 1578,
+   "lines_method": "Python split('\\n') 計數（含末尾空元素）",
+   "chars": 61743,
+   "sha256": "35f498fd05805890f99475ed2fe8372c0a3318240bc112a23ec8ce188b72bbd9",
+   "group": "google_origin",
+   "authority_priority_rank_in_lane": null,
+   "version_or_date": "Google AI 模式對話整合（接續版 44 輪，2026-12-15 09:46–11:32；擷取 11:41–11:47）",
+   "read_sections": [
+    "L1–75（封面、主線、術語演進、最終定調）",
+    "L1540–1577（來源、介面紀錄、擷取限制與完整性說明）",
+    "關鍵詞定位（SLF/MERA/Benchmark）"
+   ],
+   "read_method": "全檔標題抽取 + 關鍵詞全文檢索 + 指定章節逐段閱讀（非逐行語意驗證）",
+   "topics": [
+    "Lattice Syntergic Field (SLF)",
+    "Manifold Holon Cell",
+    "MERA v1.0",
+    "Benchmark Suite",
+    "量子/詮釋層理論"
+   ],
+   "contribution": "SLF 與 MERA 原型的原意出處；記錄 5% 確定性邊界、後 Agent 命名；明示 benchmark 未驗證。",
+   "limitations": "頁面 AI 模擬宣稱；多輪公式/白皮書被截斷；命名不一致；口徑不同之效能比較不可當證據。",
+   "duplicate": "第1–26輪與 index 5 同源（接續）"
+  },
+  {
+   "index": 7,
+   "lane": "lane-blueprints",
+   "source_path": "12-EDD × HY-LTK × SUNF-VNMCE/E10-SUNF-VNMCE/原意&討論/VNMCE V5.6-RPDF × RPEP_討論.md",
+   "bytes": 151427,
+   "lines": 4137,
+   "lines_method": "Python split('\\n') 計數（含末尾空元素）",
+   "chars": 82871,
+   "sha256": "2ced910efaae5fb1fd5feba7e1fa6da713e3b0fad72c9e6ad05ae98f5b784aab",
+   "group": "discussion",
+   "authority_priority_rank_in_lane": null,
+   "version_or_date": "VNMCE V5.6-RPDF×RPEP 討論（2026-12-16；Exported 10:16）；候選 V5.6 未核定",
+   "read_sections": [
+    "L1–42（Created/Exported、Owner Prompt、Response 起）",
+    "關鍵詞定位 L714–3400+（RPDF/RPEP/五勢/六動力學/六飛輪/四模式）",
+    "全檔標題大綱（264 個 #）"
+   ],
+   "read_method": "全檔標題抽取 + 關鍵詞全文檢索 + 指定章節逐段閱讀（非逐行語意驗證）",
+   "topics": [
+    "RPDF 關係勢態動力學形式論",
+    "RPEP 執行協議",
+    "五勢異質乘積型別",
+    "六類動力學",
+    "六類飛輪",
+    "四種原生運行模式",
+    "Harness+Loop 上位重構"
+   ],
+   "contribution": "E10-SUNF-VNMCE V1.3 的 RPDF/RPEP 上位法位、五勢×六動力學×六飛輪的直接來源。",
+   "limitations": "全屬未核定候選；『取代 Harness+Loop』是上位範式非刪除底層責任；外部研究未證 RPDF 效能優越；無實作。",
+   "duplicate": "無 byte duplicate；V5.6 幾何被 V1.3 吸收為 APC10/APC14"
+  },
+  {
+   "index": 8,
+   "lane": "lane-blueprints",
+   "source_path": "12-EDD × HY-LTK × SUNF-VNMCE/E10-SUNF-VNMCE/原意&討論/三易逆向重構_討論.md",
+   "bytes": 122590,
+   "lines": 3185,
+   "lines_method": "Python split('\\n') 計數（含末尾空元素）",
+   "chars": 66594,
+   "sha256": "7c6b700e087f5c6ba5f2b8cc6d6cfc10f009e9543206ab27d7bb75a3b10abc55",
+   "group": "discussion",
+   "authority_priority_rank_in_lane": null,
+   "version_or_date": "三易逆向重構_討論（Exported 2026-12-16 10:10；含 12/16 00:34 起對話）",
+   "read_sections": [
+    "L1–30（Owner Prompt/Response 起）",
+    "L77–113（最高工程鑑定與核心裁決、一/二/三/萬物表）",
+    "L752–772（周易統攝 JIT/DAG/Orchestration/Loop）",
+    "全檔標題大綱（222 個 #）"
+   ],
+   "read_method": "全檔標題抽取 + 關鍵詞全文檢索 + 指定章節逐段閱讀（非逐行語意驗證）",
+   "topics": [
+    "三易（連山/歸藏/周易）",
+    "道生一、一生二、二生三、三生萬物",
+    "GRWF",
+    "SCCF",
+    "VBCD",
+    "JIT/DAG 投影"
+   ],
+   "contribution": "把『一、二、三』映射到世界生成、狀態相續、因果變易三種運算責任；影響 V5.3/V5.4 的生成論。",
+   "limitations": "概念/討論層；《連山》《歸藏》語料完整性限制大；在 E10 V1.3 只承認『三易功能性研究剖面』（E10-ADR-055）；V1.4 主文將三易列為研究剖面而非第十二經。",
+   "duplicate": "無；index 0 附錄未含（列為 Missing CR03）"
+  },
+  {
+   "index": 9,
+   "lane": "lane-blueprints",
+   "source_path": "12-EDD × HY-LTK × SUNF-VNMCE/E10-SUNF-VNMCE/原意&討論/勢-流體力學_GOOGLE討論.md",
+   "bytes": 27271,
+   "lines": 246,
+   "lines_method": "Python split('\\n') 計數（含末尾空元素）",
+   "chars": 11923,
+   "sha256": "476b1aed9d6a226dcce0b40cbf15cda02c29471134e516d2c3405c42bcb4f4bc",
+   "group": "google_origin",
+   "authority_priority_rank_in_lane": null,
+   "version_or_date": "Google AI 模式對話整合（6 輪；擷取 2026-12-16 08:54–08:55；頁面未顯示日期）",
+   "read_sections": [
+    "L1–45（封面、主線、主張分層、術語演進、最終定調起）"
+   ],
+   "read_method": "全檔標題抽取 + 關鍵詞全文檢索 + 指定章節逐段閱讀（非逐行語意驗證）",
+   "topics": [
+    "勢≅流體力學位勢/壓力梯度/總水頭",
+    "Syntergic Dynamics",
+    "AI Agent OS 場域驅動",
+    "四層多尺度物理場類比"
+   ],
+   "contribution": "『勢』的類比設計語言來源；提供分層、尺度隔離、算子化防呆守則。",
+   "limitations": "明示為類比與設計框架非法證物理等價；AI 回覆為結構化轉述非逐字；無工程實作。",
+   "duplicate": "無"
+  },
+  {
+   "index": 10,
+   "lane": "lane-blueprints",
+   "source_path": "12-EDD × HY-LTK × SUNF-VNMCE/E10-SUNF-VNMCE/原意&討論/古代典籍AI架構轉譯_GOOGLE討論.md",
+   "bytes": 73026,
+   "lines": 574,
+   "lines_method": "Python split('\\n') 計數（含末尾空元素）",
+   "chars": 31245,
+   "sha256": "2d739e4cef2d0310c1870af59baff3c76c2b02099a28192df4434bcae7e8c28d",
+   "group": "google_origin",
+   "authority_priority_rank_in_lane": null,
+   "version_or_date": "Google AI 模式對話整合（22 輪；擷取 2026-12-16；頁面未顯示日期）",
+   "read_sections": [
+    "L1–45（封面、主線、關鍵術語演進、目錄）"
+   ],
+   "read_method": "全檔標題抽取 + 關鍵詞全文檢索 + 指定章節逐段閱讀（非逐行語意驗證）",
+   "topics": [
+    "攀緣/緣/業→Harness/Loop",
+    "楞嚴/法華/華嚴三經分工",
+    "太乙=端側 Meta-Agent",
+    "皇極=時空推演",
+    "Gen 0–3 世代圖譜",
+    "現代物理=逆向解碼器",
+    "V0.0–V4.0"
+   ],
+   "contribution": "最早的『緣≈Harness、業≈Loop』與三經分工/世代圖譜原意來源；影響 E10/E12 的三經合成方法論。",
+   "limitations": "對話式設計框架；主張分層自陳非法科; 後續詞典將緣/業細化 supersede Harness/Loop 等號；現代物理定位兩度改口。",
+   "duplicate": "無"
+  },
+  {
+   "index": 11,
+   "lane": "lane-blueprints",
+   "source_path": "12-EDD × HY-LTK × SUNF-VNMCE/E12-EDD × HY-LTK × SUNF-VNMCE_討論.md",
+   "bytes": 123110,
+   "lines": 3203,
+   "lines_method": "Python split('\\n') 計數（含末尾空元素）",
+   "chars": 66064,
+   "sha256": "093d9ab25ffdc23fbc322eab02accb1f309fb7b03f9cb6bcb18ef289fa2a241c",
+   "group": "owner_dialogue",
+   "authority_priority_rank_in_lane": null,
+   "version_or_date": "U01（原 E12-EDD升級_討論；Created 2026-12-16 22:56；Updated 2026-12-21；Exported 2026-12-22 00:38）",
+   "read_sections": [
+    "L1–26（Owner Prompt1）",
+    "L77–115（HY-LTK 是否轉譯解碼引擎、CKRS 協作裁決）",
+    "L639–700（E10-EDD×HY-LTK×SUNF-VNMCE 三專案整合裁決）",
+    "全檔標題大綱（192 個 #）"
+   ],
+   "read_method": "全檔標題抽取 + 關鍵詞全文檢索 + 指定章節逐段閱讀（非逐行語意驗證）",
+   "topics": [
+    "HY-LTK 定位",
+    "CKRS×HY-LTK 分層協作",
+    "E10-CTFE 引擎",
+    "PA-ASES AMBP/ADR",
+    "FDE 施工",
+    "四軸與飛輪",
+    "三專案整合"
+   ],
+   "contribution": "Owner 原意 U01 載體：詢問 HY-LTK 是否解碼引擎、能否與 CKRS 協作、三案整合升級；被 index 0 附錄 B、index 17 引用為 O01–O03。",
+   "limitations": "Owner 對話與 AI 回覆混合；架構可行≠實作；原生 CLI/PA 工具多未執行；與 index 0 附錄 B 為同 byte。",
+   "duplicate": "被 index 0 附錄 B（L10283 起）逐字保全"
+  },
+  {
+   "index": 12,
+   "lane": "lane-blueprints",
+   "source_path": "12-EDD × HY-LTK × SUNF-VNMCE/E12_SWOF升級／算法函數代碼_蒸餾_討論.md",
+   "bytes": 355646,
+   "lines": 9105,
+   "lines_method": "Python split('\\n') 計數（含末尾空元素）",
+   "chars": 193280,
+   "sha256": "8ea34129ef271633723291e011e5cdfd3bcec828a29b87b18455e0f4f5f57f77",
+   "group": "owner_dialogue",
+   "authority_priority_rank_in_lane": null,
+   "version_or_date": "U03（E12_SWOF升級／算法函數代碼_蒸餾_討論；9+ 輪 Owner prompts，2026-12-16→12-21）",
+   "read_sections": [
+    "L51–122（SUNF vs SWNF/SWOF 先進性與落地可行性）",
+    "L1538–1600（E12-EDD 雙階段/算法基座鑑定）",
+    "L3062–3120（AMBP 綜合報告核心）",
+    "L5780–5804、L6148–6166、L7148–7168、L7321–7345（基石優先序、+1 First、雙向編譯、四基石）",
+    "全檔一級標題 144 個"
+   ],
+   "read_method": "全檔標題抽取 + 關鍵詞全文檢索 + 指定章節逐段閱讀（非逐行語意驗證）",
+   "topics": [
+    "Owner 9+ 輪 Prompt 原文",
+    "SWOF→SWNF→SUNF 三代",
+    "11經+1",
+    "二次解碼 AFC",
+    "AMBP",
+    "函數/算法/代碼三元",
+    "HQMCF 數理與缺陷",
+    "外部現成輪子",
+    "雙向工程編譯",
+    "+1 First×皇極 First"
+   ],
+   "contribution": "最豐富的 Owner 原意載體（含 U03 L1491–1528 的 11經+1 明文、L3031–3058 七經蒸餾、L4324 逐句轉譯與現成輪子等）；衍生多份鑑定報告。",
+   "limitations": "Owner 與 AI 回覆混合；多份報告的百分比/效能等外部研究數字不可直接引為證據；U05 前四輪與其重疊；未執行。",
+   "duplicate": "被 index 0 附錄 B（L13487 起）逐字保全；index 12 內含多份重複結構"
+  },
+  {
+   "index": 13,
+   "lane": "lane-blueprints",
+   "source_path": "12-EDD × HY-LTK × SUNF-VNMCE/道德經_工程解碼字典/道德經&VNMCE_道德經解碼字典V5.5_藍圖.md",
+   "bytes": 2469144,
+   "lines": 47966,
+   "lines_method": "Python split('\\n') 計數（含末尾空元素）",
+   "chars": 1326983,
+   "sha256": "e272d35c9b75be4393a51c12e9785552d42a5d46eafc5ad493270657f9820ef4",
+   "group": "dictionary_blueprint",
+   "authority_priority_rank_in_lane": null,
+   "version_or_date": "道德經&VNMCE 解碼字典 V5.5-rc.1（2026-12-16）；FAIL-CLOSED",
+   "read_sections": [
+    "L1–40（封面、§0、裁決表、Inputs 起）",
+    "L984–1050（A.1 V5.5 增量辭典、A.1.1 V4 300 詞）",
+    "L1355–1374（十二大思想領域）",
+    "全檔一級標題 493 個；V5.5/V4/81章 overlay 抽樣"
+   ],
+   "read_method": "全檔標題抽取 + 關鍵詞全文檢索 + 指定章節逐段閱讀（非逐行語意驗證）",
+   "topics": [
+    "V5.5-rc.1 辭典",
+    "300 詞繼承",
+    "十二大思想領域",
+    "81 章 overlay",
+    "道/德/經/炁/場/勢",
+    "太乙/皇極",
+    "FGCC/BGCC",
+    "五勢",
+    "Sovereign Coexistence"
+   ],
+   "contribution": "VNMCE 現行最高候選字典（V5.5）：提供道/德/經/場/勢等詞根現行義、12 思想領域、81 章逐章 V5.5 overlay、V55-01..05 規約來源。",
+   "limitations": "候選 V5.5，非核定；25/25 本地合成測試 PASS_LOCAL_ONLY；production gate MISSING；V4 300 詞與 V5.5 增量並存須按語境；根定義與 E12-EDD 道德經 Profile 的邊界待上位裁決。",
+   "duplicate": "附錄 D 完整保全 index 14/15（起始 L4090/L5393）"
+  },
+  {
+   "index": 14,
+   "lane": "lane-blueprints",
+   "source_path": "12-EDD × HY-LTK × SUNF-VNMCE/道德經_工程解碼字典/道德經&VNMCE_道德經解碼字典V5.5_討論.md",
+   "bytes": 1462329,
+   "lines": 34088,
+   "lines_method": "Python split('\\n') 計數（含末尾空元素）",
+   "chars": 742868,
+   "sha256": "bb580b87bed0ccbfc61cea966dabb6c14e7bd47951f4011eccd1889a3754d67f",
+   "group": "discussion",
+   "authority_priority_rank_in_lane": null,
+   "version_or_date": "道德經&VNMCE 解碼字典 V5.5_討論（2026-12-14 12:12 → 2026-12-16 08:26；Exported 08:37；V1→V5.5 全對話）",
+   "read_sections": [
+    "L1–26（Created/Exported、Owner Prompt 1、81章目錄起）",
+    "L33919–33935（V5.5 五項 Profile）",
+    "L34058–34087（V5.5 最終裁決與限制）",
+    "全檔 461 個一級標題索引"
+   ],
+   "read_method": "全檔標題抽取 + 關鍵詞全文檢索 + 指定章節逐段閱讀（非逐行語意驗證）",
+   "topics": [
+    "81章題解",
+    "V2.0/V2.1/V2.2/V2.3 字典",
+    "V5.0 SLF",
+    "V5.1 FGCC",
+    "V5.2 BCLP/BGCC",
+    "V5.3 VNMCE",
+    "V5.4/V5.5",
+    "道本體論",
+    "十二思想領域",
+    "五勢"
+   ],
+   "contribution": "V5.5 字典的討論母體與 Owner 原意載體；記錄各版本修補原因（如博弈→雙向因果、制度等）。",
+   "limitations": "多輪對話、資訊重複度高；部分數字/外部研究為當時 AI 檢索；未實作。",
+   "duplicate": "被 index 13 附錄（L4090 起）逐字保全；亦含 index 28 全文（約 L3361 起）"
+  },
+  {
+   "index": 15,
+   "lane": "lane-blueprints",
+   "source_path": "12-EDD × HY-LTK × SUNF-VNMCE/道德經_工程解碼字典/道德經_工程解碼字典V4.0_藍圖.md",
+   "bytes": 385287,
+   "lines": 5435,
+   "lines_method": "Python split('\\n') 計數（含末尾空元素）",
+   "chars": 223538,
+   "sha256": "403cb704eb8ead25259596ff18c89141dfbca38d32459b8d27f121288815cec7",
+   "group": "dictionary_blueprint",
+   "authority_priority_rank_in_lane": null,
+   "version_or_date": "道德經_工程解碼字典 V4.0-rc.1（2026-12-15）；FAIL-CLOSED",
+   "read_sections": [
+    "L1–60（封面、§0、Inputs、1.2 清冊）",
+    "全檔標題大綱（265 個 #）"
+   ],
+   "read_method": "全檔標題抽取 + 關鍵詞全文檢索 + 指定章節逐段閱讀（非逐行語意驗證）",
+   "topics": [
+    "Ψ-ℰ-Υ / HQCD-ADS",
+    "道生一二三萬物",
+    "共榮動力學（MGC×RESI×VNEH×QSRF）",
+    "十二項 ADR-040",
+    "DT01–28",
+    "SBB/REA"
+   ],
+   "contribution": "V5.5 的前一現行版本（V4.0）；建立十二思想領域、81 章、300 詞、G01–12、QFC 八函數等繼承資產。",
+   "limitations": "已被 V5.5 取代（V4→V5.5 重構），僅歷史保全；合成 fixture 28/28 PASS_LOCAL_ONLY。",
+   "duplicate": "被 index 13 附錄 D（L5393 起）逐字保全"
+  },
+  {
+   "index": 16,
+   "lane": "lane-blueprints",
+   "source_path": "12-EDD × HY-LTK × SUNF-VNMCE_全域工程整合藍圖.md",
+   "bytes": 1413974,
+   "lines": 28856,
+   "lines_method": "Python split('\\n') 計數（含末尾空元素）",
+   "chars": 796287,
+   "sha256": "3a6beee1fe3c5d0f3ee166a0761265355aae6497a4eb7ff2688a6f2fddc92b25",
+   "group": "core_blueprint",
+   "authority_priority_rank_in_lane": 3,
+   "version_or_date": "同 index 0（byte-identical）",
+   "read_sections": [
+    "同 index 0（hash 相同；L1–4 抽核）"
+   ],
+   "read_method": "全檔標題抽取 + 關鍵詞全文檢索 + 指定章節逐段閱讀（非逐行語意驗證）",
+   "topics": [
+    "同 index 0"
+   ],
+   "contribution": "top-level 副本；便於根目錄存取，不構成新來源。",
+   "limitations": "重複；不得計為兩個獨立來源。",
+   "duplicate": "byte-identical duplicate of index 0"
+  },
+  {
+   "index": 17,
+   "lane": "lane-blueprints",
+   "source_path": "12-EDD_12經統一工程解碼字典_藍圖.md",
+   "bytes": 894827,
+   "lines": 7434,
+   "lines_method": "Python split('\\n') 計數（含末尾空元素）",
+   "chars": 691497,
+   "sha256": "dad9b72b5b7826f743a1b42161abe4bf70cc708cc3c0f61d36564c5917b0f479",
+   "group": "dictionary_blueprint",
+   "authority_priority_rank_in_lane": 4,
+   "version_or_date": "12-EDD_12經統一工程解碼字典 V1.4-rc.1（2026-12-22）；FAIL-CLOSED/CANDIDATE/HOLD",
+   "read_sections": [
+    "L1–112（封面、Inputs、O01–O14、Authority、Web Research、PACK01）",
+    "L112–330（12 Profiles、12 模組、根定義、schema、D0–D7、JIT、QFC、事件、權限、EDD ADR）",
+    "L330–620（EDD-G gates、tests、reference code、CI、CR、reverse audit、7.0/7.1 引用）",
+    "L614–700、L700–960、L960–1140（Owner Prompt 引文）",
+    "全檔標題大綱（258 個 #）"
+   ],
+   "read_method": "全檔標題抽取 + 關鍵詞全文檢索 + 指定章節逐段閱讀（非逐行語意驗證）",
+   "topics": [
+    "E12-EDD 11+1",
+    "12 Profiles",
+    "12 原始模組",
+    "Record schema（LEX/REL/PAT/ARC/IR/AFC/Conflict/Receipt）",
+    "三分母",
+    "EDD-G01–12",
+    "1075 legacy 對帳",
+    "reference tests 7/7",
+    "EDD-D01–D07"
+   ],
+   "contribution": "本 lane 最高字典藍圖（第4順位）：定義 E12-EDD 的型別 envelope、多義/多 Profile、雙階段與 AFC、EDD gates；引用 P24 為輸入；保存 E10-EDD 原版、P24 核心、HY-LTK 113 候選、運行原件。",
+   "limitations": "候選、HOLD；schema_ref 尚無 registry、Oracle/源典 MISSING；1075 MATCH 僅 legacy 行 hash；traces 未做逐句語義；其「12經」標題與內文 11經+1 需消歧。",
+   "duplicate": "內嵌 index 1（L1537 起）、P24 核心（L5336 起，歷史保全）"
+  },
+  {
+   "index": 18,
+   "lane": "lane-blueprints",
+   "source_path": "AI教程_1208/AI教程_1208_vol-01.md",
+   "bytes": 459098,
+   "lines": 12445,
+   "lines_method": "Python split('\\n') 計數（含末尾空元素）",
+   "chars": 186910,
+   "sha256": "4ab954d3759ce01d98891ba49e1686cc87f12f6529d91a7488cee7d450695c73",
+   "group": "tutorial",
+   "authority_priority_rank_in_lane": null,
+   "version_or_date": "AI教程_1208 vol-01（Source Count 31；課程日期 2026-10-29~12-03；CRLF 匯編）",
+   "read_sections": [
+    "L1–53（Volume Metadata、Source Index）",
+    "L54–75、L175–200、L2560–2580（課程標題與方法論段落抽樣）",
+    "全檔 32 個一級課程標題大綱；關鍵詞頻掃描"
+   ],
+   "read_method": "全檔標題抽取 + 關鍵詞全文檢索 + 指定章節逐段閱讀（非逐行語意驗證）",
+   "topics": [
+    "FDE 開發方法論（木羽Cheney）",
+    "需求分析/PRD/Product Back",
+    "Spec/Evals",
+    "AGENTS.md",
+    "Ontology×RAG×Agent（賦范課堂）",
+    "語音客服交付"
+   ],
+   "contribution": "一般方法論教材：FDE 全鏈路（需求→PRD→Spec→Eval→交付）、AGENTS.md、證據審核等可作為 E12/AES 流程設計之『外部 SUPPORT 候選』。",
+   "limitations": "非規範來源（零次提及 SUNF/SWNF/VNMCE/HQMCF/E10/E12/道德經）；口語 ASR 文本；平台課程影片無 peer review；未經本專案實證。",
+   "duplicate": "無（vol-02 與 vol-01 有 1 個 Source 重複：FDE 零基礎 P4）"
+  },
+  {
+   "index": 19,
+   "lane": "lane-blueprints",
+   "source_path": "AI教程_1208/AI教程_1208_vol-02.md",
+   "bytes": 451211,
+   "lines": 12840,
+   "lines_method": "Python split('\\n') 計數（含末尾空元素）",
+   "chars": 186421,
+   "sha256": "c2dfc80c50d11b247fd4037b5aae3216d169f51c42d66d6f85fdc023c16f1869",
+   "group": "tutorial",
+   "authority_priority_rank_in_lane": null,
+   "version_or_date": "AI教程_1208 vol-02（Source Count 28；課程日期 2026-09-15~11-29）",
+   "read_sections": [
+    "L1–50（Metadata、Source Index）",
+    "L29–37 抽核；L5761 抽核",
+    "全檔 29 個一級課程標題；詞頻"
+   ],
+   "read_method": "全檔標題抽取 + 關鍵詞全文檢索 + 指定章節逐段閱讀（非逐行語意驗證）",
+   "topics": [
+    "OpenSpec SDD 規範驅動開發",
+    "OpenSpec 核心四命令/Core-Expand",
+    "Continue-Verify-Sync",
+    "Agent vs FDE 入行",
+    "REA+Codex 復刻"
+   ],
+   "contribution": "SDD/OpenSpec 方法論細節（規格→變更→驗證→同步）可作 E12 的 OpenSpec 單一規格流程參考。",
+   "limitations": "非規範來源（0 次提及本專案名）；課程為通用工具教學；無本專案驗證。",
+   "duplicate": "與 vol-01 重複 1 個 Source"
+  },
+  {
+   "index": 20,
+   "lane": "lane-blueprints",
+   "source_path": "AI教程_1208/AI教程_1208_vol-03.md",
+   "bytes": 473710,
+   "lines": 13825,
+   "lines_method": "Python split('\\n') 計數（含末尾空元素）",
+   "chars": 198284,
+   "sha256": "465f8ccb1e8fac9b8c87c66e7c43cb05510dddd5e3b81d988424e53bd02b26d6",
+   "group": "tutorial",
+   "authority_priority_rank_in_lane": null,
+   "version_or_date": "AI教程_1208 vol-03（Source Count 26；課程日期 2026-09-10~10-02）",
+   "read_sections": [
+    "L1–50（Metadata、Source Index）",
+    "全檔 27 個一級課程標題；詞頻"
+   ],
+   "read_method": "全檔標題抽取 + 關鍵詞全文檢索 + 指定章節逐段閱讀（非逐行語意驗證）",
+   "topics": [
+    "OpenSpec 驗收/Verify",
+    "Spec 失效與 AI 跑偏",
+    "Superpowers 教程（需求澄清/方案/任務/TDD/審查驗收）",
+    "Spec-Kit 憲法與工作流"
+   ],
+   "contribution": "Agents 的『規格驗收/假完成/Verify』與 Superpowers TDD 流程，可作 E12 tests/CI 思路之 SUPPORT。",
+   "limitations": "非規範來源；0 次提及本專案；通用工具教學、無實證。",
+   "duplicate": "無"
+  },
+  {
+   "index": 21,
+   "lane": "lane-blueprints",
+   "source_path": "AI教程_1208/AI教程_1208_vol-04.md",
+   "bytes": 460232,
+   "lines": 13673,
+   "lines_method": "Python split('\\n') 計數（含末尾空元素）",
+   "chars": 193706,
+   "sha256": "b5c07cf9a56ecbf12a071465a58c6cf41fac5da953189bdd6e609dd7b25eac80",
+   "group": "tutorial",
+   "authority_priority_rank_in_lane": null,
+   "version_or_date": "AI教程_1208 vol-04（Source Count 27；課程日期 2026-09-03~09-24）",
+   "read_sections": [
+    "L1–50（Metadata、Source Index）",
+    "全檔 28 個一級課程標題；詞頻"
+   ],
+   "read_method": "全檔標題抽取 + 關鍵詞全文檢索 + 指定章節逐段閱讀（非逐行語意驗證）",
+   "topics": [
+    "Superpowers 同類 Harness 實戰",
+    "Spec Kit（Specify/Plan/Tasks、憲法）",
+    "Matt Pocock Skills 對比",
+    "多 Agent 分工"
+   ],
+   "contribution": "Spec Kit 的階段化規格（需求評估→Specify→Plan→Tasks→驗收）可作 W00–W10 波次的流程參考。",
+   "limitations": "非規範來源；通用教學；無本專案驗證。",
+   "duplicate": "無"
+  },
+  {
+   "index": 22,
+   "lane": "lane-blueprints",
+   "source_path": "AI教程_1208/AI教程_1208_vol-05.md",
+   "bytes": 464392,
+   "lines": 13112,
+   "lines_method": "Python split('\\n') 計數（含末尾空元素）",
+   "chars": 189324,
+   "sha256": "87e805cd53c1d5d6092386eec72816855d07d9f1e0e8cb7ebc82ce0fa360595c",
+   "group": "tutorial",
+   "authority_priority_rank_in_lane": null,
+   "version_or_date": "AI教程_1208 vol-05（Source Count 26；課程日期 2026-09-24~10-19）",
+   "read_sections": [
+    "L1–50（Metadata、Source Index）",
+    "全檔 27 個一級課程標題；詞頻"
+   ],
+   "read_method": "全檔標題抽取 + 關鍵詞全文檢索 + 指定章節逐段閱讀（非逐行語意驗證）",
+   "topics": [
+    "Superpowers vs Matt Pocock Skills 選型",
+    "何時放手/何時審",
+    "多 Agent 成本",
+    "FDE+Ontology 入門"
+   ],
+   "contribution": "Skills/Harness 選型與多 Agent 成本討論，可作 E12 Skill/Profile 分型之 SUPPORT。",
+   "limitations": "非規範來源；通用教學；主觀課程觀點。",
+   "duplicate": "無"
+  },
+  {
+   "index": 23,
+   "lane": "lane-blueprints",
+   "source_path": "AI教程_1208/AI教程_1208_vol-06.md",
+   "bytes": 475379,
+   "lines": 13478,
+   "lines_method": "Python split('\\n') 計數（含末尾空元素）",
+   "chars": 192475,
+   "sha256": "5d477ddd31bd3683a9433765e123977704da71b79ab00729fc9353673164f363",
+   "group": "tutorial",
+   "authority_priority_rank_in_lane": null,
+   "version_or_date": "AI教程_1208 vol-06（Source Count 26；課程日期 2026-10-19~12-04）",
+   "read_sections": [
+    "L1–50（Metadata、Source Index）",
+    "全檔 27 個一級課程標題；詞頻"
+   ],
+   "read_method": "全檔標題抽取 + 關鍵詞全文檢索 + 指定章節逐段閱讀（非逐行語意驗證）",
+   "topics": [
+    "企業 PDF 圖文檢索",
+    "切片/混合召回/證據鏈審核",
+    "GraphRAG 後端/前端",
+    "LLM Wiki 11 步"
+   ],
+   "contribution": "文件解析→檢索→引用定位（原圖取回/原文定位）可作 CTFE/證據鏈（source locator）之 SUPPORT。",
+   "limitations": "非規範來源；通用教學；未涉古籍/多義消歧。",
+   "duplicate": "無"
+  },
+  {
+   "index": 24,
+   "lane": "lane-blueprints",
+   "source_path": "AI教程_1208/AI教程_1208_vol-07.md",
+   "bytes": 466279,
+   "lines": 13479,
+   "lines_method": "Python split('\\n') 計數（含末尾空元素）",
+   "chars": 189975,
+   "sha256": "6b225a07a329212c2e8e52507082e278328800c0b30174e4f2a68fd3209040f7",
+   "group": "tutorial",
+   "authority_priority_rank_in_lane": null,
+   "version_or_date": "AI教程_1208 vol-07（Source Count 25；課程日期 2026-09-08~11-30）",
+   "read_sections": [
+    "L1–50（Metadata、Source Index）",
+    "全檔 26 個一級課程標題；詞頻"
+   ],
+   "read_method": "全檔標題抽取 + 關鍵詞全文檢索 + 指定章節逐段閱讀（非逐行語意驗證）",
+   "topics": [
+    "Wiki vs RAG vs GraphRAG vs 本體 選型",
+    "Naive RAG/GraphRAG/LLM Wiki 原理與驗收",
+    "PDF 解析（MinerU）",
+    "實體抽取"
+   ],
+   "contribution": "四類知識庫選型與驗收方法，可作 E12-EDD 的 LEX/REL/PAT 與 HQMCF 檢索之 SUPPORT（尤其『本體 vs 向量』選型）。",
+   "limitations": "非規範來源；通用教學。",
+   "duplicate": "無"
+  },
+  {
+   "index": 25,
+   "lane": "lane-blueprints",
+   "source_path": "AI教程_1208/AI教程_1208_vol-08.md",
+   "bytes": 476161,
+   "lines": 14581,
+   "lines_method": "Python split('\\n') 計數（含末尾空元素）",
+   "chars": 191103,
+   "sha256": "71349d39436bad80f40855ca74c80d2641de05142ca1a93f21e7c44582f0c692",
+   "group": "tutorial",
+   "authority_priority_rank_in_lane": null,
+   "version_or_date": "AI教程_1208 vol-08（Source Count 14；課程日期 2026-09-08、12-06）",
+   "read_sections": [
+    "L1–40（Metadata、Source Index）",
+    "全檔 15 個一級課程標題；詞頻"
+   ],
+   "read_method": "全檔標題抽取 + 關鍵詞全文檢索 + 指定章節逐段閱讀（非逐行語意驗證）",
+   "topics": [
+    "知識庫三路線（RAG/LLM Wiki/Ontology）",
+    "LlamaIndex 最小 RAG",
+    "圖靈 LangChain1.3+LangGraph+MCP 開頭"
+   ],
+   "contribution": "Ontology/LLM Wiki/RAG 的工程比較可作 SUPPORT。",
+   "limitations": "非規範來源；通用教學。",
+   "duplicate": "無"
+  },
+  {
+   "index": 26,
+   "lane": "lane-blueprints",
+   "source_path": "AI教程_1208/AI教程_1208_vol-09.md",
+   "bytes": 470869,
+   "lines": 14622,
+   "lines_method": "Python split('\\n') 計數（含末尾空元素）",
+   "chars": 197306,
+   "sha256": "d91963c67b471ac45ef8ccaaa859ffe68016046bf49fd3f3f5d753c353865401",
+   "group": "tutorial",
+   "authority_priority_rank_in_lane": null,
+   "version_or_date": "AI教程_1208 vol-09（Source Count 18；課程日期 2026-12-06）",
+   "read_sections": [
+    "L1–45（Metadata、Source Index）",
+    "L1049–1051 抽核",
+    "全檔 19 個一級課程標題；詞頻"
+   ],
+   "read_method": "全檔標題抽取 + 關鍵詞全文檢索 + 指定章節逐段閱讀（非逐行語意驗證）",
+   "topics": [
+    "LangChain 1.3 / LangGraph / LangSmith",
+    "LangGraph 多智能體",
+    "MCP 服務搭建",
+    "醫療多智能體專案",
+    "工具調用 Agent"
+   ],
+   "contribution": "LangGraph/MCP 工具協議與多智能體工作流的工程做法，可作 E12 外部能力 adapter 之 SUPPORT。",
+   "limitations": "非規範來源；商業課程宣傳語（『吊打付費』）；通用教學。",
+   "duplicate": "無"
+  },
+  {
+   "index": 27,
+   "lane": "lane-blueprints",
+   "source_path": "AI教程_1208/AI教程_1208_vol-10.md",
+   "bytes": 486508,
+   "lines": 15061,
+   "lines_method": "Python split('\\n') 計數（含末尾空元素）",
+   "chars": 205045,
+   "sha256": "2dfd1e2894b538e31fa7a5b71333a47ef98d0f84fdce905877f9c6ce943e3906",
+   "group": "tutorial",
+   "authority_priority_rank_in_lane": null,
+   "version_or_date": "AI教程_1208 vol-10（Source Count 21；課程日期 2026-11-13、12-06）",
+   "read_sections": [
+    "L1–45（Metadata、Source Index）",
+    "全檔 22 個一級課程標題；詞頻"
+   ],
+   "read_method": "全檔標題抽取 + 關鍵詞全文檢索 + 指定章節逐段閱讀（非逐行語意驗證）",
+   "topics": [
+    "LangGraph 多智能體工作流",
+    "OpenClaw 私人助理部署",
+    "LLM 工具調用機制",
+    "核心調度引擎",
+    "Langfuse 追蹤"
+   ],
+   "contribution": "工具調用/調度引擎/Langfuse 可觀測性等工程參考（SUPPORT）。",
+   "limitations": "非規範來源；商業課程；未涉本專案。",
+   "duplicate": "無"
+  },
+  {
+   "index": 28,
+   "lane": "lane-blueprints",
+   "source_path": "《道德經》第一思想領域：道的本體論_SWNF工程解密轉譯.md",
+   "bytes": 86066,
+   "lines": 1794,
+   "lines_method": "Python split('\\n') 計數（含末尾空元素）",
+   "chars": 43685,
+   "sha256": "85ee057235901fd025930fb19c7ed30bfa8f27a079a869560d64bbf8172fc51f",
+   "group": "owner_dialogue",
+   "authority_priority_rank_in_lane": 5,
+   "version_or_date": "U04《道德經》第一思想領域：道的本體論（D-SWNF/Ontology Profile V2.1 候選；2026-12-14）",
+   "read_sections": [
+    "L1–60（you asked 原文、ChatGPT response、研究版本、解碼角度轉變）",
+    "全檔標題大綱（132 個 #）"
+   ],
+   "read_method": "全檔標題抽取 + 關鍵詞全文檢索 + 指定章節逐段閱讀（非逐行語意驗證）",
+   "topics": [
+    "道的本體論 6 章（1/4/6/14/21/25）",
+    "Agent/Sub-Agent 局部視角",
+    "O01–O16",
+    "V2.1 候選",
+    "字典衝突 16 項",
+    "V2.1 修補"
+   ],
+   "contribution": "Owner 原始解碼公設與第一思想領域的完整逆向轉譯；被 index 0 附錄 B、index 14 引用。",
+   "limitations": "候選（V2.1），非 Owner 核定；引用 V2.0 字典多義/衝突 16 項；歷史 AI 解讀非史實；後續 V5.x 已更換詞義。",
+   "duplicate": "被 index 0 附錄 B（L22607–24392）與 index 14 逐字保全"
+  }
+ ]
+}

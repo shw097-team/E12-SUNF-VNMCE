@@ -1,0 +1,161 @@
+{
+  "ok": true,
+  "goal_binding": {
+    "ok": true,
+    "schema_version": 1,
+    "kind": "GOAL_BINDING",
+    "mission_id": "e12-sunf-master-research-20261224",
+    "goal_key": "2ef0d54fefad296366618f824a63d880f42c8862db385b9886696dec85e7661c",
+    "goal_id": "G-E12-SUNF-MASTER-RESEARCH-20261224",
+    "goal_digest": "2ef0d54fefad296366618f824a63d880f42c8862db385b9886696dec85e7661c",
+    "objective_digest": "fe0a27e60ece2c4527d40a8aeae7f898eabc4aeff5829cbbfe714429f573d464",
+    "native_goal_ref": null,
+    "source": "PORTABLE_GOAL",
+    "bound_at": "2026-12-24T10:08:06Z",
+    "host_receipt_id": null,
+    "host_authenticity_verified": false,
+    "digest": "575622da30e099ffd55426871c566ea99a5a5848ce411df2d3cb47ccf3b15338",
+    "reused": false
+  },
+  "plan_revision": {
+    "schema_version": 1,
+    "kind": "PLAN_REVISION",
+    "plan_id": "P-E12-SUNF-MASTER-RESEARCH",
+    "revision": 1,
+    "mission_id": "e12-sunf-master-research-20261224",
+    "base_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+    "goal_id": "G-E12-SUNF-MASTER-RESEARCH-20261224",
+    "status": "ACTIVE",
+    "tasks": [
+      {
+        "task_id": "T01",
+        "depends_on": [],
+        "lane_id": "main-canonical",
+        "write_scope": [
+          "control",
+          "research/source-inventory.json",
+          "research/scope.json",
+          "research/registry.json",
+          "research/brief.json",
+          "research/jit-state.json"
+        ],
+        "expected": "新版 AES/CKRS 已掛載；Goal/Plan/TASKS/Brief/JIT 與 source inventory 落地",
+        "input_digest": "1b98de9a9a99960d3a9f99df4727d0a3d6eca66c0ac1c407140f79b6070871af",
+        "acceptance_ref": "acceptance://T01",
+        "rollback_ref": "重建控制檔；不修改來源"
+      },
+      {
+        "task_id": "T02",
+        "depends_on": [
+          "T01"
+        ],
+        "lane_id": "lane-primary",
+        "write_scope": [
+          "research/lane_sunf"
+        ],
+        "expected": "逐段鑑定 v2-upgraded CANONICAL PLAN、SUNF-HMGF 討論、E12-CRE×KAF 討論，抽取意圖、需求、選型、目標、上位裁決與衝突",
+        "input_digest": "24d9b674fe53ddd089e979643786e6ac660c31cdaef58d1f3b01bf189cdcb04e",
+        "acceptance_ref": "acceptance://T02",
+        "rollback_ref": "保留 raw lane 報告"
+      },
+      {
+        "task_id": "T03",
+        "depends_on": [
+          "T01"
+        ],
+        "lane_id": "lane-blueprints",
+        "write_scope": [
+          "research/lane_blueprints"
+        ],
+        "expected": "深度分析全域 blueprint、12經字典、道德經本體論、AI 教程與其餘核心 blueprint，建立 lineage、契約與證據矩陣",
+        "input_digest": "27588521a1120565a950ef7a9f93403de01c95781c75c327b78529a83910b70f",
+        "acceptance_ref": "acceptance://T03",
+        "rollback_ref": "保留 raw lane 報告"
+      },
+      {
+        "task_id": "T04",
+        "depends_on": [
+          "T01"
+        ],
+        "lane_id": "lane-legacy",
+        "write_scope": [
+          "research/lane_legacy"
+        ],
+        "expected": "鑑定 HQMCF-QFC V7.0-MCF、HQMCF 歷代藍圖/討論、HY-LTK、E10-SUNF、closeout/handoff 的貢獻、過時命題、成熟度與不可升格界線",
+        "input_digest": "0d1d76b3277ef45cd5c8ee1f7c0e519eee5ddb7794fda08ec9427fde37711596",
+        "acceptance_ref": "acceptance://T04",
+        "rollback_ref": "保留 raw lane 報告"
+      },
+      {
+        "task_id": "T05",
+        "depends_on": [
+          "T02",
+          "T03",
+          "T04"
+        ],
+        "lane_id": "main-canonical",
+        "write_scope": [
+          "research/synthesis",
+          "research/research-report.md"
+        ],
+        "expected": "單一 canonical report 完成 13 維度、跨文件交叉比對、反證、衝突裁決、技術選型、完整研究結論與定位引文",
+        "input_digest": "8a4148231d87f92cd93001ef817063f51649564b72d8ff3ea7a393a9fb608b6d",
+        "acceptance_ref": "acceptance://T05",
+        "rollback_ref": "由原始來源與 lane 證據重建"
+      },
+      {
+        "task_id": "T06",
+        "depends_on": [
+          "T05"
+        ],
+        "lane_id": "main-canonical",
+        "write_scope": [
+          "deliverables",
+          "readme.md"
+        ],
+        "expected": "完整可用交付包：executive report、intent/requirement/tech/goals matrices、domain architecture、roadmap、source coverage 與機器可讀 exports",
+        "input_digest": "51c7e6541d215868ea2ed4a81cf2b7f917094c8f18c88a8901ef4faa350b9b4d",
+        "acceptance_ref": "acceptance://T06",
+        "rollback_ref": "保留 canonical report 作重建來源"
+      },
+      {
+        "task_id": "T07",
+        "depends_on": [
+          "T06"
+        ],
+        "lane_id": "main-canonical",
+        "write_scope": [
+          "assurance",
+          "harness",
+          "evidence",
+          "research/report-audit.json",
+          "research/query-summary.json",
+          "research/delivery-manifest.json"
+        ],
+        "expected": "CKRS strict audit、manifest verify、AES loop/toolchain audit、reproducible harness、fresh review 與 secret scan 全部留證",
+        "input_digest": "4a811a9bd623ee0d372880599df06d3309dc228ef2c581e129d6a073ac0ff988",
+        "acceptance_ref": "acceptance://T07",
+        "rollback_ref": "退回受影響交付並重跑"
+      },
+      {
+        "task_id": "T08",
+        "depends_on": [
+          "T07"
+        ],
+        "lane_id": "main-canonical",
+        "write_scope": [
+          "control"
+        ],
+        "expected": "完成帳本、goal 完成收據、Git commit/tag、public GitHub push 與 remote readback",
+        "input_digest": "ca43004571f5209f4dd184c9640cef4c02b360c9c7f0bb590649ca75aeffce8e",
+        "acceptance_ref": "acceptance://T08",
+        "rollback_ref": "保留本地 git 歷史；不以 force push 偽造遠端成功"
+      }
+    ],
+    "change_reason": "依使用者要求建立可執行 PLAN/TASKS DAG；O0 控制與三條研究 lane 先行，Main 在證據回歸後整合與出版。",
+    "actor": "main",
+    "created_at": "2026-12-24T10:08:07Z",
+    "digest": "fe232d770dbee515fa87b1c62e7b2b3a7510264c255c3de0b57c8e933341f338"
+  },
+  "reused": false
+}

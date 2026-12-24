@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "kind": "FINAL_VERIFICATION",
+  "ok": true,
+  "status": "LOCAL_VERIFICATION_PASS",
+  "claim_ceiling": "TEST_ENV_ONLY_NOT_HOST_ATTESTATION",
+  "verified_at": "2026-12-24T10:53:24.321424+00:00",
+  "scope": "Research deliverables, source read-only integrity, CKRS dynamic DAG/audit/manifest, AES PlanRevision R2, local harness and secret pattern scan.",
+  "commands": [
+    "python -B harness/verify_delivery.py --json",
+    "python -B harness/secret_scan.py",
+    "python -B <ckrs>/scripts/ckrs.py report-audit --report research/research-report.md --brief-file research/brief.json --source-root ../source --strict-coverage --out research/report-audit.json",
+    "python -B <ckrs>/scripts/ckrs.py ledger-summary --state-dir research --out research/query-summary.json",
+    "python -B <ckrs>/scripts/ckrs.py manifest-build --run-dir research --out research/delivery-manifest.json",
+    "python -B <ckrs>/scripts/ckrs.py manifest-verify --manifest research/delivery-manifest.json --run-dir research",
+    "python -B <aes>/scripts/aes_cli.py doctor --ckrs-root <ckrs-root>",
+    "python -B <aes>/scripts/aes_cli.py plan revise --state control/aes-state.db --plan-id P-E12-SUNF-MASTER-RESEARCH --expected-revision 1 --base-digest fe232d770dbee515fa87b1c62e7b2b3a7510264c255c3de0b57c8e933341f338 --plan control/P2_EXECPLAN.json",
+    "python -B <aes>/scripts/aes_cli.py orchestrate activate --state control/aes-state.db --mission e12-sunf-master-research-20261224 --mode M2 --plan control/PLAN_REVISION_R2.json --lanes control/LANE_MATRIX_R1.json --host-receipt control/host-probe.json"
+  ],
+  "source": {
+    "physical_files": 65,
+    "bytes": 36542820,
+    "unique_sha256": 64,
+    "evidence_quotes": 327,
+    "strict_substring_matches": 325,
+    "whitespace_normalized_matches": 327,
+    "files_with_evidence": 65
+  },
+  "ckrs": {
+    "jit_status": "COMPLETE",
+    "jit_state_sha256": "54af8ad265dd719c299c597455869344aced37936adcb4b9d2577637b5e58c11",
+    "jit_gap_rounds": 1,
+    "audit_ok": true,
+    "audit_missing_dimensions": [],
+    "audit_coverage": 1.0,
+    "audit_distinct_locators": 91,
+    "manifest_sha256": "56de605fa102ef925829e8fdb52caf117bc5f3c40ba772a557c4b21a80bcf1e6",
+    "manifest_file_count": 93,
+    "manifest_bytes": 1864322,
+    "manifest_verify_ok": true
+  },
+  "aes": {
+    "profile": "aes-joint",
+    "plan_revision": 2,
+    "activation_id": "act2-aa30c5b147f7417e",
+    "activation_sha256": "39b723bf480c1556f0da4b56b7d89e6b1741feaf5bf3d3b5a972028dfc79cd91",
+    "host_authenticity_verified": false,
+    "claim_ceiling": "TEST_ENV_ONLY_NOT_ATTESTATION"
+  },
+  "review": {
+    "verdict": "ACCEPT_WITH_NOTES",
+    "blocking": 0,
+    "file": "assurance/fresh-review.md"
+  },
+  "secret_scan": {
+    "ok": true,
+    "files_scanned": 139,
+    "findings": 0
+  },
+  "harness": {
+    "expected_checks": 27,
+    "expected_pass": 27,
+    "result_file": "assurance/harness-final.json",
+    "ok": true,
+    "checks_total": 27,
+    "checks_passed": 27,
+    "checks_failed": 0,
+    "sha256": "c83a240e069cc3e5dbae3751360680cec7856f37ba2ef21844844982b89a186a"
+  },
+  "nonblocking_limitations": [
+    "AES loop audit runtime raw FAIL_CLOSED is retained; this is not a mission acceptance receipt.",
+    "Only 325/327 evidence quotes are strict character substrings; 2 differ only in line-end whitespace and match after whitespace normalization.",
+    "Some local receipt JSONs contain machine paths by design; no credentials or raw private corpus are included.",
+    "No production implementation, Owner ACK, J5, host attestation, or A0-A4 measurement is claimed."
+  ]
+}

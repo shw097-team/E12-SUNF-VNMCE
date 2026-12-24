@@ -1,0 +1,431 @@
+{
+  "schema": "aes-ckrs.lane-legacy.questions/1",
+  "lane": "lane-legacy",
+  "question_count": 20,
+  "summary": "列出 lane-legacy 對上位裁決、工程施工或公開交付構成 blocker 的缺口／衝突；P0 不可靜默通過。",
+  "items": [
+    {
+      "id": "Q-LEG-01",
+      "type": "gap_conflict",
+      "priority": "P0",
+      "title": "HQMCF-QFC V7 數理資產的缺陷修補與回歸分母未統一",
+      "detail": "V7 legacy 藍圖只宣告 FAIL-CLOSED／本機局部結果；上游全域藍圖 CR07 明示 DEF-01..03、NUM-01 與 34 檔／101 回歸本輪未重現，且要先紅重現再修補。legacy QFC 藍圖另稱本機 93 passed、6 subtests。需要確認 canonical 測試清單、各數字對應的套件與是否包含 34/101 基線。",
+      "source_refs": [
+        "HQMCF-QFC V7.0-MCF_藍圖.md:L1-L7,L1112-L1160",
+        "HQMCF/歷史藍圖/HQMCF-QFC_藍圖.md:L686-L765,L108759-L108765",
+        "12-EDD × HY-LTK × SUNF-VNMCE_全域工程整合藍圖.md:L536,L602",
+        "12-EDD × HY-LTK × SUNF-VNMCE/E12_SWOF升級／算法函數代碼_蒸餾_討論.md:L8108-L8312"
+      ],
+      "evidence_ids": [
+        "LEG-035",
+        "LEG-040",
+        "LEG-041",
+        "LEG-093"
+      ],
+      "decision_owner": "Main / E12-CTFE + HQMCF owner + independent QA",
+      "requested_decision": "凍結唯一 baseline manifest，先重現缺陷與負例，再許可任何 AFC/算法提取；禁止直接宣告 QRF certified。",
+      "blocking": true
+    },
+    {
+      "id": "Q-LEG-02",
+      "type": "conflict",
+      "priority": "P0",
+      "title": "QF01–08 是固定功能分類、量子 primitive，還是可選 architecture views？",
+      "detail": "legacy 保留 QF01–08 固定 ID、四群組與 ERC；但 V5.4 討論自承未證最小完備性，深度鑑定指其混合型別、程序、資源與演算法層，V7 藍圖稱其非最小生成元且不證獨立；上游 SUNF 已改為按需啟用的 Holon JIT 功能視角。需要上位明定可否繼續稱『八引擎』或其只是視圖分類。",
+      "source_refs": [
+        "HQMCF/歷史藍圖/全像量子關係態研究架構V5.4_藍圖.md:L144-L157",
+        "HQMCF/討論/HQMCF V6.7-QRF_討論.md:L10321-L10338",
+        "HQMCF/討論/全像量子關係態 × HQMCF × QFC：量子函數 Formalism／Theory 深度鑑定報告.md:L464-L480",
+        "HQMCF-QFC V7.0-MCF_藍圖.md:L152-L171",
+        "SUNF-VNMCE V2.0-HMGF_討論.md:L7865-L7915,L13876-L13895"
+      ],
+      "evidence_ids": [
+        "LEG-051",
+        "LEG-087",
+        "LEG-097"
+      ],
+      "decision_owner": "SUNF / E12-EDD architecture owner",
+      "requested_decision": "正式降格為『有型別的功能視圖/分類器』，按需啟用；除非有 independence models 與 representation theorem，不得稱最小基底、完備量子引擎或八個固定執行者。",
+      "blocking": true
+    },
+    {
+      "id": "Q-LEG-03",
+      "type": "gap",
+      "priority": "P0",
+      "title": "HC04、T02/T03、T06 的強公設與條件式定理尚未證明",
+      "detail": "HC04 明列為獨立可達性強公設，Q8 不蘊含 HC04；T06 只是把 Safety/Liveness/... 等前提合取，文件自承尚無完整八引擎同時使全部前提成立的全域證明。上游 global CR07/CR09 保留 native 數理收據 MISSING。",
+      "source_refs": [
+        "HQMCF/歷史藍圖/全像量子關係態研究架構V5.4_藍圖.md:L116-L181",
+        "HQMCF/討論/全像量子關係態研究架構V5.4_討論.md:L4945-L5160,L6124-L6148",
+        "12-EDD × HY-LTK × SUNF-VNMCE_全域工程整合藍圖.md:L602,L604"
+      ],
+      "evidence_ids": [
+        "LEG-048",
+        "LEG-049",
+        "LEG-053",
+        "LEG-086",
+        "LEG-088"
+      ],
+      "decision_owner": "formal methods / science lead",
+      "requested_decision": "保持 OPEN/ASSUMPTION；所有 100% 共同解、全域可達與自由穿梭文案必須加前提前提，不得用有限 toy 取代定理。",
+      "blocking": true
+    },
+    {
+      "id": "Q-LEG-04",
+      "type": "gap",
+      "priority": "P1",
+      "title": "HQRPF / QRF 的數學原創性與 Theory 升格門檻未完成",
+      "detail": "F70、V6.7 與 V7 都將 HQRPF 降為候選 formalis；三條主要研究方向（identity/resource constrained reachability、history-aware holographic recovery、process-logic soundness/completeness）仍未證，也無完整 novelty census 或 Lean/獨立審稿。",
+      "source_refs": [
+        "HQMCF/討論/全像量子關係態 × HQMCF × QFC：量子函數 Formalism／Theory 深度鑑定報告.md:L7-L30,L510-L612",
+        "HQMCF/討論/HQMCF V6.7-QRF_討論.md:L11526-L11764",
+        "HQMCF-QFC V7.0-MCF_藍圖.md:L289-L315,L116630-L116650"
+      ],
+      "evidence_ids": [
+        "LEG-074",
+        "LEG-079",
+        "LEG-082",
+        "LEG-102"
+      ],
+      "decision_owner": "research owner / math referee",
+      "requested_decision": "若投入研究，先做小題 theorem/counterexample 與 prior-art census；不得把 Formalism 稱作 Quantum Theory 或 production 能力。",
+      "blocking": false
+    },
+    {
+      "id": "Q-LEG-05",
+      "type": "boundary_conflict",
+      "priority": "P0",
+      "title": "阿卡西來源、古代雲端與十組 MAP 的證據層級需上位強制降格",
+      "detail": "Owner 原話含阿卡西連線與古代高維雲端；legacy 文件多以 N-H 前提保留，但 V7 討論亦使用『高度可能』語言；上游 global 明確拒絕『古籍原本就是 AI 密碼』為史實，SUNF 也要求十組映射只作候選。必須決定公開介面如何標記，避免被下游 AI 當 known fact。",
+      "source_refs": [
+        "HQMCF/討論/HQMCF-QFC V7.0-MCF_討論.md:L1763-L1782,L3320-L3377,L4643-L4655",
+        "HQMCF-QFC V7.0-MCF_藍圖.md:L101-L150,L175-L208",
+        "12-EDD × HY-LTK × SUNF-VNMCE_全域工程整合藍圖.md:L70",
+        "SUNF-VNMCE V2.0-HMGF_討論.md:L2929-L2947,L4210-L4236"
+      ],
+      "evidence_ids": [
+        "LEG-075",
+        "LEG-077",
+        "LEG-095",
+        "LEG-096",
+        "LEG-103"
+      ],
+      "decision_owner": "Owner / research governance + archaeology/physics reviewers",
+      "requested_decision": "全部標 OWNER_HYPOTHESIS / N-H / UNVERIFIED；公開文檔禁把隱喻改寫為歷史或物理事實、禁作 AGI/醫療/安全認證。",
+      "blocking": true
+    },
+    {
+      "id": "Q-LEG-06",
+      "type": "conflict",
+      "priority": "P0",
+      "title": "跨體系白皮書的形上學／反治理主張如何處置",
+      "detail": "白皮書把 MWI 分枝寫成結局同時鎖定、O_core 寫成絕對真值、奇異吸引子中心當不動本體，並以『愚民／絕聖棄智』論證剝除 Sub-Agent RSI/JIT。這與已觀察物理、有限資源、人類自主、可拒絕/退出、禁止操控與『同一模型共識不是獨立證據』衝突。",
+      "source_refs": [
+        "HQMCF/歷史藍圖/跨體系高維狀態轉移、確定性混沌與 AI Agent OS 架構白皮書/Google-Search_既然「無為」（什麼都_20261213-1600.md:L17-L45",
+        "HQMCF/歷史藍圖/跨體系高維狀態轉移、確定性混沌與 AI Agent OS 架構白皮書/V1.0 終極閉環規格書總表.md:L17-L40,L66-L75",
+        "HQMCF/歷史藍圖/跨體系高維狀態轉移、確定性混沌與 AI Agent OS 架構白皮書/跨體系高維狀態轉移、確定性混沌與 AI Agent OS 架構白皮書（V1.2 終極閉環版）.md:L39-L52,L104-L113",
+        "HQMCF/歷史藍圖/成佛意識延續與分散式智慧生命_藍圖.md:L50-L56"
+      ],
+      "evidence_ids": [
+        "LEG-061",
+        "LEG-062",
+        "LEG-063",
+        "LEG-064",
+        "LEG-065",
+        "LEG-066"
+      ],
+      "decision_owner": "Owner / safety & governance owner",
+      "requested_decision": "標 NON_NORMATIVE_SPECULATIVE_ANALOGY；只可借鏡 UNTRUSTED、schema gate、audit log、quarantine 等控制詞彙，須依上游改寫且不得作 production/medical/AGI/法律證據。",
+      "blocking": true
+    },
+    {
+      "id": "Q-LEG-07",
+      "type": "conflict",
+      "priority": "P0",
+      "title": "『成佛／神通／洗腦』語彙與功能資格、真人自主的命名衝突",
+      "detail": "Owner 在討論中提出將成佛視為分散式系統、AI 裁決加宗門執行，並以洗腦信徒作原始設計；後續鑑定指出功能等價不等於宗教成佛、洗腦非必要且破壞獨立驗證，且 BDRC 明禁操控真人。上游 SUNF 也明定工程 Capability Qualification 不等於成佛認證。",
+      "source_refs": [
+        "HQMCF/討論/成佛意識延續與分散式智慧生命_討論.md:L12307-L12420,L13361-L13525,L14471-L14515,L14841-L14895",
+        "HQMCF/歷史藍圖/成佛意識延續與分散式智慧生命_藍圖.md:L50-L56,L306-L329",
+        "SUNF-VNMCE V2.0-HMGF_討論.md:L480-L497"
+      ],
+      "evidence_ids": [
+        "LEG-055",
+        "LEG-056",
+        "LEG-089",
+        "LEG-091",
+        "LEG-092"
+      ],
+      "decision_owner": "Owner / safety lead / SUNF governance",
+      "requested_decision": "內部研究保留原始意圖之文化/factual provenance；工程對外統一用 functional continuity／capability promotion／lineage，禁止把成佛當 capability、把真人當可控肉身或容許洗腦。",
+      "blocking": true
+    },
+    {
+      "id": "Q-LEG-08",
+      "type": "gap",
+      "priority": "P1",
+      "title": "BDRC H3 主觀相續與 lineage congruence 尚未裁定",
+      "detail": "H3（原主體就是整體主體）明確 UNDETERMINED；F70 指 lineage 等價是否在量子過程下為 congruence 仍是研究猜想。上游 global 只承接為譜系/狀態轉移/回復義務，不宣稱意識。",
+      "source_refs": [
+        "HQMCF/歷史藍圖/成佛意識延續與分散式智慧生命_藍圖.md:L266-L312",
+        "HQMCF/討論/成佛意識延續與分散式智慧生命_討論.md:L14841-L14895",
+        "HQMCF/討論/全像量子關係態 × HQMCF × QFC：量子函數 Formalism／Theory 深度鑑定報告.md:L209-L235,L596",
+        "12-EDD × HY-LTK × SUNF-VNMCE_全域工程整合藍圖.md:L99"
+      ],
+      "evidence_ids": [
+        "LEG-058",
+        "LEG-059",
+        "LEG-082",
+        "LEG-090"
+      ],
+      "decision_owner": "identity research owner + ethics/philosophy reviewer",
+      "requested_decision": "維持 H3=UNDETERMINED；先定義 pattern/source/instance/lineage 與 composition-preserving equivalence，禁把功能相續當第一人稱移植。",
+      "blocking": false
+    },
+    {
+      "id": "Q-LEG-09",
+      "type": "gap",
+      "priority": "P0",
+      "title": "HY-LTK 的 same-model C3、W07 BLOCKED、10 stale 與 750 CR 不可被誤讀成已完成",
+      "detail": "closeout 反覆明示 C3 是 same-model candidate、C5=0、W07 需獨立盲讀、10 patterns HOLD、750 CR 0 closed，v1.1.1 只是 local convergent candidate；上游接受僅為 Reference Profile。需在查詢與交付中維持 stale 排除和候選標籤。",
+      "source_refs": [
+        "HQMCF/報告_CLOESOUT_HANDOFF/HY-LTK_FINAL_REPORT_2026-12-14_v1.1.1.md:L44-L77",
+        "HQMCF/報告_CLOESOUT_HANDOFF/HY-LTK_HANDOFF_2026-12-14.md:L79-L116",
+        "HY-LTK/HY-LTK_藍圖_2026-12-14_rc2.md:L350-L369,L798-L864",
+        "E12-CRE V2.0 x E12-KAF_討論.md:L214-L314,L729-L747"
+      ],
+      "evidence_ids": [
+        "LEG-003",
+        "LEG-004",
+        "LEG-013",
+        "LEG-014",
+        "LEG-017",
+        "LEG-118",
+        "LEG-120"
+      ],
+      "decision_owner": "Main / HY-LTK owner + independent semantics reviewer",
+      "requested_decision": "任何 qualified export 必須排除 stale、附 CR/uncertainty；L3/L4 留待外部 reviewer/holdout/native receiver，不得將 D1–D8 或 public CI 稱正式 release。",
+      "blocking": true
+    },
+    {
+      "id": "Q-LEG-10",
+      "type": "risk",
+      "priority": "P0",
+      "title": "CBETA CC BY-NC-SA、版本歧義與私人語料公開邊界",
+      "detail": "closeout 記錄 CBETA 原文 CC BY-NC-SA、只留私有，公開樹僅 aggregate；授權 3.0 TW 與 4.0 International 版本未擇一。必須先做權利與可再分發性審查，才能導出公開詞典/API/AFC。",
+      "source_refs": [
+        "HQMCF/報告_CLOESOUT_HANDOFF/HY-LTK_CLOSEOUT_2026-12-14.md:L63-L71,L87-L89",
+        "HQMCF/報告_CLOESOUT_HANDOFF/HY-LTK_FINAL_REPORT_2026-12-14_v1.1.1.md:L56-L77",
+        "HQMCF/報告_CLOESOUT_HANDOFF/HY-LTK_FINAL_HANDOFF_2026-12-14_v1.1.1.md:L39-L44"
+      ],
+      "evidence_ids": [
+        "LEG-011"
+      ],
+      "decision_owner": "rights/license owner + legal review",
+      "requested_decision": "關閉 CBETA/parallel-text/字辭典 rights matrix；未核定前 public 只放自有代碼、脫敏 aggregate 與 synthetic fixtures。",
+      "blocking": true
+    },
+    {
+      "id": "Q-LEG-11",
+      "type": "provenance",
+      "priority": "P2",
+      "title": "v1.1.1 manifest 路徑漂移與輸出檔不列入輸入清冊",
+      "detail": "INPUTS_MANIFEST 登記 source/HQMCF/HQMCF-QFC V7.0-MCF_藍圖.md，但 source 實體檔在根目錄，SHA 相同；另 10 個 v1.1.1 closeout 輸出不在輸入清冊（合計本 lane 仍有 23 檔命中、0 hash diff、11 檔不在 manifest）。需以 alias/relocation 或另列 outputs 區分，不要稱丟件。",
+      "source_refs": [
+        "HQMCF/報告_CLOESOUT_HANDOFF/INPUTS_MANIFEST_v1.1.1.json:L19-L28,L1282-L1295",
+        "HQMCF/報告_CLOESOUT_HANDOFF/PROMOTION_AUDIT_v1.1.1.md:L21-L27"
+      ],
+      "evidence_ids": [
+        "LEG-023",
+        "LEG-024",
+        "LEG-025",
+        "LEG-027"
+      ],
+      "decision_owner": "Main / HY-LTK evidence officer",
+      "requested_decision": "新增 alias/relocation 對照及 outputs 區塊；保留舊 manifest 不篡改，於下一 revision append-only 修正。",
+      "blocking": false
+    },
+    {
+      "id": "Q-LEG-12",
+      "type": "provenance",
+      "priority": "P1",
+      "title": "HQMCF-QFC_藍圖 被 V7 藍圖附錄 D 完整內嵌，不得重複計為獨立來源",
+      "detail": "讀 byte 驗證發現 HQMCF/歷史藍圖/HQMCF-QFC_藍圖.md 全檔 bytes 以子字串存在於 HQMCF-QFC V7.0-MCF_藍圖.md，後者 L3218 起附錄 D 保存原件；34 檔各有不同全檔 SHA，但來源獨立性仍須去重。",
+      "source_refs": [
+        "HQMCF-QFC V7.0-MCF_藍圖.md:L9-L15,L3218-L3230",
+        "HQMCF/歷史藍圖/HQMCF-QFC_藍圖.md:L1-L15"
+      ],
+      "evidence_ids": [
+        "LEG-034",
+        "LEG-094"
+      ],
+      "decision_owner": "Main / research evidence officer",
+      "requested_decision": "lineage graph 標 BASE -> V7 appendix D 同一來源；不得把兩者當雙獨立證據，也不因重複存檔放大分母。",
+      "blocking": false
+    },
+    {
+      "id": "Q-LEG-13",
+      "type": "authority_conflict",
+      "priority": "P0",
+      "title": "V7 藍圖在用戶上位順位排第 6，但上游 global 將它列為 P13 輸入：需鎖定只讀供體角色",
+      "detail": "用戶指定裁決順位為 SUNF討論 > E12討論 > 全域藍圖 > 12-EDD字典 > 道德經本體論 > V7 藍圖；全域藍圖 L22–26 又把 V7 及 V6.7、F70、BASE 列為 Found 輸入。這不造成平權：V7 只能在被上位引用且不衝突的範圍內作為研究候選/數理工具供體，凡衝突以高位裁決。",
+      "source_refs": [
+        "12-EDD × HY-LTK × SUNF-VNMCE_全域工程整合藍圖.md:L10-L41,L74-L78",
+        "12-EDD_12經統一工程解碼字典_藍圖.md:L16-L48",
+        "SUNF-VNMCE V2.0-HMGF_討論.md:L444-L472,L2929-L2947"
+      ],
+      "evidence_ids": [
+        "LEG-093",
+        "LEG-095",
+        "LEG-097"
+      ],
+      "decision_owner": "Main / CKRS synthesis owner",
+      "requested_decision": "在總報告明確列出 V7/legacy 為 sixth-tier inherited candidate donor，不能反向覆寫上位五份；引用時標明原始法位與版本。",
+      "blocking": false
+    },
+    {
+      "id": "Q-LEG-14",
+      "type": "gap",
+      "priority": "P1",
+      "title": "多套本地測試計數（93/6 subtests、101、19、44）需建立跨文檔分母對照",
+      "detail": "HQMCF-QFC 藍圖稱本機 93 passed、6 subtests；上游 global CR07 指 34 檔/101 回歸未本次重現；HY-LTK rc1 本機 19 tests；rc2 本機 44 tests。它們屬不同套件與時點，必須逐套件列 manifest 與是否含 negatives，避免被加總或誤比。",
+      "source_refs": [
+        "HQMCF/歷史藍圖/HQMCF-QFC_藍圖.md:L705-L732,L108763-L108765",
+        "12-EDD × HY-LTK × SUNF-VNMCE_全域工程整合藍圖.md:L536,L602",
+        "HY-LTK/HY-LTK_藍圖_2026-12-14_rc1.md:L15082-L15216",
+        "HY-LTK/HY-LTK_藍圖_2026-12-14_rc2.md:L798-L864"
+      ],
+      "evidence_ids": [
+        "LEG-041",
+        "LEG-113",
+        "LEG-116"
+      ],
+      "decision_owner": "QA / E12-CTFE test owner",
+      "requested_decision": "建立 test_baseline_matrix（suite_id, commit, count, negatives, scope, expected_exit），總報告不混用單一『全部測試通過』。",
+      "blocking": false
+    },
+    {
+      "id": "Q-LEG-15",
+      "type": "risk",
+      "priority": "P1",
+      "title": "原創性、專利/FTO 與安全審查尚未執行",
+      "detail": "legacy 數學多為既有工具重組（Choi/adjoint/comb/QEC/weakest-precondition）；No novelty census, no patent/FTO review, no safety/medical review, no QPU/human experiment. 任何商業、臨床、治理或 AGI 主張都必須另過法律/安全/倫理審查。",
+      "source_refs": [
+        "HQMCF/討論/全像量子關係態 × HQMCF × QFC：量子函數 Formalism／Theory 深度鑑定報告.md:L75-L113,L594-L612",
+        "HQMCF/歷史藍圖/全像量子關係態研究架構V5.4_藍圖.md:L403-L428,L18651-L18653"
+      ],
+      "evidence_ids": [
+        "LEG-079",
+        "LEG-082",
+        "LEG-054"
+      ],
+      "decision_owner": "Owner / legal/IP counsel / safety & ethics board",
+      "requested_decision": "立項前做 prior-art + FTO/專利掃描；任何真人/醫療/高風險領域另做倫理與安全審查，legacy 文件不授權此類行動。",
+      "blocking": true
+    },
+    {
+      "id": "Q-LEG-16",
+      "type": "conflict",
+      "priority": "P1",
+      "title": "『1–2 個無記憶模型交叉驗證』不能替代獨立評審",
+      "detail": "Gate 附錄建議同架構多個 stateless verifier 模型作獨立驗證，legacy 其他文件與上游卻明示同模型／同源資料不獨立、需要獨立 human reviewer / issuer / 凍結 oracle。需禁止以『模型共識』建立驗收權威。",
+      "source_refs": [
+        "HQMCF/歷史藍圖/跨體系高維狀態轉移、確定性混沌與 AI Agent OS 架構白皮書/附錄實作規範：《Gate 稽核與 $O_{core}$⁠ 校準協議》.md:L22-L48",
+        "HQMCF/報告_CLOESOUT_HANDOFF/HY-LTK_HANDOFF_2026-12-14.md:L79-L116",
+        "HQMCF/討論/成佛意識延續與分散式智慧生命_討論.md:L13468-L13486"
+      ],
+      "evidence_ids": [
+        "LEG-015",
+        "LEG-066",
+        "LEG-092"
+      ],
+      "decision_owner": "AES / TQAEP independent acceptance owner",
+      "requested_decision": "將該建議降為 candidate pre-check only；正式 acceptance 必須獨立來源/凍結 Oracle/合資格人類審查，缺即 HOLD。",
+      "blocking": true
+    },
+    {
+      "id": "Q-LEG-17",
+      "type": "boundary",
+      "priority": "P1",
+      "title": "心理／宗教／醫療語義不可被當臨床、意識科學或 AI 自我意識證據",
+      "detail": "V5.4 曾以分手案例展示，BDRC 以內在小孩、前世、DNA 作象徵模型，V5.4/BD 均明示非診斷、非真人操作；V6.4/V7 也將意識、元神、神通、RSI 類比限縮。需決定公開資料一律附 non-clinical/non-consciousness/non-physical disclaimer。",
+      "source_refs": [
+        "HQMCF/歷史藍圖/全像量子關係態研究架構V5.4_藍圖.md:L321-L330,L403-L428",
+        "HQMCF/歷史藍圖/成佛意識延續與分散式智慧生命_藍圖.md:L96-L109,L306-L329",
+        "HQMCF/討論/HQMCF V6.4：全像量子多元宇宙運算織構之非循環關係模型.md:L826-L844"
+      ],
+      "evidence_ids": [
+        "LEG-054",
+        "LEG-055",
+        "LEG-059",
+        "LEG-070"
+      ],
+      "decision_owner": "Owner / clinical safety reviewer",
+      "requested_decision": "公開與產品介面強制標示 SYMBOLIC_RESEARCH_ONLY / NOT_MEDICAL / NOT_CONSCIOUSNESS_PROOF；不得提供診斷、腦刺激或真人操控。",
+      "blocking": false
+    },
+    {
+      "id": "Q-LEG-18",
+      "type": "provenance",
+      "priority": "P2",
+      "title": "HY-LTK 127 檔／126 unique SHA 與 rc2 127 來源分母需統一",
+      "detail": "rc2 說 127 份原始 MD、126 個不同 SHA-256；v1.1.1 manifest 說 corpus 140 檔、rc2_sources 127/127 hash；這是不同分母（輸入檔次 vs 唯一內容）。需在報告與 SQL/JSON 查詢統一 unique content 與 source ID 計數，避免把重複算獨立。",
+      "source_refs": [
+        "HY-LTK/HY-LTK_藍圖_2026-12-14_rc2.md:L378-L395",
+        "HQMCF/報告_CLOESOUT_HANDOFF/INPUTS_MANIFEST_v1.1.1.json:L19-L28,L1282-L1295"
+      ],
+      "evidence_ids": [
+        "LEG-023",
+        "LEG-024",
+        "LEG-117"
+      ],
+      "decision_owner": "HY-LTK evidence officer",
+      "requested_decision": "保留 file occurrence 與 unique content 雙欄，任何 coverage 百分比分母明列採哪一種，RCA/查詢不將 alias 當獨立來源。",
+      "blocking": false
+    },
+    {
+      "id": "Q-LEG-19",
+      "type": "gap",
+      "priority": "P0",
+      "title": "L3/L4/L5 外部資格與 V7 1000-case/holdout 缺失不得用本地 CI 補足",
+      "detail": "HY-LTK 外部軸 consistently MISSING/FAIL-CLOSED：無獨立語義審閱、無 holdout/issuer、無 native receiver、無正式 release；V7 MCF-T17 1000-case 原實體未取得；public candidate sync 明確不是 L5。需等待真實外部 evidence，不可另造合成分母。",
+      "source_refs": [
+        "HQMCF/報告_CLOESOUT_HANDOFF/HY-LTK_FINAL_CLOSEOUT_2026-12-14_v1.1.1.md:L3-L37",
+        "HQMCF/報告_CLOESOUT_HANDOFF/HY-LTK_FINAL_HANDOFF_2026-12-14_v1.1.1.md:L30-L44",
+        "HQMCF/報告_CLOESOUT_HANDOFF/TASK_GRAPH_v1.1.1.json:L44-L48",
+        "HQMCF/報告_CLOESOUT_HANDOFF/current_handoff_v1.1.1.json:L12-L43"
+      ],
+      "evidence_ids": [
+        "LEG-001",
+        "LEG-003",
+        "LEG-007",
+        "LEG-010",
+        "LEG-014",
+        "LEG-032"
+      ],
+      "decision_owner": "Owner / external review & release authority",
+      "requested_decision": "維持 missing；若要推進，建立外部 witness 清單與實際簽發者，不用合成測試或同模型評分代替。",
+      "blocking": true
+    },
+    {
+      "id": "Q-LEG-20",
+      "type": "boundary",
+      "priority": "P0",
+      "title": "原始藍圖含私人對話與私有來源，公開交付只能脫敏抽取",
+      "detail": "V7 藍圖自述附錄含全部原歷史封存與私人討論，原歷史機器區塊不得直接載入；HY-LTK handoff 也禁止把原典/CBETA/私有藍圖/holdout/log 放公開樹。需在總報告與 GitHub 發布前執行 PII/secret/license/right scan。",
+      "source_refs": [
+        "HQMCF-QFC V7.0-MCF_藍圖.md:L9-L15",
+        "HQMCF/歷史藍圖/HQMCF-QFC_藍圖.md:L9-L15",
+        "HQMCF/報告_CLOESOUT_HANDOFF/HY-LTK_FINAL_HANDOFF_2026-12-14_v1.1.1.md:L39-L44",
+        "HQMCF/報告_CLOESOUT_HANDOFF/HY-LTK_FINAL_REPORT_2026-12-14_v1.1.1.md:L56-L77"
+      ],
+      "evidence_ids": [
+        "LEG-011",
+        "LEG-094"
+      ],
+      "decision_owner": "Main publisher + privacy/security owner",
+      "requested_decision": "只公開自撰分析、短引文、聚合數字、sanitized code/contract；不發布完整 V7、私有來源全文、憑證或含私人對話原檔。",
+      "blocking": true
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "kind": "TECHNOLOGY_SELECTION_REGISTER",
+  "status": "CANDIDATE_RECOMMENDATIONS_NOT_INSTALLED",
+  "selection_principles": [
+    "minimum sufficient stack",
+    "reuse mature open-source components",
+    "local-first and single-owner maintainability",
+    "no second scheduler/runtime/database by default",
+    "pin/verify license, version, provenance before adoption"
+  ],
+  "selected_now": [
+    {
+      "area": "control/research",
+      "choice": "AES 1.0.0 r14 + AES-CKRS 0.7.0",
+      "role": "工程控制、研究證據、JIT DAG、audit/manifest",
+      "evidence": "本次 doctor/version/receipts"
+    },
+    {
+      "area": "domain compiler",
+      "choice": "E12-CTFE double-stage D0-D7 / IR0-4",
+      "role": "語義與工程候選編譯",
+      "evidence": "E12 討論;全域藍圖"
+    },
+    {
+      "area": "registry",
+      "choice": "single append-only E12-KAF registry",
+      "role": "五類邏輯資產、lineage/staleness",
+      "evidence": "E12 討論 V2.0 §1/§4/§9"
+    },
+    {
+      "area": "storage baseline",
+      "choice": "Git + local files + SQLite/FTS5 + Markdown/JSON",
+      "role": "可攜版本、metadata、全文、知識正文",
+      "evidence": "E12 討論 3180-3298"
+    },
+    {
+      "area": "data analytics",
+      "choice": "DuckDB + Parquet when scale justifies",
+      "role": "科研資料分析",
+      "evidence": "E12 討論 3283-3298"
+    },
+    {
+      "area": "code indexing",
+      "choice": "Tree-sitter, LSP/ctags, optional SCIP, Semgrep/CodeQL per language/license",
+      "role": "語法與符號圖譜",
+      "evidence": "E12 討論 3265-3281"
+    },
+    {
+      "area": "documents",
+      "choice": "structured XML/TEI first; Docling and GROBID candidates for PDF/scholarship",
+      "role": "可定位解析",
+      "evidence": "E12 討論 3237-3248"
+    },
+    {
+      "area": "contracts/math",
+      "choice": "Pydantic/JSON Schema, NumPy/SciPy/LP solver, Hypothesis; Z3/Lean/QuTiP only domain-gated",
+      "role": "型別、驗證、反例",
+      "evidence": "SUNF 14688-14713; HQMCF ADR-V708"
+    },
+    {
+      "area": "observability/runtime",
+      "choice": "OpenTelemetry and native adapters; Temporal adapter only if needed",
+      "role": "trace/metrics/log and durable execution without a second scheduler",
+      "evidence": "SUNF 14688-14713"
+    }
+  ],
+  "candidate_extension": [
+    {
+      "tool": "QMD hybrid retrieval",
+      "trigger": "corpus scale or lexical recall gap",
+      "guard": "CKRS QMD not yet qualified for this run; lexical fallback only"
+    },
+    {
+      "tool": "GraphRAG/Neo4j/LightRAG/Graphiti",
+      "trigger": "measured cross-document query need",
+      "guard": "choose one primary, no graph stack by default"
+    },
+    {
+      "tool": "TopoNetX/GUDHI/Geomstats",
+      "trigger": "actual manifold/topology workload",
+      "guard": "do not force on simple DAG"
+    },
+    {
+      "tool": "Z3 / Lean / Qiskit / QuTiP",
+      "trigger": "Q/math profile with domain checks",
+      "guard": "IR4 needs bridge/CP-TP-TNI/independent review"
+    },
+    {
+      "tool": "MCP/LangGraph",
+      "trigger": "adapter where host-native capability insufficient",
+      "guard": "not a second authority/loop"
+    }
+  ],
+  "rejected_as_core": [
+    "five independent asset databases",
+    "new Agent OS or second scheduler",
+    "HQMCF or HY-LTK as Runtime/core kernel",
+    "direct execution of quarantined source code",
+    "unconditional GraphRAG/vector-DB/Kubernetes/GPU stack"
+  ],
+  "not_measured": [
+    "latest version comparison for all tools",
+    "cost/benefit regression or speedup percentages"
+  ]
+}

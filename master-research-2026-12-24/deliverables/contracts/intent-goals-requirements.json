@@ -1,0 +1,391 @@
+{
+  "schema_version": 1,
+  "kind": "INTENT_GOALS_REQUIREMENTS_REGISTER",
+  "claim_ceiling": "RESEARCH_CANDIDATE_NOT_OWNER_APPROVED_SPEC",
+  "original_intents": [
+    {
+      "id": "OI-01",
+      "statement": "將研究資料、領域解譯、契約、Runtime 邊界與受控施工整理成可累積的工程系統，而不是另開第二 Agent OS、Registry、Runtime 或排程器。",
+      "source_refs": [
+        "CANON L20；L22"
+      ],
+      "status": "HIGH_CONFIDENCE_INTENT"
+    },
+    {
+      "id": "OI-02",
+      "statement": "讓典籍與現代數理研究透過統一工程解碼、雙階段編譯與 AFC 能力資產化，形成可追溯、可重用、可反駁的知識生產鏈。",
+      "source_refs": [
+        "E12 L316-L353；L372-L432；L1913-L1919"
+      ],
+      "status": "HIGH_CONFIDENCE_INTENT"
+    },
+    {
+      "id": "OI-03",
+      "statement": "以單一 Owner 的意圖、範圍、預算、權利及最終升格為核心，讓非工程背景 Owner 也能受治理地使用自主研究與 Native 工程工具鏈。",
+      "source_refs": [
+        "SUNF L14523-L14550；E12 L2540-L2589；CANON L22"
+      ],
+      "status": "HIGH_CONFIDENCE_INTENT"
+    },
+    {
+      "id": "OI-04",
+      "statement": "使 SUNF-VNMCE 從固定 Agent／工作流架構提升為可在任務、語境、世界狀態、資源、價值與契約下動態生成最小充分運算整體的受治理自治運算生態。",
+      "source_refs": [
+        "SUNF L13211-L13213；L15041-L15047"
+      ],
+      "status": "HIGH_CONFIDENCE_INTENT"
+    },
+    {
+      "id": "OI-05",
+      "statement": "保存原典與研究的差異、多義、版本、反例與權利，不把類比、隱喻或候選設計冒充歷史事實、物理定律或產品驗收。",
+      "source_refs": [
+        "SUNF L13457；L14544-L14550；L15009-L15015；E12 L414-L432"
+      ],
+      "status": "HIGH_CONFIDENCE_INTENT"
+    },
+    {
+      "id": "OI-06",
+      "statement": "以來源固定、版本化、可追溯、可重跑、可反證的證據治理自主演化，避免無界 RSI 與自我批准。",
+      "source_refs": [
+        "SUNF L14541-L14546；L14804-L14818；CANON L349-L368"
+      ],
+      "status": "HIGH_CONFIDENCE_INTENT"
+    }
+  ],
+  "design_upgrade_intents": [
+    {
+      "id": "DI-01",
+      "statement": "一個工程施工控制面 AES、一個研究證據面 AES-CKRS、一個領域編譯 Core E12-CTFE、一個 Registry E12-KAF、一個 Runtime SUNF-VNMCE；其餘為 Profile/adapter/view。",
+      "source_refs": [
+        "SUNF L14637-L14669；L15043；E12 L1041；L2985；L3030-L3032；L3485-L3503"
+      ],
+      "status": "RECOMMENDED_CANDIDATE"
+    },
+    {
+      "id": "DI-02",
+      "statement": "架構級重構但不全面推倒；保留既有研究、責任分離、歷史 lineage 與舊版本唯讀收據。",
+      "source_refs": [
+        "SUNF L13278；L13394-L13417；CANON L17-L23"
+      ],
+      "status": "RECOMMENDED_CANDIDATE"
+    },
+    {
+      "id": "DI-03",
+      "statement": "E12-CTFE 以 D0-D7 雙階段把來源轉成工程形式規格、數理／AFC 候選；一套 IR0-IR4，不新增第三階段或第二 IR。",
+      "source_refs": [
+        "全域藍圖 L184-L199；E12 L372-L432；SUNF L14330-L14348"
+      ],
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "DI-04",
+      "statement": "E12-KAF 以單一 append-only Registry 管理五類邏輯資產，以可重建的 Wiki/FTS/圖/DuckDB 作投影。",
+      "source_refs": [
+        "E12 L2981-L2985；L3180-L3229；L3485-L3503"
+      ],
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "DI-05",
+      "statement": "SUNF-VNMCE V2.0-HMGF 以 MHC 共同運算契約、HMGF 跨尺度組合、VNMCE 元治理、SUNDF/SUNMF/RPDF/QSRF 與 QFC01-08 能力形成唯一 Runtime；HY-LTK 與 HQMCF 均為從屬 Profile。",
+      "source_refs": [
+        "SUNF L13251-L13278；L13465-L13541；L13876-L13952；HY rc2 L136；HQMCF V7 L77、L122"
+      ],
+      "status": "RECOMMENDED_CANDIDATE"
+    },
+    {
+      "id": "DI-06",
+      "statement": "先單一垂直切片，再擴域、再以 A0-A4 等預算評測證明價值；不以文件數、Agent 數或飛輪數作成果。",
+      "source_refs": [
+        "E12 L3610-L3612；CANON L353-L368；L386-L388"
+      ],
+      "status": "RECOMMENDED_CANDIDATE"
+    }
+  ],
+  "pain_points": [
+    {
+      "id": "PN-01",
+      "pain": "重複搜尋、重新解析、上下文重建；研究不複利。",
+      "source_refs": [
+        "E12 L3034-L3038"
+      ],
+      "consequence": "每次任務重複成本高、來源漂移、歷史知識不累積。"
+    },
+    {
+      "id": "PN-02",
+      "pain": "原文／異文／多義／工程映射混同，常被強制單一解或逐句硬轉代碼。",
+      "source_refs": [
+        "E12 L414-L432；全域藍圖 L177-L182"
+      ],
+      "consequence": "假精確、不可反駁、錯誤映射進入工程。"
+    },
+    {
+      "id": "PN-03",
+      "pain": "五類資產若各自成庫，身份、血緣、依賴與維護成本分裂。",
+      "source_refs": [
+        "E12 L2981-L3000；L3180-L3229"
+      ],
+      "consequence": "資產無法互相導航、版本衝突與供應鏈膨脹。"
+    },
+    {
+      "id": "PN-04",
+      "pain": "能力、資格、授權、作用、任務成功被混同；self-approval／unbounded RSI 風險。",
+      "source_refs": [
+        "SUNF L14523-L14575"
+      ],
+      "consequence": "越權、未對帳副作用、污染與無法回退。"
+    },
+    {
+      "id": "PN-05",
+      "pain": "多個控制面／排程器／Runtime／IR 造成權威競合與工具重造。",
+      "source_refs": [
+        "SUNF L13278；L14637-L14669；E12 L1041-L1082"
+      ],
+      "consequence": "責任漂移、重工與維護負擔。"
+    },
+    {
+      "id": "PN-06",
+      "pain": "沒有版本／失效傳播，舊結果在來源修訂後仍被引用。",
+      "source_refs": [
+        "全域藍圖 L182-L199；CANON L274"
+      ],
+      "consequence": "stale knowledge、錯誤下游能力。"
+    },
+    {
+      "id": "PN-07",
+      "pain": "大量候選工具與教程但資格不明；全部導入會造成維護爆炸。",
+      "source_refs": [
+        "E12 L3233-L3298；L3304-L3353"
+      ],
+      "consequence": "工具選型膨脹、授權/CVE/版本風險。"
+    },
+    {
+      "id": "PN-08",
+      "pain": "HQMCF 巨型理論與未證物理／歷史／意識命題可能被誤讀為核心能力或新定律。",
+      "source_refs": [
+        "HQMCF V7 L6-L14；L77；L135；E12 L2274"
+      ],
+      "consequence": "科學誇稱與產品 gate 全面失守。"
+    },
+    {
+      "id": "PN-09",
+      "pain": "單人 Owner 超載；降低介入率可能犧牲必要審查。",
+      "source_refs": [
+        "E12 L2776-L2793；SUNF L15009"
+      ],
+      "consequence": "安全／權利被效率敘事侵蝕。"
+    },
+    {
+      "id": "PN-10",
+      "pain": "來源計數、版本與工具鏈漂移（65 physical vs 64 unique；AES 0.9→1.0；CKRS 0.6→0.7）。",
+      "source_refs": [
+        "本次 inventory；AES doctor；E12 L1037；CANON L399-L401"
+      ],
+      "consequence": "分母、證據與現況不可混用。"
+    }
+  ],
+  "goals": [
+    {
+      "id": "G-01",
+      "goal": "建立單一、可追溯、可重算的來源→證據→知識／資產→候選能力閉環。",
+      "measure": "每筆 record 有來源定位、digest、revision、parent、status；可重跑 harness。"
+    },
+    {
+      "id": "G-02",
+      "goal": "讓成果可從單一 Registry 被重用、適配、組合、擴充或正確拒絕。",
+      "measure": "REUSE/ADAPT/COMPOSE/EXTEND/RESEARCH/REJECT 流程通過 fixtures 與負例。"
+    },
+    {
+      "id": "G-03",
+      "goal": "讓研究、工程、Runtime 三個閉環分權而不中斷交接。",
+      "measure": "typed handoff、grant/lease 分離、effect readback 與獨立 acceptance。"
+    },
+    {
+      "id": "G-04",
+      "goal": "提供有界自主研究與受治理能力演化，避免無反饋 RSI。",
+      "measure": "每輪有 scope/budget/stop condition/feedback/independent review/rollback。"
+    },
+    {
+      "id": "G-05",
+      "goal": "以 local-first、成熟輪子與薄整合降低單 Owner 維護負擔。",
+      "measure": "最小 W1-W3 可在本機重現；未證明需要前不引入大型 DB/Agent 框架。"
+    },
+    {
+      "id": "G-06",
+      "goal": "對所有成熟度誠實：候選、local、HOLD、FAIL_CLOSED、NOT_RUN 不升格。",
+      "measure": "schema enum 與 release gate 檢查；報告及 GitHub delivery 可查。"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "RQ-01",
+      "category": "provenance",
+      "priority": "P0",
+      "requirement": "No-Source-No-Norm；來源、版本、權利、定位與 digest 必備。",
+      "source_refs": [
+        "全域藍圖 L153、L182-L199"
+      ],
+      "negative_case": "缺 source/rights/digest 即 reject/quarantine。"
+    },
+    {
+      "id": "RQ-02",
+      "category": "namespace",
+      "priority": "P0",
+      "requirement": "E12-11+1 現行候選；E10-10T、E12-11+1、PRIOR-11+1 隔離；S12 非經典。",
+      "source_refs": [
+        "SUNF L14313-L14332；E12 L330-L353；CANON L142"
+      ],
+      "negative_case": "跨 namespace 混算或把 +1 當第12經即拒。"
+    },
+    {
+      "id": "RQ-03",
+      "category": "compiler",
+      "priority": "P0",
+      "requirement": "單一 E12-CTFE Core，D0-D7 雙階段與 IR0-IR4；不得第二 compiler/IR/D8。",
+      "source_refs": [
+        "全域藍圖 L184-L199；SUNF L14330-L14348"
+      ],
+      "negative_case": "跳層、另造 IR5 或把 QFC-CTFE-adapter 當 E12-CTFE。"
+    },
+    {
+      "id": "RQ-04",
+      "category": "navigation",
+      "priority": "P1",
+      "requirement": "Engineering Navigator 依次 REUSE→ADAPT→COMPOSE→EXTEND→RESEARCH，違規 REJECT；返回候選非授權。",
+      "source_refs": [
+        "E12 L434-L450；全域藍圖 L199"
+      ],
+      "negative_case": "未檢查 qualification/license/witness 即重用。"
+    },
+    {
+      "id": "RQ-05",
+      "category": "asset_types",
+      "priority": "P0",
+      "requirement": "區分 Knowledge/Algorithm/Function/Code/Data；AFC 各自具型別、前置後置、不變量、複雜度、副作用、資格。",
+      "source_refs": [
+        "E12 L420-L432；L3192-L3229"
+      ],
+      "negative_case": "以名稱相似或向量相似直接重用。"
+    },
+    {
+      "id": "RQ-06",
+      "category": "registry",
+      "priority": "P0",
+      "requirement": "單一 E12-KAF；append-only、parent_digest、typed lineage、同 revision 異 payload quarantine、變更沿反向依賴 STALE。",
+      "source_refs": [
+        "CANON L274；E12 L2981-L2985；L3182-L3206"
+      ],
+      "negative_case": "同 ID/rev 異內容不隔離、舊 receipt 跨版沿用。"
+    },
+    {
+      "id": "RQ-07",
+      "category": "research_evidence",
+      "priority": "P0",
+      "requirement": "CKRS 四軸證據分開；研究輸出只候選；來源與語義、獨立性、反證不混算。",
+      "source_refs": [
+        "CANON L157-L160；E12 L1301-L1334"
+      ],
+      "negative_case": "覆蓋 heuristic 當語義真值或平台摘要當獨立來源。"
+    },
+    {
+      "id": "RQ-08",
+      "category": "engineering_governance",
+      "priority": "P0",
+      "requirement": "AES Goal/Plan/Grant/Lease/Receipt 管理工程施工；receipts 只 local TEST_ENV_ONLY。",
+      "source_refs": [
+        "CANON L22、L32；SUNF L14637-L14669"
+      ],
+      "negative_case": "以工程 grant 當 Runtime lease 或把 local 升 production。"
+    },
+    {
+      "id": "RQ-09",
+      "category": "runtime",
+      "priority": "P0",
+      "requirement": "SUNF 唯一 Runtime；24 不變量、硬性 AND 准入、16 契約、EffectReceipt/readback；unknown effect 先對帳。",
+      "source_refs": [
+        "SUNF L14425-L14448；L14523-L14575"
+      ],
+      "negative_case": "以價值分數補償硬條件、UNKNOWN 盲重試。"
+    },
+    {
+      "id": "RQ-10",
+      "category": "acceptance",
+      "priority": "P0",
+      "requirement": "ONE TQAEP 獨立驗收、LKG/rollback、Owner release；作者不得自簽。",
+      "source_refs": [
+        "SUNF L14544-L14546；L14752-L14818"
+      ],
+      "negative_case": "自簽、無 readback、無 rollback 仍升格。"
+    },
+    {
+      "id": "RQ-11",
+      "category": "hqmcf",
+      "priority": "P0",
+      "requirement": "HQMCF 是可選數理 Profile/domain guard；不得新增第九 QF/第七 Kernel；IR4 必須 bridge/CP-TP-TNI/獨立 review。",
+      "source_refs": [
+        "HQMCF V7 L77、L122；CANON L271、L286-L288"
+      ],
+      "negative_case": "把 MCF 當 Runtime/新物理定律或無 bridge 宣稱量子成功。"
+    },
+    {
+      "id": "RQ-12",
+      "category": "hyltk",
+      "priority": "P0",
+      "requirement": "HY-LTK 僅華嚴候選 Reference Profile；不派工、不運行、不訓練、不授權、不發布；10 stale patterns 阻斷。",
+      "source_refs": [
+        "HY rc2 L136、L140；L369"
+      ],
+      "negative_case": "用 rc.1、silent rebind stale pattern 或把 adapter 當 Runtime。"
+    },
+    {
+      "id": "RQ-13",
+      "category": "security",
+      "priority": "P0",
+      "requirement": "來源只讀、不執行來源程式與嵌入指令；權利不明 quarantine；憑證/密鑰不入 prompt、日誌、報告、commit。",
+      "source_refs": [
+        "SUNF L14569-L14575；E12 L3055；CANON L379"
+      ],
+      "negative_case": "直接執行資料庫/工作區代碼、外洩密鑰。"
+    },
+    {
+      "id": "RQ-14",
+      "category": "status",
+      "priority": "P0",
+      "requirement": "狀態詞彙不可升格；local、candidate、HOLD、FAIL_CLOSED、UNVERIFIED、NOT_RUN 原義保留；RAW/SUPPORTED/QUALIFIED 只作 KAF 域狀態，需 scope+gate+receipt。",
+      "source_refs": [
+        "E12 L3163-L3176；CANON L255-L261"
+      ],
+      "negative_case": "把 SUPPORTED/QUALIFIED 簡寫成 PASS/ACTIVE。"
+    },
+    {
+      "id": "RQ-15",
+      "category": "evaluation",
+      "priority": "P1",
+      "requirement": "A0-A4 同任務、同預算、holdout、盲評、負例、成本與回退；未跑即 NOT_RUN。",
+      "source_refs": [
+        "CANON L356-L368；SUNF L14790-L14818"
+      ],
+      "negative_case": "無 baseline 宣稱改善百分比。"
+    },
+    {
+      "id": "RQ-16",
+      "category": "minimal_stack",
+      "priority": "P1",
+      "requirement": "Local-first、單 Owner、成熟工具重用；不預設 GraphRAG/Neo4j/多 Agent 框架/Kubernetes；每工具需 license/version/CVE/TRC 核對。",
+      "source_refs": [
+        "E12 L3233-L3298；L3369-L3388；SUNF L14688-L14713"
+      ],
+      "negative_case": "以熱門度取代工具資格或一次部署多套重疊服務。"
+    },
+    {
+      "id": "RQ-17",
+      "category": "traceability",
+      "priority": "P0",
+      "requirement": "每主張有可重現來源定位、行號／段落、逐字證據；每交付有 manifest、hash、bytes、audit。",
+      "source_refs": [
+        "CANON L17-L23、L157-L160"
+      ],
+      "negative_case": "捏造定位、無 hash、報告與來源不一致。"
+    }
+  ]
+}

@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "kind": "LOCAL_HARNESS_RESULT",
+  "ok": true,
+  "checks_total": 27,
+  "checks_passed": 27,
+  "checks_failed": 0,
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "checks": [
+    {
+      "name": "source_inventory_exists",
+      "ok": true,
+      "detail": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\AES_CKRS_LOOP_MASTER_RESEARCH_2026-12-24\\research\\source-inventory.json"
+    },
+    {
+      "name": "source_count_65",
+      "ok": true,
+      "detail": "count=65"
+    },
+    {
+      "name": "source_bytes_total",
+      "ok": true,
+      "detail": "bytes=36542820"
+    },
+    {
+      "name": "source_unique_hashes_64",
+      "ok": true,
+      "detail": "unique=64"
+    },
+    {
+      "name": "source_hashes_bytes_lines_recomputed",
+      "ok": true,
+      "detail": "mismatches=[]"
+    },
+    {
+      "name": "blueprint_mirror_identified",
+      "ok": true,
+      "detail": "['12-EDD × HY-LTK × SUNF-VNMCE/12-EDD × HY-LTK × SUNF-VNMCE_全域工程整合藍圖.md', '12-EDD × HY-LTK × SUNF-VNMCE_全域工程整合藍圖.md']"
+    },
+    {
+      "name": "evidence_count_ge_300",
+      "ok": true,
+      "detail": "count=327"
+    },
+    {
+      "name": "evidence_ids_unique",
+      "ok": true,
+      "detail": "unique ids"
+    },
+    {
+      "name": "evidence_quotes_match_by_line_range",
+      "ok": true,
+      "detail": "checked=327, bad=[]"
+    },
+    {
+      "name": "evidence_strict_substring_precision",
+      "ok": true,
+      "detail": "strict=325/327; whitespace-normalized=327/327 (expected 2 line-end whitespace cases)"
+    },
+    {
+      "name": "all_65_source_files_cited",
+      "ok": true,
+      "detail": "covered=65/65 missing=[]"
+    },
+    {
+      "name": "required_artifacts_present",
+      "ok": true,
+      "detail": "missing=[]"
+    },
+    {
+      "name": "jit_complete",
+      "ok": true,
+      "detail": "status=COMPLETE missing=[]"
+    },
+    {
+      "name": "jit_dynamic_gap_branch_used",
+      "ok": true,
+      "detail": "gap_rounds=1 nodes=['O0', 'O1', 'O2', 'O3', 'O4', 'O5', 'O6', 'O7', 'O8', 'O1b', 'O3b']"
+    },
+    {
+      "name": "jit_o6_triggered_and_done",
+      "ok": true,
+      "detail": "triggered=True O6=DONE"
+    },
+    {
+      "name": "ckrs_strict_report_audit_pass",
+      "ok": true,
+      "detail": "ok=True missing=[] coverage=1.0 locators=91"
+    },
+    {
+      "name": "all_13_dimensions_covered",
+      "ok": true,
+      "detail": "covered=13"
+    },
+    {
+      "name": "delivery_manifest_listed_files_verify",
+      "ok": true,
+      "detail": "files=93 bad=[]"
+    },
+    {
+      "name": "manifest_includes_canonical_report",
+      "ok": true,
+      "detail": "n=93"
+    },
+    {
+      "name": "aes_plan_r2_has_T09_gap_task",
+      "ok": true,
+      "detail": "revision=2 tasks=['T01', 'T02', 'T03', 'T04', 'T09', 'T05', 'T06', 'T07', 'T08']"
+    },
+    {
+      "name": "aes_T05_depends_on_T09",
+      "ok": true,
+      "detail": "['T02', 'T03', 'T04', 'T09']"
+    },
+    {
+      "name": "aes_activation_r2_matches_plan",
+      "ok": true,
+      "detail": "id=act2-aa30c5b147f7417e rev=2"
+    },
+    {
+      "name": "aes_claim_ceiling_not_overclaimed",
+      "ok": true,
+      "detail": "TEST_ENV_ONLY_NOT_ATTESTATION"
+    },
+    {
+      "name": "authority_rank_1_to_6_order",
+      "ok": true,
+      "detail": "ranks=[1, 2, 3, 4, 5, 6]"
+    },
+    {
+      "name": "work_package_DAG_acyclic_and_W0_W9",
+      "ok": true,
+      "detail": "ids=['W0', 'W1', 'W2', 'W3', 'W4', 'W5', 'W6', 'W7', 'W8', 'W9'], unknown=[], cycle=False"
+    },
+    {
+      "name": "evaluation_A0_A4_all_NOT_RUN",
+      "ok": true,
+      "detail": "[{'id': 'A0', 'status': 'NOT_RUN', 'purpose': 'current CANON/manual-tool baseline'}, {'id': 'A1', 'status': 'NOT_RUN', 'purpose': '+ CKRS evidence loop'}, {'id': 'A2', 'status': 'NOT_RUN', 'purpose': '+ E12-CTFE IR/AFC candidates'}, {'id': 'A3', 'status': 'NOT_RUN', 'purpose': '+ E12-KAF + AES/FDE + SUNF read-only handoff'}, {'id': 'A4', 'status': 'NOT_RUN', 'purpose': 'minimum-gate ablation'}]"
+    },
+    {
+      "name": "secret_scan_clean",
+      "ok": true,
+      "detail": "keys=['schema_version', 'kind', 'created_at', 'ok', 'scope', 'files_scanned', 'files_skipped', 'pattern_names']"
+    }
+  ]
+}
