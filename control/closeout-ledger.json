@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "kind": "SessionCloseoutLedger",
+  "closed_at": "2026-12-24T06:56:45.800922+00:00",
+  "goal_id": "G-SUNF-HMGF-BLUEPRINT-V3-20261224",
+  "plan_id": "P-SUNF-HMGF-BLUEPRINT-V3-R1",
+  "status": "COMPLETE_WITH_OPEN_CRS",
+  "session_delivery_promoted": true,
+  "promotion_ledger_ref": "control/output-promotion-ledger.json",
+  "hygiene_ledger_ref": "control/hygiene-ledger.json",
+  "manifest_ref": "MANIFEST.json",
+  "closeout_doc_ref": "CLOSEOUT.md",
+  "handoff_doc_ref": "HANDOFF.md",
+  "handoff_state_ref": "control/handoff-state.json",
+  "tasks": [
+    {
+      "id": "V3-09",
+      "status": "DONE",
+      "title": "Promotion/placement audit",
+      "evidence": [
+        "control/output-promotion-ledger.json",
+        "MANIFEST.json"
+      ]
+    },
+    {
+      "id": "V3-10",
+      "status": "DONE",
+      "title": "Local engineering hygiene",
+      "evidence": [
+        "control/hygiene-ledger.json",
+        "assurance/README.md",
+        "evidence/LIFECYCLE.md",
+        "deliverables/contracts/legacy/README.md",
+        "research/inputs/README.md",
+        "assurance/source-snapshot-drift.json"
+      ]
+    },
+    {
+      "id": "V3-11",
+      "status": "DONE",
+      "title": "Closeout and handoff",
+      "evidence": [
+        "CLOSEOUT.md",
+        "HANDOFF.md",
+        "control/closeout-ledger.json",
+        "control/handoff-state.json"
+      ]
+    }
+  ],
+  "verification_summary": {
+    "fresh_review_v2": "ACCEPT (0 blocking)",
+    "tests": "103 tests OK",
+    "jit_status": "COMPLETE; triggered=true; required_missing=[]",
+    "bundle_digest": "1f0eb33e96885fa693469658cea6984d645842e759d727e59584092e040c324a",
+    "content_digest": "f2c77c2a96836c07cc33a9c1c7ff500ac735af622f88eff7438ed4d0b245fcc5",
+    "snapshot_sunf_verify_ok": true,
+    "research_delivery_manifest_ok": true,
+    "secret_scan_ok": true
+  },
+  "open_items": {
+    "external_drift": "EXT-DRIFT-01",
+    "cr_source": "deliverables/SUNF-VNMCE_V2.0-HMGF_工程整合藍圖.md#142-必須保持-open-的-crhold"
+  },
+  "claim_scope": "TEST_ENV_ONLY"
+}

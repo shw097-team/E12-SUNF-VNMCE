@@ -7,6 +7,8 @@
 
 > 本 repo 是 **v3 升級修補候選方案**與其可重算研究收據，不是正式產品發布、Owner 核准、J5、host attestation、SUNF 產品 Runtime 實作或新物理／歷史／意識定理。所有 `MUST` 均是本候選方案的擬議硬性契約；未實作者一律 `NOT_RUN`／`HOLD`。
 
+> **本 SESSION 已結案／可移交**：見 [CLOSEOUT.md](CLOSEOUT.md)、[HANDOFF.md](HANDOFF.md) 與主清冊 [MANIFEST.json](MANIFEST.json)。經 fresh-review v2 `ACCEPT` 的交付已歸位至本地指定 run 目錄與 canonical repo `main`，升格／保留判定見 [control/output-promotion-ledger.json](control/output-promotion-ledger.json)。藍圖內的產品狀態 `CANDIDATE／HOLD／FAIL-CLOSED` 是正式產品 qualification 邊界，不是已過審交付被錯放在 scratch／候選層。
+
 ## 先讀什麼
 
 1. **主藍圖**：[`deliverables/SUNF-VNMCE_V2.0-HMGF_工程整合藍圖.md`](deliverables/SUNF-VNMCE_V2.0-HMGF_工程整合藍圖.md) — §0–§15 十六章；§4–§8 為五個 SUNF 上位契約章。
@@ -19,6 +21,7 @@
    - [`research/lanes/redteam_antianchoring/REPORT.md`](research/lanes/redteam_antianchoring/REPORT.md) — RTA-01..13、AAT 判準、negative cases、anti-anchoring 建議。
 5. **契約與 harness**：[`deliverables/contracts/sunf-hmgf-contract-v3.schema.json`](deliverables/contracts/sunf-hmgf-contract-v3.schema.json)（13 strict definitions／13 examples）、[`harness/sunf_gate.py`](harness/sunf_gate.py)、[`harness/test_sunf_gate.py`](harness/test_sunf_gate.py)、[`harness/sunf_verify.py`](harness/sunf_verify.py)。
 6. **JIT 與證據**：[`research/jit-state.json`](research/jit-state.json)、[`research/evidence-ledger.json`](research/evidence-ledger.json)、[`assurance/sunf-verify.json`](assurance/sunf-verify.json)、[`bundle/bundle.json`](bundle/bundle.json)。
+7. **本 SESSION 結案／移交**：[`CLOSEOUT.md`](CLOSEOUT.md)（完整結案、升格稽核、衛生整理）、[`HANDOFF.md`](HANDOFF.md)（新 SESSION 入口）、[`MANIFEST.json`](MANIFEST.json)（全部檔案 lifecycle 主清冊）。
 
 ## v3 三項核心修補
 
@@ -87,7 +90,7 @@ v3 一級法位改為 `L0 VNMCE invariants／Owner scope／effect boundary → L
 ### Fresh-review v2 非阻斷註記（依 reviewer 原文，不修改已審 hash）
 
 1. **NB-01（editorial chronology）**：藍圖 §12.1 將 fresh-review v2 寫在 O7/O8 之前；實際 persisted event 是 O6/O7/O8 先 DONE，v2 為後續複核。JIT 狀態與證據正確，列為下次編輯文字修正，不動已受審藍圖 hash。
-2. **NB-02（readback scope）**：repo 內 `assurance/github/remote-readback.json` 證明的是內容 commit；後續 metadata commit 以此模式記錄，最終 commit readback 由 workspace 根 `FINAL_REMOTE_READBACK_V3_2026-12-24.json` 補足。
+2. **NB-02（readback scope）**：repo 內 `assurance/github/remote-readback.json` 證明的是內容 commit；後續 metadata commit 以此模式記錄，最終 commit readback 已於結案時歸位到 `assurance/github/final-readback.json`（pre-hygiene 版本保存於 `assurance/github/final-readback-pre-hygiene.json`）。
 3. **NB-03（ignored cache）**：`harness/__pycache__/*.pyc` 為未追蹤／被忽略的本機快取，從未進入 Git；交付前清除。
 4. **NB-04（event-time digests）**：`research/jit-state.json.artifacts[]` 是 CKRS 事件時 SHA，不是 current-file digest map；current manifest／bundle 才是現行 digest 權威。
 5. **NB-05（prospective wording）**：部分 WorkPackage future exit criteria 使用「passes AAT」現在式；其為前瞻退出條件，本輪 AAT 行為驗收仍 `NOT_RUN`，不得誤讀為已通過。
@@ -103,6 +106,8 @@ python -B harness/secret_scan.py
 
 `sunf_verify.py` 預設以 `..` 解析 `@WORKSPACE@`、以 `..\AES_Workspace` 解析 `@AES_WORKSPACE@`；外部 AI／工程團隊若只讀 repo、沒有本地 AES workspace，source-manifest 重算需先提供同名來源，不能把缺來源當成 PASS，也不能把 repo 的 local receipts 當成產品 qualification。
 
+**結案後外部 drift 警告**：本 SESSION 驗證收據綁定於 `research/source-manifest.json` 的來源快照。結案後並行的 `AES_Workspace/AES/README.md` 已被外部流程更新（52→99 行）；因此在未還原來源快照或未另開新一輪重驗前，直接重跑 `sunf_verify.py` 會在 `source_manifest_recompute` 報 drift。詳見 [`assurance/source-snapshot-drift.json`](assurance/source-snapshot-drift.json) 與 [`HANDOFF.md`](HANDOFF.md)；不得默默改寫 manifest 冒充原收據。
+
 CKRS（plugin 路徑依本機安裝為準）：
 
 ```powershell
@@ -112,13 +117,13 @@ python -B <ckrs-plugin>/scripts/ckrs.py report-audit --report research/research-
 
 ## 目錄
 
-- `control/`：GoalCard、PlanRevision、`TASKS.md`、`task-completions.json`。
-- `research/`：brief、scope、registry、source/session manifests、lineage、JIT state、searches、四條 lanes、research report、evidence ledger、repair／path-normalization ledgers。
-- `deliverables/`：主藍圖、`sections_v3/` 章節來源、schema v3、examples、evaluation arms、資料狀態。
+- `control/`：GoalCard、PlanRevision、`TASKS.md`、`task-completions.json`、promotion／hygiene／closeout ledgers。
+- `research/`：brief、scope、registry、source/session manifests、lineage、JIT state、searches、四條 lanes、research report、evidence ledger、repair／path-normalization ledgers；CLI-emitted duplicate brief 已歸位 `inputs/`。
+- `deliverables/`：主藍圖、`sections_v3/` 章節來源、schema v3、examples、evaluation arms、資料狀態；v2 baseline `sunf-hmgf-contract-v1.schema.json` 僅存 `contracts/legacy/`，非現行契約。
 - `bundle/`：六成員 strict bundle（`bundle.json`、四 PACK、`dag.tsv`）。
 - `harness/`：gate、103-test suite、bundle builder、verifier、secret scan。
-- `assurance/`：toolchain receipts、`sunf-verify.json`、`secret-scan.json`、fresh-review 檔案、GitHub remote readback。
-- `evidence/`：命令 stdout、unit tests、JIT events、bundle build receipts。
+- `assurance/`：toolchain receipts、`sunf-verify.json`、`secret-scan.json`、fresh-review 檔案、GitHub remote readback／relocation receipts；lifecycle 見 `assurance/README.md`。
+- `evidence/`：命令 stdout、unit tests、JIT events、bundle build receipts；current vs historical 見 `evidence/LIFECYCLE.md`。
 
 ## 不可誤讀的限制
 
@@ -137,4 +142,5 @@ python -B <ckrs-plugin>/scripts/ckrs.py report-audit --report research/research-
 - 本地絕對根路徑已以 `@WORKSPACE@`／`@AES_WORKSPACE@`／`@AGENT_WORKSPACE@` 正規化（紀錄於 [`research/path-normalization-ledger.json`](research/path-normalization-ledger.json) 與 [`assurance/fresh-review-normalization-v1.json`](assurance/fresh-review-normalization-v1.json)）；token 的解析只在本機 verifier 發生。
 - GitHub repo 名稱：`shw097-team/E12-SUNF-VNMCE`；指定名稱「E12 & SUNF-VNMCE」因含 `&`／空白而依 GitHub 規則合法化。先前誤建的 `E12-SUNF-VNMCE-V3` 已刪除，v2 舊遠端 HEAD `037136cfd468585922d3a44470348b4e28ce5d23` 保存為 `v2-archive-20261224` 分支；relocation 證據見 [`assurance/github/repo-relocation.json`](assurance/github/repo-relocation.json)。
 - `assurance/fresh-review-v1.md`、`assurance/fresh-review-v2.md` 為當時審查的忠實歷史檔案，內文若提及 `E12-SUNF-VNMCE-V3` 係臨時位置；後續 repo 更正不改寫 reviewer 原文，另由 `repo-relocation.json` 記錄。
+- 結案衛生已移除空目錄 `tmp/` 與 `deliverables/exports/`、將 legacy schema／重複 brief 歸位，並產出 `MANIFEST.json`、`CLOSEOUT.md`、`HANDOFF.md`；動作與前後 hash 見 [`control/hygiene-ledger.json`](control/hygiene-ledger.json)。
 

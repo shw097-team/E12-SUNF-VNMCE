@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "kind": "SessionHandoffState",
+  "ready_for_new_session": true,
+  "goal_id": "G-SUNF-HMGF-BLUEPRINT-V3-20261224",
+  "plan_id": "P-SUNF-HMGF-BLUEPRINT-V3-R1",
+  "repo": "https://github.com/shw097-team/E12-SUNF-VNMCE",
+  "branch": "main",
+  "local_run_ref": "AES_CKRS_LOOP_SUNF_HMGF_BLUEPRINT_V3_2026-12-24",
+  "authoritative_receipt_refs": [
+    "assurance/github/remote-readback.json",
+    "assurance/github/final-readback.json",
+    "MANIFEST.json"
+  ],
+  "read_first": [
+    "HANDOFF.md",
+    "CLOSEOUT.md",
+    "MANIFEST.json",
+    "README.md",
+    "deliverables/SUNF-VNMCE_V2.0-HMGF_工程整合藍圖.md",
+    "research/research-report.md",
+    "assurance/fresh-review-v2.md"
+  ],
+  "must_not_assume": [
+    "No Owner ACK, J5, host attestation, formal qualification, production SUNF Runtime, RuntimeLKG or production release.",
+    "No AAT behavioral acceptance or A0-A4 measurement has been run.",
+    "No cryptographic signature/principal registry exists.",
+    "Current local external AES/README.md has drifted from the accepted source snapshot; do not silently rewrite source manifest."
+  ],
+  "open_external_issue": {
+    "id": "EXT-DRIFT-01",
+    "ref": "assurance/source-snapshot-drift.json",
+    "action": "Inspect AES workspace delta; restore recorded snapshot or open a new reviewed re-snapshot round."
+  },
+  "open_cr_ids": [
+    "CR-BP-01",
+    "CR-BP-02",
+    "CR-BP-03b",
+    "CR-BP-03c",
+    "CR-BP-04",
+    "CR-BP-05",
+    "CR-BP-06",
+    "CR-BP-07",
+    "CR-BP-08",
+    "CR-BP-09",
+    "CR-BP-10",
+    "CR-BP-11",
+    "CR-BP-12",
+    "CR-BP-13",
+    "CR-BP-14",
+    "CR-BP-15",
+    "CR-BP-16"
+  ],
+  "next_allowed_work": "Owner-approved minimal vertical slice M3 (blueprint §14.3): lock scope/K0/Oracle/rights/budget, ingest one authorized source span, produce EvidenceClaim/DecodingRecord/AfcAsset candidates in KAF, run negative tests, read-only FDE->SUNF Handoff dry-run, independent fresh review. Real RUNTIME_EFFECT only after separate Owner authorization and complete AES grant/readback/assurance/LKG chain.",
+  "forbidden_actions": [
+    "Do not create a second ECP/TQAEP, second grant/effect ledger/terminal writer, second Runtime/Registry/IR/scheduler.",
+    "Do not treat legacy Agent/Harness/Loop terms as primary architecture/schema.",
+    "Do not execute source-mine/database programs or upload credentials/raw private corpus.",
+    "Do not promote NOT_RUN/partial implementation to qualification or release."
+  ]
+}

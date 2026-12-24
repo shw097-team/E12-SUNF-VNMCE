@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "kind": "CloseoutIntegrityCheck",
+  "checked_at": "2026-12-24T06:58:58.529622+00:00",
+  "claim_scope": "TEST_ENV_ONLY",
+  "fresh_review_v2": {
+    "verdict": "ACCEPT",
+    "reviewed_blueprint_sha256": "4e5cd76c896033432512110663b8c033be985b64513dbd7720b835142d75c312",
+    "current_blueprint_sha256": "4e5cd76c896033432512110663b8c033be985b64513dbd7720b835142d75c312",
+    "blueprint_matches": true,
+    "reviewed_schema_sha256": "2352070ae417e8b5fc3b039779f29b6ee8a537fb7252b6c1e8b8ede8177985ee",
+    "current_schema_sha256": "2352070ae417e8b5fc3b039779f29b6ee8a537fb7252b6c1e8b8ede8177985ee",
+    "schema_matches": true
+  },
+  "blueprint": {
+    "path": "deliverables/SUNF-VNMCE_V2.0-HMGF_工程整合藍圖.md",
+    "bytes": 123372,
+    "lines": 1062,
+    "sha256": "4e5cd76c896033432512110663b8c033be985b64513dbd7720b835142d75c312"
+  },
+  "schema_v3": {
+    "path": "deliverables/contracts/sunf-hmgf-contract-v3.schema.json",
+    "bytes": 31908,
+    "sha256": "2352070ae417e8b5fc3b039779f29b6ee8a537fb7252b6c1e8b8ede8177985ee",
+    "definitions": 13
+  },
+  "bundle": {
+    "ok": true,
+    "errors": [],
+    "file_count": 6,
+    "content_digest": "f2c77c2a96836c07cc33a9c1c7ff500ac735af622f88eff7438ed4d0b245fcc5",
+    "bundle_digest": "1f0eb33e96885fa693469658cea6984d645842e759d727e59584092e040c324a",
+    "source_manifest_sha256": "548ffeb74760e1bfb5ac2e90e1d1a3d694576a9750d95e95518052eabdbe7387"
+  },
+  "report_audit": {
+    "ok": true,
+    "report_sha256": "3051cc43efb317b016260ea84f81e6cbfd8745f482fcfed5afa5f81719d44575",
+    "report_bytes": 9768,
+    "missing_dimensions": [],
+    "locator_count": 13
+  },
+  "jit": {
+    "ok": true,
+    "status": "COMPLETE",
+    "triggered": true,
+    "required_missing": []
+  },
+  "task_completions": {
+    "ok": true,
+    "task_count": 15,
+    "all_done": true
+  },
+  "research_delivery_manifest": {
+    "ok": true,
+    "errors": [],
+    "file_count": 38,
+    "total_bytes": 708089,
+    "sha256": "dd5bdd35788bb2ed36df7c2f28fa6bbffa45af8e99d40dd7c84894861a5b1de3"
+  },
+  "external_source_snapshot": {
+    "live_recompute_expected_to_pass": false,
+    "recorded_drift_ref": "assurance/source-snapshot-drift.json",
+    "drift_status": "OPEN_EXTERNAL_DRIFT",
+    "note": "One external file AES/README.md changed after the accepted snapshot. The snapshot-bound receipt remains historical evidence; do not silently rewrite source-manifest."
+  },
+  "all_closeout_checks_ok": true
+}

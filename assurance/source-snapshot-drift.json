@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "kind": "ExternalSourceSnapshotDriftObservation",
+  "status": "OPEN_EXTERNAL_DRIFT",
+  "checked_at": "2026-12-24T06:56:45.800922+00:00",
+  "manifest_ref": "research/source-manifest.json",
+  "recorded_snapshot_receipt": "assurance/sunf-verify.json",
+  "note": "The accepted v3 snapshot and its receipt are preserved. The sibling AES workspace is mutable and changed AES/README.md after closeout verification; a live re-run of harness/sunf_verify.py therefore reports source_manifest_recompute mismatch until the external source is restored to the recorded hash or deliberately re-snapshotted in a new round.",
+  "items": [
+    {
+      "source": "AES/README.md",
+      "manifest_sha256": "24d170ec04407cc35cf5755632342448d37393773f6c57e3dcd93e014c2bf9d4",
+      "manifest_bytes": 5329,
+      "manifest_lines": 52,
+      "current_sha256": "63ba4076f6a6c85807152c08cc2ec6faf34b2b081f97a8219db6e9d2aa6ed082",
+      "current_bytes": 9544,
+      "current_lines": 99
+    }
+  ]
+}

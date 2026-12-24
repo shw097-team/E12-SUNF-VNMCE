@@ -14,3 +14,6 @@
 | V3-06 | main-harness | V3-04,V3-05 | DONE | harness/ (103 tests), assurance/sunf-verify.json (ok=true) |
 | V3-07 | fresh-reviewer | V3-04,V3-06 | DONE | assurance/fresh-review-v1.md (REJECT), research/fresh-review-repair-ledger.json, assurance/fresh-review-v2.md (ACCEPT) |
 | V3-08 | main-publish | V3-07 | DONE | README.md, canonical public repo shw097-team/E12-SUNF-VNMCE, assurance/github/remote-readback.json, assurance/github/repo-relocation.json, research/delivery-manifest.json, control/task-completions.json |
+| V3-09 | main-closeout-audit | V3-08 | DONE | control/output-promotion-ledger.json, MANIFEST.json |
+| V3-10 | main-hygiene | V3-09 | DONE | control/hygiene-ledger.json, assurance/README.md, evidence/LIFECYCLE.md, deliverables/contracts/legacy/README.md, research/inputs/README.md |
+| V3-11 | main-closeout-handoff | V3-10 | DONE | CLOSEOUT.md, HANDOFF.md, control/closeout-ledger.json, control/handoff-state.json |

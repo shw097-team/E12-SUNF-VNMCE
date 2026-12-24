@@ -1,0 +1,262 @@
+{
+  "schema_version": 1,
+  "kind": "OutputPromotionLedger",
+  "audited_at": "2026-12-24T06:56:45.800922+00:00",
+  "session": {
+    "goal_id": "G-SUNF-HMGF-BLUEPRINT-V3-20261224",
+    "mission_id": "sunf-hmgf-blueprint-v3-20261224",
+    "plan_id": "P-SUNF-HMGF-BLUEPRINT-V3-R1",
+    "blueprint_version": "v3.0-upgraded-repair"
+  },
+  "repo": {
+    "full_name": "shw097-team/E12-SUNF-VNMCE",
+    "main_branch": "main",
+    "visibility": "public",
+    "v2_archive_branch": "v2-archive-20261224"
+  },
+  "local_designated_folder": "AES_CKRS_LOOP_SUNF_HMGF_BLUEPRINT_V3_2026-12-24",
+  "review_basis": {
+    "fresh_review_ref": "assurance/fresh-review-v2.md",
+    "fresh_review_sha256": "70377b59918114ae8467c899bec1bacaa39d4bb651d5a54a9dca87fe0af47abf",
+    "verdict": "ACCEPT",
+    "blocking_findings": 0,
+    "reviewed_blueprint_sha256": "4e5cd76c896033432512110663b8c033be985b64513dbd7720b835142d75c312",
+    "current_blueprint_sha256": "4e5cd76c896033432512110663b8c033be985b64513dbd7720b835142d75c312",
+    "blueprint_hash_matches": true,
+    "reviewed_schema_sha256": "2352070ae417e8b5fc3b039779f29b6ee8a537fb7252b6c1e8b8ede8177985ee",
+    "current_schema_sha256": "2352070ae417e8b5fc3b039779f29b6ee8a537fb7252b6c1e8b8ede8177985ee",
+    "schema_hash_matches": true
+  },
+  "status_interpretation": {
+    "session_delivery_baseline": "PROMOTED_TO_PRIMARY_SESSION_BASELINE",
+    "product_architecture_selection": "RECOMMENDED",
+    "product_engineering_solution": "CANDIDATE",
+    "formal_product_status": "HOLD",
+    "formal_release_gate": "FAIL_CLOSED",
+    "claim_scope": "TEST_ENV_ONLY",
+    "host_authenticity_verified": false,
+    "formal_qualification": false,
+    "owner_ack": "MISSING",
+    "interpretation": "The accepted v3 deliverables are promoted as this session's canonical delivery baseline and are present in the local designated run folder, canonical repo main, and root MANIFEST. CANDIDATE/HOLD/FAIL-CLOSED in the blueprint remains the formal product-qualification boundary; it is not an un-promoted scratch location. Items not promoted were never accepted (NOT_RUN/HOLD/unimplemented) and remain open CRs."
+  },
+  "promoted_items": [
+    {
+      "id": "PROM-01",
+      "kind": "blueprint",
+      "path": "deliverables/SUNF-VNMCE_V2.0-HMGF_工程整合藍圖.md",
+      "bytes": 123372,
+      "lines": 1062,
+      "sha256": "4e5cd76c896033432512110663b8c033be985b64513dbd7720b835142d75c312",
+      "lifecycle": "PROMOTED_SESSION_PRIMARY",
+      "in_local_run": true,
+      "in_canonical_repo_main_at_audit": true,
+      "local_manifest": "MANIFEST.json",
+      "decision": "Accepted by fresh-review v2 and bound to recorded hash."
+    },
+    {
+      "id": "PROM-02",
+      "kind": "strict_contract_schema",
+      "path": "deliverables/contracts/sunf-hmgf-contract-v3.schema.json",
+      "bytes": 31908,
+      "lines": 1314,
+      "sha256": "2352070ae417e8b5fc3b039779f29b6ee8a537fb7252b6c1e8b8ede8177985ee",
+      "lifecycle": "PROMOTED_SESSION_PRIMARY",
+      "in_local_run": true,
+      "in_canonical_repo_main_at_audit": true,
+      "decision": "13 strict definitions/examples complete, all schema_version const 3, 103 tests pass; examples promoted with schema."
+    },
+    {
+      "id": "PROM-03",
+      "kind": "sections_and_examples",
+      "path": "deliverables/sections_v3/; deliverables/contracts/examples/",
+      "lifecycle": "PROMOTED_SESSION_PRIMARY",
+      "in_local_run": true,
+      "in_canonical_repo_main_at_audit": true,
+      "decision": "Current v3 chapter sources and 13 current examples; v2 schema moved to legacy/ separately."
+    },
+    {
+      "id": "PROM-04",
+      "kind": "bundle",
+      "path": "bundle/bundle.json; bundle/dag.tsv; bundle/packs/",
+      "bundle_digest": "1f0eb33e96885fa693469658cea6984d645842e759d727e59584092e040c324a",
+      "content_digest": "f2c77c2a96836c07cc33a9c1c7ff500ac735af622f88eff7438ed4d0b245fcc5",
+      "lifecycle": "PROMOTED_SESSION_PRIMARY",
+      "in_local_run": true,
+      "in_canonical_repo_main_at_audit": true,
+      "decision": "Strict six-member bundle; current manifest/blueprint hashes bound."
+    },
+    {
+      "id": "PROM-05",
+      "kind": "verification_harness",
+      "path": "harness/",
+      "lifecycle": "PROMOTED_CURRENT_VERIFICATION_BASELINE",
+      "in_local_run": true,
+      "in_canonical_repo_main_at_audit": true,
+      "decision": "103-test gate and deterministic verifier; engineering harness only, not SUNF Runtime."
+    },
+    {
+      "id": "PROM-06",
+      "kind": "research_record",
+      "path": "research/research-report.md",
+      "sha256": "3051cc43efb317b016260ea84f81e6cbfd8745f482fcfed5afa5f81719d44575",
+      "bytes": 9768,
+      "lifecycle": "PROMOTED_CURRENT_RESEARCH_RECORD",
+      "in_local_run": true,
+      "in_canonical_repo_main_at_audit": true,
+      "decision": "Canonical research report; report-audit and JIT state retained as current research evidence."
+    },
+    {
+      "id": "PROM-07",
+      "kind": "research_audit_and_jit",
+      "path": "research/report-audit.json; research/jit-state.json; research/evidence-ledger.json",
+      "report_audit_sha256": "2f6c63b2cc64fe164e7eb06c17b72b651e09a83698b6bb53509f91bfb4d2b894",
+      "jit_state_sha256": "a778d5af37d6cd61bd3efd751e398df79533509416597d17dd92d306af18f563",
+      "lifecycle": "PROMOTED_CURRENT_RESEARCH_EVIDENCE",
+      "in_local_run": true,
+      "in_canonical_repo_main_at_audit": true,
+      "decision": "JIT COMPLETE/triggered=true; audit ok=true; claims remain below CKRS VERIFIED."
+    },
+    {
+      "id": "PROM-08",
+      "kind": "fresh_review",
+      "path": "assurance/fresh-review-v2.md",
+      "sha256": "70377b59918114ae8467c899bec1bacaa39d4bb651d5a54a9dca87fe0af47abf",
+      "lifecycle": "PROMOTED_CURRENT_INDEPENDENT_REVIEW",
+      "in_local_run": true,
+      "in_canonical_repo_main_at_audit": true,
+      "decision": "ACCEPT with 0 blocking; historical v1 REJECT retained separately as evidence."
+    },
+    {
+      "id": "PROM-09",
+      "kind": "delivery_manifest",
+      "path": "research/delivery-manifest.json",
+      "sha256": "dd5bdd35788bb2ed36df7c2f28fa6bbffa45af8e99d40dd7c84894861a5b1de3",
+      "bytes": 7550,
+      "lifecycle": "PROMOTED_CURRENT_RESEARCH_MANIFEST",
+      "in_local_run": true,
+      "in_canonical_repo_main_at_audit": true,
+      "decision": "Research-scope CKRS delivery manifest rebuilt after hygiene; 38 entries verified."
+    },
+    {
+      "id": "PROM-10",
+      "kind": "verification_receipt_snapshot",
+      "path": "assurance/sunf-verify.json",
+      "sha256": "f02984b7870d2f176c3c4d09c0c6378060eb0e0006eee4f2ae7152147cc1e5f3",
+      "lifecycle": "CURRENT_SNAPSHOT_RECEIPT",
+      "in_local_run": true,
+      "in_canonical_repo_main_at_audit": true,
+      "decision": "ok=true for accepted source snapshot; see external drift record before re-running."
+    },
+    {
+      "id": "PROM-11",
+      "kind": "closeout_and_handoff",
+      "path": "MANIFEST.json; CLOSEOUT.md; HANDOFF.md; control/output-promotion-ledger.json; control/hygiene-ledger.json; control/closeout-ledger.json; control/handoff-state.json",
+      "lifecycle": "CLOSEOUT_CURRENT",
+      "in_local_run": true,
+      "in_canonical_repo_main_at_audit": "included_in_closeout_commit",
+      "decision": "Generated as the session closeout and next-session entry artifacts."
+    }
+  ],
+  "supporting_items": [
+    {
+      "path": "research/source-manifest.json",
+      "lifecycle": "CURRENT_SUPPORTING_SNAPSHOT",
+      "note": "26 source entries; external AES/README.md drift observed after closeout, recorded separately."
+    },
+    {
+      "path": "research/lanes/",
+      "lifecycle": "SUPPORTING_READ_TIME_EVIDENCE",
+      "note": "Four independent lanes; immutable read-time snapshots with POST_READ_DRIFT notes where needed."
+    },
+    {
+      "path": "research/searches/",
+      "lifecycle": "SUPPORTING_RETRIEVAL_EVIDENCE",
+      "note": "Five main CKRS search ledgers plus roots snapshots."
+    },
+    {
+      "path": "research/inputs/",
+      "lifecycle": "RELOCATED_SUPPORTING_INPUT",
+      "note": "CKRS-emitted duplicate brief relocated here; not a second canonical brief."
+    },
+    {
+      "path": "assurance/github/",
+      "lifecycle": "CURRENT_GITHUB_RECEIPTS_AND_HISTORY",
+      "note": "remote-readback/final-readback are dynamic commit receipts; repo-relocation and pre-hygiene final readback retained."
+    },
+    {
+      "path": "evidence/",
+      "lifecycle": "CURRENT_AND_HISTORICAL_COMMAND_RECEIPTS",
+      "note": "See evidence/LIFECYCLE.md."
+    }
+  ],
+  "not_promoted_by_design": {
+    "historical_evidence": [
+      {
+        "path": "assurance/fresh-review-v1.md",
+        "reason": "REJECT review superseded by fresh-review-v2; retained for repair audit trail, not current acceptance."
+      },
+      {
+        "path": "evidence/unit-tests-initial.txt",
+        "reason": "pre-fix intermediate log superseded by final 103-test unit-tests.txt."
+      },
+      {
+        "path": "evidence/jit-initial-status.json",
+        "reason": "initial IN_PROGRESS state superseded by final COMPLETE jit-state/status."
+      },
+      {
+        "path": "assurance/github/final-readback-pre-hygiene.json",
+        "reason": "readback before closeout hygiene; preserved as history, current receipts are final-readback/remote-readback."
+      }
+    ],
+    "legacy_reference": [
+      {
+        "path": "deliverables/contracts/legacy/sunf-hmgf-contract-v1.schema.json",
+        "reason": "v2 baseline schema; not current v3 contract; moved out of active contracts directory."
+      }
+    ],
+    "candidate_or_hold_by_contract": [
+      {
+        "item": "CR-BP-03b RUNTIME_EFFECT domain adapter + full readback-bound EffectReceipt",
+        "status": "OPEN_HOLD_NOT_IMPLEMENTED",
+        "why_not_promoted": "No implementation/receipt; current RoundGuard effects table is partial."
+      },
+      {
+        "item": "CR-BP-03c SUNF product Runtime / actual provider effect-readback",
+        "status": "OPEN_HOLD_NOT_RUN",
+        "why_not_promoted": "SUNF product workspace has 0 files."
+      },
+      {
+        "item": "CR-BP-04 SUNF RuntimeLKG snapshot/restore drill",
+        "status": "OPEN_HOLD_NOT_RUN",
+        "why_not_promoted": "Only PA InstallLKG local delivery rollback exists."
+      },
+      {
+        "item": "CR-BP-11 cryptographic signatures / principal registry / COI / external trust anchor",
+        "status": "OPEN_HOLD_NOT_IMPLEMENTED",
+        "why_not_promoted": "Current review/acceptance receipts are digest seals, not cryptographic signatures."
+      },
+      {
+        "item": "CR-BP-12 AAT-01..10 behavioral acceptance, AAT-07/08",
+        "status": "OPEN_HOLD_NOT_RUN",
+        "why_not_promoted": "Only definition/static checks ran; no fresh-AI clean-room generation or legacy migration adapter implementation."
+      },
+      {
+        "item": "CR-BP-07 A0-A4/B0-B4 evaluation",
+        "status": "OPEN_HOLD_NOT_RUN",
+        "why_not_promoted": "No measured efficiency/cost/success data."
+      },
+      {
+        "item": "Formal qualification / Owner ACK / J5 / production release",
+        "status": "OPEN_HOLD",
+        "why_not_promoted": "Owner ACK MISSING; formal_qualification=false; host_authenticity_verified=false; release FAIL-CLOSED."
+      }
+    ]
+  },
+  "erroneously_candidate_or_discard_checks": {
+    "accepted_outputs_stuck_in_tmp_or_discard_layer": false,
+    "accepted_outputs_only_in_candidate_folder": false,
+    "accepted_outputs_missing_from_local_designated_folder": false,
+    "accepted_outputs_missing_from_research_delivery_manifest": false,
+    "note": "All accepted primary outputs were already in run deliverables and repo main; closeout hygiene adds a repo-wide MANIFEST.json and moves only legacy/duplicate/historical artifacts to explicit locations."
+  }
+}

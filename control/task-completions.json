@@ -128,6 +128,36 @@
         "control/TASKS.md",
         "assurance/github/repo-relocation.json"
       ]
+    },
+    {
+      "id": "V3-09",
+      "status": "DONE",
+      "evidence": [
+        "control/output-promotion-ledger.json",
+        "MANIFEST.json"
+      ]
+    },
+    {
+      "id": "V3-10",
+      "status": "DONE",
+      "evidence": [
+        "control/hygiene-ledger.json",
+        "assurance/README.md",
+        "evidence/LIFECYCLE.md",
+        "deliverables/contracts/legacy/README.md",
+        "research/inputs/README.md",
+        "assurance/source-snapshot-drift.json"
+      ]
+    },
+    {
+      "id": "V3-11",
+      "status": "DONE",
+      "evidence": [
+        "CLOSEOUT.md",
+        "HANDOFF.md",
+        "control/closeout-ledger.json",
+        "control/handoff-state.json"
+      ]
     }
   ],
   "limits": [
@@ -135,6 +165,11 @@
     "No formal qualification, Owner ACK, J5, production SUNF Runtime, RuntimeLKG or production release.",
     "AAT-01..10 numbered behavioral acceptance is NOT_RUN; AAT-07/08 have no implementation.",
     "GitHub remote readback is byte/SHA proof for the recorded content commit; the root final readback records the subsequent metadata HEAD.",
-    "Fresh-context review is process separation, not cryptographic signature or host attestation."
-  ]
+    "Fresh-context review is process separation, not cryptographic signature or host attestation.",
+    "Post-closeout external AES/README.md drift is recorded in assurance/source-snapshot-drift.json; snapshot-bound verification receipts are not silently rewritten."
+  ],
+  "closeout_completed_at": "2026-12-24T06:56:45.800922+00:00",
+  "closeout_ref": "CLOSEOUT.md",
+  "handoff_ref": "HANDOFF.md",
+  "manifest_ref": "MANIFEST.json"
 }

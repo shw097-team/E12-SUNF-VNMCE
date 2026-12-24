@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "kind": "EngineeringHygieneLedger",
+  "performed_at": "2026-12-24T06:56:45.800922+00:00",
+  "scope": "v3 run directory and this session's root final readback only; prior-session workspace artifacts untouched.",
+  "actions": [
+    {
+      "action": "move",
+      "from": "deliverables/contracts/sunf-hmgf-contract-v1.schema.json",
+      "to": "deliverables/contracts/legacy/sunf-hmgf-contract-v1.schema.json",
+      "bytes": 24472,
+      "sha256": "07b8a5a35cdf58d62cb4ea64f0ee5989f80bd587380c39fe909ea17cac7eb214",
+      "lifecycle_after": "LEGACY_REFERENCE",
+      "method": "git mv",
+      "reason": "v2 baseline schema is not the current v3 contract; separated from active contracts."
+    },
+    {
+      "action": "move",
+      "from": "research-brief-v3",
+      "to": "research/inputs/research-brief-v3.json",
+      "bytes": 11616,
+      "sha256": "d41d0d67ff5020737c63f1745a4d99af0785d46288c6ff9f63a62f7de5c1f837",
+      "lifecycle_after": "SUPPORTING_INPUT_DUPLICATE_RELOCATED",
+      "method": "git mv",
+      "reason": "Byte-identical to research/brief.json; moved from run root preserving CLI-emitted name."
+    },
+    {
+      "action": "move_into_repo",
+      "from": "workspace root FINAL_REMOTE_READBACK_V3_2026-12-24.json",
+      "to": "assurance/github/final-readback-pre-hygiene.json",
+      "bytes": 6305,
+      "sha256": "f1bf5c9b941a12fcebdef5f9593827871b5629694b114ba2e2a2ae5eaf3d48a3",
+      "lifecycle_after": "HISTORICAL_METADATA_RECEIPT",
+      "method": "Move-Item into designated run folder",
+      "reason": "Bring this session's root receipt inside the local designated folder and repository."
+    },
+    {
+      "action": "delete_empty_directory",
+      "path": "tmp/",
+      "reason": "empty scratch directory in run root; not used by accepted outputs."
+    },
+    {
+      "action": "delete_empty_directory",
+      "path": "deliverables/exports/",
+      "reason": "empty leftover directory; current blueprint/contracts live in deliverables/."
+    },
+    {
+      "action": "rebuild_verify",
+      "path": "research/delivery-manifest.json",
+      "before_sha256": "942f94fb3ceda6c7311c253a017e5c05292765bc6bb2f47764ca3d0a6075d220",
+      "after_sha256": "dd5bdd35788bb2ed36df7c2f28fa6bbffa45af8e99d40dd7c84894861a5b1de3",
+      "before_file_count": 36,
+      "after_file_count": 38,
+      "verification": "CKRS manifest-verify ok=true; 38/38 files, no missing/unlisted/hash/bytes/unsafe errors."
+    }
+  ],
+  "lifecycle_documentation_added": [
+    "assurance/README.md",
+    "evidence/LIFECYCLE.md",
+    "deliverables/contracts/legacy/README.md",
+    "research/inputs/README.md",
+    "assurance/source-snapshot-drift.json"
+  ],
+  "out_of_scope_left_untouched": [
+    {
+      "path": "workspace root tmp/ckrs-light-*",
+      "reason": "Scope IDs E12-SUNF-VNMCE-SUNF-HMGF-BLUEPRINT-20261224 belong to the prior v2 session, created before this v3 run; not this session's files."
+    },
+    {
+      "path": "workspace root brief.json; FINAL_REMOTE_READBACK_2026-12-24.json",
+      "reason": "prior-session artifacts; retained."
+    },
+    {
+      "path": "prior run directories",
+      "reason": "read-only lineage for this session; not modified."
+    }
+  ],
+  "candidate_leftovers_deleted": 0,
+  "reason_no_accepted_file_deleted": "No accepted deliverable was disposable; rejected/log intermediate evidence was retained as historical audit trail except empty scratch dirs.",
+  "post_hygiene_validation": {
+    "absolute_project_path_hits_in_repo_files": 0,
+    "secret_scan_ok": true,
+    "external_snapshot_drift_recorded": "assurance/source-snapshot-drift.json",
+    "reviewed_blueprint_hash_unchanged": true,
+    "reviewed_schema_hash_unchanged": true
+  }
+}
