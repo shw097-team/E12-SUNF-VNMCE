@@ -1,6 +1,6 @@
 # E12 & SUNF-VNMCE — SUNF-VNMCE V2.0-HMGF 工程整合藍圖 v3
 
-**公開 repo**：<https://github.com/shw097-team/E12-SUNF-VNMCE-V3>（GitHub repo 名稱不接受 `&` 與空白，故將指定名稱「E12 & SUNF-VNMCE」合法化為 `E12-SUNF-VNMCE-V3`，並與前版 `E12-SUNF-VNMCE` 區隔；owner：`shw097-team`）  
+**公開 repo**：<https://github.com/shw097-team/E12-SUNF-VNMCE>（GitHub repo 名稱不接受 `&` 與空白，故將指定名稱「E12 & SUNF-VNMCE」合法化為 `E12-SUNF-VNMCE`；owner：`shw097-team`。先前誤建的 `E12-SUNF-VNMCE-V3` 已依 Owner 指示刪除；舊 v2 歷史保存於 `v2-archive-20261224` 分支，`main` 承載本 v3 session 交付。）  
 **Goal**：`G-SUNF-HMGF-BLUEPRINT-V3-20261224`｜**Mission**：`sunf-hmgf-blueprint-v3-20261224`｜**Plan**：`P-SUNF-HMGF-BLUEPRINT-V3-R1`  
 **日期**：2026-12-24（Asia/Taipei）  
 **狀態**：研究整合 `COMPLETE（LIMITED）`；架構選型 `RECOMMENDED`；工程方案 `CANDIDATE`；正式產品 `HOLD`；正式發布 `FAIL-CLOSED`；本機收據 `TEST_ENV_ONLY`；`host_authenticity_verified=false`；Owner ACK `MISSING`；formal qualification `false`。
@@ -135,5 +135,6 @@ python -B <ckrs-plugin>/scripts/ckrs.py report-audit --report research/research-
 
 - 不含憑證、private key、`API KEY` 檔案、原始全文礦、資料庫內容、HY workspace 全文或 `.pem`；只含非敏感研究、schema、程式、短引文／locator 與收據。
 - 本地絕對根路徑已以 `@WORKSPACE@`／`@AES_WORKSPACE@`／`@AGENT_WORKSPACE@` 正規化（紀錄於 [`research/path-normalization-ledger.json`](research/path-normalization-ledger.json) 與 [`assurance/fresh-review-normalization-v1.json`](assurance/fresh-review-normalization-v1.json)）；token 的解析只在本機 verifier 發生。
-- GitHub repo 名稱：`shw097-team/E12-SUNF-VNMCE-V3`；指定名稱「E12 & SUNF-VNMCE」因含 `&`／空白而依 GitHub 規則合法化。前版 `E12-SUNF-VNMCE` 保持不覆寫。
+- GitHub repo 名稱：`shw097-team/E12-SUNF-VNMCE`；指定名稱「E12 & SUNF-VNMCE」因含 `&`／空白而依 GitHub 規則合法化。先前誤建的 `E12-SUNF-VNMCE-V3` 已刪除，v2 舊遠端 HEAD `037136cfd468585922d3a44470348b4e28ce5d23` 保存為 `v2-archive-20261224` 分支；relocation 證據見 [`assurance/github/repo-relocation.json`](assurance/github/repo-relocation.json)。
+- `assurance/fresh-review-v1.md`、`assurance/fresh-review-v2.md` 為當時審查的忠實歷史檔案，內文若提及 `E12-SUNF-VNMCE-V3` 係臨時位置；後續 repo 更正不改寫 reviewer 原文，另由 `repo-relocation.json` 記錄。
 
