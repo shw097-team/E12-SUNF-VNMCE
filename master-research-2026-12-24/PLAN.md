@@ -23,7 +23,7 @@
 - T05：`research/research-report.md` 13 維度 + 65 file coverage + strict audit PASS。
 - T06：`deliverables/00–11` + machine-readable contracts。
 - T07：CKRS manifest、harness、fresh reviewer、secret-scan、AES/CKRS 收據。
-- T08：goal completion、commit/tag、public GitHub push、remote readback（**使用者已授權推送原本的 `shw097-team/E12-SUNF-VNMCE`；將以 `master-research-2026-12-24/` 子目錄整合至 main，不覆寫原有內容**）。
+- T08：goal completion、commit/tag、public GitHub push、remote readback（**DONE：已推送至原 `shw097-team/E12-SUNF-VNMCE` main 的 `master-research-2026-12-24/`，不覆寫原有內容；API readback confirmed**）。
 
 ## Stop / Claim Conditions
 

@@ -10,6 +10,6 @@
 | T05 | P0 | DONE | `research/research-report.md`, `research/report-audit.json`, `deliverables/contracts/evidence-ledger.json` |
 | T06 | P0 | DONE | `deliverables/00–11` + `deliverables/contracts/*.json` |
 | T07 | P0 | DONE | `research/delivery-manifest.json`, `assurance/*`, `harness/verify_delivery.py` |
-| T08 | P0 | IN_PROGRESS_APPROVED_PUSH_TO_EXISTING_REPO | final git commit/tag, GitHub remote readback, `control/goal-completion.json` |
+| T08 | P0 | DONE | final git commit/tag, GitHub remote readback, `control/goal-completion.json` |
 
 > 正式 AES state 以 `control/aes-state.db` 為準；本表為人可讀帳本。任何 T07/T08 均須等 final verification 真實通過後才可標 COMPLETE，不得先寫完成。

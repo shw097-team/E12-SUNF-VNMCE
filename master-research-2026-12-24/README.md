@@ -3,7 +3,7 @@
 > **研究狀態**：候選架構整合報告與本地驗證包；**不是**正式產品、Owner 核准、J5 或 production release。  
 > **Claim ceiling**：`TEST_ENV_ONLY` / `LOCAL_RESEARCH_NOT_HOST_ATTESTATION`  
 > **研究日期**：2026-12-24（Asia/Taipei）  
-> **Publication**：`shw097-team/E12-SUNF-VNMCE`（原已存在 public repo；依使用者 2026-12-24 明確授權推送原本的 repo，**不建立新 repo**）。本交付位於該 repo 的 `master-research-2026-12-24/` 子目錄；不覆寫既有 v3 主文、manifest 或分支。完整主題名仍為「E12 & SUNF-VNMCE」。
+> **Publication**：<https://github.com/shw097-team/E12-SUNF-VNMCE>（原已存在 public repo；依使用者 2026-12-24 明確授權推送原本的 repo，**不建立新 repo**）。本交付位於該 repo 的 [`master-research-2026-12-24/`](https://github.com/shw097-team/E12-SUNF-VNMCE/tree/main/master-research-2026-12-24) 子目錄；不覆寫既有 v3 主文、manifest 或分支。完整主題名仍為「E12 & SUNF-VNMCE」。
 
 ## 這是什麼
 
