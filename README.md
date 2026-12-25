@@ -1,4 +1,8 @@
 # E12 & SUNF-VNMCE — SUNF-VNMCE V2.0-HMGF 工程整合藍圖 v3
+
+> **2026-12-25 新增｜全域工程整合審查與修補 SESSION**  
+> 本次交付位於 [`global-integration-audit-2026-12-25/`](global-integration-audit-2026-12-25/README.md)；結案／交接入口：[`CLOSEOUT.md`](global-integration-audit-2026-12-25/CLOSEOUT.md)、[`HANDOFF.md`](global-integration-audit-2026-12-25/HANDOFF.md)。本次以 CANONICAL PLAN v2.0-upgraded 為主契約骨架、SUNF v3＋E12-CRE×E12-KAF 為審查對象，完成 98 raw gap 審查、RCA、additive SUNF v4／E12 v2 修補藍圖、contract v2（18 definitions／18 examples）、167-row tool matrix、JIT/HARNESS/LOOP、fresh review 與 remote readback；全部本地收據維持 `TEST_ENV_ONLY`，正式產品／Owner ACK／production release 仍 `HOLD／FAIL-CLOSED`。Root `MANIFEST.json` 已 additively 收錄本 SESSION，既有 v3、master-research、e12-cre-kaf-blueprint 內容保留。
+
 > **2026-12-25 新增｜E12-CRE × E12-KAF 工程整合藍圖 SESSION**  
 > 本次交付位於 [`e12-cre-kaf-blueprint-2026-12-25/`](e12-cre-kaf-blueprint-2026-12-25/README.md)；結案／交接入口：[`CLOSEOUT.md`](e12-cre-kaf-blueprint-2026-12-25/CLOSEOUT.md)、[`HANDOFF.md`](e12-cre-kaf-blueprint-2026-12-25/HANDOFF.md)。本次以 CANONICAL PLAN 為主契約骨架、SUNF-VNMCE V2.0-HMGF v3 為上位契約章節，交付 E12-CRE × E12-KAF 工程整合藍圖、HY-LTK_Workspace 唯讀吸收規劃、strict schema/examples、86 tests、CKRS JIT 與 fresh review；全部本地收據維持 `TEST_ENV_ONLY`，正式產品／Owner ACK／production release 仍 `HOLD／FAIL-CLOSED`。Root [`MANIFEST.json`](MANIFEST.json) 已 additively 收錄本次子目錄，原 v3 與 `master-research-2026-12-24/` 內容保留。
 

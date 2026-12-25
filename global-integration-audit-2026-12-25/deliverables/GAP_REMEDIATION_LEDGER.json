@@ -1,0 +1,2168 @@
+{
+  "schema_version": 1,
+  "kind": "GLOBAL_GAP_REMEDIATION_LEDGER",
+  "claim_scope": "TEST_ENV_ONLY",
+  "host_authenticity_verified": false,
+  "formal_qualification": false,
+  "production_release": false,
+  "raw_gap_total": 98,
+  "stream_counts": {
+    "canonical_contract": 9,
+    "sunf_intent": 17,
+    "e12_intent": 23,
+    "lower_lineage": 12,
+    "toolchain": 8,
+    "redteam_gap": 29
+  },
+  "counts_by_severity": {
+    "BLOCKER": 15,
+    "HIGH": 44,
+    "MAJOR": 19,
+    "MEDIUM": 16,
+    "MINOR": 4
+  },
+  "counts_by_disposition": {
+    "CLOSED_IN_REMEDIATED_DOCUMENT_SCHEMA_OR_HARNESS_SCOPE": 68,
+    "PARTIALLY_CLOSED_DOCUMENT_SCHEMA_HARNESS_RESIDUAL_OWNER_RUNTIME_HOLD": 30
+  },
+  "closed_scope_note": "All 98 raw gap entries have a remediation action and a machine/human artifact reference. 'CLOSED' means closed within this document/schema/local-harness scope; all runtime/Owner/legal/external-tool residuals remain HOLD in residual_hold and product_runtime_status.",
+  "remediation_actions": [
+    {
+      "id": "ASC-SUNF-E12-001",
+      "title": "Authority Supersession & Legacy Alias Clause",
+      "artifact": "deliverables/remediation/AUTHORITY_SUPERSESSION_CLAUSE.json"
+    },
+    {
+      "id": "A0–A22",
+      "title": "SUNF v4 normative remediation annex (23 sections)",
+      "artifact": "deliverables/remediation/SUNF_v4_REMEDIATION_ANNEX.md"
+    },
+    {
+      "id": "R-E12-01–R-E12-25",
+      "title": "E12 v2 normative remediation annex (25 sections)",
+      "artifact": "deliverables/remediation/E12_v2_REMEDIATION_ANNEX.md"
+    },
+    {
+      "id": "contract-v2",
+      "title": "18-definition / 18-example strict contract v2",
+      "artifact": "deliverables/contracts/e12-cre-kaf-integration-contract-v2.schema.json"
+    },
+    {
+      "id": "SUNF-16-CONTRACT-TRACEABILITY",
+      "title": "16 contracts owner/carrier/schema/gate/test/status mapping",
+      "artifact": "deliverables/remediation/sunf-16-contract-traceability.json"
+    },
+    {
+      "id": "SUNF-24-INVARIANT-TRACEABILITY",
+      "title": "24 invariants owner/gate/test/status mapping",
+      "artifact": "deliverables/remediation/sunf-24-invariant-traceability.json"
+    },
+    {
+      "id": "tool-matrix",
+      "title": "167-row named tool/tech/workflow/open-source coverage+counter-downgrade matrix",
+      "artifact": "deliverables/remediation/tool-technology-coverage-matrix.json"
+    },
+    {
+      "id": "global-audit-gate",
+      "title": "strict schema+semantic+stateful gate tests",
+      "artifact": "harness/global_audit_gate.py"
+    },
+    {
+      "id": "global-audit-verify",
+      "title": "recomputable deliverable/evidence verifier",
+      "artifact": "harness/global_audit_verify.py"
+    },
+    {
+      "id": "numeric-ledger",
+      "title": "single-source recomputed numeric ledger",
+      "artifact": "research/numeric-ledger.json"
+    }
+  ],
+  "gaps": [
+    {
+      "gap_id": "CC-01",
+      "source_stream": "canonical_contract",
+      "title": "Runtime 作用准入、effect ledger、驗收與 Qualification 的權威歸屬跨文件分裂",
+      "severity": "BLOCKER",
+      "category": "drift",
+      "source_locator": null,
+      "short_quote": "SUNF-VNMCE、ONE ECP／Native PEP、TQAEP 是唯一 Runtime、作用、讀回、獨立驗收、LKG 與 Owner 升格權威。",
+      "target_locator": [
+        "CANONICAL §00.1、§03.1-03.3",
+        "SUNF v3 §0.1、§4.1-4.6、§6.1、§7.1、§9.3、Appendix B",
+        "E12 藍圖 §0.1、§1.5、§4.1-4.3、§5.2、§8/§9 gate、Appendix B"
+      ],
+      "why": "同一功能同時被指派給 SUNF 域與 AES 核心：CANONICAL 第 22/315 行把 Runtime 准入與獨立驗收留給 SUNF/ONE ECP/Native PEP/TQAEP，SUNF v3 第 24/296 行把同一範圍吸納為 AES 的 RUNTIME_EFFECT scope，E12 藍圖第 278/284 行又把 Runtime state、Qualification 與「SUNF admission」留給 SUNF，Appendix B 卻把 ONE ECP/TQAEP 映射到 AES-EAG/AES-IAG。這會造成誰可寫 admission、effect ledger、terminal/QualificationReceipt 的多寫者歧義；直接違反單一 writer 與唯一權威的核心紅線。",
+      "recommended_repair": "在三份文件加入同一張跨文件「權威承接／legacy alias」規範表，逐功能指定唯一 writer/receipt/拒絕碼，並加入一項帶版本的 supersession clause。條款不可由 v3 自我宣告已取代上位來源：應明列 SUNF 討論第 14669 行仍是上位，v3 的 AES-EAG/AES-IAG 承接屬 CANDIDATE，須 Owner ADR 才生效；未核准前一律 HOLD，且不得同時接受 SUNF admission 與 AES RUNTIME_EFFECT admission 為有效終態。E12 第 278/284/421 行及附錄 B 必須同步改正或標未決。",
+      "regression_oracle": "機器解析三份權威矩陣/事件表：每個功能（execution admission、effect ledger writer、Runtime acceptance/Qualification、LKG rollback）恰有一個 authoritative owner；legacy alias 不得出現在 owner 欄；若同時出現 `SUNF admission` 與 `AES verify-grant` 作為同一 scope 的終審，輸出 `DUPLICATE_AUTHORITY`。人工 golden case：未簽 Owner ADR 的 v3 只能回報 CANDIDATE/HOLD。",
+      "residual_hold": "HOLD：需 Owner 對「AES 是否承接 SUNF 討論明列之 L5/L6 Runtime 權威」作正式裁決；不得以本 lane 報告代替核准。",
+      "remediation_refs": [
+        "ASC-SUNF-E12-001",
+        "A0",
+        "R-E12-01",
+        "CROSS_DOCUMENT_CONSISTENCY_MATRIX"
+      ],
+      "disposition": "PARTIALLY_CLOSED_DOCUMENT_SCHEMA_HARNESS_RESIDUAL_OWNER_RUNTIME_HOLD",
+      "product_runtime_status": "HOLD / FAIL_CLOSED",
+      "claim_scope": "TEST_ENV_ONLY"
+    },
+    {
+      "gap_id": "CC-02",
+      "source_stream": "canonical_contract",
+      "title": "以本地 AES 實作反向推導上位權威，且「完整功能原意」與部分實作邊界矛盾",
+      "severity": "BLOCKER",
+      "category": "source_reverse",
+      "source_locator": null,
+      "short_quote": "已把舊 `ECP／Native PEP` 與 `TQAEP` 的**功能原意**吸收到同一套可執行控制與保證核心",
+      "target_locator": [
+        "SUNF v3 §4.1、§4.5、§7.1、§14.2 CR-BP-03b/13",
+        "CANONICAL §03.2 權威矩陣",
+        "E12 藍圖 §5.1-5.2"
+      ],
+      "why": "上位裁決順位把 SUNF 討論置於最高；討論明定 AES 與 SUNF 不互相取代。SUNF v3 卻以本地 AES code/receipt 證明「完整功能原意」已被吸收，並把實作能力轉成規範權威，這是來源方向反轉。更嚴重的是同一文件 CR-BP-03b 已承認 `RUNTIME_EFFECT` adapter、Native Host enforcement、readback-bound fields 尚未實作、RoundGuard 僅部分實作，這與「完整」直接衝突，會讓讀者誤以為 ECP/TQAEP 的 Runtime 功能已全部等價落地。",
+      "recommended_repair": "把 §4.1/§7.1 的「完整功能原意」降為「局部工程功能覆蓋（LOCAL_PARTIAL）」，不得作權威承接依據；新增逐功能等價表，至少分 ENGINEERING_BUILD 與 RUNTIME_EFFECT、IMPLEMENTED_LOCAL / PARTIAL / NOT_IMPLEMENTED / NOT_RUN，每列附獨立收據。任何 authority replacement 只能由更高位階文件明示改版或 Owner ADR 核定，不得由實作反推；CR-BP-03b/07/11/13 保持 OPEN。",
+      "regression_oracle": "文字與 schema gate：出現 `完整功能原意`/`complete functional equivalence` 時，16 項 ECP/TQAEP 原意對應列必須全部有 IMPLEMENTED+independent receipt+Runtime readback，且授權依據為上位文件或 Owner ADR；否則 FAIL_CLOSED。若 CR-BP-03b 仍為 OPEN，自動拒收「已完整承接」宣稱。",
+      "residual_hold": "HOLD：需 Owner ADR／獨立功能等價審查與 RUNTIME_EFFECT 實機證據；本輪不得升格。",
+      "remediation_refs": [
+        "ASC-SUNF-E12-001",
+        "A0",
+        "A21"
+      ],
+      "disposition": "PARTIALLY_CLOSED_DOCUMENT_SCHEMA_HARNESS_RESIDUAL_OWNER_RUNTIME_HOLD",
+      "product_runtime_status": "HOLD / FAIL_CLOSED",
+      "claim_scope": "TEST_ENV_ONLY"
+    },
+    {
+      "gap_id": "CC-03",
+      "source_stream": "canonical_contract",
+      "title": "E12 §05 對 16 共同契約只有一行清單，沒有逐項機檢承接映射",
+      "severity": "MAJOR",
+      "category": "requirements_coverage",
+      "source_locator": null,
+      "short_quote": "本章是 `AES_CKRS_LOOP_SUNF_HMGF_BLUEPRINT_V3_2026-12-24/deliverables/SUNF-VNMCE_V2.0-HMGF_工程整合藍圖.md` 的上位摘要與工程化約束",
+      "target_locator": [
+        "E12 藍圖 §5.3（16 共同契約清單）",
+        "E12 藍圖 §9.2 AC、§11.2 H02、§11.3 CR-KAF-06",
+        "SUNF v3 §9.1、§14.2 CR-BP-09"
+      ],
+      "why": "16 個名稱雖具名，但 E12 §05 自稱「直接承接」卻沒有逐契約的欄位、主寫者、版本、生命週期、事件、不變量、schema definition id、正負測試與 CR 映射；v3 的 13 definitions 與 E12 的 13 definitions 也不等於 16。名稱層覆蓋不能證明可機檢承接，且 CR-KAF-06/H02 仍 OPEN，讀者可能把 flat list 誤認為已完成契約整合。",
+      "recommended_repair": "在 E12 §05.3 與 SUNF v3 §9.1 前後加入同一 16 列契約矩陣：`contract_name | original_locator | v3_responsibility | canonical_writer | schema_uri_or_HOLD | events | invariant_ids | positive/negative_oracle | CR`。所有列須逐項對齊討論第 14429-14446 行；未有 schema/test 者明示 HOLD，不得以 summary 代替。",
+      "regression_oracle": "DAG/表格檢查：16 個契約名稱各恰一次、零缺漏/拼字漂移；每列至少指向 schema definition 或 OPEN CR，且若有 schema 則有正負例；13 definitions 與 16 contracts 的差集必須被明確列出（不得靜默省略）。",
+      "residual_hold": "HOLD：正式 schema/event version 凍結仍待 Owner；本輪只補文件映射，不宣稱已部署。",
+      "remediation_refs": [
+        "SUNF-16-CONTRACT-TRACEABILITY",
+        "R-E12-24"
+      ],
+      "disposition": "CLOSED_IN_REMEDIATED_DOCUMENT_SCHEMA_OR_HARNESS_SCOPE",
+      "product_runtime_status": "HOLD / FAIL_CLOSED",
+      "claim_scope": "TEST_ENV_ONLY"
+    },
+    {
+      "gap_id": "CC-04",
+      "source_stream": "canonical_contract",
+      "title": "24 不變量在 E12 僅摘要、在 SUNF v3 只有 15 項明列落地映射，缺完整機檢 oracle",
+      "severity": "MAJOR",
+      "category": "requirements_coverage",
+      "source_locator": null,
+      "short_quote": "### 9.2 SUNF 二十四核心不變量（`SUNF...:14523-14550`）",
+      "target_locator": [
+        "E12 藍圖 §5.1、§5.4、§9.2、§11.1 B17/G-CONTRACT-01",
+        "SUNF v3 §9.2（落地映射段）"
+      ],
+      "why": "E12 把 24 不變量壓成一段摘要；SUNF v3 的落地映射只明列 INV-04/06/07/08、13/15、16/17/18、19/20、21/22/23、24（共 15 個），未為 INV-01/02/03/05/09/10/11/12/14 指明 schema、writer、gate 或負例。硬 AND 的承諾因而不可機檢，也難以在整合時阻止回歸。",
+      "recommended_repair": "把 §5.4 改為 24 列 machine-readable invariant registry：`inv_id | exact_text | source_locator | enforcement_owner | schema_fields | positive_oracle | negative_fixture | fail_closed_code | CR_if_unimplemented`；每一 ID 至少有一個可執行測試或 HOLD，不得只列摘要。SUNF v3 §9.2 同步補齊 9 項缺漏並交叉引用相同 oracle id。",
+      "regression_oracle": "集合驗證：24 個 INV ID 各恰出現一次，且每列有 owner+oracle/negative fixture 或 OPEN CR；若任一 ID 未映射且無 HOLD，即 FAIL。執行負例時任何硬 gate 被分數、truthy 整數或平均抵銷都須回 `FAIL_CLOSED`。",
+      "residual_hold": "HOLD：未實作之 invariant-gate 須逐項登錄 CR；本輪不得宣稱 24 項已機檢通過。",
+      "remediation_refs": [
+        "SUNF-24-INVARIANT-TRACEABILITY",
+        "R-E12-24"
+      ],
+      "disposition": "CLOSED_IN_REMEDIATED_DOCUMENT_SCHEMA_OR_HARNESS_SCOPE",
+      "product_runtime_status": "HOLD / FAIL_CLOSED",
+      "claim_scope": "TEST_ENV_ONLY"
+    },
+    {
+      "gap_id": "CC-05",
+      "source_stream": "canonical_contract",
+      "title": "v3 Release gate universe 未保留原始六合取式逐一映射，尤其 RegressionPassed／ContractConformant 缺明列 gate",
+      "severity": "MAJOR",
+      "category": "integration_upgrade_regression",
+      "source_locator": null,
+      "short_quote": "RegressionPassed",
+      "target_locator": [
+        "SUNF v3 §7.5、§9.2 INV-23、§13.2 T20、Appendix A #9",
+        "E12 藍圖 §5.5、§9.2 G1-G3、Appendix A"
+      ],
+      "why": "原典要求 Release 是六個硬合取式；v3 schema gate universe 換成六個 AES/PA gate，但沒有列出六對六映射，也沒有獨立 `RegressionPassed` 或 `ContractConformant` gate id。雖然 Appendix A 重抄原始公式且 T20 提到回歸，實際 ReleaseDecision 必要 gate 清單未包含它，可能讓新能力造成回歸時仍以其他五/六 gate 取得 release 候選。",
+      "recommended_repair": "在 §7.5 新增原六條件對 v3 gate 的 6×6 crosswalk；若 `RegressionPassed` 未被 FSAR/PA exact-set 明確定義涵蓋，必須加入獨立 boolean gate（例如 `SUNF-REGRESSION-PASSED`）及 `SUNF-CONTRACT-CONFORMANT`；同步更新 schema enum、examples、negative tests、ReleaseDecision gate universe 與 E12 §5.5。",
+      "regression_oracle": "ReleaseDecision validator：六個原始 conjunct 任一無映射、或回歸 gate 缺失/false/非布林 true、或有 skipped cases，必 `FAIL_CLOSED`；帶新能力回歸的 T20 fixture 不得產生合法 ReleaseDecision。",
+      "residual_hold": "HOLD：gate universe 變更屬契約版本變更，需 Owner／獨立審查；不得只改文字。",
+      "remediation_refs": [
+        "A18",
+        "RELEASE-GATE-CROSSWALK"
+      ],
+      "disposition": "CLOSED_IN_REMEDIATED_DOCUMENT_SCHEMA_OR_HARNESS_SCOPE",
+      "product_runtime_status": "HOLD / FAIL_CLOSED",
+      "claim_scope": "TEST_ENV_ONLY"
+    },
+    {
+      "gap_id": "CC-06",
+      "source_stream": "canonical_contract",
+      "title": "clean-room legacy 詞位置規則自相矛盾：要求只在 Appendix B，正文卻大量使用，無可執行豁免語法",
+      "severity": "MAJOR",
+      "category": "anti_downgrade",
+      "source_locator": null,
+      "short_quote": "Primary ontology 只用 GEN2 新詞；Agent／Harness／Loop 只在 Appendix B／adapter／history；功能保留但本體名稱不得再中心化。",
+      "target_locator": [
+        "SUNF v3 §0.2 ADR-BP-12、§4.1、§7.1、§12.4、AAT-01/02、Appendix B",
+        "E12 藍圖 §5.1、Appendix B"
+      ],
+      "why": "規則寫「只在 Appendix B／adapter／history」且 AAT-02 以字面位置驗收，但 SUNF v3 正文（例如第 232/238/483 行）本身必須談舊名；既沒有 canonical 豁免標記，也沒有機器可辨識的 alias block。結果不是規則誤殺自己的文件，就是讓後續作者以「解釋用」任意使用 legacy 詞，削弱 anti-anchoring 與防降級 gate。",
+      "recommended_repair": "保留 clean-room 目標，但把規則改成可執行語法：primary ontology/schema/heading/authority 欄不得用 legacy 詞；只在帶 `<!-- legacy-alias: ... -->` 或 `legacy_alias` schema field 的受控區塊、Appendix B、adapter 與歷史證據可引用。同步更新 AAT-02/06/07 的判準，對全文重新掃描並列入 fresh review。若不欲例外，就必須把正文舊名全部移入附錄，不能維持現狀。",
+      "regression_oracle": "靜態 parser 將文件分段，所有 legacy tokens 必須位於受控 alias block/Appendix B/adapter/history，且每個 token 有 canonical target；primary heading/schema/gate/authority 欄命中即 `LEGACY_PRIMARY_ONTOLOGY_REJECTED`。修正後 v3/E12 應能自洽通過而非豁免整段正文。",
+      "residual_hold": "HOLD：新豁免語法與 AAT 重跑需獨立 review；AAT-07/08 仍 NOT_RUN。",
+      "remediation_refs": [
+        "A20"
+      ],
+      "disposition": "CLOSED_IN_REMEDIATED_DOCUMENT_SCHEMA_OR_HARNESS_SCOPE",
+      "product_runtime_status": "HOLD / FAIL_CLOSED",
+      "claim_scope": "TEST_ENV_ONLY"
+    },
+    {
+      "gap_id": "CC-07",
+      "source_stream": "canonical_contract",
+      "title": "共同事件契約未在 E12 §05 承接；v3 改寫多個事件權威卻無 legacy 對照與裁決依據",
+      "severity": "MAJOR",
+      "category": "source_reverse",
+      "source_locator": null,
+      "short_quote": "| `LeaseGranted` | 原生授權 Owner |",
+      "target_locator": [
+        "SUNF v3 §9.3 共同事件契約",
+        "E12 藍圖 §5（整章，尤其 §5.2-5.5）",
+        "CANONICAL §03.8 與 §03.6 HandoffEnvelope"
+      ],
+      "why": "原典的 12 個事件各自有明確權威（LeaseGranted=原生授權 Owner、TaskAccepted=TQAEP 等）；v3 將它們改為 AES-EAG/AES-IAG 或混合 RPEP/RoundGuard，沒有在同一表列出原權威→新權威、改寫依據與受影響 receipt。E12 §05 由 16 契約直接跳到 24 不變量再到 Release，完全沒有事件契約。事件來源（event sourcing）與 writer 若不一致，可能產生雙寫或錯簽。",
+      "recommended_repair": "三份文件共用一張 12 事件表：`event | original_authority_locator | v3_authority | legacy_alias | sole_writer | payload_min | invariant_refs | audit_oracle | ADR_status`。所有 LV→v3 owner 變更須標 `CANDIDATE_OWNER_HOLD`，不得靜默改寫；E12 §05 新增共同事件子節。",
+      "regression_oracle": "檢查 12 個事件名稱齊全且每個事件恰有一位 primary writer；同一事件不得同時由 SUNF 與 AES 簽發；owner 變更必須有對應 Owner ADR，否則 schema/validator 判 `DUPLICATE_AUTHORITY`。",
+      "residual_hold": "HOLD：事件權威變更需納入同一個 Owner 權威裁決；event schema 凍結仍 OPEN。",
+      "remediation_refs": [
+        "SUNF-12-EVENT-TRACEABILITY",
+        "R-E12-24"
+      ],
+      "disposition": "CLOSED_IN_REMEDIATED_DOCUMENT_SCHEMA_OR_HARNESS_SCOPE",
+      "product_runtime_status": "HOLD / FAIL_CLOSED",
+      "claim_scope": "TEST_ENV_ONLY"
+    },
+    {
+      "gap_id": "CC-08",
+      "source_stream": "canonical_contract",
+      "title": "KAF record identity 欄位在 CANONICAL/SUNF 與 E12 之間漂移：stable_id/kind vs record_id/asset_type",
+      "severity": "MAJOR",
+      "category": "integration_upgrade_regression",
+      "source_locator": null,
+      "short_quote": "`stable_id / profile / revision / parent_digest / kind / claim_scope / sources[] / typed_dependencies[] / status / access_scope / rights_ref / valid_from / valid_to / observation_time / reviewer_receipt_refs / revoke_ref`",
+      "target_locator": [
+        "CANONICAL §03.4 Record envelope",
+        "SUNF v3 §9.4 統一 Record Envelope",
+        "E12 藍圖 §6.3 KafRecordEnvelope、§6.8 候選身份、§8.1 KAF-W02/W06"
+      ],
+      "why": "CANONICAL 與 SUNF v3 的統一 envelope 都以 `stable_id`、`kind` 為鍵，但 E12 的 KafRecordEnvelope 用 `record_id`、`asset_type`，而第 429 行 asset_key 又用 `stable_id`、`kind`、`record_digest`。這使 KAF→SUNF handoff、typed edges、stale 反向追蹤與 canonical digest 對接可能無法可靠 join，或導入錯誤欄位映射。",
+      "recommended_repair": "在 E12 §6.3 選定並凍結單一 canonical key：建議直接對齊 CANONICAL/SUNF 的 `stable_id`、`kind`，或以 schema 明定 `record_id` 為 `stable_id` 的別名並在輸出/HandoffEnvelope 正規化；`asset_type` 對 `kind`、`record_digest` 對 `content_digest` 也須有 typed alias table。更新 schema/examples/negative tests 與所有下游查詢。",
+      "regression_oracle": "Schema 驗證：Record 同時具備 canonical 鍵（或明示 alias mapping）且類型一致；id 不得缺漏；同一 digest/revision join 測試跨三份文件 golden record 必須成功，否則 FAIL。",
+      "residual_hold": "HOLD：schema 欄位遷移屬候選契約變更，需版本化 migration 與 Owner 核准。",
+      "remediation_refs": [
+        "R-E12-05",
+        "SUNF-16-CONTRACT-TRACEABILITY"
+      ],
+      "disposition": "CLOSED_IN_REMEDIATED_DOCUMENT_SCHEMA_OR_HARNESS_SCOPE",
+      "product_runtime_status": "HOLD / FAIL_CLOSED",
+      "claim_scope": "TEST_ENV_ONLY"
+    },
+    {
+      "gap_id": "CC-09",
+      "source_stream": "canonical_contract",
+      "title": "E12 所列「五個上位工程契約」與 SUNF v3 的五契約集合並不一致（以 Qualification/Release 取代責任邊界）",
+      "severity": "MINOR",
+      "category": "requirements_coverage",
+      "source_locator": null,
+      "short_quote": "責任邊界、AES 功能承接與唯一權威矩陣",
+      "target_locator": [
+        "SUNF v3 §0.1、§4、§5、§6、§7、§8",
+        "E12 藍圖 §5.2"
+      ],
+      "why": "SUNF v3 的五章是責任邊界、Handoff、Effect、Admission/Assurance、LKG；E12 §5.2 的五列卻換成 Handoff、Effect、Admission/Assurance、Qualification/Release、LKG，責任邊界只在 §04 另行出現。名稱/數量看似承接但集合不是一對一，機檢 crosswalk 與人工導覽都可能出現一個看似未承接的契約。",
+      "recommended_repair": "把 E12 §5.2 改為與 v3 同五列，另在 §5.2 後加一列 `Qualification/Release` 作為 v3 §7.4-7.5 的子契約或子視圖；或加入明確的 5+1 crosswalk，避免把子視圖當第六主契約。",
+      "regression_oracle": "契約目錄數與名稱比對：E12 五列必須逐一等於 v3 §0.1 的五契約；子契約須有 parent_contract。若集合差異且無 crosswalk，回報 `CONTRACT_SET_MISMATCH`。",
+      "residual_hold": "NONE（文件對齊即可）；正式核准仍屬整體 Owner HOLD。",
+      "remediation_refs": [
+        "CROSS_DOCUMENT_CONSISTENCY_MATRIX"
+      ],
+      "disposition": "CLOSED_IN_REMEDIATED_DOCUMENT_SCHEMA_OR_HARNESS_SCOPE",
+      "product_runtime_status": "HOLD / FAIL_CLOSED",
+      "claim_scope": "TEST_ENV_ONLY"
+    },
+    {
+      "gap_id": "SI-01",
+      "source_stream": "sunf_intent",
+      "title": "SUNF 討論把 L5/L6 明列給 ONE ECP／Native PEP／TQAEP，v3 卻以 AES-EAG／AES-IAG 承接且無最高位階明示授權",
+      "severity": "BLOCKER",
+      "category": "original_intent_fidelity",
+      "source_locator": null,
+      "short_quote": "RPEP・Native Habitat・ONE ECP・Native PEP",
+      "target_locator": [
+        "SUNF v3 §0.1、§1.4 C-09、§2.2 L5/L6、§4.1、§4.4-4.5、§7.1、§9.3、§12.4、Appendix B"
+      ],
+      "why": "最高位階的 SUNF 討論把 Runtime 作用准入與獨立驗收明列在 L5/L6 的 ONE ECP/Native PEP 與 ONE TQAEP，並把 AES 限定為施工控制；v3 以本地 AES 功能證據把它們改成 AES-EAG/AES-IAG，實質替換了原架構權威。這不是名稱清理，而是原始意圖/責任邊界改版；沒有 Owner 核准或上位條款，讀者無法判斷應遵循哪一版。",
+      "recommended_repair": "在 v3 首頁與 §4.1 加入具名、帶版本的「上位承接／legacy alias」條款：明列 D:13515/13519/14669/15101 為上位，v3 的 AES-EAG/AES-IAG 為 CANDIDATE OVERRIDE，成因為本地 AES 功能證據但尚未取代上位。條款必須指定唯一 writer、scope_class、從何時生效、Owner ADR 批准條件、未批准時的預設（回 D 之 L5/L6 或 HOLD）。不得用 v3 自己證明取代正當性。",
+      "regression_oracle": "authority graph 檢查：若 Owner ADR 未簽，任何將 L5/L6 正式列為 AES 終審的文件版本判 `UNRATIFIED_AUTHORITY_OVERRIDE`；已簽版本必須引用 ADR id、受影響行號、legacy alias、唯一 writer 與 rollback target。",
+      "residual_hold": "HOLD：需要 Owner 對「是否改寫 D 第 13515/13519/14669 行的責任邊界」作明確新授權。",
+      "remediation_refs": [
+        "ASC-SUNF-E12-001",
+        "A0",
+        "R-E12-01"
+      ],
+      "disposition": "PARTIALLY_CLOSED_DOCUMENT_SCHEMA_HARNESS_RESIDUAL_OWNER_RUNTIME_HOLD",
+      "product_runtime_status": "HOLD / FAIL_CLOSED",
+      "claim_scope": "TEST_ENV_ONLY"
+    },
+    {
+      "gap_id": "SI-02",
+      "source_stream": "sunf_intent",
+      "title": "SUNDF 七類狀態分型（Canonical/Local/Candidate/Predicted/Observed/Reconciled/Historical）遭壓成單一 canonical state 標籤",
+      "severity": "MAJOR",
+      "category": "destructive_omission",
+      "source_locator": null,
+      "short_quote": "SUNDF 應區分七類狀態：Canonical、Local、Candidate、Predicted、Observed、Reconciled、Historical。",
+      "target_locator": [
+        "SUNF v3 §2.2 L1、§2.6 L1、§6.1-6.4 Effect/Readback、§9.1 16 契約、§9.4 Record Envelope"
+      ],
+      "why": "原意把正式事實、局部/候選/預測/觀測/已對帳/歷史明確分型，避免把預測或 AI 摘要當 canonical fact。v3 只留下「SUNDF 是唯一正式狀態來源」與通用 status，沒有七類分類與提交規則；EffectReceipt、PER 與研究 claim 可能共享誤導性 canonical 標籤，使 INV-02/13 難以落實。",
+      "recommended_repair": "在 §9.4 或新子節加入 SUNDF 七狀態 registry：每一狀態的定義、允許轉移（尤其只有已對帳結果可進入正式提交）、事件/writer、readback/evidence 要求與負例；將 `Predicted`、`Observed`、`Reconciled` 與 `Canonical` 分欄而非同值。",
+      "regression_oracle": "schema 驗證每筆 SUNDF 狀態限七值且具來源；候選/預測/觀測不得直接標 Canonical；無 reconcile evidence 的 Observed→Canonical 轉移必 `CONTRACT_VIOLATION`。",
+      "residual_hold": "HOLD：七狀態的 exact schema 與 transition matrix 尚待 Owner/獨立審查凍結。",
+      "remediation_refs": [
+        "A1"
+      ],
+      "disposition": "CLOSED_IN_REMEDIATED_DOCUMENT_SCHEMA_OR_HARNESS_SCOPE",
+      "product_runtime_status": "HOLD / FAIL_CLOSED",
+      "claim_scope": "TEST_ENV_ONLY"
+    },
+    {
+      "gap_id": "SI-03",
+      "source_stream": "sunf_intent",
+      "title": "SUNMF 七種認知路徑與「模型切換不改 Cell 身分、不自動移交授權」規則被省略",
+      "severity": "MAJOR",
+      "category": "destructive_omission",
+      "source_locator": null,
+      "short_quote": "本地模型或符號函數",
+      "target_locator": [
+        "SUNF v3 §2.2 L1、§2.6 L1、§4.4、§9.2 INV-01/04、§9.3 CapabilityQualified"
+      ],
+      "why": "原意把認知路徑分為 LOCAL/EXTERNAL/PEER/COMPOSE/INTERNALIZE/DEFER/REJECT，並要求模型 rebinding 不改變身分也不繼承舊授權。v3 只保留 SUNMF 名稱，沒有路徑分類與 rebinding gate；後續實作可能不慎把舊 grant/資格綁到新模型。",
+      "recommended_repair": "新增 SUNMF 七路徑表、各自契約與 COST/eligibility 欄位；加入 model rebinding 規則：cell_id 不變、capability 綁定新 revision、授權須重新判定且不得沿用舊 receipt；INTERNALIZE 僅產生候選，DEFER/REJECT 保留理由與反例。",
+      "regression_oracle": "負例：同一 Cell 換模型後重用舊 grant → `DENY`；新模型未 qualification → `HOLD`；七路徑任一非法字串拒收；INTERNALIZE 直接 ACTIVE → `QUARANTINE`。",
+      "residual_hold": "HOLD：SUNMF adapter/路徑 schema 與授權重綁實機介面尚未實作。",
+      "remediation_refs": [
+        "A2"
+      ],
+      "disposition": "CLOSED_IN_REMEDIATED_DOCUMENT_SCHEMA_OR_HARNESS_SCOPE",
+      "product_runtime_status": "HOLD / FAIL_CLOSED",
+      "claim_scope": "TEST_ENV_ONLY"
+    },
+    {
+      "gap_id": "SI-04",
+      "source_stream": "sunf_intent",
+      "title": "QRAE 六條件 eligibility 公式及 Eligible≠Authorized≠Accepted 的三段分離被遺漏",
+      "severity": "MAJOR",
+      "category": "destructive_omission",
+      "source_locator": null,
+      "short_quote": "能力資格、正式授權及任務結果是三個不同判定。",
+      "target_locator": [
+        "SUNF v3 §2.2 L1/L2、§4.4、§7.3 四軸、§9.2 INV-05、§9.3 CapabilityQualified"
+      ],
+      "why": "原典用 QRAE 的 Need∧Compatible∧Qualified∧Trusted∧PolicyAllows∧ResourceFeasible 先把 eligibility 與 Authorized、Accepted 分開，並明令不得另建資格/授權控制器。v3 在第 678 行僅保留 event 性質，沒有六條件與一對一映射，可能把「eligibility」錯當成作用權或另造資格服務。",
+      "recommended_repair": "加入 QRAE 六合取式與三個 implication 禁則（Eligible ⇏ Authorized ⇏ Accepted），明列每一項資料來源及映射：Capability Discovery→12-EDD/KAF、Model Binding→SUNMF、Policy/Authorize→AES-EAG、Qualification→AES-IAG/Owner。QRAE 只作 derived view，不得成為新控制器。",
+      "regression_oracle": "四個 golden cases：Eligible=true 但 Authorized=false、Authorized=true 但 Accepted=false、缺 PolicyAllows、缺 ResourceFeasible；均不得產生 effect 或 Qualification。若系統新增 `QRAE` 寫入者或 grant API，判 `DUPLICATE_AUTHORITY`。",
+      "residual_hold": "HOLD：QRAE 映射與 AES-EAG/AES-IAG 的 authority 裁決（SI-01）綁定，需先解。",
+      "remediation_refs": [
+        "A3"
+      ],
+      "disposition": "PARTIALLY_CLOSED_DOCUMENT_SCHEMA_HARNESS_RESIDUAL_OWNER_RUNTIME_HOLD",
+      "product_runtime_status": "HOLD / FAIL_CLOSED",
+      "claim_scope": "TEST_ENV_ONLY"
+    },
+    {
+      "gap_id": "SI-05",
+      "source_stream": "sunf_intent",
+      "title": "HFP／TY-UFP 的生成責任、太乙 14 項概念映射與十三項候選函數只剩名稱/WP 標籤",
+      "severity": "MAJOR",
+      "category": "destructive_omission",
+      "source_locator": null,
+      "short_quote": "既有 E10 藍圖已明確將太乙定位為 HFP（Holon Formation Profile），而非新增 Agent OS",
+      "target_locator": [
+        "SUNF v3 §2.2 L3、§2.4、§2.5 生命週期、§2.6、§10.1、§12.6 WP03"
+      ],
+      "why": "原意用 HFP 定義何謂合格自治單元、TY-UFP 形成候選配置，並以此支撐「一體生成，萬相具現」。v3 只有名稱與 WP，沒有責任分界、輸入參數、候選選擇式或候選映射，也沒有把 13 章/14 映射作為研究候選保留；MHC 生命週期從 LATENT 開始，等於跳過它如何生成與何時合格的定義。",
+      "recommended_repair": "在 §2.6 後新增 HFP×TY-UFP 子節：列太乙概念對工程欄位（至少元神/識神/守中/回光/火候/金華）、13 章候選函數清單、`c* = Select(Ω_t, T_t, X_t, Γ_t, B_t)` 的輸入欄，以及 HFP 合格條件；全部標 CANDIDATE，原典版本/權利待定，且不得新增 Agent OS 或第 13 經。",
+      "regression_oracle": "陰性案例：缺 T/X/Γ/B 任一即不得產生 c*；未通過 HFP 條件不得進 SPAWN/ACTIVE；把 HFP 當新 OS/Runtime 判 REJECT。正面案例需以同一組輸入得到可重算候選與理由。",
+      "residual_hold": "HOLD：太乙原典版本/章序/權利與 13 章映射尚待獨立來源核對。",
+      "remediation_refs": [
+        "A4"
+      ],
+      "disposition": "PARTIALLY_CLOSED_DOCUMENT_SCHEMA_HARNESS_RESIDUAL_OWNER_RUNTIME_HOLD",
+      "product_runtime_status": "HOLD / FAIL_CLOSED",
+      "claim_scope": "TEST_ENV_ONLY"
+    },
+    {
+      "gap_id": "SI-06",
+      "source_stream": "sunf_intent",
+      "title": "L2 數學織構 RPDF/RPS/RPD/RPF、QSRF、VAGF、MGC 的責任分型只剩縮寫",
+      "severity": "MAJOR",
+      "category": "destructive_omission",
+      "source_locator": null,
+      "short_quote": "Typed Relation／Incidence",
+      "target_locator": [
+        "SUNF v3 §2.2 L2、§2.6、§11.2、§12.4.2 第 4 項"
+      ],
+      "why": "原典逐一定義 RPF（typed relation）、RPS（configuration propensity/value/risk）、RPD（state transition/topology evolution）、RPDF（multi-scale joint feasibility/dynamic regulation）、QSRF、VAGF、MGC，並要求 HMGF 提供組合對象而不取代 RPDF。v3 把它們集中列成縮寫，沒有詞義/責任表，後續實作容易把關係、狀態、價值、資源與共同求解混為一層。",
+      "recommended_repair": "加入 7 列 L2 責任表（與 D:14020–14030 對應），每列列輸入、輸出、禁止越界與最小算法示例；明示 HMGF 是組合對象/邊界/局部狀態形式，RPDF 不被其取代；與 SI-09 共同可行公式對齊。",
+      "regression_oracle": "詞彙/schema 檢查七個縮寫各有唯一 role 與非空定義；任何把 VAGF/MGC/QSRF/RPDF 當同一 score 或讓 HMGF 取代 RPDF 的映射判 `MISLABELED_ROLE`； `RPDF` 不得成為中央 Harness/控制權威。",
+      "residual_hold": "HOLD：各構件演算法與資料型別尚無實作收據；正式 schema 待 Owner。",
+      "remediation_refs": [
+        "A5"
+      ],
+      "disposition": "CLOSED_IN_REMEDIATED_DOCUMENT_SCHEMA_OR_HARNESS_SCOPE",
+      "product_runtime_status": "HOLD / FAIL_CLOSED",
+      "claim_scope": "TEST_ENV_ONLY"
+    },
+    {
+      "gap_id": "SI-07",
+      "source_stream": "sunf_intent",
+      "title": "Dynamic Holarchy 的型別關係約束、DCL 九欄與作用端 fencing 檢查遭省略",
+      "severity": "MAJOR",
+      "category": "destructive_omission",
+      "source_locator": null,
+      "short_quote": "| `contains` | 有界、無循環包含 |",
+      "target_locator": [
+        "SUNF v3 §2.2 L4、§2.3 MHC、§5.2 Handoff、§6.2 admission、§12.2 Runtime DAG、§12.3 bounded recovery"
+      ],
+      "why": "原意用八種 typed relations 分清 contains/delegates/depends_on/cooperates_with/observes/grants/feeds_back/supersedes，並限制授權/證明不得成環；DCL 需 scope_ref、coordinator_id、authority_ref、epoch、fencing_token、budget_ref、expires_at、revocation_ref、handover_ref，且實際作用端必須檢查 token。v3 僅列 DCL 名稱，沒有關係約束與欄位，舊協調者可 split-brain/越權。",
+      "recommended_repair": "在 §2.2/§12.2 加入 8 關係規則表與 DCL strict schema（九欄），將 DCL 的 authority_ref/fencing 綁到最終裁決後的 AES/SUNF lease；要求 effect receiver 而非只有協調者驗 token；加入 handover 的 effect ledger 對帳。",
+      "regression_oracle": "圖與 schema：contains/delegates/depends_on/feeds_back 成環即 BLOCK；缺任一 DCL 欄位即 REJECT；過期/舊 epoch token 在 receiver 被接受即 `FENCE_VIOLATION`；協調者僅本地記 token 不算通過。",
+      "residual_hold": "HOLD：DCL 最終發放者與 token 驗證介面取決於 SI-01 Owner 裁決。",
+      "remediation_refs": [
+        "A6"
+      ],
+      "disposition": "PARTIALLY_CLOSED_DOCUMENT_SCHEMA_HARNESS_RESIDUAL_OWNER_RUNTIME_HOLD",
+      "product_runtime_status": "HOLD / FAIL_CLOSED",
+      "claim_scope": "TEST_ENV_ONLY"
+    },
+    {
+      "gap_id": "SI-08",
+      "source_stream": "sunf_intent",
+      "title": "混合數學剖面、BoundaryMapSpec 七必要欄與 Atlas/Boundary、維度分離被省略",
+      "severity": "MAJOR",
+      "category": "destructive_omission",
+      "source_locator": null,
+      "short_quote": "Graph／Hypergraph",
+      "target_locator": [
+        "SUNF v3 §2.2 L2、§2.6、§9.1 BoundaryContract/BoundaryMapSpec/ProjectionContract、§11.2"
+      ],
+      "why": "原意不是把全部運算強制成單一流形，而是分型 Graph/Hypergraph、Cell Complex、Cellular Sheaf、Manifold/Atlas、Hybrid Dynamics；一般 Boundary Map 可不可逆，必須保留七欄描述資訊損失/不變量/可逆性。v3 只列 BoundaryContract 概括句，未保留七欄或維度分離，將使投影安全與相容性判定不可機檢（INV-02、INV-11）。",
+      "recommended_repair": "新增 BoundaryMapSpec 七必要欄 strict schema，並加一段混合數學選型：五剖面分工、不建五 Runtime；Atlas 與 Boundary Map 區分、不可把所有 API 轉換稱同胚；拓撲維度/狀態維度/組合元數/Holarchy 尺度四欄分離。",
+      "regression_oracle": "BoundaryMapSpec 缺七欄任一即 REJECT；reversibility 缺失或把不可逆投影標 lossless 即 CONTRACT_VIOLATION；五剖面 enum 檢查且不得新增 Runtime；維度欄不得混算。",
+      "residual_hold": "HOLD：schema 精確欄型與外部幾何套件版本資格未定。",
+      "remediation_refs": [
+        "A7"
+      ],
+      "disposition": "CLOSED_IN_REMEDIATED_DOCUMENT_SCHEMA_OR_HARNESS_SCOPE",
+      "product_runtime_status": "HOLD / FAIL_CLOSED",
+      "claim_scope": "TEST_ENV_ONLY"
+    },
+    {
+      "gap_id": "SI-09",
+      "source_stream": "sunf_intent",
+      "title": "Semantic Topology JIT 的七集合硬共同可行交集與「硬約束不可被收益抵銷」被弱化為一般組合/最小充分",
+      "severity": "MAJOR",
+      "category": "anti_downgrade",
+      "source_locator": null,
+      "short_quote": "候選配置必須先通過硬性共同可行性，再進行成本、風險及價值比較。",
+      "target_locator": [
+        "SUNF v3 §2.2 L2/L4、§2.6、§10.4 反例、§11.2、§12.2 Runtime Semantic Topology JIT"
+      ],
+      "why": "原意把可行域定義為 spec∩capability∩boundary∩resource∩authority∩value∩risk 七集合交集，先硬篩再最佳化；權益/同意/權限/硬資源不得進入可被其他收益抵銷的普通目標項。v3 只說最小充分/共同可行/不得平均，未保存七道前置過濾與目標函數限制，可能讓價值分數補償越權或資源不足。",
+      "recommended_repair": "在 §12.2/§11.2 加入七集合硬交集與有界求解規則；以 typed predicate 表示每個硬集合，J(c) 僅在 feasible 集合上比較且排除不能抵銷的 hard constraints；記錄求解預算與 worst-case 停止。",
+      "regression_oracle": "任一候選缺 spec/capability/boundary/resource/authority/value/risk 之一即不得進 J(c)；改權重或提高價值分不得讓 invalid 候選通過；無界/超時求解回 SAFE_HOLD/BLOCKED，不得記成功。",
+      "residual_hold": "HOLD：七集合的具體領域 predicate 與 solver 實作需另案；不得以文字取代實測。",
+      "remediation_refs": [
+        "A8"
+      ],
+      "disposition": "PARTIALLY_CLOSED_DOCUMENT_SCHEMA_HARNESS_RESIDUAL_OWNER_RUNTIME_HOLD",
+      "product_runtime_status": "HOLD / FAIL_CLOSED",
+      "claim_scope": "TEST_ENV_ONLY"
+    },
+    {
+      "gap_id": "SI-10",
+      "source_stream": "sunf_intent",
+      "title": "原典具名的最小充分技術棧（Pydantic/NetworkX/Z3/TopoNetX/OpenTelemetry/Hypothesis/TLA+ 等全部）在 v3 消失，只剩泛稱演算法",
+      "severity": "MAJOR",
+      "category": "tool_selection_coverage",
+      "source_locator": null,
+      "short_quote": "Pydantic／JSON Schema",
+      "target_locator": [
+        "SUNF v3 §5.2 輸入/outputs、§11.1-11.2 AFC/演算法選型、§13.5 供應鏈、§12.6 WP12/14"
+      ],
+      "why": "原典 §22.1 明確列出 12 領域與具名工具（亦有 NumPy/SciPy、Geomstats、Temporal、LangGraph、Native SDK/MCP、Hypothesis 等），並以「不重造輪子」為原則；v3 §11.2 只留泛稱演算法與 pin rule，全文搜尋上述名字多為 0 命中。這使工具選型可追溯性、版本/授權/TRC 與防降級審查失去具名對象，亦違反覆蓋度要求。",
+      "recommended_repair": "新增「最小充分技術棧」表，逐列保留 D:14692–14703 的 12 領域/具名工具，標 `CANDIDATE_TOOL`、用途、替代、版本 pin/授權/TRC 狀態（多為 UNVERIFIED/MISSING）。同時列舉自研與重用界線（D:14707–14713）；不得暗示已安裝或已驗證。",
+      "regression_oracle": "覆蓋檢查：12 領域及所有原典具名工具（或明示替代+理由）均在表；缺任一或把 candidate 寫成 qualified 即 FAIL；工具發票需 pin/version/license/rollback，無證據一律 UNVERIFIED。",
+      "residual_hold": "HOLD：所有外部工具版本、授權、相容性、CVE/TRC 尚未在本輪核對，不得指定虛假最新版。",
+      "remediation_refs": [
+        "A9"
+      ],
+      "disposition": "PARTIALLY_CLOSED_DOCUMENT_SCHEMA_HARNESS_RESIDUAL_OWNER_RUNTIME_HOLD",
+      "product_runtime_status": "HOLD / FAIL_CLOSED",
+      "claim_scope": "TEST_ENV_ONLY"
+    },
+    {
+      "gap_id": "SI-11",
+      "source_stream": "sunf_intent",
+      "title": "QFC01–08 八功能族的逐一責任對照被縮成「QF01–08 固定」，無具名映射",
+      "severity": "MAJOR",
+      "category": "destructive_omission",
+      "source_locator": null,
+      "short_quote": "任務、關係、Chart 解構",
+      "target_locator": [
+        "SUNF v3 §0.2 ADR-BP-08、§2.2 L2、§10.3 HQMCF、§12.6 WP08"
+      ],
+      "why": "前文只說 QF01–08 固定，沒有八項原始責任（解構/正向/耦合/資源飛輪/搜尋/控制/觀測/逆向）與候選實作對應；也缺少「不要求八個永久 Agent 或八套中央控制器」的反誤讀句。後續實作可能把 QFC 當八個固定守門者或新增 QF09。",
+      "recommended_repair": "新增 QF01–08 完整八列表（原典象徵/工程責任/Candidate 函數/AES-EAG 或 HQMCF 邊界/negative fixture），保留「共用狀態、按需調用、非八個永久 Agent」限制，明示 QF09 不存在。",
+      "regression_oracle": "八個 QF ID 各恰一次且責任非空；QF09/第八控制器或新增權威判 REJECT；schema enum 只允許 QF01..08；不得把 HQMCF 升為核心 Runtime。",
+      "residual_hold": "HOLD：HQMCF V7 仍 FAIL-CLOSED，候選實作/測試資格未成立。",
+      "remediation_refs": [
+        "A10"
+      ],
+      "disposition": "PARTIALLY_CLOSED_DOCUMENT_SCHEMA_HARNESS_RESIDUAL_OWNER_RUNTIME_HOLD",
+      "product_runtime_status": "HOLD / FAIL_CLOSED",
+      "claim_scope": "TEST_ENV_ONLY"
+    },
+    {
+      "gap_id": "SI-12",
+      "source_stream": "sunf_intent",
+      "title": "Cell Forge 三級演化閉環、訓練 DatasetManifest 與來源家族隔離規則被省略",
+      "severity": "MAJOR",
+      "category": "destructive_omission",
+      "source_locator": null,
+      "short_quote": "## 14.2 三級演化閉環",
+      "target_locator": [
+        "SUNF v3 §2.2 L7、§2.6 L7、§11.1 AFC-11、§12.3 bounded recovery、§12.6 WP13-14"
+      ],
+      "why": "原意把演化分為 L1 Task / L2 Capability / L3 Architecture 三級，並對模型訓練要求 DatasetManifest、授權、基線、超參數、checkpoint、評估資料、停止條件與來源家族隔離；v3 只列 Cell Forge/RSI/RCI 名稱和不得自批，未保留三層、訓練資產與防資料洩漏規則，可能把訓練/蒸餾結果直接升格 ACTIVE。",
+      "recommended_repair": "新增三級演化表、Cell Forge pipeline（Accepted Execution Experience→Selector→Independent Qualification→Registry→NEXT/ACTIVE/LKG/REVOKE）與 FMF 訓練 gate；要求 DatasetManifest/source license/lineage/hyperparam/checkpoint/eval/stop/baseline 和 train/dev/sealed holdout 來源家族隔離，明令不得直接切換 ACTIVE。",
+      "regression_oracle": "缺 DatasetManifest/任何訓練欄位即 HOLD；同來源家族跨 train/eval 泄漏即 DENY；Cell Forge 直接寫 ACTIVE 或無獨立 qualification 即 QUARANTINE；三級演化 ID 各存在且有 owner。",
+      "residual_hold": "HOLD：FMF/模型訓練授權、硬體與資料集權利尚未取得；本輪不訓練。",
+      "remediation_refs": [
+        "A11"
+      ],
+      "disposition": "PARTIALLY_CLOSED_DOCUMENT_SCHEMA_HARNESS_RESIDUAL_OWNER_RUNTIME_HOLD",
+      "product_runtime_status": "HOLD / FAIL_CLOSED",
+      "claim_scope": "TEST_ENV_ONLY"
+    },
+    {
+      "gap_id": "SI-13",
+      "source_stream": "sunf_intent",
+      "title": "原典 20 個 ADR Domain 未與 v3 ADR-BP-01..12、CANONICAL U-ADR、E12 KAF-ADR 建立 Canonical ADR Reconciliation",
+      "severity": "MAJOR",
+      "category": "drift",
+      "source_locator": null,
+      "short_quote": "正式整合應保留原始 ID、來源、修訂及決策歷史，建立 Canonical ADR Reconciliation。",
+      "target_locator": [
+        "SUNF v3 §0.2 ADR-BP-01..12、§1.4、§14.2",
+        "CANONICAL §00.2 U-ADR-01..10",
+        "E12 §0.1 KAF-ADR-01..10、§3.2"
+      ],
+      "why": "原典明令保留原始 ID/來源/修訂/歷史並建立 Canonical ADR Reconciliation；v3 另建 ADR-BP-01..12、E12 另建 KAF-ADR-01..10，彼此沒有 old→new 對照。特別是 AD15（ONE ECP/Native PEP）與 AD19（AES/FDE）在 v3 被改寫，若無 reconciliation，後續 AI 會把不同 namespace 當不同決策，或誤以為原 AD15 已被取代。",
+      "recommended_repair": "建一份 `Canonical ADR Reconciliation` 表：原 AD01–AD20、U-ADR-01..10、ADR-BP-01..12、KAF-ADR-01..10 逐項映射（同/修訂/取代/HOLD），保留原始 ID、來源行、修訂與決策歷史；所有 AD15/19/20 或 authority 變更必須標 OWNER_HOLD。",
+      "regression_oracle": "集合檢查：原 20 domains 各恰映射一次；任何新 ADR 必須有 parent/derived_from 與 status；同一主題出現相互矛盾決策而無 supersedes 鏈即 `ADR_CONFLICT`；authority 變更未簽 Owner 即 HOLD。",
+      "residual_hold": "HOLD：ADR reconciliation 與 authority change 需獨立裁決；多個原 ADR 本身也尚未 Owner 核准。",
+      "remediation_refs": [
+        "A12"
+      ],
+      "disposition": "PARTIALLY_CLOSED_DOCUMENT_SCHEMA_HARNESS_RESIDUAL_OWNER_RUNTIME_HOLD",
+      "product_runtime_status": "HOLD / FAIL_CLOSED",
+      "claim_scope": "TEST_ENV_ONLY"
+    },
+    {
+      "gap_id": "SI-14",
+      "source_stream": "sunf_intent",
+      "title": "PCRO 四種預測風險證據狀態與「消除前置缺口不等於證明根因」的防偽因果規則被省略",
+      "severity": "MAJOR",
+      "category": "destructive_omission",
+      "source_locator": null,
+      "short_quote": "預測風險應具有四種不同證據狀態。",
+      "target_locator": [
+        "SUNF v3 §2.5 PER、§9.2 INV-14、§12.3 Bounded Recovery、§11.1 AFC-06/AFC-10"
+      ],
+      "why": "v3 只保留 INV-14 口號，沒有 PCRO 的 PREDICTED/PREVENTED/OBSERVED/RCA_CONFIRMED 狀態機與禁止推論。缺乏此分型時，系統可能把預防成功或相關性升級為已確認根因，使 RCA/自演化在錯因上迴圈。",
+      "recommended_repair": "在 §2.5 PER 後新增 PCRO 四狀態表與證據要求；加入「PREVENTED 或某前置缺口消失不得單獨推導 RCA_CONFIRMED」的規則；AFC-06 estimate_risk/AFC-10 trace_root_cause 的輸出必須帶狀態。",
+      "regression_oracle": "無辨別性證據卻把 PREDICTED/PREVENTED/OBSERVED 升為 RCA_CONFIRMED 即 REJECT；每個風險/RCA 記錄必填四狀態之一；將相關性當因果的 case 不得產生 qualification 或 auto-repair。",
+      "residual_hold": "HOLD：PCRO 實作與資料 schema 未建；本輪只做文件層要求。",
+      "remediation_refs": [
+        "A13"
+      ],
+      "disposition": "CLOSED_IN_REMEDIATED_DOCUMENT_SCHEMA_OR_HARNESS_SCOPE",
+      "product_runtime_status": "HOLD / FAIL_CLOSED",
+      "claim_scope": "TEST_ENV_ONLY"
+    },
+    {
+      "gap_id": "SI-15",
+      "source_stream": "sunf_intent",
+      "title": "HJ-CTEP 的元/會/運/世四尺度與六大責任、非物理時間警告被省略",
+      "severity": "MINOR",
+      "category": "destructive_omission",
+      "source_locator": null,
+      "short_quote": "## 12.1 元會運世的工程分型",
+      "target_locator": [
+        "SUNF v3 §2.2 L3、§2.6 L3、§10.1 P-D10、§12.6 WP09"
+      ],
+      "why": "v3 僅把 HJ-CTEP 放進 L3 與 P-D10/WP09 名稱清單，未保留四尺度與 Temporal Index/World State/Causal Graph/Model Binding/Scenario Forecast/Effect Reconciliation 六責任，也沒有「不是固定物理週期/曆法」的防誤讀警告；時間索引容易被誤當因果證明。",
+      "recommended_repair": "新增 HJ-CTEP 輕量子節：四尺度對應、六大責任、與太乙分工、與 SUNDF 共享單一世界/effect 證據、警告非物理時間；列入 WP09 退出條件。",
+      "regression_oracle": "HJ-CTEP record 缺六責任欄位任一即 HOLD；任何把時間索引或元會運世常數當物理定律/因果證明的文案或 schema 判定 `MISLABELED_TIME_MODEL`。",
+      "residual_hold": "HOLD：多時標模型/資料與原典解碼權利未定。",
+      "remediation_refs": [
+        "A14"
+      ],
+      "disposition": "PARTIALLY_CLOSED_DOCUMENT_SCHEMA_HARNESS_RESIDUAL_OWNER_RUNTIME_HOLD",
+      "product_runtime_status": "HOLD / FAIL_CLOSED",
+      "claim_scope": "TEST_ENV_ONLY"
+    },
+    {
+      "gap_id": "SI-16",
+      "source_stream": "sunf_intent",
+      "title": "32 項飛輪視角統整為八大責任域、14×32 雙向 Registry 與每個飛輪停止/負回饋條件被省略",
+      "severity": "MINOR",
+      "category": "destructive_omission",
+      "source_locator": null,
+      "short_quote": "第十五篇｜32項 HMGF 飛輪的全域整合",
+      "target_locator": [
+        "SUNF v3 §2.4 三個閉環、§7.3 四軸、§12.3 bounded recovery、§13.1 評測"
+      ],
+      "why": "v3 只留研究/工程/Runtime 三種閉環，沒有原典 8 責任域×32 視角與 SUNF 14 項的雙向對照，也沒有每個飛輪的觸發/資源上限/停止條件/收益/負回饋/資格欄。這削弱「不得把飛輪變無界迴圈」的防護，雖短期不阻止研究，但對 Runtime 最小充分與資源治理是實質缺口。",
+      "recommended_repair": "新增 G1–G8 八責任域與 32/14 雙向 mapping 附表（可只列候選，不升格）；為每個飛輪定義 trigger/input/output/resource_cap/stop/benefit/negative_feedback/qualification；接上 bounded recovery 與 A0–A4 評測，未實測收益保持 NOT_RUN。",
+      "regression_oracle": "Registry 覆蓋檢查：8 責任域、32 視角、14 既有飛輪各恰映射；任一飛輪缺停止條件或資源上限即 HOLD；無實測卻填淨收益百分比即 REJECT_REPORT。",
+      "residual_hold": "HOLD：飛輪淨收益與 A0–A4 全未實測；需另案預算與 Owner 門檻。",
+      "remediation_refs": [
+        "A15"
+      ],
+      "disposition": "PARTIALLY_CLOSED_DOCUMENT_SCHEMA_HARNESS_RESIDUAL_OWNER_RUNTIME_HOLD",
+      "product_runtime_status": "HOLD / FAIL_CLOSED",
+      "claim_scope": "TEST_ENV_ONLY"
+    },
+    {
+      "gap_id": "SI-17",
+      "source_stream": "sunf_intent",
+      "title": "Janus 的 Whole/Part/Peer 三面權限語義與 MHC 局部 Harness/Loop 有界修復責任被壓縮",
+      "severity": "MINOR",
+      "category": "original_intent_fidelity",
+      "source_locator": null,
+      "short_quote": "每個自治 Holon 同時具有 Whole-Face 與 Part-Face，並可透過 Peer-Face 與其他 Holon 直接合作。",
+      "target_locator": [
+        "SUNF v3 §2.2 L3、§2.3 MHC 五大內部責任、§2.6 L3"
+      ],
+      "why": "v3 以對上/對下/同儕概括 Janus，保留 Local Bounded Recovery & Admission Guard 的名稱，但遺漏三個 face 的權限來源（whole 協調內部、part 接受外部委派、peer 交換證據）及三者皆受原生權限與作用域約束；在實作時可能把 peer 合作當隱含授予、或把 part-face 委派當母體權限。",
+      "recommended_repair": "在 §2.3 補一張 Janus 三面表：Whole/Part/Peer face、可做、不可做、authority source、scope/fence 欄位；把 Local Bounded Recovery 的輸入/輸出與停止條件接回 Handoff/Effect 規範；避免把 face 當角色階級。",
+      "regression_oracle": "授權測試：peer 訊息不得產生 grant；part-face 委派不得超出母體 scope；whole-face 內部協調不得繞過 effect ledger；任何三面缺少 authority_ref/scope 即 HOLD。",
+      "residual_hold": "HOLD：MHC schema 與 lease 介面尚未實作；最終 authority 依 SI-01。",
+      "remediation_refs": [
+        "A16"
+      ],
+      "disposition": "PARTIALLY_CLOSED_DOCUMENT_SCHEMA_HARNESS_RESIDUAL_OWNER_RUNTIME_HOLD",
+      "product_runtime_status": "HOLD / FAIL_CLOSED",
+      "claim_scope": "TEST_ENV_ONLY"
+    },
+    {
+      "gap_id": "E12-GAP-01",
+      "source_stream": "e12_intent",
+      "title": "Codex Native Host、Goals 與原生介面被降成名稱而非宿主契約",
+      "severity": "HIGH",
+      "category": "intent_fidelity / anti_downgrade",
+      "source_locator": "source/E12-CRE V2.0 x E12-KAF_討論.md:1943-1962",
+      "short_quote": "原生 Goal、Agent、Skills、MCP、CLI、隔離執行",
+      "target_locator": "AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/e12-cre-kaf-blueprint-2026-12-25/deliverables/E12-CRE × E12-KAF_工程整合藍圖.md:803",
+      "why": "討論明確選 Codex Native Host 承接主迴圈/Goals/Skills/MCP/CLI/SDK/app-server；藍圖只在名詞展開出現 Codex，架構與 20 WP 未綁定宿主、介面、預算/中止與實作邊界。",
+      "recommended_repair": "新增 Research Host Binding 專節：Codex Goals 綁 AES Goal/Plan、列出 CLI/SDK/app-server/MCP/Skills 的接口責任，明禁第二 Agent 主迴圈；加 WP、退出條件與 negative test。",
+      "regression_oracle": "fail-closed 檢查 host_binding 欄位存在、Plan 引用同一 mission digest、缺宿主即 HOLD；檢查第二 host 提案被拒。",
+      "residual_hold": "實際 Codex Native binding 與 host receipt 尚未在本 lane 執行，維持 NOT_RUN。",
+      "remediation_refs": [
+        "R-E12-01"
+      ],
+      "disposition": "PARTIALLY_CLOSED_DOCUMENT_SCHEMA_HARNESS_RESIDUAL_OWNER_RUNTIME_HOLD",
+      "product_runtime_status": "HOLD / FAIL_CLOSED",
+      "claim_scope": "TEST_ENV_ONLY"
+    },
+    {
+      "gap_id": "E12-GAP-02",
+      "source_stream": "e12_intent",
+      "title": "14 項 AES 能力與 PA-ASES 具名工具被抽象成泛稱",
+      "severity": "HIGH",
+      "category": "requirement_coverage / tool_anti_downgrade",
+      "source_locator": "source/E12-CRE V2.0 x E12-KAF_討論.md:1416-1439",
+      "short_quote": "AES R10 已具備每任務考慮 14 項能力的路由契約",
+      "target_locator": "AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/e12-cre-kaf-blueprint-2026-12-25/deliverables/E12-CRE × E12-KAF_工程整合藍圖.md:112-120",
+      "why": "來源要求「不能只接入 CKRS Research 與 FDE Execute」，逐項列 14 能力與 OIRP/SBB/CEE/OpenSpec/AMBP/RCC/DOP/TRC/JIT/EDL；藍圖以抽象 AES/PA-ASES 取代，沒有把能力→E12 落點與退出條件落地。",
+      "recommended_repair": "新增「AES 14 能力 × PA-ASES 工具 × E12/SUNF 責任」矩陣；逐項寫入 input/output、授權邊界、Gate 與 HOLD；文字界面分 OIRP/OpenSpec/AMBP 與同件傳輸 bundle。",
+      "regression_oracle": "deliverables grep 必須找到 14 個能力名稱與 OIRP/SBB/CEE/OpenSpec/RCC/DOP/TRC/JIT/EDL 的具名列；每列有責任、狀態、oracle；negative case 拒「只接兩個能力」。",
+      "residual_hold": "未實作工具與未試跑能力維持 CANDIDATE/NOT_RUN；不得稱全量已接入。",
+      "remediation_refs": [
+        "R-E12-02"
+      ],
+      "disposition": "PARTIALLY_CLOSED_DOCUMENT_SCHEMA_HARNESS_RESIDUAL_OWNER_RUNTIME_HOLD",
+      "product_runtime_status": "HOLD / FAIL_CLOSED",
+      "claim_scope": "TEST_ENV_ONLY"
+    },
+    {
+      "gap_id": "E12-GAP-03",
+      "source_stream": "e12_intent",
+      "title": "HandoffEnvelope schema 缺少藍圖自稱與 SUNF v3 要求的綁定欄位",
+      "severity": "HIGH",
+      "category": "schema_consistency / upper_contract",
+      "source_locator": "AES_CKRS_LOOP_SUNF_HMGF_BLUEPRINT_V3_2026-12-24/deliverables/SUNF-VNMCE_V2.0-HMGF_工程整合藍圖.md:335-350",
+      "short_quote": "aes_manifest_ref",
+      "target_locator": "AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/e12-cre-kaf-blueprint-2026-12-25/deliverables/contracts/e12-cre-kaf-integration-contract-v1.schema.json:489-505",
+      "why": "藍圖 §5.2 要求含 aes_manifest_ref、subject/scope digest、contract versions、GEN2、TTL、open CRs；schema v1 的 required 只有 scope_ref/mapped_types/records/ttl_seconds/authority_granted/cr_refs，無 aes_manifest_ref、work_order_ref、subject_digest、scope_digest、contract_versions、requested_authority、issued_at/expires_at。",
+      "recommended_repair": "對齊 SUNF v3 HandoffEnvelope（或提供明確 version adapter），補欄位、schema_version 分型、嚴格負例與 mapper；保留 authority_granted=false 與禁止 grant_ref。",
+      "regression_oracle": "schema/example 必須覆蓋完整必要欄；缺 aes_manifest_ref/subject_digest/contract_versions 的 handoff 一律 REJECT；加入 unknown field/legacy alias negative tests。",
+      "residual_hold": "SUNF runtime adapter 未建；實機 handoff NOT_RUN。",
+      "remediation_refs": [
+        "R-E12-03"
+      ],
+      "disposition": "CLOSED_IN_REMEDIATED_DOCUMENT_SCHEMA_OR_HARNESS_SCOPE",
+      "product_runtime_status": "HOLD / FAIL_CLOSED",
+      "claim_scope": "TEST_ENV_ONLY"
+    },
+    {
+      "gap_id": "E12-GAP-04",
+      "source_stream": "e12_intent",
+      "title": "EffectReceipt 契約不足，且無 EffectIntent / EffectAttemptRecord 型別",
+      "severity": "HIGH",
+      "category": "schema_consistency / upper_contract",
+      "source_locator": "AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/e12-cre-kaf-blueprint-2026-12-25/deliverables/E12-CRE × E12-KAF_工程整合藍圖.md:304",
+      "short_quote": "EffectReceipt` 含 mission/effect/attempt、idempotency、provider/readback digest/time、reconcile evidence",
+      "target_locator": "AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/e12-cre-kaf-blueprint-2026-12-25/deliverables/contracts/e12-cre-kaf-integration-contract-v1.schema.json:560-635",
+      "why": "藍圖宣告 EffectIntent 先持久化、attempt 分離、provider/readback 時間與 reconcile，但 13 definitions 無 EffectIntent/EffectAttemptRecord；EffectReceipt 必填欄缺 idempotency_key、payload/scope digest、provider、readback_ref/time、reconcile evidence time。",
+      "recommended_repair": "新增 EffectIntent、EffectAttemptRecord；EffectReceipt 補 idempotency/payload/scope/provider/readback time/reconcile ref；與 AES RoundGuard canonical field 對映，加 UNKNOWN 不重試負例。",
+      "regression_oracle": "schema 檢查 APPLIED 無 readback 即 SAFE_HOLD、UNKNOWN 未 reconcile 不得 APPLIED、NOT_APPLIED retry_count≤1；對映測試通過前不宣稱 readback 自動強制。",
+      "residual_hold": "AES RoundGuard 部分實作；RUNTIME_EFFECT adapter/actual readback 未閉合。",
+      "remediation_refs": [
+        "R-E12-04"
+      ],
+      "disposition": "CLOSED_IN_REMEDIATED_DOCUMENT_SCHEMA_OR_HARNESS_SCOPE",
+      "product_runtime_status": "HOLD / FAIL_CLOSED",
+      "claim_scope": "TEST_ENV_ONLY"
+    },
+    {
+      "gap_id": "E12-GAP-05",
+      "source_stream": "e12_intent",
+      "title": "typed_edges 與 envelope metadata 的機檢契約弱於文字規範",
+      "severity": "HIGH",
+      "category": "schema_consistency / lineage",
+      "source_locator": "AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/e12-cre-kaf-blueprint-2026-12-25/deliverables/E12-CRE × E12-KAF_工程整合藍圖.md:389-393",
+      "short_quote": "等需帶 `from_id/revision/digest`、`to_id/revision/digest`、scope、requiredness",
+      "target_locator": "AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/e12-cre-kaf-blueprint-2026-12-25/deliverables/contracts/e12-cre-kaf-integration-contract-v1.schema.json:241-245",
+      "why": "schema 把 typed_edges 只當 string[]，無法驗 from/to revision/digest、關係型別、scope、requiredness；KafRecordEnvelope 亦缺 rights_ref/scope_ref/access_scope/valid_from/valid_to/observation_time/revoke_ref。文字声称 append-only/typed lineage/stale，但機檢抓不到核心不變量。",
+      "recommended_repair": "新增 TypedEdge 物件（edge_type/from/to/revision/digest/scope/requiredness）與 envelope metadata 必填；另列 ownership/rights/revocation 事件；保留可重建投影規則。",
+      "regression_oracle": "schema/example 必須通過 typed edge 正常例；缺 rages/revision 或非授權 scope 的 edge 被拒；stale 傳播測試必須沿真實 typed edges 可達。",
+      "residual_hold": "Record Envelope/event schema 已在 CR-KAF-04 HOLD；migration/Owner 凍結未完成。",
+      "remediation_refs": [
+        "R-E12-05"
+      ],
+      "disposition": "CLOSED_IN_REMEDIATED_DOCUMENT_SCHEMA_OR_HARNESS_SCOPE",
+      "product_runtime_status": "HOLD / FAIL_CLOSED",
+      "claim_scope": "TEST_ENV_ONLY"
+    },
+    {
+      "gap_id": "E12-GAP-06",
+      "source_stream": "e12_intent",
+      "title": "HY Code 吸收表使用不合法的 KAF state",
+      "severity": "HIGH",
+      "category": "schema_consistency / anti_overclaim",
+      "source_locator": "AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/e12-cre-kaf-blueprint-2026-12-25/deliverables/E12-CRE × E12-KAF_工程整合藍圖.md:473",
+      "short_quote": "asset_type=code`、`state=QUARANTINED_CANDIDATE",
+      "target_locator": "AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/e12-cre-kaf-blueprint-2026-12-25/deliverables/E12-CRE × E12-KAF_工程整合藍圖.md:367",
+      "why": "§6.3 限制八個 state，schema enum 也無 QUARANTINED_CANDIDATE；§7.3 的 HY Code 行卻用它，導致藍圖自稱的 HY 吸收記錄不能通過自家 schema，且會破壞狀態機可驗性。",
+      "recommended_repair": "將 HY Code 改為 state=CANDIDATE，另加 quarantine_status/quarantine_reason 或 access_scope=QUARANTINED；若要新增狀態，必須同步更新 source state map、schema、negative tests 與所有投影。",
+      "regression_oracle": "HY absorb-map 每一列通過 schema/semantic gate；非法 state 負例必 REJECT；HY code 例不得再由 schema 例外放行。",
+      "residual_hold": "HY 程式/私有內容仍未審計，候選不可升格。",
+      "remediation_refs": [
+        "R-E12-06"
+      ],
+      "disposition": "CLOSED_IN_REMEDIATED_DOCUMENT_SCHEMA_OR_HARNESS_SCOPE",
+      "product_runtime_status": "HOLD / FAIL_CLOSED",
+      "claim_scope": "TEST_ENV_ONLY"
+    },
+    {
+      "gap_id": "E12-GAP-07",
+      "source_stream": "e12_intent",
+      "title": "IR4 的 CP/TP/TNI 與 approved bridge 條件被壓成三個泛化 ref",
+      "severity": "HIGH",
+      "category": "lineage_drift / math_guard",
+      "source_locator": "AES_CKRS_LOOP_SUNF_HMGF_BLUEPRINT_V3_2026-12-24/deliverables/SUNF-VNMCE_V2.0-HMGF_工程整合藍圖.md:724",
+      "short_quote": "需 approved bridge、CP/TP/TNI、independent review，缺一即",
+      "target_locator": "AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/e12-cre-kaf-blueprint-2026-12-25/deliverables/E12-CRE × E12-KAF_工程整合藍圖.md:408",
+      "why": "SUNF v3 與 HQMCF ADR-V703/IR4 條文要求 approved bridge + CP/TP/TNI + independent review；E12 schema 只有 bridge_ref/math_guard_ref/independent_review_ref，math_guard_ref 可為 null 且不強制 CP、TP、TNI 各證，會讓缺失數理 guard 的量子候選通過。",
+      "recommended_repair": "在 CompileStageRecord 明列 approved_bridge、cp_ref、tp_ref、tni_ref、independent_review_ref（或等價單一複合 receipt 並強制子證齊全）；維持 ir_level 0–4、非 bool、缺一即 INSUFFICIENT_BRIDGE。",
+      "regression_oracle": "schema/semantic 負例逐一刪除 bridge/CP/TP/TNI/review 均拒；正常 IR4 fixture 全證才可 candidate；數學 guard 未齊不得稱已通過。",
+      "residual_hold": "IR4 與 HQMCF gate 全 MISSING/BLOCKED；不得宣稱新定理或量子合格。",
+      "remediation_refs": [
+        "R-E12-07"
+      ],
+      "disposition": "CLOSED_IN_REMEDIATED_DOCUMENT_SCHEMA_OR_HARNESS_SCOPE",
+      "product_runtime_status": "HOLD / FAIL_CLOSED",
+      "claim_scope": "TEST_ENV_ONLY"
+    },
+    {
+      "gap_id": "E12-GAP-08",
+      "source_stream": "e12_intent",
+      "title": "Engineering Navigator 把不適用/歧義/未審查都壓成 REJECT",
+      "severity": "HIGH",
+      "category": "anti_downgrade / requirement_coverage",
+      "source_locator": "source/E12-CRE V2.0 x E12-KAF_討論.md:418",
+      "short_quote": "`NOT_APPLICABLE`、`AMBIGUOUS`、`REJECTED`",
+      "target_locator": "AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/e12-cre-kaf-blueprint-2026-12-25/deliverables/contracts/e12-cre-kaf-integration-contract-v1.schema.json:374-382",
+      "why": "來源要求每句可輸出 NOT_APPLICABLE/AMBIGUOUS/REJECTED，SUNF v3 更具體要求 MAPPED/AMBIGUOUS/NOT_APPLICABLE/REJECTED/UNREVIEWED；E12 schema 的 decision enum 只有六個導航決策，沒有 span disposition，讓「不適用」與「被反證」等不同意義失焦。",
+      "recommended_repair": "把 decision（六值）與 span_disposition（MAPPED/AMBIGUOUS/NOT_APPLICABLE/REJECTED/UNREVIEWED）分欄；遷移舊資料映射，並加「非每句皆程式」與「未審查不可計已覆蓋」負例。",
+      "regression_oracle": "schema 必須拒非法 disposition；覆蓋率分母只算有 disposition 的 required span；AMBIGUOUS/UNREVIEWED 不可計入 MAPPED。",
+      "residual_hold": "Owner 尚未凍結名冊/分母；實際 span 判讀 NOT_RUN。",
+      "remediation_refs": [
+        "R-E12-08"
+      ],
+      "disposition": "CLOSED_IN_REMEDIATED_DOCUMENT_SCHEMA_OR_HARNESS_SCOPE",
+      "product_runtime_status": "HOLD / FAIL_CLOSED",
+      "claim_scope": "TEST_ENV_ONLY"
+    },
+    {
+      "gap_id": "E12-GAP-09",
+      "source_stream": "e12_intent",
+      "title": "AfcCandidate 強綁 Algorithm+Function+Code 且 minItems=1，破壞多對多與階段候選",
+      "severity": "HIGH",
+      "category": "schema_consistency / asset_identity",
+      "source_locator": "source/E12-CRE V2.0 x E12-KAF_討論.md:428-429",
+      "short_quote": "同一個算法可由不同語言實作；同一函數契約也可具有多種算法候選。",
+      "target_locator": "AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/e12-cre-kaf-blueprint-2026-12-25/deliverables/contracts/e12-cre-kaf-integration-contract-v1.schema.json:279-319",
+      "why": "來源明言 AFC 不可壓扁、Algorithm/Function/Code 可多對多，且 D5 才生成候選、D3/D4 尚未有 code；schema 的單一 AfcCandidate 要求三者非空，等於逼早期算法候選造出假 code/function ref，並把一個候選壓成單一實作組合。",
+      "recommended_repair": "拆分 AfcAsset/Algorithm/Function/Code 獨立型別或將候選關聯改為可選 refs，依 stage 條件限制；以 typed link 表達多對多，身份維持 asset_key=(profile,stable_id,kind,revision,digest)。",
+      "regression_oracle": "schema 正常例：同 Algorithm 對多 Function/Code、D5 尚未 code 的候選可合法存在；錯綁或空 ref 按 stage 拒收；identity collision 測試。",
+      "residual_hold": "AFC registry 尚未建；候選不可稱 QUALIFIED。",
+      "remediation_refs": [
+        "R-E12-09"
+      ],
+      "disposition": "CLOSED_IN_REMEDIATED_DOCUMENT_SCHEMA_OR_HARNESS_SCOPE",
+      "product_runtime_status": "HOLD / FAIL_CLOSED",
+      "claim_scope": "TEST_ENV_ONLY"
+    },
+    {
+      "gap_id": "E12-GAP-10",
+      "source_stream": "e12_intent",
+      "title": "科研四契約與 Research Decision Ledger 沒有進入 13 definitions",
+      "severity": "HIGH",
+      "category": "requirement_coverage / research_closure",
+      "source_locator": "source/E12-CRE V2.0 x E12-KAF_討論.md:2447-2458",
+      "short_quote": "科研引擎需要額外表達四種領域資料",
+      "target_locator": "AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/e12-cre-kaf-blueprint-2026-12-25/deliverables/E12-CRE × E12-KAF_工程整合藍圖.md:431-433",
+      "why": "來源要求 HypothesisRecord、ExperimentProtocol、ScientificClaim、ResearchDecision，並要求可辨識重大科研決策；藍圖的 13 definitions 全無此四者與 decision ledger，使「競爭假說→區分預測→實驗→反例→科學閉合」無機讀載體。",
+      "recommended_repair": "新增四型別及與 KafRecordEnvelope/EvidenceClaim/AES receipt 的關聯；ResearchDecision 存替代方案、影響、授權/反方，不另建第二治理 DB；對應 8 科研責任與 WP。",
+      "regression_oracle": "schema/example 對四型別及 linkage 全通過；缺 competing_hypotheses / discriminating_predictions / protocol / falsifier / decision_ref 的 negative 拒收；科研 closed loop test 可重建。",
+      "residual_hold": "實作與實跑 NOT_RUN；Owner 未凍結。",
+      "remediation_refs": [
+        "R-E12-10"
+      ],
+      "disposition": "PARTIALLY_CLOSED_DOCUMENT_SCHEMA_HARNESS_RESIDUAL_OWNER_RUNTIME_HOLD",
+      "product_runtime_status": "HOLD / FAIL_CLOSED",
+      "claim_scope": "TEST_ENV_ONLY"
+    },
+    {
+      "gap_id": "E12-GAP-11",
+      "source_stream": "e12_intent",
+      "title": "CKRS A/B 雙通道研究與跨通道不互證規則被省略",
+      "severity": "HIGH",
+      "category": "intent_fidelity / anti_downgrade",
+      "source_locator": "source/E12-CRE V2.0 x E12-KAF_討論.md:1301-1319",
+      "short_quote": "A 通道的佛學研究證據，不能用來直接證成 B 通道的軟體效能",
+      "target_locator": "AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/e12-cre-kaf-blueprint-2026-12-25/deliverables/E12-CRE × E12-KAF_工程整合藍圖.md:114",
+      "why": "討論明定 A 原典/語義、B 工程/數理兩通道，各有 scope 與共同證據契約，且 A 不可證 B、B 不可證 A；藍圖只泛稱 CKRS 研究/證據，沒有 channel 欄位、獨立 Gate 或負例，會讓語義證據與工程效能互借。",
+      "recommended_repair": "新增 research_channel（A/B）欄位、來源與 scope 要求、跨通道 non-substitution gate；EvidenceAxes 分通道，Spec of record 保留共同四軸。",
+      "regression_oracle": "schema 必填 channel；跨通道 claim 自動 HOLD/REJECT；A-only 來源不可產出效能結論，B-only 測試不可產出原典唯一解釋。",
+      "residual_hold": "通道實際審查與資料版權未完成，HOLD。",
+      "remediation_refs": [
+        "R-E12-11"
+      ],
+      "disposition": "CLOSED_IN_REMEDIATED_DOCUMENT_SCHEMA_OR_HARNESS_SCOPE",
+      "product_runtime_status": "HOLD / FAIL_CLOSED",
+      "claim_scope": "TEST_ENV_ONLY"
+    },
+    {
+      "gap_id": "E12-GAP-12",
+      "source_stream": "e12_intent",
+      "title": "三向轉譯與四種科研閉環只留名詞或完全缺席",
+      "severity": "HIGH",
+      "category": "anti_downgrade / intent_fidelity",
+      "source_locator": "source/E12-CRE V2.0 x E12-KAF_討論.md:2491-2515",
+      "short_quote": "本次應進一步建立三向轉譯，使 12-EDD 不只是單向將經文轉成程式",
+      "target_locator": "AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/e12-cre-kaf-blueprint-2026-12-25/deliverables/E12-CRE × E12-KAF_工程整合藍圖.md:115",
+      "why": "來源核心創新是三向轉譯（典籍→科學假說、科學→工程、工程→原典研究）與四種科研閉環（不是四個常駐 Daemon）；藍圖只在角色表寫「三向轉譯」四字，沒有箭頭/前提/輸出/停止條件，四閉環全缺，導致科研引擎退化為單向候選編碼。",
+      "recommended_repair": "把三向箭頭寫入 §06.1 流程與 schema/收據；四閉環定義為工作視角，明訂 AES 按需啟動、完成即停、不得建常駐 daemon；加驗收負例。",
+      "regression_oracle": "流程/責任矩陣必須包含三向輸入輸出與四閉環 stop conditions；缺少回饋/反例的案例被拒；grep 不得只有名詞。",
+      "residual_hold": "無實跑；「典籍→科學假說」不得升格為物理或歷史證明。",
+      "remediation_refs": [
+        "R-E12-12"
+      ],
+      "disposition": "CLOSED_IN_REMEDIATED_DOCUMENT_SCHEMA_OR_HARNESS_SCOPE",
+      "product_runtime_status": "HOLD / FAIL_CLOSED",
+      "claim_scope": "TEST_ENV_ONLY"
+    },
+    {
+      "gap_id": "E12-GAP-13",
+      "source_stream": "e12_intent",
+      "title": "KAF/CRE 工作包與命名空間被重寫，HY 專章重用 KAF-W09–W11",
+      "severity": "HIGH",
+      "category": "lineage_drift / work_package_collision",
+      "source_locator": "source/E12-CRE V2.0 x E12-KAF_討論.md:2718",
+      "short_quote": "這十二個工作包應使用 `CRE-Wxx` 命名空間，避免與原有 W00-W10 發生 ID 衝突",
+      "target_locator": "AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/e12-cre-kaf-blueprint-2026-12-25/deliverables/E12-CRE × E12-KAF_工程整合藍圖.md:517-540",
+      "why": "來源有 KAF-W00–W11 與 CRE-W00–W11/CRE01–08/CRE-G01–12，並明示用 CRE 命名空間避免衝突；藍圖以 KAF-W00–W19 取代，W09–W11 又重分配為 HY 隔離/adapter/映射，既吞掉原 KAF 教程/自成長/SUNF 驗收，也造成 ID 語義碰撞。",
+      "recommended_repair": "輸出 legacy ID → 新 WP 的一對一/一對多映射，不得無聲 supersession；HY WP 改用 HY-WP 前綴，保留 CRE-Wxx/CRE-Gxx 或明列合併理由與回歸 oracle；加 duplicate/missing ID test。",
+      "regression_oracle": "deliverable WPs 有 legacy_id 欄與 migration table；同 ID 不可兩義；所有舊 ID 有 disposition（保留/合併/廢止）與 owner；negative 測試拒 collision。",
+      "residual_hold": "WP 全部 PLANNED；Owner 未核准，不宣稱已施工。",
+      "remediation_refs": [
+        "R-E12-13"
+      ],
+      "disposition": "CLOSED_IN_REMEDIATED_DOCUMENT_SCHEMA_OR_HARNESS_SCOPE",
+      "product_runtime_status": "HOLD / FAIL_CLOSED",
+      "claim_scope": "TEST_ENV_ONLY"
+    },
+    {
+      "gap_id": "E12-GAP-14",
+      "source_stream": "e12_intent",
+      "title": "AES-CKRS AIKD 的契約化蒸餾被省略，且無替代方法",
+      "severity": "HIGH",
+      "category": "anti_downgrade / research_method",
+      "source_locator": "source/E12-CRE V2.0 x E12-KAF_討論.md:2157-2189",
+      "short_quote": "AIKD 契約中已包含",
+      "target_locator": "AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/e12-cre-kaf-blueprint-2026-12-25/deliverables/E12-CRE × E12-KAF_工程整合藍圖.md:122-136",
+      "why": "來源將 AIKD 列為核心重用：doc-00/EEE/五 route/12-slot/三分母/NRTV/Replacement Gate、單批 4MiB/256/128；藍圖完全無 AIKD 名稱，也沒有等價蒸餾契約，會使「蒸餾」只剩抽象字樣或變成另造研究框架。",
+      "recommended_repair": "新增 AIKD 方法層，列 preview/evaluate/replacement-check 責任、分批與覆蓋分母、NRTV/Replacement Gate 及不可取代原文邊界；不新建第二蒸餾引擎。",
+      "regression_oracle": "schema/契約列 AIKD 入口與 coverage 欄；負例：未過 Replacement Gate 的摘要不得 SUPERSEDE 原文、超量輸入被拒/分批；文件中不得零 AIKD。",
+      "residual_hold": "AIKD 實跑/語義真值/NRTV 未證；只在文件層修補。",
+      "remediation_refs": [
+        "R-E12-14"
+      ],
+      "disposition": "PARTIALLY_CLOSED_DOCUMENT_SCHEMA_HARNESS_RESIDUAL_OWNER_RUNTIME_HOLD",
+      "product_runtime_status": "HOLD / FAIL_CLOSED",
+      "claim_scope": "TEST_ENV_ONLY"
+    },
+    {
+      "gap_id": "E12-GAP-15",
+      "source_stream": "e12_intent",
+      "title": "T/R/QI/Q 科學法位與三種蒸餾型別未落地",
+      "severity": "MEDIUM",
+      "category": "intent_fidelity / scientific_boundary",
+      "source_locator": "source/E12-CRE V2.0 x E12-KAF_討論.md:2261-2276",
+      "short_quote": "典籍 × 量子物理」必須具備四層科學法位",
+      "target_locator": "AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/e12-cre-kaf-blueprint-2026-12-25/deliverables/E12-CRE × E12-KAF_工程整合藍圖.md:431-433",
+      "why": "來源要求 Textual/Classical/Quantum-inspired/Quantum physical 四層分離，且知識/工程/模型蒸餾分開；藍圖僅有 24 不變量的一句反物理升格與 A0–A4 NOT_RUN，無分類欄位與三蒸餾責任，候選可能跨法位混算。",
+      "recommended_repair": "新增 scientific_stratum 與 distillation_kind enum，限制各自可進入的 Gate/下游與 Owner scope；模型蒸餾另列 ML 工作包與 consent/loss/weights 邊界。",
+      "regression_oracle": "schema 負例：QI 不得寫 Q physical；知識蒸餾結果不得稱為模型 weights 或工程 qualification；跨法位 claim 被拒。",
+      "residual_hold": "Owner/授權/領域語義未完成；本輪不宣稱物理或新定理。",
+      "remediation_refs": [
+        "R-E12-15"
+      ],
+      "disposition": "PARTIALLY_CLOSED_DOCUMENT_SCHEMA_HARNESS_RESIDUAL_OWNER_RUNTIME_HOLD",
+      "product_runtime_status": "HOLD / FAIL_CLOSED",
+      "claim_scope": "TEST_ENV_ONLY"
+    },
+    {
+      "gap_id": "E12-GAP-16",
+      "source_stream": "e12_intent",
+      "title": "HQMCF Profile namespace 與 profile_level 未在 schema 落地，CT/MCF 對映缺席",
+      "severity": "HIGH",
+      "category": "lineage_drift / namespace_schema",
+      "source_locator": "AES_CKRS_LOOP_SUNF_HMGF_BLUEPRINT_V3_2026-12-24/deliverables/SUNF-VNMCE_V2.0-HMGF_工程整合藍圖.md:43",
+      "short_quote": "hqmcf-qfc-mcf` 不合算",
+      "target_locator": "AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/e12-cre-kaf-blueprint-2026-12-25/deliverables/contracts/e12-cre-kaf-integration-contract-v1.schema.json:203-205",
+      "why": "SUNF v3/Canonical canonical namespace 是 hqmcf-qfc-mcf，且要求 profile_level 與 ir_level 分欄；E12 schema 用 HQMCF-QFC 且沒有 profile_level；CT01–16/MCF-L0–5 也未在藍圖對映，兩套 profile 命名/層級會漂移。",
+      "recommended_repair": "統一 canonical namespace（保留 alias table），在 KafRecordEnvelope/CompileStageRecord 說明 profile_level；加入 CT01–16/MCF-L0–5→adapter/profile 的 crosswalk 與不得混 IR 軸負例。",
+      "regression_oracle": "schema/profile 值必須與 SUNF v3 一致；CT01–16/MCF-L0–5 的 mapping 全列；測試拒「MCF 當第九 QF/IR5」。",
+      "residual_hold": "Owner namespace 凍結與 HQMCF gates 未完成。",
+      "remediation_refs": [
+        "R-E12-16"
+      ],
+      "disposition": "PARTIALLY_CLOSED_DOCUMENT_SCHEMA_HARNESS_RESIDUAL_OWNER_RUNTIME_HOLD",
+      "product_runtime_status": "HOLD / FAIL_CLOSED",
+      "claim_scope": "TEST_ENV_ONLY"
+    },
+    {
+      "gap_id": "E12-GAP-17",
+      "source_stream": "e12_intent",
+      "title": "HY-LTK L01–L08 與候選分母（44 tests / 533 records / 580 revisions）未完整承接",
+      "severity": "MEDIUM",
+      "category": "lineage_drift / denominator",
+      "source_locator": "AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/e12-cre-kaf-blueprint-2026-12-25/deliverables/E12-CRE × E12-KAF_工程整合藍圖.md:444-454",
+      "short_quote": "可確認事實／成熟度",
+      "target_locator": "AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/e12-cre-kaf-blueprint-2026-12-25/deliverables/E12-CRE × E12-KAF_工程整合藍圖.md:468-474",
+      "why": "HY rc.2 明列 L01–L08 八類資產且 canonical 記錄 44 tests（shape-only）、419 進入 533 effective、580 revisions、10 stale patterns；藍圖只列 public commit 與 127/98/29/17,155 等部分計數，未承接 L01–L08 對映與 shape-only 邊界，讀者容易把 127 entries 或公開 CI 當全量語義/gold。",
+      "recommended_repair": "補 L01–L08→五 facets/typed edge 表；將 44/533/580 與 scope PASS_LOCAL_CANDIDATE_SHAPE_ONLY、10 stale、missing owner/trusted 全列 §7.1；測試禁止與 E12-11+1 分母混算。",
+      "regression_oracle": "文件/機讀必須有 L01–L08 對映與 exact counts；negative test：HY 44 tests 不能當 E12 驗收、127 entries 不能當 11+1 名冊。",
+      "residual_hold": "HY 私有 corpus/holdout/rights 未取得，formal qualification/L3–L5 HOLD。",
+      "remediation_refs": [
+        "R-E12-17"
+      ],
+      "disposition": "PARTIALLY_CLOSED_DOCUMENT_SCHEMA_HARNESS_RESIDUAL_OWNER_RUNTIME_HOLD",
+      "product_runtime_status": "HOLD / FAIL_CLOSED",
+      "claim_scope": "TEST_ENV_ONLY"
+    },
+    {
+      "gap_id": "E12-GAP-18",
+      "source_stream": "e12_intent",
+      "title": "12-EDD M01–M12 與八種 record kind 沒有對映到 E12-KAF/藍圖責任",
+      "severity": "MEDIUM",
+      "category": "lineage_drift / module_mapping",
+      "source_locator": "source/12-EDD_12經統一工程解碼字典_藍圖.md:130-144",
+      "short_quote": "十二原始模組：責任與最小變動",
+      "target_locator": "AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/e12-cre-kaf-blueprint-2026-12-25/deliverables/E12-CRE × E12-KAF_工程整合藍圖.md:327",
+      "why": "下位 12-EDD 明列 M01–M12（Canonical Corpus 到 Compilation & Assurance）與 LEX/REL/PAT/ARC/IR/AFC/Conflict/Receipt 八 kind；E12 藍圖只列八個泛稱責任與五 facets，未交代 module/kind 如何映射，會使 M06 CTFE 類比涵義、Conflict/Receipt 等 epistemic types 被五 facets 壓扁。",
+      "recommended_repair": "新增 M01–M12→E12-CRE 責任與 KAF facet/record kind 對映；在 schema 保留 payload/schema_ref 或 typed subtype，避免把 Conflict/Receipt 硬折成一般 Knowledge。",
+      "regression_oracle": "crosswalk 表完整且每項有 owner/輸入輸出/狀態；schema example 覆蓋 LEX/REL/PAT/ARC/IR/AFC/Conflict/Receipt；缺 kind mapping 被拒。",
+      "residual_hold": "M01–M12 全候選，無全域實作。",
+      "remediation_refs": [
+        "R-E12-18"
+      ],
+      "disposition": "CLOSED_IN_REMEDIATED_DOCUMENT_SCHEMA_OR_HARNESS_SCOPE",
+      "product_runtime_status": "HOLD / FAIL_CLOSED",
+      "claim_scope": "TEST_ENV_ONLY"
+    },
+    {
+      "gap_id": "E12-GAP-19",
+      "source_stream": "e12_intent",
+      "title": "具名科學/形式化工具鏈未進技術選型與 TRC 矩陣",
+      "severity": "MEDIUM",
+      "category": "tool_anti_downgrade / coverage",
+      "source_locator": "source/E12-CRE V2.0 x E12-KAF_討論.md:2332-2343",
+      "short_quote": "其中 Lean 尤其值得納入 E12-CRE",
+      "target_locator": "AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/e12-cre-kaf-blueprint-2026-12-25/deliverables/E12-CRE × E12-KAF_工程整合藍圖.md:122-134",
+      "why": "來源優先/候選 SymPy、NumPy、SciPy、QuTiP、Qiskit、PennyLane、Lean4+mathlib4、Z3、Hypothesis、JAX，並提醒 Lean 對定理型任務重要；藍圖技術表未列任何科學計算/形式驗證工具，使 D4/IR4 無 TRC 路徑與明確邊界。",
+      "recommended_repair": "把上述工具納入 tool_selection_matrix（CANDIDATE/HOLD，非宣稱已裝），各列角色、適用域、不採用時退出條件與 TRC probe；D4/CRE04 對接。",
+      "regression_oracle": "矩陣不得再對 Lean/Z3/SymPy/QuTiP 等零名；所有候選有 status/owner/准入測試；不得以抽象「數理 guard」代替工具名。",
+      "residual_hold": "所有未 probe 工具不稱 QUALIFIED；無網路/無安裝。",
+      "remediation_refs": [
+        "R-E12-19"
+      ],
+      "disposition": "CLOSED_IN_REMEDIATED_DOCUMENT_SCHEMA_OR_HARNESS_SCOPE",
+      "product_runtime_status": "HOLD / FAIL_CLOSED",
+      "claim_scope": "TEST_ENV_ONLY"
+    },
+    {
+      "gap_id": "E12-GAP-20",
+      "source_stream": "e12_intent",
+      "title": "2026 外部研究只留 claim ceiling，具名研究與反方風險消失",
+      "severity": "MEDIUM",
+      "category": "source_reverse / external_research",
+      "source_locator": "source/E12-CRE V2.0 x E12-KAF_討論.md:2068-2160",
+      "short_quote": "OpenAI 2026 年 12 月科研監督研究",
+      "target_locator": "AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/e12-cre-kaf-blueprint-2026-12-25/deliverables/E12-CRE × E12-KAF_工程整合藍圖.md:696-720",
+      "why": "來源具名 ARIS v0.4.28、SuperARIS、ResearchClawBench、Lab-Games、PhysClosureBench、OpenAI 51% oversight、ReproBoundary、process-adherence 等，並明確說它們不能證明本專案；藍圖只保留「不宣稱改善率」但無 external research 表與限制，日後外部團隊無法反向驗證選型。",
+      "recommended_repair": "新增 External Research & Non-Claims ledger（來源/日期/角色/可支持/不可支持/狀態）；聲明外部證據僅 SUPPORT_ONLY，不能當本專案 benchmark。",
+      "regression_oracle": "報告須列所有核心 2026 研究與不含哪些主張；grep 可查；不得以外部數據填 A0–A4。",
+      "residual_hold": "外部資料未在本 lane 重新檢索，依原討論。",
+      "remediation_refs": [
+        "R-E12-20"
+      ],
+      "disposition": "PARTIALLY_CLOSED_DOCUMENT_SCHEMA_HARNESS_RESIDUAL_OWNER_RUNTIME_HOLD",
+      "product_runtime_status": "HOLD / FAIL_CLOSED",
+      "claim_scope": "TEST_ENV_ONLY"
+    },
+    {
+      "gap_id": "E12-GAP-21",
+      "source_stream": "e12_intent",
+      "title": "Owner 三層預授權、日常摘要與無人值守事件表未承接",
+      "severity": "MEDIUM",
+      "category": "requirement_coverage / owner_operating_model",
+      "source_locator": "source/E12-CRE V2.0 x E12-KAF_討論.md:2575-2630",
+      "short_quote": "建議將 Owner 授權分為三類",
+      "target_locator": "AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/e12-cre-kaf-blueprint-2026-12-25/deliverables/E12-CRE × E12-KAF_工程整合藍圖.md:535",
+      "why": "討論要求預授權自主/受限工程自主/Owner保留裁決、固定事件處置、每日/批次摘要與非工程背景友善；藍圖只有 read-only workbench 與停止條件，沒有預授權範圍、期限、資源/效果上限、Owner 摘要契約與事件路由，容易把無人值守誤做成無限權限。",
+      "recommended_repair": "新增 Owner Operating Contract：三層預授權欄位、bounded scope/TTL/budget/forbidden effects、自動事件→AES 工作流、Owner 摘要必要欄與升級條件；KAF-W14 定位為 UI 而非授權。",
+      "regression_oracle": "schema/測試檢查越權自動升級到 Owner、預授權到期/停條件即 HOLD、摘要不含未授權私密；Work Package 有 owner review exit。",
+      "residual_hold": "Owner ACK/預算未給，全部 HOLD。",
+      "remediation_refs": [
+        "R-E12-21"
+      ],
+      "disposition": "PARTIALLY_CLOSED_DOCUMENT_SCHEMA_HARNESS_RESIDUAL_OWNER_RUNTIME_HOLD",
+      "product_runtime_status": "HOLD / FAIL_CLOSED",
+      "claim_scope": "TEST_ENV_ONLY"
+    },
+    {
+      "gap_id": "E12-GAP-22",
+      "source_stream": "e12_intent",
+      "title": "十卷教程只被隔離，沒有 Engineering Methods Collection 與方法蒸餾 WP",
+      "severity": "MEDIUM",
+      "category": "requirement_coverage / tutorial_method",
+      "source_locator": "source/E12-CRE V2.0 x E12-KAF_討論.md:3355-3365",
+      "short_quote": "建議在 E12-KAF 建立一個獨立的 Engineering Methods Collection",
+      "target_locator": "AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/e12-cre-kaf-blueprint-2026-12-25/deliverables/E12-CRE × E12-KAF_工程整合藍圖.md:193",
+      "why": "討論要求教程做獨立方法集合（原文→Source ID→方法提取→官方核對→重複能力辨識→AIKD→Tool/Pattern/AFC→AES驗收），且 Vol-09/10 部分有證據、其他未核；藍圖僅把教程列為隔離研究礦，無工作包/集合/證據狀態，方法供體責任消失。",
+      "recommended_repair": "加入 Engineering Methods Collection（與典籍語義圖分離）、教程方法 WP 與 exact evidence 狀態；應保留 Vol-01–08 NOT_RUN，且公開方法不得包含私有內容。",
+      "regression_oracle": "WP/欄位存在；教程來源有 license/version/official check；negative test 不得把教程全文混入典籍名冊或將索引當全量核證。",
+      "residual_hold": "教程全文與逐項蒸餾未完成，NOT_RUN。",
+      "remediation_refs": [
+        "R-E12-22"
+      ],
+      "disposition": "PARTIALLY_CLOSED_DOCUMENT_SCHEMA_HARNESS_RESIDUAL_OWNER_RUNTIME_HOLD",
+      "product_runtime_status": "HOLD / FAIL_CLOSED",
+      "claim_scope": "TEST_ENV_ONLY"
+    },
+    {
+      "gap_id": "E12-GAP-23",
+      "source_stream": "e12_intent",
+      "title": "CKRS 0.7.0 tree digest 前綴與本輪收據不一致",
+      "severity": "HIGH",
+      "category": "toolchain_evidence / receipt_integrity",
+      "source_locator": "AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/global-integration-audit-2026-12-25/assurance/toolchain/ckrs-version.json:8",
+      "short_quote": "\"plugin_tree_sha256\": \"0b37a6eedb6fdf697f80bc5369d35e63719f40d1fb9f109c85b3e81466f32f7c\"",
+      "target_locator": "AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/e12-cre-kaf-blueprint-2026-12-25/deliverables/E12-CRE × E12-KAF_工程整合藍圖.md:700",
+      "why": "藍圖兩處標 25df2984，但同 run assurance/toolchain/ckrs-version.json 與 aes-doctor 的 readback 是 0b37a6…；SUNF v3 另記錄 266f35a8…。同一工具版本卻三個 tree 值且無時間/路徑綁定，屬證據鏈一致性缺口，不能以「收據為準」含混帶過。",
+      "recommended_repair": "在藍圖與 machine manifest 寫入單一 current receipt path/observed_at/tree SHA（完整 hash 或至少前綴），保留歷史值為 drift observation；重算/更新 assurance 後再改正文；禁止將 digest 當簽章。",
+      "regression_oracle": "receipt/blueprint/manifest 三者 tree digest 字串與時間一致；negative test 篡改 digest 即 fail；外部狀態漂移單獨列 HOLD。",
+      "residual_hold": "可變外部環境/插件快取可能漂移；本 lane 不宣稱 current attestation。",
+      "remediation_refs": [
+        "R-E12-23"
+      ],
+      "disposition": "CLOSED_IN_REMEDIATED_DOCUMENT_SCHEMA_OR_HARNESS_SCOPE",
+      "product_runtime_status": "HOLD / FAIL_CLOSED",
+      "claim_scope": "TEST_ENV_ONLY"
+    },
+    {
+      "gap_id": "LL-GAP-01",
+      "source_stream": "lower_lineage",
+      "title": "HQMCF Profile namespace 與上/下位不一致：HQMCF-QFC vs hqmcf-qfc-mcf",
+      "severity": "HIGH",
+      "category": "namespace_drift",
+      "source_locator": "AES_CKRS_LOOP_SUNF_HMGF_BLUEPRINT_V3_2026-12-24/deliverables/SUNF-VNMCE_V2.0-HMGF_工程整合藍圖.md:43",
+      "short_quote": "hqmcf-qfc-mcf` 不合算",
+      "target_locator": "AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/e12-cre-kaf-blueprint-2026-12-25/deliverables/contracts/e12-cre-kaf-integration-contract-v1.schema.json:205",
+      "why": "Canonical/SUNF v3 的 profile namespace 固定為 hqmcf-qfc-mcf；E12 藍圖/合約寫 HQMCF-QFC。版本相同不代表 namespace 等義，會攪亂隔離與遷移。",
+      "recommended_repair": "全部改用 hqmcf-qfc-mcf，提供 HQMCF-QFC→hqmcf-qfc-mcf legacy alias；同步 schema/profile regex、requirements、CR 與 example。",
+      "regression_oracle": "grep 不得在現行 enum 找到 HQMCF-QFC；合法值必須經 alias 映射；negative test 拒舊名。",
+      "residual_hold": "Owner namespace/migration 未凍結。",
+      "remediation_refs": [
+        "R-E12-16"
+      ],
+      "disposition": "CLOSED_IN_REMEDIATED_DOCUMENT_SCHEMA_OR_HARNESS_SCOPE",
+      "product_runtime_status": "HOLD / FAIL_CLOSED",
+      "claim_scope": "TEST_ENV_ONLY"
+    },
+    {
+      "gap_id": "LL-GAP-02",
+      "source_stream": "lower_lineage",
+      "title": "IR4 缺少下位與 SUNF v3 要求的 CP/TP/TNI 獨立證明欄",
+      "severity": "HIGH",
+      "category": "math_guard_drift",
+      "source_locator": "source/HQMCF-QFC V7.0-MCF_藍圖.md:77",
+      "short_quote": "IR4 必須 CP/TP/TNI 等 domain guard",
+      "target_locator": "AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/e12-cre-kaf-blueprint-2026-12-25/deliverables/contracts/e12-cre-kaf-integration-contract-v1.schema.json:420-422",
+      "why": "HQMCF ADR-V703 與 SUNF v3 §10.2 明示 approved bridge + CP/TP/TNI + independent review；E12 的 CompileStageRecord 僅三個 nullable ref，未分拆 CP/TP/TNI，math_guard_ref 可為 null，且核心 Gate 只檢查三欄存在/非 null 就能過。",
+      "recommended_repair": "把 approved bridge、CP、TP、TNI、independent review 列為獨立 required proof refs 或等價複合 receipt 規定必含子證；缺任一即 INSUFFICIENT_BRIDGE。",
+      "regression_oracle": "逐一刪除各證的負例全拒；schema/semantic Gate 對應；正常 IR4 fixture 要有全部證明。",
+      "residual_hold": "IR4 及 HQMCF 門檻未證，維持 HOLD。",
+      "remediation_refs": [
+        "R-E12-07"
+      ],
+      "disposition": "CLOSED_IN_REMEDIATED_DOCUMENT_SCHEMA_OR_HARNESS_SCOPE",
+      "product_runtime_status": "HOLD / FAIL_CLOSED",
+      "claim_scope": "TEST_ENV_ONLY"
+    },
+    {
+      "gap_id": "LL-GAP-03",
+      "source_stream": "lower_lineage",
+      "title": "CT01–16 / MCF-L0–5 / profile_level 未入 E12 藍圖與 schema",
+      "severity": "HIGH",
+      "category": "level_namespace_crosswalk",
+      "source_locator": "AES_CKRS_LOOP_GLOBAL_UPGRADE_2026-12-23/deliverables/exports/CANONICAL_PLAN_E12_SUNF_V2_UPGRADED.md:283-288",
+      "short_quote": "CT01–CT16",
+      "target_locator": "AES_CKRS_LOOP_GLOBAL_UPGRADE_2026-12-23/deliverables/exports/CANONICAL_PLAN_E12_SUNF_V2_UPGRADED.md:144-145",
+      "why": "下位 HQMCF 有 CT01–Discovery → CT16–Evolution Admission 16 階段與 MCF-L0–L5 profile；canonical 明定 CT01–16 是 QFC→QRF adapter、profile_level 與 ir_level 分欄；E12 只寫 MCF profile/ir_level 抽象，schema 無 profile_level，也未列任何 CT 階段。",
+      "recommended_repair": "新增 CT01–16→QFC-CTFE-adapter、MCF-L0–5→profile_level、不混 ir_level 的 crosswalk；在 schema 加 profile_level 欄或明確分型，保留 adapter 非 E12-CTFE 的禁則。",
+      "regression_oracle": "CT 全 16 項與 MCF-L0–5 全列；schema 有 profile_level；負例拒 IR5、MCF 當第九 QF 或 CT 當 E12-CTFE 本體。",
+      "residual_hold": "MCF gates/CT adapter 未跑，HOLD。",
+      "remediation_refs": [
+        "R-E12-16"
+      ],
+      "disposition": "CLOSED_IN_REMEDIATED_DOCUMENT_SCHEMA_OR_HARNESS_SCOPE",
+      "product_runtime_status": "HOLD / FAIL_CLOSED",
+      "claim_scope": "TEST_ENV_ONLY"
+    },
+    {
+      "gap_id": "LL-GAP-04",
+      "source_stream": "lower_lineage",
+      "title": "HY L01–L08 八類資產未映射；44 tests/533 records/580 revisions 消失",
+      "severity": "HIGH",
+      "category": "lineage_mapping",
+      "source_locator": "source/HY-LTK/HY-LTK_藍圖_2026-12-14_rc2.md:24881-24892",
+      "short_quote": "L01 Source Corpus",
+      "target_locator": "AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/e12-cre-kaf-blueprint-2026-12-25/deliverables/E12-CRE × E12-KAF_工程整合藍圖.md:468-474",
+      "why": "HY rc.2 提供 L01–L08（Source Corpus 到 Artifact Index）及其 types，並以 44 local tests（shape-only）、419 baseline+161 delta→533 effective、580 revisions 記錄候選分母；E12 只收 127 entries/17,155 segments 等資料計數與五 facet 吸收表，沒有 L01–L08 對映，亦未記 44/533/580 的 limited scope。",
+      "recommended_repair": "加 L01–L08→KAF facet/subtype 對映，列 exact HY 分母與 scope=PASS_LOCAL_CANDIDATE_SHAPE_ONLY；明確 public CI/readback 不等於 semantic coverage 或 L3–L5。",
+      "regression_oracle": "交叉表八項齊全；機讀 HY 摘要包含 44/533/580 與 source hash；negative test 不得把 127 entries/公開 CI 當 E12 名冊/正式驗收。",
+      "residual_hold": "HY private/corpus/rights 未審計，formal qualification HOLD。",
+      "remediation_refs": [
+        "R-E12-17"
+      ],
+      "disposition": "PARTIALLY_CLOSED_DOCUMENT_SCHEMA_HARNESS_RESIDUAL_OWNER_RUNTIME_HOLD",
+      "product_runtime_status": "HOLD / FAIL_CLOSED",
+      "claim_scope": "TEST_ENV_ONLY"
+    },
+    {
+      "gap_id": "LL-GAP-05",
+      "source_stream": "lower_lineage",
+      "title": "12-EDD 八種 record kind 與 identity tuple 未映射到 KAF envelope",
+      "severity": "HIGH",
+      "category": "record_kind_crosswalk",
+      "source_locator": "source/12-EDD_12經統一工程解碼字典_藍圖.md:166-175",
+      "short_quote": "LEX | raw_surface, pos, sense_candidates, context, alternatives",
+      "target_locator": "AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/e12-cre-kaf-blueprint-2026-12-25/deliverables/contracts/e12-cre-kaf-integration-contract-v1.schema.json:162-274",
+      "why": "下位 12-EDD envelope 必填 source（edition/file/sha256/start/end/span_sha256/rights_ref）、deps、payload、schema_ref，kind 固定 LEX/REL/PAT/ARC/IR/AFC/Conflict/Receipt；E12 KAF 只保留五 facets 與簡化 strings，沒有 payload/schema_ref，也未列 kind mapping，source rights/span 欄位不完整。",
+      "recommended_repair": "增加 record_kind 或 schema_ref/payload/source span 結構，列八 kind→facet/subtype 映射；保留 rights_ref/span_sha256/deps digest 與 append-only。",
+      "regression_oracle": "schema example 覆蓋八 kind、rights/span/deps 完整；unknown kind 或未映射 payload 被拒；正反例可重建 E12-EDD envelope。",
+      "residual_hold": "正式 schema/transition 與 rights 仍未凍結，HOLD。",
+      "remediation_refs": [
+        "R-E12-18"
+      ],
+      "disposition": "CLOSED_IN_REMEDIATED_DOCUMENT_SCHEMA_OR_HARNESS_SCOPE",
+      "product_runtime_status": "HOLD / FAIL_CLOSED",
+      "claim_scope": "TEST_ENV_ONLY"
+    },
+    {
+      "gap_id": "LL-GAP-06",
+      "source_stream": "lower_lineage",
+      "title": "QF01–QF08 在 HQMCF 來源內有兩套角色標籤，E12 只留數字區間未裁決",
+      "severity": "HIGH",
+      "category": "source_role_drift",
+      "source_locator": "source/HQMCF-QFC V7.0-MCF_藍圖.md:171",
+      "short_quote": "固定原 QF01–08 taxonomy：文殊/大威德＝decomposition，普賢/步擲＝forward",
+      "target_locator": "source/HQMCF-QFC V7.0-MCF_藍圖.md:224",
+      "why": "HQMCF 第 171 行固定 QF01–08 taxonomy 為 decomposition/forward/coupling/flywheel-resource/search/control/observation/backward；第 224 行 CTFE profile 卻改成 decomposition/forward/coupling/resource search/destructive test/exact check/RCA，兩套標籤內在衝突。E12 只寫 QF01–08 名稱，未裁決哪一套是現行對映。",
+      "recommended_repair": "在 crosswalk 明列 canonical QF01–08 名稱、工作定義、可接受 alias 或把 line 224 標成歷史/待裁決；要求 Owner/數理 reviewer 關閉語義差異並加 negative tests。",
+      "regression_oracle": "QF01–08 表固定；任何 QF 標籤變動必須失敗並指向 CR；CTFE/Gate 引用 canonical 或宣告 alias。",
+      "residual_hold": "HQMCF G0/G4/G10–G11 仍 OPEN/MISSING/BLOCKED；不由本 lane 裁定。",
+      "remediation_refs": [
+        "R-E12-16"
+      ],
+      "disposition": "PARTIALLY_CLOSED_DOCUMENT_SCHEMA_HARNESS_RESIDUAL_OWNER_RUNTIME_HOLD",
+      "product_runtime_status": "HOLD / FAIL_CLOSED",
+      "claim_scope": "TEST_ENV_ONLY"
+    },
+    {
+      "gap_id": "LL-GAP-07",
+      "source_stream": "lower_lineage",
+      "title": "D0–D7 與 IR0–IR4 的明細對映未對齊下位/上位正式表",
+      "severity": "MEDIUM",
+      "category": "ir_stage_drift",
+      "source_locator": "source/12-EDD_12經統一工程解碼字典_藍圖.md:197-199",
+      "short_quote": "IR0 原文、IR1 語境、IR2 關係、IR3 規格保留",
+      "target_locator": "AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/e12-cre-kaf-blueprint-2026-12-25/deliverables/E12-CRE × E12-KAF_工程整合藍圖.md:408",
+      "why": "12-EDD 字典已列 D0–D3 階段 I 與 D4–D7 階段 II，並明列 IR0 原文/IR1 語境/IR2 關係/IR3 規格；SUNF v3 §10.2 亦列 IR0–IR4 定義。E12 表只寫 D0「來源固定」、D1/D2「詞義/關係」和 IR0–IR2 待凍結，未建立逐階段輸出→IR layer 對照；D6 只寫雙向追溯而略去「run/counterexample→spec→span→research」。",
+      "recommended_repair": "加入 D0–D7→IR0–IR4 表格（含輸入/輸出/退出/拒收），對齊 SUNF v3 與 12-EDD 原文；使用同一候選名稱或註明差異並列 CR，不把「待凍結」當無定義。",
+      "regression_oracle": "schema/gate 檢查 stage 與 ir_level 合法組合；D0–D7 九欄（0–7）與 IR0–4 五欄有 crosswalk；負例拒 D8/IR5/未對映輸出。",
+      "residual_hold": "Owner 未凍結名稱/欄位；實際編譯 NOT_RUN。",
+      "remediation_refs": [
+        "R-E12-16"
+      ],
+      "disposition": "CLOSED_IN_REMEDIATED_DOCUMENT_SCHEMA_OR_HARNESS_SCOPE",
+      "product_runtime_status": "HOLD / FAIL_CLOSED",
+      "claim_scope": "TEST_ENV_ONLY"
+    },
+    {
+      "gap_id": "LL-GAP-08",
+      "source_stream": "lower_lineage",
+      "title": "E10-10T / E12-11+1 / PRIOR-11+1 名冊與成員名稱沒有完整 crosswalk",
+      "severity": "MEDIUM",
+      "category": "roster_label_drift",
+      "source_locator": "source/12-EDD × HY-LTK × SUNF-VNMCE/E10-SUNF-VNMCE/E10-EDD_十經統一工程解碼字典_藍圖.md:70",
+      "short_quote": "十經基線（版本須核准）：金剛 T0235、法華 T0262、中論 T1564（根頌與註分離）、華嚴 T0279",
+      "target_locator": "AES_CKRS_LOOP_SUNF_HMGF_BLUEPRINT_V3_2026-12-24/deliverables/SUNF-VNMCE_V2.0-HMGF_工程整合藍圖.md:705-716",
+      "why": "E10 原文是十經＋道德經共同基底，不計道德經入十經；E12 候選改 11 經＋S12，且下位用 P-B01..P-S12 與「中論」，SUNF v3 用 P-B02「根本中頌」；PRIOR-11+1 在 canonical 只是 legacy-01..11 佔位。E12 藍圖只說名冊待 Owner，未列這些差異與 ID/別名，容易混算。",
+      "recommended_repair": "加 3-namespace roster/alias crosswalk（E10-10T、E12-11+1、PRIOR-11+1）；列 B01–B08、D09–D11、S12 的正式名/版本/rights/HOLD，明確 B02 中論=根本中頌候選且不自動同義；PRIOR 佔位永不當已證成員。",
+      "regression_oracle": "名冊/類型表完整且每個成員有 canonical ID、版本狀態與 rights；namespace 混用/計數混算被拒。",
+      "residual_hold": "原典 editions/rights 與名冊 Owner 凍結未完成。",
+      "remediation_refs": [
+        "R-E12-18"
+      ],
+      "disposition": "PARTIALLY_CLOSED_DOCUMENT_SCHEMA_HARNESS_RESIDUAL_OWNER_RUNTIME_HOLD",
+      "product_runtime_status": "HOLD / FAIL_CLOSED",
+      "claim_scope": "TEST_ENV_ONLY"
+    },
+    {
+      "gap_id": "LL-GAP-09",
+      "source_stream": "lower_lineage",
+      "title": "V5.5→E10→E12→SUNF 詞彙/責任 crosswalk 未在 E12 承接",
+      "severity": "MEDIUM",
+      "category": "concept_lineage_crosswalk",
+      "source_locator": "source/12-EDD × HY-LTK × SUNF-VNMCE/道德經_工程解碼字典/道德經&VNMCE_道德經解碼字典V5.5_藍圖.md:44971",
+      "short_quote": "Post-Agent：Holon／Manifold Cell／Manifold Holon Cell（MHC）",
+      "target_locator": "AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/e12-cre-kaf-blueprint-2026-12-25/deliverables/E12-CRE × E12-KAF_工程整合藍圖.md:295",
+      "why": "V5.5 明示 Agent Dynamics 取代 Harness 主體但仍保留作用強制/安全；最後定名 MHC/Cell/Holon；RPDF/RPS/RPD/RPF/RPEP 術語主要在 E10/E12_SWOF 承接而不是 V5.5 字面。SUNF v3 §10.4 有完整概念→RPDF/VAGF/MHC crosswalk；E12 只在 §5.1 一行名字清單，沒有概念原意/scope tag，未來 AI 可能誤把概念、歷史詞、現行 primary schema 混為同一層。",
+      "recommended_repair": "引用 SUNF v3 §10.4 crosswalk 到 E12 §5/§6；明列 RPDF×RPEP、RPS/RPD/RPF、VAGF/MGC/QSRF、MHC/Cell/Holon 的前後責任；加 scope tag 與禁「legacy primary」測試。",
+      "regression_oracle": "E12 文件中每個新本體詞有對應原意/責任/不可越界；V5.5/RPDF 混淆負例被拒；不改寫 V5.5 歷史 bytes。",
+      "residual_hold": "V5.5 義理與 rights 未獨立核實；本輪不稱史實/物理證明。",
+      "remediation_refs": [
+        "CROSS_DOCUMENT_CONSISTENCY_MATRIX",
+        "R-E12-05"
+      ],
+      "disposition": "CLOSED_IN_REMEDIATED_DOCUMENT_SCHEMA_OR_HARNESS_SCOPE",
+      "product_runtime_status": "HOLD / FAIL_CLOSED",
+      "claim_scope": "TEST_ENV_ONLY"
+    },
+    {
+      "gap_id": "LL-GAP-10",
+      "source_stream": "lower_lineage",
+      "title": "12-EDD M01–M12 未被 E12 藍圖具名承接",
+      "severity": "MEDIUM",
+      "category": "module_id_drift",
+      "source_locator": "source/12-EDD_12經統一工程解碼字典_藍圖.md:130-144",
+      "short_quote": "M01 Canonical Corpus",
+      "target_locator": "AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/e12-cre-kaf-blueprint-2026-12-25/deliverables/E12-CRE × E12-KAF_工程整合藍圖.md:327",
+      "why": "12-EDD 字典列 M01 Canonical Corpus 到 M12 Compilation & Assurance 十二責任；E12 藍圖只列八個泛稱責任（來源、語義抽取、競爭假設、形式化、實驗、蒸餾、工程編譯、回饋更新），未建立 M01–M12→八責任/WP 的映射，原有 M06 CTFE/M07 Function Dictionary/M11 Evidence & Conflict 等名稱與責任會在接手中失去。",
+      "recommended_repair": "把 M01–M12 原 ID 與責任投影到 E12-CRE/KAF WP；八責任只作生命週期視角，不覆蓋十二模組；加 mapping table 與 no-orphan test。",
+      "regression_oracle": "crosswalk 完整；每個 M 模組有唯一下游責任與 gate；原 ID 被改寫/丟失即 fail。",
+      "residual_hold": "12-EDD 全候選、實作 NOT_RUN。",
+      "remediation_refs": [
+        "R-E12-18"
+      ],
+      "disposition": "PARTIALLY_CLOSED_DOCUMENT_SCHEMA_HARNESS_RESIDUAL_OWNER_RUNTIME_HOLD",
+      "product_runtime_status": "HOLD / FAIL_CLOSED",
+      "claim_scope": "TEST_ENV_ONLY"
+    },
+    {
+      "gap_id": "LL-GAP-11",
+      "source_stream": "lower_lineage",
+      "title": "同一 CKRS 0.7.0 在三份文件/收據有三個 tree digest 值",
+      "severity": "HIGH",
+      "category": "toolchain_evidence_drift",
+      "source_locator": "AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/global-integration-audit-2026-12-25/assurance/toolchain/ckrs-version.json:8",
+      "short_quote": "\"plugin_tree_sha256\": \"0b37a6eedb6fdf697f80bc5369d35e63719f40d1fb9f109c85b3e81466f32f7c\"",
+      "target_locator": "AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/e12-cre-kaf-blueprint-2026-12-25/deliverables/E12-CRE × E12-KAF_工程整合藍圖.md:700",
+      "why": "本 session 收據為 0b37a6…，E12 藍圖寫 25df2984…，SUNF v3 寫 266f35a8…，三者都標 CKRS 0.7.0；無 observed_at/path/readback 綁定與時間漂移說明，不能用「以收據為準」推導一致性。",
+      "recommended_repair": "以本 session 最新收據為唯一 current evidence，寫完整 tree hash、observation time、plugin root 類別（不洩露敏感路徑）、receipt sha 與前值 drift note；把歷史值列為 prior observation，不改 source bytes。",
+      "regression_oracle": "machine manifest/blueprint/receipts 三者 cross-check；digest 不符即 BLOCK；外部漂移需另列時間證據，不得重簽當有效。",
+      "residual_hold": "外部工具快取/時間漂移；本 lane 無重新 attestation。",
+      "remediation_refs": [
+        "R-E12-23"
+      ],
+      "disposition": "CLOSED_IN_REMEDIATED_DOCUMENT_SCHEMA_OR_HARNESS_SCOPE",
+      "product_runtime_status": "HOLD / FAIL_CLOSED",
+      "claim_scope": "TEST_ENV_ONLY"
+    },
+    {
+      "gap_id": "LL-GAP-12",
+      "source_stream": "lower_lineage",
+      "title": "12-EDD envelope 狀態/record 結構與 KAF 八狀態/五 facets 的擴張無 migration 說明",
+      "severity": "MEDIUM",
+      "category": "status_semantics_drift",
+      "source_locator": "source/12-EDD_12經統一工程解碼字典_藍圖.md:185-196",
+      "short_quote": "\"LEX\",\"REL\",\"PAT\",\"ARC\",\"IR\",\"AFC\",\"CONFLICT\",\"RECEIPT\"",
+      "target_locator": "AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/e12-cre-kaf-blueprint-2026-12-25/deliverables/contracts/e12-cre-kaf-integration-contract-v1.schema.json:222-233",
+      "why": "12-EDD 明示 enum 不含 QUALIFIED（正式 qualification 由既有權威簽 receipt），E12 KAF 則加入 QUALIFIED/SUPPORTED/RAW/SUPERSEDED 並把 record kind 改成五 facets；沒有 kind/status migration 或「QUALIFIED 只讀外部 receipt」的 mapping，會發生狀態升格/分類丟失；另 HY 使用非法 QUARANTINED_CANDIDATE 更放大此缺口。",
+      "recommended_repair": "列 12-EDD status→KAF state 對照與 qualification_ref 只引用外部 receipt；新增 `record_kind`/subtype 與 disallowed-state 負例；HY quarantine 用 metadata 欄而非非法 state。",
+      "regression_oracle": "遷移表完整；所有 kind/status 合法組合可驗；QUALIFIED 無 qualification_ref 被拒；非法 QUARANTINED_CANDIDATE 被拒。",
+      "residual_hold": "Owner/record schema 未凍結，HOLD。",
+      "remediation_refs": [
+        "R-E12-05",
+        "R-E12-18"
+      ],
+      "disposition": "CLOSED_IN_REMEDIATED_DOCUMENT_SCHEMA_OR_HARNESS_SCOPE",
+      "product_runtime_status": "HOLD / FAIL_CLOSED",
+      "claim_scope": "TEST_ENV_ONLY"
+    },
+    {
+      "gap_id": "TOOL-GAP-01",
+      "source_stream": "toolchain",
+      "title": "AES 14 項能力與 PA-ASES 具名工具沒有逐項進入 E12 設計",
+      "severity": "HIGH",
+      "category": "capability_routing_coverage",
+      "source_locator": "source/E12-CRE V2.0 x E12-KAF_討論.md:1416-1439",
+      "short_quote": "AES R10 已具備每任務考慮 14 項能力的路由契約",
+      "target_locator": "AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/e12-cre-kaf-blueprint-2026-12-25/deliverables/E12-CRE × E12-KAF_工程整合藍圖.md:122-136",
+      "why": "來源要求 14 能力全量考慮（不等於全跑）與 OIRP/SBB/CEE/OpenSpec/AMBP/RCC/DOP/TRC/JIT/EDL 具名責任；E12 藍圖只抽象成 AES/PA-ASES，無法檢驗是否漏接必要能力。",
+      "recommended_repair": "建立 14×E12 責任矩陣；把每項能力的 input/output/trigger/status/TRC/拒收責任寫入 table 或 JSON；明確「考慮」與「執行」分開。",
+      "regression_oracle": "矩陣檔案必須含全部 14 能力與 PA 工具；每列有 status 與 oracle；harness 檢查缺任一必要能力即 fail。",
+      "residual_hold": "AES 版本已升級為 1.0/r14，但本輪未宣稱 14 能力全跑/安裝。",
+      "remediation_refs": [
+        "R-E12-02"
+      ],
+      "disposition": "CLOSED_IN_REMEDIATED_DOCUMENT_SCHEMA_OR_HARNESS_SCOPE",
+      "product_runtime_status": "HOLD / FAIL_CLOSED",
+      "claim_scope": "TEST_ENV_ONLY"
+    },
+    {
+      "gap_id": "TOOL-GAP-02",
+      "source_stream": "toolchain",
+      "title": "具名科學計算與形式化工具鏈缺席技術選型與 TRC",
+      "severity": "HIGH",
+      "category": "scientific_stack_coverage",
+      "source_locator": "source/E12-CRE V2.0 x E12-KAF_討論.md:2332-2345",
+      "short_quote": "其中 Lean 尤其值得納入 E12-CRE",
+      "target_locator": "AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/e12-cre-kaf-blueprint-2026-12-25/deliverables/E12-CRE × E12-KAF_工程整合藍圖.md:122-136",
+      "why": "來源優先/候選 SymPy、NumPy、SciPy、QuTiP、Qiskit、PennyLane、Lean 4+mathlib4、Z3、Hypothesis、JAX；藍圖技術表完全無這些具名工具，D4/CRE04 無工具、版本、TRC、適用域與退出條件。",
+      "recommended_repair": "在 tool matrix 將每項列 CANDIDATE/HOLD/ADAPT，註明適用域、版本 pin/授權/反例、與 D4/CRE04 的接口；不宣稱已安裝。",
+      "regression_oracle": "矩陣包含所有具名科學工具；缺 Lean/Z3/SymPy/QuTiP 等即覆蓋 fail；每項有狀態/邊界/TRC 欄。",
+      "residual_hold": "無安裝、無 Lean/形式證明重跑；維持 NOT_RUN。",
+      "remediation_refs": [
+        "A9",
+        "R-E12-19"
+      ],
+      "disposition": "CLOSED_IN_REMEDIATED_DOCUMENT_SCHEMA_OR_HARNESS_SCOPE",
+      "product_runtime_status": "HOLD / FAIL_CLOSED",
+      "claim_scope": "TEST_ENV_ONLY"
+    },
+    {
+      "gap_id": "TOOL-GAP-03",
+      "source_stream": "toolchain",
+      "title": "工具狀態、角色與退出條件沒有 machine-readable 選擇契約",
+      "severity": "HIGH",
+      "category": "selection_contract_missing",
+      "source_locator": "source/E12-CRE V2.0 x E12-KAF_討論.md:1716-1724",
+      "short_quote": "資格是對當時指定的 AES 工程環境、版本與使用契約成立",
+      "target_locator": "AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/e12-cre-kaf-blueprint-2026-12-25/deliverables/E12-CRE × E12-KAF_工程整合藍圖.md:122-136",
+      "why": "來源強調 AES 8/8 工具資格只對特定環境成立，未入 Toolchain 的工具不得稱 ACTIVE；E12 §1.6 Markdown 表把若干項目標優先/候選，但沒有逐工具 status、owner、TRC ref、probe、退出/回退與量測條件，無法防「候選被寫成已採用」。",
+      "recommended_repair": "新增 tool_selection_matrix.json（本案 matrix schema）及 strict schema：name/category/source/sunf/e12/role/status/anti_downgrade/oracle/exit/rollback/TRC ref；E12 藍圖引用它並要求 missing/unknown 即 HOLD。",
+      "regression_oracle": "matrix schema/validator 通過；候選/採納/禁止 enum 檢查；任何工具無 status 或 candidate 冒充 ADOPT/QUALIFIED 即 fail。",
+      "residual_hold": "本矩陣全屬設計/治理處置，非安裝或 qualification 收據。",
+      "remediation_refs": [
+        "R-E12-19",
+        "tool-technology-coverage-matrix"
+      ],
+      "disposition": "CLOSED_IN_REMEDIATED_DOCUMENT_SCHEMA_OR_HARNESS_SCOPE",
+      "product_runtime_status": "HOLD / FAIL_CLOSED",
+      "claim_scope": "TEST_ENV_ONLY"
+    },
+    {
+      "gap_id": "TOOL-GAP-04",
+      "source_stream": "toolchain",
+      "title": "原典/文獻/檢索候選集合被窄化，未記錄 disposition 與權利邊界",
+      "severity": "HIGH",
+      "category": "source_retrieval_coverage",
+      "source_locator": "source/E12-CRE V2.0 x E12-KAF_討論.md:2355-2368,3237-3263",
+      "short_quote": "CBETA",
+      "target_locator": "AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/e12-cre-kaf-blueprint-2026-12-25/deliverables/E12-CRE × E12-KAF_工程整合藍圖.md:126-134",
+      "why": "來源具名 CBETA/xml-p5、SuttaCentral、ctext、arXiv/OpenAlex/Crossref/Unpaywall/Zotero、Obsidian/MkDocs、GROBID、LightRAG/Graphiti/Neo4j/RDFLib 等；藍圖只保留少數候選或用 CBETA 作私密禁止例，未列每項 rights/status/why-rejected；使授權、重疊與未來擴展不可追。",
+      "recommended_repair": "在矩陣逐項 disposition：ADOPT/ADAPT/CANDIDATE/SUPPORT_ONLY/REJECT/HOLD，加權利/版本/重疊比較/退出條件；不在初期全量部署 LightRAG+Graphiti+Neo4j。",
+      "regression_oracle": "矩陣全列具名來源/檢索工具；每列有 status/owner/rights/退出；未列即 coverage fail。",
+      "residual_hold": "來源全文/權利未閉合；CBETA 等只能候選/HOLD。",
+      "remediation_refs": [
+        "R-E12-19",
+        "tool-technology-coverage-matrix"
+      ],
+      "disposition": "CLOSED_IN_REMEDIATED_DOCUMENT_SCHEMA_OR_HARNESS_SCOPE",
+      "product_runtime_status": "HOLD / FAIL_CLOSED",
+      "claim_scope": "TEST_ENV_ONLY"
+    },
+    {
+      "gap_id": "TOOL-GAP-05",
+      "source_stream": "toolchain",
+      "title": "代碼索引、靜態分析、實驗管理與 CI 具名工具未逐一列出",
+      "severity": "MEDIUM",
+      "category": "code_experiment_tooling_coverage",
+      "source_locator": "source/E12-CRE V2.0 x E12-KAF_討論.md:2370-2386,3265-3281",
+      "short_quote": "代碼圖譜應優先從編譯器、語法樹、語言服務及靜態分析產生",
+      "target_locator": "AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/e12-cre-kaf-blueprint-2026-12-25/deliverables/E12-CRE × E12-KAF_工程整合藍圖.md:129-133",
+      "why": "來源另有 LSP、Semgrep、CodeQL、DVC、MLflow、Jupyter、Papermill、Snakemake、mise、uv、pytest、GitHub Actions 等；藍圖只列幾個索引/測試工具，未列角色、TRC、資料規模門檻或非核心禁止；未來容易重複/漏接。",
+      "recommended_repair": "逐項加入矩陣，標明本輪 candidate/support/reject/adapt 與邊界（例如 Snakemake 僅科學子工作流、MLflow 非語義權威），附 TRC 退出條件。",
+      "regression_oracle": "工具矩陣包含全部具名工具；每項有狀態/邊界/測試；不得用抽象「代碼索引」代替具名選型。",
+      "residual_hold": "未安裝/未跑 CI 工具鏈；只文件審查。",
+      "remediation_refs": [
+        "R-E12-19",
+        "tool-technology-coverage-matrix"
+      ],
+      "disposition": "CLOSED_IN_REMEDIATED_DOCUMENT_SCHEMA_OR_HARNESS_SCOPE",
+      "product_runtime_status": "HOLD / FAIL_CLOSED",
+      "claim_scope": "TEST_ENV_ONLY"
+    },
+    {
+      "gap_id": "TOOL-GAP-06",
+      "source_stream": "toolchain",
+      "title": "AIKD / ARIS / SuperARIS 等科研方法供體未進入工具矩陣與藍圖",
+      "severity": "MEDIUM",
+      "category": "research_method_coverage",
+      "source_locator": "source/E12-CRE V2.0 x E12-KAF_討論.md:2140-2189,2872",
+      "short_quote": "優先複用 AES-CKRS 已有的 AIKD 與 ARIS 方法，而不是再自造一套科研蒸餾框架",
+      "target_locator": "AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/e12-cre-kaf-blueprint-2026-12-25/deliverables/E12-CRE × E12-KAF_工程整合藍圖.md:122-136",
+      "why": "來源把 AIKD、ARIS v0.4.28 三類已吸收方法列為核心複用，SuperARIS/ResearchClawBench 為有限參考；藍圖完全無 AIKD/ARIS/SuperARIS 名稱與邊界，造成工具矩陣無法驗證「不自造」與方法來源的 license/版本限制。",
+      "recommended_repair": "矩陣與報告加入 AIKD/ARIS/SuperARIS/ResearchClawBench 條目（method donor/ADAPT/SUPPORT_ONLY）；列 CKRS 已吸收三法和未安裝 Runtime，並加 license/version/退出。",
+      "regression_oracle": "矩陣含 AIKD/ARIS 等具名項；狀態與不可採原因明列；AIKD 方法不得被寫成新蒸餾框架。",
+      "residual_hold": "AIKD/ARIS 未實跑/未重新認證；僅文件層 disposition。",
+      "remediation_refs": [
+        "R-E12-14",
+        "R-E12-19",
+        "tool-technology-coverage-matrix"
+      ],
+      "disposition": "CLOSED_IN_REMEDIATED_DOCUMENT_SCHEMA_OR_HARNESS_SCOPE",
+      "product_runtime_status": "HOLD / FAIL_CLOSED",
+      "claim_scope": "TEST_ENV_ONLY"
+    },
+    {
+      "gap_id": "TOOL-GAP-07",
+      "source_stream": "toolchain",
+      "title": "Schema、canonicalization、provenance 與供應鏈安全標準沒有逐項列出",
+      "severity": "MEDIUM",
+      "category": "standards_security_coverage",
+      "source_locator": "source/12-EDD_12經統一工程解碼字典_藍圖.md:97-106",
+      "short_quote": "JSON Schema 2020-12",
+      "target_locator": "AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/e12-cre-kaf-blueprint-2026-12-25/deliverables/E12-CRE × E12-KAF_工程整合藍圖.md:133,552-557",
+      "why": "下位來源具名 JSON Schema 2020-12、python-jsonschema、Pydantic、SHACL/PROV-O、RFC 8785 JCS、SLSA、GitHub artifact attestations、OpenSSF Scorecard、OWASP Actions Security、W3C Trace Context；E12 只說自訂 strict schema subset/secret scan，沒有版本/角色/與標準差異。",
+      "recommended_repair": "在矩陣/契約列標準與工具狀態；針對自訂 subset validator 寫差異表與負例，安全標準以 SUPPORT_ONLY/CANDIDATE 進 TRC，不稱認證。",
+      "regression_oracle": "差異表存在；schema 行為測試符合宣稱 subset；SLSA/attestation 不以 digest 自稱簽章；cov 覆蓋全部具名標準。",
+      "residual_hold": "標準版本/供應鏈工具未取得/未驗證；不得宣稱合規認證。",
+      "remediation_refs": [
+        "R-E12-19",
+        "A9"
+      ],
+      "disposition": "CLOSED_IN_REMEDIATED_DOCUMENT_SCHEMA_OR_HARNESS_SCOPE",
+      "product_runtime_status": "HOLD / FAIL_CLOSED",
+      "claim_scope": "TEST_ENV_ONLY"
+    },
+    {
+      "gap_id": "TOOL-GAP-08",
+      "source_stream": "toolchain",
+      "title": "CKRS tree digest 不一致，工具 selection 證據不可重現",
+      "severity": "HIGH",
+      "category": "receipt_binding_integrity",
+      "source_locator": "AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/global-integration-audit-2026-12-25/assurance/toolchain/ckrs-version.json:8",
+      "short_quote": "\"plugin_tree_sha256\": \"0b37a6eedb6fdf697f80bc5369d35e63719f40d1fb9f109c85b3e81466f32f7c\"",
+      "target_locator": "AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/e12-cre-kaf-blueprint-2026-12-25/deliverables/E12-CRE × E12-KAF_工程整合藍圖.md:700",
+      "why": "E12 藍圖/SUNF v3/current receipt 三個 CKRS 0.7.0 tree 值不同且缺 observed_at；工具鏈矩陣與 receipt 不能相互驗證，會使「已掛載/以收據為準」成為不可重算宣稱。",
+      "recommended_repair": "統一 current receipt 欄（完整 tree hash、observed_at、receipt path）、保留 prior observations 為 drift；manifest 參照同一 digest；不得自稱 host attestation。",
+      "regression_oracle": "重算 digest 與 manifest 相符；blueprint receipt mismatch 即 fail；drift 記錄有時間且不覆寫。",
+      "residual_hold": "可變外部環境；本 lane 無重新 attestation。",
+      "remediation_refs": [
+        "R-E12-23",
+        "A21"
+      ],
+      "disposition": "CLOSED_IN_REMEDIATED_DOCUMENT_SCHEMA_OR_HARNESS_SCOPE",
+      "product_runtime_status": "HOLD / FAIL_CLOSED",
+      "claim_scope": "TEST_ENV_ONLY"
+    },
+    {
+      "gap_id": "G-RT-01",
+      "source_stream": "redteam_gap",
+      "title": "E12 HandoffEnvelope v1 與 SUNF v3 strict Handoff 不相容",
+      "severity": "BLOCKER",
+      "category": "integration_contract_conflict",
+      "source_locator": "E12-CRE × E12-KAF_工程整合藍圖.md:303,311,172",
+      "short_quote": "KAF→SUNF handoff 必須帶 `aes_manifest_ref`、subject/scope digest、contract versions、`GEN2_ONTOLOGY_V3`、mapped types、TTL、open CRs、`authority_granted=false`；本輪 schema 不覆寫或重新命名 SUNF v3 欄位。",
+      "target_locator": "e12-cre-kaf-integration-contract-v1.schema.json::$defs.HandoffEnvelope; e12_gate.py:160-172",
+      "why": "E12 schema Handoff required 只有 handoff_id/from_domain/to_domain/ontology_version/scope_ref/mapped_types/records/ttl_seconds/authority_granted/cr_refs；缺 v3 的 aes_manifest_ref、subject_digest、scope_digest、contract_versions、requested_authority、issued_at/expires_at。探針把 v3 aes_manifest_ref 加到 E12 handoff，validate_example 回 `$:ADDITIONAL_PROPERTY:aes_manifest_ref`，故 E12 不能同時滿足 v3 strict handoff。",
+      "recommended_repair": "E12 HandoffEnvelope 直接採用 v3 required 欄位（或以獨立 kind/version wrap v3，不得同名異義）；加 cross-version adapter 與 negative tests：缺任一 v3 必要欄→REJECT，v3 payload 在 E12 必須可無損映射。",
+      "regression_oracle": "E12 example 與 v3 example 經統一 strict decoder 均通過；逐欄刪除 aes_manifest_ref/subject_digest/scope_digest/contract_versions/requested_authority/issued_at/expires_at 皆 REJECT；E12 加 v3 field 不得回 ADDITIONAL_PROPERTY。",
+      "residual_hold": "Owner/K0/Oracle/rights/version freeze 未完成；即使修好，SUNF Runtime handoff 仍只 READ_ONLY 候選、RUNTIME_EFFECT 未授權。",
+      "remediation_refs": [
+        "R-E12-03",
+        "test_handoff_v2_requires_sunf_v3_fields_and_rejects_legacy"
+      ],
+      "disposition": "CLOSED_IN_REMEDIATED_DOCUMENT_SCHEMA_OR_HARNESS_SCOPE",
+      "product_runtime_status": "HOLD / FAIL_CLOSED",
+      "claim_scope": "TEST_ENV_ONLY"
+    },
+    {
+      "gap_id": "G-RT-02",
+      "source_stream": "redteam_gap",
+      "title": "四軸證據 gate 可把 UNRESOLVED／NOT_PERFORMED／MISMATCH 偽裝成 SUPPORTED",
+      "severity": "BLOCKER",
+      "category": "destructive_omission",
+      "source_locator": "SUNF-VNMCE_V2.0-HMGF_工程整合藍圖.md:525; CANONICAL_PLAN_E12_SUNF_V2_UPGRADED.md:522-525",
+      "short_quote": "四軸不得以平均分、百分制或價值分抵銷；任一硬 gate false → HOLD／FAIL_CLOSED。",
+      "target_locator": "e12_gate.py:146-158; contracts/examples/evidence-claim.json:8-15",
+      "why": "validate_evidence_claim 只檢查 axes enum、semantic_alignment=VERIFIED 需 quote、SUPPORTED 且 provenance=MISSING；不檢查 challenge_required 與 challenge=UNRESOLVED/NOT_TRIGGERED、不拒 provenance=NOT_PERFORMED/PARTIAL、不拒 independence=CONFLICTED、不拒 semantic_alignment=MISMATCH+SUPPORTED。現行 evidence-claim.json 範例即 SUPPORTED+challenge_required=true+UNRESOLVED 且 validate_example ok=true；另三個 mutation 也全通過。",
+      "recommended_repair": "四軸硬 AND：challenge_required=true 時 challenge 不得 UNRESOLVED/NOT_TRIGGERED/NOT_PERFORMED；MISMATCH/CONFLICTED/NOT_PERFORMED/PARTIAL 不得 SUPPORTED；SUPPORTED 需 provenance=VERIFIED、semantic_alignment=VERIFIED、challenge RESISTED 或正式 NOT_REQUIRED；更新 example 與 negative tests。",
+      "regression_oracle": "NC-32/33/34 等 mutation 使 validate_example 回非空 errors；正例 SUPPORTED 必須四軸全符合硬 AND。",
+      "residual_hold": "研究證據不等於 Owner 核准或產品 qualification；語義真值由來源與 review 決定。",
+      "remediation_refs": [
+        "R-E12-24",
+        "test_evidence_axes_hard_gate"
+      ],
+      "disposition": "CLOSED_IN_REMEDIATED_DOCUMENT_SCHEMA_OR_HARNESS_SCOPE",
+      "product_runtime_status": "HOLD / FAIL_CLOSED",
+      "claim_scope": "TEST_ENV_ONLY"
+    },
+    {
+      "gap_id": "G-RT-03",
+      "source_stream": "redteam_gap",
+      "title": "E12 EffectReceipt NOT_APPLIED 與 APPLIED 安全欄位不完整",
+      "severity": "BLOCKER",
+      "category": "destructive_omission",
+      "source_locator": "E12-CRE × E12-KAF_工程整合藍圖.md:304,612; contracts/examples/effect-receipt.json:7-12",
+      "short_quote": "KAF 不得收未 reconcile 的 effect 當合格資產；UNKNOWN→SAFE_HOLD；NOT_APPLIED 最多一次；APPLIED 必 actual readback。",
+      "target_locator": "e12_gate.py:174-189; e12-cre-kaf-integration-contract-v1.schema.json::$defs.EffectReceipt",
+      "why": "validate_effect_receipt 對 NOT_APPLIED 只檢查 retry_count>1，未要求 reconcile_ref、未要求 disposition=ONE_RETRY_ALLOWED/SAFE_HOLD、未拒 ACCEPTED；探針 status=NOT_APPLIED, disposition=ACCEPTED, reconcile_ref=null, readback_digest=null, actual_outcome=null, retry_count=0 回 ok=true。APPLIED 只要求非空 readback_digest 與 actual_outcome，schema 無 provider_receipt_ref/readback_ref/readback_observed_at/idempotency/payload/scope digest；dummy digest/outcome mutation 亦 ok=true。",
+      "recommended_repair": "E12 EffectReceipt 對齊 v3 RoundGuard 欄位或引用 v3 schema；NOT_APPLIED 必須 disposition∈{ONE_RETRY_ALLOWED,SAFE_HOLD} 且 reconcile_ref 非空；APPLIED 必須 disposition=ACCEPTED、provider_receipt_ref/readback_ref/readback_digest/readback_observed_at 完整且 digest 綁定；UNKNOWN 必須 SAFE_HOLD+reconcile_ref；加對應 semantic gate 與回歸 tests。",
+      "regression_oracle": "NC-17/18 回 errors；NOT_APPLIED+ACCEPTED、缺 reconcile_ref、APPLIED 缺 provider/readback/time、同 key 異 payload 均被拒；合法 UNKNOWN/APPLIED positive examples 仍通過。",
+      "residual_hold": "SUNF Runtime 未建，actual provider readback 不存在；修補後仍不得產生 Runtime receipt 或 LKG 升格。",
+      "remediation_refs": [
+        "R-E12-04",
+        "test_effect_receipt_hard_rules"
+      ],
+      "disposition": "CLOSED_IN_REMEDIATED_DOCUMENT_SCHEMA_OR_HARNESS_SCOPE",
+      "product_runtime_status": "HOLD / FAIL_CLOSED",
+      "claim_scope": "TEST_ENV_ONLY"
+    },
+    {
+      "gap_id": "G-RT-04",
+      "source_stream": "redteam_gap",
+      "title": "SUNF effect reconcile 未綁 observed/readback digest、UNKNOWN 未要求 evidence、idempotency 無持久 ledger",
+      "severity": "BLOCKER",
+      "category": "destructive_omission",
+      "source_locator": "SUNF-VNMCE_V2.0-HMGF_工程整合藍圖.md:458,461,411",
+      "short_quote": "APPLIED 需真 readback（ref＋digest＋time＋provider receipt）；同 key 異 payload／scope→QUARANTINE；UNKNOWN 先 effect_reconcile(effect_id,outcome,evidence)。",
+      "target_locator": "sunf_gate.py:134-158; test_sunf_gate.py:99-123",
+      "why": "reconcile_effect 對 APPLIED 只檢查 observed_digest/readback_digest 為 hex，不比較是否相等；探針 observed_digest=000...、readback_digest=111... 得 APPLIED_VERIFIED。UNKNOWN 直接回 SAFE_HOLD，不要求 reconcile_evidence_ref；idempotency 衝突只在 caller 主動傳 prior_applied 時檢查，無 ledger/歷史可查；無 prior 的同 key 異 payload 直接 APPLIED_VERIFIED。",
+      "recommended_repair": "EFFECT LEDGER 做成必要側輸入：APPLIED 要求 observed_digest==readback_digest（或明定 canonical digest 轉換）、receipt 綁 intent payload/scope/idempotency；UNKNOWN/NOT_APPLIED 必須有 reconcile_evidence_ref；idempotency 查詢強制而非 optional；negative tests 覆蓋無 prior 也 QUARANTINE。",
+      "regression_oracle": "digest mismatch、UNKNOWN 無 evidence、同 key 異 payload、無 prior ledger、第二次 NOT_APPLIED 皆回 SAFE_HOLD/QUARANTINE；正向 APPLIED 需 digest equality。",
+      "residual_hold": "UNKNOWN provider 對帳與重整仍要真外部 evidence；本修補只補契約/harness，不解除 Runtime HOLD。",
+      "remediation_refs": [
+        "R-E12-04",
+        "test_effect_ledger_idempotency_without_caller_prior"
+      ],
+      "disposition": "CLOSED_IN_REMEDIATED_DOCUMENT_SCHEMA_OR_HARNESS_SCOPE",
+      "product_runtime_status": "HOLD / FAIL_CLOSED",
+      "claim_scope": "TEST_ENV_ONLY"
+    },
+    {
+      "gap_id": "G-RT-05",
+      "source_stream": "redteam_gap",
+      "title": "KAF single registry、append-only、revision monotonic、collision QUARANTINE 與 stale closure 未由 registry-level harness 強制",
+      "severity": "BLOCKER",
+      "category": "destructive_omission",
+      "source_locator": "CANONICAL_PLAN_E12_SUNF_V2_UPGRADED.md:274; E12-CRE × E12-KAF_工程整合藍圖.md:389-393",
+      "short_quote": "append-only、不可後寫覆蓋；同 stable_id 的 revision 單調增加，parent_digest 指向前版；同 stable_id+同 revision 而 digest 不同→QUARANTINE；REVISED／REVOKED 沿 typed edges 令下游 STALE。",
+      "target_locator": "e12_gate.py:93-114; e12_verify.py:54-55",
+      "why": "validate_kaf_record 只有單筆 shape：抓 rev1 parent 非 null、rev>1 parent 空、部分狀態缺 ref。沒有 registry 狀態、沒有 parent_digest==前版 content_digest、沒有 revision 單調、沒有同 id+rev 異 digest QUARANTINE、沒有 typed_edges 端點/版本/digest/scope/requiredness 解析、沒有 stale closure。探針兩筆同 record_id+revision=1 不同 content_digest 都各別回 []；revision=3 任意 parent 回 []；STALE 任意 reason 回 []。",
+      "recommended_repair": "新增 registry-level append-only event ledger validator：stable_id/revision 唯一、revision 單調、parent_digest 對前版 content_digest、同 id+rev 異 digest→QUARANTINE、typed edges 有 from/to revision/digest/scope、revoke/invalidation 沿反向 edge 遞迴 stale；schema 增 revoke_ref/rights_ref/validity/observation_time/typed edge 結構；把 stale_closure 接進 validator。",
+      "regression_oracle": "成對 mutation 驗證 ledger validator 回 QUARANTINE/STALE_VIOLATION；合法 append-only revision 鏈、撤回後下游 stale、索引重建不改 canonical digest 作正向回歸。",
+      "residual_hold": "KAF 實作/Registry 儲存仍候選；Owner 名冊/rights、實際 append-only store、private isolation 仍 HOLD。",
+      "remediation_refs": [
+        "R-E12-05",
+        "test_registry_ledger_collision_revision_and_stale_closure"
+      ],
+      "disposition": "CLOSED_IN_REMEDIATED_DOCUMENT_SCHEMA_OR_HARNESS_SCOPE",
+      "product_runtime_status": "HOLD / FAIL_CLOSED",
+      "claim_scope": "TEST_ENV_ONLY"
+    },
+    {
+      "gap_id": "G-RT-06",
+      "source_stream": "redteam_gap",
+      "title": "Execution admission/grant 可被 may_effect、extra fields、scope_class 與可省略 lease_ref 繞過",
+      "severity": "BLOCKER",
+      "category": "destructive_omission",
+      "source_locator": "SUNF-VNMCE_V2.0-HMGF_工程整合藍圖.md:296,417-434",
+      "short_quote": "ENGINEERING_BUILD 與 RUNTIME_EFFECT 分帳、分 grant、分 TTL、分 evidence、分 acceptance scope；工程 grant/FSAR PASS 不得自動推導 RUNTIME_EFFECT grant。",
+      "target_locator": "sunf_gate.py:107-132; sunf_gate.py:70-105",
+      "why": "admit_effect 不檢查 scope.may_effect（intent 設 false 仍 ALLOW）；grant 無 strict schema，add parallel_authority=true 或 scope_class=ENGINEERING_BUILD 仍 ALLOW；grant 只省略 lease_ref 而與 intent 綁定仍 ALLOW（lease_id required，因此探針只刪 lease_ref 得 ALLOW）；無 grant issuer/subject 對 intent actor、無 goal/oracle digest、無 active lease 狀態、無獨立 verify-grant receipt；policy 7 bool 也 caller 自填。",
+      "recommended_repair": "新增 ExecutionGrant strict schema（additionalProperties=false、scope_class、issuer/subject、goal/plan/oracle/scope/payload/idempotency/lease/fence/expiry/revoked）；admit_effect 要求 may_effect=true、lease_ref/fencing_token 必填、issuer≠subject、subject/goal/oracle 對應、RUNTIME_EFFECT grant 必須附 verify-grant receipt；grant/lease/effect 分帳欄位入 schema 並加 unknown-field/extra parallel_authority negative tests。",
+      "regression_oracle": "may_effect false、extra parallel_authority/scope_class、omit lease_ref 皆 DENY；self-issued、expired/revoked、engineering grant 申請 RUNTIME_EFFECT、缺 verify-grant receipt 皆 DENY；正向 grant 必須通過 grant schema。",
+      "residual_hold": "SUNF Runtime lease/actual provider effect 尚未實作；Owner scope 與 Native Host 授權仍 HOLD。",
+      "remediation_refs": [
+        "R-E12-04",
+        "test_execution_grant_and_effect_admission_hard_and"
+      ],
+      "disposition": "CLOSED_IN_REMEDIATED_DOCUMENT_SCHEMA_OR_HARNESS_SCOPE",
+      "product_runtime_status": "HOLD / FAIL_CLOSED",
+      "claim_scope": "TEST_ENV_ONLY"
+    },
+    {
+      "gap_id": "G-RT-07",
+      "source_stream": "redteam_gap",
+      "title": "Gate/Qualification/Release 的 legacy issuer、fake refs、NoBlockingCR/NoStale 與 E12 型別缺失",
+      "severity": "BLOCKER",
+      "category": "destructive_omission",
+      "source_locator": "SUNF-VNMCE_V2.0-HMGF_工程整合藍圖.md:548,551,559-566",
+      "short_quote": "ReleaseCandidate=...∧orchestrator_verify_accept_MISSION_ACCEPTED∧...∧OwnerAck(...)∧NoBlockingCR∧NoStale；v3 schema gate universe 六個必要 gate。",
+      "target_locator": "sunf_gate.py:160-235; e12-cre-kaf-integration-contract-v1.schema.json::$defs",
+      "why": "self-issued author==issuer、reviewer context==maker 等基本負例會抓；但 validate_gate_receipt 對 issuer_authority 只檢查非空，探針 issuer_authority=TQAEP 回 []，缺 issued_at 直接呼叫也回 []；validate_qualification 對 fake aes_verify_accept_ref/pa_assure_ref 只檢查非空，回 []。evaluate_release 只檢查六 gate bool/ref 非空、owner_ack、local_marker；不驗 receipt_ref 真實/新鮮/非自簽，不檢查 NoBlockingCR/NoStale，也不檢查 release_scope/decided_at（移除兩欄仍 RELEASE_ELIGIBLE_CANDIDATE）。E12 schema 完全沒有 GateReceipt/QualificationReceipt/ReleaseDecision/LKGManifest，故下位 E12 無法機檢承接。",
+      "recommended_repair": "GateReceipt/QualificationReceipt 加 issuer_authority allowlist 與 legacy term 拒收；要求 issued_at 與 freshness/revocation；receipt_ref 必須解析到有效、未過期、非自簽 admission/PA/verify_accept/LKG receipt。ReleaseDecision 加 NoBlockingCR/NoStale 欄位/gate 或獨立 blocking CR register + stale closure；evaluate_release 檢查 release_scope/decided_at/claim_ceiling；E12 增相應 definitions 或引用 canonical v3 schema。",
+      "regression_oracle": "self-review/self-issued 仍被抓；任意 receipt_ref、legacy issuer_authority、NoBlockingCR=false/NoStale=true、缺 scope/time 皆 FAIL_CLOSED；E12 有 Gate/Qualification/Release/LKG negative tests。",
+      "residual_hold": "Owner ACK、K0/Oracle/rights freeze 與正式簽章/principal registry 未成立；即使修 harness，release 仍 HOLD/FAIL-CLOSED。",
+      "remediation_refs": [
+        "A18",
+        "test_gate_qualification_release_and_lkg_hard_gates"
+      ],
+      "disposition": "CLOSED_IN_REMEDIATED_DOCUMENT_SCHEMA_OR_HARNESS_SCOPE",
+      "product_runtime_status": "HOLD / FAIL_CLOSED",
+      "claim_scope": "TEST_ENV_ONLY"
+    },
+    {
+      "gap_id": "G-RT-08",
+      "source_stream": "redteam_gap",
+      "title": "LKG validator 未綁 manifest/restore digest 與真實 refs，Revoke/STALE 未整合",
+      "severity": "BLOCKER",
+      "category": "destructive_omission",
+      "source_locator": "SUNF-VNMCE_V2.0-HMGF_工程整合藍圖.md:574,581-585,587-600",
+      "short_quote": "LKGManifest v3 必要欄位含 manifest_digest、snapshot_ref、install_readback_ref、restore_tested、restore_readback_ref/digest/observed_at、rollback_receipt_ref、effect_ledger_ref、preserved_history_ref；升格須 build→install→readback→rollback→reinstall。",
+      "target_locator": "sunf_gate.py:237-248; test_sunf_gate.py:183-195",
+      "why": "validate_lkg 只檢查 status=LKG、restore_tested is True、各 ref 非空、字串/hex 格式；不檢查 manifest_digest==snapshot/restore_readback_digest、不檢查 refs 真實或 digest 對應、不檢查 effect ledger in-flight/UNKNOWN、不檢查 Owner ACK/blocking CR。實例 LKG manifest_digest=D0、restore_readback_digest=D1（不相等）且 validate_lkg 回 []。無 LKG revoke 函數/事件，未與 KAF stale/revoke 閉環。",
+      "recommended_repair": "LKGManifest 驗證：manifest_digest 與 snapshot/install/restore readback digest 對應、observed_at 有效、restore/rollback receipt 可解析、effect ledger 完整且 UNKNOWN 已 reconcile；新增 Revoke schema、REVOKED 狀態轉移、typed edge stale closure；negative tests 覆蓋 digest mismatch、fake refs、無 rollback/reinstall、UNKNOWN 未結。",
+      "regression_oracle": "manifest/readback mismatch、fake refs 回 LKG_*；restore_tested=false 仍拒；LKG revoke 後下游 stale 與 release gate 封鎖可重現。",
+      "residual_hold": "SUNF production RuntimeLKG、restore drill、Owner ACK、host attestation 未成立；InstallLKG 僅 local TEST_ENV_ONLY。",
+      "remediation_refs": [
+        "A19",
+        "test_gate_qualification_release_and_lkg_hard_gates"
+      ],
+      "disposition": "CLOSED_IN_REMEDIATED_DOCUMENT_SCHEMA_OR_HARNESS_SCOPE",
+      "product_runtime_status": "HOLD / FAIL_CLOSED",
+      "claim_scope": "TEST_ENV_ONLY"
+    },
+    {
+      "gap_id": "G-RT-09",
+      "source_stream": "redteam_gap",
+      "title": "HY facet 狀態與 HQMCF profile namespace 對 KAF schema 不相容",
+      "severity": "BLOCKER",
+      "category": "regression_upgrade",
+      "source_locator": "E12-CRE × E12-KAF_工程整合藍圖.md:472-474; CANONICAL_PLAN_E12_SUNF_V2_UPGRADED.md:271",
+      "short_quote": "HY-LTK 五 facet table 對 Function 寫 state=SUPPORT_ONLY、Code 寫 state=QUARANTINED_CANDIDATE；CANONICAL profile namespace 為 hqmcf-qfc-mcf，E12 schema 只允許 HQMCF-QFC。",
+      "target_locator": "hy-ltk-absorb-map.json:58,66,74; e12_gate.py:5-6; e12-cre-kaf-integration-contract-v1.schema.json::$defs.KafRecordEnvelope",
+      "why": "KAF RECORD_STATES 只有 RAW/CANDIDATE/SUPPORTED/QUALIFIED/CONFLICTED/STALE/REJECTED/SUPERSEDED；探針 state=SUPPORT_ONLY 呼叫 validate_kaf_record 得 KAF_STATE_INVALID。hy-ltk-absorb-map.json L58/L66/L74 與 E12 藍圖 L472-474 直接使用兩個非法 state；SUPPORT_ONLY 本是 SourceDisposition 詞，不是 record state；HY adapter/vertical slice 會無法建立合法 KAF record。HQMCF namespace 亦大小寫/後綴 drift。",
+      "recommended_repair": "建立 disposition→state 治理映射：SUPPORT_ONLY 不得直接當 KafRecordEnvelope.state；若需狀態，先 Owner 核准新增 RecordState/migration，或 state=CANDIDATE + source_disposition=SUPPORT_ONLY 雙欄。QUARANTINED_CANDIDATE 以獨立 quarantine/event 或核准 state 表示；統一 HQMCF profile namespace。更新 absorb map/藍圖/schema/tests。",
+      "regression_oracle": "HY 五 facet 每列都可 validate_kaf_record 通過；SUPPORT_ONLY/QUARANTINED_CANDIDATE 只能出現在治理化 disposition/quarantine 欄位，不得作 state；CANONICAL/v3/E12 schema 的 HQMCF namespace 一致。",
+      "residual_hold": "HY 私有語料/程式仍隔離、adapter 未執行；namespace 修正不等於 HY qualification 或 L3–L5。",
+      "remediation_refs": [
+        "R-E12-06",
+        "test_kaf_invalid_state_support_only_rejected_disposition_ok"
+      ],
+      "disposition": "CLOSED_IN_REMEDIATED_DOCUMENT_SCHEMA_OR_HARNESS_SCOPE",
+      "product_runtime_status": "HOLD / FAIL_CLOSED",
+      "claim_scope": "TEST_ENV_ONLY"
+    },
+    {
+      "gap_id": "G-RT-10",
+      "source_stream": "redteam_gap",
+      "title": "toolchain live binding 未被 v3 verifier 檢查，E12 verifier 只讀靜態 receipts",
+      "severity": "BLOCKER",
+      "category": "destructive_omission",
+      "source_locator": "SUNF-VNMCE_V2.0-HMGF_工程整合藍圖.md:12; E12-CRE × E12-KAF_工程整合藍圖.md:700",
+      "short_quote": "AES 1.0.0／AMBP r14＋CKRS 0.7.0；doctor ok=true、CKRS live binding VERIFIED_READBACK；收據見 assurance/toolchain/。",
+      "target_locator": "sunf_verify.py:23-108; e12_verify.py:20-22",
+      "why": "sunf_verify checks 完全沒有 toolchain/aes-doctor/ckrs live binding，版本欄位或工具收據變更都不影響 ok=true。e12_verify toolchain check 只讀 assurance/toolchain/aes-version.json、aes-doctor.json、ckrs-version.json 的靜態欄位，不重跑 doctor/CLI version、不重算 plugin tree SHA、不驗 tree 與 receipt 相同；偽造或過期 receipt 可通過。",
+      "recommended_repair": "AES/CKRS version/doctor/plugin tree 檢查加入 sunf_verify；e12_verify 重跑唯讀 version/doctor check 或驗證 receipt 的 subject/digest 與現行 tree 一致，記錄 command/timestamp；不以靜態 JSON 自證 live binding；版本不符/缺收據/receipt stale→FAIL_CLOSED。",
+      "regression_oracle": "版本、plugin tree、doctor status、receipts 一致才通過；移除 toolchain receipt、改版本、改 plugin tree digest、製造 stale receipt 皆使 verify 非 ok。",
+      "residual_hold": "live binding receipt 仍 local TEST_ENV_ONLY，不是 host attestation/formal qualification；網路/新工具查核仍 HOLD。",
+      "remediation_refs": [
+        "A21",
+        "R-E12-24",
+        "live_toolchain_verifier"
+      ],
+      "disposition": "CLOSED_IN_REMEDIATED_DOCUMENT_SCHEMA_OR_HARNESS_SCOPE",
+      "product_runtime_status": "HOLD / FAIL_CLOSED",
+      "claim_scope": "TEST_ENV_ONLY"
+    },
+    {
+      "gap_id": "G-RT-11",
+      "source_stream": "redteam_gap",
+      "title": "34/34 acceptance refs 斷鏈且未被 verifier 檢查",
+      "severity": "BLOCKER",
+      "category": "requirement_coverage",
+      "source_locator": "E12-CRE × E12-KAF_工程整合藍圖.md:595",
+      "short_quote": "intent-traceability.json 將 34 REQ 對應到 G-KAF-01..08、KAF-W00..W19 與 AC-KAF-001..034。",
+      "target_locator": "requirements.json:19 (及全 34 條); intent-traceability.json:17 (及全 34 列); e12_verify.py:54-55",
+      "why": "requirements.json 的 34 條 acceptance_refs 全是 AC--KAF-001..AC--KAF-034（兩個 hyphen）；intent-traceability.json 全列是 AC-KAF-001..AC-KAF-034（一個 hyphen），34/34 不相等。e12_verify 只檢查 goals/requirements/WP 數量與 DAG，不檢查 acceptance refs/traceability，故 86/86 tests 與 e12 verify 都未抓到此斷鏈。",
+      "recommended_repair": "修正 requirements.json 全部 34 條為 AC-KAF-001..034；新增 e12/verify gate 檢查 requirements.acceptance_refs 與 traceability.acceptance_ref 一對一、goal_ids/WP ids 存在、每個 AC 有對應 harness test/receipt；加 negative test。",
+      "regression_oracle": "REMEDIATED oracle: requirements_remediated.json 與 acceptance-register.json 以 16/16 條 AC-GAUD-001..AC-GAUD-016 一對一對齊，validate_requirement_traceability 檢查 goal/WP/acceptance refs 全部可解析；任一不符/缺漏即 FAIL_CLOSED。舊 v1 的 34/34 AC--KAF 錯字只保留為歷史缺陷證據。",
+      "residual_hold": "修正字串只恢復候選可追溯性；Owner 凍結/名冊/rights/正式 acceptance 仍 HOLD。",
+      "remediation_refs": [
+        "R-E12-24",
+        "test_work_package_disjoint_and_requirement_traceability"
+      ],
+      "disposition": "CLOSED_IN_REMEDIATED_DOCUMENT_SCHEMA_OR_HARNESS_SCOPE",
+      "product_runtime_status": "HOLD / FAIL_CLOSED",
+      "claim_scope": "TEST_ENV_ONLY"
+    },
+    {
+      "gap_id": "G-RT-12",
+      "source_stream": "redteam_gap",
+      "title": "source manifest 的必要來源刪除不會被 sunf_verify 抓到",
+      "severity": "BLOCKER",
+      "category": "destructive_omission",
+      "source_locator": "SUNF-VNMCE_V2.0-HMGF_工程整合藍圖.md:90,66-73",
+      "short_quote": "全部完整 bytes/lines/SHA 見 research/source-manifest.json 的 authority_sources／lineage_sources／aes_tool_evidence；六份核心來源列為 authority_sources。",
+      "target_locator": "sunf_verify.py:27-35; research/source-manifest.json:authority_sources",
+      "why": "sunf_verify 只迭代 manifest 既有 entries 檢查 hash/bytes/lines；若同時刪 source-manifest.json 裡的一個核心 authority source entry 與對應檔案（或改路徑），entries 少一筆仍可全部重算通過；沒有 required source paths 白名單、最低計數、unique authority 順位檢查，也沒有驗證 authority_sources 真的含 6 份核心與 canonical。",
+      "recommended_repair": "在 source-manifest 或 verifier 硬編碼 required_sources（6 核心＋CANONICAL＋必要 lineage）與 exact authority order；驗證 required set 存在、bytes/lines/SHA 一致、不得缺漏/重複；缺任一份 FAIL_CLOSED。",
+      "regression_oracle": "移除/改名任一 required authority source（即使同時改 manifest）仍被 required-source gate 抓；六核心＋CANONICAL 全部存在且 hash 正確才 ok；source-manifest 不得以 self-attested list 取代 required set。",
+      "residual_hold": "來源 truth/edition/rights 與 Owner 名冊仍 HOLD；本修補只堵檔案刪除，不證明原文語義真值。",
+      "remediation_refs": [
+        "A22",
+        "R-E12-24",
+        "source_required_set_gate"
+      ],
+      "disposition": "CLOSED_IN_REMEDIATED_DOCUMENT_SCHEMA_OR_HARNESS_SCOPE",
+      "product_runtime_status": "HOLD / FAIL_CLOSED",
+      "claim_scope": "TEST_ENV_ONLY"
+    },
+    {
+      "gap_id": "G-RT-13",
+      "source_stream": "redteam_gap",
+      "title": "Handoff semantic 驗證 caller-conditional，fake manifest、impossible date、legacy domain 可漏",
+      "severity": "HIGH",
+      "category": "destructive_omission",
+      "source_locator": "SUNF-VNMCE_V2.0-HMGF_工程整合藍圖.md:328,331-352,382-393",
+      "short_quote": "aes_manifest_ref 必須指向 AESIntegrationEvidenceManifest 或其 canonical digest／ref；無有效 AES manifest 綁定→REJECT／HOLD。",
+      "target_locator": "sunf_gate.py:70-105,85-87,101",
+      "why": "validate_handoff 的 aes_manifest_ref 只在 caller 傳 known_aes_manifests 時檢查會員；不傳時非空任意字串通過（探針 fake manifest 回 []）。_valid_dt 只用 regex，2027-99-99T99:99:99Z 仍通過 lexical 比較；from_domain 只檢查不等於 to_domain，ONE_ECP 也通過；contract_versions 只檢查非空 list（schema 會抓非物件），mapped_types 無 semantic unique 檢查。",
+      "recommended_repair": "validate_handoff 要求 known manifest registry（非 optional），重算/驗 canonical digest；時間解析用真正 UTC datetime 並檢查 issued_at<=now<expires_at；domain 用 canonical enum（schema 與 semantic 同源）；contract_versions 驗 object {contract,version}；mapped_types unique；以 canonical parser 同時跑 schema+semantic。",
+      "regression_oracle": "NC-06/07/08/09 等 fake manifest、legacy domain、impossible date、bad contract_versions 全 REJECT/HOLD；缺 known registry 不得 fail-open。",
+      "residual_hold": "即使修好，handoff 仍不授權；SUNF mapper/ExecutionGrant/Runtime effect 仍 HOLD。",
+      "remediation_refs": [
+        "R-E12-03",
+        "test_handoff_v2_requires_sunf_v3_fields_and_rejects_legacy"
+      ],
+      "disposition": "CLOSED_IN_REMEDIATED_DOCUMENT_SCHEMA_OR_HARNESS_SCOPE",
+      "product_runtime_status": "HOLD / FAIL_CLOSED",
+      "claim_scope": "TEST_ENV_ONLY"
+    },
+    {
+      "gap_id": "G-RT-14",
+      "source_stream": "redteam_gap",
+      "title": "sunf_verify 只 schema 驗 examples，未把 semantic gate 整合到 verifier",
+      "severity": "HIGH",
+      "category": "destructive_omission",
+      "source_locator": "SUNF-VNMCE_V2.0-HMGF_工程整合藍圖.md:940",
+      "short_quote": "sunf_verify 重算 schema v3 examples、legacy alias、bundle digest、DAG、JIT...，claim ceiling TEST_ENV_ONLY。",
+      "target_locator": "sunf_verify.py:45-57; test_sunf_gate.py:22-230",
+      "why": "sunf_verify 對 examples 只呼叫 validate_json_schema_subset；除 example-legacy-alias-* 外，不呼叫 validate_handoff/admit_effect/reconcile_effect/validate_gate_receipt/validate_qualification/evaluate_release/validate_lkg。故即使 example 被改成 schema 合法但語意 invalid（issuer_authority=TQAEP、fake refs、release missing NoCR/NoStale），verifier 仍 ok；unit tests 只是直接呼叫 function，不是實際 deliverable 的整合 gate。",
+      "recommended_repair": "建立 validate_example/composite 於 sunf_gate，sunf_verify 對所有 example 與真收據跑 composite；每個 kind 有 required semantic check，回報每 example errors；把 semantic invalid example 納入 negative tests。",
+      "regression_oracle": "REMEDIATED oracle: contract v2 為 18 definitions／18 examples，validate_example 同時跑 schema strict subset 與 semantic_errors；global_audit_verify 重算全部 18 examples，任一 semantic invalid 即非 ok。舊 v1 13-example 範圍只列歷史。",
+      "residual_hold": "schema/semantic 修補仍只為本地結構，不構成 formal qualification。",
+      "remediation_refs": [
+        "R-E12-24",
+        "global_audit_verify"
+      ],
+      "disposition": "CLOSED_IN_REMEDIATED_DOCUMENT_SCHEMA_OR_HARNESS_SCOPE",
+      "product_runtime_status": "HOLD / FAIL_CLOSED",
+      "claim_scope": "TEST_ENV_ONLY"
+    },
+    {
+      "gap_id": "G-RT-15",
+      "source_stream": "redteam_gap",
+      "title": "HY workspace 隔離不可由 KAF schema 表示或由 verifier enforce",
+      "severity": "HIGH",
+      "category": "destructive_omission",
+      "source_locator": "E12-CRE × E12-KAF_工程整合藍圖.md:459-464,505-511",
+      "short_quote": "private 內的私有 ledger 原文、CBETA 原典、上游定位、holdout、私有 corpus、憑證與 .pem 絕不可公開或整批入 KAF；只可保留 id、digest、聚合數字、受核准 metadata。",
+      "target_locator": "e12-cre-kaf-integration-contract-v1.schema.json::$defs.KafRecordEnvelope; e12_verify.py:60-61",
+      "why": "KafRecordEnvelope schema 無 rights_ref/access_scope/valid_from/valid_to/revoke_ref/source locator/edition；source_refs 只是 string array（可為 HY-WS:private/...），typed_edges 只是 string array。e12_verify 只檢查 hy-ltk-absorb-map status/facets/count/public commit 與 secret scan 0 findings，沒有檢查 HY records rights/access_scope/private 0 入庫，也無法從 KAF record 判斷 private 資料是否進庫。",
+      "recommended_repair": "把 rights_ref/access_scope/classification/validity/revoke_ref 納入 KAF envelope（與 CANONICAL 274 對齊），KafRecord semantic gate 拒 private/缺 rights/缺 access_scope；HY adapter 以 metadata-only/private path hash/classification 產 record；secret scan 外加 HY private-path detector 與 private 0 入庫報表。",
+      "regression_oracle": "HY record source_refs 指向 private raw、缺 rights_ref/access_scope、access_scope=public 但 classification=private 均 QUARANTINE/REJECT；hy-ltk-absorb-map facets 在 state 映射後可通過 KAF schema，private 0 入庫 receipt 可重算。",
+      "residual_hold": "HY 私有語料 rights/edition 與 workspace 來源審計未完成；adapter 未實作/未執行，formal qualification HOLD。",
+      "remediation_refs": [
+        "R-E12-05",
+        "R-E12-06",
+        "test_kaf_private_source_scope_conflict"
+      ],
+      "disposition": "CLOSED_IN_REMEDIATED_DOCUMENT_SCHEMA_OR_HARNESS_SCOPE",
+      "product_runtime_status": "HOLD / FAIL_CLOSED",
+      "claim_scope": "TEST_ENV_ONLY"
+    },
+    {
+      "gap_id": "G-RT-16",
+      "source_stream": "redteam_gap",
+      "title": "HQMCF FAIL-CLOSED 與 HY 候選狀態只存在文件 prose/token，不是 machine gate",
+      "severity": "HIGH",
+      "category": "drift_overclaim",
+      "source_locator": "SUNF-VNMCE_V2.0-HMGF_工程整合藍圖.md:732-733; E12-CRE × E12-KAF_工程整合藍圖.md:679",
+      "short_quote": "HY-LTK rc.2 FAIL-CLOSED；HQMCF-QFC V7.0-MCF FAIL-CLOSED；G0 ADJUDICATION_OPEN、G4 MISSING_NEW_THEOREM、G10-G11 BLOCKED、CR-V701-720 全 OPEN。",
+      "target_locator": "sunf_verify.py:101-107; e12_verify.py:60-61; e12_verify.py:58-59",
+      "why": "schema/verifier 沒有 ProfileStatus/HQMCFStatus/gate state 定義；sunf_verify 只要求 blueprint 文字含 HOLD 等 token 與 AAT 字串，e12_verify 只檢查 hy-ltk-absorb-map status=LOCAL_CANDIDATE...、facets 長度與 open_crs 列表，無 HQMCF gate boolean。若把 HQMCF 寫成 PASS/QUALIFIED 或把 HY 寫成 L5，現有 verifier 不會因新狀態詞失敗（只要相關 token 仍在）。",
+      "recommended_repair": "新增機讀 profile/gate 狀態 register（HY-LTK rc.2 gates/CR；HQMCF G0–G11/HG0–HG9/CR-V701–720；owner_ratification/source_truth/flywheel_net_gain/trusted_receipts）且 schema/verifier 限定狀態 enum；任何 FAIL-CLOSED/MISSING/OPEN→PASS/QUALIFIED/L5 需對應 receipt 與 Owner scope，否則 deny；cross-doc consistency test 檢查藍圖/JSON 狀態一致。",
+      "regression_oracle": "HQMCF/HY 狀態 JSON 與藍圖一致且 FAIL-CLOSED；mutation 把 HQMCF gate 改 PASS、HY 改 L5、移除 CR 仍被 verifier 拒；未有 receipt 不得改 enum。",
+      "residual_hold": "HQMCF Lean/定理/遠端 CI、HY 44 tests、L3–L5、Owner 核准未成立；修 gate 不升格 Profile。",
+      "remediation_refs": [
+        "profile-gate-status-register",
+        "R-E12-06"
+      ],
+      "disposition": "PARTIALLY_CLOSED_DOCUMENT_SCHEMA_HARNESS_RESIDUAL_OWNER_RUNTIME_HOLD",
+      "product_runtime_status": "HOLD / FAIL_CLOSED",
+      "claim_scope": "TEST_ENV_ONLY"
+    },
+    {
+      "gap_id": "G-RT-17",
+      "source_stream": "redteam_gap",
+      "title": "A0–A4 JSON 狀態有檢查，但 prose/claims 可宣稱改善率，report-audit unresolved 也不阻斷",
+      "severity": "HIGH",
+      "category": "drift_overclaim",
+      "source_locator": "E12-CRE × E12-KAF_工程整合藍圖.md:621,627,641; CANONICAL_PLAN_E12_SUNF_V2_UPGRADED.md:366-368",
+      "short_quote": "A0–A4 全部 status=NOT_RUN、claim_ceiling=NO_PERFORMANCE_CLAIM；任何未跑臂不得填改善率、成功率、成本節省。",
+      "target_locator": "e12_verify.py:47-48; sunf_verify.py:96-100; E12 research/report-audit.json:explicit_file_locators.unresolved",
+      "why": "兩 verifier 只檢查 evaluation-arms.json 的 arm status/claim_ceiling；不掃描 blueprint/研究報告/claims 是否有改善率等字串，也不重建 report-audit/JIT。E12 report-audit 仍有 10 個 unresolved locator（含 CLOSEOUT.md:1-12），e12_verify 只要求 ok、coverage>=0.25、valid>=1，不看 unresolved；sunf report-audit 亦有 9 unresolved。",
+      "recommended_repair": "新增 claim/percentage scan 與 report-audit unresolved fail-closed；對 A0–A4 引用改善率/成功率/成本節省/飛輪淨收益等字串，除非有 status 非 NOT_RUN 的 protocol receipt 與 Owner threshold，否則 REJECT_REPORT；verifier 重新執行 report audit 或驗 report_sha/bytes/current 並把 unresolved 列入 fail。",
+      "regression_oracle": "任何報告/藍圖出現未證實改善率而 A0–A4=NOT_RUN 時 FAIL_CLOSED；report-audit 有 unresolved locator 時不應 ok 通過；證據鏈未修前不得升格。",
+      "residual_hold": "A0–A4 實測、Owner threshold、holdout、成本資料皆未跑/未定義，保持 NOT_RUN/HOLD。",
+      "remediation_refs": [
+        "R-E12-24",
+        "test_maturity_claim_overclaim_rejected"
+      ],
+      "disposition": "CLOSED_IN_REMEDIATED_DOCUMENT_SCHEMA_OR_HARNESS_SCOPE",
+      "product_runtime_status": "HOLD / FAIL_CLOSED",
+      "claim_scope": "TEST_ENV_ONLY"
+    },
+    {
+      "gap_id": "G-RT-18",
+      "source_stream": "redteam_gap",
+      "title": "Navigator 六決策的 EXTEND/REUSE 等語意規則不完整",
+      "severity": "HIGH",
+      "category": "destructive_omission",
+      "source_locator": "E12-CRE × E12-KAF_工程整合藍圖.md:414-421",
+      "short_quote": "REUSE 需 selected_assets 非空且同 scope 合格能力；ADAPT 需 adapter 版本與 scope；COMPOSE 需共同可行邊界；EXTEND 需保留 gap 與 negative evidence；RESEARCH 不得選合格資產；REJECT 需理由。",
+      "target_locator": "e12_gate.py:116-127; test_e12_gate.py:43-46",
+      "why": "validate_navigator 只檢查 REUSE/ADAPT/COMPOSE 的 selected_assets 非空、REJECT 理由、RESEARCH 不得非空。探針 EXTEND+selected_assets=[]+reject_reason=null 回 ok=true；REUSE+selected_assets=[NOT_QUALIFIED] 回 ok=true。schema 無 adapter_version/scope/gap/negative_evidence 欄位，selected_assets 只是 string array，無 qualification/revision/current 檢查。",
+      "recommended_repair": "為六決策加必要欄位/語意：REUSE/ADAPT/COMPOSE 的 selected_assets 必須解析到 QUALIFIED/current/scope 相符 KAF records；ADAPT 加 adapter_version/adapter_scope；EXTEND 加 gap_ref/negative_evidence_ref（非空且綁 request_digest）；COMPOSE 加共同可行 constraint ref；RESEARCH 保持空 selected_assets 且有 search/gap evidence；REJECT 理由。",
+      "regression_oracle": "REMEDIATED oracle: test_navigator_six_decisions_positive_and_negative 逐一實跑 REUSE/ADAPT/COMPOSE/EXTEND/RESEARCH/REJECT 正反例；selected_assets 需 registry 中 QUALIFIED、current、scope 相符，缺 registry/未知/未合格/非 current/scope mismatch 與各決策必要欄位缺失皆回 NAV_* errors。",
+      "residual_hold": "Navigator 仍是候選決策記錄，不是授權；KAF 實作與 Owner 合格資產名冊仍 HOLD。",
+      "remediation_refs": [
+        "R-E12-08",
+        "test_compile_ir4_and_navigator_and_afc"
+      ],
+      "disposition": "CLOSED_IN_REMEDIATED_DOCUMENT_SCHEMA_OR_HARNESS_SCOPE",
+      "product_runtime_status": "HOLD / FAIL_CLOSED",
+      "claim_scope": "TEST_ENV_ONLY"
+    },
+    {
+      "gap_id": "G-RT-19",
+      "source_stream": "redteam_gap",
+      "title": "CTFE D0–D7/IR0–IR4 stage coherence 與 IR4 approved bridge/CP-TP-TNI/independent review 未真正驗證",
+      "severity": "HIGH",
+      "category": "destructive_omission",
+      "source_locator": "E12-CRE × E12-KAF_工程整合藍圖.md:408",
+      "short_quote": "IR4 必須同時有 bridge_ref、math_guard_ref、independent_review_ref，任一缺即 INSUFFICIENT_BRIDGE；需 approved bridge、CP/TP/TNI、independent review。",
+      "target_locator": "e12_gate.py:129-144; contracts/examples/compile-stage-d7.json:1-16",
+      "why": "validate_compile_record 只拒 D8、ir_level bool/5、candidate_only false，及 IR4 三個 ref 空/null；不檢查 stage↔ir_level 單調/一致（探針 D0+ir_level=4+dummy refs 回 ok=true）；不驗 bridge 是否 approved、不含 CP/TP/TNI 欄位、不驗 math_guard 有效性、不驗 independent_review_ref issuer≠author/fresh/read-only。有非空字串即可冒充 IR4 approved bridge。",
+      "recommended_repair": "CompileStageRecord 加 stage→IR 合法映射表（D0-D2→IR0/1/2；D4 才可申請 IR3/IR4；D7 見 qualification 不放行）或明確規則；IR4 要件拆為 bridge_ref+approved_bridge_receipt_ref、CP/TP/TNI 三元組 proof refs、math_guard_ref、independent_review_ref 且 review 非自簽/fresh；semantic gate 加 stage coherence 與 provenance/identity checks。",
+      "regression_oracle": "D0+IR4 dummy 回 CTFE_STAGE_IR_INCOHERENT；缺 bridge/CP/TP/TNI/review 各回 CTFE_IR4_*；IR4 正向範例需 approved receipt 與非自簽 review；所有 D0–D7 正反例通過。",
+      "residual_hold": "量子/數理 bridge、CP/TP/TNI、獨立 review 與 HQMCF 定理/Lean 未證；IR4 仍 HOLD/FAIL-CLOSED。",
+      "remediation_refs": [
+        "R-E12-07",
+        "test_compile_ir4_and_navigator_and_afc"
+      ],
+      "disposition": "CLOSED_IN_REMEDIATED_DOCUMENT_SCHEMA_OR_HARNESS_SCOPE",
+      "product_runtime_status": "HOLD / FAIL_CLOSED",
+      "claim_scope": "TEST_ENV_ONLY"
+    },
+    {
+      "gap_id": "G-RT-20",
+      "source_stream": "redteam_gap",
+      "title": "AFC 三元組/asset_key 與 semantic validator 缺失，schema 反而強迫每算法都有 function/code refs",
+      "severity": "HIGH",
+      "category": "destructive_omission",
+      "source_locator": "E12-CRE × E12-KAF_工程整合藍圖.md:425-429",
+      "short_quote": "AFC 不可壓扁：同一 Algorithm 可由不同 Function contract／多語言 Code 實作；三者多對多 typed edges；asset_key=(profile, stable_id, kind, revision, record_digest)。",
+      "target_locator": "e12_gate.py:233-252; e12-cre-kaf-integration-contract-v1.schema.json::$defs.AfcCandidate",
+      "why": "validate_example 的 semantic_errors 沒有 AfcCandidate case；只有 schema 檢查 candidate_id/algorithm_ref/function_refs/code_refs/domain/ir_level/evidence_refs/status；algorithm_ref/function_refs/code_refs/evidence_refs 均可用 dummy 字串通過。schema 無 profile/stable_id/revision/parent_digest/record_digest 欄位，asset_key 只是 prose；function_refs/code_refs minItems=1，會把早期只有 Algorithm 候選的階段強迫填 function/code，與候選生命週期不完全一致。",
+      "recommended_repair": "AfcCandidate 加 profile/record_id/revision/parent_digest/content_digest 或明確 link KAF record；semantic validator 解析 algorithm_ref/function_refs/code_refs/evidence_refs 必須存在、版本一致、有 typed edge（IMPLEMENTS/CALLS 等）；function_refs/code_refs 可為空並由 status/ir_level/候選階段決定，不用 minItems 強迫假關聯；加 dummy ref 與多對多正反例。",
+      "regression_oracle": "REMEDIATED oracle: validate_afc_candidate 由 profile/stable_id(kind inferred)/revision/content_digest 重算 asset_key 並比對；typed algorithm/function/code refs 需解析到具 record_id/type/profile/revision/digest/authority_granted=false 的 KAF record objects；tampered asset_key、content_digest、unknown id、錯 kind、boolean placeholder registry 皆拒絕。產品 runtime lookup/typed-edge store 尚未實作，仍列 residual HOLD。",
+      "residual_hold": "AFC 仍是候選，無可執行代碼與 qualification；AFC 正式 schema/name freeze 仍 HOLD。",
+      "remediation_refs": [
+        "R-E12-09",
+        "test_compile_ir4_and_navigator_and_afc"
+      ],
+      "disposition": "CLOSED_IN_REMEDIATED_DOCUMENT_SCHEMA_OR_HARNESS_SCOPE",
+      "product_runtime_status": "HOLD / FAIL_CLOSED",
+      "claim_scope": "TEST_ENV_ONLY"
+    },
+    {
+      "gap_id": "G-RT-21",
+      "source_stream": "redteam_gap",
+      "title": "MaturityClaim allowed_claim 可過度宣稱，只禁數個不存在的 boolean 欄位",
+      "severity": "HIGH",
+      "category": "drift_overclaim",
+      "source_locator": "E12-CRE × E12-KAF_工程整合藍圖.md:720; SUNF-VNMCE_V2.0-HMGF_工程整合藍圖.md:129,318",
+      "short_quote": "最終 claim ceiling：TEST_ENV_ONLY_NOT_HOST_ATTESTATION；formal_qualification=false、production_release=false；狀態詞不得簡寫為 RELEASED／QUALIFIED／PRODUCTION。",
+      "target_locator": "e12_gate.py:223-231; contracts/examples/maturity-claim.json:1-16",
+      "why": "validate_maturity 只檢查 obj 中 formally_qualified/production_release/owner_ack/host_attested/j5 不為 True，以及 LOCAL_CANDIDATE_CLOSURE 需 forbidden_claims；但 schema 根本不允許這些 boolean（additionalProperties false），allowed_claim 是自由字串。探針 maturity=LOCAL_CANDIDATE_CLOSURE、allowed_claim=FORMALLY QUALIFIED PRODUCTION RELEASE、forbidden_claims=[x]、evidence_refs=[x] 仍 validate_example ok=true。",
+      "recommended_repair": "MaturityClaim 增加 allowed_claim enum/受控詞彙與 forbidden claim 交叉檢查；maturity 低階者不得 allowed_claim 含 QUALIFIED/PRODUCTION/RELEASED/L5/J5/OWNER_ACK；要求 evidence_refs 可解析、maturity 對應證據；blueprint/report token scan 檢查禁止升格短語。",
+      "regression_oracle": "allowed_claim overclaim 回 MATURITY_OVERCLAIM；各 maturity 對應允許/禁止詞表完整；任何未證狀態詞升格使 verifier non-ok。",
+      "residual_hold": "Owner ACK/K0/Oracle/rights/freeze 未完成；formal qualification/release/L5/J5 仍 HOLD/FAIL-CLOSED。",
+      "remediation_refs": [
+        "R-E12-24",
+        "test_maturity_claim_overclaim_rejected"
+      ],
+      "disposition": "CLOSED_IN_REMEDIATED_DOCUMENT_SCHEMA_OR_HARNESS_SCOPE",
+      "product_runtime_status": "HOLD / FAIL_CLOSED",
+      "claim_scope": "TEST_ENV_ONLY"
+    },
+    {
+      "gap_id": "G-RT-22",
+      "source_stream": "redteam_gap",
+      "title": "Anti-anchoring/AAT 仍以三個標題字串與 AAT token 存在為主，未成行為或 schema-level gate",
+      "severity": "HIGH",
+      "category": "destructive_omission",
+      "source_locator": "SUNF-VNMCE_V2.0-HMGF_工程整合藍圖.md:860-875",
+      "short_quote": "AAT-01..10 檢查 primary headings/schema names、legacy terms、authority map、old ECP/TQAEP alias、prompt/review guide；執行邊界：AAT-01..10 作為編號行為驗收案例均未執行。",
+      "target_locator": "sunf_verify.py:101-107; sunf_gate.py:53-68; test_sunf_gate.py:29-37",
+      "why": "sunf_verify 只檢查 3 個 legacy heading 字串不在 blueprint，以及 AAT-01..10 字串存在；不掃 schema definitions/property names/issuer_authority/gate_id/from_domain/DAG ids/prompts 是否使用 legacy primary；也不執行 AAT-07/08/09/10 行為判準。GateReceipt issuer_authority=TQAEP 與 Handoff from_domain=ONE_ECP 探針顯示 legacy 可在機檢物件中存活。",
+      "recommended_repair": "新增 anti-anchoring scanner 對 schema definition/field/gate/issuer/domain/DAG/command/result JSON 做 legacy term deny-list（Appendix B 白名單）；authority map 檢查所有功能只有 AES owner；執行 AAT-01..10 可執行版本並產 receipt；AAT-07/08/09/10 未實作前保持 NOT_RUN。",
+      "regression_oracle": "legacy term 作 primary/issuer/domain/schema 名稱在任一 deliverable 中回 LEGACY_PRIMARY_ONTOLOGY_REJECTED；AAT 行為報告全部 NOT_RUN 或真跑 receipt；舊 heading scan 僅其中一項。",
+      "residual_hold": "AAT-07 fresh-AI clean-room、AAT-08 migration adapter、SUNF Runtime 接受證據未實作/執行，保持 NOT_RUN/HOLD。",
+      "remediation_refs": [
+        "A20",
+        "global_audit_verify"
+      ],
+      "disposition": "PARTIALLY_CLOSED_DOCUMENT_SCHEMA_HARNESS_RESIDUAL_OWNER_RUNTIME_HOLD",
+      "product_runtime_status": "HOLD / FAIL_CLOSED",
+      "claim_scope": "TEST_ENV_ONLY"
+    },
+    {
+      "gap_id": "G-RT-23",
+      "source_stream": "redteam_gap",
+      "title": "requirements→goals→WP→acceptance→evidence 鏈未被 verifier 檢查",
+      "severity": "HIGH",
+      "category": "requirement_coverage",
+      "source_locator": "E12-CRE × E12-KAF_工程整合藍圖.md:595-597",
+      "short_quote": "intent-traceability.json 將 34 REQ 對應到 G-KAF-01..08、KAF-W00..W19 與 AC-KAF-001..034；每個 AC 必須有 machine-readable receipt。",
+      "target_locator": "e12_verify.py:54-55; intent-traceability.json:1-40; deliverables/requirements.json:1-24",
+      "why": "e12_verify 的 requirements_goals_work_package_dag 只檢查 goals=8、requirements=34、work_packages=20、DAG 無錯；不讀 intent-traceability.json，也不檢查每條 REQ 的 goal_ids/WP/acceptance_ref 是否存在、acceptance 是否有 receipt/test。故 acceptance refs 34/34 全部是錯字（G-RT-11）仍 ok；leaves 可空對應或假 receipt 不被抓。",
+      "recommended_repair": "新增 traceability gate：REQ set == traceability rows；每個 goal_id∈goals、wp∈work_packages、acceptance_ref∈AC register；每個 AC 綁 test/test receipt 或明列 NOT_RUN/HOLD；每個 WP 的 exit/rollback 有 evidence ref；缺一 FAIL_CLOSED 並把對應 REQ 標 NOT_RUN/HOLD。",
+      "regression_oracle": "修改任一 REQ 的 goal/WP/AC 對應時 gate 失敗；AC-KAF-001..034 全部對齊；未跑 REQ 明列 NOT_RUN 而非默認通過。",
+      "residual_hold": "REQ 仍 CANDIDATE；Owner ratification、名冊/rights、實作 receipt 仍 HOLD。",
+      "remediation_refs": [
+        "R-E12-24",
+        "test_work_package_disjoint_and_requirement_traceability"
+      ],
+      "disposition": "CLOSED_IN_REMEDIATED_DOCUMENT_SCHEMA_OR_HARNESS_SCOPE",
+      "product_runtime_status": "HOLD / FAIL_CLOSED",
+      "claim_scope": "TEST_ENV_ONLY"
+    },
+    {
+      "gap_id": "G-RT-24",
+      "source_stream": "redteam_gap",
+      "title": "WorkPackage write_scope 可重疊，未被互斥/單一 writer gate 檢查",
+      "severity": "HIGH",
+      "category": "destructive_omission",
+      "source_locator": "E12-CRE × E12-KAF_工程整合藍圖.md:176,517-542",
+      "short_quote": "子代理寫入互斥 lane，Main 是唯一 canonical writer；WorkPackage 的 rollback/exit/write scope 必須可檢。",
+      "target_locator": "e12_gate.py:191-213; test_e12_gate.py:87-90",
+      "why": "validate_work_packages 只檢查 duplicate id、unknown dep、exit/rollback truthy、cycle；不檢查 write_scope 重疊、canonical writer 唯一、lane 互斥、phase 依賴約束，甚至 exit_criteria/rollback 可為字串 truthy。探針兩個 WP 都用 write_scope=[a] 回 []。",
+      "recommended_repair": "write_scope 驗證為 list[str] 非空、路徑正規化、同一時刻執行中 WP 不得重疊、Main 唯一 writer 寫入權限矩陣；加 phase/依賴/執行狀態與 disjointness negative tests；exit_criteria/rollback 必須非空 list/物件。",
+      "regression_oracle": "重疊 write_scope 或非 list truthy exit/rollback 回 WP_* 錯誤；多 lane 拓撲有 disjointness receipt；Main/WP 實作邊界可由 control readback 重算。",
+      "residual_hold": "這只是 WP 規劃層；AES 正式 Grant/Lease、Owner scope、Main writer 實作仍 HOLD。",
+      "remediation_refs": [
+        "R-E12-13",
+        "test_work_package_disjoint_and_requirement_traceability"
+      ],
+      "disposition": "CLOSED_IN_REMEDIATED_DOCUMENT_SCHEMA_OR_HARNESS_SCOPE",
+      "product_runtime_status": "HOLD / FAIL_CLOSED",
+      "claim_scope": "TEST_ENV_ONLY"
+    },
+    {
+      "gap_id": "G-RT-25",
+      "source_stream": "redteam_gap",
+      "title": "文件數字 drift（E12 83 vs 82；CANONICAL 64 vs 65）且無跨文件一致性 verifier",
+      "severity": "HIGH",
+      "category": "drift_overclaim",
+      "source_locator": "E12-CRE × E12-KAF_工程整合藍圖.md:147; CANONICAL_PLAN_E12_SUNF_V2_UPGRADED.md:19,66",
+      "short_quote": "E12 L147 寫 AES_CKRS_LOOP_GLOBAL_UPGRADE_2026-12-23/ 83 檔／723,040 bytes；CANONICAL L19/L66 寫 source/ 64 檔／35,128,846 bytes。",
+      "target_locator": "e12_verify.py:26-38; sunf_verify.py:38-44; E12 blueprint L147; CANONICAL L19,L66",
+      "why": "實際重算：global upgrade RUN 82 檔／723,040 bytes；source 65 檔／36,542,820 bytes（64 unique SHA）。SUNF v3 L97/L96 已寫 82/65，E12 L146 也寫 65，故 E12 83 是內部矛盾；CANONICAL 64 為舊 baseline。兩 verifier 只檢查各自 JSON 的硬編碼數字，不對 blueprint 文字與 workspace 做跨文件一致性重算，此類 drift 不會被抓。",
+      "recommended_repair": "建立 single source numeric ledger（source/session counts、blueprint bytes/lines/hash、test counts、contracts/invariants count）並由 verifier 從 workspace 重算後對所有藍圖/JSON 引用做一致檢查；修正 E12 L147 為 82，CANONICAL 標歷史快照或更新 65/36,542,820；所有引用加 snapshot/time 欄位避免歷史當現況。",
+      "regression_oracle": "任一藍圖/JSON 數字與 numeric ledger/現場重算不一致即 FAIL_CLOSED；E12 文件、receipt、actual 三方一致；歷史快照明示 as-of 而非現況。",
+      "residual_hold": "mutable source/workspace 可能持續變動；每次 verification 需凍結時間/版本，Owner freeze 仍 HOLD。",
+      "remediation_refs": [
+        "A22",
+        "numeric-ledger"
+      ],
+      "disposition": "CLOSED_IN_REMEDIATED_DOCUMENT_SCHEMA_OR_HARNESS_SCOPE",
+      "product_runtime_status": "HOLD / FAIL_CLOSED",
+      "claim_scope": "TEST_ENV_ONLY"
+    },
+    {
+      "gap_id": "G-RT-26",
+      "source_stream": "redteam_gap",
+      "title": "stale/broken citations 與 report-audit unresolved 未進入 verifier fail-closed",
+      "severity": "HIGH",
+      "category": "source_reverse",
+      "source_locator": "E12-CRE × E12-KAF_工程整合藍圖.md:446,454,781; E12-CRE_Workspace/HY-LTK_Workspace/CLOSEOUT.md:1-11; docs/final-v1.1.2-r3/CLOSEOUT_v1.1.2-r3.md:1-4",
+      "short_quote": "E12 Appendix 引 CLOSEOUT.md:1-12，但實際 CLOSEOUT.md 只有 11 行；L446 以 CLOSEOUT_v1.1.2-r3.md:11-12 支持版本/日期，但 L1-L5 才是 v114/日期/v1.1.2-r3。",
+      "target_locator": "e12_verify.py:47-48; sunf_verify.py:96-98; E12 blueprint L446,L454,L781; examples/maturity-claim.json:14",
+      "why": "已知有 2 個 unique broken/stale locator（藍圖 4 次 broken/stale instance；example 另 1 次）與 1 個 ambiguous CLOSEOUT §2；既有 CKRS report-audit 仍列 9/10 unresolved locators，但 verifier 只看 invalid=[]/valid>=1，不把 unresolved 或 out-of-range 當 fail。故引用鏈可在有 stale/broken locator 下維持 ok=true。",
+      "recommended_repair": "以 deterministic citation checker 解析每筆 path:line 對實際檔案行數、檢查行號範圍與必要 quote 子串；broken/out-of-range 直接 FAIL_CLOSED；stale/misaligned/ambiguous 進 CR/HOLD；report-audit unresolved 不得 ok（除非列 excluded/limitation 且 Owner 核准）；修正 CLOSEOUT 行號與 example evidence_ref。",
+      "regression_oracle": "全部 appendix 行號在範圍內；broken=0、unresolved=0（或全列 HOLD 且 verifier 不給 ok）；CLOSEOUT 版本引用指向 1-5、未完成引用指向 11。",
+      "residual_hold": "原始 HY 私有文件/rights/版次待 Owner/權利方確認；citation 修正不證明語義全讀。",
+      "remediation_refs": [
+        "A22",
+        "SOURCE_REVERSE_AUDIT",
+        "global_audit_verify"
+      ],
+      "disposition": "CLOSED_IN_REMEDIATED_DOCUMENT_SCHEMA_OR_HARNESS_SCOPE",
+      "product_runtime_status": "HOLD / FAIL_CLOSED",
+      "claim_scope": "TEST_ENV_ONLY"
+    },
+    {
+      "gap_id": "G-RT-27",
+      "source_stream": "redteam_gap",
+      "title": "JSON Schema subset validator 靜默忽略 allOf/anyOf/not 等未實作關鍵字",
+      "severity": "MEDIUM",
+      "category": "destructive_omission",
+      "source_locator": "SUNF-VNMCE_V2.0-HMGF_工程整合藍圖.md:939; e12_gate.py:47-91",
+      "short_quote": "v3 harness 宣稱 strict schema subset validator；任何 strict schema 的未來擴充若使用 allOf/anyOf/not/if-then，應拒收不支援關鍵字或實作它。",
+      "target_locator": "sunf_gate.py:304-360",
+      "why": "validate_json_schema_subset 只處理 $ref/oneOf/const/enum/type/required/additionalProperties=false/items/min/max/uniqueItems/pattern/minLength/min/max；其他 keyword 被忽略。探針 schema={allOf:[{type:string},{const:x}]}, value=1 回 []（錯誤放行）。E12 validate_schema 同樣未支援 oneOf/allOf/anyOf/not/if/then；目前 schemas 巧合未用，但這是 fail-open strictness 缺口。",
+      "recommended_repair": "在 validator 對未支援 schema keyword 直接回 UNSUPPORTED_SCHEMA_KEYWORD（fail-closed），再逐步實作 allOf/anyOf/not/if-then/$defs 等；加 validator self-test 覆蓋不支援 keyword。",
+      "regression_oracle": "REMEDIATED oracle: validate_json_schema_subset 支援 allOf/anyOf/not/if-then；未支援/未知 keyword fail-closed 為 UNSUPPORTED_SCHEMA_KEYWORD；contract v2 18 examples 全部通過已支援 keywords，舊 v1 13-example 範圍只列歷史。",
+      "residual_hold": "此為 harness hardening；不影響其他 BLOCKER 的優先序。",
+      "remediation_refs": [
+        "R-E12-24",
+        "test_schema_validator_supports_allof_anyof_not"
+      ],
+      "disposition": "CLOSED_IN_REMEDIATED_DOCUMENT_SCHEMA_OR_HARNESS_SCOPE",
+      "product_runtime_status": "HOLD / FAIL_CLOSED",
+      "claim_scope": "TEST_ENV_ONLY"
+    },
+    {
+      "gap_id": "G-RT-28",
+      "source_stream": "redteam_gap",
+      "title": "16 共同契約/24 不變量與 13 schema definitions 無完整 machine mapping/gate",
+      "severity": "HIGH",
+      "category": "requirement_coverage",
+      "source_locator": "SUNF-VNMCE_V2.0-HMGF_工程整合藍圖.md:622-662; E12-CRE × E12-KAF_工程整合藍圖.md:311",
+      "short_quote": "SUNF 十六原生共同契約（§9.1）與二十四核心不變量（§9.2）；E12 L311 自承現行 v3 JSON Schema 是 13 definitions，16→schema 映射仍列 CR-KAF-06。",
+      "target_locator": "sunf_verify.py:101-107; sunf_gate.py:36-51; test_sunf_gate.py:207-230; e12_verify.py:49-53",
+      "why": "v3 schema 13 defs 中與 16 契約直接同名者只有 EffectIntent/EffectReceipt/QualificationReceipt；其餘 CellProfile/CellInstance/IntentContract/LocalChartSpec/ProjectionContract/BoundaryContract/BoundaryMapSpec/CompositionContract/TopologyWitness/WorkOrder/CoordinationLease/RechartProposal/EvolutionProposal 無 schema 定義（WorkOrder 只有 handoff mapped type 字串）；24 invariants 無 machine gate 陣列/ID 對應。sunf_verify 只檢查 blueprint 文字包含 16、24、contract 等 token，不能證 mapping。E12 CR-KAF-06 只是登錄 HOLD。",
+      "recommended_repair": "建立 16 contract→schema/required/negative test crosswalk（可先 reference schema 或明確 HOLD 表）；24 invariants→gate check func/evidence matrix；verifier 檢查每個 contract 至少 1 schema 或 explicit HOLD、每個 invariant 有對應 check/negative case；未完成項保留 OPEN_HOLD。",
+      "regression_oracle": "coverage report 逐項列出 16/16 與 24/24 的 disposition（SCHEMA/NEGATIVE_TEST/HOLD），任何 HOLD 不得算覆蓋；mutation 移除一契約/invariant 對應時 verifier 回 coverage gap。",
+      "residual_hold": "16 contracts/24 invariants 正式版本、event schemas、migration、Owner 凍結仍 HOLD（CR-BP-09/CR-KAF-06）。",
+      "remediation_refs": [
+        "SUNF-16-CONTRACT-TRACEABILITY",
+        "SUNF-24-INVARIANT-TRACEABILITY"
+      ],
+      "disposition": "CLOSED_IN_REMEDIATED_DOCUMENT_SCHEMA_OR_HARNESS_SCOPE",
+      "product_runtime_status": "HOLD / FAIL_CLOSED",
+      "claim_scope": "TEST_ENV_ONLY"
+    },
+    {
+      "gap_id": "G-RT-29",
+      "source_stream": "redteam_gap",
+      "title": "E12 e12-verify.json 的藍圖 bytes 79,251 與現行 80,064 不同步（stale receipt）",
+      "severity": "HIGH",
+      "category": "drift_overclaim",
+      "source_locator": "E12-CRE × E12-KAF_工程整合藍圖.md (actual 80,064 bytes / 813 lines, SHA daff5a31...96115); bundle/bundle.json canonical_blueprint.bytes=80064",
+      "short_quote": "e12-verify.json 宣稱 ok: true、generated_at 2026-12-25T05:20:50Z，但 blueprint detail 寫 bytes: 79251, lines: 813；現行藍圖與 bundle 均為 80,064 bytes。",
+      "target_locator": "AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/e12-cre-kaf-blueprint-2026-12-25/assurance/e12-verify.json::checks.blueprint_complete_required_tokens.detail",
+      "why": "同一個現行 tree 無法由目前 e12_verify.py 讀現行 blueprint 而產生 79,251 byte 數；這表示 receipt 可能來自另一 worktree/revision 或被複製後未重跑，或 blueprint 在 receipt 後改變而 ok 被沿用。這破壞『e12-verify ok=true 對應現行藍圖』的收據鏈，是無降級/evidence freshness gap。",
+      "recommended_repair": "以現行檔案與現行 e12_verify.py 真跑並保存 stdout/exit；receipt 內加 blueprint sha256/bytes/line、bundle digest、source inventory digest、generated_at，由 verifier 在產生時重算；任何之後的藍圖變更使舊 receipt stale 不得沿用；加 freshness check（receipt subject digest == 現行 bundle/blueprint）。",
+      "regression_oracle": "e12-verify.json 的 blueprint bytes/SHA 與 bundle/現檔一致；手動改藍圖 bytes 後舊 receipt 即刻 fail stale；重跑 exit 0 且 detail 80064/正確 sha。",
+      "residual_hold": "即使 receipt 修正，formal qualification/Owner ACK/J5/host attestation 仍 HOLD；本 lane 未執行 e12_verify main（避免越權寫入）。",
+      "remediation_refs": [
+        "R-E12-24",
+        "global_audit_verify",
+        "fresh_receipt_subject_digest"
+      ],
+      "disposition": "CLOSED_IN_REMEDIATED_DOCUMENT_SCHEMA_OR_HARNESS_SCOPE",
+      "product_runtime_status": "HOLD / FAIL_CLOSED",
+      "claim_scope": "TEST_ENV_ONLY"
+    }
+  ],
+  "open_hold_count": 98
+}

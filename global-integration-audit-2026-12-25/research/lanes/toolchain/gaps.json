@@ -1,0 +1,153 @@
+{
+  "schema_version": 1,
+  "lane": "toolchain",
+  "scope_sources": [
+    "source/E12-CRE V2.0 x E12-KAF_討論.md",
+    "AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/e12-cre-kaf-blueprint-2026-12-25/deliverables/E12-CRE × E12-KAF_工程整合藍圖.md",
+    "AES_CKRS_LOOP_SUNF_HMGF_BLUEPRINT_V3_2026-12-24/deliverables/SUNF-VNMCE_V2.0-HMGF_工程整合藍圖.md",
+    "AES_CKRS_LOOP_GLOBAL_UPGRADE_2026-12-23/deliverables/exports/CANONICAL_PLAN_E12_SUNF_V2_UPGRADED.md",
+    "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+    "source/12-EDD × HY-LTK × SUNF-VNMCE_全域工程整合藍圖.md",
+    "source/HQMCF-QFC V7.0-MCF_藍圖.md",
+    "AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/global-integration-audit-2026-12-25/assurance/toolchain/ckrs-version.json"
+  ],
+  "summary": {
+    "total": 8,
+    "by_severity": {
+      "HIGH": 5,
+      "MEDIUM": 3
+    },
+    "by_category": {
+      "capability_routing_coverage": 1,
+      "code_experiment_tooling_coverage": 1,
+      "receipt_binding_integrity": 1,
+      "research_method_coverage": 1,
+      "scientific_stack_coverage": 1,
+      "selection_contract_missing": 1,
+      "source_retrieval_coverage": 1,
+      "standards_security_coverage": 1
+    }
+  },
+  "gaps": [
+    {
+      "gap_id": "TOOL-GAP-01",
+      "severity": "HIGH",
+      "category": "capability_routing_coverage",
+      "title": "AES 14 項能力與 PA-ASES 具名工具沒有逐項進入 E12 設計",
+      "file_line": "source/E12-CRE V2.0 x E12-KAF_討論.md:1416-1439",
+      "short_quote": "AES R10 已具備每任務考慮 14 項能力的路由契約",
+      "target_file_line": "AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/e12-cre-kaf-blueprint-2026-12-25/deliverables/E12-CRE × E12-KAF_工程整合藍圖.md:122-136",
+      "target_short_quote": "技術選型與取捨",
+      "affected_section": "§01.6、§04.2、§08.1、tool matrix",
+      "why": "來源要求 14 能力全量考慮（不等於全跑）與 OIRP/SBB/CEE/OpenSpec/AMBP/RCC/DOP/TRC/JIT/EDL 具名責任；E12 藍圖只抽象成 AES/PA-ASES，無法檢驗是否漏接必要能力。",
+      "recommended_repair": "建立 14×E12 責任矩陣；把每項能力的 input/output/trigger/status/TRC/拒收責任寫入 table 或 JSON；明確「考慮」與「執行」分開。",
+      "oracle": "矩陣檔案必須含全部 14 能力與 PA 工具；每列有 status 與 oracle；harness 檢查缺任一必要能力即 fail。",
+      "residual_hold": "AES 版本已升級為 1.0/r14，但本輪未宣稱 14 能力全跑/安裝。"
+    },
+    {
+      "gap_id": "TOOL-GAP-02",
+      "severity": "HIGH",
+      "category": "scientific_stack_coverage",
+      "title": "具名科學計算與形式化工具鏈缺席技術選型與 TRC",
+      "file_line": "source/E12-CRE V2.0 x E12-KAF_討論.md:2332-2345",
+      "short_quote": "其中 Lean 尤其值得納入 E12-CRE",
+      "target_file_line": "AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/e12-cre-kaf-blueprint-2026-12-25/deliverables/E12-CRE × E12-KAF_工程整合藍圖.md:122-136",
+      "target_short_quote": "Docling／GROBID／TEI（候選）",
+      "affected_section": "§01.6、§06.6、§09.1、tool matrix",
+      "why": "來源優先/候選 SymPy、NumPy、SciPy、QuTiP、Qiskit、PennyLane、Lean 4+mathlib4、Z3、Hypothesis、JAX；藍圖技術表完全無這些具名工具，D4/CRE04 無工具、版本、TRC、適用域與退出條件。",
+      "recommended_repair": "在 tool matrix 將每項列 CANDIDATE/HOLD/ADAPT，註明適用域、版本 pin/授權/反例、與 D4/CRE04 的接口；不宣稱已安裝。",
+      "oracle": "矩陣包含所有具名科學工具；缺 Lean/Z3/SymPy/QuTiP 等即覆蓋 fail；每項有狀態/邊界/TRC 欄。",
+      "residual_hold": "無安裝、無 Lean/形式證明重跑；維持 NOT_RUN。"
+    },
+    {
+      "gap_id": "TOOL-GAP-03",
+      "severity": "HIGH",
+      "category": "selection_contract_missing",
+      "title": "工具狀態、角色與退出條件沒有 machine-readable 選擇契約",
+      "file_line": "source/E12-CRE V2.0 x E12-KAF_討論.md:1716-1724",
+      "short_quote": "資格是對當時指定的 AES 工程環境、版本與使用契約成立",
+      "target_file_line": "AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/e12-cre-kaf-blueprint-2026-12-25/deliverables/E12-CRE × E12-KAF_工程整合藍圖.md:122-136",
+      "target_short_quote": "技術選型與取捨",
+      "affected_section": "§01.6、§08.3、§12.1",
+      "why": "來源強調 AES 8/8 工具資格只對特定環境成立，未入 Toolchain 的工具不得稱 ACTIVE；E12 §1.6 Markdown 表把若干項目標優先/候選，但沒有逐工具 status、owner、TRC ref、probe、退出/回退與量測條件，無法防「候選被寫成已採用」。",
+      "recommended_repair": "新增 tool_selection_matrix.json（本案 matrix schema）及 strict schema：name/category/source/sunf/e12/role/status/anti_downgrade/oracle/exit/rollback/TRC ref；E12 藍圖引用它並要求 missing/unknown 即 HOLD。",
+      "oracle": "matrix schema/validator 通過；候選/採納/禁止 enum 檢查；任何工具無 status 或 candidate 冒充 ADOPT/QUALIFIED 即 fail。",
+      "residual_hold": "本矩陣全屬設計/治理處置，非安裝或 qualification 收據。"
+    },
+    {
+      "gap_id": "TOOL-GAP-04",
+      "severity": "HIGH",
+      "category": "source_retrieval_coverage",
+      "title": "原典/文獻/檢索候選集合被窄化，未記錄 disposition 與權利邊界",
+      "file_line": "source/E12-CRE V2.0 x E12-KAF_討論.md:2355-2368,3237-3263",
+      "short_quote": "CBETA",
+      "target_file_line": "AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/e12-cre-kaf-blueprint-2026-12-25/deliverables/E12-CRE × E12-KAF_工程整合藍圖.md:126-134",
+      "target_short_quote": "SQLite＋FTS5",
+      "affected_section": "§01.6、§06.2、§08.1、tool matrix",
+      "why": "來源具名 CBETA/xml-p5、SuttaCentral、ctext、arXiv/OpenAlex/Crossref/Unpaywall/Zotero、Obsidian/MkDocs、GROBID、LightRAG/Graphiti/Neo4j/RDFLib 等；藍圖只保留少數候選或用 CBETA 作私密禁止例，未列每項 rights/status/why-rejected；使授權、重疊與未來擴展不可追。",
+      "recommended_repair": "在矩陣逐項 disposition：ADOPT/ADAPT/CANDIDATE/SUPPORT_ONLY/REJECT/HOLD，加權利/版本/重疊比較/退出條件；不在初期全量部署 LightRAG+Graphiti+Neo4j。",
+      "oracle": "矩陣全列具名來源/檢索工具；每列有 status/owner/rights/退出；未列即 coverage fail。",
+      "residual_hold": "來源全文/權利未閉合；CBETA 等只能候選/HOLD。"
+    },
+    {
+      "gap_id": "TOOL-GAP-05",
+      "severity": "MEDIUM",
+      "category": "code_experiment_tooling_coverage",
+      "title": "代碼索引、靜態分析、實驗管理與 CI 具名工具未逐一列出",
+      "file_line": "source/E12-CRE V2.0 x E12-KAF_討論.md:2370-2386,3265-3281",
+      "short_quote": "代碼圖譜應優先從編譯器、語法樹、語言服務及靜態分析產生",
+      "target_file_line": "AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/e12-cre-kaf-blueprint-2026-12-25/deliverables/E12-CRE × E12-KAF_工程整合藍圖.md:129-133",
+      "target_short_quote": "Tree-sitter、ctags、SCIP（候選）",
+      "affected_section": "§01.6、§08.1、tool matrix",
+      "why": "來源另有 LSP、Semgrep、CodeQL、DVC、MLflow、Jupyter、Papermill、Snakemake、mise、uv、pytest、GitHub Actions 等；藍圖只列幾個索引/測試工具，未列角色、TRC、資料規模門檻或非核心禁止；未來容易重複/漏接。",
+      "recommended_repair": "逐項加入矩陣，標明本輪 candidate/support/reject/adapt 與邊界（例如 Snakemake 僅科學子工作流、MLflow 非語義權威），附 TRC 退出條件。",
+      "oracle": "工具矩陣包含全部具名工具；每項有狀態/邊界/測試；不得用抽象「代碼索引」代替具名選型。",
+      "residual_hold": "未安裝/未跑 CI 工具鏈；只文件審查。"
+    },
+    {
+      "gap_id": "TOOL-GAP-06",
+      "severity": "MEDIUM",
+      "category": "research_method_coverage",
+      "title": "AIKD / ARIS / SuperARIS 等科研方法供體未進入工具矩陣與藍圖",
+      "file_line": "source/E12-CRE V2.0 x E12-KAF_討論.md:2140-2189,2872",
+      "short_quote": "優先複用 AES-CKRS 已有的 AIKD 與 ARIS 方法，而不是再自造一套科研蒸餾框架",
+      "target_file_line": "AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/e12-cre-kaf-blueprint-2026-12-25/deliverables/E12-CRE × E12-KAF_工程整合藍圖.md:122-136",
+      "target_short_quote": "技術選型與取捨",
+      "affected_section": "§01.6、§06.1、§08.1",
+      "why": "來源把 AIKD、ARIS v0.4.28 三類已吸收方法列為核心複用，SuperARIS/ResearchClawBench 為有限參考；藍圖完全無 AIKD/ARIS/SuperARIS 名稱與邊界，造成工具矩陣無法驗證「不自造」與方法來源的 license/版本限制。",
+      "recommended_repair": "矩陣與報告加入 AIKD/ARIS/SuperARIS/ResearchClawBench 條目（method donor/ADAPT/SUPPORT_ONLY）；列 CKRS 已吸收三法和未安裝 Runtime，並加 license/version/退出。",
+      "oracle": "矩陣含 AIKD/ARIS 等具名項；狀態與不可採原因明列；AIKD 方法不得被寫成新蒸餾框架。",
+      "residual_hold": "AIKD/ARIS 未實跑/未重新認證；僅文件層 disposition。"
+    },
+    {
+      "gap_id": "TOOL-GAP-07",
+      "severity": "MEDIUM",
+      "category": "standards_security_coverage",
+      "title": "Schema、canonicalization、provenance 與供應鏈安全標準沒有逐項列出",
+      "file_line": "source/12-EDD_12經統一工程解碼字典_藍圖.md:97-106",
+      "short_quote": "JSON Schema 2020-12",
+      "target_file_line": "AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/e12-cre-kaf-blueprint-2026-12-25/deliverables/E12-CRE × E12-KAF_工程整合藍圖.md:133,552-557",
+      "target_short_quote": "strict schema subset validator",
+      "affected_section": "§01.6、§08.3、contracts",
+      "why": "下位來源具名 JSON Schema 2020-12、python-jsonschema、Pydantic、SHACL/PROV-O、RFC 8785 JCS、SLSA、GitHub artifact attestations、OpenSSF Scorecard、OWASP Actions Security、W3C Trace Context；E12 只說自訂 strict schema subset/secret scan，沒有版本/角色/與標準差異。",
+      "recommended_repair": "在矩陣/契約列標準與工具狀態；針對自訂 subset validator 寫差異表與負例，安全標準以 SUPPORT_ONLY/CANDIDATE 進 TRC，不稱認證。",
+      "oracle": "差異表存在；schema 行為測試符合宣稱 subset；SLSA/attestation 不以 digest 自稱簽章；cov 覆蓋全部具名標準。",
+      "residual_hold": "標準版本/供應鏈工具未取得/未驗證；不得宣稱合規認證。"
+    },
+    {
+      "gap_id": "TOOL-GAP-08",
+      "severity": "HIGH",
+      "category": "receipt_binding_integrity",
+      "title": "CKRS tree digest 不一致，工具 selection 證據不可重現",
+      "file_line": "AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/global-integration-audit-2026-12-25/assurance/toolchain/ckrs-version.json:8",
+      "short_quote": "\"plugin_tree_sha256\": \"0b37a6eedb6fdf697f80bc5369d35e63719f40d1fb9f109c85b3e81466f32f7c\"",
+      "target_file_line": "AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/e12-cre-kaf-blueprint-2026-12-25/deliverables/E12-CRE × E12-KAF_工程整合藍圖.md:700",
+      "target_short_quote": "CKRS `0.7.0` tree `25df2984…`",
+      "affected_section": "§08.5(c)、§12.1、assurance/toolchain",
+      "why": "E12 藍圖/SUNF v3/current receipt 三個 CKRS 0.7.0 tree 值不同且缺 observed_at；工具鏈矩陣與 receipt 不能相互驗證，會使「已掛載/以收據為準」成為不可重算宣稱。",
+      "recommended_repair": "統一 current receipt 欄（完整 tree hash、observed_at、receipt path）、保留 prior observations 為 drift；manifest 參照同一 digest；不得自稱 host attestation。",
+      "oracle": "重算 digest 與 manifest 相符；blueprint receipt mismatch 即 fail；drift 記錄有時間且不覆寫。",
+      "residual_hold": "可變外部環境；本 lane 無重新 attestation。"
+    }
+  ]
+}

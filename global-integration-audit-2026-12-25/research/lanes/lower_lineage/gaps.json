@@ -1,0 +1,242 @@
+{
+  "schema_version": 1,
+  "lane": "lower_lineage",
+  "scope_sources": [
+    "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+    "source/12-EDD × HY-LTK × SUNF-VNMCE_全域工程整合藍圖.md",
+    "source/12-EDD × HY-LTK × SUNF-VNMCE/E10-SUNF-VNMCE/E10-EDD_十經統一工程解碼字典_藍圖.md",
+    "source/HQMCF-QFC V7.0-MCF_藍圖.md",
+    "source/HY-LTK/HY-LTK_藍圖_2026-12-14_rc2.md",
+    "source/12-EDD × HY-LTK × SUNF-VNMCE/道德經_工程解碼字典/道德經&VNMCE_道德經解碼字典V5.5_藍圖.md",
+    "AES_CKRS_LOOP_SUNF_HMGF_BLUEPRINT_V3_2026-12-24/deliverables/SUNF-VNMCE_V2.0-HMGF_工程整合藍圖.md",
+    "AES_CKRS_LOOP_GLOBAL_UPGRADE_2026-12-23/deliverables/exports/CANONICAL_PLAN_E12_SUNF_V2_UPGRADED.md",
+    "AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/e12-cre-kaf-blueprint-2026-12-25/deliverables/E12-CRE × E12-KAF_工程整合藍圖.md",
+    "AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/e12-cre-kaf-blueprint-2026-12-25/deliverables/contracts/e12-cre-kaf-integration-contract-v1.schema.json",
+    "AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/global-integration-audit-2026-12-25/assurance/toolchain/ckrs-version.json"
+  ],
+  "summary": {
+    "total": 12,
+    "by_severity": {
+      "HIGH": 7,
+      "MEDIUM": 5
+    },
+    "by_category": {
+      "concept_lineage_crosswalk": 1,
+      "ir_stage_drift": 1,
+      "level_namespace_crosswalk": 1,
+      "lineage_mapping": 1,
+      "math_guard_drift": 1,
+      "module_id_drift": 1,
+      "namespace_drift": 1,
+      "record_kind_crosswalk": 1,
+      "roster_label_drift": 1,
+      "source_role_drift": 1,
+      "status_semantics_drift": 1,
+      "toolchain_evidence_drift": 1
+    }
+  },
+  "gaps": [
+    {
+      "gap_id": "LL-GAP-01",
+      "severity": "HIGH",
+      "category": "namespace_drift",
+      "title": "HQMCF Profile namespace 與上/下位不一致：HQMCF-QFC vs hqmcf-qfc-mcf",
+      "file_line": "AES_CKRS_LOOP_SUNF_HMGF_BLUEPRINT_V3_2026-12-24/deliverables/SUNF-VNMCE_V2.0-HMGF_工程整合藍圖.md:43",
+      "short_quote": "hqmcf-qfc-mcf` 不合算",
+      "target_file_line": "AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/e12-cre-kaf-blueprint-2026-12-25/deliverables/contracts/e12-cre-kaf-integration-contract-v1.schema.json:205",
+      "target_short_quote": "HQMCF-QFC",
+      "affected_section": "§03.2 C-03、§06.3、schema profile enum",
+      "why": "Canonical/SUNF v3 的 profile namespace 固定為 hqmcf-qfc-mcf；E12 藍圖/合約寫 HQMCF-QFC。版本相同不代表 namespace 等義，會攪亂隔離與遷移。",
+      "recommended_repair": "全部改用 hqmcf-qfc-mcf，提供 HQMCF-QFC→hqmcf-qfc-mcf legacy alias；同步 schema/profile regex、requirements、CR 與 example。",
+      "oracle": "grep 不得在現行 enum 找到 HQMCF-QFC；合法值必須經 alias 映射；negative test 拒舊名。",
+      "residual_hold": "Owner namespace/migration 未凍結。"
+    },
+    {
+      "gap_id": "LL-GAP-02",
+      "severity": "HIGH",
+      "category": "math_guard_drift",
+      "title": "IR4 缺少下位與 SUNF v3 要求的 CP/TP/TNI 獨立證明欄",
+      "file_line": "source/HQMCF-QFC V7.0-MCF_藍圖.md:77",
+      "short_quote": "IR4 必須 CP/TP/TNI 等 domain guard",
+      "target_file_line": "AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/e12-cre-kaf-blueprint-2026-12-25/deliverables/contracts/e12-cre-kaf-integration-contract-v1.schema.json:420-422",
+      "target_short_quote": "\"math_guard_ref\"",
+      "affected_section": "§06.6、contracts schema",
+      "why": "HQMCF ADR-V703 與 SUNF v3 §10.2 明示 approved bridge + CP/TP/TNI + independent review；E12 的 CompileStageRecord 僅三個 nullable ref，未分拆 CP/TP/TNI，math_guard_ref 可為 null，且核心 Gate 只檢查三欄存在/非 null 就能過。",
+      "recommended_repair": "把 approved bridge、CP、TP、TNI、independent review 列為獨立 required proof refs 或等價複合 receipt 規定必含子證；缺任一即 INSUFFICIENT_BRIDGE。",
+      "oracle": "逐一刪除各證的負例全拒；schema/semantic Gate 對應；正常 IR4 fixture 要有全部證明。",
+      "residual_hold": "IR4 及 HQMCF 門檻未證，維持 HOLD。",
+      "additional_evidence": [
+        "AES_CKRS_LOOP_SUNF_HMGF_BLUEPRINT_V3_2026-12-24/deliverables/SUNF-VNMCE_V2.0-HMGF_工程整合藍圖.md:724 IR4 需 approved bridge、CP/TP/TNI、independent review"
+      ]
+    },
+    {
+      "gap_id": "LL-GAP-03",
+      "severity": "HIGH",
+      "category": "level_namespace_crosswalk",
+      "title": "CT01–16 / MCF-L0–5 / profile_level 未入 E12 藍圖與 schema",
+      "file_line": "AES_CKRS_LOOP_GLOBAL_UPGRADE_2026-12-23/deliverables/exports/CANONICAL_PLAN_E12_SUNF_V2_UPGRADED.md:283-288",
+      "short_quote": "CT01–CT16",
+      "target_file_line": "AES_CKRS_LOOP_GLOBAL_UPGRADE_2026-12-23/deliverables/exports/CANONICAL_PLAN_E12_SUNF_V2_UPGRADED.md:144-145",
+      "target_short_quote": "MCF-L0–5 是 profile；CTFE IR0–IR4 是編譯層",
+      "affected_section": "§03.2 C-03、§06.6、schema",
+      "why": "下位 HQMCF 有 CT01–Discovery → CT16–Evolution Admission 16 階段與 MCF-L0–L5 profile；canonical 明定 CT01–16 是 QFC→QRF adapter、profile_level 與 ir_level 分欄；E12 只寫 MCF profile/ir_level 抽象，schema 無 profile_level，也未列任何 CT 階段。",
+      "recommended_repair": "新增 CT01–16→QFC-CTFE-adapter、MCF-L0–5→profile_level、不混 ir_level 的 crosswalk；在 schema 加 profile_level 欄或明確分型，保留 adapter 非 E12-CTFE 的禁則。",
+      "oracle": "CT 全 16 項與 MCF-L0–5 全列；schema 有 profile_level；負例拒 IR5、MCF 當第九 QF 或 CT 當 E12-CTFE 本體。",
+      "residual_hold": "MCF gates/CT adapter 未跑，HOLD。",
+      "additional_evidence": [
+        "source/HQMCF-QFC V7.0-MCF_藍圖.md:122-131 MCF-L0–5 表",
+        "source/HQMCF-QFC V7.0-MCF_藍圖.md:188-207 CT01–16 表",
+        "AES_CKRS_LOOP_SUNF_HMGF_BLUEPRINT_V3_2026-12-24/deliverables/SUNF-VNMCE_V2.0-HMGF_工程整合藍圖.md:718 分欄"
+      ]
+    },
+    {
+      "gap_id": "LL-GAP-04",
+      "severity": "HIGH",
+      "category": "lineage_mapping",
+      "title": "HY L01–L08 八類資產未映射；44 tests/533 records/580 revisions 消失",
+      "file_line": "source/HY-LTK/HY-LTK_藍圖_2026-12-14_rc2.md:24881-24892",
+      "short_quote": "L01 Source Corpus",
+      "target_file_line": "AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/e12-cre-kaf-blueprint-2026-12-25/deliverables/E12-CRE × E12-KAF_工程整合藍圖.md:468-474",
+      "target_short_quote": "五類 E12-KAF 邏輯資產",
+      "affected_section": "§07.1、§07.3、schema",
+      "why": "HY rc.2 提供 L01–L08（Source Corpus 到 Artifact Index）及其 types，並以 44 local tests（shape-only）、419 baseline+161 delta→533 effective、580 revisions 記錄候選分母；E12 只收 127 entries/17,155 segments 等資料計數與五 facet 吸收表，沒有 L01–L08 對映，亦未記 44/533/580 的 limited scope。",
+      "recommended_repair": "加 L01–L08→KAF facet/subtype 對映，列 exact HY 分母與 scope=PASS_LOCAL_CANDIDATE_SHAPE_ONLY；明確 public CI/readback 不等於 semantic coverage 或 L3–L5。",
+      "oracle": "交叉表八項齊全；機讀 HY 摘要包含 44/533/580 與 source hash；negative test 不得把 127 entries/公開 CI 當 E12 名冊/正式驗收。",
+      "residual_hold": "HY private/corpus/rights 未審計，formal qualification HOLD。",
+      "additional_evidence": [
+        "AES_CKRS_LOOP_GLOBAL_UPGRADE_2026-12-23/deliverables/exports/CANONICAL_PLAN_E12_SUNF_V2_UPGRADED.md:97-99 HY rc.2 44 tests/533/580 與 scope"
+      ]
+    },
+    {
+      "gap_id": "LL-GAP-05",
+      "severity": "HIGH",
+      "category": "record_kind_crosswalk",
+      "title": "12-EDD 八種 record kind 與 identity tuple 未映射到 KAF envelope",
+      "file_line": "source/12-EDD_12經統一工程解碼字典_藍圖.md:166-175",
+      "short_quote": "LEX | raw_surface, pos, sense_candidates, context, alternatives",
+      "target_file_line": "AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/e12-cre-kaf-blueprint-2026-12-25/deliverables/contracts/e12-cre-kaf-integration-contract-v1.schema.json:162-274",
+      "target_short_quote": "KafRecordEnvelope",
+      "affected_section": "§06.2、§06.3、schema",
+      "why": "下位 12-EDD envelope 必填 source（edition/file/sha256/start/end/span_sha256/rights_ref）、deps、payload、schema_ref，kind 固定 LEX/REL/PAT/ARC/IR/AFC/Conflict/Receipt；E12 KAF 只保留五 facets 與簡化 strings，沒有 payload/schema_ref，也未列 kind mapping，source rights/span 欄位不完整。",
+      "recommended_repair": "增加 record_kind 或 schema_ref/payload/source span 結構，列八 kind→facet/subtype 映射；保留 rights_ref/span_sha256/deps digest 與 append-only。",
+      "oracle": "schema example 覆蓋八 kind、rights/span/deps 完整；unknown kind 或未映射 payload 被拒；正反例可重建 E12-EDD envelope。",
+      "residual_hold": "正式 schema/transition 與 rights 仍未凍結，HOLD。"
+    },
+    {
+      "gap_id": "LL-GAP-06",
+      "severity": "HIGH",
+      "category": "source_role_drift",
+      "title": "QF01–QF08 在 HQMCF 來源內有兩套角色標籤，E12 只留數字區間未裁決",
+      "file_line": "source/HQMCF-QFC V7.0-MCF_藍圖.md:171",
+      "short_quote": "固定原 QF01–08 taxonomy：文殊/大威德＝decomposition，普賢/步擲＝forward",
+      "target_file_line": "source/HQMCF-QFC V7.0-MCF_藍圖.md:224",
+      "target_short_quote": "八 QF CTFE profile 分工依上述固定順序：原文分解、正推、對齊耦合、資源收斂、文獻/反例搜尋、破壞性測試、證據精確檢查、RCA/前置條件",
+      "affected_section": "§01.5、§06.6、§09.1",
+      "why": "HQMCF 第 171 行固定 QF01–08 taxonomy 為 decomposition/forward/coupling/flywheel-resource/search/control/observation/backward；第 224 行 CTFE profile 卻改成 decomposition/forward/coupling/resource search/destructive test/exact check/RCA，兩套標籤內在衝突。E12 只寫 QF01–08 名稱，未裁決哪一套是現行對映。",
+      "recommended_repair": "在 crosswalk 明列 canonical QF01–08 名稱、工作定義、可接受 alias 或把 line 224 標成歷史/待裁決；要求 Owner/數理 reviewer 關閉語義差異並加 negative tests。",
+      "oracle": "QF01–08 表固定；任何 QF 標籤變動必須失敗並指向 CR；CTFE/Gate 引用 canonical 或宣告 alias。",
+      "residual_hold": "HQMCF G0/G4/G10–G11 仍 OPEN/MISSING/BLOCKED；不由本 lane 裁定。",
+      "additional_evidence": [
+        "AES_CKRS_LOOP_SUNF_HMGF_BLUEPRINT_V3_2026-12-24/deliverables/SUNF-VNMCE_V2.0-HMGF_工程整合藍圖.md:797 演算法原則；AES_CKRS_LOOP_GLOBAL_UPGRADE_2026-12-23/deliverables/exports/CANONICAL_PLAN_E12_SUNF_V2_UPGRADED.md:288 QF01–08 功能族固定"
+      ]
+    },
+    {
+      "gap_id": "LL-GAP-07",
+      "severity": "MEDIUM",
+      "category": "ir_stage_drift",
+      "title": "D0–D7 與 IR0–IR4 的明細對映未對齊下位/上位正式表",
+      "file_line": "source/12-EDD_12經統一工程解碼字典_藍圖.md:197-199",
+      "short_quote": "IR0 原文、IR1 語境、IR2 關係、IR3 規格保留",
+      "target_file_line": "AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/e12-cre-kaf-blueprint-2026-12-25/deliverables/E12-CRE × E12-KAF_工程整合藍圖.md:408",
+      "target_short_quote": "IR0–IR2 的正式名稱與欄位在 Owner 凍結前標 `HOLD`",
+      "affected_section": "§06.6",
+      "why": "12-EDD 字典已列 D0–D3 階段 I 與 D4–D7 階段 II，並明列 IR0 原文/IR1 語境/IR2 關係/IR3 規格；SUNF v3 §10.2 亦列 IR0–IR4 定義。E12 表只寫 D0「來源固定」、D1/D2「詞義/關係」和 IR0–IR2 待凍結，未建立逐階段輸出→IR layer 對照；D6 只寫雙向追溯而略去「run/counterexample→spec→span→research」。",
+      "recommended_repair": "加入 D0–D7→IR0–IR4 表格（含輸入/輸出/退出/拒收），對齊 SUNF v3 與 12-EDD 原文；使用同一候選名稱或註明差異並列 CR，不把「待凍結」當無定義。",
+      "oracle": "schema/gate 檢查 stage 與 ir_level 合法組合；D0–D7 九欄（0–7）與 IR0–4 五欄有 crosswalk；負例拒 D8/IR5/未對映輸出。",
+      "residual_hold": "Owner 未凍結名稱/欄位；實際編譯 NOT_RUN。"
+    },
+    {
+      "gap_id": "LL-GAP-08",
+      "severity": "MEDIUM",
+      "category": "roster_label_drift",
+      "title": "E10-10T / E12-11+1 / PRIOR-11+1 名冊與成員名稱沒有完整 crosswalk",
+      "file_line": "source/12-EDD × HY-LTK × SUNF-VNMCE/E10-SUNF-VNMCE/E10-EDD_十經統一工程解碼字典_藍圖.md:70",
+      "short_quote": "十經基線（版本須核准）：金剛 T0235、法華 T0262、中論 T1564（根頌與註分離）、華嚴 T0279",
+      "target_file_line": "AES_CKRS_LOOP_SUNF_HMGF_BLUEPRINT_V3_2026-12-24/deliverables/SUNF-VNMCE_V2.0-HMGF_工程整合藍圖.md:705-716",
+      "target_short_quote": "根本中頌",
+      "affected_section": "§03.2 C-02、§05.1、§09.1",
+      "why": "E10 原文是十經＋道德經共同基底，不計道德經入十經；E12 候選改 11 經＋S12，且下位用 P-B01..P-S12 與「中論」，SUNF v3 用 P-B02「根本中頌」；PRIOR-11+1 在 canonical 只是 legacy-01..11 佔位。E12 藍圖只說名冊待 Owner，未列這些差異與 ID/別名，容易混算。",
+      "recommended_repair": "加 3-namespace roster/alias crosswalk（E10-10T、E12-11+1、PRIOR-11+1）；列 B01–B08、D09–D11、S12 的正式名/版本/rights/HOLD，明確 B02 中論=根本中頌候選且不自動同義；PRIOR 佔位永不當已證成員。",
+      "oracle": "名冊/類型表完整且每個成員有 canonical ID、版本狀態與 rights；namespace 混用/計數混算被拒。",
+      "residual_hold": "原典 editions/rights 與名冊 Owner 凍結未完成。",
+      "additional_evidence": [
+        "AES_CKRS_LOOP_GLOBAL_UPGRADE_2026-12-23/deliverables/exports/CANONICAL_PLAN_E12_SUNF_V2_UPGRADED.md:142-143 三方 namespace 與 PRIOR 僅 legacy 佔位",
+        "source/12-EDD_12經統一工程解碼字典_藍圖.md:2,7,186 P-B01..P-S12 profile IDs"
+      ]
+    },
+    {
+      "gap_id": "LL-GAP-09",
+      "severity": "MEDIUM",
+      "category": "concept_lineage_crosswalk",
+      "title": "V5.5→E10→E12→SUNF 詞彙/責任 crosswalk 未在 E12 承接",
+      "file_line": "source/12-EDD × HY-LTK × SUNF-VNMCE/道德經_工程解碼字典/道德經&VNMCE_道德經解碼字典V5.5_藍圖.md:44971",
+      "short_quote": "Post-Agent：Holon／Manifold Cell／Manifold Holon Cell（MHC）",
+      "target_file_line": "AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/e12-cre-kaf-blueprint-2026-12-25/deliverables/E12-CRE × E12-KAF_工程整合藍圖.md:295",
+      "target_short_quote": "MHC／Cell／Holon、SUNDF／SUNMF、RPDF／QSRF、VAGF／MGC、Semantic Topology JIT、Effect／Readback、LKG",
+      "affected_section": "§05.1、§10.4（未出現）",
+      "why": "V5.5 明示 Agent Dynamics 取代 Harness 主體但仍保留作用強制/安全；最後定名 MHC/Cell/Holon；RPDF/RPS/RPD/RPF/RPEP 術語主要在 E10/E12_SWOF 承接而不是 V5.5 字面。SUNF v3 §10.4 有完整概念→RPDF/VAGF/MHC crosswalk；E12 只在 §5.1 一行名字清單，沒有概念原意/scope tag，未來 AI 可能誤把概念、歷史詞、現行 primary schema 混為同一層。",
+      "recommended_repair": "引用 SUNF v3 §10.4 crosswalk 到 E12 §5/§6；明列 RPDF×RPEP、RPS/RPD/RPF、VAGF/MGC/QSRF、MHC/Cell/Holon 的前後責任；加 scope tag 與禁「legacy primary」測試。",
+      "oracle": "E12 文件中每個新本體詞有對應原意/責任/不可越界；V5.5/RPDF 混淆負例被拒；不改寫 V5.5 歷史 bytes。",
+      "residual_hold": "V5.5 義理與 rights 未獨立核實；本輪不稱史實/物理證明。",
+      "additional_evidence": [
+        "AES_CKRS_LOOP_SUNF_HMGF_BLUEPRINT_V3_2026-12-24/deliverables/SUNF-VNMCE_V2.0-HMGF_工程整合藍圖.md:743-752 V5.5/E10/E12/SUNF crosswalk",
+        "source/12-EDD × HY-LTK × SUNF-VNMCE/道德經_工程解碼字典/道德經&VNMCE_道德經解碼字典V5.5_藍圖.md:33836-33837 取代主控但不廢必要功能"
+      ]
+    },
+    {
+      "gap_id": "LL-GAP-10",
+      "severity": "MEDIUM",
+      "category": "module_id_drift",
+      "title": "12-EDD M01–M12 未被 E12 藍圖具名承接",
+      "file_line": "source/12-EDD_12經統一工程解碼字典_藍圖.md:130-144",
+      "short_quote": "M01 Canonical Corpus",
+      "target_file_line": "AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/e12-cre-kaf-blueprint-2026-12-25/deliverables/E12-CRE × E12-KAF_工程整合藍圖.md:327",
+      "target_short_quote": "E12-CRE 是科研生命週期與跨域研究工作入口",
+      "affected_section": "§06.1、§06.2、Appendix C",
+      "why": "12-EDD 字典列 M01 Canonical Corpus 到 M12 Compilation & Assurance 十二責任；E12 藍圖只列八個泛稱責任（來源、語義抽取、競爭假設、形式化、實驗、蒸餾、工程編譯、回饋更新），未建立 M01–M12→八責任/WP 的映射，原有 M06 CTFE/M07 Function Dictionary/M11 Evidence & Conflict 等名稱與責任會在接手中失去。",
+      "recommended_repair": "把 M01–M12 原 ID 與責任投影到 E12-CRE/KAF WP；八責任只作生命週期視角，不覆蓋十二模組；加 mapping table 與 no-orphan test。",
+      "oracle": "crosswalk 完整；每個 M 模組有唯一下游責任與 gate；原 ID 被改寫/丟失即 fail。",
+      "residual_hold": "12-EDD 全候選、實作 NOT_RUN。"
+    },
+    {
+      "gap_id": "LL-GAP-11",
+      "severity": "HIGH",
+      "category": "toolchain_evidence_drift",
+      "title": "同一 CKRS 0.7.0 在三份文件/收據有三個 tree digest 值",
+      "file_line": "AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/global-integration-audit-2026-12-25/assurance/toolchain/ckrs-version.json:8",
+      "short_quote": "\"plugin_tree_sha256\": \"0b37a6eedb6fdf697f80bc5369d35e63719f40d1fb9f109c85b3e81466f32f7c\"",
+      "target_file_line": "AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/e12-cre-kaf-blueprint-2026-12-25/deliverables/E12-CRE × E12-KAF_工程整合藍圖.md:700",
+      "target_short_quote": "CKRS `0.7.0` tree `25df2984…`",
+      "affected_section": "§08.5(c)、§12.1、工具鏈 lineage",
+      "why": "本 session 收據為 0b37a6…，E12 藍圖寫 25df2984…，SUNF v3 寫 266f35a8…，三者都標 CKRS 0.7.0；無 observed_at/path/readback 綁定與時間漂移說明，不能用「以收據為準」推導一致性。",
+      "recommended_repair": "以本 session 最新收據為唯一 current evidence，寫完整 tree hash、observation time、plugin root 類別（不洩露敏感路徑）、receipt sha 與前值 drift note；把歷史值列為 prior observation，不改 source bytes。",
+      "oracle": "machine manifest/blueprint/receipts 三者 cross-check；digest 不符即 BLOCK；外部漂移需另列時間證據，不得重簽當有效。",
+      "residual_hold": "外部工具快取/時間漂移；本 lane 無重新 attestation。"
+    },
+    {
+      "gap_id": "LL-GAP-12",
+      "severity": "MEDIUM",
+      "category": "status_semantics_drift",
+      "title": "12-EDD envelope 狀態/record 結構與 KAF 八狀態/五 facets 的擴張無 migration 說明",
+      "file_line": "source/12-EDD_12經統一工程解碼字典_藍圖.md:185-196",
+      "short_quote": "\"LEX\",\"REL\",\"PAT\",\"ARC\",\"IR\",\"AFC\",\"CONFLICT\",\"RECEIPT\"",
+      "target_file_line": "AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/e12-cre-kaf-blueprint-2026-12-25/deliverables/contracts/e12-cre-kaf-integration-contract-v1.schema.json:222-233",
+      "target_short_quote": "\"SUPERSEDED\"",
+      "affected_section": "§06.2、§06.3、§06.4",
+      "why": "12-EDD 明示 enum 不含 QUALIFIED（正式 qualification 由既有權威簽 receipt），E12 KAF 則加入 QUALIFIED/SUPPORTED/RAW/SUPERSEDED 並把 record kind 改成五 facets；沒有 kind/status migration 或「QUALIFIED 只讀外部 receipt」的 mapping，會發生狀態升格/分類丟失；另 HY 使用非法 QUARANTINED_CANDIDATE 更放大此缺口。",
+      "recommended_repair": "列 12-EDD status→KAF state 對照與 qualification_ref 只引用外部 receipt；新增 `record_kind`/subtype 與 disallowed-state 負例；HY quarantine 用 metadata 欄而非非法 state。",
+      "oracle": "遷移表完整；所有 kind/status 合法組合可驗；QUALIFIED 無 qualification_ref 被拒；非法 QUARANTINED_CANDIDATE 被拒。",
+      "residual_hold": "Owner/record schema 未凍結，HOLD。"
+    }
+  ]
+}

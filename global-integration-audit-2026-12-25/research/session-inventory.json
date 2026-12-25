@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "kind": "SESSION_INVENTORY_CURRENT_SNAPSHOT",
+  "as_of": "2026-12-25T12:45:49Z",
+  "claim_scope": "TEST_ENV_ONLY",
+  "source": {
+    "files": 65,
+    "bytes": 36542820,
+    "unique_sha256": 64,
+    "note": "65 physical files / 64 unique SHA; one exact duplicate path."
+  },
+  "global_upgrade_run": {
+    "files": 82,
+    "bytes": 723040,
+    "note": "E12 v1 wrote 83 by drift; recomputed 82."
+  },
+  "hy_workspace": {
+    "files": 5796,
+    "bytes": 770325182,
+    "walk": "extended_length_prefix"
+  },
+  "database_swngenie": {
+    "files": 2953,
+    "bytes": 407955505,
+    "walk": "extended_length_prefix"
+  },
+  "sunf_workspace": {
+    "files": 0,
+    "bytes": 0,
+    "walk": "extended_length_prefix"
+  },
+  "note": "Recomputed with Windows extended-length prefix to include >260-char paths; naive rglob counted 2,409 files / 385,552,435 bytes for database; HY counted 5,796 files / 770,325,182 bytes in both walks; extended-prefix DB count 2,953 / 407,955,505 is the current denominator."
+}

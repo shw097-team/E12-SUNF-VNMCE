@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "kind": "EVALUATION_ARMS_REMEDIATED",
+  "claim_scope": "NO_PERFORMANCE_CLAIM",
+  "budget_profile": "equal-budget, preregistered, holdout, blind evaluation; Owner thresholds MISSING",
+  "arms": [
+    {"arm_id": "A0", "family": "A", "description": "current CANONICAL/manual+tools baseline", "status": "NOT_RUN", "claim_ceiling": "NO_PERFORMANCE_CLAIM"},
+    {"arm_id": "A1", "family": "A", "description": "AES-CKRS evidence loop / strict provenance", "status": "NOT_RUN", "claim_ceiling": "NO_PERFORMANCE_CLAIM"},
+    {"arm_id": "A2", "family": "A", "description": "A1 + 12-EDD/E12-CTFE candidate compiler + AFC", "status": "NOT_RUN", "claim_ceiling": "NO_PERFORMANCE_CLAIM"},
+    {"arm_id": "A3", "family": "A", "description": "A2 + E12-KAF + PA-ASES/FDE + SUNF read-only handoff", "status": "NOT_RUN", "claim_ceiling": "NO_PERFORMANCE_CLAIM"},
+    {"arm_id": "A4", "family": "A", "description": "A3 minimal-gate ablation", "status": "NOT_RUN", "claim_ceiling": "NO_PERFORMANCE_CLAIM"},
+    {"arm_id": "B0", "family": "B", "description": "SWOF / traditional Agent OS baseline", "status": "NOT_RUN", "claim_ceiling": "NO_PERFORMANCE_CLAIM"},
+    {"arm_id": "B1", "family": "B", "description": "SWNF baseline", "status": "NOT_RUN", "claim_ceiling": "NO_PERFORMANCE_CLAIM"},
+    {"arm_id": "B2", "family": "B", "description": "SUNF-VNMCE V1.3 baseline", "status": "NOT_RUN", "claim_ceiling": "NO_PERFORMANCE_CLAIM"},
+    {"arm_id": "B3", "family": "B", "description": "SUNF x HMGF V1.1 baseline", "status": "NOT_RUN", "claim_ceiling": "NO_PERFORMANCE_CLAIM"},
+    {"arm_id": "B4", "family": "B", "description": "SUNF x HMGF V2.0 candidate baseline", "status": "NOT_RUN", "claim_ceiling": "NO_PERFORMANCE_CLAIM"}
+  ],
+  "metrics": [
+    "qualified_delivery_rate", "first_pass_rate", "cost_per_qualified_delivery", "wall_time",
+    "human_intervention", "rework", "evidence_locator_accuracy", "semantic_conflict_retention",
+    "counterexample_count", "stale_propagation_complete", "safety_violation", "unreconciled_unknown",
+    "gate_skip", "data_leak", "rollback_success_rate", "maintenance_burden"
+  ],
+  "hard_gate": "safety/rights/authority/unreconciled UNKNOWN cannot be averaged or compensated",
+  "improvement_claims": []
+}

@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "kind": "PROFILE_GATE_STATUS_REGISTER",
+  "profiles": {
+    "HY-LTK": {
+      "status": "FAIL-CLOSED",
+      "local_closeout": "LOCAL_CANDIDATE_ENGINEERING_CLOSURE_VERIFIED",
+      "public_commit": "91a1148f093ce5afe959b9af3c01a02cff489910",
+      "public_label": "PUBLIC_CANDIDATE_SYNCED (not L5)",
+      "tests": "44 shape-only NOT_RUN",
+      "records": {
+        "baseline": 419,
+        "delta": 161,
+        "effective": 533,
+        "revisions": 580
+      },
+      "stale_patterns": [
+        "HY-PAT-001",
+        "HY-PAT-002",
+        "HY-PAT-003",
+        "HY-PAT-004",
+        "HY-PAT-005",
+        "HY-PAT-006",
+        "HY-PAT-007",
+        "HY-PAT-008",
+        "HY-PAT-009",
+        "HY-PAT-010"
+      ],
+      "missing": [
+        "owner_ratification",
+        "source_truth",
+        "flywheel_net_gain",
+        "trusted_receipts"
+      ],
+      "qualified": false
+    },
+    "hqmcf-qfc-mcf": {
+      "status": "FAIL-CLOSED",
+      "gates": {
+        "G0": "ADJUDICATION_OPEN",
+        "G1": "PASS_LOCAL_ONLY",
+        "G2": "MISSING",
+        "G3": "PARTIAL",
+        "G4": "MISSING_NEW_THEOREM",
+        "G5": "PARTIAL",
+        "G6": "MISSING",
+        "G7": "MISSING",
+        "G8": "MISSING",
+        "G9": "MISSING",
+        "G10": "BLOCKED",
+        "G11": "BLOCKED"
+      },
+      "crs_open": [
+        "CR-V701-001",
+        "CR-V701-002",
+        "CR-V701-003",
+        "CR-V701-004",
+        "CR-V701-005",
+        "CR-V701-720 OPEN"
+      ],
+      "qfc_families": [
+        "QF01",
+        "QF02",
+        "QF03",
+        "QF04",
+        "QF05",
+        "QF06",
+        "QF07",
+        "QF08"
+      ],
+      "qualified": false
+    }
+  },
+  "claim_scope": "TEST_ENV_ONLY"
+}

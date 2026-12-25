@@ -1,0 +1,33 @@
+{
+  "ok": true,
+  "kind": "SearchReceipt",
+  "scope_id": "E12-SUNF-GLOBAL-AUDIT-20261225",
+  "query": "E12-CRE E12-KAF 單一 Registry D0-D7 IR0-IR4 Navigator AFC",
+  "operation_status": "SUCCESS",
+  "retrieval_mode": "exact_lexical_ripgrep",
+  "findings_total": 0,
+  "findings_returned": 0,
+  "findings_truncated": false,
+  "findings_ref": null,
+  "drilldown": {
+    "required": false,
+    "materialized": false,
+    "mode": "rerun_search_with_--drilldown",
+    "artifact_ref": null
+  },
+  "artifacts": [
+    {
+      "path": "query-ledger.json",
+      "sha256": "3a32c642795ecc5154e111affc6645ce43ec752f98cb38c0d330d0fa257d963f",
+      "bytes": 8999
+    },
+    {
+      "path": "roots-snapshot.json",
+      "sha256": "1c0b523d6fba16aacb618ec32e3c394afb6f0d7306438b57761b7e6ddcb64411",
+      "bytes": 3668
+    }
+  ],
+  "scope_limitations": [
+    "C02 source discovery/exact lexical query only; evidence verification and synthesis are C07"
+  ]
+}

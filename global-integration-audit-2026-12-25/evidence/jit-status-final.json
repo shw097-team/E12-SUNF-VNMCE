@@ -1,0 +1,60 @@
+{
+  "ok": true,
+  "kind": "OutcomeJitDag",
+  "status": "COMPLETE",
+  "state_sha256": "5ed7624b8d8976b34a986ef07006614bdfe6c23e7cfa5dd66b985c3b07b011cc",
+  "canonical_report": "research-report.md",
+  "requested_dimensions": [
+    "original_intent",
+    "requirements",
+    "root_cause",
+    "evidence",
+    "limitations"
+  ],
+  "next_actions": [],
+  "required_missing": [],
+  "triggered": true,
+  "gaps": [],
+  "gap_rounds": 1,
+  "nodes": [
+    {
+      "id": "O0",
+      "status": "DONE",
+      "depends_on": [],
+      "purpose": "corpus map and prompt obligations",
+      "optional": false
+    },
+    {
+      "id": "O1",
+      "status": "DONE",
+      "depends_on": [
+        "O0"
+      ],
+      "purpose": "parallel targeted retrieval",
+      "optional": false
+    },
+    {
+      "id": "O2",
+      "status": "DONE",
+      "depends_on": [
+        "O1"
+      ],
+      "purpose": "coverage outline across requested dimensions",
+      "optional": false
+    },
+    {
+      "id": "O3",
+      "status": "DONE",
+      "depends_on": [
+        "O2"
+      ],
+      "purpose": "deep read and cross-document synthesis",
+      "optional": false
+    },
+    {
+      "id": "O4",
+      "status": "DONE",
+      "depends_on": [
+        "O3"
+      ],
+      "purpose": "coverage gap check",

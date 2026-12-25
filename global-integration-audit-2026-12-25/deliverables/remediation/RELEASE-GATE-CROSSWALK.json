@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "kind": "RELEASE_GATE_6X6_CROSSWALK",
+  "source": "source/SUNF-VNMCE V2.0-HMGF_討論.md:14804-14815",
+  "note": "evaluate_release requires all six required gates, exact bool true, resolvable receipt refs, owner_ack binding, local_only_marker=false, release_scope/decided_at, no_blocking_cr=true, no_stale=true and all six conjunct evidence true.",
+  "conjuncts": [
+    {
+      "conjunct": "BaselineVerified",
+      "gate_or_condition": "AES-EXECUTION-GRANT + current PlanRevision/AES baseline",
+      "test": "test_gate_qualification_release_and_lkg_hard_gates"
+    },
+    {
+      "conjunct": "ContractConformant",
+      "gate_or_condition": "PA-ASS-SURE-EXACT-SET + contract_conformance conjunct",
+      "test": "test_gate_qualification_release_and_lkg_hard_gates"
+    },
+    {
+      "conjunct": "NativeEffectVerified",
+      "gate_or_condition": "AES-EFFECT-RECONCILE + actual readback triple",
+      "test": "test_effect_v2_applied_readback_triple"
+    },
+    {
+      "conjunct": "IndependentAcceptance",
+      "gate_or_condition": "AES-FSAR-INDEPENDENT + AES-VERIFY-ACCEPT-MISSION",
+      "test": "test_gate_qualification_release_and_lkg_hard_gates"
+    },
+    {
+      "conjunct": "RegressionPassed",
+      "gate_or_condition": "regression conjunct / FSAR+PA exact-set regression result",
+      "test": "test_compile_ir4_and_navigator_and_afc"
+    },
+    {
+      "conjunct": "RollbackAvailable",
+      "gate_or_condition": "AES-LKG-ROLLBACK + restore_tested + restore readback digest",
+      "test": "test_gate_qualification_release_and_lkg_hard_gates"
+    }
+  ],
+  "non_compensable": [
+    "no_blocking_cr",
+    "no_stale",
+    "owner_ack",
+    "local_only_marker=false"
+  ]
+}

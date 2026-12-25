@@ -1,0 +1,225 @@
+{
+  "schema_version": 1,
+  "kind": "SUNF_24_INVARIANT_TRACEABILITY_REMEDIATION",
+  "claim_scope": "TEST_ENV_ONLY",
+  "authority_source": "source/SUNF-VNMCE V2.0-HMGF_討論.md:14523-14550",
+  "note": "status 使用 LOCAL_GATE（local gate/test 已真跑或本輪 companion suite 真跑）、PARTIAL_LOCAL_GATE（有局部規則但缺完整 runtime/stateful 實作）、TRACEABILITY_ONLY_HOLD（只有 contract/trace 映射，implementation 尚未建立）。不得把全部 traceability 說成全部行為驗收。",
+  "invariants": [
+    {
+      "id": "INV-01",
+      "invariant": "身分不等於模型",
+      "owner": "SUNF-VNMCE/MHC + AES ontology gate",
+      "gate": "AuthorityBinding + LegacyAliasBinding gate",
+      "test": "test_authority_stack_and_legacy_alias",
+      "status": "LOCAL_GATE",
+      "notes": "RoleProjection 與 capability/model binding 分欄。"
+    },
+    {
+      "id": "INV-02",
+      "invariant": "表示不等於外部事實",
+      "owner": "SUNF-VNMCE/SUNDF + CKRS evidence",
+      "gate": "SourceSpan/Evidence axes + manifest recompute",
+      "test": "test_evidence_axes_hard_gate; test_handoff_v2_requires_sunf_v3_fields_and_rejects_legacy",
+      "status": "PARTIAL_LOCAL_GATE",
+      "notes": "來源與 claims 可重算；未證明語義真值或世界事實。"
+    },
+    {
+      "id": "INV-03",
+      "invariant": "局部狀態不等於全域狀態",
+      "owner": "SUNF-VNMCE/SUNDF + E12-KAF scope",
+      "gate": "Scope/global feasibility gate; stale closure",
+      "test": "test_registry_ledger_collision_revision_and_stale_closure",
+      "status": "PARTIAL_LOCAL_GATE",
+      "notes": "scope 隔離與 stale 已局部測試；全域 runtime 未建。"
+    },
+    {
+      "id": "INV-04",
+      "invariant": "能力不等於權限",
+      "owner": "AES-EAG + Owner",
+      "gate": "Handoff authority_granted=false + verify-grant",
+      "test": "test_handoff_v2_requires_sunf_v3_fields_and_rejects_legacy; test_handoff_rejects_embedded_grant_by_schema",
+      "status": "LOCAL_GATE",
+      "notes": "Handoff 永不授權；工程 grant 不等於 runtime effect。"
+    },
+    {
+      "id": "INV-05",
+      "invariant": "資格不等於授權",
+      "owner": "AES-IAG + Owner",
+      "gate": "QualificationReceipt + release gate; KAF authority false",
+      "test": "test_kaf_invalid_state_support_only_rejected_disposition_ok; test_gate_qualification_release_and_lkg_hard_gates",
+      "status": "LOCAL_GATE",
+      "notes": "QUALIFIED 仍需 fresh grant/lease；本地沒有正式 qualification。"
+    },
+    {
+      "id": "INV-06",
+      "invariant": "合作不產生隱含權限",
+      "owner": "SUNF-VNMCE/HMGF + AES boundary",
+      "gate": "No parallel_authority; scope cover gate",
+      "test": "test_authority_stack_and_legacy_alias; test_handoff_rejects_embedded_grant_by_schema",
+      "status": "LOCAL_GATE",
+      "notes": "composition/compatibility 不推導 effect permission。"
+    },
+    {
+      "id": "INV-07",
+      "invariant": "子 Cell 委派權限不得超越母體",
+      "owner": "AES-EAG / CoordinationLease",
+      "gate": "scope containment + parent lease/fence gate",
+      "test": "test_execution_grant_and_effect_admission_hard_and",
+      "status": "PARTIAL_LOCAL_GATE",
+      "notes": "scope containment 已有局部規則；完整母體 lease 機制 HOLD。"
+    },
+    {
+      "id": "INV-08",
+      "invariant": "動態協調者不等於根權威",
+      "owner": "AES / Owner",
+      "gate": "Single authority map; no second ECP/TQAEP",
+      "test": "test_authority_supersession_requires_hold_until_ratified",
+      "status": "LOCAL_GATE",
+      "notes": "AES-EAG/AES-IAG 同核心；協調者只作候選。"
+    },
+    {
+      "id": "INV-09",
+      "invariant": "軟邊界不得直接提交正式作用",
+      "owner": "AES-EAG + Native Host",
+      "gate": "EffectIntent/AES admission hard AND",
+      "test": "test_effect_receipt_hard_rules; test_execution_grant_and_effect_admission_hard_and",
+      "status": "PARTIAL_LOCAL_GATE",
+      "notes": "local strict gate 有；SUNF Runtime provider 未建。"
+    },
+    {
+      "id": "INV-10",
+      "invariant": "同一正式記錄不得存在未調和的競爭權威",
+      "owner": "AES / SUNDF / E12-KAF",
+      "gate": "Single-writer + collision quarantine + legacy parallel reject",
+      "test": "test_registry_ledger_collision_revision_and_stale_closure",
+      "status": "LOCAL_GATE",
+      "notes": "KAF reference ledger 與 schema 拒絕同鍵異 digest；非產品部署。"
+    },
+    {
+      "id": "INV-11",
+      "invariant": "局部相容不等於共同可行",
+      "owner": "SUNF-VNMCE/Composition & HMGF",
+      "gate": "Handoff mapped types/TopologyWitness requirement",
+      "test": "test_navigator_six_decisions_positive_and_negative; test_compile_ir4_and_navigator_and_afc",
+      "status": "TRACEABILITY_ONLY_HOLD",
+      "notes": "共同可行性 solver 與 witness 尚待實作。"
+    },
+    {
+      "id": "INV-12",
+      "invariant": "一致性不等於事實正確",
+      "owner": "AES-CKRS / evidence challenge",
+      "gate": "Four-axis evidence + challenge trigger",
+      "test": "test_evidence_axes_hard_gate",
+      "status": "PARTIAL_LOCAL_GATE",
+      "notes": "report audit 只是 coverage heuristic，不證明真值。"
+    },
+    {
+      "id": "INV-13",
+      "invariant": "預測不等於實際效果",
+      "owner": "AES RoundGuard / Native Host Provider",
+      "gate": "EffectReceipt APPLIED readback triple",
+      "test": "test_effect_receipt_hard_rules",
+      "status": "LOCAL_GATE",
+      "notes": "預測 report 不能填 provider receipt；本輪無實際 effect。"
+    },
+    {
+      "id": "INV-14",
+      "invariant": "預測風險不等於已確認根因",
+      "owner": "AES-CKRS / RCA",
+      "gate": "Evidence axes + RCA hypothesis isolation",
+      "test": "test_evidence_axes_hard_gate; test_all_47_redteam_mutations_detected",
+      "status": "PARTIAL_LOCAL_GATE",
+      "notes": "本輪 RCA 只基於文件/trace 證據；runtime 根因未驗。"
+    },
+    {
+      "id": "INV-15",
+      "invariant": "未知外部效果必須先對帳",
+      "owner": "AES RoundGuard",
+      "gate": "reconcile_effect UNKNOWN -> SAFE_HOLD / reconcile-only",
+      "test": "test_effect_ledger_idempotency_without_caller_prior",
+      "status": "LOCAL_GATE",
+      "notes": "UNKNOWN 不得盲重試；缺 evidence 即 SAFE_HOLD。"
+    },
+    {
+      "id": "INV-16",
+      "invariant": "任務成功不等於能力合格",
+      "owner": "AES-IAG / PA assure",
+      "gate": "Qualification vs task receipt separation",
+      "test": "test_gate_qualification_release_and_lkg_hard_gates",
+      "status": "LOCAL_GATE",
+      "notes": "TaskAccepted 不等於 QualificationReceipt。"
+    },
+    {
+      "id": "INV-17",
+      "invariant": "能力合格不等於架構合格",
+      "owner": "Owner/AES final gate + SUNF architecture gate",
+      "gate": "Release AND including architecture review",
+      "test": "test_maturity_claim_overclaim_rejected; test_gate_qualification_release_and_lkg_hard_gates",
+      "status": "PARTIAL_LOCAL_GATE",
+      "notes": "本輪只有候選文件與 harness，不代表架構合格。"
+    },
+    {
+      "id": "INV-18",
+      "invariant": "RSI 不得自行驗收",
+      "owner": "AES-IAG + independent reviewer",
+      "gate": "Self-issued/self-review rejection",
+      "test": "test_authority_supersession_requires_hold_until_ratified; test_gate_qualification_release_and_lkg_hard_gates; test_execution_grant_and_effect_admission_hard_and",
+      "status": "LOCAL_GATE",
+      "notes": "self-review/author issue 在 strict gate 拒絕；實作在候選 harness。"
+    },
+    {
+      "id": "INV-19",
+      "invariant": "不得自行修改 Frozen Oracle",
+      "owner": "Owner / AES oracle digest binding",
+      "gate": "Oracle digest in GateReceipt + no mutation path",
+      "test": "test_maturity_claim_overclaim_rejected; test_profile_register_source_required_and_claim_scan",
+      "status": "PARTIAL_LOCAL_GATE",
+      "notes": "Oracle 未由 Owner 凍結；local digest binding 只作 gate。"
+    },
+    {
+      "id": "INV-20",
+      "invariant": "遞迴生成及回饋必須有界",
+      "owner": "AES Bounded Recovery + E12/SUNF DAG",
+      "gate": "DAG acyclicity + retry budget <=1",
+      "test": "test_registry_ledger_collision_revision_and_stale_closure; test_work_package_disjoint_and_requirement_traceability",
+      "status": "LOCAL_GATE",
+      "notes": "max 2 strategies/3 rounds in plan; effect retry max 1。"
+    },
+    {
+      "id": "INV-21",
+      "invariant": "Re-charting 不得遺失作用歷史",
+      "owner": "SUNF-VNMCE/LKG + AES RoundGuard",
+      "gate": "LKGManifest requires effect_ledger_ref/preserved_history_ref",
+      "test": "test_gate_qualification_release_and_lkg_hard_gates",
+      "status": "PARTIAL_LOCAL_GATE",
+      "notes": "schema 有欄位；SUNF restore drill 未成立。"
+    },
+    {
+      "id": "INV-22",
+      "invariant": "失效資格必須傳播、撤銷或降級",
+      "owner": "E12-KAF + AES plan revision",
+      "gate": "stale closure + revoke_ref/validity gate",
+      "test": "test_registry_ledger_collision_revision_and_stale_closure; test_kaf_missing_envelope_fields_rejected",
+      "status": "LOCAL_GATE",
+      "notes": "reference ledger 以 typed edges 遞迴 stale；產品 store 未建。"
+    },
+    {
+      "id": "INV-23",
+      "invariant": "正式演化必須具備版本及回退",
+      "owner": "AES delivery + SUNF LKG + KAF append-only",
+      "gate": "Revision monotonic + parent digest + rollback refs",
+      "test": "test_registry_ledger_collision_revision_and_stale_closure; test_gate_qualification_release_and_lkg_hard_gates",
+      "status": "PARTIAL_LOCAL_GATE",
+      "notes": "KAF revision rules 有測；production RuntimeLKG HOLD。"
+    },
+    {
+      "id": "INV-24",
+      "invariant": "研究假說不得直接升格為物理事實",
+      "owner": "Owner / CKRS claim ceiling",
+      "gate": "Maturity/claim ceiling gate + A0–A4 NOT_RUN",
+      "test": "test_maturity_claim_overclaim_rejected; test_profile_register_source_required_and_claim_scan; test_evidence_axes_hard_gate",
+      "status": "LOCAL_GATE",
+      "notes": "全部研究與本地 harness 限 TEST_ENV_ONLY；無新物理定理。"
+    }
+  ]
+}

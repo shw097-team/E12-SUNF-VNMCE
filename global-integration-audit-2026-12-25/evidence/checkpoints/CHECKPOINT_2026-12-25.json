@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "kind": "CHECKPOINT",
+  "status": "PAUSED_BY_USER_SHUTDOWN",
+  "goal_id": "G-E12-SUNF-GLOBAL-AUDIT-REMEDIATION-20261225",
+  "mission_id": "e12-sunf-global-audit-20261225",
+  "plan_id": "P-E12-SUNF-GLOBAL-AUDIT",
+  "claim_scope": "TEST_ENV_ONLY",
+  "run_root": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25\\global-integration-audit-2026-12-25",
+  "repo_root": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25",
+  "completed": {
+    "toolchain": "AES 1.0.0/AMBP r14; CKRS 0.7.0 official LF tree 0b37a6ee...; Blueprint Compiler 0.5.0; FDE Stack 0.4.0",
+    "aes_control": "M2 local TEST_ENV_ONLY activated; PlanRevision R1; Three read-only lanes completed",
+    "ckrs_jit": "O0/O1/O2/O3/O4/O1b/O3b/O5 DONE; O6/O7/O8 pending; triggered=false; gap_rounds=1",
+    "gaps": {"raw_total": 98, "streams": {"canonical_contract": 9, "sunf_intent": 17, "e12_intent": 23, "lower_lineage": 12, "toolchain": 8, "redteam_gap": 29}},
+    "remediated_blueprints": ["deliverables/SUNF-VNMCE_V2.0-HMGF_工程整合藍圖_v4_global_audit.md", "deliverables/E12-CRE × E12-KAF_工程整合藍圖_v2_global_audit.md"],
+    "contract_v2": "18 definitions / 18 examples valid",
+    "unit_tests": "22 tests OK",
+    "redteam_negative_runner": "47/47 caught, 0 missed",
+    "report_audit": "ok=true; missing=[]; explicit locators valid=1, invalid=[], unresolved=[]",
+    "evidence_ledger": {"count": 103, "verified": 101, "no_locator": 2, "failed": 0},
+    "numeric_ledger": {"source_files": 65, "source_bytes": 36542820, "unique_sha": 64, "global_upgrade_files": 82, "hy_files": 5796, "db_files": 2953, "db_bytes": 407955505, "sunf_workspace_files": 0, "extended_walk_fixed": true},
+    "fresh_review_v1": "REJECT with B1/B2/B3; main-side fixes for B1/B2/B3 implemented, awaiting fresh review v2"
+  },
+  "pending": [
+    "Update global_audit_verify.py: pass valid test names to validate_traceability; run redteam_negative_runner; extended numeric database/hy recompute; assert session-inventory present",
+    "Run/refresh build_remediation_data, bundle, secret_scan, tests, verifier after final edits",
+    "Send fixes for fresh review v2; write FRESH_REVIEW_v2.md and fresh_review_v2.json (do not overwrite v1 REJECT)",
+    "CKRS JIT O6 triggered=true DONE, O7 DONE, rebuild+verify research delivery manifest, O8 DONE, jit-status COMPLETE",
+    "Final global_audit_verify.json all checks ok; secret scan 0; bundle+MANIFEST rebuilt",
+    "Write README/PLAN/updated TASKS/CLOSEOUT/HANDOFF and control/goal-completion.json",
+    "Commit new RUN + additive root index to git; authorized push using credential in-memory only; remote readback; record final-readback.json",
+    "Update goals__update_goal complete after remote/acceptance; if blocked, record honestly"
+  ],
+  "warnings": [
+    "Do not overwrite fresh_review/FRESH_REVIEW.md (historical REJECT).",
+    "Do not trust old receipts after any file change; rebuild bundle, numeric ledger, CKRS delivery manifest, and re-run global verifier.",
+    "Push not performed yet; no credentials were read or logged in this paused run.",
+    "All runtime/Owner/rights/tool gaps remain OPEN_HOLD / FAIL-CLOSED."
+  ]
+}

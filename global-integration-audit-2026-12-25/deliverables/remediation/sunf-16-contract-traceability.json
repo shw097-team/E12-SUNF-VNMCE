@@ -1,0 +1,169 @@
+{
+  "schema_version": 1,
+  "kind": "SUNF_16_CONTRACT_TRACEABILITY_REMEDIATION",
+  "claim_scope": "TEST_ENV_ONLY",
+  "authority_source": "source/SUNF-VNMCE V2.0-HMGF_討論.md:14425-14448",
+  "note": "本表修補 E12 v1 只列 16 契約名稱、未逐項映射 owner／carrier／schema／gate／test 的缺口。DIRECT_SCHEMA 只表示 v3/v2 已有對應候選定義；PARTIAL_SCHEMA 表示僅覆蓋部分欄位；TRACEABILITY_ONLY_HOLD 表示文件映射已建立但 runtime/schema 尚未實作，不得稱已落地。",
+  "contracts": [
+    {
+      "contract": "CellProfile",
+      "owner": "SUNF-VNMCE/MHC",
+      "native_carrier": "CellProfile native contract (candidate, not implemented)",
+      "schema_or_field": "HandoffEnvelope.mapped_types[CellProfile]; profile_ref/capability_refs/boundary_ref",
+      "gate": "Handoff mapped-types gate + AAT-03 authority-map gate",
+      "test": "test_authority_stack_and_legacy_alias; test_handoff_v2_requires_sunf_v3_fields_and_rejects_legacy",
+      "status": "TRACEABILITY_ONLY_HOLD",
+      "notes": "能力剖面不是角色稱謂；RoleProjection 不反向定義欄位。"
+    },
+    {
+      "contract": "CellInstance",
+      "owner": "SUNF-VNMCE/Native Habitat",
+      "native_carrier": "CellInstance lifecycle record (candidate)",
+      "schema_or_field": "HandoffEnvelope.records[] -> EffectIntent.scope; WorkOrder refs",
+      "gate": "Lifecycle/lease/effect admission gate",
+      "test": "test_effect_receipt_hard_rules; test_schema_has_18_defs_and_18_valid_examples",
+      "status": "TRACEABILITY_ONLY_HOLD",
+      "notes": "身分、狀態、生命週期、lineage 尚未原生實作。"
+    },
+    {
+      "contract": "IntentContract",
+      "owner": "SUNF-VNMCE/Owner scope",
+      "native_carrier": "IntentContract native contract (candidate)",
+      "schema_or_field": "HandoffEnvelope.work_order_ref, scope_ref, scope_digest, open_crs",
+      "gate": "scope/digest/TTL gate",
+      "test": "test_handoff_v2_requires_sunf_v3_fields_and_rejects_legacy",
+      "status": "PARTIAL_SCHEMA",
+      "notes": "scope/digest 已由 Handoff 承載；forbidden effects/acceptance 仍待 schema。"
+    },
+    {
+      "contract": "LocalChartSpec",
+      "owner": "SUNF-VNMCE/SUNDF",
+      "native_carrier": "LocalChartSpec (candidate)",
+      "schema_or_field": "Projection/loss fields in SUNF native schema (not yet)",
+      "gate": "Projection-loss safety gate",
+      "test": "test_schema_has_18_defs_and_18_valid_examples",
+      "status": "TRACEABILITY_ONLY_HOLD",
+      "notes": "不得丟失安全必要資訊；目前無本地 schema。"
+    },
+    {
+      "contract": "ProjectionContract",
+      "owner": "SUNF-VNMCE/SUNDF",
+      "native_carrier": "ProjectionContract (candidate)",
+      "schema_or_field": "HandoffEnvelope.mapped_types[ProjectionContract]",
+      "gate": "Mapped type + information-loss gate",
+      "test": "test_schema_has_18_defs_and_18_valid_examples; test_handoff_v2_requires_sunf_v3_fields_and_rejects_legacy",
+      "status": "TRACEABILITY_ONLY_HOLD",
+      "notes": "投影不是世界本體；loss 未記錄不得接受。"
+    },
+    {
+      "contract": "BoundaryContract",
+      "owner": "SUNF-VNMCE/AES-EAG boundary",
+      "native_carrier": "BoundaryContract + AES scope/grant boundary",
+      "schema_or_field": "EffectIntent.scope, grant_ref, lease_ref, fencing_token",
+      "gate": "AES/Effect scope/fence gate",
+      "test": "test_execution_grant_and_effect_admission_hard_and",
+      "status": "PARTIAL_SCHEMA",
+      "notes": "AES grant/lease 只是控制功能承接，非第二 Runtime。"
+    },
+    {
+      "contract": "BoundaryMapSpec",
+      "owner": "SUNF-VNMCE/HMGF",
+      "native_carrier": "BoundaryMapSpec (candidate)",
+      "schema_or_field": "HandoffEnvelope.mapped_types[BoundaryMapSpec]",
+      "gate": "Explicit mapper required; missing -> HOLD",
+      "test": "test_handoff_v2_requires_sunf_v3_fields_and_rejects_legacy",
+      "status": "TRACEABILITY_ONLY_HOLD",
+      "notes": "局部狀態轉換的數學規則未凍結。"
+    },
+    {
+      "contract": "CompositionContract",
+      "owner": "SUNF-VNMCE/HMGF & Semantic Topology JIT",
+      "native_carrier": "CompositionContract (candidate)",
+      "schema_or_field": "TopologyWitness/Composition refs in Handoff.records[]",
+      "gate": "Joint feasibility / composition gate",
+      "test": "test_compile_ir4_and_navigator_and_afc",
+      "status": "TRACEABILITY_ONLY_HOLD",
+      "notes": "局部相容不等於共同可行。"
+    },
+    {
+      "contract": "TopologyWitness",
+      "owner": "SUNF-VNMCE/Semantic Topology JIT",
+      "native_carrier": "TopologyWitness (candidate)",
+      "schema_or_field": "HandoffEnvelope.evidence_refs[]; WorkPackage witness refs",
+      "gate": "Witness-required-for-composition gate",
+      "test": "test_authority_stack_and_legacy_alias; test_compile_ir4_and_navigator_and_afc",
+      "status": "TRACEABILITY_ONLY_HOLD",
+      "notes": "需獨立證據，不得以局部相容替代。"
+    },
+    {
+      "contract": "WorkOrder",
+      "owner": "Owner/AES-EAG -> SUNF",
+      "native_carrier": "WorkOrder (SUNF) + AES DispatchTicket/ExecutionGrant",
+      "schema_or_field": "HandoffEnvelope.work_order_ref; WorkPackage.id",
+      "gate": "WorkOrder + current Plan/Grant gate",
+      "test": "test_handoff_v2_requires_sunf_v3_fields_and_rejects_legacy; test_work_package_disjoint_and_requirement_traceability",
+      "status": "DIRECT_SCHEMA",
+      "notes": "WorkPackage v3 schema 存在，SUNF WorkOrder 原生欄位仍待 mapper。"
+    },
+    {
+      "contract": "CoordinationLease",
+      "owner": "AES Execution Admission (AES-EAG)",
+      "native_carrier": "AES ExecutionGrant + LaneLease + fencing_token; SUNF domain projection",
+      "schema_or_field": "EffectIntent.grant_ref, lease_ref, fencing_token",
+      "gate": "verify-grant / lease / fence gate",
+      "test": "test_execution_grant_and_effect_admission_hard_and",
+      "status": "PARTIAL_SCHEMA",
+      "notes": "不得另建第二 lease issuer；TTL/expiry 需 AES runtime 實作。"
+    },
+    {
+      "contract": "EffectIntent",
+      "owner": "AES RoundGuard / Native Host",
+      "native_carrier": "EffectIntent v3/v2 strict schema",
+      "schema_or_field": "EffectReceipt.intent_ref; mission_id/effect_id/attempt_id/idempotency/payload/scope digest",
+      "gate": "admit_effect / EffectReceipt v2 gate",
+      "test": "test_effect_receipt_hard_rules; test_execution_grant_and_effect_admission_hard_and",
+      "status": "DIRECT_SCHEMA",
+      "notes": "EffectIntent 必須先持久化；本輪 schema 已有候選定義。"
+    },
+    {
+      "contract": "EffectReceipt",
+      "owner": "AES RoundGuard / Native Host Provider",
+      "native_carrier": "EffectReceipt v3 (SUNF) / v2 (E12 remediation)",
+      "schema_or_field": "provider_receipt_ref + readback_ref/digest/time + reconcile_evidence_ref",
+      "gate": "EffectReceipt v2 gate + reconcile_effect",
+      "test": "test_effect_receipt_hard_rules; test_effect_ledger_idempotency_without_caller_prior",
+      "status": "DIRECT_SCHEMA",
+      "notes": "APPLIED 需 actual readback triple；UNKNOWN 只對帳；NOT_APPLIED 一次重試。"
+    },
+    {
+      "contract": "RechartProposal",
+      "owner": "SUNF-VNMCE/Local Bounded Recovery",
+      "native_carrier": "RechartProposal (candidate)",
+      "schema_or_field": "EvolutionProposal / WorkPackage rollback_refs (candidate)",
+      "gate": "History preservation + UNKNOWN reconcile gate",
+      "test": "test_effect_ledger_idempotency_without_caller_prior",
+      "status": "TRACEABILITY_ONLY_HOLD",
+      "notes": "Re-charting 不得遺失 effect history。"
+    },
+    {
+      "contract": "EvolutionProposal",
+      "owner": "SUNF-VNMCE/Cell Forge & OE",
+      "native_carrier": "EvolutionProposal (candidate)",
+      "schema_or_field": "WorkPackage candidate + LKG/rollback gate",
+      "gate": "Independent evaluation / version / rollback gate",
+      "test": "test_work_package_disjoint_and_requirement_traceability; test_maturity_claim_overclaim_rejected",
+      "status": "TRACEABILITY_ONLY_HOLD",
+      "notes": "不得自批 RSI、不得改 Frozen Oracle。"
+    },
+    {
+      "contract": "QualificationReceipt",
+      "owner": "AES Independent Assurance (AES-IAG) + Owner",
+      "native_carrier": "QualificationReceipt v3 strict schema",
+      "schema_or_field": "GateReceipt/QualificationReceipt subject/scope/exact-set/signature_ref",
+      "gate": "Independent qualification gate + Release AND",
+      "test": "test_gate_qualification_release_and_lkg_hard_gates; test_maturity_claim_overclaim_rejected",
+      "status": "DIRECT_SCHEMA",
+      "notes": "候選 schema 有嚴格檢查；local digest seal 不是密碼學簽章或產品 qualification。"
+    }
+  ]
+}

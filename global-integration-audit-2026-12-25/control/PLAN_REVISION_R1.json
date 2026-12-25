@@ -1,0 +1,200 @@
+{
+  "schema_version": 1,
+  "kind": "PLAN_REVISION",
+  "plan_id": "P-E12-SUNF-GLOBAL-AUDIT",
+  "revision": 1,
+  "mission_id": "e12-sunf-global-audit-20261225",
+  "base_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+  "goal_id": "G-E12-SUNF-GLOBAL-AUDIT-REMEDIATION-20261225",
+  "status": "ACTIVE",
+  "tasks": [
+    {
+      "task_id": "T01",
+      "depends_on": [],
+      "lane_id": "main-canonical",
+      "write_scope": [
+        "control",
+        "research/scope.json",
+        "research/registry.json",
+        "research/brief.json",
+        "research/jit-state.json",
+        "research/source-inventory.json",
+        "assurance/toolchain"
+      ],
+      "expected": "新版 AES/CKRS 工具鏈收據、Goal/Plan/TASKS、Brief、JIT、source inventory 與 control 基礎落地",
+      "input_digest": "0000000000000000000000000000000000000000000000000000000000000001",
+      "acceptance_ref": "acceptance://T01",
+      "rollback_ref": "重建控制檔；不改來源或前 RUN"
+    },
+    {
+      "task_id": "T02",
+      "depends_on": [
+        "T01"
+      ],
+      "lane_id": "lane-contract-sunf",
+      "write_scope": [
+        "research/lanes/canonical_contract",
+        "research/lanes/sunf_intent"
+      ],
+      "expected": "CANONICAL PLAN 主契約骨架完整性與 SUNF 討論→SUNF v3 藍圖原意/需求/契約缺口審查",
+      "input_digest": "0000000000000000000000000000000000000000000000000000000000000002",
+      "acceptance_ref": "acceptance://T02",
+      "rollback_ref": "保留 lane raw，不改 canonical"
+    },
+    {
+      "task_id": "T03",
+      "depends_on": [
+        "T01"
+      ],
+      "lane_id": "lane-e12-lower",
+      "write_scope": [
+        "research/lanes/e12_intent",
+        "research/lanes/lower_lineage",
+        "research/lanes/toolchain"
+      ],
+      "expected": "E12 討論→E12 藍圖原意/需求/選型缺口、下位 lineage crosswalk、工具/技術/開源/工作流具名與防降級矩陣",
+      "input_digest": "0000000000000000000000000000000000000000000000000000000000000003",
+      "acceptance_ref": "acceptance://T03",
+      "rollback_ref": "保留 lane raw，不改 canonical"
+    },
+    {
+      "task_id": "T04",
+      "depends_on": [
+        "T01"
+      ],
+      "lane_id": "lane-redteam-verification",
+      "write_scope": [
+        "research/lanes/redteam_gap"
+      ],
+      "expected": "破壞性缺漏、來源反向檢查、反例、權威飄移、過度宣稱、回歸風險與 review blockers",
+      "input_digest": "0000000000000000000000000000000000000000000000000000000000000004",
+      "acceptance_ref": "acceptance://T04",
+      "rollback_ref": "保留 lane raw，不改 canonical"
+    },
+    {
+      "task_id": "T05",
+      "depends_on": [
+        "T02",
+        "T03",
+        "T04"
+      ],
+      "lane_id": "main-canonical",
+      "write_scope": [
+        "research/synthesis",
+        "deliverables/global_integration_audit_report.md",
+        "deliverables/rca.md",
+        "deliverables/gap_remediation_ledger.json"
+      ],
+      "expected": "統一 gap 清冊、RCA、修補決策與七類指定審查矩陣；所有 gap 皆有 disposition 與 oracle",
+      "input_digest": "0000000000000000000000000000000000000000000000000000000000000005",
+      "acceptance_ref": "acceptance://T05",
+      "rollback_ref": "退回相應 lane 重讀並追加 gap ledger"
+    },
+    {
+      "task_id": "T06",
+      "depends_on": [
+        "T05"
+      ],
+      "lane_id": "main-canonical",
+      "write_scope": [
+        "deliverables"
+      ],
+      "expected": "additive remediated SUNF v4／E12 v2 藍圖、需求追蹤、跨文件 crosswalk、CR/HOLD 清冊與更新後機讀契約",
+      "input_digest": "0000000000000000000000000000000000000000000000000000000000000006",
+      "acceptance_ref": "acceptance://T06",
+      "rollback_ref": "由 audit report 與 gap ledger 重建，不改歷史藍圖"
+    },
+    {
+      "task_id": "T07",
+      "depends_on": [
+        "T06"
+      ],
+      "lane_id": "main-canonical",
+      "write_scope": [
+        "harness",
+        "bundle",
+        "assurance",
+        "evidence"
+      ],
+      "expected": "deterministic verifier、negative/destructive tests、cross-doc regression、strict schema/bundle、secret scan 與 tool receipts",
+      "input_digest": "0000000000000000000000000000000000000000000000000000000000000007",
+      "acceptance_ref": "acceptance://T07",
+      "rollback_ref": "退回受影響交付並重跑"
+    },
+    {
+      "task_id": "T08",
+      "depends_on": [
+        "T07"
+      ],
+      "lane_id": "main-canonical",
+      "write_scope": [
+        "research/research-report.md",
+        "research/evidence-ledger.json",
+        "research/report-audit.json",
+        "research/query-summary.json",
+        "research/delivery-manifest.json",
+        "research/synthesis"
+      ],
+      "expected": "CKRS canonical research report、evidence ledger、strict report audit、manifest 與 JIT O5–O8 收據",
+      "input_digest": "0000000000000000000000000000000000000000000000000000000000000008",
+      "acceptance_ref": "acceptance://T08",
+      "rollback_ref": "由來源與 lane 證據重建"
+    },
+    {
+      "task_id": "T09",
+      "depends_on": [
+        "T08"
+      ],
+      "lane_id": "main-canonical",
+      "write_scope": [
+        "readme.md",
+        "plan.md",
+        "tasks.md",
+        "closeout.md",
+        "handoff.md",
+        "manifest.json",
+        "control"
+      ],
+      "expected": "session README/PLAN/TASKS/closeout/handoff/MANIFEST 與 task completion 收據",
+      "input_digest": "0000000000000000000000000000000000000000000000000000000000000009",
+      "acceptance_ref": "acceptance://T09",
+      "rollback_ref": "保留本地歷史；不改前 RUN"
+    },
+    {
+      "task_id": "T10",
+      "depends_on": [
+        "T09"
+      ],
+      "lane_id": "lane-redteam-verification",
+      "write_scope": [
+        "research/lanes/fresh_review"
+      ],
+      "expected": "fresh-context independent review 對 remediated 藍圖、gap closure、evidence、harness 與 overclaim 的阻斷檢查",
+      "input_digest": "0000000000000000000000000000000000000000000000000000000000000010",
+      "acceptance_ref": "acceptance://T10",
+      "rollback_ref": "blocker 返回 Main 修補後重審"
+    },
+    {
+      "task_id": "T11",
+      "depends_on": [
+        "T10"
+      ],
+      "lane_id": "main-canonical",
+      "write_scope": [
+        "assurance",
+        "evidence",
+        "control",
+        "readme.md",
+        "manifest.json"
+      ],
+      "expected": "fresh-review 修補回歸、Git commit、非 force push、remote readback、root additive 索引與最終 closeout",
+      "input_digest": "0000000000000000000000000000000000000000000000000000000000000011",
+      "acceptance_ref": "acceptance://T11",
+      "rollback_ref": "保留本地 git 歷史；不 force push"
+    }
+  ],
+  "change_reason": "建立 JIT orchestration × HARNESS × LOOP × 動態 DAG：三條唯讀研究 lane 並行審查 canonical/SUNF、E12/lower lineage、redteam/source-reverse；Main 在 O4 gap 後觸發補讀、RCA、修補、回歸、fresh review 與出版。",
+  "actor": "main",
+  "created_at": "2026-12-25T05:34:50Z",
+  "digest": "d797021df7eba97feaa0960e9a4d671a81c9454be63fe9f3960cb594ea64beaf"
+}

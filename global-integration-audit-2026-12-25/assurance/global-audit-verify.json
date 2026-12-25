@@ -1,0 +1,283 @@
+{
+  "schema_version": 1,
+  "kind": "GLOBAL_AUDIT_VERIFY_RECEIPT",
+  "claim_scope": "TEST_ENV_ONLY",
+  "host_authenticity_verified": false,
+  "formal_qualification": false,
+  "production_release": false,
+  "status": "LOCAL_STRUCTURAL_PASS_ONLY",
+  "ok": true,
+  "generated_at": "2026-12-25T12:55:06Z",
+  "checks_total": 19,
+  "checks_passed": 19,
+  "checks_failed": [],
+  "subject": {
+    "sunf_v4": {
+      "path": "deliverables/SUNF-VNMCE_V2.0-HMGF_工程整合藍圖_v4_global_audit.md",
+      "bytes": 175833,
+      "sha256": "34cfc046ba6e929f91c2e5633efbfbaac78c94114573c3b9f87a2a6350e8bffb"
+    },
+    "e12_v2": {
+      "path": "deliverables/E12-CRE × E12-KAF_工程整合藍圖_v2_global_audit.md",
+      "bytes": 133899,
+      "sha256": "2041061eaaa14c9e2591cee386943d68191d8a80fbb475f9e6d9a79f8cf14f7e"
+    }
+  },
+  "checks": {
+    "toolchain_receipts_and_live_binding": {
+      "ok": true,
+      "detail": {
+        "aes": "1.0.0",
+        "ambp": "2026.12.23-r14",
+        "ckrs": "0.7.0",
+        "ckrs_tree": "0b37a6eedb6fdf697f80bc5369d35e63719f40d1fb9f109c85b3e81466f32f7c",
+        "live": {
+          "receipt_status": "VERIFIED_READBACK",
+          "expected_tree": "0b37a6eedb6fdf697f80bc5369d35e63719f40d1fb9f109c85b3e81466f32f7c",
+          "live_recheck": true,
+          "aes_version": "1.0.0",
+          "doctor_ok": true,
+          "ckrs_tree_live": "0b37a6eedb6fdf697f80bc5369d35e63719f40d1fb9f109c85b3e81466f32f7c"
+        },
+        "extra_plugins": {
+          "pa-ases-blueprint-compiler@0.5.0": true,
+          "pa-ases-fde-stack@0.4.0": true
+        }
+      }
+    },
+    "aes_goal_plan_activation": {
+      "ok": true,
+      "detail": {
+        "activation_id": "act2-3b8ba64cd7ff523a",
+        "mode": "M2",
+        "plan_revision": 1,
+        "plan_id": "P-E12-SUNF-GLOBAL-AUDIT"
+      }
+    },
+    "source_inventory_recompute_and_required_set": {
+      "ok": true,
+      "detail": {
+        "entries": 71,
+        "source_files": 65,
+        "source_bytes": 36542820,
+        "problems": [],
+        "missing_core": []
+      }
+    },
+    "lanes_and_negative_cases_present": {
+      "ok": true,
+      "detail": {
+        "missing": [],
+        "negative_cases": 47,
+        "lane_files": 20
+      }
+    },
+    "gap_remediation_ledger_complete": {
+      "ok": true,
+      "detail": {
+        "raw_gap_total": 98,
+        "stream_counts": {
+          "canonical_contract": 9,
+          "sunf_intent": 17,
+          "e12_intent": 23,
+          "lower_lineage": 12,
+          "toolchain": 8,
+          "redteam_gap": 29
+        },
+        "problems": [],
+        "open_hold_count": 98
+      }
+    },
+    "contract_v2_schema_examples_and_cross_refs": {
+      "ok": true,
+      "detail": {
+        "definitions": 18,
+        "examples": 18,
+        "bad": {},
+        "cross_refs": [
+          "GateReceipt",
+          "QualificationReceipt",
+          "ReleaseDecision",
+          "LKGManifest"
+        ]
+      }
+    },
+    "traceability_16_contracts_24_invariants_12_events": {
+      "ok": true,
+      "detail": {
+        "traceability_errors": [],
+        "contracts": 16,
+        "invariants": 24,
+        "events": 12,
+        "actual_test_names": [
+          "test_afc_asset_key_and_ref_resolution",
+          "test_all_47_redteam_mutations_detected",
+          "test_authority_stack_and_legacy_alias",
+          "test_authority_supersession_requires_hold_until_ratified",
+          "test_compile_ir4_and_navigator_and_afc",
+          "test_effect_ledger_idempotency_without_caller_prior",
+          "test_effect_receipt_hard_rules",
+          "test_evidence_axes_hard_gate",
+          "test_execution_grant_and_effect_admission_hard_and",
+          "test_gate_qualification_release_and_lkg_hard_gates",
+          "test_handoff_rejects_embedded_grant_by_schema",
+          "test_handoff_v2_requires_sunf_v3_fields_and_rejects_legacy",
+          "test_kaf_invalid_state_support_only_rejected_disposition_ok",
+          "test_kaf_missing_envelope_fields_rejected",
+          "test_kaf_private_source_scope_conflict",
+          "test_maturity_claim_overclaim_rejected",
+          "test_navigator_asset_registry_and_extend",
+          "test_navigator_six_decisions_positive_and_negative",
+          "test_profile_register_source_required_and_claim_scan",
+          "test_registry_ledger_collision_revision_and_stale_closure",
+          "test_schema_has_18_defs_and_18_valid_examples",
+          "test_schema_validator_supports_allof_anyof_not",
+          "test_work_package_disjoint_and_requirement_traceability"
+        ]
+      }
+    },
+    "tool_matrix_167_named_and_anti_downgrade": {
+      "ok": true,
+      "detail": {
+        "rows": 167,
+        "errors": [],
+        "missing_in_sunf_v4": [],
+        "missing_in_e12_v2": [],
+        "polars_present": false
+      }
+    },
+    "requirements_goals_wp_acceptance_chain": {
+      "ok": true,
+      "detail": {
+        "goals": 8,
+        "requirements": 16,
+        "acceptance": 16,
+        "work_packages": 12,
+        "req_errors": [],
+        "wp_errors": []
+      }
+    },
+    "strict_six_member_bundle": {
+      "ok": true,
+      "detail": {
+        "files": [
+          "bundle.json",
+          "dag.tsv",
+          "packs/PACK01.md",
+          "packs/PACK02.md",
+          "packs/PACK03.md",
+          "packs/PACK04.md"
+        ],
+        "members": 6,
+        "bundle_digest": "e45e593623f5880df65204598cd1850e0a66089b9c6502cee028e84ca9f9d7ec",
+        "errors": []
+      }
+    },
+    "remediated_blueprints_integrity": {
+      "ok": true,
+      "detail": {
+        "sunf_bytes": 174385,
+        "e12_bytes": 132740,
+        "sunf_tokens": true,
+        "e12_tokens": true,
+        "sunf_forbidden": [],
+        "e12_forbidden": []
+      }
+    },
+    "authority_clause_adr_flywheel_profile_ledgers": {
+      "ok": true,
+      "detail": {
+        "clause_errors": [],
+        "adr_domains": 20,
+        "adr_ok": true,
+        "flywheels": 32,
+        "profiles_ok": true,
+        "external_items": 6
+      }
+    },
+    "numeric_ledger_recompute": {
+      "ok": true,
+      "detail": {
+        "source_files": 65,
+        "source_bytes": 36542820,
+        "global_upgrade_files": 82,
+        "hy_workspace": {
+          "files": 5796,
+          "bytes": 770325182
+        },
+        "database_swngenie": {
+          "files": 2953,
+          "bytes": 407955505
+        },
+        "sunf_workspace": {
+          "files": 0,
+          "bytes": 0
+        },
+        "session_inventory_present": true,
+        "ledger_ok": true
+      }
+    },
+    "source_reverse_explicit_locators_valid": {
+      "ok": true,
+      "detail": {
+        "checked_locators": 38,
+        "invalid": [],
+        "prior_broken_locators": [
+          "CLOSEOUT.md:1-12",
+          "CLOSEOUT_v1.1.2-r3.md:11-12"
+        ],
+        "prior_fix_note": "v4/v2 use corrected CLOSEOUT.md:1-5 and version locator correction in A22/R-E12-24"
+      }
+    },
+    "evaluation_not_run_and_claim_ceiling": {
+      "ok": true,
+      "detail": {
+        "evaluation_arms": 10,
+        "claim_tokens": true
+      }
+    },
+    "unit_tests_global_audit_gate_pass": {
+      "ok": true,
+      "detail": {
+        "returncode": 0,
+        "tests": 23,
+        "tail": [
+          "Ran 23 tests in 0.026s",
+          "",
+          "OK"
+        ]
+      }
+    },
+    "redteam_47_mutations_executed_and_caught": {
+      "ok": true,
+      "detail": {
+        "total": 47,
+        "caught": 47,
+        "missed": []
+      }
+    },
+    "fresh_review_v3_accept_preserves_v1_v2_reject": {
+      "ok": true,
+      "detail": {
+        "v3_present": true,
+        "v1_v2_reject_preserved": true,
+        "v3_accept": true
+      }
+    },
+    "ckrs_jit_and_strict_report_manifest": {
+      "ok": true,
+      "detail": {
+        "jit_status": "COMPLETE",
+        "triggered": true,
+        "gap_rounds": 1,
+        "node_bad": [],
+        "report_audit_ok": true,
+        "manifest_ok": true
+      }
+    }
+  },
+  "limitations": [
+    "Local deterministic/structural verification only; not semantic truth, Owner ACK, formal qualification, J5, host attestation, or production release.",
+    "All runtime/Owner/rights/external-tool gaps remain in OPEN_HOLD_REGISTER and GAP_REMEDIATION_LEDGER residual_hold."
+  ]
+}

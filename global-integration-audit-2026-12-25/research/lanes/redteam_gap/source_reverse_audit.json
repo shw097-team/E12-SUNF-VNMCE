@@ -1,0 +1,366 @@
+{
+  "schema_version": 1,
+  "kind": "REDTEAM_SOURCE_REVERSE_AUDIT",
+  "lane": "lane-redteam-verification",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "host_authenticity_verified": false,
+  "formal_qualification": false,
+  "scope": {
+    "blueprints": [
+      {
+        "path": "AES_CKRS_LOOP_SUNF_HMGF_BLUEPRINT_V3_2026-12-24/deliverables/SUNF-VNMCE_V2.0-HMGF_工程整合藍圖.md",
+        "bytes": 123372,
+        "lines": 1062,
+        "sha256": "4e5cd76c896033432512110663b8c033be985b64513dbd7720b835142d75c312",
+        "appendix_rows": 27,
+        "appendix_locator_tokens": 29
+      },
+      {
+        "path": "AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/e12-cre-kaf-blueprint-2026-12-25/deliverables/E12-CRE × E12-KAF_工程整合藍圖.md",
+        "bytes": 80064,
+        "lines": 813,
+        "sha256": "daff5a31bb024a8df946b2230082c9000bdb2c1cf788cbad36aba84ede396115",
+        "appendix_rows": 25,
+        "appendix_locator_tokens": 25
+      }
+    ],
+    "method": "read-only extraction/resolution of Appendix A rows and explicit inline path:line, followed by targeted line-content verification; no network, no credentials, no source-mining code execution.",
+    "limitations": [
+      "Not a full semantic audit of every sentence of every source; high-value citations and all Appendix A line ranges were checked.",
+      "Some locators are CKRS report-audit unresolved/short-name references; these are reported separately as ambiguous/unresolved, not as proof of falsehood.",
+      "Source files may change over time; numbers are as-of 2026-12-25 audit."
+    ]
+  },
+  "summary": {
+    "appendix_rows_checked": 52,
+    "appendix_explicit_locator_tokens_checked": 54,
+    "broken_or_stale_unique_locators_in_blueprints": 2,
+    "broken_or_stale_occurrences_in_blueprints": 4,
+    "broken_unique_locators_in_blueprints": 1,
+    "stale_or_misaligned_unique_locators_in_blueprints": 1,
+    "ambiguous_unique_locators_in_blueprints": 1,
+    "ambiguous_occurrences_in_blueprints": 1,
+    "extra_broken_occurrences_in_contract_examples": 1,
+    "numeric_claim_mismatches": 2,
+    "report_audit_unresolved_locators": {
+      "sunf_v3": 9,
+      "e12_v1": 10,
+      "total": 19
+    },
+    "audit_outcome": "ISSUES_FOUND",
+    "qualification_claim": "NONE"
+  },
+  "citation_findings": [
+    {
+      "id": "SR-01",
+      "type": "broken_out_of_range",
+      "locator": "E12-CRE_Workspace/HY-LTK_Workspace/CLOSEOUT.md:1-12",
+      "actual_file_lines": 11,
+      "first_line": 1,
+      "last_existing_line": 11,
+      "blueprint_occurrences": [
+        {
+          "path": "E12-CRE × E12-KAF_工程整合藍圖.md",
+          "lines": [
+            446,
+            454,
+            781
+          ]
+        },
+        {
+          "path": "e12-cre-kaf-blueprint-2026-12-25/deliverables/contracts/examples/maturity-claim.json",
+          "lines": [
+            14
+          ],
+          "note": "contract example, not blueprint"
+        }
+      ],
+      "evidence": "CLOSEOUT.md L11 = 未完成：CKRS-RUNTIME-001、SWOF-SCOPE-001、L3-L5、formal HC/CT03/04-05；L12 不存在。",
+      "disposition": "BROKEN",
+      "repair": "改為 CLOSEOUT.md:1-11（版本/候選引用 1-4，未完成引用 11）。"
+    },
+    {
+      "id": "SR-02",
+      "type": "stale_misaligned",
+      "locator": "E12-CRE_Workspace/HY-LTK_Workspace/docs/final-v1.1.2-r3/CLOSEOUT_v1.1.2-r3.md:11-12",
+      "blueprint_occurrence": {
+        "path": "E12-CRE × E12-KAF_工程整合藍圖.md",
+        "line": 446
+      },
+      "actual_lines_11_12": [
+        "verifier 重算。所有必要本地候選責任已驗證；正式 HC、L3–L5、CKRS runtime 與",
+        "SWOF 上游 scope 仍未宣稱完成（見 §5）。"
+      ],
+      "actual_version_lines": {
+        "1-5": [
+          "# HY-LTK｜CLOSEOUT v1.1.2-r3（v114，主用升格版）",
+          "2026-12-14（Asia/Taipei）",
+          "Plan: HY-LTK-EP-001 v1.1.2 · revision 3",
+          "Terminal: LOCAL_CANDIDATE_ENGINEERING_CLOSURE_VERIFIED"
+        ]
+      },
+      "disposition": "STALE_OR_MISALIGNED",
+      "repair": "版本/日期引用改 1-5；若引用未完成，保留 11-12 並移動到未完成欄位。"
+    },
+    {
+      "id": "SR-03",
+      "type": "ambiguous",
+      "locator": "E12-CRE_Workspace/HY-LTK_Workspace/docs/final-v1.1.2-r3/CLOSEOUT_v1.1.2-r3.md:§2",
+      "blueprint_occurrence": {
+        "path": "E12-CRE × E12-KAF_工程整合藍圖.md",
+        "line": 94
+      },
+      "evidence": "§2『已升格為主用的項目』列 public CLI/ledger，並未明示 private rights/credentials 禁令；同列 rights_policy.md:5-9 才是 private/credentials NEVER public 的支持來源。",
+      "disposition": "AMBIGUOUS",
+      "repair": "保留 rights_policy.md:5-9 為主證據；如要引 §2，需限縮命題為『CLI/ledger 已升格主用，故供應鏈面大』並補註。"
+    },
+    {
+      "id": "SR-04",
+      "type": "numeric_drift",
+      "path": "E12-CRE × E12-KAF_工程整合藍圖.md",
+      "line": 147,
+      "claimed": {
+        "files": 83,
+        "bytes": 723040
+      },
+      "actual": {
+        "files": 82,
+        "bytes": 723040
+      },
+      "disposition": "STALE_NUMERIC",
+      "repair": "改 83 為 82；或標明 snapshot 時間與計算方法。"
+    },
+    {
+      "id": "SR-05",
+      "type": "baseline_drift",
+      "path": "CANONICAL_PLAN_E12_SUNF_V2_UPGRADED.md",
+      "lines": [
+        19,
+        66
+      ],
+      "claimed": {
+        "files": 64,
+        "bytes": 35128846
+      },
+      "actual": {
+        "files": 65,
+        "bytes": 36542820,
+        "unique_sha256": 64
+      },
+      "disposition": "STALE_BASELINE_NOTE",
+      "repair": "保留為 2026-12-24 historical snapshot 並註明；SUNF v3/E12 已用 65/36,542,820。"
+    },
+    {
+      "id": "SR-06",
+      "type": "receipt_drift",
+      "path": "AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/e12-cre-kaf-blueprint-2026-12-25/assurance/e12-verify.json",
+      "claimed": {
+        "blueprint_bytes": 79251,
+        "blueprint_lines": 813,
+        "ok": true,
+        "generated_at": "2026-12-25T05:20:50Z"
+      },
+      "actual": {
+        "blueprint_bytes": 80064,
+        "blueprint_lines": 813,
+        "bundle_canonical_bytes": 80064,
+        "sha256": "daff5a31bb024a8df946b2230082c9000bdb2c1cf788cbad36aba84ede396115"
+      },
+      "disposition": "STALE_RECEIPT",
+      "repair": "用現行檔案/現行程式重跑 e12_verify 並保存 stdout/exit；加 subject digest freshness check。"
+    }
+  ],
+  "numeric_audit": [
+    {
+      "item": "SUNF v3 16 contracts",
+      "claim": "16",
+      "source": "source/SUNF-VNMCE V2.0-HMGF_討論.md:14429-14446",
+      "actual": "16 rows (CellProfile..QualificationReceipt), header L14425",
+      "status": "VERIFIED"
+    },
+    {
+      "item": "SUNF 24 invariants",
+      "claim": "24",
+      "source": "source/SUNF-VNMCE V2.0-HMGF_討論.md:14527-14550",
+      "actual": "INV-01..INV-24, 24 rows",
+      "status": "VERIFIED"
+    },
+    {
+      "item": "SUNF 103 tests",
+      "claim": "103",
+      "source": "harness/test_sunf_gate.py; command output",
+      "actual": "Ran 103 tests OK",
+      "status": "VERIFIED"
+    },
+    {
+      "item": "E12 86 tests",
+      "claim": "86",
+      "source": "harness/test_e12_gate.py; command output",
+      "actual": "Ran 86 tests OK",
+      "status": "VERIFIED"
+    },
+    {
+      "item": "source files/bytes",
+      "claim": "65 / 36,542,820 (v3,E12); 64 / 35,128,846 (CANONICAL)",
+      "actual": "65 / 36,542,820; unique SHA 64",
+      "status": "VERIFIED_CURRENT; CANONICAL_STALE_BASELINE"
+    },
+    {
+      "item": "HY workspace",
+      "claim": "5,796 / 770,325,182",
+      "actual": "5,796 / 770,325,182 (extended-length walk, 0 errors)",
+      "status": "VERIFIED"
+    },
+    {
+      "item": "database corpus",
+      "claim": "2,953 / 407,955,505",
+      "actual": "2,953 / 407,955,505 (extended-length walk, 0 errors)",
+      "status": "VERIFIED"
+    },
+    {
+      "item": "SUNF v3 blueprint",
+      "claim": "123,372 bytes / 1,062 lines",
+      "actual": "123,372 / 1,062, SHA 4e5cd76c...c312",
+      "status": "VERIFIED"
+    },
+    {
+      "item": "E12 blueprint",
+      "claim": "80,064 bytes / 813 lines (bundle)",
+      "actual": "80,064 / 813, SHA daff5a31...96115",
+      "status": "VERIFIED_CURRENT; e12-verify.detail=79251 STALE"
+    },
+    {
+      "item": "CANONICAL blueprint",
+      "claim": "53,552 / 440 / SHA 6a8f...b3b69",
+      "actual": "53,552 / 440 / SHA 6a8f309f...b3b69",
+      "status": "VERIFIED"
+    },
+    {
+      "item": "v2 run",
+      "claim": "354 / 1,804,837",
+      "actual": "354 / 1,804,837",
+      "status": "VERIFIED"
+    },
+    {
+      "item": "global upgrade run",
+      "claim": "E12 L147=83 / 723,040; v3 L97=82 / 723,040",
+      "actual": "82 / 723,040",
+      "status": "E12_MISMATCH"
+    },
+    {
+      "item": "13 schema definitions",
+      "claim": "13 v3 defs / 13 E12 defs",
+      "actual": "13 / 13",
+      "status": "VERIFIED"
+    },
+    {
+      "item": "16 contracts schema coverage",
+      "claim": "v3 schema has 13 defs; E12 acknowledges 16→schema mapping CR-KAF-06",
+      "actual": "only EffectIntent/EffectReceipt/QualificationReceipt directly same-named; 13 other contracts lack definitions",
+      "status": "OPEN_COVERAGE_GAP"
+    }
+  ],
+  "verified_appendix_highlights": [
+    {
+      "locator": "source/SUNF-VNMCE V2.0-HMGF_討論.md:15039-15048",
+      "quote": "SUNF-VNMCE V2.0-HMGF - Holonic Manifold Native Architecture ... 受治理自治運算生態",
+      "status": "SUPPORTED"
+    },
+    {
+      "locator": "source/SUNF-VNMCE V2.0-HMGF_討論.md:14527-14550",
+      "quote": "INV-04 能力不等於權限; INV-15 未知外部效果必須先對帳; INV-18 RSI 不得自行驗收",
+      "status": "SUPPORTED"
+    },
+    {
+      "locator": "source/SUNF-VNMCE V2.0-HMGF_討論.md:14552-14567",
+      "quote": "Permit(a)=IdentityValid ∧ GrantValid ∧ ScopeValid ∧ FreshnessValid ∧ LocalAdmission ∧ ResourceAvailable ∧ InvariantValid; 不得透過價值分數補償",
+      "status": "SUPPORTED"
+    },
+    {
+      "locator": "source/SUNF-VNMCE V2.0-HMGF_討論.md:14754-14763",
+      "quote": "四軸不得以平均分數互相抵銷",
+      "status": "SUPPORTED"
+    },
+    {
+      "locator": "source/SUNF-VNMCE V2.0-HMGF_討論.md:14804-14818",
+      "quote": "Release=BaselineVerified ∧ ContractConformant ∧ NativeEffectVerified ∧ IndependentAcceptance ∧ RegressionPassed ∧ RollbackAvailable; MISSING/BLOCKED/NOT_RUN→HOLD",
+      "status": "SUPPORTED"
+    },
+    {
+      "locator": "source/E12-CRE V2.0 x E12-KAF_討論.md:1917",
+      "quote": "字典只能管理已經取得的知識；科研引擎則必須具備持續發現、研究、反證、形式化、實驗、蒸餾、工程實作與知識更新的能力。",
+      "status": "SUPPORTED"
+    },
+    {
+      "locator": "source/E12-CRE V2.0 x E12-KAF_討論.md:2985",
+      "quote": "一套統一科研資產織構，五類邏輯資產庫，多種可重建的檢索與圖譜投影。",
+      "status": "SUPPORTED"
+    },
+    {
+      "locator": "source/E12-CRE V2.0 x E12-KAF_討論.md:3030-3032",
+      "quote": "E12-KAF ... E12-CRE 的內部領域資產層，不是另一套 Agent OS、另一個 AES，也不是另一套 SUNF Runtime。",
+      "status": "SUPPORTED"
+    },
+    {
+      "locator": "source/E12-CRE V2.0 x E12-KAF_討論.md:418",
+      "quote": "必須能輸出 NOT_APPLICABLE、AMBIGUOUS、REJECTED，而不是為了達成覆蓋率強行發明程式。",
+      "status": "SUPPORTED"
+    },
+    {
+      "locator": "AES_CKRS_LOOP_GLOBAL_UPGRADE_2026-12-23/deliverables/exports/CANONICAL_PLAN_E12_SUNF_V2_UPGRADED.md:201",
+      "quote": "一個工程控制面（AES）、一個研究證據面（AES-CKRS）、一個單一登錄（E12-KAF）、一套領域 IR／候選編譯、一個 Runtime（SUNF-VNMCE）。",
+      "status": "SUPPORTED"
+    },
+    {
+      "locator": "AES_Workspace/AES/src/aes/orchestrator.py:597-690",
+      "quote": "def verify_grant(...) ... ALLOW/DENY",
+      "status": "SUPPORTED_RANGE"
+    },
+    {
+      "locator": "AES_Workspace/AES/src/aes/round_guard.py:438-529",
+      "quote": "effect_begin/complete/unknown/reconcile/status and UNKNOWN/NOT_APPLIED logic",
+      "status": "SUPPORTED_RANGE"
+    },
+    {
+      "locator": "AES_Workspace/AES/src/aes/stages_v1.py:47-110,139-201",
+      "quote": "issue_review_receipt / verify_review_receipt",
+      "status": "SUPPORTED_RANGE"
+    },
+    {
+      "locator": "AES_Workspace/AES/src/aes/v1_audit.py:988-1083",
+      "quote": "def final_gate(...)",
+      "status": "SUPPORTED_RANGE"
+    },
+    {
+      "locator": "AES_Workspace/AES-PA-ASES/src/pa_ases/assure.py:23-60",
+      "quote": "def readiness(...)",
+      "status": "SUPPORTED_RANGE"
+    }
+  ],
+  "report_audit_unresolved": {
+    "sunf_v3": {
+      "count": 9,
+      "source": "AES_CKRS_LOOP_SUNF_HMGF_BLUEPRINT_V3_2026-12-24/research/report-audit.json:explicit_file_locators.unresolved",
+      "examples": [
+        "README.md:1-12",
+        "RELEASE-v1.0.0.md:1-12",
+        "spec.md:26",
+        "VNMCE_道德經解碼字典V5.5_藍圖.md:33510-33589",
+        "SUNF-VNMCE_討論.md:817"
+      ]
+    },
+    "e12_v1": {
+      "count": 10,
+      "source": "AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/e12-cre-kaf-blueprint-2026-12-25/research/report-audit.json:explicit_file_locators.unresolved",
+      "examples": [
+        "rights_policy.md:5-9",
+        "E12-KAF_討論.md:1917",
+        "CLOSEOUT.md:1-12",
+        "CANONICAL_PLAN_E12_SUNF_V2_UPGRADED.md:201",
+        "CANONICAL_PLAN_E12_SUNF_V2_UPGRADED.md:274"
+      ]
+    },
+    "why_not_fail_closed": "sunf_verify and e12_verify check invalid=[] or valid>=1 and ok=true, but do not reject unresolved locators."
+  },
+  "verdict": "Source citations are mostly faithful and numeric claims match current files except the listed SR-01..SR-06 and numeric drift; however citation/audit integrity is not enforced fail-closed by the existing verifiers."
+}

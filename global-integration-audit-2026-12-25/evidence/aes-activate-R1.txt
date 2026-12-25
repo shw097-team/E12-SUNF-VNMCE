@@ -1,0 +1,80 @@
+{
+  "ok": true,
+  "activation": {
+    "schema_version": 1,
+    "kind": "AES_ACTIVATION_RECEIPT_V2",
+    "ok": true,
+    "status": "LOCAL_TEST_ENV_ONLY",
+    "activation_id": "act2-3b8ba64cd7ff523a",
+    "profile": "aes-joint",
+    "mission_id": "e12-sunf-global-audit-20261225",
+    "mode": "M2",
+    "goal_binding_digest": "75dacbb597fccb6a5506d88832fbe8bcba0794163e5c74f6cea38c4733d6b53e",
+    "goal_digest": "1cf3f0fb4942b39f4c71c13c55948f3508e41b5796b1521b4b3f69d61cd6dabf",
+    "plan_id": "P-E12-SUNF-GLOBAL-AUDIT",
+    "plan_revision": 1,
+    "plan_digest": "d797021df7eba97feaa0960e9a4d671a81c9454be63fe9f3960cb594ea64beaf",
+    "lane_matrix_digest": "29dee90a6e25036d065144d53c633e3de39362888bcfaba95dd337c58a01ca71",
+    "host_capability_digest": "7b0c1680e14397f86023bc15a489538929043e785fee141ef4e94121cbbd163f",
+    "ckrs_binding_digest": null,
+    "lanes": [
+      {
+        "lane_id": "main-canonical",
+        "role": "implementer",
+        "write_scope": [
+          "control/",
+          "research/scope.json",
+          "research/registry.json",
+          "research/brief.json",
+          "research/jit-state.json",
+          "research/source-inventory.json",
+          "research/synthesis/",
+          "research/research-report.md",
+          "research/evidence-ledger.json",
+          "research/report-audit.json",
+          "research/query-summary.json",
+          "research/delivery-manifest.json",
+          "deliverables/",
+          "harness/",
+          "bundle/",
+          "assurance/",
+          "evidence/",
+          "README.md",
+          "PLAN.md",
+          "TASKS.md",
+          "CLOSEOUT.md",
+          "HANDOFF.md",
+          "MANIFEST.json"
+        ],
+        "read_only": false,
+        "canonical_writer": false,
+        "worktree": ".worktrees/main-canonical-audit",
+        "base_commit": "4c175f67069e25fb9fe837c3fffe79335bbe6922",
+        "agent_id": "main"
+      },
+      {
+        "lane_id": "lane-contract-sunf",
+        "role": "researcher",
+        "write_scope": [
+          "research/lanes/canonical_contract/",
+          "research/lanes/sunf_intent/"
+        ],
+        "read_only": true,
+        "canonical_writer": false,
+        "worktree": ".worktrees/lane-contract-sunf-audit",
+        "base_commit": "4c175f67069e25fb9fe837c3fffe79335bbe6922",
+        "agent_id": "subagent-contract-sunf"
+      },
+      {
+        "lane_id": "lane-e12-lower",
+        "role": "researcher",
+        "write_scope": [
+          "research/lanes/e12_intent/",
+          "research/lanes/lower_lineage/",
+          "research/lanes/toolchain/"
+        ],
+        "read_only": true,
+        "canonical_writer": false,
+        "worktree": ".worktrees/lane-e12-lower-audit",
+        "base_commit": "4c175f67069e25fb9fe837c3fffe79335bbe6922",
+        "agent_id": "subagent-e12-lower"

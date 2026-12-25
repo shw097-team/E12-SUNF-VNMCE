@@ -1,0 +1,46 @@
+{
+  "schema_version": 2,
+  "kind": "HandoffEnvelope",
+  "handoff_id": "HO-001",
+  "from_domain": "E12-KAF",
+  "to_domain": "SUNF-VNMCE",
+  "work_order_ref": "WO-READONLY-DRYRUN-001",
+  "aes_manifest_ref": "AESMANIFEST-LOCAL-DEMO-001",
+  "subject_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "scope_ref": "scope://e12-kaf/read-only",
+  "scope_digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+  "contract_versions": [
+    {
+      "contract": "HandoffEnvelope",
+      "version": "v3"
+    },
+    {
+      "contract": "E12-KAF-Integration",
+      "version": "v2"
+    }
+  ],
+  "ontology_version": "GEN2_ONTOLOGY_V3",
+  "mapped_types": [
+    "CellProfile",
+    "IntentContract"
+  ],
+  "records": [
+    "KAF-K-001"
+  ],
+  "inputs": [
+    "SP-001"
+  ],
+  "outputs": [
+    "dry-run-only"
+  ],
+  "evidence_refs": [
+    "EV-DEMO-001"
+  ],
+  "open_crs": [
+    "CR-KAF-01"
+  ],
+  "requested_authority": "READ_ONLY",
+  "authority_granted": false,
+  "issued_at": "2026-12-25T00:00:00Z",
+  "expires_at": "2026-12-26T00:00:00Z"
+}

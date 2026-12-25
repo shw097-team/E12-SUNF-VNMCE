@@ -1,0 +1,73 @@
+{
+  "verdict": "REJECT",
+  "blocking_findings": [
+    {
+      "id": "B1",
+      "title": "16 契約／24 不變量 traceability 的 test 欄位引用 18 個不存在的測試名稱，verifier 只檢查非空字串",
+      "files": [
+        "deliverables/remediation/sunf-16-contract-traceability.json:8-23",
+        "deliverables/remediation/sunf-24-invariant-traceability.json:8-31",
+        "harness/global_audit_gate.py:975-1003",
+        "harness/global_audit_verify.py:187-191"
+      ],
+      "evidence": "sunf-16（16 列）與 sunf-24（24 列）的 test 欄位共出現 18 個不同測試名（如 test_handoff_v2_manifest_and_authority、test_traceability_16_24、test_effect_v2_unknown_safe_hold、test_authority_supersession_and_legacy_alias、test_legacy_parallel_authority_rejected 等）；現行 harness/test_global_audit_gate.py 只有 17 個 test 方法，前 RUN e12-cre-kaf-blueprint-2026-12-25/harness/test_e12_gate.py 有 10 個、上位 ..\\harness\\test_sunf_gate.py 有 103 個，這 18 個名稱在三套測試中 0/18 命中。validate_traceability 僅確認 gate/test 是非空字串（global_audit_gate.py:988-989,1001-1002），global_audit_verify.py:187-191 只數 16/24 列，故不存在的測試引用仍 ok=true；24-invariant 多列以 LOCAL_GATE 標示已真跑，屬不實的 gate→test 證據。"
+    },
+    {
+      "id": "B2",
+      "title": "多筆 ledger CLOSED gap 的 regression_oracle 宣稱拒收碼／檢查未實作，且 47 negative mutations 未執行",
+      "files": [
+        "deliverables/GAP_REMEDIATION_LEDGER.json:1955 (G-RT-20)",
+        "deliverables/GAP_REMEDIATION_LEDGER.json:1913 (G-RT-18)",
+        "deliverables/GAP_REMEDIATION_LEDGER.json:1700 (G-RT-08)",
+        "deliverables/GAP_REMEDIATION_LEDGER.json:1574 (G-RT-02)",
+        "harness/global_audit_gate.py:269-291",
+        "harness/global_audit_gate.py:208-233",
+        "harness/global_audit_gate.py:799-835",
+        "harness/global_audit_verify.py:148-150"
+      ],
+      "evidence": "G-RT-20 的 oracle 要求 dummy ref 回 AFC_REF_UNRESOLVED 與 asset identity↔KAF 對應，但 validate_afc_candidate 只檢查 refs 為 truthy、無任何 ref 解析（global_audit_gate.py:269-291）；G-RT-18 oracle 要求 selected_assets 經 KAF lookup 與 qualification scope 檢查，validate_navigator 完全沒有（:208-233）；G-RT-08 oracle 要求 fake refs 回 LKG_* 與 LKG revoke 封鎖 release，validate_lkg 只檢查 ref 為非空字串（:799-822），revoke_lkg（:825-835）未接入 evaluate_release（:734-796）；G-RT-02 oracle 稱 NC-32/33/34 等 mutation 使 validate_example 回非空 errors，但 global_audit_verify.py:148-150 只計 negative_cases 有 47 筆，沒有任何 runner 執行該 47 筆 mutation。上述 gap 在 ledger 的 disposition 均為 CLOSED_IN_REMEDIATED_DOCUMENT_SCHEMA_OR_HARNESS_SCOPE，等於把未實作的 oracle 記成 CLOSED。"
+    },
+    {
+      "id": "B3",
+      "title": "單一 numeric ledger 與兩份藍圖／實際檔案計數不一致（SWNF GENIE），verifier 不重算該欄位",
+      "files": [
+        "research/numeric-ledger.json (database_swngenie: files=2409, bytes=385552435)",
+        "deliverables/SUNF-VNMCE_V2.0-HMGF_工程整合藍圖_v4_global_audit.md:110,116",
+        "deliverables/E12-CRE × E12-KAF_工程整合藍圖_v2_global_audit.md:159",
+        "harness/global_audit_verify.py:249-263"
+      ],
+      "evidence": "Python 唯讀實測：一般 rglob 計 資料庫/SWNF GENIE 為 2,409 檔／385,552,435 bytes（與 numeric-ledger 相同）；以 extended-length prefix 計為 2,953 檔／407,955,505 bytes（與兩份藍圖 :110/:159 相同），差 544 檔／22,403,070 bytes。藍圖 :116 明文稱 naive walk 少算 544 檔不予採用，但 numeric-ledger 仍收錄 naive 值，導致單一 numeric ledger 與已修補藍圖互相矛盾；global_audit_verify.py:249-263 的 numeric_ledger_recompute 只重算 source、global_upgrade_run 與藍圖檔案 hash，不重算 database_swngenie，故不會被抓到。另 v4:116 引用的 research/session-inventory.json 在 current audit 目錄不存在（僅上層 RUN 目錄有）。"
+    }
+  ],
+  "non_blocking_notes": [
+    "JIT pending 依指示不算 blocker：重跑 verifier 僅 ckrs_jit_and_strict_report_manifest 失敗（jit_status=IN_PROGRESS, triggered=false, gap_rounds=1, node_bad=[O6,O7,O8], report_audit_ok=true, manifest_ok=false）；O6/O7/O8 待 review 後收尾。",
+    "併發更新：harness/global_audit_verify.py 於 06:18:22Z 被 Main 更新加入 strict_six_member_bundle（17 checks）；重跑 16/17 通過、僅 expected JIT check 失敗。但磁碟 assurance/global-audit-verify.json 仍是 06:16:54Z 的 16 checks/15 passed 版本，與現行 harness 不同步；Main 收尾時須重跑刷新 receipt。",
+    "權威承接誠實保持 CANDIDATE_OWNER_HOLD：AUTHORITY_SUPERSESSION_CLAUSE.json status=CANDIDATE_OWNER_HOLD、declared_effect=CANDIDATE_PROJECTION_ONLY、effective_from=HOLD、parallel_authority_allowed=false、single_writer_required=true、fail_closed_code=AUTHORITY_UNRATIFIED_HOLD；未自稱取代 SUNF 討論、未建第二 grant/lease/ledger/terminal。OPEN_HOLD_REGISTER 12 筆；evaluation arms 10 個全 NOT_RUN；A0–A4/B0–B4 與 AAT-07/08 NOT_RUN、claim ceiling 清楚。",
+    "Gap ledger 完整性通過：6 lane raw gaps 去重比對 98 筆（9+17+23+12+8+29）ID 與 ledger 完全一致、無重複/遺漏、severity/stream 一致；98/98 有 remediation_refs/oracle/residual_hold/disposition；product_runtime_status 保持 HOLD/FAIL-CLOSED；未把 HOLD 寫成 PASS/QUALIFIED/PRODUCTION（B2 是 oracle 未落實，不是狀態詞升格）。",
+    "E12 v2 的 v1 base 段仍保留過時 v1 敘述（13 definitions/13 examples/86 tests、34 REQ、20 WPs、deliverables/requirements.json、deliverables/unresolved-crs.json、harness/e12_gate.py、assurance/e12-verify.json；見 :57,:179,:202,:368,:438,:543,:561,:580,:586,:602,:689,:711-713,:722,:736,:745,:818）。:69-71、:827-828 已宣告 v2 overlay/annex 優先，故不列 blocker，但 GLOBAL_INTEGRATION_AUDIT_REPORT.md:60「v1 inconsistency 已替換」說法過寬，建議在 base 段加 superseded 標記。",
+    "工具矩陣 gate 驗證 167 列、Polars 不在 terms、兩份藍圖皆含全部 term 子字串；但 global_audit_verify.py:199-200 只做子字串 in 比對，短名稱（Go/R/C/Z3 等）可能假陽性，建議改 word-boundary／表格列比對。",
+    "Strict gate 其他強化點：validate_execution_grant 未檢查 issuer authority allowlist；validate_authority_supersession 若被改 ACTIVE 不檢查 Owner ADR 證明；validate_qualification 未檢 blocking_findings；validate_lkg 的 refs 只檢非空字串。",
+    "現有 17 個 unittest 全過（18 examples 全通過）；KAF state/disposition、Handoff 缺欄/legacy/embedded grant、EffectReceipt、EffectLedger、ExecutionGrant、IR4、Navigator/AFC/Maturity、Registry、Gate/Qualification/Release/LKG 的多數正反例實跑通過；但如 B1/B2 覆蓋宣稱大於實際測試與 oracle。"
+  ],
+  "commands": [
+    {
+      "cmd": "python -B -m unittest discover -s harness -p 'test_global_audit_gate.py' -v",
+      "cwd": "global-integration-audit-2026-12-25",
+      "exit_code": 0,
+      "result": "Ran 17 tests in 0.019s; OK"
+    },
+    {
+      "cmd": "python -B harness/global_audit_verify.py (redirected writes to research/lanes/fresh_review temp files to keep lane-external files read-only; temp files removed)",
+      "cwd": "global-integration-audit-2026-12-25",
+      "exit_code": 1,
+      "result": "{\"ok\": false, \"passed\": 16, \"total\": 17, \"failed\": [\"ckrs_jit_and_strict_report_manifest\"], \"receipt\": \"assurance/global-audit-verify.json\"}；僅 expected JIT pending 失敗，其餘 16 checks 全 ok"
+    },
+    {
+      "cmd": "python -B -（唯讀交叉核對 gaps/traceability/workspace counts/source reverse/authority/open holds）",
+      "exit_code": 0,
+      "result": "ledger gaps 98 一致；traceability 18 個 test 名 0/18 存在；SWNF GENIE naive=2409/385,552,435 vs extended=2953/407,955,505；source=65/36,542,820；global_upgrade=82/723,040"
+    }
+  ],
+  "reviewed_at": "2026-12-25T06:24:37Z",
+  "claim_scope": "TEST_ENV_ONLY / CANDIDATE / HOLD / FAIL-CLOSED; fresh-context independent document/contract/local-harness review only; no Owner ACK, formal qualification, host attestation, or production release claimed"
+}

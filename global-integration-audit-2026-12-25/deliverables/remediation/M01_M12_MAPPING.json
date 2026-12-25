@@ -1,0 +1,147 @@
+{
+  "schema_version": 1,
+  "kind": "M01_M12_AND_RECORD_KIND_MAPPING",
+  "source": "source/12-EDD_12經統一工程解碼字典_藍圖.md:130-175",
+  "modules": [
+    {
+      "id": "M01",
+      "name": "Canonical Corpus",
+      "facet": "Knowledge",
+      "carrier": "Data source refs / SourceSpan",
+      "responsibility": "CRE-EVIDENCE",
+      "work_package": "AUD-W06"
+    },
+    {
+      "id": "M02",
+      "name": "Lexical Dictionary",
+      "facet": "Knowledge",
+      "carrier": "knowledge / sense candidate",
+      "responsibility": "CRE-SEMANTICS",
+      "work_package": "AUD-W06"
+    },
+    {
+      "id": "M03",
+      "name": "Semantic Ontology",
+      "facet": "Knowledge",
+      "carrier": "knowledge / ontology",
+      "responsibility": "CRE-SEMANTICS",
+      "work_package": "AUD-W06"
+    },
+    {
+      "id": "M04",
+      "name": "Relational Dictionary",
+      "facet": "Knowledge",
+      "carrier": "TypedEdge/TypedRelation",
+      "responsibility": "CRE-RELATIONS",
+      "work_package": "AUD-W06"
+    },
+    {
+      "id": "M05",
+      "name": "HPEI",
+      "facet": "Data",
+      "carrier": "projection/source refs",
+      "responsibility": "CRE-VIEW",
+      "work_package": "AUD-W06"
+    },
+    {
+      "id": "M06",
+      "name": "CTFE",
+      "facet": "Algorithm",
+      "carrier": "CompileStageRecord",
+      "responsibility": "CRE-COMPILER",
+      "work_package": "AUD-W06"
+    },
+    {
+      "id": "M07",
+      "name": "Function Dictionary",
+      "facet": "Function",
+      "carrier": "Function contract/AFC",
+      "responsibility": "CRE-AFC",
+      "work_package": "AUD-W06"
+    },
+    {
+      "id": "M08",
+      "name": "Architecture Mapping",
+      "facet": "Knowledge",
+      "carrier": "ARC / architecture mapping",
+      "responsibility": "CRE-ARCH",
+      "work_package": "AUD-W06"
+    },
+    {
+      "id": "M09",
+      "name": "Dynamics Dictionary",
+      "facet": "Algorithm",
+      "carrier": "dynamics/QF/pattern",
+      "responsibility": "CRE-DYNAMICS",
+      "work_package": "AUD-W06"
+    },
+    {
+      "id": "M10",
+      "name": "Evolution Dictionary",
+      "facet": "Algorithm",
+      "carrier": "evolution candidate/ResearchDecision",
+      "responsibility": "CRE-EVOLUTION",
+      "work_package": "AUD-W06"
+    },
+    {
+      "id": "M11",
+      "name": "Evidence & Conflict",
+      "facet": "Knowledge",
+      "carrier": "CONFLICT/evidence challenge",
+      "responsibility": "CRE-EVIDENCE",
+      "work_package": "AUD-W06"
+    },
+    {
+      "id": "M12",
+      "name": "Compilation & Assurance",
+      "facet": "Code",
+      "carrier": "RECEIPT/Gate refs",
+      "responsibility": "CRE-ASSURANCE",
+      "work_package": "AUD-W06"
+    }
+  ],
+  "record_kinds": [
+    {
+      "kind": "LEX",
+      "kaf_facet_or_subtype": "Knowledge",
+      "required_payload": "raw_surface/pos/sense_candidates/context/alternatives"
+    },
+    {
+      "kind": "REL",
+      "kaf_facet_or_subtype": "Knowledge+TypedEdge",
+      "required_payload": "from/to/predicate/domain/range/guard/witness"
+    },
+    {
+      "kind": "PAT",
+      "kaf_facet_or_subtype": "Knowledge+Algorithm",
+      "required_payload": "role_slots/io/non_applicable/negative_cases"
+    },
+    {
+      "kind": "ARC",
+      "kaf_facet_or_subtype": "Knowledge+ArchitectureMapping",
+      "required_payload": "owner/contract/revision/route/losses/ADR/test"
+    },
+    {
+      "kind": "IR",
+      "kaf_facet_or_subtype": "CompileStageRecord",
+      "required_payload": "HPEI/stage/source/sense/assumptions/pre_post/invariant"
+    },
+    {
+      "kind": "AFC",
+      "kaf_facet_or_subtype": "AfcCandidate",
+      "required_payload": "ir_ref/domain/algorithm/function/code/cases/receipts"
+    },
+    {
+      "kind": "CONFLICT",
+      "kaf_facet_or_subtype": "KafRecordEnvelope(knowledge,CONFLICTED)",
+      "required_payload": "alternatives/scope/challenge/adjudicator/resolution"
+    },
+    {
+      "kind": "RECEIPT",
+      "kaf_facet_or_subtype": "External gate receipt ref",
+      "required_payload": "gate_id/exact_inputs/oracle/subject/issuer/raw/independent/result"
+    }
+  ],
+  "orphan_count": 0,
+  "status": "MAPPING_ONLY_IMPLEMENTATION_NOT_RUN"
+}

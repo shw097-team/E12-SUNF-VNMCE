@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "kind": "OPEN_HOLD_REGISTER",
+  "status": "HOLD",
+  "claim_scope": "TEST_ENV_ONLY",
+  "holds": [
+    {
+      "id": "OH-01",
+      "topic": "Owner ACK / K0 / Frozen Oracle / repo baseline / budget",
+      "source_gaps": [
+        "CC-01",
+        "CC-02",
+        "SI-01",
+        "E12-GAP-21",
+        "G-RT-16"
+      ],
+      "unlock": "Owner signed scope/ADR/budget/subject+scope digest"
+    },
+    {
+      "id": "OH-02",
+      "topic": "RUNTIME_EFFECT authority supersession and AES-EAG/IAG adoption",
+      "source_gaps": [
+        "CC-01",
+        "CC-02",
+        "SI-01"
+      ],
+      "unlock": "Owner ADR after independent functional-equivalence review; keep HOLD otherwise"
+    },
+    {
+      "id": "OH-03",
+      "topic": "SUNF product Runtime / actual provider effect+readback / RuntimeLKG",
+      "source_gaps": [
+        "G-RT-04",
+        "G-RT-08",
+        "G-RT-16"
+      ],
+      "unlock": "new RUNTIME_EFFECT scope + Native Host/Provider enforcement + readback + restore drill"
+    },
+    {
+      "id": "OH-04",
+      "topic": "E12-KAF product Registry implementation / SQLite transaction / migrations",
+      "source_gaps": [
+        "G-RT-05",
+        "G-RT-15",
+        "LL-GAP-05",
+        "LL-GAP-12"
+      ],
+      "unlock": "approved schema/version + store implementation + stateful tests"
+    },
+    {
+      "id": "OH-05",
+      "topic": "Source editions / rights / 11+1 roster / PRIOR namespace",
+      "source_gaps": [
+        "LL-GAP-08",
+        "LL-GAP-09",
+        "SI-05"
+      ],
+      "unlock": "Owner rights registry and edition/roster freeze"
+    },
+    {
+      "id": "OH-06",
+      "topic": "HY private corpus / trusted issuer / L3-L5 / adapter",
+      "source_gaps": [
+        "G-RT-16",
+        "LL-GAP-04",
+        "E12-GAP-17"
+      ],
+      "unlock": "rights/supply-chain audit, independent review, read-only environment"
+    },
+    {
+      "id": "OH-07",
+      "topic": "HQMCF gates / IR4 bridge+CP/TP/TNI / QF label conflict",
+      "source_gaps": [
+        "LL-GAP-02",
+        "LL-GAP-03",
+        "LL-GAP-06",
+        "LL-GAP-07",
+        "E12-GAP-07"
+      ],
+      "unlock": "math reviewer/Owner adjudication and actual proof receipts"
+    },
+    {
+      "id": "OH-08",
+      "topic": "A0-A4 / B0-B4 evaluation and performance claims",
+      "source_gaps": [
+        "G-RT-17",
+        "SI-16"
+      ],
+      "unlock": "preregistered protocol, holdout, Owner thresholds, actual runs"
+    },
+    {
+      "id": "OH-09",
+      "topic": "AAT-07/08 behavioural validation",
+      "source_gaps": [
+        "G-RT-22"
+      ],
+      "unlock": "fresh-AI clean-room generation and migration adapter implementation/run"
+    },
+    {
+      "id": "OH-10",
+      "topic": "External tools installation / TRC / Lean / pytest / remote CI",
+      "source_gaps": [
+        "SI-10",
+        "E12-GAP-19",
+        "TOOL-GAP-02",
+        "TOOL-GAP-03"
+      ],
+      "unlock": "TRC probe/pin/license/CVE/rollback and installed environment"
+    },
+    {
+      "id": "OH-11",
+      "topic": "Cryptographic signatures / principal registry / COI / external trust anchor",
+      "source_gaps": [
+        "G-RT-07"
+      ],
+      "unlock": "separate key management and trust anchor scope"
+    },
+    {
+      "id": "OH-12",
+      "topic": "Mutable external drift / re-snapshot / tree variant attestation",
+      "source_gaps": [
+        "G-RT-10",
+        "G-RT-25",
+        "LL-GAP-11"
+      ],
+      "unlock": "new snapshot run; never overwrite prior receipt bytes"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+id	phase	title	depends_on	expected	rollback	write_scope
+AUD-W00	NOW	control/toolchain/snapshot		Goal/Plan/TASKS、四工具鏈收據、source snapshot、numeric ledger	保留歷史；不覆寫舊 RUN	control/,assurance/toolchain/
+AUD-W01	NOW	canonical/SUNF lanes	AUD-W00	9+17 gaps、claims、source locator 全命中	保留 raw lane，不改 canonical	research/lanes/canonical_contract/,research/lanes/sunf_intent/
+AUD-W02	NOW	E12/lower/tool lanes	AUD-W00	23+12+8 gaps、167-row tool matrix、claims	保留 raw lane，不改 canonical	research/lanes/e12_intent/,research/lanes/lower_lineage/,research/lanes/toolchain/
+AUD-W03	NOW	redteam/source reverse lane	AUD-W00	29 gaps、47 mutations、source reverse audit	保留 raw lane；不執行來源程式	research/lanes/redteam_gap/
+AUD-W04	NOW	unified gap ledger & RCA	AUD-W01,AUD-W02,AUD-W03	98 raw gaps 全有 disposition、RCA、oracle、residual hold	由 lane outputs 重建 ledger	deliverables/GLOBAL_INTEGRATION_AUDIT_REPORT.md,deliverables/RCA.md,deliverables/GAP_REMEDIATION_LEDGER.json
+AUD-W05	NOW	SUNF v4 remediation	AUD-W04	v4 additive edition 完整承接 A0–A22 修補且不覆寫 v3	回退 v3 原檔，保留 v4 草稿為 raw	deliverables/remediation/SUNF_v4_REMEDIATION_ANNEX.md,deliverables/SUNF-VNMCE_V2.0-HMGF_工程整合藍圖_v4_global_audit.md
+AUD-W06	NOW	E12 v2 remediation	AUD-W04	v2 additive edition 承接 R-E12-01..25 且不覆寫 v1	回退 v1 原檔，保留 v2 草稿為 raw	deliverables/remediation/E12_v2_REMEDIATION_ANNEX.md,deliverables/E12-CRE × E12-KAF_工程整合藍圖_v2_global_audit.md
+AUD-W07	NOW	strict contract v2	AUD-W04	18 definitions／18 valid examples、negative tests	保留 v1 legacy schema，不交易至 production	deliverables/contracts/e12-cre-kaf-integration-contract-v2.schema.json,deliverables/contracts/examples-v2/
+AUD-W08	NOW	traceability & tool matrix	AUD-W04	167 tools 具名、16 contracts/24 invariants 完整映射	保留原始清單與 HOLD 狀態	deliverables/remediation/tool-technology-coverage-matrix.json,deliverables/remediation/TOOL_REGISTER.md,deliverables/remediation/sunf-16-contract-traceability.json,deliverables/remediation/sunf-24-invariant-traceability.json
+AUD-W09	NOW	harness/tests/regression	AUD-W05,AUD-W06,AUD-W07,AUD-W08	unittest、negative/destructive/source-reverse/cross-doc/verifier 全跑	保留失敗 raw；退回受影響交付	harness/,evidence/unit-tests-global-audit.txt
+AUD-W10	NOW	research report/manifest/JIT	AUD-W09	CKRS strict audit 無 missing/unresolved、manifest verify ok、JIT COMPLETE	由 sources/lanes 重建	research/research-report.md,research/evidence-ledger.json,research/report-audit.json,research/delivery-manifest.json
+AUD-W11	NOW	closeout/publish/handoff	AUD-W10	fresh review、Git commit/push/readback、root additive index	保留本地 git 歷史；不 force push	README.md,PLAN.md,TASKS.md,CLOSEOUT.md,HANDOFF.md,MANIFEST.json,assurance/github/

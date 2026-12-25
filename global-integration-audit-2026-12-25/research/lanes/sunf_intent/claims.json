@@ -1,0 +1,264 @@
+{
+  "metadata": {
+    "lane": "lane-contract-sunf",
+    "scope": "sunf_intent",
+    "date": "2026-12-25",
+    "mode": "READ_ONLY_RESEARCH",
+    "claim_ceiling": "SOURCE_LOCATOR_AUDIT_ONLY; NOT_OWNER_RATIFIED; NOT_PRODUCT_QUALIFICATION",
+    "confidence_scheme": "HIGH = 直接原文定位；MEDIUM = 跨行/跨文件推論；所有 claim 不得超過來源文字與 Owner 核准邊界"
+  },
+  "claims": [
+    {
+      "claim_id": "SM-01",
+      "source_file": "source/SUNF-VNMCE V2.0-HMGF_討論.md",
+      "line": 13159,
+      "quote": "最後你必須產出完整可行的「**SUNF-VNMCE V2.0-HMGF**」全域整合工程方案。",
+      "claim": "討論最後一輪 Prompt 要求整合全篇鑑定/分析/評估/規劃，產出 SUNF-VNMCE V2.0-HMGF 全域工程方案，構成最高位階原始意圖入口。",
+      "confidence": "HIGH",
+      "ceiling": "SOURCE_TEXT_ONLY；Prompt 是研究要求，不是 Owner 對方案的核准。"
+    },
+    {
+      "claim_id": "SM-02",
+      "source_file": "source/SUNF-VNMCE V2.0-HMGF_討論.md",
+      "line": 13257,
+      "quote": "原生運算生態及 Runtime",
+      "claim": "討論將 SUNF-VNMCE 定位為原生運算生態及 Runtime，而不是一般 Agent 框架。",
+      "confidence": "HIGH",
+      "ceiling": "SOURCE_TEXT_ONLY。"
+    },
+    {
+      "claim_id": "SM-03",
+      "source_file": "source/SUNF-VNMCE V2.0-HMGF_討論.md",
+      "line": 13259,
+      "quote": "原生工程施工及治理",
+      "claim": "討論將 AES 全棧限定為工程施工/治理責任，並只說保留施工責任，未說承接 Runtime ECP/TQAEP。",
+      "confidence": "HIGH",
+      "ceiling": "SOURCE_TEXT_ONLY。"
+    },
+    {
+      "claim_id": "SM-04",
+      "source_file": "source/SUNF-VNMCE V2.0-HMGF_討論.md",
+      "line": 13268,
+      "quote": "Agent、Sub-Agent、Team、Swarm 為角色及組織模式",
+      "claim": "討論的 P04 原則是將 Agent/Sub-Agent/Team/Swarm 視為角色及組織模式，而非共同運算本體。",
+      "confidence": "HIGH",
+      "ceiling": "SOURCE_TEXT_ONLY。"
+    },
+    {
+      "claim_id": "SM-05",
+      "source_file": "source/SUNF-VNMCE V2.0-HMGF_討論.md",
+      "line": 13278,
+      "quote": "拒絕新增平行控制系統",
+      "claim": "討論總體裁決是架構級重構、拒絕全面推倒重建、拒絕新增平行控制系統。",
+      "confidence": "HIGH",
+      "ceiling": "SOURCE_TEXT_ONLY。"
+    },
+    {
+      "claim_id": "SM-06",
+      "source_file": "source/SUNF-VNMCE V2.0-HMGF_討論.md",
+      "line": 13691,
+      "quote": "TY-UFP 負責形成候選配置，HFP 定義合格自治單元的條件，Semantic Topology JIT 負責任務組合，ONE ECP 負責正式作用准入。",
+      "claim": "討論明確分工 TY-UFP 形成候選配置、HFP 定義合格自治單元、JIT 組合、ONE ECP 正式作用准入。",
+      "confidence": "HIGH",
+      "ceiling": "SOURCE_TEXT_ONLY。"
+    },
+    {
+      "claim_id": "SM-07",
+      "source_file": "source/SUNF-VNMCE V2.0-HMGF_討論.md",
+      "line": 13972,
+      "quote": "SUNDF 應區分七類狀態：Canonical、Local、Candidate、Predicted、Observed、Reconciled、Historical。",
+      "claim": "討論要求 SUNDF 區分七類狀態，而不是單一 canonical fact 標籤。",
+      "confidence": "HIGH",
+      "ceiling": "SOURCE_TEXT_ONLY。"
+    },
+    {
+      "claim_id": "SM-08",
+      "source_file": "source/SUNF-VNMCE V2.0-HMGF_討論.md",
+      "line": 13990,
+      "quote": "模型切換不能改變 Cell 身分，也不能將原有授權自動傳遞給新模型。",
+      "claim": "討論要求模型 rebinding 不得改變 Cell 身分或自動轉移既有授權。",
+      "confidence": "HIGH",
+      "ceiling": "SOURCE_TEXT_ONLY。"
+    },
+    {
+      "claim_id": "SM-09",
+      "source_file": "source/SUNF-VNMCE V2.0-HMGF_討論.md",
+      "line": 14006,
+      "quote": "能力資格、正式授權及任務結果是三個不同判定。",
+      "claim": "討論把 capability eligibility、正式授權與任務接受分為三個不同判定。",
+      "confidence": "HIGH",
+      "ceiling": "SOURCE_TEXT_ONLY。"
+    },
+    {
+      "claim_id": "SM-10",
+      "source_file": "source/SUNF-VNMCE V2.0-HMGF_討論.md",
+      "line": 14014,
+      "quote": "QRAE 應映射至原有 Capability Discovery、Model Binding、ECP 及資格 Registry。",
+      "claim": "QRAE 是映射到既有 Discovery/Model Binding/ECP/資格 Registry 的視圖，不是新控制器。",
+      "confidence": "HIGH",
+      "ceiling": "SOURCE_TEXT_ONLY；ECP 的後續 authority 變更另見 SI-01。"
+    },
+    {
+      "claim_id": "SM-11",
+      "source_file": "source/SUNF-VNMCE V2.0-HMGF_討論.md",
+      "line": 14030,
+      "quote": "其中 RPDF 不應被 HMGF 取代。",
+      "claim": "討論要求 HMGF 提供 RPDF 的組合對象/邊界/局部狀態形式，不得取代 RPDF。",
+      "confidence": "HIGH",
+      "ceiling": "SOURCE_TEXT_ONLY。"
+    },
+    {
+      "claim_id": "SM-12",
+      "source_file": "source/SUNF-VNMCE V2.0-HMGF_討論.md",
+      "line": 13748,
+      "quote": "DCL 必須由原生權威承載，並由實際作用端檢查 fencing token；僅在協調者內部記錄 token 無法防止 split-brain。",
+      "claim": "動態協調租約必須由原生權威承載且實際作用端檢查 fencing token。",
+      "confidence": "HIGH",
+      "ceiling": "SOURCE_TEXT_ONLY。"
+    },
+    {
+      "claim_id": "SM-13",
+      "source_file": "source/SUNF-VNMCE V2.0-HMGF_討論.md",
+      "line": 13854,
+      "quote": "`source_schema`、`target_schema`、`applicability`、`preserved_invariants`、`loss_class`、`provenance_ref`、`reversibility`",
+      "claim": "Boundary Map 必須保留七項欄位描述來源/目標 schema、適用性、不變量、資訊損失、provenance 與可逆性。",
+      "confidence": "HIGH",
+      "ceiling": "SOURCE_TEXT_ONLY。"
+    },
+    {
+      "claim_id": "SM-14",
+      "source_file": "source/SUNF-VNMCE V2.0-HMGF_討論.md",
+      "line": 13856,
+      "quote": "不能把所有 API 轉換都稱為同胚，也不能把所有資料投影都視為無損全像對偶。",
+      "claim": "討論區分 Atlas 與一般不可逆 Boundary Map，禁止將 API 轉換全稱同胚或無損投影。",
+      "confidence": "HIGH",
+      "ceiling": "SOURCE_TEXT_ONLY。"
+    },
+    {
+      "claim_id": "SM-15",
+      "source_file": "source/SUNF-VNMCE V2.0-HMGF_討論.md",
+      "line": 14051,
+      "quote": "候選配置必須先通過硬性共同可行性，再進行成本、風險及價值比較。",
+      "claim": "Semantic Topology JIT 先做硬性共同可行過濾，再比較成本/風險/價值。",
+      "confidence": "HIGH",
+      "ceiling": "SOURCE_TEXT_ONLY。"
+    },
+    {
+      "claim_id": "SM-16",
+      "source_file": "source/SUNF-VNMCE V2.0-HMGF_討論.md",
+      "line": 14143,
+      "quote": "權益、同意、權限及硬性資源限制不得變成可以被其他收益抵銷的普通懲罰項。",
+      "claim": "討論禁止以其他收益或普通懲罰項抵消權益、同意、權限與硬資源限制。",
+      "confidence": "HIGH",
+      "ceiling": "SOURCE_TEXT_ONLY。"
+    },
+    {
+      "claim_id": "SM-17",
+      "source_file": "source/SUNF-VNMCE V2.0-HMGF_討論.md",
+      "line": 14217,
+      "quote": "異常辨識 → 隔離 → 未知效果對帳 → Checkpoint → 選擇合格替代能力 → 狀態遷移 → 邊界驗證 → 恢復 → 獨立效果核驗。",
+      "claim": "Re-charting 是含隔離、UNKNOWN 對帳、checkpoint、替代能力、邊界驗證與獨立效果核驗的九步程序。",
+      "confidence": "HIGH",
+      "ceiling": "SOURCE_TEXT_ONLY。"
+    },
+    {
+      "claim_id": "SM-18",
+      "source_file": "source/SUNF-VNMCE V2.0-HMGF_討論.md",
+      "line": 14219,
+      "quote": "禁止因更換 Cell、模型或 Harness 而遺失原有外部作用記錄。",
+      "claim": "Re-charting/rebinding 不得遺失原有外部作用歷史。",
+      "confidence": "HIGH",
+      "ceiling": "SOURCE_TEXT_ONLY。"
+    },
+    {
+      "claim_id": "SM-19",
+      "source_file": "source/SUNF-VNMCE V2.0-HMGF_討論.md",
+      "line": 14280,
+      "quote": "Cell Forge 不能直接將訓練產物切換為 ACTIVE 模型。",
+      "claim": "Cell Forge/訓練產物不得直接升格 ACTIVE，仍須獨立 qualification。",
+      "confidence": "HIGH",
+      "ceiling": "SOURCE_TEXT_ONLY。"
+    },
+    {
+      "claim_id": "SM-20",
+      "source_file": "source/SUNF-VNMCE V2.0-HMGF_討論.md",
+      "line": 14427,
+      "quote": "建議在既有 Schema Registry 中擴充下列契約，而非新增另一套資料權威。",
+      "claim": "16 共同契約是在既有 Schema Registry 擴充，不得新增第二資料權威。",
+      "confidence": "HIGH",
+      "ceiling": "SOURCE_TEXT_ONLY。"
+    },
+    {
+      "claim_id": "SM-21",
+      "source_file": "source/SUNF-VNMCE V2.0-HMGF_討論.md",
+      "line": 14567,
+      "quote": "上述所有條件均為硬性判定，不得透過價值分數補償。",
+      "claim": "討論七項 Permit 條件全為硬 AND，不得用價值分數補償。",
+      "confidence": "HIGH",
+      "ceiling": "SOURCE_TEXT_ONLY。"
+    },
+    {
+      "claim_id": "SM-22",
+      "source_file": "source/SUNF-VNMCE V2.0-HMGF_討論.md",
+      "line": 14669,
+      "quote": "AES 是施工控制責任，SUNF 是運行控制責任。兩者透過正式契約連動，不應互相取代。",
+      "claim": "最高上位討論明示 AES 施工控制與 SUNF 運行控制分離，不應互相取代，且交付鏈列 TQAEP 為獨立驗收。",
+      "confidence": "HIGH",
+      "ceiling": "SOURCE_TEXT_ONLY。"
+    },
+    {
+      "claim_id": "SM-23",
+      "source_file": "source/SUNF-VNMCE V2.0-HMGF_討論.md",
+      "line": 14705,
+      "quote": "本輪沒有取得這些候選工具全部最新版本的正式相容性及授權證據，因此不指定虛假的最新版本號。",
+      "claim": "原典列出具名候選技術棧但不宣稱版本相容/授權已驗，禁止捏造最新版本。",
+      "confidence": "HIGH",
+      "ceiling": "SOURCE_TEXT_ONLY；全數工具仍屬未驗候選。"
+    },
+    {
+      "claim_id": "SM-24",
+      "source_file": "source/SUNF-VNMCE V2.0-HMGF_討論.md",
+      "line": 14818,
+      "quote": "正式發布均保持 HOLD。",
+      "claim": "六條件 Release 公式中任一必要項 MISSING/BLOCKED/NOT_RUN 即不得正式發布。",
+      "confidence": "HIGH",
+      "ceiling": "SOURCE_TEXT_ONLY。"
+    },
+    {
+      "claim_id": "SM-25",
+      "source_file": "source/SUNF-VNMCE V2.0-HMGF_討論.md",
+      "line": 14830,
+      "quote": "正式整合應保留原始 ID、來源、修訂及決策歷史，建立 Canonical ADR Reconciliation。",
+      "claim": "整合不得重造互相衝突的 ADR Registry，必須保留原始 ID/來源/修訂/歷史並建立 reconciliation。",
+      "confidence": "HIGH",
+      "ceiling": "SOURCE_TEXT_ONLY。"
+    },
+    {
+      "claim_id": "SM-26",
+      "source_file": "source/SUNF-VNMCE V2.0-HMGF_討論.md",
+      "line": 15009,
+      "quote": "均屬候選工程設計，尚未取得 Owner 正式批准。",
+      "claim": "16 契約、48 AFC、24 不變量、16 WP、九階段與 20 ADR Domain 均為候選設計，尚未取得 Owner 正式批准。",
+      "confidence": "HIGH",
+      "ceiling": "SOURCE_TEXT_ONLY；owner_ratification=MISSING。"
+    },
+    {
+      "claim_id": "SM-27",
+      "source_file": "source/SUNF-VNMCE V2.0-HMGF_討論.md",
+      "line": 15101,
+      "quote": "MHC Core × TY-UFP／HFP × SUNDF 局部投影 × RPDF／QSRF 共同可行性 × Semantic Topology JIT × ONE ECP／TQAEP",
+      "claim": "最高上位討論建議的優先落地核心明列 ONE ECP/TQAEP，未授權把它們改為 AES-EAG/AES-IAG。",
+      "confidence": "HIGH",
+      "ceiling": "SOURCE_TEXT_ONLY。"
+    },
+    {
+      "claim_id": "SM-28",
+      "source_file": "source/SUNF-VNMCE V2.0-HMGF_討論.md",
+      "line": 14692,
+      "quote": "Pydantic／JSON Schema",
+      "claim": "原典 §22.1 明確具名契約/型別的優先候選工具。",
+      "confidence": "HIGH",
+      "ceiling": "SOURCE_TEXT_ONLY；只是 CANDIDATE_TOOL，非已安裝/已驗證。"
+    }
+  ]
+}

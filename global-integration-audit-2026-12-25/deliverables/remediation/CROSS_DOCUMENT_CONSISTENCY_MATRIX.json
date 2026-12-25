@@ -1,0 +1,134 @@
+{
+  "schema_version": 1,
+  "kind": "CROSS_DOCUMENT_CONSISTENCY_MATRIX",
+  "rows": [
+    {
+      "concern": "authority_supersession",
+      "canonical": "CANONICAL:22/234-235/252/315 legacy names",
+      "sunf_v4": "A0 clause ASC-SUNF-E12-001 CANDIDATE_OWNER_HOLD",
+      "e12_v2": "R-E12-01 references same clause",
+      "status": "HOLD_PENDING_OWNER_ADR",
+      "test": "test_authority_supersession_requires_hold_until_ratified"
+    },
+    {
+      "concern": "16_contracts",
+      "canonical": "CANONICAL:315 explicit mapping",
+      "sunf_v4": "§9.1 + traceability JSON",
+      "e12_v2": "R-E12-24 + same traceability",
+      "status": "TRACEABLE_IMPLEMENTATION_HOLD",
+      "test": "validate_traceability"
+    },
+    {
+      "concern": "24_invariants",
+      "canonical": "CANONICAL:40/300/309 hard AND",
+      "sunf_v4": "§9.2 + traceability JSON",
+      "e12_v2": "§5.4 + same traceability",
+      "status": "TRACEABLE_LOCAL_PARTIAL",
+      "test": "validate_traceability"
+    },
+    {
+      "concern": "12_events",
+      "canonical": "CANONICAL:315 + source:14498-14517",
+      "sunf_v4": "§9.3 + 12-event traceability",
+      "e12_v2": "references traceability",
+      "status": "TRACEABLE_AUTHORITY_ROWS_HOLD",
+      "test": "event_traceability_count"
+    },
+    {
+      "concern": "kaf_record_identity",
+      "canonical": "stable_id/kind/sources/typed_dependencies/status",
+      "sunf_v4": "§9.4 canonical keys",
+      "e12_v2": "v2 schema keeps record_id/asset_type + explicit alias map and adds metadata",
+      "status": "MAPPED_VIA_ALIAS",
+      "test": "test_kaf_missing_envelope_fields_rejected"
+    },
+    {
+      "concern": "kaf_state_vs_disposition",
+      "canonical": "fixed state vocabulary; disposition separate",
+      "sunf_v4": "§9.4 + A1",
+      "e12_v2": "8 states + disposition field",
+      "status": "CONSISTENT_CANDIDATE",
+      "test": "test_kaf_invalid_state_support_only_rejected_disposition_ok"
+    },
+    {
+      "concern": "hqmcf_namespace",
+      "canonical": "hqmcf-qfc-mcf",
+      "sunf_v4": "uses hqmcf-qfc-mcf",
+      "e12_v2": "schema v2 uses hqmcf-qfc-mcf + alias table",
+      "status": "CONSISTENT_CANDIDATE",
+      "test": "schema profile pattern"
+    },
+    {
+      "concern": "handoff_v2",
+      "canonical": "CANONICAL:315 fields",
+      "sunf_v4": "§5 v3 strict",
+      "e12_v2": "HandoffEnvelope v2 matches v3 fields",
+      "status": "CONSISTENT_CANDIDATE",
+      "test": "test_handoff_v2_requires_sunf_v3_fields_and_rejects_legacy"
+    },
+    {
+      "concern": "effect_v2",
+      "canonical": "effect/readback/UNKNOWN",
+      "sunf_v4": "§6 + A19",
+      "e12_v2": "EffectIntent/Attempt/Receipt v2 + EffectLedger",
+      "status": "CONSISTENT_CANDIDATE",
+      "test": "test_effect_ledger_idempotency_without_caller_prior"
+    },
+    {
+      "concern": "release_gate",
+      "canonical": "CANONICAL:300 + source:14804-14815",
+      "sunf_v4": "§7.5 + A18",
+      "e12_v2": "R-E12-24 + R-RELEASE-CROSSWALK",
+      "status": "STRENGTHENED_LOCAL_EVALUATOR",
+      "test": "test_gate_qualification_release_and_lkg_hard_gates"
+    },
+    {
+      "concern": "tool_coverage",
+      "canonical": "named technology selection",
+      "sunf_v4": "A9 + 167-row register",
+      "e12_v2": "R-E12-19 + same register",
+      "status": "NAMED_167_STATUS_CANDIDATE",
+      "test": "validate_tool_matrix"
+    },
+    {
+      "concern": "source_counts",
+      "canonical": "historical 64 files",
+      "sunf_v4": "A22 65 files/64 unique",
+      "e12_v2": "R-E12-24 65 files/64 unique; global 82",
+      "status": "CURRENT_SNAPSHOT_CONSISTENT",
+      "test": "numeric_ledger_recompute"
+    },
+    {
+      "concern": "toolchain_tree",
+      "canonical": "prior tree digests",
+      "sunf_v4": "A21 official LF 0b37...",
+      "e12_v2": "R-E12-23 official LF 0b37...",
+      "status": "CURRENT_SNAPSHOT_CONSISTENT",
+      "test": "live_toolchain_verifier"
+    },
+    {
+      "concern": "eval_maturity",
+      "canonical": "A0-A4 NOT_RUN",
+      "sunf_v4": "A17 adds B0-B4 all NOT_RUN",
+      "e12_v2": "R-E12-25 all NOT_RUN",
+      "status": "NOT_RUN",
+      "test": "claim_ceiling_scan"
+    },
+    {
+      "concern": "aat_scope",
+      "canonical": "no false AAT pass",
+      "sunf_v4": "A20 static/gate vs AAT-07/08 NOT_RUN",
+      "e12_v2": "references A20",
+      "status": "LIMITED_STATIC_ONLY",
+      "test": "aat_static_scope"
+    },
+    {
+      "concern": "open_holds",
+      "canonical": "HOLD/FAIL-CLOSED",
+      "sunf_v4": "A0/A21/A22 + sections",
+      "e12_v2": "R-E12-25",
+      "status": "OPEN_HOLD_REGISTER",
+      "test": "open_hold_register_present"
+    }
+  ]
+}

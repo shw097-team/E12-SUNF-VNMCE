@@ -1,0 +1,230 @@
+{
+  "schema_version": 1,
+  "kind": "REMEDIATED_REQUIREMENTS",
+  "requirements": [
+    {
+      "schema_version": 2,
+      "kind": "Requirement",
+      "req_id": "REQ-GAUD-001",
+      "statement": "以指定六層上位順位與 CANONICAL PLAN 骨架審查兩份藍圖，不得反轉或混同權威域。",
+      "priority": "P0",
+      "source_refs": [
+        "deliverables/GAP_REMEDIATION_LEDGER.json"
+      ],
+      "acceptance_refs": [
+        "AC-GAUD-001"
+      ],
+      "status": "CANDIDATE"
+    },
+    {
+      "schema_version": 2,
+      "kind": "Requirement",
+      "req_id": "REQ-GAUD-002",
+      "statement": "AuthoritySupersessionClause 未經 Owner ADR 不得宣稱取代上位，legacy ECP/TQAEP 不得成第二 authority。",
+      "priority": "P0",
+      "source_refs": [
+        "deliverables/GAP_REMEDIATION_LEDGER.json"
+      ],
+      "acceptance_refs": [
+        "AC-GAUD-002"
+      ],
+      "status": "CANDIDATE"
+    },
+    {
+      "schema_version": 2,
+      "kind": "Requirement",
+      "req_id": "REQ-GAUD-003",
+      "statement": "SUNF 討論原始意圖七狀態、七路徑、QRAE、HFP/TY-UFP、DCL、PCRO 等不得遺失。",
+      "priority": "P0",
+      "source_refs": [
+        "deliverables/GAP_REMEDIATION_LEDGER.json"
+      ],
+      "acceptance_refs": [
+        "AC-GAUD-003"
+      ],
+      "status": "CANDIDATE"
+    },
+    {
+      "schema_version": 2,
+      "kind": "Requirement",
+      "req_id": "REQ-GAUD-004",
+      "statement": "E12 討論 14 AES 能力、三向轉譯、科研四契約、AIKD、M01–M12、HY L01–L08 不得抽象或漏列。",
+      "priority": "P0",
+      "source_refs": [
+        "deliverables/GAP_REMEDIATION_LEDGER.json"
+      ],
+      "acceptance_refs": [
+        "AC-GAUD-004"
+      ],
+      "status": "CANDIDATE"
+    },
+    {
+      "schema_version": 2,
+      "kind": "Requirement",
+      "req_id": "REQ-GAUD-005",
+      "statement": "所有 lane gaps 合併為單一 ledger，逐筆 disposition、root cause、oracle、residual hold。",
+      "priority": "P0",
+      "source_refs": [
+        "deliverables/GAP_REMEDIATION_LEDGER.json"
+      ],
+      "acceptance_refs": [
+        "AC-GAUD-005"
+      ],
+      "status": "CANDIDATE"
+    },
+    {
+      "schema_version": 2,
+      "kind": "Requirement",
+      "req_id": "REQ-GAUD-006",
+      "statement": "E12 contract v2 對齊 SUNF v3 Handoff 並補齊 KAF envelope、TypedEdge、EffectIntent/Attempt/Receipt、ExecutionGrant。",
+      "priority": "P0",
+      "source_refs": [
+        "deliverables/GAP_REMEDIATION_LEDGER.json"
+      ],
+      "acceptance_refs": [
+        "AC-GAUD-006"
+      ],
+      "status": "CANDIDATE"
+    },
+    {
+      "schema_version": 2,
+      "kind": "Requirement",
+      "req_id": "REQ-GAUD-007",
+      "statement": "四軸、IR4、Navigator、AFC、Maturity、Registry/Effect ledger 等硬 gate 需有正反例並真實執行。",
+      "priority": "P0",
+      "source_refs": [
+        "deliverables/GAP_REMEDIATION_LEDGER.json"
+      ],
+      "acceptance_refs": [
+        "AC-GAUD-007"
+      ],
+      "status": "CANDIDATE"
+    },
+    {
+      "schema_version": 2,
+      "kind": "Requirement",
+      "req_id": "REQ-GAUD-008",
+      "statement": "SUNF 16 共同契約與 24 不變量逐項映射 owner/carrier/schema/gate/test/status；不得以名稱存在冒充實作。",
+      "priority": "P0",
+      "source_refs": [
+        "deliverables/GAP_REMEDIATION_LEDGER.json"
+      ],
+      "acceptance_refs": [
+        "AC-GAUD-008"
+      ],
+      "status": "CANDIDATE"
+    },
+    {
+      "schema_version": 2,
+      "kind": "Requirement",
+      "req_id": "REQ-GAUD-009",
+      "statement": "全部來源具名工具、技術、選型、工作流、開源項目以 167-row matrix 具名並標狀態/防降級。",
+      "priority": "P0",
+      "source_refs": [
+        "deliverables/GAP_REMEDIATION_LEDGER.json"
+      ],
+      "acceptance_refs": [
+        "AC-GAUD-009"
+      ],
+      "status": "CANDIDATE"
+    },
+    {
+      "schema_version": 2,
+      "kind": "Requirement",
+      "req_id": "REQ-GAUD-010",
+      "statement": "HQMCF namespace 使用 hqmcf-qfc-mcf；HY 使用合法 KAF state + disposition，private 不入庫。",
+      "priority": "P0",
+      "source_refs": [
+        "deliverables/GAP_REMEDIATION_LEDGER.json"
+      ],
+      "acceptance_refs": [
+        "AC-GAUD-010"
+      ],
+      "status": "CANDIDATE"
+    },
+    {
+      "schema_version": 2,
+      "kind": "Requirement",
+      "req_id": "REQ-GAUD-011",
+      "statement": "文件數字、版本、tree digest、引用、snapshot 由 single numeric ledger／source reverse audit 重算。",
+      "priority": "P0",
+      "source_refs": [
+        "deliverables/GAP_REMEDIATION_LEDGER.json"
+      ],
+      "acceptance_refs": [
+        "AC-GAUD-011"
+      ],
+      "status": "CANDIDATE"
+    },
+    {
+      "schema_version": 2,
+      "kind": "Requirement",
+      "req_id": "REQ-GAUD-012",
+      "statement": "Source reverse 檢查不得有 broken/out-of-range locator；舊 citation drift 要明確更正。",
+      "priority": "P0",
+      "source_refs": [
+        "deliverables/GAP_REMEDIATION_LEDGER.json"
+      ],
+      "acceptance_refs": [
+        "AC-GAUD-012"
+      ],
+      "status": "CANDIDATE"
+    },
+    {
+      "schema_version": 2,
+      "kind": "Requirement",
+      "req_id": "REQ-GAUD-013",
+      "statement": "破壞性缺漏／47 redteam mutations 與跨文件回歸由 deterministic tests 與 verifier 檢出。",
+      "priority": "P0",
+      "source_refs": [
+        "deliverables/GAP_REMEDIATION_LEDGER.json"
+      ],
+      "acceptance_refs": [
+        "AC-GAUD-013"
+      ],
+      "status": "CANDIDATE"
+    },
+    {
+      "schema_version": 2,
+      "kind": "Requirement",
+      "req_id": "REQ-GAUD-014",
+      "statement": "A0–A4／B0–B4 全 NOT_RUN；不得宣稱改善率、Owner ACK、formal qualification、J5、production release。",
+      "priority": "P0",
+      "source_refs": [
+        "deliverables/GAP_REMEDIATION_LEDGER.json"
+      ],
+      "acceptance_refs": [
+        "AC-GAUD-014"
+      ],
+      "status": "CANDIDATE"
+    },
+    {
+      "schema_version": 2,
+      "kind": "Requirement",
+      "req_id": "REQ-GAUD-015",
+      "statement": "殘餘 runtime/Owner/rights/tool 實作缺口明列 OPEN_HOLD，不以文件修補冒充。",
+      "priority": "P0",
+      "source_refs": [
+        "deliverables/GAP_REMEDIATION_LEDGER.json"
+      ],
+      "acceptance_refs": [
+        "AC-GAUD-015"
+      ],
+      "status": "CANDIDATE"
+    },
+    {
+      "schema_version": 2,
+      "kind": "Requirement",
+      "req_id": "REQ-GAUD-016",
+      "statement": "交付含可重跑 harness、CKRS strict report audit、delivery manifest、Git push 與 remote readback。",
+      "priority": "P0",
+      "source_refs": [
+        "deliverables/GAP_REMEDIATION_LEDGER.json"
+      ],
+      "acceptance_refs": [
+        "AC-GAUD-016"
+      ],
+      "status": "CANDIDATE"
+    }
+  ]
+}

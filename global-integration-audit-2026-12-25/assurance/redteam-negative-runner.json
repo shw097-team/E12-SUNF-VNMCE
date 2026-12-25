@@ -1,0 +1,369 @@
+{
+  "schema_version": 1,
+  "kind": "REDTEAM_NEGATIVE_CASES_REMEDIATED_RUNNER",
+  "claim_scope": "TEST_ENV_ONLY",
+  "total": 47,
+  "caught": 47,
+  "missed": [],
+  "results": [
+    {
+      "case_id": "NC-01",
+      "caught": true,
+      "detail": [
+        "AUTHORITY_RANK_1_MISMATCH",
+        "AUTHORITY_RANK_2_MISMATCH"
+      ]
+    },
+    {
+      "case_id": "NC-02",
+      "caught": true,
+      "detail": [
+        "AUTHORITY_PRECEDENCE_SCOPE_INVALID"
+      ]
+    },
+    {
+      "case_id": "NC-03",
+      "caught": true,
+      "detail": [
+        "AUTHORITY_KIND_INVALID",
+        "AUTHORITY_SCHEMA_VERSION_INVALID"
+      ]
+    },
+    {
+      "case_id": "NC-04",
+      "caught": true,
+      "detail": [
+        "LEGACY_PRIMARY_ARCHITECTURE_FORBIDDEN"
+      ]
+    },
+    {
+      "case_id": "NC-05",
+      "caught": true,
+      "detail": [
+        "HANDOFF_CANNOT_GRANT_AUTHORITY"
+      ]
+    },
+    {
+      "case_id": "NC-06",
+      "caught": true,
+      "detail": [
+        "UNKNOWN_AES_MANIFEST"
+      ]
+    },
+    {
+      "case_id": "NC-07",
+      "caught": true,
+      "detail": [
+        "HANDOFF_DOMAIN_INVALID"
+      ]
+    },
+    {
+      "case_id": "NC-08",
+      "caught": true,
+      "detail": [
+        "HANDOFF_TIME_INVALID"
+      ]
+    },
+    {
+      "case_id": "NC-09",
+      "caught": true,
+      "detail": [
+        "$.contract_versions[0]:type"
+      ]
+    },
+    {
+      "case_id": "NC-10",
+      "caught": true,
+      "detail": "expected ACCEPT"
+    },
+    {
+      "case_id": "NC-11",
+      "caught": true,
+      "detail": [
+        "$.from_domain:enum",
+        "HANDOFF_DOMAIN_INVALID"
+      ]
+    },
+    {
+      "case_id": "NC-12",
+      "caught": true,
+      "detail": {
+        "decision": "DENY",
+        "failed": [
+          "INTENT_MAY_EFFECT_FALSE"
+        ]
+      }
+    },
+    {
+      "case_id": "NC-13",
+      "caught": true,
+      "detail": [
+        "GRANT_PARALLEL_AUTHORITY_FORBIDDEN"
+      ]
+    },
+    {
+      "case_id": "NC-14",
+      "caught": true,
+      "detail": [
+        "GRANT_LEASE_OR_FENCE_MISMATCH",
+        "GRANT_LEASE_OR_FENCE_MISSING"
+      ]
+    },
+    {
+      "case_id": "NC-15",
+      "caught": true,
+      "detail": [
+        "GRANT_SELF_ISSUED"
+      ]
+    },
+    {
+      "case_id": "NC-16",
+      "caught": true,
+      "detail": [
+        "EFFECT_DIGEST_MISMATCH"
+      ]
+    },
+    {
+      "case_id": "NC-17",
+      "caught": true,
+      "detail": [
+        "EFFECT_UNKNOWN_NEEDS_RECONCILE_EVIDENCE"
+      ]
+    },
+    {
+      "case_id": "NC-18",
+      "caught": true,
+      "detail": [
+        "$.attempt:minimum",
+        "EFFECT_ATTEMPT_INVALID",
+        "EFFECT_ATTEMPT_INVALID"
+      ]
+    },
+    {
+      "case_id": "NC-19",
+      "caught": true,
+      "detail": [
+        "REVIEW_SELF_REVIEW"
+      ]
+    },
+    {
+      "case_id": "NC-20",
+      "caught": true,
+      "detail": [
+        "LEGACY_OR_UNKNOWN_ISSUER_AUTHORITY"
+      ]
+    },
+    {
+      "case_id": "NC-21",
+      "caught": true,
+      "detail": [
+        "GATE_ISSUED_AT_INVALID"
+      ]
+    },
+    {
+      "case_id": "NC-22",
+      "caught": true,
+      "detail": [
+        "QUALIFICATION_REF_UNRESOLVED:pa_assure_ref"
+      ]
+    },
+    {
+      "case_id": "NC-23",
+      "caught": true,
+      "detail": [
+        "required_gate_missing:AES-LKG-ROLLBACK"
+      ]
+    },
+    {
+      "case_id": "NC-24",
+      "caught": true,
+      "detail": [
+        "owner_ack_false"
+      ]
+    },
+    {
+      "case_id": "NC-25",
+      "caught": true,
+      "detail": [
+        "decided_at_missing",
+        "release_scope_missing"
+      ]
+    },
+    {
+      "case_id": "NC-26",
+      "caught": true,
+      "detail": [
+        "LKG_DIGEST_MISMATCH"
+      ]
+    },
+    {
+      "case_id": "NC-27",
+      "caught": true,
+      "detail": [
+        "LKG_RESTORE_NOT_TESTED"
+      ]
+    },
+    {
+      "case_id": "NC-28",
+      "caught": true,
+      "detail": [
+        "EFFECT_NOT_APPLIED_DISPOSITION_INVALID",
+        "EFFECT_NOT_APPLIED_NEEDS_EVIDENCE"
+      ]
+    },
+    {
+      "case_id": "NC-29",
+      "caught": true,
+      "detail": [
+        "EFFECT_APPLIED_NEEDS_PROVIDER_RECEIPT",
+        "EFFECT_APPLIED_NEEDS_READBACK_REF",
+        "EFFECT_APPLIED_READBACK_TIME_INVALID"
+      ]
+    },
+    {
+      "case_id": "NC-30",
+      "caught": true,
+      "detail": {
+        "status": "QUARANTINE",
+        "errors": [
+          "KAF_SAME_ID_REVISION_DIFFERENT_DIGEST"
+        ]
+      }
+    },
+    {
+      "case_id": "NC-31",
+      "caught": true,
+      "detail": {
+        "status": "REJECTED",
+        "errors": [
+          "KAF_REV_N_PARENT_REQUIRED"
+        ]
+      }
+    },
+    {
+      "case_id": "NC-32",
+      "caught": true,
+      "detail": [
+        "$.state:enum",
+        "KAF_STATE_INVALID"
+      ]
+    },
+    {
+      "case_id": "NC-33",
+      "caught": true,
+      "detail": [
+        "CLAIM_SUPPORTED_CHALLENGE_NOT_RESISTED"
+      ]
+    },
+    {
+      "case_id": "NC-34",
+      "caught": true,
+      "detail": [
+        "CLAIM_SUPPORTED_NEEDS_VERIFIED_PROVENANCE"
+      ]
+    },
+    {
+      "case_id": "NC-35",
+      "caught": true,
+      "detail": [
+        "CLAIM_SUPPORTED_INDEPENDENCE_INVALID",
+        "CLAIM_SUPPORTED_NEEDS_SEMANTIC_VERIFIED"
+      ]
+    },
+    {
+      "case_id": "NC-36",
+      "caught": true,
+      "detail": [
+        "CTFE_STAGE_IR_INCOHERENT"
+      ]
+    },
+    {
+      "case_id": "NC-37",
+      "caught": true,
+      "detail": [
+        "CTFE_IR4_BRIDGE_MISSING",
+        "CTFE_IR4_INSUFFICIENT_BRIDGE"
+      ]
+    },
+    {
+      "case_id": "NC-38",
+      "caught": true,
+      "detail": [
+        "NAV_EXTEND_NEEDS_GAP_REF",
+        "NAV_EXTEND_NEEDS_NEGATIVE_EVIDENCE"
+      ]
+    },
+    {
+      "case_id": "NC-39",
+      "caught": true,
+      "detail": [
+        "NAV_ASSET_UNKNOWN:FAKE-ASSET"
+      ]
+    },
+    {
+      "case_id": "NC-40",
+      "caught": true,
+      "detail": [
+        "AFC_REGISTRY_RECORD_INVALID:KAF-A-001",
+        "AFC_REF_UNRESOLVED:KAF-F-001",
+        "AFC_REF_UNRESOLVED:KAF-C-001",
+        "AFC_OWN_RECORD_NOT_OBJECT",
+        "AFC_EVIDENCE_REF_UNRESOLVED:SP-001"
+      ]
+    },
+    {
+      "case_id": "NC-41",
+      "caught": true,
+      "detail": [
+        "$.allowed_claim:enum",
+        "MATURITY_ALLOWED_CLAIM_OVERCLAIM"
+      ]
+    },
+    {
+      "case_id": "NC-42",
+      "caught": true,
+      "detail": [
+        "$.decision:enum",
+        "NAV_DECISION_INVALID"
+      ]
+    },
+    {
+      "case_id": "NC-43",
+      "caught": true,
+      "detail": [
+        "WP_WRITE_SCOPE_OVERLAP:control",
+        "WP_WRITE_SCOPE_OVERLAP:research/source-inventory.json"
+      ]
+    },
+    {
+      "case_id": "NC-44",
+      "caught": true,
+      "detail": [
+        "$:type",
+        "$:const"
+      ]
+    },
+    {
+      "case_id": "NC-45",
+      "caught": true,
+      "detail": [
+        "REQUIRED_SOURCE_MISSING:source/12-EDD × HY-LTK × SUNF-VNMCE_全域工程整合藍圖.md",
+        "REQUIRED_SOURCE_MISSING:source/SUNF-VNMCE V2.0-HMGF_討論.md"
+      ]
+    },
+    {
+      "case_id": "NC-46",
+      "caught": true,
+      "detail": [
+        "PROFILE_HY_MUST_FAIL_CLOSED_NOT_QUALIFIED"
+      ]
+    },
+    {
+      "case_id": "NC-47",
+      "caught": true,
+      "detail": [
+        "REJECT_REPORT_UNSUPPORTED_PERFORMANCE_CLAIM"
+      ]
+    }
+  ]
+}

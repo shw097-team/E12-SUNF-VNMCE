@@ -1,0 +1,82 @@
+{
+  "verdict": "REJECT",
+  "blocking_findings": [
+    {
+      "id": "B2-R1",
+      "title": "G-RT-20 仍標 CLOSED，但 oracle 的 asset identity 與 KAF record 對應/可重算未由 gate 強制，tamper 可通過",
+      "files": [
+        "deliverables/GAP_REMEDIATION_LEDGER.json:1955 (G-RT-20)",
+        "deliverables/GAP_REMEDIATION_LEDGER.json:1965 (regression_oracle)",
+        "deliverables/GAP_REMEDIATION_LEDGER.json:1971 (disposition=CLOSED_IN_REMEDIATED_DOCUMENT_SCHEMA_OR_HARNESS_SCOPE)",
+        "harness/global_audit_gate.py:285-316",
+        "harness/test_global_audit_gate.py:520-526",
+        "deliverables/remediation/E12_v2_REMEDIATION_ANNEX.md:65"
+      ],
+      "evidence": "Current G-RT-20 regression_oracle still reads: 'dummy refs 回 AFC_REF_UNRESOLVED；合法 Algorithm-only、multi-function、multi-code 候選皆通過；asset identity 與 KAF record 對應可重算。' validate_afc_candidate (global_audit_gate.py:285-316) only checks asset_key is non-empty (:301-302) and that refs are keys in asset_registry (:307-311); it ignores registry values, never checks/recomputes asset_key against profile/record_id/revision/content_digest, and never matches an AFC identity to a KAF record. The supposedly asset_key test test_afc_asset_key_and_ref_resolution (test_global_audit_gate.py:520-526) passes a registry of booleans {x: True} (not KAF records) and only asserts registry-required plus dummy algorithm_ref unresolved. Independent read-only probes: validate_example(schema, afc example) with asset_key='garbage' -> ok=True errors=[]; asset_key with stable_id=KAF-X-999/revision=9/digest=0*64 -> ok=True errors=[]; record_id='KAF-Z-999' -> ok=True errors=[]; content_digest='b'*64 while asset_key digest is a*64 -> ok=True errors=[]. Annex E12_v2_REMEDIATION_ANNEX.md:65 itself states 'ref 存在性/typed edge 完整 runtime lookup 仍 HOLD', contradicting the ledger marking the oracle CLOSED. This is exactly the G-RT-20 oracle clause cited in v1 B2; B2 is therefore only partially closed."
+    },
+    {
+      "id": "B2-R2",
+      "title": "G-RT-18 仍標 CLOSED 但 oracle 的六決策正反例逐一通過無實際測試；其他 CLOSED oracle 仍引用 v1 過時計數（34/34、13 examples）",
+      "files": [
+        "deliverables/GAP_REMEDIATION_LEDGER.json:1913,1923,1929 (G-RT-18)",
+        "harness/test_global_audit_gate.py:342-370",
+        "harness/test_global_audit_gate.py:528-538",
+        "harness/redteam_negative_runner.py:201-205",
+        "harness/global_audit_gate.py:208-249",
+        "deliverables/GAP_REMEDIATION_LEDGER.json:1764,1774,1780 (G-RT-11)",
+        "deliverables/GAP_REMEDIATION_LEDGER.json:1828,1838,1844 (G-RT-14)",
+        "deliverables/GAP_REMEDIATION_LEDGER.json:2103,2113,2119 (G-RT-27)",
+        "deliverables/remediation/requirements_remediated.json",
+        "deliverables/remediation/acceptance-register.json",
+        "deliverables/contracts/examples-v2/"
+      ],
+      "evidence": "G-RT-18 oracle (GAP_REMEDIATION_LEDGER.json:1923) claims '六決策正反例逐一通過' with disposition CLOSED (:1929). validate_navigator implements rules for all six decisions (global_audit_gate.py:208-249), but executed tests only cover part: test_global_audit_gate.py:342-370 exercises ADAPT positive (example decision), EXTEND missing gap/negative, COMPOSE missing constraint; :528-538 exercises ADAPT positive, registry required, unknown asset, not-qualified asset, EXTEND empty gap; redteam_negative_runner.py:201-205 has NC-38 EXTEND, NC-39 REUSE fake asset. Across all 22 unittest tests and 47 runner cases there is no REJECT missing reject_reason case, no RESEARCH with selected_assets or missing evidence case, no ADAPT missing adapter_version/scope negative, no REUSE qualified positive, and no scope-mismatch/current!=True negative. So 'six decisions positive and negative one by one passed' is not an executed fact. Corroborating stale-oracle evidence in other CLOSED gaps: G-RT-11 oracle (:1774) requires '34/34 acceptance_ref 相等' while current remediated chain has 16 requirements/16 acceptance (requirements_remediated.json, acceptance-register.json; verifier global_audit_verify.py:229-240 hard-requires 16/16); G-RT-14 (:1838) and G-RT-27 (:2113) say '13 examples' while examples-v2 has 18 examples (verifier :185-199 hard-requires 18). Same pattern as B1: CLOSED gap oracles assert tests/counts that are not actually executed or current."
+    }
+  ],
+  "non_blocking_notes": [
+    "B1 CLOSED: sunf-16-contract-traceability.json:8-23 and sunf-24-invariant-traceability.json:8-31 reference 18 distinct test names; regex parse of harness/test_global_audit_gate.py finds 22 actual test methods and 18/18 referenced names exist (0 unknown). global_audit_verify.py:205-210 parses actual test_* names, passes them to validate_traceability and requires len==22; global_audit_gate.py:1138-1179 fails closed with TRACE_TEST_REGISTRY_REQUIRED for empty registry and TRACE16/24_TEST_UNRESOLVED for unknown names (independently probed).",
+    "B2 partially closed: 47/47 redteam mutations executed with 0 missed; G-RT-02 NC-32/33/34 make validate_example return non-empty errors; G-RT-08 LKG registry/ref/digest/restore/revoke release-block checks are implemented and tested. Residual blockers B2-R1/B2-R2 remain as listed above.",
+    "B3 CLOSED: independent extended-length prefix walk gives source 65 files/36,542,820 bytes/64 unique SHA, global upgrade 82/723,040, HY workspace 5,796/770,325,182, database SWNF GENIE 2,953/407,955,505, SUNF workspace 0/0; naive rglob for SWNF GENIE gives 2,409/385,552,435 (544 files/22,403,070 bytes long-path undercount). All fields in research/numeric-ledger.json and research/session-inventory.json match; all 5 document hash/bytes/lines entries match; both blueprints show the extended-prefix counts (SUNF v4:103,108,110,116; E12 v2:153,157,159); verifier numeric_ledger_recompute now recomputes DB/HY/SUNF plus session inventory (global_audit_verify.py:300-338).",
+    "Verifier rerun: 19 checks total, 17 passed, exactly 2 failed (fresh_review_v2_accept_preserves_v1_reject because v2 did not exist yet at rerun time / now verdict REJECT; ckrs_jit_and_strict_report_manifest because jit_status=IN_PROGRESS, triggered=false, gap_rounds=1, node_bad=[O6,O7,O8], report_audit_ok=true, manifest_ok=true). All other 17 checks ok: toolchain_receipts_and_live_binding, aes_goal_plan_activation, source_inventory_recompute_and_required_set, lanes_and_negative_cases_present, gap_remediation_ledger_complete, contract_v2_schema_examples_and_cross_refs, traceability_16_contracts_24_invariants_12_events, tool_matrix_167_named_and_anti_downgrade, requirements_goals_wp_acceptance_chain, strict_six_member_bundle, remediated_blueprints_integrity, authority_clause_adr_flywheel_profile_ledgers, numeric_ledger_recompute, source_reverse_explicit_locators_valid, evaluation_not_run_and_claim_ceiling, unit_tests_global_audit_gate_pass, redteam_47_mutations_executed_and_caught.",
+    "Read-only execution note: redteam_negative_runner.run_all() writes assurance/redteam-negative-runner.json (redteam_negative_runner.py:247), so unittest/runner/verifier runs were wrapped with an in-memory/temp sitecustomize Path.write_text/write_bytes redirect for workspace paths; snapshot of all 175 audit-directory files (bytes, mtime_ns, sha256) was identical before/after each run (workspace_changed_files=[]). Redirected runner receipt was byte-identical to existing assurance/redteam-negative-runner.json (sha256 E6994A26C7A2EDCF44D419B18EF4FEC54B810ECFB61F5F6607011999FAD92C79). v1 FRESH_REVIEW.md/fresh_review.json hashes unchanged (71933DFF...057FBDE / D5C24B49...FEE9842FA).",
+    "Key boundaries preserved: AUTHORITY_SUPERSESSION_CLAUSE.json is CANDIDATE_OWNER_HOLD / CANDIDATE_PROJECTION_ONLY / effective_from=HOLD / parallel_authority_allowed=false / single_writer_required=true / fail_closed_code=AUTHORITY_UNRATIFIED_HOLD / ratifier=OWNER_ADR, no claimed supersession; evaluation-arms-remediated.json has 10 arms (A0-A4, B0-B4) all NOT_RUN; SUNF v4:877-878,882,989,1261 keeps AAT-07/08 NOT_RUN; OPEN_HOLD_REGISTER has 12 holds OH-01..OH-12 with top status HOLD; profile register HY-LTK and hqmcf-qfc-mcf both FAIL-CLOSED/qualified=false; schema v2 has 18 defs and examples-v2 has 18 files; 6-file bundle members/content_digest/bundle_digest/blueprint refs verified independently.",
+    "Traceability semantic mapping could be strengthened: e.g. INV-18 self-issued/self-review points to authority-supersession/stack tests while GRANT_SELF_ISSUED is directly tested by test_execution_grant_and_effect_admission_hard_and; INV-02 evidence axes points to KAF/Handoff tests rather than test_evidence_axes_hard_gate. Not a name-existence blocker.",
+    "Minor doc hygiene: SUNF v4:1048 references research/source-manifest.json which does not exist (only research/source-inventory.json exists); research/session-inventory.json note says '5,? for HY' (actual naive HY rglob in this environment is 5,796 files/770,325,182 bytes).",
+    "Strict gate hardening opportunities (not triggered): validate_authority_supersession accepts status ACTIVE without Owner ADR proof; validate_authority_stack compares fixed document constants but not file existence/content; validate_qualification does not inspect blocking_findings; validate_execution_grant has no issuer allowlist. Verifier hard-codes test count == 22/>=22, so future test additions require updating verifier.",
+    "CKRS JIT O6/O7/O8 remain pending (IN_PROGRESS) as expected after review; manifest_ok is already true."
+  ],
+  "commands": [
+    {
+      "cmd": "python -B -m unittest discover -s harness -p 'test_global_audit_gate.py' -v (with temp write-guard redirecting assurance/redteam-negative-runner.json; workspace snapshot unchanged)",
+      "cwd": "global-integration-audit-2026-12-25",
+      "exit_code": 0,
+      "result": "Ran 22 tests in 0.029s; OK"
+    },
+    {
+      "cmd": "python -B harness/redteam_negative_runner.py (with temp write-guard redirecting assurance/redteam-negative-runner.json; workspace snapshot unchanged)",
+      "cwd": "global-integration-audit-2026-12-25",
+      "exit_code": 0,
+      "result": "{\"total\": 47, \"caught\": 47, \"missed\": []}; redirected receipt byte-identical to existing assurance/redteam-negative-runner.json"
+    },
+    {
+      "cmd": "python -B harness/global_audit_verify.py (with temp write-guard redirecting assurance/global-audit-verify.json, deliverables/remediation/SOURCE_REVERSE_AUDIT.json, assurance/redteam-negative-runner.json; workspace snapshot unchanged)",
+      "cwd": "global-integration-audit-2026-12-25",
+      "exit_code": 1,
+      "result": "{\"ok\": false, \"passed\": 17, \"total\": 19, \"failed\": [\"fresh_review_v2_accept_preserves_v1_reject\", \"ckrs_jit_and_strict_report_manifest\"], \"receipt\": \"assurance/global-audit-verify.json\"}; other 17 checks ok"
+    },
+    {
+      "cmd": "python -B - (independent read-only probes: extended-length prefix counts, numeric-ledger/session-inventory compare, traceability name set/validate_traceability mutations, NC-32/33/34 validate_example, Navigator six-decision checks, AFC tamper/asset_key checks, ledger oracle scan, boundary tokens, bundle digest)",
+      "cwd": "global-integration-audit-2026-12-25",
+      "exit_code": 0,
+      "result": "source=65/36542820/64; global=82/723040; HY ext=5796/770325182; DB ext=2953/407955505; DB naive=2409/385552435; SUNF ws=0/0; all ledger/session/document entries match; 22 actual tests/18 referenced names 18/18 exist; validate_traceability fails closed on unknown/missing registry; NC-32/33/34 errors non-empty; AFC asset_key/record_id/content_digest tamper still ok=True; G-RT-20/G-RT-18 CLOSED oracles not fully evidenced"
+    },
+    {
+      "cmd": "python -B harness/global_audit_verify.py (post-write rerun with same read-only guard after v2 REJECT files existed)",
+      "cwd": "global-integration-audit-2026-12-25",
+      "exit_code": 1,
+      "result": "{\"ok\": false, \"passed\": 17, \"total\": 19, \"failed\": [\"fresh_review_v2_accept_preserves_v1_reject\", \"ckrs_jit_and_strict_report_manifest\"]}; fresh_review detail {\"v2_present\": true, \"v1_reject_preserved\": true, \"v2_accept\": false}; workspace_changed_files=[]"
+    }
+  ],
+  "reviewed_at": "2026-12-25T12:39:51Z",
+  "claim_scope": "TEST_ENV_ONLY / CANDIDATE / HOLD / FAIL-CLOSED; fresh-context independent document/contract/local-harness review only; no Owner ACK, formal qualification, host attestation, or production release claimed; no source-mine/database/HY-LTK_Workspace program execution, no credential reads, no network"
+}

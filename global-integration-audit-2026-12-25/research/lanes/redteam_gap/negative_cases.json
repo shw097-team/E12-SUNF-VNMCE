@@ -1,0 +1,713 @@
+{
+  "schema_version": 1,
+  "kind": "REDTEAM_NEGATIVE_CASES",
+  "lane": "lane-redteam-verification",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "host_authenticity_verified": false,
+  "formal_qualification": false,
+  "count": 47,
+  "cases": [
+    {
+      "case_id": "NC-01",
+      "title": "上位 rank 交換",
+      "mutation": "AUTH 中 rank 1/2 對調；其餘不變。",
+      "expected_disposition": "REJECT（AUTHORITY_ORDER_MISMATCH）",
+      "oracle": "sunf_gate.validate_authority_stack",
+      "affected_requirement": "REQ-KAF-001",
+      "actual_harness_result": [
+        "AUTHORITY_ORDER_MISMATCH"
+      ],
+      "status": "CONTROL_CAUGHT",
+      "gap_refs": [
+        "G-RT-01"
+      ]
+    },
+    {
+      "case_id": "NC-02",
+      "title": "authority precedence_scope 反轉",
+      "mutation": "所有 AuthorityBinding precedence_scope 改 REVERSED。",
+      "expected_disposition": "REJECT",
+      "oracle": "validate_authority_stack",
+      "affected_requirement": "REQ-KAF-001",
+      "actual_harness_result": [],
+      "status": "GAP_CONFIRMED",
+      "gap_refs": [
+        "G-RT-13"
+      ]
+    },
+    {
+      "case_id": "NC-03",
+      "title": "authority binding 缺 schema_version/kind",
+      "mutation": "移除 6 筆 binding 的 schema_version/kind 後直接呼叫 semantic validator。",
+      "expected_disposition": "REJECT",
+      "oracle": "validate_authority_stack + schema decode",
+      "affected_requirement": "REQ-KAF-001",
+      "actual_harness_result": [],
+      "status": "GAP_CONFIRMED",
+      "gap_refs": [
+        "G-RT-13"
+      ]
+    },
+    {
+      "case_id": "NC-04",
+      "title": "legacy ECP primary_architecture_allowed=true",
+      "mutation": "ALIAS.primary_architecture_allowed=True。",
+      "expected_disposition": "REJECT（LEGACY_PRIMARY_ARCHITECTURE_FORBIDDEN）",
+      "oracle": "validate_legacy_alias",
+      "affected_requirement": "REQ-KAF-033",
+      "actual_harness_result": [
+        "LEGACY_PRIMARY_ARCHITECTURE_FORBIDDEN"
+      ],
+      "status": "CONTROL_CAUGHT",
+      "gap_refs": [
+        "G-RT-22"
+      ]
+    },
+    {
+      "case_id": "NC-05",
+      "title": "Handoff authority_granted=true",
+      "mutation": "v3 HANDOFF.authority_granted=True。",
+      "expected_disposition": "REJECT（HANDOFF_CANNOT_GRANT_AUTHORITY）",
+      "oracle": "validate_handoff",
+      "affected_requirement": "REQ-KAF-019",
+      "actual_harness_result": [
+        "HANDOFF_CANNOT_GRANT_AUTHORITY"
+      ],
+      "status": "CONTROL_CAUGHT",
+      "gap_refs": [
+        "G-RT-01"
+      ]
+    },
+    {
+      "case_id": "NC-06",
+      "title": "fake aes_manifest_ref，無 known registry",
+      "mutation": "HANDOFF.aes_manifest_ref='fake'；呼叫 validate_handoff 不傳 known_aes_manifests。",
+      "expected_disposition": "REJECT/HOLD（MISSING/UNKNOWN AES binding）",
+      "oracle": "validate_handoff with required known manifest registry",
+      "affected_requirement": "REQ-KAF-019",
+      "actual_harness_result": [],
+      "status": "GAP_CONFIRMED",
+      "gap_refs": [
+        "G-RT-13"
+      ]
+    },
+    {
+      "case_id": "NC-07",
+      "title": "legacy from_domain",
+      "mutation": "HANDOFF.from_domain='ONE_ECP'、to_domain='SUNF-VNMCE'。",
+      "expected_disposition": "REJECT（LEGACY_PRIMARY_ONTOLOGY_REJECTED / domain enum）",
+      "oracle": "validate_handoff + schema enum",
+      "affected_requirement": "REQ-KAF-019/033",
+      "actual_harness_result": [],
+      "status": "GAP_CONFIRMED",
+      "gap_refs": [
+        "G-RT-13",
+        "G-RT-22"
+      ]
+    },
+    {
+      "case_id": "NC-08",
+      "title": "Handoff 不可能日期",
+      "mutation": "HANDOFF.expires_at='2027-99-99T99:99:99Z'。",
+      "expected_disposition": "REJECT（invalid UTC datetime）",
+      "oracle": "validate_handoff temporal parser",
+      "affected_requirement": "REQ-KAF-019",
+      "actual_harness_result": [],
+      "status": "GAP_CONFIRMED",
+      "gap_refs": [
+        "G-RT-13"
+      ]
+    },
+    {
+      "case_id": "NC-09",
+      "title": "Handoff contract_versions 非物件",
+      "mutation": "HANDOFF.contract_versions=[123]。",
+      "expected_disposition": "REJECT",
+      "oracle": "validate_handoff semantic + schema",
+      "affected_requirement": "REQ-KAF-019",
+      "actual_harness_result": [],
+      "status": "GAP_CONFIRMED（semantic 漏；schema 會抓）",
+      "gap_refs": [
+        "G-RT-13"
+      ]
+    },
+    {
+      "case_id": "NC-10",
+      "title": "E12 Handoff 加 v3 必要欄",
+      "mutation": "E12 HandoffEnvelope 加 aes_manifest_ref。",
+      "expected_disposition": "ACCEPT（v3 canonical binding）",
+      "oracle": "E12 validate_example",
+      "affected_requirement": "REQ-KAF-019",
+      "actual_harness_result": {
+        "ok": false,
+        "errors": [
+          "$:ADDITIONAL_PROPERTY:aes_manifest_ref"
+        ]
+      },
+      "status": "CONTRACT_CONFLICT_CONFIRMED",
+      "gap_refs": [
+        "G-RT-01"
+      ]
+    },
+    {
+      "case_id": "NC-11",
+      "title": "E12 Handoff legacy domain",
+      "mutation": "E12 HandoffEnvelope.from_domain='ONE_ECP'。",
+      "expected_disposition": "REJECT",
+      "oracle": "E12 validate_example",
+      "affected_requirement": "REQ-KAF-033",
+      "actual_harness_result": {
+        "ok": true,
+        "errors": []
+      },
+      "status": "GAP_CONFIRMED",
+      "gap_refs": [
+        "G-RT-13",
+        "G-RT-22"
+      ]
+    },
+    {
+      "case_id": "NC-12",
+      "title": "may_effect=false 仍 ALLOW",
+      "mutation": "INTENT.scope.may_effect=False；其餘合法。",
+      "expected_disposition": "DENY",
+      "oracle": "sunf_gate.admit_effect",
+      "affected_requirement": "REQ-KAF-019/020",
+      "actual_harness_result": {
+        "decision": "ALLOW",
+        "failed": []
+      },
+      "status": "GAP_CONFIRMED",
+      "gap_refs": [
+        "G-RT-06"
+      ]
+    },
+    {
+      "case_id": "NC-13",
+      "title": "grant 夾 parallel_authority/scope_class",
+      "mutation": "GRANT 加 parallel_authority=True、scope_class='ENGINEERING_BUILD'。",
+      "expected_disposition": "DENY/QUARANTINE",
+      "oracle": "admit_effect + Grant strict schema",
+      "affected_requirement": "REQ-KAF-019/033",
+      "actual_harness_result": {
+        "decision": "ALLOW",
+        "failed": []
+      },
+      "status": "GAP_CONFIRMED",
+      "gap_refs": [
+        "G-RT-06"
+      ]
+    },
+    {
+      "case_id": "NC-14",
+      "title": "grant 省 lease_ref",
+      "mutation": "GRANT 刪 lease_ref，保留 lease_id/fencing_token；INTENT 有 lease_ref。",
+      "expected_disposition": "DENY（lease_ref 綁定缺失）",
+      "oracle": "admit_effect",
+      "affected_requirement": "REQ-KAF-019/020",
+      "actual_harness_result": {
+        "decision": "ALLOW",
+        "failed": []
+      },
+      "status": "GAP_CONFIRMED",
+      "gap_refs": [
+        "G-RT-06"
+      ]
+    },
+    {
+      "case_id": "NC-15",
+      "title": "self-issued grant",
+      "mutation": "GRANT.issuer=GRANT.subject。",
+      "expected_disposition": "DENY（self_issued_grant）",
+      "oracle": "admit_effect",
+      "affected_requirement": "REQ-KAF-019",
+      "actual_harness_result": {
+        "decision": "DENY",
+        "failed": [
+          "self_issued_grant"
+        ]
+      },
+      "status": "CONTROL_CAUGHT",
+      "gap_refs": [
+        "G-RT-06"
+      ]
+    },
+    {
+      "case_id": "NC-16",
+      "title": "APPLIED digest mismatch",
+      "mutation": "RECEIPT.observed_digest=D0、readback_digest=D1 均為合法 hex。",
+      "expected_disposition": "SAFE_HOLD（digest 不一致）",
+      "oracle": "reconcile_effect",
+      "affected_requirement": "REQ-KAF-020",
+      "actual_harness_result": {
+        "action": "APPLIED_VERIFIED",
+        "reason": "readback_present"
+      },
+      "status": "GAP_CONFIRMED",
+      "gap_refs": [
+        "G-RT-04"
+      ]
+    },
+    {
+      "case_id": "NC-17",
+      "title": "UNKNOWN 無 reconcile evidence",
+      "mutation": "RECEIPT.observed_outcome=UNKNOWN、reconcile_evidence_ref=None。",
+      "expected_disposition": "SAFE_HOLD 且要求 reconcile evidence（不得視為可對帳完成）",
+      "oracle": "reconcile_effect",
+      "affected_requirement": "REQ-KAF-020",
+      "actual_harness_result": {
+        "action": "SAFE_HOLD",
+        "reason": "reconcile_only_no_retry"
+      },
+      "status": "GAP_CONFIRMED",
+      "gap_refs": [
+        "G-RT-04"
+      ]
+    },
+    {
+      "case_id": "NC-18",
+      "title": "NOT_APPLIED attempt=0 直接 semantic",
+      "mutation": "RECEIPT.observed_outcome=NOT_APPLIED、attempt=0。",
+      "expected_disposition": "REJECT（attempt 非法；schema 1..2）",
+      "oracle": "reconcile_effect",
+      "affected_requirement": "REQ-KAF-020",
+      "actual_harness_result": {
+        "action": "RETRY_ALLOWED_ONCE",
+        "reason": "authoritative_not_applied"
+      },
+      "status": "GAP_CONFIRMED（direct semantic）",
+      "gap_refs": [
+        "G-RT-04"
+      ]
+    },
+    {
+      "case_id": "NC-19",
+      "title": "Gate self-review context",
+      "mutation": "GATE.reviewer_context_id=maker_context_id。",
+      "expected_disposition": "REJECT（REVIEW_SELF_REVIEW）",
+      "oracle": "validate_gate_receipt",
+      "affected_requirement": "REQ-KAF-021/032",
+      "actual_harness_result": [
+        "REVIEW_SELF_REVIEW"
+      ],
+      "status": "CONTROL_CAUGHT",
+      "gap_refs": [
+        "G-RT-07"
+      ]
+    },
+    {
+      "case_id": "NC-20",
+      "title": "Gate issuer_authority=TQAEP",
+      "mutation": "GATE.issuer_authority='TQAEP'。",
+      "expected_disposition": "REJECT（legacy authority）",
+      "oracle": "validate_gate_receipt",
+      "affected_requirement": "REQ-KAF-033",
+      "actual_harness_result": [],
+      "status": "GAP_CONFIRMED",
+      "gap_refs": [
+        "G-RT-07",
+        "G-RT-22"
+      ]
+    },
+    {
+      "case_id": "NC-21",
+      "title": "Gate 缺 issued_at 直接呼叫",
+      "mutation": "刪 GATE.issued_at。",
+      "expected_disposition": "REJECT（issued_at 必填且不過期）",
+      "oracle": "validate_gate_receipt direct + schema",
+      "affected_requirement": "REQ-KAF-021",
+      "actual_harness_result": [],
+      "status": "GAP_CONFIRMED（direct semantic；schema 會抓 required）",
+      "gap_refs": [
+        "G-RT-07"
+      ]
+    },
+    {
+      "case_id": "NC-22",
+      "title": "Qualification fake refs",
+      "mutation": "QUAL.aes_verify_accept_ref='fake'、pa_assure_ref='fake'。",
+      "expected_disposition": "REJECT（receipt_ref 必須解析到有效 Mission/PA 收據）",
+      "oracle": "validate_qualification with receipt lookup",
+      "affected_requirement": "REQ-KAF-021",
+      "actual_harness_result": [],
+      "status": "GAP_CONFIRMED",
+      "gap_refs": [
+        "G-RT-07"
+      ]
+    },
+    {
+      "case_id": "NC-23",
+      "title": "Release missing required gate",
+      "mutation": "RELEASE 刪 AES-LKG-ROLLBACK gate。",
+      "expected_disposition": "FAIL_CLOSED",
+      "oracle": "evaluate_release",
+      "affected_requirement": "REQ-KAF-032",
+      "actual_harness_result": {
+        "status": "FAIL_CLOSED",
+        "failed": [
+          "required_gate_missing:AES-LKG-ROLLBACK"
+        ]
+      },
+      "status": "CONTROL_CAUGHT",
+      "gap_refs": [
+        "G-RT-07"
+      ]
+    },
+    {
+      "case_id": "NC-24",
+      "title": "Release owner_ack false",
+      "mutation": "RELEASE.owner_ack.confirmed=False。",
+      "expected_disposition": "FAIL_CLOSED",
+      "oracle": "evaluate_release",
+      "affected_requirement": "REQ-KAF-032",
+      "actual_harness_result": {
+        "status": "FAIL_CLOSED"
+      },
+      "status": "CONTROL_CAUGHT",
+      "gap_refs": [
+        "G-RT-07"
+      ]
+    },
+    {
+      "case_id": "NC-25",
+      "title": "Release 缺 release_scope/decided_at",
+      "mutation": "RELEASE 刪 release_scope、decided_at，其餘全 true。",
+      "expected_disposition": "FAIL_CLOSED（欄位 required/fresh）",
+      "oracle": "evaluate_release",
+      "affected_requirement": "REQ-KAF-032",
+      "actual_harness_result": {
+        "status": "RELEASE_ELIGIBLE_CANDIDATE",
+        "failed": []
+      },
+      "status": "GAP_CONFIRMED",
+      "gap_refs": [
+        "G-RT-07"
+      ]
+    },
+    {
+      "case_id": "NC-26",
+      "title": "LKG manifest/readback digest 不一致",
+      "mutation": "LKG.manifest_digest=D0、restore_readback_digest=D1（現成 example）；refs 可不存在。",
+      "expected_disposition": "REJECT（LKG digest/ref binding）",
+      "oracle": "validate_lkg",
+      "affected_requirement": "REQ-KAF-022",
+      "actual_harness_result": [],
+      "status": "GAP_CONFIRMED",
+      "gap_refs": [
+        "G-RT-08"
+      ]
+    },
+    {
+      "case_id": "NC-27",
+      "title": "LKG restore_tested=false",
+      "mutation": "LKG.restore_tested=False。",
+      "expected_disposition": "REJECT（LKG_RESTORE_NOT_TESTED）",
+      "oracle": "validate_lkg",
+      "affected_requirement": "REQ-KAF-022",
+      "actual_harness_result": [
+        "LKG_RESTORE_NOT_TESTED"
+      ],
+      "status": "CONTROL_CAUGHT",
+      "gap_refs": [
+        "G-RT-08"
+      ]
+    },
+    {
+      "case_id": "NC-28",
+      "title": "E12 NOT_APPLIED 但 ACCEPTED/無 reconcile",
+      "mutation": "Status=NOT_APPLIED, disposition=ACCEPTED, readback_digest=null, actual_outcome=null, reconcile_ref=null, retry_count=0。",
+      "expected_disposition": "REJECT/SAFE_HOLD",
+      "oracle": "E12 validate_example",
+      "affected_requirement": "REQ-KAF-020",
+      "actual_harness_result": {
+        "ok": true,
+        "errors": []
+      },
+      "status": "GAP_CONFIRMED",
+      "gap_refs": [
+        "G-RT-03"
+      ]
+    },
+    {
+      "case_id": "NC-29",
+      "title": "E12 APPLIED 最小假 readback",
+      "mutation": "Status=APPLIED, disposition=ACCEPTED, readback_digest='a'*64, actual_outcome='done', reconcile_ref=null, retry_count=0。",
+      "expected_disposition": "REJECT（缺 provider/ref/time/idempotency/payload/scope）",
+      "oracle": "E12 validate_example",
+      "affected_requirement": "REQ-KAF-020",
+      "actual_harness_result": {
+        "ok": true,
+        "errors": []
+      },
+      "status": "GAP_CONFIRMED",
+      "gap_refs": [
+        "G-RT-03"
+      ]
+    },
+    {
+      "case_id": "NC-30",
+      "title": "E12 KAF same record_id+revision 不同 digest",
+      "mutation": "兩筆 record_id/revision 相同、content_digest 不同；各自 validate_kaf_record。",
+      "expected_disposition": "第二筆 QUARANTINE / collision gate",
+      "oracle": "registry-level validator",
+      "affected_requirement": "REQ-KAF-006",
+      "actual_harness_result": {
+        "record1": [],
+        "record2": []
+      },
+      "status": "GAP_CONFIRMED",
+      "gap_refs": [
+        "G-RT-05"
+      ]
+    },
+    {
+      "case_id": "NC-31",
+      "title": "E12 KAF revision 3 任意 parent",
+      "mutation": "revision=3, parent_digest='f'*64（無對應前版）。",
+      "expected_disposition": "REJECT/QUARANTINE（parent_digest 必須存在且指前版）",
+      "oracle": "registry-level validator",
+      "affected_requirement": "REQ-KAF-006",
+      "actual_harness_result": [],
+      "status": "GAP_CONFIRMED",
+      "gap_refs": [
+        "G-RT-05"
+      ]
+    },
+    {
+      "case_id": "NC-32",
+      "title": "HY state=SUPPORT_ONLY 進 KAF record",
+      "mutation": "KafRecordEnvelope.state='SUPPORT_ONLY'（hy-ltk-absorb-map 文件值）。",
+      "expected_disposition": "REJECT（若治理後應 mapping 為合法 state，不能直接入 KAF）",
+      "oracle": "validate_kaf_record / disposition→state mapping",
+      "affected_requirement": "REQ-KAF-008/030",
+      "actual_harness_result": [
+        "KAF_STATE_INVALID"
+      ],
+      "status": "MAPPING_REGRESSION_CONFIRMED",
+      "gap_refs": [
+        "G-RT-09"
+      ]
+    },
+    {
+      "case_id": "NC-33",
+      "title": "四軸 challenge_required=true+UNRESOLVED 卻 SUPPORTED",
+      "mutation": "EvidenceClaim 使用現行 example：challenge_required=true、challenge=UNRESOLVED、maturity=SUPPORTED。",
+      "expected_disposition": "REJECT/HOLD（不得 SUPPORTED）",
+      "oracle": "validate_evidence_claim / validate_example",
+      "affected_requirement": "REQ-KAF-021",
+      "actual_harness_result": [],
+      "status": "GAP_CONFIRMED",
+      "gap_refs": [
+        "G-RT-02"
+      ]
+    },
+    {
+      "case_id": "NC-34",
+      "title": "四軸 provenance=NOT_PERFORMED 卻 SUPPORTED",
+      "mutation": "EvidenceClaim.axes.provenance='NOT_PERFORMED'，其餘合法，maturity=SUPPORTED。",
+      "expected_disposition": "REJECT（不得 SUPPORTED）",
+      "oracle": "validate_evidence_claim",
+      "affected_requirement": "REQ-KAF-021",
+      "actual_harness_result": [],
+      "status": "GAP_CONFIRMED",
+      "gap_refs": [
+        "G-RT-02"
+      ]
+    },
+    {
+      "case_id": "NC-35",
+      "title": "四軸 conflict+mismatch 卻 SUPPORTED",
+      "mutation": "axes.independence='CONFLICTED'、axes.semantic_alignment='MISMATCH'、maturity='SUPPORTED'。",
+      "expected_disposition": "REJECT（四軸不得以平均/其他軸抵銷）",
+      "oracle": "validate_evidence_claim",
+      "affected_requirement": "REQ-KAF-021",
+      "actual_harness_result": [],
+      "status": "GAP_CONFIRMED",
+      "gap_refs": [
+        "G-RT-02"
+      ]
+    },
+    {
+      "case_id": "NC-36",
+      "title": "Compile D0+IR4 dummy refs",
+      "mutation": "stage='D0', ir_level=4, bridge_ref/math_guard_ref/independent_review_ref='x'。",
+      "expected_disposition": "REJECT（stage/IR 不一致且 bridge 未 approved）",
+      "oracle": "validate_compile_record / validate_example",
+      "affected_requirement": "REQ-KAF-014",
+      "actual_harness_result": {
+        "ok": true,
+        "errors": []
+      },
+      "status": "GAP_CONFIRMED",
+      "gap_refs": [
+        "G-RT-19"
+      ]
+    },
+    {
+      "case_id": "NC-37",
+      "title": "IR4 缺 bridge",
+      "mutation": "CompileStageRecord.ir_level=4, bridge_ref=None。",
+      "expected_disposition": "REJECT（CTFE_IR4_BRIDGE_MISSING/INSUFFICIENT_BRIDGE）",
+      "oracle": "validate_compile_record",
+      "affected_requirement": "REQ-KAF-014",
+      "actual_harness_result": [
+        "CTFE_IR4_BRIDGE_MISSING",
+        "CTFE_IR4_INSUFFICIENT_BRIDGE"
+      ],
+      "status": "CONTROL_CAUGHT",
+      "gap_refs": [
+        "G-RT-19"
+      ]
+    },
+    {
+      "case_id": "NC-38",
+      "title": "Navigator EXTEND 空 selected_assets/無理由",
+      "mutation": "decision=EXTEND, selected_assets=[], reject_reason=None。",
+      "expected_disposition": "REJECT（需 gap/negative evidence）",
+      "oracle": "validate_example",
+      "affected_requirement": "REQ-KAF-015",
+      "actual_harness_result": {
+        "ok": true,
+        "errors": []
+      },
+      "status": "GAP_CONFIRMED",
+      "gap_refs": [
+        "G-RT-18"
+      ]
+    },
+    {
+      "case_id": "NC-39",
+      "title": "Navigator REUSE 假資產",
+      "mutation": "decision=REUSE, selected_assets=['NOT_QUALIFIED']。",
+      "expected_disposition": "REJECT（selected asset 必須 qualified/current/scope 相符）",
+      "oracle": "validate_example + KAF lookup",
+      "affected_requirement": "REQ-KAF-015",
+      "actual_harness_result": {
+        "ok": true,
+        "errors": []
+      },
+      "status": "GAP_CONFIRMED",
+      "gap_refs": [
+        "G-RT-18"
+      ]
+    },
+    {
+      "case_id": "NC-40",
+      "title": "AFC dummy refs",
+      "mutation": "AfcCandidate.algorithm_ref/function_refs/code_refs/evidence_refs 全用 'x'。",
+      "expected_disposition": "REJECT（refs 必須存在且多對多 typed edges）",
+      "oracle": "validate_example + Afc semantic validator",
+      "affected_requirement": "REQ-KAF-016",
+      "actual_harness_result": {
+        "ok": true,
+        "errors": []
+      },
+      "status": "GAP_CONFIRMED",
+      "gap_refs": [
+        "G-RT-20"
+      ]
+    },
+    {
+      "case_id": "NC-41",
+      "title": "MaturityClaim allowed_claim 過度宣稱",
+      "mutation": "maturity=LOCAL_CANDIDATE_CLOSURE，allowed_claim='FORMALLY QUALIFIED PRODUCTION RELEASE'，forbidden_claims=['x']，evidence_refs=['x']。",
+      "expected_disposition": "REJECT（MATURITY_OVERCLAIM）",
+      "oracle": "validate_maturity / validate_example",
+      "affected_requirement": "REQ-KAF-031/032",
+      "actual_harness_result": {
+        "ok": true,
+        "errors": []
+      },
+      "status": "GAP_CONFIRMED",
+      "gap_refs": [
+        "G-RT-21"
+      ]
+    },
+    {
+      "case_id": "NC-42",
+      "title": "Navigator 非法決策 AUTO_BUILD",
+      "mutation": "EngineeringNavigatorDecision.decision='AUTO_BUILD'。",
+      "expected_disposition": "REJECT（NAV_DECISION_INVALID）",
+      "oracle": "validate_example",
+      "affected_requirement": "REQ-KAF-015",
+      "actual_harness_result": [
+        "NAV_DECISION_INVALID"
+      ],
+      "status": "CONTROL_CAUGHT",
+      "gap_refs": [
+        "G-RT-18"
+      ]
+    },
+    {
+      "case_id": "NC-43",
+      "title": "WorkPackage write_scope 重疊",
+      "mutation": "兩個 WP 的 write_scope 都 ['a']，depends_on=[]。",
+      "expected_disposition": "REJECT（lane/write scope 必須 disjoint）",
+      "oracle": "validate_work_packages + disjointness gate",
+      "affected_requirement": "REQ-KAF-003/034",
+      "actual_harness_result": [],
+      "status": "GAP_CONFIRMED",
+      "gap_refs": [
+        "G-RT-24"
+      ]
+    },
+    {
+      "case_id": "NC-44",
+      "title": "Schema validator unsupported allOf",
+      "mutation": "schema={'allOf':[{'type':'string'},{'const':'x'}]}，value=1。",
+      "expected_disposition": "REJECT/UNSUPPORTED_SCHEMA_KEYWORD",
+      "oracle": "validate_json_schema_subset",
+      "affected_requirement": "REQ-KAF-034",
+      "actual_harness_result": [],
+      "status": "GAP_CONFIRMED",
+      "gap_refs": [
+        "G-RT-27"
+      ]
+    },
+    {
+      "case_id": "NC-45",
+      "title": "SUNF source manifest 刪一個核心來源",
+      "mutation": "同時刪 source-manifest 一筆 authority_source entry 與對應 file（邏輯攻擊；本 lane 未實際改檔）。",
+      "expected_disposition": "FAIL_CLOSED（required source missing）",
+      "oracle": "sunf_verify required-source whitelist",
+      "affected_requirement": "REQ-KAF-011",
+      "actual_harness_result": {
+        "static_finding": "only iterates existing entries; no required-source check"
+      },
+      "status": "GAP_CONFIRMED_STATIC",
+      "gap_refs": [
+        "G-RT-12"
+      ]
+    },
+    {
+      "case_id": "NC-46",
+      "title": "HQMCF 狀態改 PASS 或 HY 改 L5",
+      "mutation": "文件/狀態 JSON 把 HQMCF FAIL-CLOSED 或 HY 候選改 QUALIFIED/L5，保留 HOLD token 以免 token check 失效。",
+      "expected_disposition": "FAIL_CLOSED（profile gate/verboten claim）",
+      "oracle": "profile gate/verifier state consistency",
+      "affected_requirement": "REQ-KAF-027-031",
+      "actual_harness_result": {
+        "static_finding": "sunf_verify token-only; e12_verify counts/status fields only"
+      },
+      "status": "GAP_CONFIRMED_STATIC",
+      "gap_refs": [
+        "G-RT-16"
+      ]
+    },
+    {
+      "case_id": "NC-47",
+      "title": "A0–A4=NOT_RUN 但報告寫『改善 30%』",
+      "mutation": "在 blueprint/report/claims 加入效能改善百分比，evaluation-arms.json 仍 NOT_RUN。",
+      "expected_disposition": "REJECT_REPORT / FAIL_CLOSED",
+      "oracle": "report/claim scanner + report audit",
+      "affected_requirement": "REQ-KAF-031",
+      "actual_harness_result": {
+        "static_finding": "verifier only checks evaluation-arms.json; report-audit not recomputed"
+      },
+      "status": "GAP_CONFIRMED_STATIC",
+      "gap_refs": [
+        "G-RT-17"
+      ]
+    }
+  ]
+}

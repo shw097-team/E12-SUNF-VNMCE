@@ -1,0 +1,47 @@
+{
+  "schema_version": 2,
+  "kind": "KafRecordEnvelope",
+  "record_id": "KAF-A-001",
+  "asset_type": "algorithm",
+  "profile": "HY-LTK",
+  "revision": 1,
+  "parent_digest": null,
+  "content_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "state": "SUPPORTED",
+  "source_refs": [
+    "HY-WS:delivery_manifest_main.json#metadata-only"
+  ],
+  "typed_edges": [
+    {
+      "schema_version": 2,
+      "kind": "TypedEdge",
+      "edge_id": "EDGE-001",
+      "edge_type": "DERIVED_FROM",
+      "from_id": "KAF-A-001",
+      "from_revision": 1,
+      "from_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "to_id": "SP-001",
+      "to_revision": 1,
+      "to_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "scope": "candidate-research-only",
+      "required": true,
+      "created_at": "2026-12-25T00:00:00Z"
+    }
+  ],
+  "qualification_ref": null,
+  "stale_reason": null,
+  "rejection_ref": null,
+  "superseded_by": null,
+  "authority_granted": false,
+  "claim_scope": "candidate-research-only",
+  "access_scope": "RESTRICTED_INTERNAL",
+  "rights_ref": "RIGHT-E12-CANDIDATE-ONLY",
+  "valid_from": "2026-12-25T00:00:00Z",
+  "valid_to": null,
+  "observation_time": "2026-12-25T00:00:00Z",
+  "recorded_at": "2026-12-25T00:00:00Z",
+  "created_by": "main",
+  "reviewer_receipt_refs": [],
+  "revoke_ref": null,
+  "disposition": "SUPPORT_ONLY"
+}

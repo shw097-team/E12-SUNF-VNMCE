@@ -1,0 +1,365 @@
+{
+  "schema_version": 1,
+  "lane": "e12_intent",
+  "claim_ceiling": "DOCUMENT_ONLY_AUDIT; TEST_ENV_ONLY; no product qualification",
+  "summary": {
+    "total": 25,
+    "by_status": {
+      "CONTRADICTED": 9,
+      "PARTIAL": 7,
+      "VERIFIED_DOC_ONLY": 9
+    },
+    "by_axis": {
+      "anti_downgrade": 4,
+      "intent_fidelity": 6,
+      "lineage_drift": 2,
+      "overclaim": 1,
+      "regression": 2,
+      "requirement_coverage": 4,
+      "schema_consistency": 1,
+      "source_inventory": 1,
+      "source_reverse": 2,
+      "tool_anti_downgrade": 1,
+      "toolchain_evidence": 1
+    }
+  },
+  "claims": [
+    {
+      "claim_id": "E12-CLM-01",
+      "axis": "source_inventory",
+      "status": "VERIFIED_DOC_ONLY",
+      "claim": "來源檔的顯式 Prompt/Response 標記為 4 組（行 9/903/1860/2923 開始），全文 3,692 行；本 lane 不虛構不存在的第五組。",
+      "evidence": [
+        "source/E12-CRE V2.0 x E12-KAF_討論.md:9-29 Prompt 1／Response 1",
+        "source/E12-CRE V2.0 x E12-KAF_討論.md:903-922 Prompt 2／Response 2",
+        "source/E12-CRE V2.0 x E12-KAF_討論.md:1860-1880 Prompt 3／Response 3",
+        "source/E12-CRE V2.0 x E12-KAF_討論.md:2923-2965 Prompt 4／Response 4"
+      ],
+      "blueprint_assessment": "主藍圖把來源當完整輸入；本審查涵蓋全部顯式區塊與四個主題弧（HY/12-EDD/SUNF、AES 升級、Codex 科研、KAF 資產織構）。",
+      "residual_hold": "若任務簡報稱 5 段，應由主控校正分母，不可加計未存在區塊。",
+      "target_assessment": "主藍圖把來源當完整輸入；本審查涵蓋全部顯式區塊與四個主題弧（HY/12-EDD/SUNF、AES 升級、Codex 科研、KAF 資產織構）。"
+    },
+    {
+      "claim_id": "E12-CLM-02",
+      "axis": "intent_fidelity",
+      "status": "VERIFIED_DOC_ONLY",
+      "claim": "E12-CRE 的原始意圖是從靜態字典升級為可持續研究、反證、實驗、蒸餾、實作與知識更新的科研引擎。",
+      "evidence": [
+        "source/E12-CRE V2.0 x E12-KAF_討論.md:1917「字典只能管理已經取得的知識；科研引擎則必須具備持續發現、研究、反證、形式化、實驗、蒸餾、工程實作與知識更新的能力。」",
+        "AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/e12-cre-kaf-blueprint-2026-12-25/deliverables/E12-CRE × E12-KAF_工程整合藍圖.md:70「原始要求不是再多一套字典」"
+      ],
+      "blueprint_assessment": "藍圖 §01 明確承接，這是保真的主錨。",
+      "residual_hold": "引擎可運行性/實作 NOT_RUN。",
+      "target_assessment": "藍圖 §01 明確承接，這是保真的主錨。"
+    },
+    {
+      "claim_id": "E12-CLM-03",
+      "axis": "intent_fidelity",
+      "status": "VERIFIED_DOC_ONLY",
+      "claim": "三層責任鏈為 HY-LTK 專域參考、12-EDD/E12-CTFE 統一領域編譯、SUNF-VNMCE 原生承接，且責任不是同一系統。",
+      "evidence": [
+        "source/E12-CRE V2.0 x E12-KAF_討論.md:125-145 三項總裁決",
+        "source/E12-CRE V2.0 x E12-KAF_討論.md:523「SUNF-VNMCE 可以是 12-EDD 的主要工程承接架構，但它不是 12-EDD 的另一個名稱。」",
+        "AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/e12-cre-kaf-blueprint-2026-12-25/deliverables/E12-CRE × E12-KAF_工程整合藍圖.md:25 單一 Runtime 邊界"
+      ],
+      "blueprint_assessment": "藍圖 §00/§04/§05 保留。",
+      "residual_hold": "SUNF 產品 Runtime 未建，不得稱已承接。",
+      "target_assessment": "藍圖 §00/§04/§05 保留。"
+    },
+    {
+      "claim_id": "E12-CLM-04",
+      "axis": "intent_fidelity",
+      "status": "PARTIAL",
+      "claim": "11+1 是十一部典籍加一個現代數理/科學研究域，不是十二部古代經典；10 經/道基與現行 11+1、PRIOR legacy 佔位必須分 namespace。",
+      "evidence": [
+        "source/E12-CRE V2.0 x E12-KAF_討論.md:332-353「12-EDD 並不是十二部古代經典」",
+        "AES_CKRS_LOOP_GLOBAL_UPGRADE_2026-12-23/deliverables/exports/CANONICAL_PLAN_E12_SUNF_V2_UPGRADED.md:143「前 RUN schema 只有 legacy-01…legacy-11 佔位」"
+      ],
+      "blueprint_assessment": "藍圖有提到 11+1 及 namespace HOLD，但未列完整成員/別名/rights crosswalk，記為 partial。",
+      "residual_hold": "Owner 名冊與原典 rights 未凍結。",
+      "target_assessment": "藍圖有提到 11+1 及 namespace HOLD，但未列完整成員/別名/rights crosswalk，記為 partial。"
+    },
+    {
+      "claim_id": "E12-CLM-05",
+      "axis": "requirement_coverage",
+      "status": "VERIFIED_DOC_ONLY",
+      "claim": "D0–D7 為雙階段候選編譯且必須保留「不每句產生函數」的拒絕權。",
+      "evidence": [
+        "source/E12-CRE V2.0 x E12-KAF_討論.md:372-418 D0–D7 與不是每句經文都必須產生一個函數",
+        "AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/e12-cre-kaf-blueprint-2026-12-25/deliverables/E12-CRE × E12-KAF_工程整合藍圖.md:395-408 D0–D7 表"
+      ],
+      "blueprint_assessment": "藍圖表保留八階段，但 IR4/每段 disposition 有規格缺口，見 E12-GAP-07/08。",
+      "residual_hold": "各階段實作未完成。",
+      "target_assessment": "藍圖表保留八階段，但 IR4/每段 disposition 有規格缺口，見 E12-GAP-07/08。"
+    },
+    {
+      "claim_id": "E12-CLM-06",
+      "axis": "requirement_coverage",
+      "status": "VERIFIED_DOC_ONLY",
+      "claim": "Engineering Navigator 有六個決策 REUSE/ADAPT/COMPOSE/EXTEND/RESEARCH/REJECT，且返回候選而非作用權限。",
+      "evidence": [
+        "source/E12-CRE V2.0 x E12-KAF_討論.md:436-447 六決策",
+        "AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/e12-cre-kaf-blueprint-2026-12-25/deliverables/E12-CRE × E12-KAF_工程整合藍圖.md:410-421 六決策表"
+      ],
+      "blueprint_assessment": "藍圖保留六決策；但 NOT_APPLICABLE/AMBIGUOUS/UNREVIEWED 的分段處置被壓進 REJECT，記為 partial。",
+      "residual_hold": "未實作導航器。",
+      "target_assessment": "藍圖保留六決策；但 NOT_APPLICABLE/AMBIGUOUS/UNREVIEWED 的分段處置被壓進 REJECT，記為 partial。"
+    },
+    {
+      "claim_id": "E12-CLM-07",
+      "axis": "schema_consistency",
+      "status": "PARTIAL",
+      "claim": "AFC 三元組 Algorithm/Function/Code 是多對多、分層資格資產，不可壓扁。",
+      "evidence": [
+        "source/E12-CRE V2.0 x E12-KAF_討論.md:420-432「AFC 不是把三個不同名詞混成一個」",
+        "AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/e12-cre-kaf-blueprint-2026-12-25/deliverables/contracts/e12-cre-kaf-integration-contract-v1.schema.json:279-319 AfcCandidate 強制 algorithm/function/code 全部非空"
+      ],
+      "blueprint_assessment": "文字 §6.8 保留多對多，但 schema 把三者綁成單一必要候選，與 D3/D4 尚無 code 的流程衝突。",
+      "residual_hold": "schema/實際 registry 未凍結。",
+      "target_assessment": "文字 §6.8 保留多對多，但 schema 把三者綁成單一必要候選，與 D3/D4 尚無 code 的流程衝突。"
+    },
+    {
+      "claim_id": "E12-CLM-08",
+      "axis": "intent_fidelity",
+      "status": "VERIFIED_DOC_ONLY",
+      "claim": "五類資產應共用一個 append-only Registry、以 typed lineage/stale 傳播，Wiki/FTS/圖/DuckDB/QMD 是可重建投影。",
+      "evidence": [
+        "source/E12-CRE V2.0 x E12-KAF_討論.md:2981-2990「一套統一科研資產織構，五類邏輯資產庫，多種可重建的檢索與圖譜投影」",
+        "source/E12-CRE V2.0 x E12-KAF_討論.md:3188-3206「應採用統一資產 Registry，再建立不同用途的查詢視圖」",
+        "AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/e12-cre-kaf-blueprint-2026-12-25/deliverables/E12-CRE × E12-KAF_工程整合藍圖.md:34,347-357"
+      ],
+      "blueprint_assessment": "藍圖高層保留良好；但 schema typed_edges 只 string[] 且 envelope 缺 rights/time/scope 欄，詳細契約 partially 不足（E12-GAP-05）。",
+      "residual_hold": "單一 Registry 未部署。",
+      "target_assessment": "藍圖高層保留良好；但 schema typed_edges 只 string[] 且 envelope 缺 rights/time/scope 欄，詳細契約 partially 不足（E12-GAP-05）。"
+    },
+    {
+      "claim_id": "E12-CLM-09",
+      "axis": "anti_downgrade",
+      "status": "CONTRADICTED",
+      "claim": "知識自成長必須保留八狀態、append-only、舊版不可覆寫與錯誤不得回流為事實。",
+      "evidence": [
+        "source/E12-CRE V2.0 x E12-KAF_討論.md:3157-3176 八狀態與「自成長應是合格知識與能力的增長，而不是文件數量的增長」",
+        "AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/e12-cre-kaf-blueprint-2026-12-25/deliverables/E12-CRE × E12-KAF_工程整合藍圖.md:367 八狀態",
+        "AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/e12-cre-kaf-blueprint-2026-12-25/deliverables/E12-CRE × E12-KAF_工程整合藍圖.md:473 使用 QUARANTINED_CANDIDATE"
+      ],
+      "blueprint_assessment": "藍圖有八狀態文字，但 HY 映射使用非法第九狀態，且缺乏品質/回流檢查契約。",
+      "residual_hold": "HY 與 KAF 實作未建。",
+      "target_assessment": "藍圖有八狀態文字，但 HY 映射使用非法第九狀態，且缺乏品質/回流檢查契約。"
+    },
+    {
+      "claim_id": "E12-CLM-10",
+      "axis": "requirement_coverage",
+      "status": "CONTRADICTED",
+      "claim": "CKRS 研究必須分 A 原典/語義與 B 工程/數理雙通道，各有 scope/證據，A 不證 B、B 不證 A。",
+      "evidence": [
+        "source/E12-CRE V2.0 x E12-KAF_討論.md:1301-1319「A 通道的佛學研究證據，不能用來直接證成 B 通道的軟體效能」",
+        "AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/e12-cre-kaf-blueprint-2026-12-25/deliverables/E12-CRE × E12-KAF_工程整合藍圖.md:114 只寫「研究、來源證據、反證、audit」"
+      ],
+      "blueprint_assessment": "E12 藍圖與 13 definitions 全無 research_channel 或跨通道禁則，為實質缺口。",
+      "residual_hold": "無執行證據。",
+      "target_assessment": "E12 藍圖與 13 definitions 全無 research_channel 或跨通道禁則，為實質缺口。"
+    },
+    {
+      "claim_id": "E12-CLM-11",
+      "axis": "anti_downgrade",
+      "status": "CONTRADICTED",
+      "claim": "CKRS AIKD 是核心蒸餾方法供體（12-slot、三分母、NRTV、Replacement Gate、輸入上限），不可另造蒸餾框架。",
+      "evidence": [
+        "source/E12-CRE V2.0 x E12-KAF_討論.md:2157-2189「AIKD 契約中已包含」",
+        "source/E12-CRE V2.0 x E12-KAF_討論.md:2872「優先複用 AES-CKRS 已有的 AIKD 與 ARIS 方法」"
+      ],
+      "blueprint_assessment": "E12 藍圖套件 grep 0 次 AIKD；方法責任消失，僅留泛稱「蒸餾」。",
+      "residual_hold": "AIKD 未實跑；不得宣稱可由本輪執行的蒸餾契約。",
+      "target_assessment": "E12 藍圖套件 grep 0 次 AIKD；方法責任消失，僅留泛稱「蒸餾」。"
+    },
+    {
+      "claim_id": "E12-CLM-12",
+      "axis": "anti_downgrade",
+      "status": "CONTRADICTED",
+      "claim": "AES 14 項能力必須全量考慮、逐任務路由；不能只接 CKRS Research 與 FDE Execute。",
+      "evidence": [
+        "source/E12-CRE V2.0 x E12-KAF_討論.md:1416-1439「本次不能只接入 CKRS Research 與 FDE Execute」",
+        "AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/e12-cre-kaf-blueprint-2026-12-25/deliverables/E12-CRE × E12-KAF_工程整合藍圖.md:113 AES 泛稱與 §1.6 技術表"
+      ],
+      "blueprint_assessment": "藍圖未列 14 項名稱、逐項落點或 trigger，OIRP/SBB/CEE/OpenSpec/AMBP/RCC/DOP/TRC/JIT/EDL 也無完整具名；記 high gap。",
+      "residual_hold": "14 能力實跑/execution NOT_RUN。",
+      "target_assessment": "藍圖未列 14 項名稱、逐項落點或 trigger，OIRP/SBB/CEE/OpenSpec/AMBP/RCC/DOP/TRC/JIT/EDL 也無完整具名；記 high gap。"
+    },
+    {
+      "claim_id": "E12-CLM-13",
+      "axis": "regression",
+      "status": "PARTIAL",
+      "claim": "AES R10 的 DOP/RCC/TRC/JIT/EDL 工程程序 Gate 與 E12 E01–E14 領域 Gate 是硬 AND，AES 不得覆蓋領域/產品 Gate。",
+      "evidence": [
+        "source/E12-CRE V2.0 x E12-KAF_討論.md:1579-1649「AES R10 不得覆蓋 E12 E01-E14」與最終 ReleaseEligible AND",
+        "AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/e12-cre-kaf-blueprint-2026-12-25/deliverables/E12-CRE × E12-KAF_工程整合藍圖.md:579-591 需求群組",
+        "AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/e12-cre-kaf-blueprint-2026-12-25/deliverables/E12-CRE × E12-KAF_工程整合藍圖.md:709-720 驗收邊界"
+      ],
+      "blueprint_assessment": "藍圖有分層與 claim ceiling，但未列 DOP/RCC/TRC/JIT/EDL 具名程序 Gate 與 E01–E14 對映，hard AND 的實作契約不完整。",
+      "residual_hold": "禁止以 local PASS 升格。",
+      "target_assessment": "藍圖有分層與 claim ceiling，但未列 DOP/RCC/TRC/JIT/EDL 具名程序 Gate 與 E01–E14 對映，hard AND 的實作契約不完整。"
+    },
+    {
+      "claim_id": "E12-CLM-14",
+      "axis": "intent_fidelity",
+      "status": "PARTIAL",
+      "claim": "Codex Native 是宿主的執行運行時，負責 Goals、Agent、Skills、MCP、CLI、SDK/app-server 與隔離；不另造 Agent 主迴圈。",
+      "evidence": [
+        "source/E12-CRE V2.0 x E12-KAF_討論.md:2060「不需要自行開發 Agent 主迴圈、對話上下文管理、模型工具調用、原生沙箱或長目標續行機制。」",
+        "AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/e12-cre-kaf-blueprint-2026-12-25/deliverables/E12-CRE × E12-KAF_工程整合藍圖.md:803 只有 E12 Codex Research Engine 名稱"
+      ],
+      "blueprint_assessment": "藍圖只在名稱擴寫出現 Codex，未承接宿主/接口/綁定 WP，屬 NAME_ONLY。",
+      "residual_hold": "宿主綁定未執行。",
+      "target_assessment": "藍圖只在名稱擴寫出現 Codex，未承接宿主/接口/綁定 WP，屬 NAME_ONLY。"
+    },
+    {
+      "claim_id": "E12-CLM-15",
+      "axis": "source_reverse",
+      "status": "VERIFIED_DOC_ONLY",
+      "claim": "HY-LTK 公開 GitHub 證據只支持候選 validator/query/synthetic fixture 與 CI 成功，不支持完整語義解譯或 L5/production。",
+      "evidence": [
+        "source/E12-CRE V2.0 x E12-KAF_討論.md:285-314 GitHub 實際代碼與 CI 限制",
+        "AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/e12-cre-kaf-blueprint-2026-12-25/deliverables/E12-CRE × E12-KAF_工程整合藍圖.md:451-463 public commit/readback/L3–L5 禁止升格"
+      ],
+      "blueprint_assessment": "藍圖保留公開投影邊界與 candidate 狀態，沒有誤稱 L5。",
+      "residual_hold": "HY 私有語料/資格未審計。",
+      "target_assessment": "藍圖保留公開投影邊界與 candidate 狀態，沒有誤稱 L5。"
+    },
+    {
+      "claim_id": "E12-CLM-16",
+      "axis": "lineage_drift",
+      "status": "PARTIAL",
+      "claim": "HY rc.2 的 44 local tests 僅 shape-only，419+161→533 records、580 revisions、127 entries/17,155 segments 是不同分母，不可混算。",
+      "evidence": [
+        "AES_CKRS_LOOP_GLOBAL_UPGRADE_2026-12-23/deliverables/exports/CANONICAL_PLAN_E12_SUNF_V2_UPGRADED.md:97-99 HY rc.2 44 tests/533/580 與 scope",
+        "source/E12-CRE V2.0 x E12-KAF_討論.md:755-775 HY/HQMCF 不同分母說明",
+        "AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/e12-cre-kaf-blueprint-2026-12-25/deliverables/E12-CRE × E12-KAF_工程整合藍圖.md:474 列入 127/98/29/17,155 但未列 44/533/580"
+      ],
+      "blueprint_assessment": "E12 只保留部分 HY 計數，漏掉 44/533/580 與 shape-only，導致成熟度分母不完整。",
+      "residual_hold": "HY 私有資料與 L3–L5 HOLD。",
+      "target_assessment": "E12 只保留部分 HY 計數，漏掉 44/533/580 與 shape-only，導致成熟度分母不完整。"
+    },
+    {
+      "claim_id": "E12-CLM-17",
+      "axis": "source_reverse",
+      "status": "PARTIAL",
+      "claim": "來源盤點 2026 外部研究（ARIS、SuperARIS、ResearchClawBench、Lab-Games、PhysClosureBench、OpenAI oversight、ReproBoundary 等）並明確它們不能證明本專案。",
+      "evidence": [
+        "source/E12-CRE V2.0 x E12-KAF_討論.md:1979-2160 外部研究與反方風險",
+        "source/E12-CRE V2.0 x E12-KAF_討論.md:2857-2895 研究限制",
+        "AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/e12-cre-kaf-blueprint-2026-12-25/deliverables/E12-CRE × E12-KAF_工程整合藍圖.md:696-720 只留 claim ceiling"
+      ],
+      "blueprint_assessment": "藍圖保留禁宣稱百分比，但沒有 external research ledger 或具名限制表；完整度 partial。",
+      "residual_hold": "未在本 lane 上網重驗。",
+      "target_assessment": "藍圖保留禁宣稱百分比，但沒有 external research ledger 或具名限制表；完整度 partial。"
+    },
+    {
+      "claim_id": "E12-CLM-18",
+      "axis": "anti_downgrade",
+      "status": "CONTRADICTED",
+      "claim": "三向轉譯與四種科研閉環是科研引擎核心創新，必須有輸入/輸出/反例/停止條件，不是只增加名詞。",
+      "evidence": [
+        "source/E12-CRE V2.0 x E12-KAF_討論.md:2487-2515 三向轉譯與四種科研閉環",
+        "AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/e12-cre-kaf-blueprint-2026-12-25/deliverables/E12-CRE × E12-KAF_工程整合藍圖.md:115 只寫「三向轉譯」"
+      ],
+      "blueprint_assessment": "藍圖僅名稱出現一次，四閉環全無；屬 NAME_ONLY/OMITTED。",
+      "residual_hold": "實作 NOT_RUN。",
+      "target_assessment": "藍圖僅名稱出現一次，四閉環全無；屬 NAME_ONLY/OMITTED。"
+    },
+    {
+      "claim_id": "E12-CLM-19",
+      "axis": "requirement_coverage",
+      "status": "CONTRADICTED",
+      "claim": "科研引擎需要 HypothesisRecord、ExperimentProtocol、ScientificClaim、ResearchDecision 四契約與 Research Decision Ledger。",
+      "evidence": [
+        "source/E12-CRE V2.0 x E12-KAF_討論.md:2092-2096 Research Decision Ledger",
+        "source/E12-CRE V2.0 x E12-KAF_討論.md:2447-2458 四種領域資料",
+        "AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/e12-cre-kaf-blueprint-2026-12-25/deliverables/contracts/e12-cre-kaf-integration-contract-v1.schema.json:1-40 或 E:431-433 13 definitions 無四型"
+      ],
+      "blueprint_assessment": "四契約與 Ledger 均未進 E12 13 definitions / requirements 具名責任。",
+      "residual_hold": "未實作。",
+      "target_assessment": "四契約與 Ledger 均未進 E12 13 definitions / requirements 具名責任。"
+    },
+    {
+      "claim_id": "E12-CLM-20",
+      "axis": "intent_fidelity",
+      "status": "CONTRADICTED",
+      "claim": "典籍×量子科學需 T/R/QI/Q 四層科學法位，且知識/工程/模型三種蒸餾分開。",
+      "evidence": [
+        "source/E12-CRE V2.0 x E12-KAF_討論.md:2261-2276 四層科學法位",
+        "source/E12-CRE V2.0 x E12-KAF_討論.md:2191-2201 三種蒸餾必須分開"
+      ],
+      "blueprint_assessment": "E12 藍圖無 domain stratum / distillation_kind，只有抽象禁物理升格句；屬實質缺口。",
+      "residual_hold": "不得宣稱量子物理或模型蒸餾成果。",
+      "target_assessment": "E12 藍圖無 domain stratum / distillation_kind，只有抽象禁物理升格句；屬實質缺口。"
+    },
+    {
+      "claim_id": "E12-CLM-21",
+      "axis": "lineage_drift",
+      "status": "CONTRADICTED",
+      "claim": "CRE-W00–W11、KAF-W00–W11、CRE01–08、CRE-G01–12 是來源候選命名空間；HY/KAF 新 WP 不得無聲重用。",
+      "evidence": [
+        "source/E12-CRE V2.0 x E12-KAF_討論.md:2718「這十二個工作包應使用 `CRE-Wxx` 命名空間，避免與原有 W00-W10 發生 ID 衝突。」",
+        "source/E12-CRE V2.0 x E12-KAF_討論.md:3595-3606 KAF-W00–W11",
+        "AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/e12-cre-kaf-blueprint-2026-12-25/deliverables/E12-CRE × E12-KAF_工程整合藍圖.md:517-540 KAF-W00–W19 與 W09–W11 HY"
+      ],
+      "blueprint_assessment": "藍圖重寫 ID 且 HY W09–W11 與來源 KAF 教程/自成長/承接衝突，無 mapping table。",
+      "residual_hold": "WP PLANNED，Owner 未核准。",
+      "target_assessment": "藍圖重寫 ID 且 HY W09–W11 與來源 KAF 教程/自成長/承接衝突，無 mapping table。"
+    },
+    {
+      "claim_id": "E12-CLM-22",
+      "axis": "regression",
+      "status": "VERIFIED_DOC_ONLY",
+      "claim": "A0–A4 是事前等預算評測；全部 NOT_RUN 不得虛構改善率，且不得用 local PASS 代替 Owner ACK/正式 qualification。",
+      "evidence": [
+        "source/E12-CRE V2.0 x E12-KAF_討論.md:2726-2794 科研 Gate/量測與 NOT_RUN",
+        "AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/e12-cre-kaf-blueprint-2026-12-25/deliverables/E12-CRE × E12-KAF_工程整合藍圖.md:619-641 A0–A4 NOT_RUN",
+        "AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/e12-cre-kaf-blueprint-2026-12-25/deliverables/E12-CRE × E12-KAF_工程整合藍圖.md:709-720 claim ceiling"
+      ],
+      "blueprint_assessment": "藍圖保留誠實邊界；此為本輪少數完整保真區。",
+      "residual_hold": "Owner threshold/實跑仍 MISSING。",
+      "target_assessment": "藍圖保留誠實邊界；此為本輪少數完整保真區。"
+    },
+    {
+      "claim_id": "E12-CLM-23",
+      "axis": "toolchain_evidence",
+      "status": "CONTRADICTED",
+      "claim": "工具鏈版本/收據必須與藍圖一致；在本輪收據 CKRS 0.7.0 tree 為 0b37a6…，不得同時在藍圖稱 25df2984…。",
+      "evidence": [
+        "AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/global-integration-audit-2026-12-25/assurance/toolchain/ckrs-version.json:8 \"plugin_tree_sha256\": \"0b37a6eedb6fdf697f80bc5369d35e63719f40d1fb9f109c85b3e81466f32f7c\"",
+        "AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/e12-cre-kaf-blueprint-2026-12-25/deliverables/E12-CRE × E12-KAF_工程整合藍圖.md:572,700 tree 25df2984…"
+      ],
+      "blueprint_assessment": "目前藍圖/收據/SUNF v3 三者 tree 值不一致且無 observed_at；證據不可重算。",
+      "residual_hold": "外部可變狀態；本 lane 無新 attestation。",
+      "target_assessment": "目前藍圖/收據/SUNF v3 三者 tree 值不一致且無 observed_at；證據不可重算。"
+    },
+    {
+      "claim_id": "E12-CLM-24",
+      "axis": "overclaim",
+      "status": "VERIFIED_DOC_ONLY",
+      "claim": "E12 藍圖明文限制正式產品/Runtime/Owner ACK/J5/production release 為 HOLD/FAIL-CLOSED，不宣稱 qualification。",
+      "evidence": [
+        "AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/e12-cre-kaf-blueprint-2026-12-25/deliverables/E12-CRE × E12-KAF_工程整合藍圖.md:57 不交付清單",
+        "AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/e12-cre-kaf-blueprint-2026-12-25/deliverables/E12-CRE × E12-KAF_工程整合藍圖.md:709-720 claim ceiling"
+      ],
+      "blueprint_assessment": "抽讀範圍內未見產品 qualification 的過度宣稱；外層 publication 與審核成功仍只可稱 TEST_ENV_ONLY。",
+      "residual_hold": "產品 qualification 不成立。",
+      "target_assessment": "抽讀範圍內未見產品 qualification 的過度宣稱；外層 publication 與審核成功仍只可稱 TEST_ENV_ONLY。"
+    },
+    {
+      "claim_id": "E12-CLM-25",
+      "axis": "tool_anti_downgrade",
+      "status": "PARTIAL",
+      "claim": "來源具名的科學/形式化工具、索引/實驗工具與多個開源供體，應逐項落入矩陣或明示拒用。",
+      "evidence": [
+        "source/E12-CRE V2.0 x E12-KAF_討論.md:2332-2345 Lean/SymPy/Z3/QuTiP 等",
+        "source/E12-CRE V2.0 x E12-KAF_討論.md:2370-2386 實驗/CI 工具",
+        "AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/e12-cre-kaf-blueprint-2026-12-25/deliverables/E12-CRE × E12-KAF_工程整合藍圖.md:122-136 只選少數工具"
+      ],
+      "blueprint_assessment": "藍圖沒有逐項 tool matrix；本 lane 矩陣 167 items 中 118 OMITTED、9 DOWNGRADED、12 NAME_ONLY、28 PRESERVED（其中 OMITTED 包含 optional/非核心候選）。",
+      "residual_hold": "所有工具實作/TRC NOT_RUN。",
+      "target_assessment": "藍圖沒有逐項 tool matrix；本 lane 矩陣 167 items 中 118 OMITTED、9 DOWNGRADED、12 NAME_ONLY、28 PRESERVED（其中 OMITTED 包含 optional/非核心候選）。"
+    }
+  ]
+}

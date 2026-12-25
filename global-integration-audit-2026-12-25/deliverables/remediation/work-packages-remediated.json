@@ -1,0 +1,247 @@
+{
+  "schema_version": 1,
+  "kind": "REMEDIATED_WORK_PACKAGE_DAG",
+  "work_packages": [
+    {
+      "schema_version": 2,
+      "kind": "WorkPackage",
+      "wp_id": "AUD-W00",
+      "phase": "NOW",
+      "title": "control/toolchain/snapshot",
+      "depends_on": [],
+      "exit_criteria": [
+        "Goal/Plan/TASKS、四工具鏈收據、source snapshot、numeric ledger"
+      ],
+      "rollback": "保留歷史；不覆寫舊 RUN",
+      "write_scope": [
+        "control/",
+        "assurance/toolchain/"
+      ],
+      "status": "PLANNED"
+    },
+    {
+      "schema_version": 2,
+      "kind": "WorkPackage",
+      "wp_id": "AUD-W01",
+      "phase": "NOW",
+      "title": "canonical/SUNF lanes",
+      "depends_on": [
+        "AUD-W00"
+      ],
+      "exit_criteria": [
+        "9+17 gaps、claims、source locator 全命中"
+      ],
+      "rollback": "保留 raw lane，不改 canonical",
+      "write_scope": [
+        "research/lanes/canonical_contract/",
+        "research/lanes/sunf_intent/"
+      ],
+      "status": "PLANNED"
+    },
+    {
+      "schema_version": 2,
+      "kind": "WorkPackage",
+      "wp_id": "AUD-W02",
+      "phase": "NOW",
+      "title": "E12/lower/tool lanes",
+      "depends_on": [
+        "AUD-W00"
+      ],
+      "exit_criteria": [
+        "23+12+8 gaps、167-row tool matrix、claims"
+      ],
+      "rollback": "保留 raw lane，不改 canonical",
+      "write_scope": [
+        "research/lanes/e12_intent/",
+        "research/lanes/lower_lineage/",
+        "research/lanes/toolchain/"
+      ],
+      "status": "PLANNED"
+    },
+    {
+      "schema_version": 2,
+      "kind": "WorkPackage",
+      "wp_id": "AUD-W03",
+      "phase": "NOW",
+      "title": "redteam/source reverse lane",
+      "depends_on": [
+        "AUD-W00"
+      ],
+      "exit_criteria": [
+        "29 gaps、47 mutations、source reverse audit"
+      ],
+      "rollback": "保留 raw lane；不執行來源程式",
+      "write_scope": [
+        "research/lanes/redteam_gap/"
+      ],
+      "status": "PLANNED"
+    },
+    {
+      "schema_version": 2,
+      "kind": "WorkPackage",
+      "wp_id": "AUD-W04",
+      "phase": "NOW",
+      "title": "unified gap ledger & RCA",
+      "depends_on": [
+        "AUD-W01",
+        "AUD-W02",
+        "AUD-W03"
+      ],
+      "exit_criteria": [
+        "98 raw gaps 全有 disposition、RCA、oracle、residual hold"
+      ],
+      "rollback": "由 lane outputs 重建 ledger",
+      "write_scope": [
+        "deliverables/GLOBAL_INTEGRATION_AUDIT_REPORT.md",
+        "deliverables/RCA.md",
+        "deliverables/GAP_REMEDIATION_LEDGER.json"
+      ],
+      "status": "PLANNED"
+    },
+    {
+      "schema_version": 2,
+      "kind": "WorkPackage",
+      "wp_id": "AUD-W05",
+      "phase": "NOW",
+      "title": "SUNF v4 remediation",
+      "depends_on": [
+        "AUD-W04"
+      ],
+      "exit_criteria": [
+        "v4 additive edition 完整承接 A0–A22 修補且不覆寫 v3"
+      ],
+      "rollback": "回退 v3 原檔，保留 v4 草稿為 raw",
+      "write_scope": [
+        "deliverables/remediation/SUNF_v4_REMEDIATION_ANNEX.md",
+        "deliverables/SUNF-VNMCE_V2.0-HMGF_工程整合藍圖_v4_global_audit.md"
+      ],
+      "status": "PLANNED"
+    },
+    {
+      "schema_version": 2,
+      "kind": "WorkPackage",
+      "wp_id": "AUD-W06",
+      "phase": "NOW",
+      "title": "E12 v2 remediation",
+      "depends_on": [
+        "AUD-W04"
+      ],
+      "exit_criteria": [
+        "v2 additive edition 承接 R-E12-01..25 且不覆寫 v1"
+      ],
+      "rollback": "回退 v1 原檔，保留 v2 草稿為 raw",
+      "write_scope": [
+        "deliverables/remediation/E12_v2_REMEDIATION_ANNEX.md",
+        "deliverables/E12-CRE × E12-KAF_工程整合藍圖_v2_global_audit.md"
+      ],
+      "status": "PLANNED"
+    },
+    {
+      "schema_version": 2,
+      "kind": "WorkPackage",
+      "wp_id": "AUD-W07",
+      "phase": "NOW",
+      "title": "strict contract v2",
+      "depends_on": [
+        "AUD-W04"
+      ],
+      "exit_criteria": [
+        "18 definitions／18 valid examples、negative tests"
+      ],
+      "rollback": "保留 v1 legacy schema，不交易至 production",
+      "write_scope": [
+        "deliverables/contracts/e12-cre-kaf-integration-contract-v2.schema.json",
+        "deliverables/contracts/examples-v2/"
+      ],
+      "status": "PLANNED"
+    },
+    {
+      "schema_version": 2,
+      "kind": "WorkPackage",
+      "wp_id": "AUD-W08",
+      "phase": "NOW",
+      "title": "traceability & tool matrix",
+      "depends_on": [
+        "AUD-W04"
+      ],
+      "exit_criteria": [
+        "167 tools 具名、16 contracts/24 invariants 完整映射"
+      ],
+      "rollback": "保留原始清單與 HOLD 狀態",
+      "write_scope": [
+        "deliverables/remediation/tool-technology-coverage-matrix.json",
+        "deliverables/remediation/TOOL_REGISTER.md",
+        "deliverables/remediation/sunf-16-contract-traceability.json",
+        "deliverables/remediation/sunf-24-invariant-traceability.json"
+      ],
+      "status": "PLANNED"
+    },
+    {
+      "schema_version": 2,
+      "kind": "WorkPackage",
+      "wp_id": "AUD-W09",
+      "phase": "NOW",
+      "title": "harness/tests/regression",
+      "depends_on": [
+        "AUD-W05",
+        "AUD-W06",
+        "AUD-W07",
+        "AUD-W08"
+      ],
+      "exit_criteria": [
+        "unittest、negative/destructive/source-reverse/cross-doc/verifier 全跑"
+      ],
+      "rollback": "保留失敗 raw；退回受影響交付",
+      "write_scope": [
+        "harness/",
+        "evidence/unit-tests-global-audit.txt"
+      ],
+      "status": "PLANNED"
+    },
+    {
+      "schema_version": 2,
+      "kind": "WorkPackage",
+      "wp_id": "AUD-W10",
+      "phase": "NOW",
+      "title": "research report/manifest/JIT",
+      "depends_on": [
+        "AUD-W09"
+      ],
+      "exit_criteria": [
+        "CKRS strict audit 無 missing/unresolved、manifest verify ok、JIT COMPLETE"
+      ],
+      "rollback": "由 sources/lanes 重建",
+      "write_scope": [
+        "research/research-report.md",
+        "research/evidence-ledger.json",
+        "research/report-audit.json",
+        "research/delivery-manifest.json"
+      ],
+      "status": "PLANNED"
+    },
+    {
+      "schema_version": 2,
+      "kind": "WorkPackage",
+      "wp_id": "AUD-W11",
+      "phase": "NOW",
+      "title": "closeout/publish/handoff",
+      "depends_on": [
+        "AUD-W10"
+      ],
+      "exit_criteria": [
+        "fresh review、Git commit/push/readback、root additive index"
+      ],
+      "rollback": "保留本地 git 歷史；不 force push",
+      "write_scope": [
+        "README.md",
+        "PLAN.md",
+        "TASKS.md",
+        "CLOSEOUT.md",
+        "HANDOFF.md",
+        "MANIFEST.json",
+        "assurance/github/"
+      ],
+      "status": "PLANNED"
+    }
+  ]
+}

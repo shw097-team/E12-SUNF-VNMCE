@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "kind": "SOURCE_REVERSE_AUDIT_REMEDIATED",
+  "claim_scope": "TEST_ENV_ONLY",
+  "explicit_source_locator_checks": 38,
+  "invalid_locators": [],
+  "prior_redteam_audit": {
+    "path": "research/lanes/redteam_gap/source_reverse_audit.json",
+    "known_prior_broken_locators": [
+      "CLOSEOUT.md:1-12",
+      "CLOSEOUT_v1.1.2-r3.md:11-12"
+    ],
+    "known_prior_ambiguous": "CLOSEOUT_v1.1.2-r3.md:§2"
+  },
+  "resolved_in_remediation": [
+    "CLOSEOUT.md:1-12 -> CLOSEOUT.md:1-5 (actual 11-line file)",
+    "CLOSEOUT_v1.1.2-r3.md:11-12 -> version/date claims use :1-5; incomplete items use :11 separately",
+    "E12 v1 global-upgrade count 83 -> 82 (recomputed)"
+  ],
+  "unresolved": []
+}

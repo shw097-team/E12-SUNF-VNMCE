@@ -1,0 +1,206 @@
+{
+  "schema_version": 1,
+  "kind": "FRESH_REVIEW_RECEIPT",
+  "verdict": "ACCEPT",
+  "reviewed_at": "2026-12-25T12:51:06Z",
+  "claim_scope": "TEST_ENV_ONLY / CANDIDATE / HOLD / FAIL-CLOSED; fresh-context independent review; no Owner ACK, formal qualification, J5, host attestation, or production release; no execution of source-mine/database/HY-LTK_Workspace programs, no credential read, no network",
+  "blocking_findings": [],
+  "non_blocking_notes": [
+    {
+      "id": "NB-1",
+      "topic": "AFC allow_example_refs escape hatch",
+      "detail": "harness/global_audit_gate.py:366 skips AFC_ASSET_REGISTRY_REQUIRED when rec.allow_example_refs is truthy; direct validate_afc_candidate(rec, None) returns [] in probe. Field is absent from schema (additionalProperties=false) and validate_example always supplies a registry, so not reachable via schema/examples; recommend removing or restricting to internal use."
+    },
+    {
+      "id": "NB-2",
+      "topic": "Navigator scope check is conditional",
+      "detail": "harness/global_audit_gate.py:219-230 only checks scope mismatch when request_scope/adapter_scope and registry record scope are both truthy; probe REUSE without scope or registry missing scope returns []. All required six-decision and registry qualified/current/scope-mismatch tests exist with adapter_scope present and were executed."
+    },
+    {
+      "id": "NB-3",
+      "topic": "Ledger remediation_refs pointers",
+      "detail": "G-RT-18/G-RT-20 remediation_refs still cite test_compile_ir4_and_navigator_and_afc, not the dedicated test_navigator_six_decisions_positive_and_negative / test_afc_asset_key_and_ref_resolution (new names appear in oracle text). All test refs exist and run; suggest syncing build_gap_ledger.py."
+    },
+    {
+      "id": "NB-4",
+      "topic": "Blueprint bytes detail is CRLF-normalized text length",
+      "detail": "remediated_blueprints_integrity reports sunf_bytes=174385 / e12_bytes=132740 from read_text() universal newlines; raw file bytes are 175833 / 133899, matching numeric ledger and hashes (verified). Cosmetic naming only."
+    },
+    {
+      "id": "NB-5",
+      "topic": "Harness/verifier write receipts during runs",
+      "detail": "redteam_negative_runner.run_all() writes assurance/redteam-negative-runner.json; verifier writes assurance/global-audit-verify.json and deliverables/remediation/SOURCE_REVERSE_AUDIT.json. This review redirected writes to temp and confirmed workspace unchanged and receipt byte-identical."
+    },
+    {
+      "id": "NB-6",
+      "topic": "CKRS JIT O6/O7/O8 pending",
+      "detail": "jit status IN_PROGRESS, triggered false, gap_rounds 1, required_missing [O7,O8], O6 NOT_TRIGGERED, O7/O8 PENDING; report-audit ok and 48-file research manifest verify ok. Expected closeout after this ACCEPT."
+    },
+    {
+      "id": "NB-7",
+      "topic": "semantic_errors AfcCandidate direct call",
+      "detail": "harness/global_audit_gate.py:1094 calls validate_afc_candidate(obj) without registry and fail-closes with AFC_ASSET_REGISTRY_REQUIRED; validate_example intercepts AfcCandidate at :1121-1124 with registry, so no bypass path."
+    }
+  ],
+  "commands": [
+    {
+      "cmd": "python -B -m unittest discover -s harness -p 'test_global_audit_gate.py' -v",
+      "exit_code": 0,
+      "result": "Ran 23 tests in 0.031s; OK; includes test_afc_asset_key_and_ref_resolution ok and test_navigator_six_decisions_positive_and_negative ok",
+      "redirected_writes": [
+        "assurance/redteam-negative-runner.json"
+      ]
+    },
+    {
+      "cmd": "python -B harness/redteam_negative_runner.py",
+      "exit_code": 0,
+      "result": "{\"total\": 47, \"caught\": 47, \"missed\": []}",
+      "redirected_writes": [
+        "assurance/redteam-negative-runner.json"
+      ],
+      "receipt_sha256": "AD13E462BF8F21D37C2F6B991078289A7C19AB8719D24FFF25CB7C26223B907F",
+      "receipt_matches_workspace": true
+    },
+    {
+      "cmd": "python -B harness/global_audit_verify.py (before v3 files written)",
+      "exit_code": 1,
+      "result": "{\"ok\": false, \"passed\": 17, \"total\": 19, \"failed\": [\"fresh_review_v3_accept_preserves_v1_v2_reject\", \"ckrs_jit_and_strict_report_manifest\"], \"receipt\": \"assurance/global-audit-verify.json\"}",
+      "passed": 17,
+      "total": 19,
+      "passed_checks": [
+        "toolchain_receipts_and_live_binding",
+        "aes_goal_plan_activation",
+        "source_inventory_recompute_and_required_set",
+        "lanes_and_negative_cases_present",
+        "gap_remediation_ledger_complete",
+        "contract_v2_schema_examples_and_cross_refs",
+        "traceability_16_contracts_24_invariants_12_events",
+        "tool_matrix_167_named_and_anti_downgrade",
+        "requirements_goals_wp_acceptance_chain",
+        "strict_six_member_bundle",
+        "remediated_blueprints_integrity",
+        "authority_clause_adr_flywheel_profile_ledgers",
+        "numeric_ledger_recompute",
+        "source_reverse_explicit_locators_valid",
+        "evaluation_not_run_and_claim_ceiling",
+        "unit_tests_global_audit_gate_pass",
+        "redteam_47_mutations_executed_and_caught"
+      ],
+      "failed_details": {
+        "fresh_review_v3_accept_preserves_v1_v2_reject": {
+          "v3_present": false,
+          "v1_v2_reject_preserved": true,
+          "v3_accept": false
+        },
+        "ckrs_jit_and_strict_report_manifest": {
+          "jit_status": "IN_PROGRESS",
+          "triggered": false,
+          "gap_rounds": 1,
+          "node_bad": [
+            "O6",
+            "O7",
+            "O8"
+          ],
+          "report_audit_ok": true,
+          "manifest_ok": true
+        }
+      },
+      "redirected_writes": [
+        "assurance/redteam-negative-runner.json (x2)",
+        "assurance/global-audit-verify.json",
+        "deliverables/remediation/SOURCE_REVERSE_AUDIT.json"
+      ]
+    },
+    {
+      "cmd": "read-only python -B AFC/Navigator tamper probe",
+      "exit_code": 0,
+      "result": "AFC tamper probes (asset_key garbage, content_digest mismatch, unknown record_id, wrong kind, revision/profile mismatch, wrong-kind recomputed key, unknown evidence ref, bool placeholder registry, authority_granted true, registry profile/digest/revision/record_id mismatch, missing registry) all rejected with specific AFC_* errors via validate_afc_candidate and validate_example; legal example ok. Navigator six-decision positives all [] and example ok; all negatives rejected; registry CANDIDATE/not-current/scope-mismatch/bool/missing-registry rejected with NAV_* errors."
+    },
+    {
+      "cmd": "read-only python -B ledger/traceability/bundle/authority probe",
+      "exit_code": 0,
+      "result": "98 gaps (68 CLOSED, 30 partial+residual); G-RT-11 16/16 AC-GAUD-001..016; G-RT-14/27 18 definitions/18 examples; G-RT-18 six-decision test cited; G-RT-20 asset_key/KAF registry oracle with runtime residual HOLD; old 34/34 and 13-example only as labelled history; traceability 19 distinct refs all in actual 23 tests; bundle 6 files and digests ok; authority clause CANDIDATE_OWNER_HOLD; 10 eval arms NOT_RUN; 12 OPEN_HOLD holds."
+    },
+    {
+      "cmd": "python -B harness/global_audit_verify.py (after writing v3 ACCEPT review files)",
+      "exit_code": 1,
+      "result": "{\"ok\": false, \"passed\": 18, \"total\": 19, \"failed\": [\"ckrs_jit_and_strict_report_manifest\"], \"receipt\": \"assurance/global-audit-verify.json\"}",
+      "passed": 18,
+      "total": 19,
+      "fresh_review_check": {
+        "v3_present": true,
+        "v1_v2_reject_preserved": true,
+        "v3_accept": true
+      },
+      "only_failed": "ckrs_jit_and_strict_report_manifest (expected pending O6/O7/O8: report_audit_ok true, manifest_ok true)",
+      "redirected_writes": [
+        "assurance/redteam-negative-runner.json (x2)",
+        "assurance/global-audit-verify.json",
+        "deliverables/remediation/SOURCE_REVERSE_AUDIT.json"
+      ],
+      "final_snapshot_diff": "only 2 added files: fresh_review_v3.json, FRESH_REVIEW_v3.md; all 179 pre-existing files byte-identical"
+    }
+  ],
+  "closure": {
+    "B2-R1": {
+      "status": "CLOSED",
+      "gap": "G-RT-20",
+      "evidence": [
+        "harness/global_audit_gate.py:285-286 compute_asset_key",
+        "harness/global_audit_gate.py:289-370 validate_afc_candidate recompute/registry/evidence membership",
+        "harness/global_audit_gate.py:1106-1128 validate_example independent example registries",
+        "harness/test_global_audit_gate.py:529-546 test_afc_asset_key_and_ref_resolution executed ok",
+        "deliverables/GAP_REMEDIATION_LEDGER.json:1955-1974 G-RT-20 updated; runtime lookup residual HOLD",
+        "deliverables/remediation/E12_v2_REMEDIATION_ANNEX.md:63-65 R-E12-09 matches"
+      ]
+    },
+    "B2-R2": {
+      "status": "CLOSED",
+      "gaps": [
+        "G-RT-18",
+        "G-RT-11",
+        "G-RT-14",
+        "G-RT-27"
+      ],
+      "evidence": [
+        "harness/test_global_audit_gate.py:560-597 test_navigator_six_decisions_positive_and_negative executed ok",
+        "harness/global_audit_gate.py:208-249 validate_navigator rules",
+        "deliverables/GAP_REMEDIATION_LEDGER.json:1764-1783 G-RT-11 16/16 AC-GAUD-001..016",
+        "deliverables/GAP_REMEDIATION_LEDGER.json:1828-1847 G-RT-14 18 defs/18 examples",
+        "deliverables/GAP_REMEDIATION_LEDGER.json:1913-1932 G-RT-18 six decisions",
+        "deliverables/GAP_REMEDIATION_LEDGER.json:2103-2122 G-RT-27 18 examples"
+      ]
+    }
+  },
+  "boundary_confirmations": {
+    "B1": "CLOSED: verifier parses actual 23 test names and traceability 16 contracts/24 invariants/12 events validates with 0 errors; 19 distinct trace refs all actual.",
+    "B3": "CLOSED: numeric ledger/session-inventory recomputed via extended-length prefix; 65/36,542,820/64, 82/723,040, HY 5,796/770,325,182, DB 2,953/407,955,505, SUNF 0/0; blueprint raw bytes/SHA match.",
+    "authority_clause": "ASC-SUNF-E12-001 status CANDIDATE_OWNER_HOLD; declared_effect CANDIDATE_PROJECTION_ONLY; effective_from HOLD; fail_closed_code AUTHORITY_UNRATIFIED_HOLD; ratifier OWNER_ADR.",
+    "evaluation_arms": "A0-A4 and B0-B4 all NOT_RUN; AAT-07/08 NOT_RUN in SUNF v4.",
+    "open_hold": "OPEN_HOLD_REGISTER status HOLD with 12 holds OH-01..OH-12.",
+    "schema_examples": "18 definitions and 18 examples, all validate_example ok.",
+    "bundle": "6 files, 5 members hashes ok, bundle_digest e45e593623f5880df65204598cd1850e0a66089b9c6502cee028e84ca9f9d7ec.",
+    "source_manifest": "research/source-manifest.json 7 entries all bytes/SHA match actual files.",
+    "v1_v2_unchanged_sha256": {
+      "FRESH_REVIEW.md": "71933DFF7767B37659E9F9D2AE75AC05E09575F35E23BF7BEDC696E07057FBDE",
+      "fresh_review.json": "D5C24B49D95DB893929E1FB33FBDCD7B53DEE1B2284FA037A676352FEE9842FA",
+      "FRESH_REVIEW_v2.md": "08FA020614946AD1D3068D44E394F030D01D9260E717C44C2EF4630DE7FFE26C",
+      "fresh_review_v2.json": "5EBA8F216DCC70686688A74D0C03E9A7DA15D9639953E97E8DC3C27B0855EA68"
+    }
+  },
+  "residual_holds": [
+    "OH-01",
+    "OH-02",
+    "OH-03",
+    "OH-04",
+    "OH-05",
+    "OH-06",
+    "OH-07",
+    "OH-08",
+    "OH-09",
+    "OH-10",
+    "OH-11",
+    "OH-12",
+    "CKRS JIT O6/O7/O8 pending closeout"
+  ]
+}

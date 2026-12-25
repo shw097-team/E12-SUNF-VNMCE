@@ -1,0 +1,718 @@
+{
+  "metadata": {
+    "lane": "lane-contract-sunf",
+    "scope": "sunf_intent",
+    "date": "2026-12-25",
+    "mode": "READ_ONLY_RESEARCH",
+    "claim_ceiling": "SOURCE_LOCATOR_AUDIT_ONLY; NOT_OWNER_RATIFIED; NOT_PRODUCT_QUALIFICATION",
+    "source_hashes": {
+      "SUNF-VNMCE V2.0-HMGF_討論.md": "bc726a01830c97e4fbff6182c762f8c8c9148b3326f3e9a5fb0d20ed87aa994a",
+      "SUNF-VNMCE_V2.0-HMGF_工程整合藍圖.md": "4e5cd76c896033432512110663b8c033be985b64513dbd7720b835142d75c312",
+      "E12-CRE × E12-KAF_工程整合藍圖.md": "daff5a31bb024a8df946b2230082c9000bdb2c1cf788cbad36aba84ede396115"
+    }
+  },
+  "gaps": [
+    {
+      "gap_id": "SI-01",
+      "title": "SUNF 討論把 L5/L6 明列給 ONE ECP／Native PEP／TQAEP，v3 卻以 AES-EAG／AES-IAG 承接且無最高位階明示授權",
+      "severity": "BLOCKER",
+      "category": "original_intent_fidelity",
+      "source_evidence": [
+        {
+          "file": "source/SUNF-VNMCE V2.0-HMGF_討論.md",
+          "line": "13515",
+          "quote": "RPEP・Native Habitat・ONE ECP・Native PEP"
+        },
+        {
+          "file": "source/SUNF-VNMCE V2.0-HMGF_討論.md",
+          "line": "13519",
+          "quote": "SUNDF・PER・Effect Ledger・ONE TQAEP"
+        },
+        {
+          "file": "source/SUNF-VNMCE V2.0-HMGF_討論.md",
+          "line": "13691",
+          "quote": "TY-UFP 負責形成候選配置，HFP 定義合格自治單元的條件，Semantic Topology JIT 負責任務組合，ONE ECP 負責正式作用准入。"
+        },
+        {
+          "file": "source/SUNF-VNMCE V2.0-HMGF_討論.md",
+          "line": "14669",
+          "quote": "AES 是施工控制責任，SUNF 是運行控制責任。兩者透過正式契約連動，不應互相取代。"
+        },
+        {
+          "file": "source/SUNF-VNMCE V2.0-HMGF_討論.md",
+          "line": "15101",
+          "quote": "MHC Core × TY-UFP／HFP × SUNDF 局部投影 × RPDF／QSRF 共同可行性 × Semantic Topology JIT × ONE ECP／TQAEP"
+        },
+        {
+          "file": "AES_CKRS_LOOP_SUNF_HMGF_BLUEPRINT_V3_2026-12-24/deliverables/SUNF-VNMCE_V2.0-HMGF_工程整合藍圖.md",
+          "line": "148",
+          "quote": "Native Actuation：RPEP／Native Habitat／AES Execution Admission（AES-EAG；legacy ECP/Native PEP alias）"
+        },
+        {
+          "file": "AES_CKRS_LOOP_SUNF_HMGF_BLUEPRINT_V3_2026-12-24/deliverables/SUNF-VNMCE_V2.0-HMGF_工程整合藍圖.md",
+          "line": "149",
+          "quote": "Evidence & Assurance：SUNDF／PER／Effect Ledger／AES Independent Assurance（AES-IAG；legacy TQAEP alias）"
+        }
+      ],
+      "affected_blueprint_section": [
+        "SUNF v3 §0.1、§1.4 C-09、§2.2 L5/L6、§4.1、§4.4-4.5、§7.1、§9.3、§12.4、Appendix B"
+      ],
+      "why_it_matters": "最高位階的 SUNF 討論把 Runtime 作用准入與獨立驗收明列在 L5/L6 的 ONE ECP/Native PEP 與 ONE TQAEP，並把 AES 限定為施工控制；v3 以本地 AES 功能證據把它們改成 AES-EAG/AES-IAG，實質替換了原架構權威。這不是名稱清理，而是原始意圖/責任邊界改版；沒有 Owner 核准或上位條款，讀者無法判斷應遵循哪一版。",
+      "recommended_repair": "在 v3 首頁與 §4.1 加入具名、帶版本的「上位承接／legacy alias」條款：明列 D:13515/13519/14669/15101 為上位，v3 的 AES-EAG/AES-IAG 為 CANDIDATE OVERRIDE，成因為本地 AES 功能證據但尚未取代上位。條款必須指定唯一 writer、scope_class、從何時生效、Owner ADR 批准條件、未批准時的預設（回 D 之 L5/L6 或 HOLD）。不得用 v3 自己證明取代正當性。",
+      "regression_oracle": "authority graph 檢查：若 Owner ADR 未簽，任何將 L5/L6 正式列為 AES 終審的文件版本判 `UNRATIFIED_AUTHORITY_OVERRIDE`；已簽版本必須引用 ADR id、受影響行號、legacy alias、唯一 writer 與 rollback target。",
+      "residual_hold": "HOLD：需要 Owner 對「是否改寫 D 第 13515/13519/14669 行的責任邊界」作明確新授權。"
+    },
+    {
+      "gap_id": "SI-02",
+      "title": "SUNDF 七類狀態分型（Canonical/Local/Candidate/Predicted/Observed/Reconciled/Historical）遭壓成單一 canonical state 標籤",
+      "severity": "MAJOR",
+      "category": "destructive_omission",
+      "source_evidence": [
+        {
+          "file": "source/SUNF-VNMCE V2.0-HMGF_討論.md",
+          "line": "13972",
+          "quote": "SUNDF 應區分七類狀態：Canonical、Local、Candidate、Predicted、Observed、Reconciled、Historical。"
+        },
+        {
+          "file": "source/SUNF-VNMCE V2.0-HMGF_討論.md",
+          "line": "13974",
+          "quote": "唯一事實來源的含義是唯一邏輯權威及正式提交契約，不代表只能部署單一資料庫，也不代表系統記錄必然等於外部世界真相。"
+        },
+        {
+          "file": "AES_CKRS_LOOP_SUNF_HMGF_BLUEPRINT_V3_2026-12-24/deliverables/SUNF-VNMCE_V2.0-HMGF_工程整合藍圖.md",
+          "line": "144",
+          "quote": "SUNDF 是唯一正式狀態來源"
+        }
+      ],
+      "affected_blueprint_section": [
+        "SUNF v3 §2.2 L1、§2.6 L1、§6.1-6.4 Effect/Readback、§9.1 16 契約、§9.4 Record Envelope"
+      ],
+      "why_it_matters": "原意把正式事實、局部/候選/預測/觀測/已對帳/歷史明確分型，避免把預測或 AI 摘要當 canonical fact。v3 只留下「SUNDF 是唯一正式狀態來源」與通用 status，沒有七類分類與提交規則；EffectReceipt、PER 與研究 claim 可能共享誤導性 canonical 標籤，使 INV-02/13 難以落實。",
+      "recommended_repair": "在 §9.4 或新子節加入 SUNDF 七狀態 registry：每一狀態的定義、允許轉移（尤其只有已對帳結果可進入正式提交）、事件/writer、readback/evidence 要求與負例；將 `Predicted`、`Observed`、`Reconciled` 與 `Canonical` 分欄而非同值。",
+      "regression_oracle": "schema 驗證每筆 SUNDF 狀態限七值且具來源；候選/預測/觀測不得直接標 Canonical；無 reconcile evidence 的 Observed→Canonical 轉移必 `CONTRACT_VIOLATION`。",
+      "residual_hold": "HOLD：七狀態的 exact schema 與 transition matrix 尚待 Owner/獨立審查凍結。"
+    },
+    {
+      "gap_id": "SI-03",
+      "title": "SUNMF 七種認知路徑與「模型切換不改 Cell 身分、不自動移交授權」規則被省略",
+      "severity": "MAJOR",
+      "category": "destructive_omission",
+      "source_evidence": [
+        {
+          "file": "source/SUNF-VNMCE V2.0-HMGF_討論.md",
+          "line": "13982",
+          "quote": "本地模型或符號函數"
+        },
+        {
+          "file": "source/SUNF-VNMCE V2.0-HMGF_討論.md",
+          "line": "13986",
+          "quote": "蒸餾為本地能力候選"
+        },
+        {
+          "file": "source/SUNF-VNMCE V2.0-HMGF_討論.md",
+          "line": "13990",
+          "quote": "模型切換不能改變 Cell 身分，也不能將原有授權自動傳遞給新模型。"
+        },
+        {
+          "file": "AES_CKRS_LOOP_SUNF_HMGF_BLUEPRINT_V3_2026-12-24/deliverables/SUNF-VNMCE_V2.0-HMGF_工程整合藍圖.md",
+          "line": "144",
+          "quote": "SUNDF／SUNMF／World Fabric／Capability Fabric"
+        }
+      ],
+      "affected_blueprint_section": [
+        "SUNF v3 §2.2 L1、§2.6 L1、§4.4、§9.2 INV-01/04、§9.3 CapabilityQualified"
+      ],
+      "why_it_matters": "原意把認知路徑分為 LOCAL/EXTERNAL/PEER/COMPOSE/INTERNALIZE/DEFER/REJECT，並要求模型 rebinding 不改變身分也不繼承舊授權。v3 只保留 SUNMF 名稱，沒有路徑分類與 rebinding gate；後續實作可能不慎把舊 grant/資格綁到新模型。",
+      "recommended_repair": "新增 SUNMF 七路徑表、各自契約與 COST/eligibility 欄位；加入 model rebinding 規則：cell_id 不變、capability 綁定新 revision、授權須重新判定且不得沿用舊 receipt；INTERNALIZE 僅產生候選，DEFER/REJECT 保留理由與反例。",
+      "regression_oracle": "負例：同一 Cell 換模型後重用舊 grant → `DENY`；新模型未 qualification → `HOLD`；七路徑任一非法字串拒收；INTERNALIZE 直接 ACTIVE → `QUARANTINE`。",
+      "residual_hold": "HOLD：SUNMF adapter/路徑 schema 與授權重綁實機介面尚未實作。"
+    },
+    {
+      "gap_id": "SI-04",
+      "title": "QRAE 六條件 eligibility 公式及 Eligible≠Authorized≠Accepted 的三段分離被遺漏",
+      "severity": "MAJOR",
+      "category": "destructive_omission",
+      "source_evidence": [
+        {
+          "file": "source/SUNF-VNMCE V2.0-HMGF_討論.md",
+          "line": "14006",
+          "quote": "能力資格、正式授權及任務結果是三個不同判定。"
+        },
+        {
+          "file": "source/SUNF-VNMCE V2.0-HMGF_討論.md",
+          "line": "14014",
+          "quote": "QRAE 應映射至原有 Capability Discovery、Model Binding、ECP 及資格 Registry。"
+        },
+        {
+          "file": "source/SUNF-VNMCE V2.0-HMGF_討論.md",
+          "line": "14016",
+          "quote": "不另建佛緣控制器或能力授權系統。"
+        },
+        {
+          "file": "AES_CKRS_LOOP_SUNF_HMGF_BLUEPRINT_V3_2026-12-24/deliverables/SUNF-VNMCE_V2.0-HMGF_工程整合藍圖.md",
+          "line": "678",
+          "quote": "獨立 receipt、scope、expiry；不是自動 ACTIVE。"
+        }
+      ],
+      "affected_blueprint_section": [
+        "SUNF v3 §2.2 L1/L2、§4.4、§7.3 四軸、§9.2 INV-05、§9.3 CapabilityQualified"
+      ],
+      "why_it_matters": "原典用 QRAE 的 Need∧Compatible∧Qualified∧Trusted∧PolicyAllows∧ResourceFeasible 先把 eligibility 與 Authorized、Accepted 分開，並明令不得另建資格/授權控制器。v3 在第 678 行僅保留 event 性質，沒有六條件與一對一映射，可能把「eligibility」錯當成作用權或另造資格服務。",
+      "recommended_repair": "加入 QRAE 六合取式與三個 implication 禁則（Eligible ⇏ Authorized ⇏ Accepted），明列每一項資料來源及映射：Capability Discovery→12-EDD/KAF、Model Binding→SUNMF、Policy/Authorize→AES-EAG、Qualification→AES-IAG/Owner。QRAE 只作 derived view，不得成為新控制器。",
+      "regression_oracle": "四個 golden cases：Eligible=true 但 Authorized=false、Authorized=true 但 Accepted=false、缺 PolicyAllows、缺 ResourceFeasible；均不得產生 effect 或 Qualification。若系統新增 `QRAE` 寫入者或 grant API，判 `DUPLICATE_AUTHORITY`。",
+      "residual_hold": "HOLD：QRAE 映射與 AES-EAG/AES-IAG 的 authority 裁決（SI-01）綁定，需先解。"
+    },
+    {
+      "gap_id": "SI-05",
+      "title": "HFP／TY-UFP 的生成責任、太乙 14 項概念映射與十三項候選函數只剩名稱/WP 標籤",
+      "severity": "MAJOR",
+      "category": "destructive_omission",
+      "source_evidence": [
+        {
+          "file": "source/SUNF-VNMCE V2.0-HMGF_討論.md",
+          "line": "13627",
+          "quote": "既有 E10 藍圖已明確將太乙定位為 HFP（Holon Formation Profile），而非新增 Agent OS"
+        },
+        {
+          "file": "source/SUNF-VNMCE V2.0-HMGF_討論.md",
+          "line": "13640",
+          "quote": "| 火候 | Staged Qualification／Risk Budget |"
+        },
+        {
+          "file": "source/SUNF-VNMCE V2.0-HMGF_討論.md",
+          "line": "13648",
+          "quote": "## 6.2 太乙十三章的候選 AFC 方向"
+        },
+        {
+          "file": "source/SUNF-VNMCE V2.0-HMGF_討論.md",
+          "line": "13691",
+          "quote": "TY-UFP 負責形成候選配置，HFP 定義合格自治單元的條件，Semantic Topology JIT 負責任務組合，ONE ECP 負責正式作用准入。"
+        },
+        {
+          "file": "AES_CKRS_LOOP_SUNF_HMGF_BLUEPRINT_V3_2026-12-24/deliverables/SUNF-VNMCE_V2.0-HMGF_工程整合藍圖.md",
+          "line": "146",
+          "quote": "MHC Native Runtime：TY-UFP／HFP／HJ-CTEP、Self-Core、Chart、Boundary、Local Bounded Recovery & Admission Guard"
+        },
+        {
+          "file": "AES_CKRS_LOOP_SUNF_HMGF_BLUEPRINT_V3_2026-12-24/deliverables/SUNF-VNMCE_V2.0-HMGF_工程整合藍圖.md",
+          "line": "900",
+          "quote": "WP03 HFP/TY-UFP"
+        }
+      ],
+      "affected_blueprint_section": [
+        "SUNF v3 §2.2 L3、§2.4、§2.5 生命週期、§2.6、§10.1、§12.6 WP03"
+      ],
+      "why_it_matters": "原意用 HFP 定義何謂合格自治單元、TY-UFP 形成候選配置，並以此支撐「一體生成，萬相具現」。v3 只有名稱與 WP，沒有責任分界、輸入參數、候選選擇式或候選映射，也沒有把 13 章/14 映射作為研究候選保留；MHC 生命週期從 LATENT 開始，等於跳過它如何生成與何時合格的定義。",
+      "recommended_repair": "在 §2.6 後新增 HFP×TY-UFP 子節：列太乙概念對工程欄位（至少元神/識神/守中/回光/火候/金華）、13 章候選函數清單、`c* = Select(Ω_t, T_t, X_t, Γ_t, B_t)` 的輸入欄，以及 HFP 合格條件；全部標 CANDIDATE，原典版本/權利待定，且不得新增 Agent OS 或第 13 經。",
+      "regression_oracle": "陰性案例：缺 T/X/Γ/B 任一即不得產生 c*；未通過 HFP 條件不得進 SPAWN/ACTIVE；把 HFP 當新 OS/Runtime 判 REJECT。正面案例需以同一組輸入得到可重算候選與理由。",
+      "residual_hold": "HOLD：太乙原典版本/章序/權利與 13 章映射尚待獨立來源核對。"
+    },
+    {
+      "gap_id": "SI-06",
+      "title": "L2 數學織構 RPDF/RPS/RPD/RPF、QSRF、VAGF、MGC 的責任分型只剩縮寫",
+      "severity": "MAJOR",
+      "category": "destructive_omission",
+      "source_evidence": [
+        {
+          "file": "source/SUNF-VNMCE V2.0-HMGF_討論.md",
+          "line": "14022",
+          "quote": "Typed Relation／Incidence"
+        },
+        {
+          "file": "source/SUNF-VNMCE V2.0-HMGF_討論.md",
+          "line": "14026",
+          "quote": "局部相容、能力耦合及聯合求解"
+        },
+        {
+          "file": "source/SUNF-VNMCE V2.0-HMGF_討論.md",
+          "line": "14030",
+          "quote": "其中 RPDF 不應被 HMGF 取代。"
+        },
+        {
+          "file": "AES_CKRS_LOOP_SUNF_HMGF_BLUEPRINT_V3_2026-12-24/deliverables/SUNF-VNMCE_V2.0-HMGF_工程整合藍圖.md",
+          "line": "145",
+          "quote": "HQCD × HQMCF-QFC／RPDF × QSRF／VAGF × MGC"
+        },
+        {
+          "file": "AES_CKRS_LOOP_SUNF_HMGF_BLUEPRINT_V3_2026-12-24/deliverables/SUNF-VNMCE_V2.0-HMGF_工程整合藍圖.md",
+          "line": "837",
+          "quote": "`VAGF / MGC / QSRF / FGCC / BGCC`"
+        }
+      ],
+      "affected_blueprint_section": [
+        "SUNF v3 §2.2 L2、§2.6、§11.2、§12.4.2 第 4 項"
+      ],
+      "why_it_matters": "原典逐一定義 RPF（typed relation）、RPS（configuration propensity/value/risk）、RPD（state transition/topology evolution）、RPDF（multi-scale joint feasibility/dynamic regulation）、QSRF、VAGF、MGC，並要求 HMGF 提供組合對象而不取代 RPDF。v3 把它們集中列成縮寫，沒有詞義/責任表，後續實作容易把關係、狀態、價值、資源與共同求解混為一層。",
+      "recommended_repair": "加入 7 列 L2 責任表（與 D:14020–14030 對應），每列列輸入、輸出、禁止越界與最小算法示例；明示 HMGF 是組合對象/邊界/局部狀態形式，RPDF 不被其取代；與 SI-09 共同可行公式對齊。",
+      "regression_oracle": "詞彙/schema 檢查七個縮寫各有唯一 role 與非空定義；任何把 VAGF/MGC/QSRF/RPDF 當同一 score 或讓 HMGF 取代 RPDF 的映射判 `MISLABELED_ROLE`； `RPDF` 不得成為中央 Harness/控制權威。",
+      "residual_hold": "HOLD：各構件演算法與資料型別尚無實作收據；正式 schema 待 Owner。"
+    },
+    {
+      "gap_id": "SI-07",
+      "title": "Dynamic Holarchy 的型別關係約束、DCL 九欄與作用端 fencing 檢查遭省略",
+      "severity": "MAJOR",
+      "category": "destructive_omission",
+      "source_evidence": [
+        {
+          "file": "source/SUNF-VNMCE V2.0-HMGF_討論.md",
+          "line": "13717",
+          "quote": "| `contains` | 有界、無循環包含 |"
+        },
+        {
+          "file": "source/SUNF-VNMCE V2.0-HMGF_討論.md",
+          "line": "13718",
+          "quote": "| `delegates` | 委派權限衰減及循環防護 |"
+        },
+        {
+          "file": "source/SUNF-VNMCE V2.0-HMGF_討論.md",
+          "line": "13734",
+          "quote": "DCL（Dynamic Coordination Lease）應具備以下候選欄位："
+        },
+        {
+          "file": "source/SUNF-VNMCE V2.0-HMGF_討論.md",
+          "line": "13748",
+          "quote": "DCL 必須由原生權威承載，並由實際作用端檢查 fencing token；僅在協調者內部記錄 token 無法防止 split-brain。"
+        },
+        {
+          "file": "AES_CKRS_LOOP_SUNF_HMGF_BLUEPRINT_V3_2026-12-24/deliverables/SUNF-VNMCE_V2.0-HMGF_工程整合藍圖.md",
+          "line": "147",
+          "quote": "動態組合、typed DAG、DCL、Adaptive Cover、Re-charting"
+        }
+      ],
+      "affected_blueprint_section": [
+        "SUNF v3 §2.2 L4、§2.3 MHC、§5.2 Handoff、§6.2 admission、§12.2 Runtime DAG、§12.3 bounded recovery"
+      ],
+      "why_it_matters": "原意用八種 typed relations 分清 contains/delegates/depends_on/cooperates_with/observes/grants/feeds_back/supersedes，並限制授權/證明不得成環；DCL 需 scope_ref、coordinator_id、authority_ref、epoch、fencing_token、budget_ref、expires_at、revocation_ref、handover_ref，且實際作用端必須檢查 token。v3 僅列 DCL 名稱，沒有關係約束與欄位，舊協調者可 split-brain/越權。",
+      "recommended_repair": "在 §2.2/§12.2 加入 8 關係規則表與 DCL strict schema（九欄），將 DCL 的 authority_ref/fencing 綁到最終裁決後的 AES/SUNF lease；要求 effect receiver 而非只有協調者驗 token；加入 handover 的 effect ledger 對帳。",
+      "regression_oracle": "圖與 schema：contains/delegates/depends_on/feeds_back 成環即 BLOCK；缺任一 DCL 欄位即 REJECT；過期/舊 epoch token 在 receiver 被接受即 `FENCE_VIOLATION`；協調者僅本地記 token 不算通過。",
+      "residual_hold": "HOLD：DCL 最終發放者與 token 驗證介面取決於 SI-01 Owner 裁決。"
+    },
+    {
+      "gap_id": "SI-08",
+      "title": "混合數學剖面、BoundaryMapSpec 七必要欄與 Atlas/Boundary、維度分離被省略",
+      "severity": "MAJOR",
+      "category": "destructive_omission",
+      "source_evidence": [
+        {
+          "file": "source/SUNF-VNMCE V2.0-HMGF_討論.md",
+          "line": "13758",
+          "quote": "Graph／Hypergraph"
+        },
+        {
+          "file": "source/SUNF-VNMCE V2.0-HMGF_討論.md",
+          "line": "13798",
+          "quote": "這五種數學剖面應建立於現有 RPDF、QSRF、HQCD 及 QFC 之內，而不是另外建立五套 Runtime。"
+        },
+        {
+          "file": "source/SUNF-VNMCE V2.0-HMGF_討論.md",
+          "line": "13854",
+          "quote": "`source_schema`、`target_schema`、`applicability`、`preserved_invariants`、`loss_class`、`provenance_ref`、`reversibility`"
+        },
+        {
+          "file": "source/SUNF-VNMCE V2.0-HMGF_討論.md",
+          "line": "13856",
+          "quote": "不能把所有 API 轉換都稱為同胚，也不能把所有資料投影都視為無損全像對偶。"
+        },
+        {
+          "file": "source/SUNF-VNMCE V2.0-HMGF_討論.md",
+          "line": "13870",
+          "quote": "SUNF 應分離拓撲維度、狀態維度、組合元數及 Holarchy 尺度。"
+        },
+        {
+          "file": "AES_CKRS_LOOP_SUNF_HMGF_BLUEPRINT_V3_2026-12-24/deliverables/SUNF-VNMCE_V2.0-HMGF_工程整合藍圖.md",
+          "line": "631",
+          "quote": "邊界、作用條件、權限與輸入輸出契約"
+        }
+      ],
+      "affected_blueprint_section": [
+        "SUNF v3 §2.2 L2、§2.6、§9.1 BoundaryContract/BoundaryMapSpec/ProjectionContract、§11.2"
+      ],
+      "why_it_matters": "原意不是把全部運算強制成單一流形，而是分型 Graph/Hypergraph、Cell Complex、Cellular Sheaf、Manifold/Atlas、Hybrid Dynamics；一般 Boundary Map 可不可逆，必須保留七欄描述資訊損失/不變量/可逆性。v3 只列 BoundaryContract 概括句，未保留七欄或維度分離，將使投影安全與相容性判定不可機檢（INV-02、INV-11）。",
+      "recommended_repair": "新增 BoundaryMapSpec 七必要欄 strict schema，並加一段混合數學選型：五剖面分工、不建五 Runtime；Atlas 與 Boundary Map 區分、不可把所有 API 轉換稱同胚；拓撲維度/狀態維度/組合元數/Holarchy 尺度四欄分離。",
+      "regression_oracle": "BoundaryMapSpec 缺七欄任一即 REJECT；reversibility 缺失或把不可逆投影標 lossless 即 CONTRACT_VIOLATION；五剖面 enum 檢查且不得新增 Runtime；維度欄不得混算。",
+      "residual_hold": "HOLD：schema 精確欄型與外部幾何套件版本資格未定。"
+    },
+    {
+      "gap_id": "SI-09",
+      "title": "Semantic Topology JIT 的七集合硬共同可行交集與「硬約束不可被收益抵銷」被弱化為一般組合/最小充分",
+      "severity": "MAJOR",
+      "category": "anti_downgrade",
+      "source_evidence": [
+        {
+          "file": "source/SUNF-VNMCE V2.0-HMGF_討論.md",
+          "line": "14051",
+          "quote": "候選配置必須先通過硬性共同可行性，再進行成本、風險及價值比較。"
+        },
+        {
+          "file": "source/SUNF-VNMCE V2.0-HMGF_討論.md",
+          "line": "14057",
+          "quote": "一般 Runtime 採用有界求解取得充分可行配置，而不是要求每次取得全域最優解。"
+        },
+        {
+          "file": "source/SUNF-VNMCE V2.0-HMGF_討論.md",
+          "line": "14141",
+          "quote": "所有加總項必須具有經授權的尺度及比較意義。"
+        },
+        {
+          "file": "source/SUNF-VNMCE V2.0-HMGF_討論.md",
+          "line": "14143",
+          "quote": "權益、同意、權限及硬性資源限制不得變成可以被其他收益抵銷的普通懲罰項。"
+        },
+        {
+          "file": "AES_CKRS_LOOP_SUNF_HMGF_BLUEPRINT_V3_2026-12-24/deliverables/SUNF-VNMCE_V2.0-HMGF_工程整合藍圖.md",
+          "line": "198",
+          "quote": "L2 RPDF×RPEP/RPS/RPD/RPF + VAGF/MGC/QSRF + optional HQMCF-QFC guard"
+        }
+      ],
+      "affected_blueprint_section": [
+        "SUNF v3 §2.2 L2/L4、§2.6、§10.4 反例、§11.2、§12.2 Runtime Semantic Topology JIT"
+      ],
+      "why_it_matters": "原意把可行域定義為 spec∩capability∩boundary∩resource∩authority∩value∩risk 七集合交集，先硬篩再最佳化；權益/同意/權限/硬資源不得進入可被其他收益抵銷的普通目標項。v3 只說最小充分/共同可行/不得平均，未保存七道前置過濾與目標函數限制，可能讓價值分數補償越權或資源不足。",
+      "recommended_repair": "在 §12.2/§11.2 加入七集合硬交集與有界求解規則；以 typed predicate 表示每個硬集合，J(c) 僅在 feasible 集合上比較且排除不能抵銷的 hard constraints；記錄求解預算與 worst-case 停止。",
+      "regression_oracle": "任一候選缺 spec/capability/boundary/resource/authority/value/risk 之一即不得進 J(c)；改權重或提高價值分不得讓 invalid 候選通過；無界/超時求解回 SAFE_HOLD/BLOCKED，不得記成功。",
+      "residual_hold": "HOLD：七集合的具體領域 predicate 與 solver 實作需另案；不得以文字取代實測。"
+    },
+    {
+      "gap_id": "SI-10",
+      "title": "原典具名的最小充分技術棧（Pydantic/NetworkX/Z3/TopoNetX/OpenTelemetry/Hypothesis/TLA+ 等全部）在 v3 消失，只剩泛稱演算法",
+      "severity": "MAJOR",
+      "category": "tool_selection_coverage",
+      "source_evidence": [
+        {
+          "file": "source/SUNF-VNMCE V2.0-HMGF_討論.md",
+          "line": "14692",
+          "quote": "Pydantic／JSON Schema"
+        },
+        {
+          "file": "source/SUNF-VNMCE V2.0-HMGF_討論.md",
+          "line": "14693",
+          "quote": "NetworkX／既有圖庫"
+        },
+        {
+          "file": "source/SUNF-VNMCE V2.0-HMGF_討論.md",
+          "line": "14694",
+          "quote": "Z3／既有 Solver"
+        },
+        {
+          "file": "source/SUNF-VNMCE V2.0-HMGF_討論.md",
+          "line": "14696",
+          "quote": "TopoNetX／GUDHI"
+        },
+        {
+          "file": "source/SUNF-VNMCE V2.0-HMGF_討論.md",
+          "line": "14701",
+          "quote": "OpenTelemetry"
+        },
+        {
+          "file": "source/SUNF-VNMCE V2.0-HMGF_討論.md",
+          "line": "14703",
+          "quote": "TLA+／TLC"
+        },
+        {
+          "file": "source/SUNF-VNMCE V2.0-HMGF_討論.md",
+          "line": "14711",
+          "quote": "一般資料庫、工作流引擎、圖算法、模型 SDK、Schema 驗證器及觀測基礎設施則優先重用成熟資產。"
+        },
+        {
+          "file": "AES_CKRS_LOOP_SUNF_HMGF_BLUEPRINT_V3_2026-12-24/deliverables/SUNF-VNMCE_V2.0-HMGF_工程整合藍圖.md",
+          "line": "797",
+          "quote": "依問題型別選最小充分算法"
+        }
+      ],
+      "affected_blueprint_section": [
+        "SUNF v3 §5.2 輸入/outputs、§11.1-11.2 AFC/演算法選型、§13.5 供應鏈、§12.6 WP12/14"
+      ],
+      "why_it_matters": "原典 §22.1 明確列出 12 領域與具名工具（亦有 NumPy/SciPy、Geomstats、Temporal、LangGraph、Native SDK/MCP、Hypothesis 等），並以「不重造輪子」為原則；v3 §11.2 只留泛稱演算法與 pin rule，全文搜尋上述名字多為 0 命中。這使工具選型可追溯性、版本/授權/TRC 與防降級審查失去具名對象，亦違反覆蓋度要求。",
+      "recommended_repair": "新增「最小充分技術棧」表，逐列保留 D:14692–14703 的 12 領域/具名工具，標 `CANDIDATE_TOOL`、用途、替代、版本 pin/授權/TRC 狀態（多為 UNVERIFIED/MISSING）。同時列舉自研與重用界線（D:14707–14713）；不得暗示已安裝或已驗證。",
+      "regression_oracle": "覆蓋檢查：12 領域及所有原典具名工具（或明示替代+理由）均在表；缺任一或把 candidate 寫成 qualified 即 FAIL；工具發票需 pin/version/license/rollback，無證據一律 UNVERIFIED。",
+      "residual_hold": "HOLD：所有外部工具版本、授權、相容性、CVE/TRC 尚未在本輪核對，不得指定虛假最新版。"
+    },
+    {
+      "gap_id": "SI-11",
+      "title": "QFC01–08 八功能族的逐一責任對照被縮成「QF01–08 固定」，無具名映射",
+      "severity": "MAJOR",
+      "category": "destructive_omission",
+      "source_evidence": [
+        {
+          "file": "source/SUNF-VNMCE V2.0-HMGF_討論.md",
+          "line": "13886",
+          "quote": "任務、關係、Chart 解構"
+        },
+        {
+          "file": "source/SUNF-VNMCE V2.0-HMGF_討論.md",
+          "line": "13890",
+          "quote": "候選搜尋、Adaptive Cover"
+        },
+        {
+          "file": "source/SUNF-VNMCE V2.0-HMGF_討論.md",
+          "line": "13893",
+          "quote": "逆向目標、前置條件、RCA"
+        },
+        {
+          "file": "source/SUNF-VNMCE V2.0-HMGF_討論.md",
+          "line": "13897",
+          "quote": "八功能族共用狀態及契約，依任務需要調用；不要求八個永久 Agent 或八套中央控制器。"
+        },
+        {
+          "file": "AES_CKRS_LOOP_SUNF_HMGF_BLUEPRINT_V3_2026-12-24/deliverables/SUNF-VNMCE_V2.0-HMGF_工程整合藍圖.md",
+          "line": "45",
+          "quote": "QF01–08 固定"
+        },
+        {
+          "file": "AES_CKRS_LOOP_SUNF_HMGF_BLUEPRINT_V3_2026-12-24/deliverables/SUNF-VNMCE_V2.0-HMGF_工程整合藍圖.md",
+          "line": "733",
+          "quote": "QF01–08 功能族候選契約"
+        }
+      ],
+      "affected_blueprint_section": [
+        "SUNF v3 §0.2 ADR-BP-08、§2.2 L2、§10.3 HQMCF、§12.6 WP08"
+      ],
+      "why_it_matters": "前文只說 QF01–08 固定，沒有八項原始責任（解構/正向/耦合/資源飛輪/搜尋/控制/觀測/逆向）與候選實作對應；也缺少「不要求八個永久 Agent 或八套中央控制器」的反誤讀句。後續實作可能把 QFC 當八個固定守門者或新增 QF09。",
+      "recommended_repair": "新增 QF01–08 完整八列表（原典象徵/工程責任/Candidate 函數/AES-EAG 或 HQMCF 邊界/negative fixture），保留「共用狀態、按需調用、非八個永久 Agent」限制，明示 QF09 不存在。",
+      "regression_oracle": "八個 QF ID 各恰一次且責任非空；QF09/第八控制器或新增權威判 REJECT；schema enum 只允許 QF01..08；不得把 HQMCF 升為核心 Runtime。",
+      "residual_hold": "HOLD：HQMCF V7 仍 FAIL-CLOSED，候選實作/測試資格未成立。"
+    },
+    {
+      "gap_id": "SI-12",
+      "title": "Cell Forge 三級演化閉環、訓練 DatasetManifest 與來源家族隔離規則被省略",
+      "severity": "MAJOR",
+      "category": "destructive_omission",
+      "source_evidence": [
+        {
+          "file": "source/SUNF-VNMCE V2.0-HMGF_討論.md",
+          "line": "14260",
+          "quote": "## 14.2 三級演化閉環"
+        },
+        {
+          "file": "source/SUNF-VNMCE V2.0-HMGF_討論.md",
+          "line": "14268",
+          "quote": "架構代際遷移則由 BMAE-ADR 作為跨版本研究剖面支援。"
+        },
+        {
+          "file": "source/SUNF-VNMCE V2.0-HMGF_討論.md",
+          "line": "14276",
+          "quote": "正式訓練流程應綁定 DatasetManifest、資料來源、授權、訓練程式、模型基線、超參數、Checkpoint、評估資料及停止條件。"
+        },
+        {
+          "file": "source/SUNF-VNMCE V2.0-HMGF_討論.md",
+          "line": "14278",
+          "quote": "訓練、開發及封存驗收資料應按來源家族隔離，防止同源資料洩漏造成虛假能力增益。"
+        },
+        {
+          "file": "source/SUNF-VNMCE V2.0-HMGF_討論.md",
+          "line": "14280",
+          "quote": "Cell Forge 不能直接將訓練產物切換為 ACTIVE 模型。"
+        },
+        {
+          "file": "AES_CKRS_LOOP_SUNF_HMGF_BLUEPRINT_V3_2026-12-24/deliverables/SUNF-VNMCE_V2.0-HMGF_工程整合藍圖.md",
+          "line": "150",
+          "quote": "Governed Evolution：MCRM／RCA／RSI／RCI／Cell Forge／SREM／FCFM"
+        }
+      ],
+      "affected_blueprint_section": [
+        "SUNF v3 §2.2 L7、§2.6 L7、§11.1 AFC-11、§12.3 bounded recovery、§12.6 WP13-14"
+      ],
+      "why_it_matters": "原意把演化分為 L1 Task / L2 Capability / L3 Architecture 三級，並對模型訓練要求 DatasetManifest、授權、基線、超參數、checkpoint、評估資料、停止條件與來源家族隔離；v3 只列 Cell Forge/RSI/RCI 名稱和不得自批，未保留三層、訓練資產與防資料洩漏規則，可能把訓練/蒸餾結果直接升格 ACTIVE。",
+      "recommended_repair": "新增三級演化表、Cell Forge pipeline（Accepted Execution Experience→Selector→Independent Qualification→Registry→NEXT/ACTIVE/LKG/REVOKE）與 FMF 訓練 gate；要求 DatasetManifest/source license/lineage/hyperparam/checkpoint/eval/stop/baseline 和 train/dev/sealed holdout 來源家族隔離，明令不得直接切換 ACTIVE。",
+      "regression_oracle": "缺 DatasetManifest/任何訓練欄位即 HOLD；同來源家族跨 train/eval 泄漏即 DENY；Cell Forge 直接寫 ACTIVE 或無獨立 qualification 即 QUARANTINE；三級演化 ID 各存在且有 owner。",
+      "residual_hold": "HOLD：FMF/模型訓練授權、硬體與資料集權利尚未取得；本輪不訓練。"
+    },
+    {
+      "gap_id": "SI-13",
+      "title": "原典 20 個 ADR Domain 未與 v3 ADR-BP-01..12、CANONICAL U-ADR、E12 KAF-ADR 建立 Canonical ADR Reconciliation",
+      "severity": "MAJOR",
+      "category": "drift",
+      "source_evidence": [
+        {
+          "file": "source/SUNF-VNMCE V2.0-HMGF_討論.md",
+          "line": "14830",
+          "quote": "正式整合應保留原始 ID、來源、修訂及決策歷史，建立 Canonical ADR Reconciliation。"
+        },
+        {
+          "file": "source/SUNF-VNMCE V2.0-HMGF_討論.md",
+          "line": "14850",
+          "quote": "| AD15 | ONE ECP／Native PEP |"
+        },
+        {
+          "file": "source/SUNF-VNMCE V2.0-HMGF_討論.md",
+          "line": "14854",
+          "quote": "| AD19 | AES／FDE 施工權威 |"
+        },
+        {
+          "file": "AES_CKRS_LOOP_SUNF_HMGF_BLUEPRINT_V3_2026-12-24/deliverables/SUNF-VNMCE_V2.0-HMGF_工程整合藍圖.md",
+          "line": "40",
+          "quote": "功能承接 ECP/TQAEP；以 `ENGINEERING_BUILD`／`RUNTIME_EFFECT` scope class 分帳"
+        },
+        {
+          "file": "AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/e12-cre-kaf-blueprint-2026-12-25/deliverables/E12-CRE × E12-KAF_工程整合藍圖.md",
+          "line": "32",
+          "quote": "KAF-ADR-02 | 單一工程控制面 AES"
+        }
+      ],
+      "affected_blueprint_section": [
+        "SUNF v3 §0.2 ADR-BP-01..12、§1.4、§14.2",
+        "CANONICAL §00.2 U-ADR-01..10",
+        "E12 §0.1 KAF-ADR-01..10、§3.2"
+      ],
+      "why_it_matters": "原典明令保留原始 ID/來源/修訂/歷史並建立 Canonical ADR Reconciliation；v3 另建 ADR-BP-01..12、E12 另建 KAF-ADR-01..10，彼此沒有 old→new 對照。特別是 AD15（ONE ECP/Native PEP）與 AD19（AES/FDE）在 v3 被改寫，若無 reconciliation，後續 AI 會把不同 namespace 當不同決策，或誤以為原 AD15 已被取代。",
+      "recommended_repair": "建一份 `Canonical ADR Reconciliation` 表：原 AD01–AD20、U-ADR-01..10、ADR-BP-01..12、KAF-ADR-01..10 逐項映射（同/修訂/取代/HOLD），保留原始 ID、來源行、修訂與決策歷史；所有 AD15/19/20 或 authority 變更必須標 OWNER_HOLD。",
+      "regression_oracle": "集合檢查：原 20 domains 各恰映射一次；任何新 ADR 必須有 parent/derived_from 與 status；同一主題出現相互矛盾決策而無 supersedes 鏈即 `ADR_CONFLICT`；authority 變更未簽 Owner 即 HOLD。",
+      "residual_hold": "HOLD：ADR reconciliation 與 authority change 需獨立裁決；多個原 ADR 本身也尚未 Owner 核准。"
+    },
+    {
+      "gap_id": "SI-14",
+      "title": "PCRO 四種預測風險證據狀態與「消除前置缺口不等於證明根因」的防偽因果規則被省略",
+      "severity": "MAJOR",
+      "category": "destructive_omission",
+      "source_evidence": [
+        {
+          "file": "source/SUNF-VNMCE V2.0-HMGF_討論.md",
+          "line": "14223",
+          "quote": "預測風險應具有四種不同證據狀態。"
+        },
+        {
+          "file": "source/SUNF-VNMCE V2.0-HMGF_討論.md",
+          "line": "14230",
+          "quote": "根因具有辨別性證據"
+        },
+        {
+          "file": "source/SUNF-VNMCE V2.0-HMGF_討論.md",
+          "line": "14232",
+          "quote": "消除某項前置缺口不代表已證明原本必然發生失敗。"
+        },
+        {
+          "file": "AES_CKRS_LOOP_SUNF_HMGF_BLUEPRINT_V3_2026-12-24/deliverables/SUNF-VNMCE_V2.0-HMGF_工程整合藍圖.md",
+          "line": "650",
+          "quote": "預測風險不等於已確認根因"
+        }
+      ],
+      "affected_blueprint_section": [
+        "SUNF v3 §2.5 PER、§9.2 INV-14、§12.3 Bounded Recovery、§11.1 AFC-06/AFC-10"
+      ],
+      "why_it_matters": "v3 只保留 INV-14 口號，沒有 PCRO 的 PREDICTED/PREVENTED/OBSERVED/RCA_CONFIRMED 狀態機與禁止推論。缺乏此分型時，系統可能把預防成功或相關性升級為已確認根因，使 RCA/自演化在錯因上迴圈。",
+      "recommended_repair": "在 §2.5 PER 後新增 PCRO 四狀態表與證據要求；加入「PREVENTED 或某前置缺口消失不得單獨推導 RCA_CONFIRMED」的規則；AFC-06 estimate_risk/AFC-10 trace_root_cause 的輸出必須帶狀態。",
+      "regression_oracle": "無辨別性證據卻把 PREDICTED/PREVENTED/OBSERVED 升為 RCA_CONFIRMED 即 REJECT；每個風險/RCA 記錄必填四狀態之一；將相關性當因果的 case 不得產生 qualification 或 auto-repair。",
+      "residual_hold": "HOLD：PCRO 實作與資料 schema 未建；本輪只做文件層要求。"
+    },
+    {
+      "gap_id": "SI-15",
+      "title": "HJ-CTEP 的元/會/運/世四尺度與六大責任、非物理時間警告被省略",
+      "severity": "MINOR",
+      "category": "destructive_omission",
+      "source_evidence": [
+        {
+          "file": "source/SUNF-VNMCE V2.0-HMGF_討論.md",
+          "line": "14151",
+          "quote": "## 12.1 元會運世的工程分型"
+        },
+        {
+          "file": "source/SUNF-VNMCE V2.0-HMGF_討論.md",
+          "line": "14160",
+          "quote": "這四個尺度不是固定的物理時間週期，也不應直接等同古代曆法數字。"
+        },
+        {
+          "file": "source/SUNF-VNMCE V2.0-HMGF_討論.md",
+          "line": "14162",
+          "quote": "## 12.2 HJ-CTEP 六大責任"
+        },
+        {
+          "file": "source/SUNF-VNMCE V2.0-HMGF_討論.md",
+          "line": "14173",
+          "quote": "太乙負責「如何形成及演化運算整體」，皇極負責「運算整體如何在多尺度時間中預測、作用及調整」。"
+        },
+        {
+          "file": "AES_CKRS_LOOP_SUNF_HMGF_BLUEPRINT_V3_2026-12-24/deliverables/SUNF-VNMCE_V2.0-HMGF_工程整合藍圖.md",
+          "line": "714",
+          "quote": "HJ-CTEP、多時標、因果風險與資源預算"
+        }
+      ],
+      "affected_blueprint_section": [
+        "SUNF v3 §2.2 L3、§2.6 L3、§10.1 P-D10、§12.6 WP09"
+      ],
+      "why_it_matters": "v3 僅把 HJ-CTEP 放進 L3 與 P-D10/WP09 名稱清單，未保留四尺度與 Temporal Index/World State/Causal Graph/Model Binding/Scenario Forecast/Effect Reconciliation 六責任，也沒有「不是固定物理週期/曆法」的防誤讀警告；時間索引容易被誤當因果證明。",
+      "recommended_repair": "新增 HJ-CTEP 輕量子節：四尺度對應、六大責任、與太乙分工、與 SUNDF 共享單一世界/effect 證據、警告非物理時間；列入 WP09 退出條件。",
+      "regression_oracle": "HJ-CTEP record 缺六責任欄位任一即 HOLD；任何把時間索引或元會運世常數當物理定律/因果證明的文案或 schema 判定 `MISLABELED_TIME_MODEL`。",
+      "residual_hold": "HOLD：多時標模型/資料與原典解碼權利未定。"
+    },
+    {
+      "gap_id": "SI-16",
+      "title": "32 項飛輪視角統整為八大責任域、14×32 雙向 Registry 與每個飛輪停止/負回饋條件被省略",
+      "severity": "MINOR",
+      "category": "destructive_omission",
+      "source_evidence": [
+        {
+          "file": "source/SUNF-VNMCE V2.0-HMGF_討論.md",
+          "line": "14284",
+          "quote": "第十五篇｜32項 HMGF 飛輪的全域整合"
+        },
+        {
+          "file": "source/SUNF-VNMCE V2.0-HMGF_討論.md",
+          "line": "14288",
+          "quote": "本方案將其統一為八大飛輪責任域。"
+        },
+        {
+          "file": "source/SUNF-VNMCE V2.0-HMGF_討論.md",
+          "line": "14301",
+          "quote": "這是責任歸併，不是刪除既有飛輪編號。正式施工需保留原有 SUNF 十四項飛輪與 HMGF 三十二項視角的雙向對照 Registry。"
+        },
+        {
+          "file": "source/SUNF-VNMCE V2.0-HMGF_討論.md",
+          "line": "14305",
+          "quote": "每個飛輪必須具有觸發條件、輸入、輸出、資源上限、停止條件、收益指標、負回饋及資格規則。"
+        },
+        {
+          "file": "AES_CKRS_LOOP_SUNF_HMGF_BLUEPRINT_V3_2026-12-24/deliverables/SUNF-VNMCE_V2.0-HMGF_工程整合藍圖.md",
+          "line": "175",
+          "quote": "研究飛輪（CKRS O0–O8）"
+        }
+      ],
+      "affected_blueprint_section": [
+        "SUNF v3 §2.4 三個閉環、§7.3 四軸、§12.3 bounded recovery、§13.1 評測"
+      ],
+      "why_it_matters": "v3 只留研究/工程/Runtime 三種閉環，沒有原典 8 責任域×32 視角與 SUNF 14 項的雙向對照，也沒有每個飛輪的觸發/資源上限/停止條件/收益/負回饋/資格欄。這削弱「不得把飛輪變無界迴圈」的防護，雖短期不阻止研究，但對 Runtime 最小充分與資源治理是實質缺口。",
+      "recommended_repair": "新增 G1–G8 八責任域與 32/14 雙向 mapping 附表（可只列候選，不升格）；為每個飛輪定義 trigger/input/output/resource_cap/stop/benefit/negative_feedback/qualification；接上 bounded recovery 與 A0–A4 評測，未實測收益保持 NOT_RUN。",
+      "regression_oracle": "Registry 覆蓋檢查：8 責任域、32 視角、14 既有飛輪各恰映射；任一飛輪缺停止條件或資源上限即 HOLD；無實測卻填淨收益百分比即 REJECT_REPORT。",
+      "residual_hold": "HOLD：飛輪淨收益與 A0–A4 全未實測；需另案預算與 Owner 門檻。"
+    },
+    {
+      "gap_id": "SI-17",
+      "title": "Janus 的 Whole/Part/Peer 三面權限語義與 MHC 局部 Harness/Loop 有界修復責任被壓縮",
+      "severity": "MINOR",
+      "category": "original_intent_fidelity",
+      "source_evidence": [
+        {
+          "file": "source/SUNF-VNMCE V2.0-HMGF_討論.md",
+          "line": "13701",
+          "quote": "每個自治 Holon 同時具有 Whole-Face 與 Part-Face，並可透過 Peer-Face 與其他 Holon 直接合作。"
+        },
+        {
+          "file": "source/SUNF-VNMCE V2.0-HMGF_討論.md",
+          "line": "13703",
+          "quote": "Whole-Face 可以協調內部組合；Part-Face 可以接受外部委派；Peer-Face 可以交換能力及證據。"
+        },
+        {
+          "file": "source/SUNF-VNMCE V2.0-HMGF_討論.md",
+          "line": "13587",
+          "quote": "有界自主運算及修復"
+        },
+        {
+          "file": "AES_CKRS_LOOP_SUNF_HMGF_BLUEPRINT_V3_2026-12-24/deliverables/SUNF-VNMCE_V2.0-HMGF_工程整合藍圖.md",
+          "line": "166",
+          "quote": "Janus Interface（對上／對下／同儕契約）"
+        },
+        {
+          "file": "AES_CKRS_LOOP_SUNF_HMGF_BLUEPRINT_V3_2026-12-24/deliverables/SUNF-VNMCE_V2.0-HMGF_工程整合藍圖.md",
+          "line": "146",
+          "quote": "Local Bounded Recovery & Admission Guard"
+        }
+      ],
+      "affected_blueprint_section": [
+        "SUNF v3 §2.2 L3、§2.3 MHC 五大內部責任、§2.6 L3"
+      ],
+      "why_it_matters": "v3 以對上/對下/同儕概括 Janus，保留 Local Bounded Recovery & Admission Guard 的名稱，但遺漏三個 face 的權限來源（whole 協調內部、part 接受外部委派、peer 交換證據）及三者皆受原生權限與作用域約束；在實作時可能把 peer 合作當隱含授予、或把 part-face 委派當母體權限。",
+      "recommended_repair": "在 §2.3 補一張 Janus 三面表：Whole/Part/Peer face、可做、不可做、authority source、scope/fence 欄位；把 Local Bounded Recovery 的輸入/輸出與停止條件接回 Handoff/Effect 規範；避免把 face 當角色階級。",
+      "regression_oracle": "授權測試：peer 訊息不得產生 grant；part-face 委派不得超出母體 scope；whole-face 內部協調不得繞過 effect ledger；任何三面缺少 authority_ref/scope 即 HOLD。",
+      "residual_hold": "HOLD：MHC schema 與 lease 介面尚未實作；最終 authority 依 SI-01。"
+    }
+  ]
+}

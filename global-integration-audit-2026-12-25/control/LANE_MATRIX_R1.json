@@ -1,0 +1,79 @@
+{
+  "matrix_id": "LM-E12-SUNF-GLOBAL-AUDIT-R1",
+  "lanes": [
+    {
+      "lane_id": "main-canonical",
+      "role": "implementer",
+      "write_scope": [
+        "control/",
+        "research/scope.json",
+        "research/registry.json",
+        "research/brief.json",
+        "research/jit-state.json",
+        "research/source-inventory.json",
+        "research/synthesis/",
+        "research/research-report.md",
+        "research/evidence-ledger.json",
+        "research/report-audit.json",
+        "research/query-summary.json",
+        "research/delivery-manifest.json",
+        "deliverables/",
+        "harness/",
+        "bundle/",
+        "assurance/",
+        "evidence/",
+        "README.md",
+        "PLAN.md",
+        "TASKS.md",
+        "CLOSEOUT.md",
+        "HANDOFF.md",
+        "MANIFEST.json"
+      ],
+      "read_only": false,
+      "canonical_writer": false,
+      "worktree": ".worktrees/main-canonical-audit",
+      "base_commit": "4c175f67069e25fb9fe837c3fffe79335bbe6922",
+      "agent_id": "main"
+    },
+    {
+      "lane_id": "lane-contract-sunf",
+      "role": "researcher",
+      "write_scope": [
+        "research/lanes/canonical_contract/",
+        "research/lanes/sunf_intent/"
+      ],
+      "read_only": true,
+      "canonical_writer": false,
+      "worktree": ".worktrees/lane-contract-sunf-audit",
+      "base_commit": "4c175f67069e25fb9fe837c3fffe79335bbe6922",
+      "agent_id": "subagent-contract-sunf"
+    },
+    {
+      "lane_id": "lane-e12-lower",
+      "role": "researcher",
+      "write_scope": [
+        "research/lanes/e12_intent/",
+        "research/lanes/lower_lineage/",
+        "research/lanes/toolchain/"
+      ],
+      "read_only": true,
+      "canonical_writer": false,
+      "worktree": ".worktrees/lane-e12-lower-audit",
+      "base_commit": "4c175f67069e25fb9fe837c3fffe79335bbe6922",
+      "agent_id": "subagent-e12-lower"
+    },
+    {
+      "lane_id": "lane-redteam-verification",
+      "role": "researcher",
+      "write_scope": [
+        "research/lanes/redteam_gap/",
+        "research/lanes/fresh_review/"
+      ],
+      "read_only": true,
+      "canonical_writer": false,
+      "worktree": ".worktrees/lane-redteam-audit",
+      "base_commit": "4c175f67069e25fb9fe837c3fffe79335bbe6922",
+      "agent_id": "subagent-redteam"
+    }
+  ]
+}

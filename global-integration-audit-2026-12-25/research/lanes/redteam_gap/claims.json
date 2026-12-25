@@ -1,0 +1,406 @@
+{
+  "schema_version": 1,
+  "kind": "REDTEAM_CLAIMS",
+  "lane": "lane-redteam-verification",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "host_authenticity_verified": false,
+  "formal_qualification": false,
+  "count": 19,
+  "claims": [
+    {
+      "claim_id": "CLM-RT-001",
+      "disposition": "VERIFIED_LOCAL",
+      "statement": "SUNF v3 的 103 個 unittest 在本次唯讀 harness 實跑全部通過；E12 的 86 個 unittest 亦全部通過。此結果只證單元/結構案例通過，不證 formal qualification、Owner ACK 或端到端安全。",
+      "sources": [
+        {
+          "locator": "AES_CKRS_LOOP_SUNF_HMGF_BLUEPRINT_V3_2026-12-24/harness/test_sunf_gate.py:1-232",
+          "quote": "103 tests"
+        },
+        {
+          "locator": "AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/e12-cre-kaf-blueprint-2026-12-25/harness/test_e12_gate.py:1-100",
+          "quote": "86 tests"
+        }
+      ],
+      "verification": "python -B -X utf8 -m unittest -v test_sunf_gate → Ran 103 tests OK；test_e12_gate → Ran 86 tests OK。",
+      "limitations": "未跑兩 verifier main，以免寫入本 lane 以外 assurances；未執行 Runtime 或外部 qualification。",
+      "gap_refs": []
+    },
+    {
+      "claim_id": "CLM-RT-002",
+      "disposition": "VERIFIED_LOCAL",
+      "statement": "SUNF 討論原始檔的 16 共同契約列於 L14429-14446，24 核心不變量列於 L14527-14550，七項 Permit AND 列於 L14552-14567；藍圖的數字與清單內容對得上。",
+      "sources": [
+        {
+          "locator": "source/SUNF-VNMCE V2.0-HMGF_討論.md:14429-14446",
+          "quote": "| CellProfile | 合格能力及自治剖面 | ... | QualificationReceipt | 獨立資格結果 |"
+        },
+        {
+          "locator": "source/SUNF-VNMCE V2.0-HMGF_討論.md:14527-14550",
+          "quote": "| INV-01 | 身分不等於模型 | ... | INV-24 | 研究假說不得直接升格為物理事實 |"
+        },
+        {
+          "locator": "source/SUNF-VNMCE V2.0-HMGF_討論.md:14552-14567",
+          "quote": "Permit(a)=IdentityValid ∧ GrantValid ∧ ... ∧ InvariantValid"
+        }
+      ],
+      "verification": "逐行讀取原文並比對 SUNF v3 L622-662 與 E12 L311-315。",
+      "limitations": "條文存在不等於 16/24 已全部有 schema/gate 覆蓋；見 CLM-RT-016。",
+      "gap_refs": [
+        "G-RT-28"
+      ]
+    },
+    {
+      "claim_id": "CLM-RT-003",
+      "disposition": "VERIFIED_LOCAL",
+      "statement": "現行檔案系統重算：source/ 為 65 檔／36,542,820 bytes／64 unique SHA；HY-LTK_Workspace 為 5,796 檔／770,325,182 bytes；資料庫/SWNF GENIE 為 2,953 檔／407,955,505 bytes；SUNF-VNMCE V2.0-HMGF_Workspace 為 0 檔。",
+      "sources": [
+        {
+          "locator": "AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/e12-cre-kaf-blueprint-2026-12-25/research/source-inventory.json:file_count=65,total_bytes=36542820,unique_sha256=64",
+          "quote": "file_count 65"
+        },
+        {
+          "locator": "AES_CKRS_LOOP_SUNF_HMGF_BLUEPRINT_V3_2026-12-24/research/session-inventory.json:areas.source=65/36542820",
+          "quote": "source 65/36542820"
+        }
+      ],
+      "verification": "唯讀 os.walk（extended-length prefix）與 source-inventory/session-inventory 比對一致。",
+      "limitations": "僅計數/bytes；未逐檔語義或 rights 審計。",
+      "gap_refs": [
+        "G-RT-25"
+      ]
+    },
+    {
+      "claim_id": "CLM-RT-004",
+      "disposition": "VERIFIED_LOCAL",
+      "statement": "E12 HandoffEnvelope schema 與 SUNF v3 strict Handoff 不相容：E12 required 缺 aes_manifest_ref、subject_digest、scope_digest、contract_versions、requested_authority、issued_at/expires_at；加入 aes_manifest_ref 會被 E12 validate_example 以 ADDITIONAL_PROPERTY 拒絕。",
+      "sources": [
+        {
+          "locator": "E12-CRE × E12-KAF_工程整合藍圖.md:303",
+          "quote": "KAF→SUNF handoff 必須帶 aes_manifest_ref、subject/scope digest、contract versions、GEN2_ONTOLOGY_V3、mapped types、TTL、open CRs、authority_granted=false"
+        },
+        {
+          "locator": "sunf-hmgf-contract-v3.schema.json::$defs.HandoffEnvelope.required",
+          "quote": "22 required fields including aes_manifest_ref"
+        }
+      ],
+      "verification": "in-memory probe：mutate E12 HandoffEnvelope add aes_manifest_ref → {'ok':False,'errors':['$:ADDITIONAL_PROPERTY:aes_manifest_ref']}；現行 example ok=true 但缺 v3 欄位。",
+      "limitations": "修補需由 Main canonical writer 完成；本 lane 未改任何 schema。",
+      "gap_refs": [
+        "G-RT-01"
+      ]
+    },
+    {
+      "claim_id": "CLM-RT-005",
+      "disposition": "VERIFIED_LOCAL",
+      "statement": "E12 四軸證據 gate 會接受未被挑戰、provenance 未完成或 semantic mismatch 的 SUPPORTED claim；現行 evidence-claim.json 本身即 SUPPORTED + challenge_required=true + challenge=UNRESOLVED 並通過 validate_example。",
+      "sources": [
+        {
+          "locator": "contracts/examples/evidence-claim.json:8-15",
+          "quote": "axes.challenge=UNRESOLVED; maturity=SUPPORTED; challenge_required=true"
+        },
+        {
+          "locator": "e12_gate.py:146-158",
+          "quote": "validate_evidence_claim only rejects SUPPORTED+provenance=MISSING and semantic VERIFIED w/o quote"
+        }
+      ],
+      "verification": "validate_evidence_claim/validate_example probes: sample ok=true；provenance=NOT_PERFORMED→[]；independence=CONFLICTED+semantic=MISMATCH→[]。",
+      "limitations": "這是結構 gate 的洞；最終語義仍需來源/獨立 review。",
+      "gap_refs": [
+        "G-RT-02"
+      ]
+    },
+    {
+      "claim_id": "CLM-RT-006",
+      "disposition": "VERIFIED_LOCAL",
+      "statement": "E12 EffectReceipt 的 NOT_APPLIED 與 APPLIED 安全欄位不完整：NOT_APPLIED 可 disposition=ACCEPTED、reconcile_ref=null、readback_digest=null、retry_count=0 並通過；APPLIED 只需任意 digest 與 actual_outcome 即可通過。",
+      "sources": [
+        {
+          "locator": "e12_gate.py:174-189",
+          "quote": "if st == 'NOT_APPLIED': only retry_count>1 check"
+        },
+        {
+          "locator": "contracts/examples/effect-receipt.json:7-12",
+          "quote": "status UNKNOWN; disposition SAFE_HOLD; reconcile_ref RECON-001"
+        }
+      ],
+      "verification": "in-memory validate_example mutations: NOT_APPLIED+ACCEPTED/no refs→ok=true；APPLIED minimal→ok=true。",
+      "limitations": "schema/gate 修補不能替代 Runtime actual readback。",
+      "gap_refs": [
+        "G-RT-03"
+      ]
+    },
+    {
+      "claim_id": "CLM-RT-007",
+      "disposition": "VERIFIED_LOCAL",
+      "statement": "SUNF reconcile_effect 接受 observed_digest 與 readback_digest 不相等為 APPLIED_VERIFIED；UNKNOWN 無 reconcile_evidence_ref 仍 SAFE_HOLD；idempotency 衝突檢查需 caller 自願輸入 prior_applied，無持久 ledger。",
+      "sources": [
+        {
+          "locator": "sunf_gate.py:134-158",
+          "quote": "APPLIED checks hex digests but not equality; prior_applied optional"
+        },
+        {
+          "locator": "test_sunf_gate.py:99-123",
+          "quote": "test_effect_applied_verified / unknown safe hold / idempotent noop"
+        }
+      ],
+      "verification": "in-memory reconcile_effect probes: D0/D1 mismatch→APPLIED_VERIFIED；UNKNOWN no evidence→SAFE_HOLD；no-prior path unexercised by tests.",
+      "limitations": "Runtime UNKNOWN 對帳仍需真 provider evidence。",
+      "gap_refs": [
+        "G-RT-04"
+      ]
+    },
+    {
+      "claim_id": "CLM-RT-008",
+      "disposition": "VERIFIED_LOCAL",
+      "statement": "E12 KAF gate 沒有 registry-level append-only/revision/collision/stale enforcement；同 record_id+revision=1 不同 content_digest 的兩筆都各別通過 validate_kaf_record，revision 3 任意 parent 也通過。",
+      "sources": [
+        {
+          "locator": "e12_gate.py:93-114",
+          "quote": "validate_kaf_record checks a single record shape only"
+        },
+        {
+          "locator": "E12-CRE × E12-KAF_工程整合藍圖.md:389-393",
+          "quote": "append-only; revision 單調; parent digest; stale 遞迴"
+        }
+      ],
+      "verification": "in-memory probe：r1/r2 同 id+rev diff digest → []/[]；r3 rev3 arbitrary parent → []；STALE arbitrary reason → []。",
+      "limitations": "無實際 Registry store；修復需 event ledger validator。",
+      "gap_refs": [
+        "G-RT-05"
+      ]
+    },
+    {
+      "claim_id": "CLM-RT-009",
+      "disposition": "VERIFIED_LOCAL",
+      "statement": "requirements.json 34 條 acceptance_refs 全部是 AC--KAF-NNN，intent-traceability.json 全部是 AC-KAF-NNN，34/34 不一致；e12_verify 只檢查 goals/requirements/WP 數量，沒有檢 traceability 或 acceptance refs。",
+      "sources": [
+        {
+          "locator": "deliverables/requirements.json:19",
+          "quote": "\"acceptance_refs\": [\"AC--KAF-001\"]"
+        },
+        {
+          "locator": "deliverables/intent-traceability.json:17",
+          "quote": "\"acceptance_ref\": \"AC-KAF-001\""
+        }
+      ],
+      "verification": "程式逐一比對 34/34 MATCH=False；讀 e12_verify.py:54-55 確認只驗數量與 DAG。",
+      "limitations": "修復後仍只是候選需求可追溯，不是 Owner ratification。",
+      "gap_refs": [
+        "G-RT-11",
+        "G-RT-23"
+      ]
+    },
+    {
+      "claim_id": "CLM-RT-010",
+      "disposition": "VERIFIED_LOCAL",
+      "statement": "HY facet 使用 SUPPORT_ONLY 與 QUARANTINED_CANDIDATE 作為 KAF record state，但 KAF RECORD_STATES 只有 8 個狀態且不含兩者；KAF gate 會回 KAF_STATE_INVALID。",
+      "sources": [
+        {
+          "locator": "hy-ltk-absorb-map.json:58,66,74",
+          "quote": "state SUPPORT_ONLY / QUARANTINED_CANDIDATE / SUPPORT_ONLY"
+        },
+        {
+          "locator": "e12_gate.py:5-6",
+          "quote": "ASSET_TYPES; RECORD_STATES = RAW,CANDIDATE,SUPPORTED,QUALIFIED,CONFLICTED,STALE,REJECTED,SUPERSEDED"
+        }
+      ],
+      "verification": "validate_kaf_record state=SUPPORT_ONLY → ['KAF_STATE_INVALID']；hy-ltk-absorb-map facet states 直接讀取。",
+      "limitations": "需要 disposition→state 治理映射與 Owner 核准，不可靜默擴 enum。",
+      "gap_refs": [
+        "G-RT-09"
+      ]
+    },
+    {
+      "claim_id": "CLM-RT-011",
+      "disposition": "VERIFIED_LOCAL",
+      "statement": "v3 sunf_verify 不含任何 toolchain live-binding check；e12_verify 的 toolchain check 只讀靜態 assurance/toolchain JSON 的欄位，未在 verifier 當下重跑 doctor 或重算 plugin tree。",
+      "sources": [
+        {
+          "locator": "sunf_verify.py:23-108",
+          "quote": "checks list has no toolchain check"
+        },
+        {
+          "locator": "e12_verify.py:20-22",
+          "quote": "loads aes-version/aes-doctor/ckrs-version receipt JSON only"
+        }
+      ],
+      "verification": "靜態讀兩 verifier 原始碼；核對 E12 toolchain receipt 與 v3 sunf_verify checks 名稱。",
+      "limitations": "本 lane 未跑新版 doctor 以防寫入其他目錄；現行版本收據見 global audit 的 toolchain receipts。",
+      "gap_refs": [
+        "G-RT-10"
+      ]
+    },
+    {
+      "claim_id": "CLM-RT-012",
+      "disposition": "VERIFIED_LOCAL",
+      "statement": "sunf_verify 的 source manifest 重算只迭代 manifest 所列 entries，沒有 required source paths 白名單/最低六核心檢查；若同時刪 entry 與檔案，仍可通過 source_manifest_recompute。",
+      "sources": [
+        {
+          "locator": "sunf_verify.py:27-35",
+          "quote": "entries = man.get('authority_sources',[])+...; for ent in entries: ..."
+        },
+        {
+          "locator": "SUNF-VNMCE_V2.0-HMGF_工程整合藍圖.md:66-73",
+          "quote": "六份核心來源表"
+        }
+      ],
+      "verification": "靜態讀 sunf_verify.py；source manifest entries 數 26（7 authority, 9 lineage, 10 tool），無 required path 檢查。",
+      "limitations": "本 lane 未修改 manifest 做破壞性實跑；邏輯靜態確認。",
+      "gap_refs": [
+        "G-RT-12"
+      ]
+    },
+    {
+      "claim_id": "CLM-RT-013",
+      "disposition": "VERIFIED_LOCAL",
+      "statement": "Gate/Qualification/Release 的 semantic gate 可被 legacy issuer/假 refs 繞過：GateReceipt issuer_authority=TQAEP 與缺 issued_at 直接呼叫回 []；Qualification fake aes_verify_accept_ref/pa_assure_ref 回 []；ReleaseDecision 移除 release_scope/decided_at 仍回 RELEASE_ELIGIBLE_CANDIDATE。",
+      "sources": [
+        {
+          "locator": "sunf_gate.py:160-235",
+          "quote": "issuer_authority only non-empty; evaluate_release checks 6 gates/owner_ack/local marker only"
+        },
+        {
+          "locator": "SUNF-VNMCE_V2.0-HMGF_工程整合藍圖.md:548",
+          "quote": "NoBlockingCR ∧ NoStale"
+        }
+      ],
+      "verification": "in-memory probes S14/S15/S16/S17 結果如上；S17 status=RELEASE_ELIGIBLE_CANDIDATE。",
+      "limitations": "self-issued/reviewer==maker 的基本負例仍被抓；缺口是 issuer authority allowlist、fake refs、NoBlockingCR/NoStale 與欄位必填。",
+      "gap_refs": [
+        "G-RT-07"
+      ]
+    },
+    {
+      "claim_id": "CLM-RT-014",
+      "disposition": "VERIFIED_LOCAL",
+      "statement": "LKG validator 接受 manifest_digest 與 restore_readback_digest 不相等及不存在的 refs；現成 LKG example 即 D0 vs D1 不同仍回 []。",
+      "sources": [
+        {
+          "locator": "sunf_gate.py:237-248",
+          "quote": "validate_lkg checks shape/non-empty only"
+        },
+        {
+          "locator": "contracts/examples/example-lkg.json:1-30",
+          "quote": "manifest_digest vs restore_readback_digest mismatch"
+        }
+      ],
+      "verification": "in-memory validate_lkg(LKG)=[]；確認 LKG['manifest_digest'] != LKG['restore_readback_digest'] 為 True。",
+      "limitations": "LKG local 收據不是 SUNF Runtime LKG；Owner ACK/restore drill 未成立。",
+      "gap_refs": [
+        "G-RT-08"
+      ]
+    },
+    {
+      "claim_id": "CLM-RT-015",
+      "disposition": "VERIFIED_LOCAL",
+      "statement": "E12 report-audit 仍有 10 個 unresolved locator（SUNF report-audit 9 個），但 verifier 仍可 ok；e12_verify 只檢查 ok、coverage>=0.25、valid>=1。",
+      "sources": [
+        {
+          "locator": "e12-cre-kaf-blueprint-2026-12-25/research/report-audit.json:explicit_file_locators",
+          "quote": "unresolved: rights_policy.md:5-9, E12-KAF_討論.md:1917, CLOSEOUT.md:1-12, ..."
+        },
+        {
+          "locator": "e12_verify.py:47-48",
+          "quote": "ra.get('ok') is True and si.source_coverage_ratio>=0.25 and valid>=1"
+        }
+      ],
+      "verification": "讀 report-audit.json 與 e12_verify.py；SUNF report-audit unresolved 9 個。",
+      "limitations": "unresolved 不等於全部 citation broken；但無法算作已完成反向核對。",
+      "gap_refs": [
+        "G-RT-17",
+        "G-RT-26"
+      ]
+    },
+    {
+      "claim_id": "CLM-RT-016",
+      "disposition": "VERIFIED_LOCAL",
+      "statement": "v3 schema 僅 13 definitions，對 16 共同契約只有 3 個直接同名（EffectIntent/EffectReceipt/QualificationReceipt）；24 invariants 無 machine gate/mapping；sunf_verify 只 token 檢查，不檢查 16→schema/24→gate 覆蓋。",
+      "sources": [
+        {
+          "locator": "sunf-hmgf-contract-v3.schema.json::$defs",
+          "quote": "13 definitions"
+        },
+        {
+          "locator": "SUNF-VNMCE_V2.0-HMGF_工程整合藍圖.md:622-662",
+          "quote": "16 contracts and 24 invariants"
+        },
+        {
+          "locator": "sunf_verify.py:101-107",
+          "quote": "required token list only"
+        }
+      ],
+      "verification": "讀 schema $defs keys（13）並對照 16 契約名單；讀 sunf_verify 只查 token。",
+      "limitations": "v3/E12 已以 CR-BP-09/CR-KAF-06 承認未凍結；但未凍結不得算 coverage。",
+      "gap_refs": [
+        "G-RT-28"
+      ]
+    },
+    {
+      "claim_id": "CLM-RT-017",
+      "disposition": "VERIFIED_LOCAL",
+      "statement": "來源反向檢查發現 2 個 unique broken/stale locator（CLOSEOUT.md:1-12 超出 11 行；CLOSEOUT_v1.1.2-r3.md:11-12 對版本命題 misaligned），另 1 個 ambiguous（CLOSEOUT §2）與 1 個 numeric drift（E12 83 vs 82）。",
+      "sources": [
+        {
+          "locator": "E12-CRE × E12-KAF_工程整合藍圖.md:446,454,781",
+          "quote": "CLOSEOUT.md:1-12; CLOSEOUT_v1.1.2-r3.md:11-12"
+        },
+        {
+          "locator": "E12-CRE_Workspace/HY-LTK_Workspace/CLOSEOUT.md:1-11",
+          "quote": "11 lines actual; line 11 unfinished"
+        },
+        {
+          "locator": "docs/final-v1.1.2-r3/CLOSEOUT_v1.1.2-r3.md:1-5",
+          "quote": "v1.1.2-r3/v114/2026-12-14"
+        }
+      ],
+      "verification": "逐列解析 Appendix A 與 inline citations，對實際檔案行數/內容核對；E12 L147 83 vs 實際 82。",
+      "limitations": "高價值引用抽樣/逐段核對，未做全語料逐句語義審計。",
+      "gap_refs": [
+        "G-RT-25",
+        "G-RT-26"
+      ]
+    },
+    {
+      "claim_id": "CLM-RT-018",
+      "disposition": "VERIFIED_LOCAL",
+      "statement": "E12 assurance/e12-verify.json 回報 blueprint bytes 79,251，但現行藍圖與 bundle canonical_blueprint 均為 80,064 bytes；該 ok=true receipt 與現行 subject 不同步，屬 stale receipt。",
+      "sources": [
+        {
+          "locator": "e12-cre-kaf-blueprint-2026-12-25/assurance/e12-verify.json:checks.blueprint_complete_required_tokens.detail",
+          "quote": "bytes: 79251, lines: 813"
+        },
+        {
+          "locator": "e12-cre-kaf-blueprint-2026-12-25/bundle/bundle.json:canonical_blueprint",
+          "quote": "bytes: 80064, sha256: daff5a31...96115"
+        }
+      ],
+      "verification": "實際 os.stat/read bytes=80064, sha=daff5a31...；bundle bytes=80064；receipt detail bytes=79251。",
+      "limitations": "本 lane 未重跑 e12_verify.py main以免寫入其他目錄；因此只能陳述現行 receipt 與現檔不一致，不推測其內部產生流程。",
+      "gap_refs": [
+        "G-RT-29"
+      ]
+    },
+    {
+      "claim_id": "CLM-RT-019",
+      "disposition": "VERIFIED_LOCAL",
+      "statement": "AAT-01..10 與 A0–A4 在多處文件明確標為 NOT_RUN/未執行；此誠實邊界應保留，但 harness 只做 AAT token 與 evaluation-arms.json 狀態檢查，不能把條件通過等同 AAT 行為通過。",
+      "sources": [
+        {
+          "locator": "SUNF-VNMCE_V2.0-HMGF_工程整合藍圖.md:875",
+          "quote": "AAT-01..10 作為編號行為驗收案例均未執行"
+        },
+        {
+          "locator": "E12-CRE × E12-KAF_工程整合藍圖.md:621",
+          "quote": "A0–A4 全部 status=NOT_RUN、claim_ceiling=NO_PERFORMANCE_CLAIM"
+        }
+      ],
+      "verification": "讀文件原文與 verifier；AAT 只 definition/token；evaluation arms 全 NOT_RUN。",
+      "limitations": "未執行 AAT 行為/評測，也沒有 Owner threshold。",
+      "gap_refs": [
+        "G-RT-16",
+        "G-RT-17",
+        "G-RT-22"
+      ]
+    }
+  ]
+}
