@@ -1,5 +1,7 @@
 # 全域工程整合審查與修補｜E12-CRE × E12-KAF × SUNF-VNMCE V2.0-HMGF
 
+> **2026-12-25 Owner 授權准入 AMBP 編製**：本 session 的 v4／E12 v2 已獲 Owner 明確授權升格為 `ADMITTED_FOR_AMBP_COMPILATION_PRIMARY`（「授權准入 AMBP 編製」）；授權、升格稽核與後續結案入口見 [`../ambp-compilation-admission-2026-12-25/`](../ambp-compilation-admission-2026-12-25/README.md)。原受審 bytes 與 fresh review v3 不變；正式產品 qualification／production release 仍 `HOLD／FAIL-CLOSED`。
+
 **狀態**：`COMPLETE_FOR_SCOPE`（研究／文件／schema／local harness／GitHub 出版與遠端 readback）；架構 `CANDIDATE_RECOMMENDED`；正式產品／Owner ACK／formal qualification／J5／host attestation／production release 全部 `HOLD／FAIL-CLOSED`。  
 **Goal**：`G-E12-SUNF-GLOBAL-AUDIT-REMEDIATION-20261225`  
 **Mission**：`e12-sunf-global-audit-20261225`｜**Plan**：`P-E12-SUNF-GLOBAL-AUDIT`（AES portable PlanRevision R1，M2 local `TEST_ENV_ONLY`）  

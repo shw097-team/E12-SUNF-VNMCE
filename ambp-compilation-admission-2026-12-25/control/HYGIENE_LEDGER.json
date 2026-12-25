@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "kind": "EngineeringHygieneLedger",
+  "performed_at": "2026-12-25",
+  "scope": "ambp-compilation-admission-2026-12-25 and repo-level entry/manifest hygiene; prior session runs and source/database/private workspaces were not modified.",
+  "actions": [
+    {
+      "action": "delete_empty_directory",
+      "path": "tmp/",
+      "reason": "Empty untracked scratch directory at repo root; not part of accepted deliverables.",
+      "result": "removed after verifying resolved path stayed inside repo root and directory contained zero entries"
+    },
+    {
+      "action": "rebuild_manifest_after_evidence_refresh",
+      "path": "global-integration-audit-2026-12-25/MANIFEST.json",
+      "reason": "Post-admission regression rerun refreshed assurance receipts; rebuilt session manifest so every hash matches."
+    },
+    {
+      "action": "rebuild_main_manifest",
+      "path": "MANIFEST.json",
+      "reason": "Included new admission session, repo AGENTS.md, rebuilt README, refreshed evidence, and admission lifecycle overrides for v4/v2."
+    }
+  ],
+  "preserved_history": [
+    "global-integration-audit-2026-12-25/research/lanes/fresh_review/FRESH_REVIEW.md",
+    "global-integration-audit-2026-12-25/research/lanes/fresh_review/fresh_review.json",
+    "global-integration-audit-2026-12-25/research/lanes/fresh_review/FRESH_REVIEW_v2.md",
+    "global-integration-audit-2026-12-25/research/lanes/fresh_review/fresh_review_v2.json",
+    "global-integration-audit-2026-12-25/evidence/checkpoints/CHECKPOINT_2026-12-25.md",
+    "prior session folders and their original reviewed bytes"
+  ],
+  "out_of_scope_left_untouched": [
+    "workspace root tmp/ckrs-light-* (prior-session temporary query receipts)",
+    "source/, 資料庫/, E12-CRE_Workspace/, SUNF-VNMCE V2.0-HMGF_Workspace/, prior run folders"
+  ],
+  "post_hygiene_checks": {
+    "repo_root_tmp_present": false,
+    "pycache_or_pyc_files_found": 0,
+    "pem_key_credential_files_in_repo_found": 0,
+    "secret_scan_findings": 0,
+    "accepted_deliverable_deleted": 0,
+    "accepted_deliverable_displaced_to_tmp_or_discard": false
+  }
+}

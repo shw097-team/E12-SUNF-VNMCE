@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "kind": "AMBP_COMPILATION_ADMISSION_PROMOTION_AUDIT",
+  "audited_at": "2026-12-25",
+  "goal_id": "G-E12-SUNF-AMBP-ADMISSION-20261225",
+  "mission_id": "ambp-compilation-admission-20261225",
+  "plan_id": "P-AMBP-COMPILATION-ADMISSION-R1",
+  "source_session": {
+    "path": "global-integration-audit-2026-12-25/",
+    "manifest": "global-integration-audit-2026-12-25/MANIFEST.json",
+    "manifest_file_count": 193,
+    "fresh_review_verdict": "ACCEPT",
+    "blocking_findings": 0,
+    "fresh_review_ref": "global-integration-audit-2026-12-25/research/lanes/fresh_review/fresh_review_v3.json"
+  },
+  "prior_state": {
+    "root_manifest_revision": 10,
+    "admitted_blueprints_lifecycle_in_root_manifest": "AUDITED_SESSION_ARTIFACT",
+    "source_session_included_in_root_manifest": true,
+    "source_session_manifest_entries_in_root_manifest": 194,
+    "approved_items_in_local_designated_folder": true,
+    "approved_items_in_canonical_repo_main": true,
+    "approved_items_in_root_main_manifest": true,
+    "approved_items_only_in_tmp_or_discard_layer": false,
+    "observation": "The accepted v4/v2 artifacts were already present in main, in the designated session folder, and in the root manifest, but their lifecycle label was generic AUDITED_SESSION_ARTIFACT and there was no Owner-authorized AMBP compilation admission record."
+  },
+  "promotion_decision": {
+    "authority_ref": "ambp-compilation-admission-2026-12-25/control/OWNER_AUTHORIZATION.json",
+    "status": "OWNER_AUTHORIZED_ADMISSION_FOR_AMBP_COMPILATION",
+    "status_zh": "授權准入AMBP編製",
+    "admitted_primary_paths": [
+      "global-integration-audit-2026-12-25/deliverables/SUNF-VNMCE_V2.0-HMGF_工程整合藍圖_v4_global_audit.md",
+      "global-integration-audit-2026-12-25/deliverables/E12-CRE × E12-KAF_工程整合藍圖_v2_global_audit.md"
+    ],
+    "new_lifecycle": "ADMITTED_FOR_AMBP_COMPILATION_PRIMARY",
+    "reviewed_bytes_unchanged": true,
+    "admitted_related_evidence_prefixes": [
+      "global-integration-audit-2026-12-25/deliverables/remediation/",
+      "global-integration-audit-2026-12-25/deliverables/contracts/",
+      "global-integration-audit-2026-12-25/harness/",
+      "global-integration-audit-2026-12-25/evidence/",
+      "global-integration-audit-2026-12-25/research/",
+      "global-integration-audit-2026-12-25/assurance/global-audit-verify.json",
+      "global-integration-audit-2026-12-25/assurance/redteam-negative-runner.json",
+      "global-integration-audit-2026-12-25/assurance/ckrs-manifest-verify.json",
+      "global-integration-audit-2026-12-25/assurance/secret-scan.json"
+    ]
+  },
+  "placement_audit": {
+    "local_designated_folder": "global-integration-audit-2026-12-25/",
+    "admission_session_folder": "ambp-compilation-admission-2026-12-25/",
+    "root_main_manifest": "MANIFEST.json",
+    "admitted_items_in_local_designated_folder": true,
+    "admitted_items_in_canonical_repo_main": true,
+    "admitted_items_in_root_main_manifest": true,
+    "accepted_items_misplaced_in_discard_or_candidate_layer": false,
+    "candidate_named_files_are_domain_fixtures_only": [
+      "global-integration-audit-2026-12-25/deliverables/contracts/examples-v2/afc-candidate.json",
+      "e12-cre-kaf-blueprint-2026-12-25/deliverables/contracts/examples/afc-candidate.json"
+    ],
+    "historical_rejects_preserved": [
+      "global-integration-audit-2026-12-25/research/lanes/fresh_review/FRESH_REVIEW.md",
+      "global-integration-audit-2026-12-25/research/lanes/fresh_review/fresh_review.json",
+      "global-integration-audit-2026-12-25/research/lanes/fresh_review/FRESH_REVIEW_v2.md",
+      "global-integration-audit-2026-12-25/research/lanes/fresh_review/fresh_review_v2.json"
+    ]
+  },
+  "not_promoted_by_design": [
+    "formal product qualification or production release",
+    "SUNF product Runtime / actual provider effect-readback / production RuntimeLKG",
+    "E12-KAF product Registry store and runtime lookup",
+    "A0-A4/B0-B4 evaluation, AAT-07/08 behavioral acceptance",
+    "external tool installation/TRC and cryptographic principal/signature/COI",
+    "ASC-SUNF-E12-001 ratification beyond CANDIDATE_OWNER_HOLD"
+  ],
+  "residual_holds_ref": "global-integration-audit-2026-12-25/deliverables/remediation/OPEN_HOLD_REGISTER.json",
+  "residual_holds_count": 12
+}

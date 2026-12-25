@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "kind": "AMBP_COMPILATION_ADMISSION_HANDOFF_STATE",
+  "status": "READY_FOR_NEW_SESSION",
+  "goal_id": "G-E12-SUNF-AMBP-ADMISSION-20261225",
+  "mission_id": "ambp-compilation-admission-20261225",
+  "plan_id": "P-AMBP-COMPILATION-ADMISSION-R1",
+  "owner_authorized_admission": "OWNER_AUTHORIZED_ADMISSION_FOR_AMBP_COMPILATION",
+  "admitted_blueprints": [
+    {
+      "path": "global-integration-audit-2026-12-25/deliverables/SUNF-VNMCE_V2.0-HMGF_工程整合藍圖_v4_global_audit.md",
+      "sha256": "34cfc046ba6e929f91c2e5633efbfbaac78c94114573c3b9f87a2a6350e8bffb",
+      "lifecycle": "ADMITTED_FOR_AMBP_COMPILATION_PRIMARY"
+    },
+    {
+      "path": "global-integration-audit-2026-12-25/deliverables/E12-CRE × E12-KAF_工程整合藍圖_v2_global_audit.md",
+      "sha256": "2041061eaaa14c9e2591cee386943d68191d8a80fbb475f9e6d9a79f8cf14f7e",
+      "lifecycle": "ADMITTED_FOR_AMBP_COMPILATION_PRIMARY"
+    }
+  ],
+  "next_session_entry": "HANDOFF.md",
+  "next_session_first_reads": [
+    "README.md",
+    "CLOSEOUT.md",
+    "HANDOFF.md",
+    "control/OWNER_AUTHORIZATION.json",
+    "control/PROMOTION_AUDIT.json",
+    "control/HYGIENE_LEDGER.json",
+    "assurance/admission-verify.json",
+    "assurance/github/remote-readback.json",
+    "assurance/github/final-readback.json",
+    "../global-integration-audit-2026-12-25/README.md",
+    "../global-integration-audit-2026-12-25/deliverables/GAP_REMEDIATION_LEDGER.json",
+    "../global-integration-audit-2026-12-25/deliverables/remediation/OPEN_HOLD_REGISTER.json"
+  ],
+  "continuation_scope": "Use the admitted SUNF v4 and E12 v2 blueprints as owned inputs for the next AMBP compilation; preserve reviewed bytes, open-hold boundaries, and claim ceiling.",
+  "residual_holds_count": 12,
+  "formal_qualification": false,
+  "production_release": false,
+  "host_authenticity_verified": false,
+  "claim_scope": "TEST_ENV_ONLY"
+}

@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "kind": "OWNER_AUTHORIZATION_AND_AMBP_COMPILATION_ADMISSION",
+  "authorization_id": "OWNER-AUTH-AMBP-COMPILATION-ADMISSION-20261225",
+  "status": "OWNER_AUTHORIZED_ADMISSION_FOR_AMBP_COMPILATION",
+  "status_zh": "授權准入AMBP編製",
+  "authorized_at": "2026-12-25",
+  "authority": {
+    "source": "user_direct_message",
+    "mode": "OWNER_DIRECT_EXPLICIT",
+    "ai_inferred": false,
+    "verbatim_authorization_zh": "你使用憑證把「新版《SUNF-VNMCE V2.0-HMGF_工程整合藍圖》&《E12-CRE × E12-KAF_工程整合藍圖》」升格為「授權准入AMBP編製」並發布，併入MAIN，連帶把相關測試證據也上推；然後把REPO首頁的README和AGENTS，進行「升級新版」對應的完整重構升級。"
+  },
+  "destination": {
+    "repo": "shw097-team/E12-SUNF-VNMCE",
+    "branch": "main",
+    "visibility": "public",
+    "push_mode": "non-force fast-forward"
+  },
+  "admission_scope": "The reviewed SUNF-VNMCE V2.0-HMGF v4 and E12-CRE x E12-KAF v2 blueprints, together with their related contracts and verification evidence, are admitted by explicit Owner authorization as inputs for AMBP compilation authoring.",
+  "admitted_blueprints": [
+    {
+      "id": "SUNF-HMGF-V4-GLOBAL-AUDIT",
+      "title": "SUNF-VNMCE V2.0-HMGF_工程整合藍圖",
+      "edition": "v4.0-global-audit-remediated",
+      "path": "global-integration-audit-2026-12-25/deliverables/SUNF-VNMCE_V2.0-HMGF_工程整合藍圖_v4_global_audit.md",
+      "bytes": 175833,
+      "sha256": "34cfc046ba6e929f91c2e5633efbfbaac78c94114573c3b9f87a2a6350e8bffb",
+      "prior_lifecycle": "AUDITED_SESSION_ARTIFACT",
+      "admitted_lifecycle": "ADMITTED_FOR_AMBP_COMPILATION_PRIMARY",
+      "review_ref": "global-integration-audit-2026-12-25/research/lanes/fresh_review/FRESH_REVIEW_v3.md",
+      "review_receipt_ref": "global-integration-audit-2026-12-25/research/lanes/fresh_review/fresh_review_v3.json",
+      "review_verdict": "ACCEPT",
+      "blocking_findings": 0,
+      "reviewed_bytes_unchanged": true
+    },
+    {
+      "id": "E12-CRE-KAF-V2-GLOBAL-AUDIT",
+      "title": "E12-CRE × E12-KAF_工程整合藍圖",
+      "edition": "v2.0-global-audit-remediated",
+      "path": "global-integration-audit-2026-12-25/deliverables/E12-CRE × E12-KAF_工程整合藍圖_v2_global_audit.md",
+      "bytes": 133899,
+      "sha256": "2041061eaaa14c9e2591cee386943d68191d8a80fbb475f9e6d9a79f8cf14f7e",
+      "prior_lifecycle": "AUDITED_SESSION_ARTIFACT",
+      "admitted_lifecycle": "ADMITTED_FOR_AMBP_COMPILATION_PRIMARY",
+      "review_ref": "global-integration-audit-2026-12-25/research/lanes/fresh_review/FRESH_REVIEW_v3.md",
+      "review_receipt_ref": "global-integration-audit-2026-12-25/research/lanes/fresh_review/fresh_review_v3.json",
+      "review_verdict": "ACCEPT",
+      "blocking_findings": 0,
+      "reviewed_bytes_unchanged": true
+    }
+  ],
+  "admitted_related_evidence": [
+    {
+      "path": "global-integration-audit-2026-12-25/deliverables/remediation/SUNF_v4_REMEDIATION_ANNEX.md",
+      "bytes": 17726,
+      "sha256": "55a3770c6d7e01acfef50ffb99bb9685f52681eb0efac60626f3c3d76fddd6de",
+      "role": "normative_annex"
+    },
+    {
+      "path": "global-integration-audit-2026-12-25/deliverables/remediation/E12_v2_REMEDIATION_ANNEX.md",
+      "bytes": 19191,
+      "sha256": "49736eed9a0f6d435ae43bddcb14e09e928ad1dbd9f2cb583c59413b0b3cf391",
+      "role": "normative_annex"
+    },
+    {
+      "path": "global-integration-audit-2026-12-25/deliverables/contracts/e12-cre-kaf-integration-contract-v2.schema.json",
+      "bytes": 40649,
+      "sha256": "1aea5f2bc5205da0ef696c2a851580fd6cb4bd8037c821bbc6b859a50da59fa3",
+      "role": "strict_contract_schema"
+    },
+    {
+      "path": "global-integration-audit-2026-12-25/research/lanes/fresh_review/FRESH_REVIEW_v3.md",
+      "bytes": 27417,
+      "sha256": "2c3f5d95341d0b6c4f4f4ed0a78b75ba621ed64fec03b088963a521994a7c476",
+      "role": "fresh_review_report"
+    },
+    {
+      "path": "global-integration-audit-2026-12-25/research/lanes/fresh_review/fresh_review_v3.json",
+      "bytes": 11387,
+      "sha256": "d8baf751621387d770df5f219f347fa793449d8b64ab61e440f6ed016c114d5a",
+      "role": "fresh_review_receipt"
+    },
+    {
+      "path": "global-integration-audit-2026-12-25/assurance/global-audit-verify.json",
+      "bytes": 8521,
+      "sha256": "ce564c108de185ad0d933428440a9180faa8c9224739f07f07e337d6c2b75955",
+      "role": "post_admission_verification_receipt"
+    }
+  ],
+  "claim_ceiling": {
+    "admission_status": "OWNER_AUTHORIZED_ADMISSION_FOR_AMBP_COMPILATION",
+    "evidence": "TEST_ENV_ONLY",
+    "product_solution": "CANDIDATE",
+    "formal_qualification": false,
+    "production_release": false,
+    "host_authenticity_verified": false,
+    "owner_ack_for_product_release": "MISSING"
+  },
+  "not_granted": [
+    "formal product qualification",
+    "Owner ACK for product release",
+    "J5 or host attestation",
+    "SUNF product Runtime or actual provider effect/readback",
+    "production RuntimeLKG",
+    "E12-KAF product Registry implementation",
+    "A0-A4/B0-B4 evaluation and AAT-07/08 behavioral acceptance",
+    "production release",
+    "ratification of ASC-SUNF-E12-001 beyond CANDIDATE_OWNER_HOLD"
+  ],
+  "residual_holds_ref": "global-integration-audit-2026-12-25/deliverables/remediation/OPEN_HOLD_REGISTER.json",
+  "residual_holds_count": 12,
+  "requires_new_owner_decision_for": [
+    "any production release or formal product qualification",
+    "any RUNTIME_EFFECT scope above HOLD",
+    "any change to reviewed blueprint bytes or accepted hashes",
+    "any expansion of publication scope or authority beyond AMBP compilation input admission"
+  ]
+}

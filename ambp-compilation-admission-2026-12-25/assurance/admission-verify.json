@@ -1,0 +1,292 @@
+{
+  "schema_version": 1,
+  "kind": "AMBP_COMPILATION_ADMISSION_VERIFICATION",
+  "claim_scope": "LOCAL_STRUCTURAL_VERIFICATION_ONLY / TEST_ENV_ONLY",
+  "host_authenticity_verified": false,
+  "formal_qualification": false,
+  "production_release": false,
+  "admission_status": "OWNER_AUTHORIZED_ADMISSION_FOR_AMBP_COMPILATION",
+  "checked_at": "2026-12-25T13:30:09Z",
+  "ok": true,
+  "checks_total": 18,
+  "checks_passed": 18,
+  "checks_failed": [],
+  "subject": {
+    "admitted_blueprints": [
+      {
+        "id": "SUNF-HMGF-V4-GLOBAL-AUDIT",
+        "path": "global-integration-audit-2026-12-25/deliverables/SUNF-VNMCE_V2.0-HMGF_工程整合藍圖_v4_global_audit.md",
+        "bytes_match": true,
+        "sha256_match": true,
+        "sha256": "34cfc046ba6e929f91c2e5633efbfbaac78c94114573c3b9f87a2a6350e8bffb"
+      },
+      {
+        "id": "E12-CRE-KAF-V2-GLOBAL-AUDIT",
+        "path": "global-integration-audit-2026-12-25/deliverables/E12-CRE × E12-KAF_工程整合藍圖_v2_global_audit.md",
+        "bytes_match": true,
+        "sha256_match": true,
+        "sha256": "2041061eaaa14c9e2591cee386943d68191d8a80fbb475f9e6d9a79f8cf14f7e"
+      }
+    ],
+    "promotion_audit_ref": "control/PROMOTION_AUDIT.json",
+    "owner_authorization_ref": "control/OWNER_AUTHORIZATION.json"
+  },
+  "checks": [
+    {
+      "name": "owner_authorization_explicit",
+      "ok": true,
+      "detail": {
+        "status": "OWNER_AUTHORIZED_ADMISSION_FOR_AMBP_COMPILATION",
+        "status_zh": "授權准入AMBP編製",
+        "authority_mode": "OWNER_DIRECT_EXPLICIT"
+      }
+    },
+    {
+      "name": "admitted_blueprint_hashes_preserved",
+      "ok": true,
+      "detail": [
+        {
+          "id": "SUNF-HMGF-V4-GLOBAL-AUDIT",
+          "path": "global-integration-audit-2026-12-25/deliverables/SUNF-VNMCE_V2.0-HMGF_工程整合藍圖_v4_global_audit.md",
+          "bytes_match": true,
+          "sha256_match": true,
+          "sha256": "34cfc046ba6e929f91c2e5633efbfbaac78c94114573c3b9f87a2a6350e8bffb"
+        },
+        {
+          "id": "E12-CRE-KAF-V2-GLOBAL-AUDIT",
+          "path": "global-integration-audit-2026-12-25/deliverables/E12-CRE × E12-KAF_工程整合藍圖_v2_global_audit.md",
+          "bytes_match": true,
+          "sha256_match": true,
+          "sha256": "2041061eaaa14c9e2591cee386943d68191d8a80fbb475f9e6d9a79f8cf14f7e"
+        }
+      ]
+    },
+    {
+      "name": "admitted_related_evidence_hashes",
+      "ok": true,
+      "detail": [
+        {
+          "path": "global-integration-audit-2026-12-25/deliverables/remediation/SUNF_v4_REMEDIATION_ANNEX.md",
+          "ok": true,
+          "sha256": "55a3770c6d7e01acfef50ffb99bb9685f52681eb0efac60626f3c3d76fddd6de"
+        },
+        {
+          "path": "global-integration-audit-2026-12-25/deliverables/remediation/E12_v2_REMEDIATION_ANNEX.md",
+          "ok": true,
+          "sha256": "49736eed9a0f6d435ae43bddcb14e09e928ad1dbd9f2cb583c59413b0b3cf391"
+        },
+        {
+          "path": "global-integration-audit-2026-12-25/deliverables/contracts/e12-cre-kaf-integration-contract-v2.schema.json",
+          "ok": true,
+          "sha256": "1aea5f2bc5205da0ef696c2a851580fd6cb4bd8037c821bbc6b859a50da59fa3"
+        },
+        {
+          "path": "global-integration-audit-2026-12-25/research/lanes/fresh_review/FRESH_REVIEW_v3.md",
+          "ok": true,
+          "sha256": "2c3f5d95341d0b6c4f4f4ed0a78b75ba621ed64fec03b088963a521994a7c476"
+        },
+        {
+          "path": "global-integration-audit-2026-12-25/research/lanes/fresh_review/fresh_review_v3.json",
+          "ok": true,
+          "sha256": "d8baf751621387d770df5f219f347fa793449d8b64ab61e440f6ed016c114d5a"
+        },
+        {
+          "path": "global-integration-audit-2026-12-25/assurance/global-audit-verify.json",
+          "ok": true,
+          "sha256": "ce564c108de185ad0d933428440a9180faa8c9224739f07f07e337d6c2b75955"
+        }
+      ]
+    },
+    {
+      "name": "promotion_placement_main_manifest_and_primary_lifecycle",
+      "ok": true,
+      "detail": [
+        {
+          "path": "global-integration-audit-2026-12-25/deliverables/SUNF-VNMCE_V2.0-HMGF_工程整合藍圖_v4_global_audit.md",
+          "in_global_manifest": true,
+          "in_root_manifest": true,
+          "root_lifecycle": "ADMITTED_FOR_AMBP_COMPILATION_PRIMARY",
+          "root_sha_matches": true
+        },
+        {
+          "path": "global-integration-audit-2026-12-25/deliverables/E12-CRE × E12-KAF_工程整合藍圖_v2_global_audit.md",
+          "in_global_manifest": true,
+          "in_root_manifest": true,
+          "root_lifecycle": "ADMITTED_FOR_AMBP_COMPILATION_PRIMARY",
+          "root_sha_matches": true
+        }
+      ]
+    },
+    {
+      "name": "fresh_review_v3_accept_zero_blocking",
+      "ok": true,
+      "detail": {
+        "verdict": "ACCEPT",
+        "blocking_findings": 0,
+        "reviewed_at": "2026-12-25T12:51:06Z"
+      }
+    },
+    {
+      "name": "v1_v2_reject_history_preserved",
+      "ok": true,
+      "detail": [
+        {
+          "file": "FRESH_REVIEW.md",
+          "preserved": true
+        },
+        {
+          "file": "fresh_review.json",
+          "preserved": true
+        },
+        {
+          "file": "FRESH_REVIEW_v2.md",
+          "preserved": true
+        },
+        {
+          "file": "fresh_review_v2.json",
+          "preserved": true
+        }
+      ]
+    },
+    {
+      "name": "global_audit_verifier_19_of_19",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "passed": 19,
+        "total": 19,
+        "failed": []
+      }
+    },
+    {
+      "name": "redteam_47_of_47_mutations_caught",
+      "ok": true,
+      "detail": {
+        "total": 47,
+        "caught": 47,
+        "missed": []
+      }
+    },
+    {
+      "name": "global_secret_scan_zero_findings",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "findings": 0
+      }
+    },
+    {
+      "name": "ckrs_delivery_manifest_verify",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "file_count_manifest": 56,
+        "file_count_actual": 56,
+        "errors": []
+      }
+    },
+    {
+      "name": "strict_contract_v2_18_definitions_18_examples",
+      "ok": true,
+      "detail": {
+        "definitions": 18,
+        "examples": 18
+      }
+    },
+    {
+      "name": "gap_ledger_98_and_open_holds_12",
+      "ok": true,
+      "detail": {
+        "raw_gap_total": 98,
+        "gaps_len": 98,
+        "counts_by_disposition": {
+          "CLOSED_IN_REMEDIATED_DOCUMENT_SCHEMA_OR_HARNESS_SCOPE": 68,
+          "PARTIALLY_CLOSED_DOCUMENT_SCHEMA_HARNESS_RESIDUAL_OWNER_RUNTIME_HOLD": 30
+        },
+        "holds_len": 12,
+        "holds_status": "HOLD"
+      }
+    },
+    {
+      "name": "traceability_16_contracts_24_invariants_12_events",
+      "ok": true,
+      "detail": {
+        "contracts": 16,
+        "invariants": 24,
+        "events": 12
+      }
+    },
+    {
+      "name": "tool_matrix_167_rows",
+      "ok": true,
+      "detail": {
+        "tools": 167
+      }
+    },
+    {
+      "name": "research_report_audit_jit_delivery_manifest",
+      "ok": true,
+      "detail": {
+        "report_audit_ok": true,
+        "report_missing_dimensions": [],
+        "jit_status": "COMPLETE",
+        "jit_triggered": true,
+        "jit_required_missing": [],
+        "delivery_manifest_ok": true,
+        "delivery_file_count": 56
+      }
+    },
+    {
+      "name": "admission_test_evidence_in_root_manifest",
+      "ok": true,
+      "detail": [
+        {
+          "path": "ambp-compilation-admission-2026-12-25/evidence/global-audit-verify.txt",
+          "in_root_manifest": true,
+          "ok": true
+        },
+        {
+          "path": "ambp-compilation-admission-2026-12-25/evidence/redteam-negative-runner.txt",
+          "in_root_manifest": true,
+          "ok": true
+        },
+        {
+          "path": "ambp-compilation-admission-2026-12-25/evidence/secret-scan.txt",
+          "in_root_manifest": true,
+          "ok": true
+        },
+        {
+          "path": "ambp-compilation-admission-2026-12-25/evidence/unit-tests-global-audit.txt",
+          "in_root_manifest": true,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "name": "root_manifest_includes_admission_session",
+      "ok": true,
+      "detail": {
+        "entry": {
+          "id": "ambp-compilation-admission-2026-12-25",
+          "path": "ambp-compilation-admission-2026-12-25/",
+          "status": "OWNER_AUTHORIZED_AMBP_COMPILATION_ADMISSION_SESSION",
+          "manifest": "ambp-compilation-admission-2026-12-25/MANIFEST.json",
+          "manifest_sha256": "681ddbdece5336134a1293454f5b2797b2c2f68254e6a00d0760a121a000d5de",
+          "manifest_file_count": 21
+        },
+        "session_manifest_file_count": 21
+      }
+    },
+    {
+      "name": "no_admitted_blueprint_in_discard_or_candidate_layer",
+      "ok": true,
+      "detail": {
+        "bad_layer_paths": []
+      }
+    }
+  ],
+  "limitations": [
+    "Structural/local verification only; no Owner product qualification, J5, host attestation, runtime effect/readback or production release.",
+    "Reviewed blueprint bytes were not modified; residual OPEN_HOLD items remain unsettled unless separately decided by Owner."
+  ]
+}

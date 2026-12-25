@@ -1,0 +1,153 @@
+{
+  "schema_version": 1,
+  "kind": "AMBP_COMPILATION_ADMISSION_SESSION_MANIFEST",
+  "mission_id": "ambp-compilation-admission-20261225",
+  "claim_scope": "TEST_ENV_ONLY",
+  "generated_at": "2026-12-25T13:30:34.500740+00:00",
+  "file_count": 22,
+  "total_bytes": 86872,
+  "dynamic_receipts": [
+    {
+      "path": "assurance/github/remote-readback.json",
+      "reason": "post-push content-commit readback; excluded from manifest self-hash"
+    },
+    {
+      "path": "assurance/github/final-readback.json",
+      "reason": "post-push final readback; excluded from manifest self-hash"
+    }
+  ],
+  "files": [
+    {
+      "path": "assurance/admission-verify.json",
+      "bytes": 9486,
+      "sha256": "00d9ffc24d6917a118490bf5f18bc1acba8b672e20fabd18cbe0ed0b0082b4d6",
+      "lifecycle": "CURRENT_ASSURANCE_RECEIPT"
+    },
+    {
+      "path": "assurance/secret-scan.json",
+      "bytes": 334,
+      "sha256": "067f70001edf68947ace6309dcdccd7ea04d809b307d27a1b022ce9643aff06d",
+      "lifecycle": "CURRENT_ASSURANCE_RECEIPT"
+    },
+    {
+      "path": "CLOSEOUT.md",
+      "bytes": 8837,
+      "sha256": "c8e0f0238c7f363f904ad1afedcd61a492af0160d81bd410d34ea70e5829e91b",
+      "lifecycle": "CURRENT_SESSION_DOCUMENT"
+    },
+    {
+      "path": "control/CLOSEOUT_LEDGER.json",
+      "bytes": 1608,
+      "sha256": "628221a9d0bb4510e10a02d5fe5da1e8172ec48b6aa713d9c4c82aafdeb4d881",
+      "lifecycle": "CLOSEOUT_AND_HANDOFF_STATE"
+    },
+    {
+      "path": "control/HANDOFF_STATE.json",
+      "bytes": 1904,
+      "sha256": "9515158e3ddb54232aba0faafcdea702ce8c0ee844800b9af42437999b2d295a",
+      "lifecycle": "CLOSEOUT_AND_HANDOFF_STATE"
+    },
+    {
+      "path": "control/HYGIENE_LEDGER.json",
+      "bytes": 2121,
+      "sha256": "1de4a9cf356a4735bd03082526b36e249788194ac9f0a32efffa22c4e434fbe1",
+      "lifecycle": "HYGIENE_LEDGER"
+    },
+    {
+      "path": "control/OWNER_AUTHORIZATION.json",
+      "bytes": 5695,
+      "sha256": "a3776db1c12d2b517013282241724abd4d7678081b9d28e2b86c54085560c051",
+      "lifecycle": "OWNER_AUTHORIZATION_RECORD"
+    },
+    {
+      "path": "control/OWNER_AUTHORIZATION.md",
+      "bytes": 3148,
+      "sha256": "153436054898b6c206d036e0b5a32a77f7afc53db1772b00443d79bb99adbf55",
+      "lifecycle": "OWNER_AUTHORIZATION_RECORD"
+    },
+    {
+      "path": "control/PROMOTION_AUDIT.json",
+      "bytes": 4327,
+      "sha256": "7a874f0014e2d4cd6442037267a26dce3b8f3f0ea1ab7197698179e0bbffa25b",
+      "lifecycle": "PROMOTION_AUDIT_RECORD"
+    },
+    {
+      "path": "evidence/global-audit-verify.txt",
+      "bytes": 104,
+      "sha256": "9ee873d51b5eec9dcb9d659195956b1b6629b27923b2b0cabac518786e185288",
+      "lifecycle": "CURRENT_VERIFICATION_EVIDENCE"
+    },
+    {
+      "path": "evidence/redteam-negative-runner.txt",
+      "bytes": 43,
+      "sha256": "d03dafea14f780d80baaa90579e42677d0c79775bddee218bade57a9c035c5af",
+      "lifecycle": "CURRENT_VERIFICATION_EVIDENCE"
+    },
+    {
+      "path": "evidence/secret-scan.txt",
+      "bytes": 45,
+      "sha256": "834e8e49f2ae5717dd941640822f9f5ace3accb8641329ed7a85d4e6aba31305",
+      "lifecycle": "CURRENT_VERIFICATION_EVIDENCE"
+    },
+    {
+      "path": "evidence/TEST_EVIDENCE.md",
+      "bytes": 2044,
+      "sha256": "ad3b3500bbf58df286299ad8310e700f4432da8f6f9877e9d87687be1963007f",
+      "lifecycle": "CURRENT_VERIFICATION_EVIDENCE"
+    },
+    {
+      "path": "evidence/unit-tests-global-audit.txt",
+      "bytes": 3493,
+      "sha256": "a82b4c27e7638f27c0796f723f72b076f872d3340649698dcb5885b43e47b066",
+      "lifecycle": "CURRENT_VERIFICATION_EVIDENCE"
+    },
+    {
+      "path": "HANDOFF.md",
+      "bytes": 8458,
+      "sha256": "4cc84591316d06d07a87df8ee0d60b0204ef04868a020934ed383a46afd28c54",
+      "lifecycle": "CURRENT_SESSION_DOCUMENT"
+    },
+    {
+      "path": "harness/admission_verify.py",
+      "bytes": 13724,
+      "sha256": "7e922ef1ba0c5a875833b45970766a60c5fc2d9ca5b049df0044b321563130d0",
+      "lifecycle": "CURRENT_VERIFICATION_HARNESS"
+    },
+    {
+      "path": "harness/build_manifest.py",
+      "bytes": 3104,
+      "sha256": "797b3fe77ae136ab3cbb076cc5d30b6e98824a51b23b75dff90e54d12c35859e",
+      "lifecycle": "CURRENT_VERIFICATION_HARNESS"
+    },
+    {
+      "path": "harness/build_repo_main_manifest.py",
+      "bytes": 10053,
+      "sha256": "8ec7b717572761e657da23864f4e56d6b1f723bd567add0d3bc6169eb57aba37",
+      "lifecycle": "CURRENT_VERIFICATION_HARNESS"
+    },
+    {
+      "path": "harness/secret_scan.py",
+      "bytes": 2780,
+      "sha256": "d37979f11fdeca5c6aef76c75f25918ffc7ef62ce3f96654bb635be23c5f1db8",
+      "lifecycle": "CURRENT_VERIFICATION_HARNESS"
+    },
+    {
+      "path": "PLAN.md",
+      "bytes": 1268,
+      "sha256": "ccc8edce27a6529de2c52911fdfa31f8f612a210eef388a53c46e8685a4d2355",
+      "lifecycle": "CURRENT_SESSION_DOCUMENT"
+    },
+    {
+      "path": "README.md",
+      "bytes": 3324,
+      "sha256": "e3562779f2621c376f488ddbc2ea0aeefe206541591deaef9b708bc11acab745",
+      "lifecycle": "CURRENT_SESSION_DOCUMENT"
+    },
+    {
+      "path": "TASKS.md",
+      "bytes": 972,
+      "sha256": "9dfb191f86bff139ee5e6fae194aa0a70dca0756175701d27c2f8bf5fccd4dab",
+      "lifecycle": "CURRENT_SESSION_DOCUMENT"
+    }
+  ]
+}
