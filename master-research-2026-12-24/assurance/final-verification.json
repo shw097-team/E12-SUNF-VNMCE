@@ -2,9 +2,9 @@
   "schema_version": 1,
   "kind": "FINAL_VERIFICATION",
   "ok": true,
-  "status": "LOCAL_VERIFICATION_PASS_AFTER_HYGIENE",
+  "status": "LOCAL_VERIFICATION_PASS_REMOTE_CLOSEOUT_VERIFIED",
   "claim_ceiling": "TEST_ENV_ONLY_NOT_HOST_ATTESTATION",
-  "verified_at": "2026-12-25T03:53:41.774367+00:00",
+  "verified_at": "2026-12-25T03:56:23.216019+00:00",
   "scope": "Research deliverables, source read-only integrity, CKRS dynamic DAG/audit/manifest, AES PlanRevision R2, local harness and secret pattern scan.",
   "commands": [
     "python -B harness/verify_delivery.py --json",
@@ -54,7 +54,7 @@
   },
   "secret_scan": {
     "ok": true,
-    "files_scanned": 99,
+    "files_scanned": 100,
     "findings": 0
   },
   "harness": {
@@ -82,19 +82,23 @@
     "remote_readback": "assurance/remote-readback.json",
     "method": "fast-forward push to existing main; no force; existing files preserved",
     "remote_readback_precloseout": "assurance/remote-readback-pre-closeout.json",
-    "closeout_readback": "assurance/final-remote-readback.json"
+    "closeout_readback": "assurance/final-remote-readback.json",
+    "closeout_commit": "0472d37ad91c36c6457b1e387d46823745e0bc82",
+    "remote_main_verified_at": "2026-12-25T03:55:44.475109+00:00",
+    "remote_visibility": "public"
   },
   "promotion_audit": {
     "ref": "control/promotion-audit.json",
     "missing_required_primary": [],
     "misplaced_to_candidate_or_disposable": [],
-    "result": "PASS"
+    "result": "PASS",
+    "final_result": "PASS_AFTER_REMEDIATION_AND_REMOTE_CLOSEOUT"
   },
   "hygiene": {
     "ref": "control/hygiene-ledger.json",
     "deleted_files": 56,
     "deleted_bytes": 945034,
-    "delivery_files_excluding_git": 102,
+    "delivery_files_excluding_git": 103,
     "lane_work_exists": false
   }
 }

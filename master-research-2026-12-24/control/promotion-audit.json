@@ -68,7 +68,11 @@
       "assurance/remote-readback-pre-closeout.json",
       "evidence/aes-loop-audit.json",
       "harness/verify_delivery.py",
-      "harness/secret_scan.py"
+      "harness/secret_scan.py",
+      "control/hygiene-ledger.json",
+      "control/hygiene-removed-files.json",
+      "control/promotion-audit.json",
+      "assurance/final-remote-readback.json"
     ],
     "missing": [],
     "result": "PASS",
@@ -129,5 +133,17 @@
     }
   ],
   "promotion_decision": "ACCEPTED_SESSION_DELIVERABLES_ARE_PRIMARY_RESEARCH_OUTPUTS; NOT_PRODUCT_QUALIFICATION",
-  "conclusion": "No accepted primary item was left only in candidate/disposable layer. Scratch-only files were removed; one misplaced readback was relocated; current local designated folder is authoritative."
+  "conclusion": "No accepted primary item was left only in candidate/disposable layer. Scratch-only files were removed; one misplaced readback was relocated; current local designated folder is authoritative.",
+  "remote_sync": {
+    "status": "VERIFIED",
+    "repo": "shw097-team/E12-SUNF-VNMCE",
+    "branch": "main",
+    "subdirectory": "master-research-2026-12-24/",
+    "verified_remote_main_commit": "0472d37ad91c36c6457b1e387d46823745e0bc82",
+    "closeout_commit": "0472d37ad91c36c6457b1e387d46823745e0bc82",
+    "readback_ref": "assurance/final-remote-readback.json",
+    "content_commit": "0eba25a414efd7e38a555d8bc4a597c374f70b16",
+    "precloseout_manifest_commit": "04fd768b73c25a63b8d4b1736710d4375a55d7f3"
+  },
+  "final_result": "PASS_AFTER_REMEDIATION_AND_REMOTE_CLOSEOUT"
 }

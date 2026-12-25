@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "GITHUB_PUBLICATION_STATUS",
-  "status": "PUBLISHED_CLOSEOUT_CONTENT_READY",
+  "status": "PUBLISHED_CLOSED",
   "at": "2026-12-24T12:00:40.667897+00:00",
   "requested_original_name": "E12 & SUNF-VNMCE",
   "collision": {
@@ -37,8 +37,25 @@
     "method": "git fast-forward add-only commit on existing main + annotated tag; no force push; existing v3 content preserved",
     "precloseout_metadata_commit": "04fd768b73c25a63b8d4b1736710d4375a55d7f3",
     "closeout_readback_ref": "assurance/final-remote-readback.json",
-    "closeout_commit": "PENDING_FIRST_CLOSEOUT_PUSH",
-    "tag_target_commit": "0eba25a414efd7e38a555d8bc4a597c374f70b16"
+    "closeout_commit": "0472d37ad91c36c6457b1e387d46823745e0bc82",
+    "tag_target_commit": "0eba25a414efd7e38a555d8bc4a597c374f70b16",
+    "latest_verified_remote_main": "0472d37ad91c36c6457b1e387d46823745e0bc82",
+    "remote_main_readback": {
+      "schema_version": 1,
+      "kind": "FINAL_REMOTE_READBACK",
+      "checked_at_utc": "2026-12-25T03:55:44.475109+00:00",
+      "repo": "shw097-team/E12-SUNF-VNMCE",
+      "html_url": "https://github.com/shw097-team/E12-SUNF-VNMCE",
+      "visibility": "public",
+      "branch": "main",
+      "branch_commit_sha": "0472d37ad91c36c6457b1e387d46823745e0bc82",
+      "commit_date": "2026-12-25T03:55:01Z",
+      "commit_message": "Close out master research: promotion audit, hygiene, closeout and handoff",
+      "tag_ref": "refs/tags/v1.0.0-master-research-20261224",
+      "tag_object_sha": "75303f174769dfe31bb5e51f975bb5f1d0a1155c",
+      "tag_object_type": "tag",
+      "subdirectory": "master-research-2026-12-24"
+    }
   },
   "approved_target": {
     "repository": "shw097-team/E12-SUNF-VNMCE",
@@ -53,5 +70,6 @@
     "created": false,
     "status": "ABANDONED_BY_USER_INSTRUCTION",
     "evidence": "User instructed to push existing repo only, no new repo; read-only probe returned 404 and no creation was retried."
-  }
+  },
+  "closed_at": "2026-12-25T03:55:44.475109+00:00"
 }
