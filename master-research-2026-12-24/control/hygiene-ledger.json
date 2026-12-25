@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "kind": "SESSION_ENGINEERING_HYGIENE_LEDGER",
+  "session": "AES_CKRS_LOOP_MASTER_RESEARCH_2026-12-24",
+  "performed_at": "2026-12-25T03:53:05.424425+00:00",
+  "scope": "Only this session's designated folder and the three session-generated scratch scripts in workspace tmp. Prior sessions and source/ were not modified.",
+  "actions": [
+    {
+      "action": "DELETE_REPRODUCIBLE_SCRATCH",
+      "path": "research/lane_blueprints/_work/",
+      "files": 53,
+      "bytes": 943320,
+      "basis": "Intermediate heading dumps, index extracts and ad-hoc generator/helper scripts from lane-blueprints subagent; not accepted primary evidence.",
+      "recovery": "Pre-cleanup copy is retained in Git history at prior remote main 04fd768b73c25a63b8d4b1736710d4375a55d7f3; per-file hashes are in control/hygiene-removed-files.json; can be regenerated from read-only source.",
+      "evidence_ref": "control/hygiene-removed-files.json"
+    },
+    {
+      "action": "DELETE_DISPOSABLE_TMP",
+      "paths": [
+        "tmp/_g1.py",
+        "tmp/_g2.py",
+        "tmp/_g3.py"
+      ],
+      "files": 3,
+      "bytes": 1714,
+      "basis": "Session scratch probes for O4 gap closure (searching source only); no deliverable dependency.",
+      "evidence_ref": "control/hygiene-removed-files.json"
+    },
+    {
+      "action": "RELOCATE",
+      "from": "E12 & SUNF-VNMCE_Workspace/FINAL_REMOTE_READBACK_MASTER_RESEARCH_2026-12-24.json",
+      "to": "assurance/remote-readback-pre-closeout.json",
+      "sha256_preserved": true,
+      "basis": "Accepted publication receipt was outside the local designated folder; moved without content change."
+    },
+    {
+      "action": "REBUILD_MANIFEST",
+      "path": "research/delivery-manifest.json",
+      "before_files": 93,
+      "after_files": 40,
+      "after_bytes": 921102,
+      "basis": "Exclude deleted scratch files from current CKRS research delivery manifest.",
+      "verification": "assurance/ckrs-manifest-build.json + assurance/ckrs-manifest-verify.json"
+    },
+    {
+      "action": "UPDATE_REFERENCE",
+      "path": "research/lane_blueprints/lane-blueprints-report.md",
+      "basis": "Replace deleted _work/ presence note with hygiene ledger reference; evidence quotes and canonical report unchanged."
+    }
+  ],
+  "retained_lineage": {
+    "research/superseded/": "SUPERSEDED_LINEAGE_RETAINED",
+    "evidence/aes-loop-audit.json": "FAIL_CLOSED_RAW_EVIDENCE_RETAINED",
+    "research/searches/": "RETRIEVAL_LEDGERS_RETAINED",
+    "assurance/remote-readback.json and remote-readback-pre-closeout.json": "PUBLICATION_RECEIPTS_RETAINED"
+  },
+  "out_of_scope_untouched": [
+    "source/",
+    "prior AES_CKRS_LOOP_* directories",
+    "existing original-repo v3 content and branches",
+    "pre-existing caches under source/ or prior runs"
+  ],
+  "totals": {
+    "deleted_files": 56,
+    "deleted_bytes": 945034,
+    "relocated_files": 1
+  },
+  "post_state": {
+    "lane_work_exists": false,
+    "session_tmp_scratch_remaining": 0,
+    "delivery_pycache_count": 0,
+    "delivery_files_excluding_git": 102
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "kind": "SESSION_PROMOTION_AUDIT",
+  "session": "AES_CKRS_LOOP_MASTER_RESEARCH_2026-12-24",
+  "audited_at": "2026-12-25T03:53:05.424425+00:00",
+  "review": {
+    "verdict": "ACCEPT_WITH_NOTES",
+    "blocking_findings": 0,
+    "ref": "assurance/fresh-review.md"
+  },
+  "designated_folder": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\AES_CKRS_LOOP_MASTER_RESEARCH_2026-12-24",
+  "remote_target": {
+    "repo": "shw097-team/E12-SUNF-VNMCE",
+    "branch": "main",
+    "subdirectory": "master-research-2026-12-24/"
+  },
+  "claim_scope": "PROMOTION_AND_DELIVERY_DISPOSITION_ONLY_NOT_PRODUCT_QUALIFICATION",
+  "promoted_primary": {
+    "required_files": [
+      "README.md",
+      "PLAN.md",
+      "CLOSEOUT.md",
+      "HANDOFF.md",
+      "research/research-report.md",
+      "research/report-audit.json",
+      "research/delivery-manifest.json",
+      "research/query-summary.json",
+      "research/jit-state.json",
+      "research/source-inventory.json",
+      "research/source-dedup.json",
+      "research/brief.json",
+      "research/registry.json",
+      "research/scope.json",
+      "research/lane_sunf/lane-primary-report.md",
+      "research/lane_sunf/lane-primary-evidence.json",
+      "research/lane_sunf/lane-primary-coverage.json",
+      "research/lane_sunf/lane-primary-questions.json",
+      "research/lane_blueprints/lane-blueprints-report.md",
+      "research/lane_blueprints/lane-blueprints-evidence.json",
+      "research/lane_blueprints/lane-blueprints-coverage.json",
+      "research/lane_blueprints/lane-blueprints-questions.json",
+      "research/lane_blueprints/gap-closure.md",
+      "research/lane_legacy/lane-legacy-report.md",
+      "research/lane_legacy/lane-legacy-evidence.json",
+      "research/lane_legacy/lane-legacy-coverage.json",
+      "research/lane_legacy/lane-legacy-questions.json",
+      "deliverables/contracts/evidence-ledger.json",
+      "deliverables/contracts/work-packages.json",
+      "deliverables/contracts/authority-hierarchy.json",
+      "deliverables/contracts/intent-goals-requirements.json",
+      "deliverables/contracts/conflicts-and-decisions.json",
+      "deliverables/contracts/source-dispositions.json",
+      "deliverables/contracts/technology-selection.json",
+      "deliverables/contracts/architecture-boundaries.json",
+      "control/G0_GOAL_CARD.json",
+      "control/GOAL_BINDING.json",
+      "control/PLAN_REVISION_R1.json",
+      "control/PLAN_REVISION_R2.json",
+      "control/activation-R1.json",
+      "control/activation-R2.json",
+      "control/TASKS.md",
+      "control/github-publication-status.json",
+      "assurance/final-verification.json",
+      "assurance/fresh-review.md",
+      "assurance/harness-final.json",
+      "assurance/secret-scan.json",
+      "assurance/remote-readback.json",
+      "assurance/remote-readback-pre-closeout.json",
+      "evidence/aes-loop-audit.json",
+      "harness/verify_delivery.py",
+      "harness/secret_scan.py"
+    ],
+    "missing": [],
+    "result": "PASS",
+    "misplaced_to_candidate_or_disposable": []
+  },
+  "classifications": {
+    "PROMOTED_PRIMARY": "Accepted research report, deliverables 00–11, contracts, JIT/audit/evidence, AES/CKRS control records, assurance records, closeout/handoff.",
+    "PRIMARY_SUPPORTING": "research/searches ledgers, synthesis outline, tool version/profile receipts.",
+    "RETAINED_LINEAGE_NOT_CURRENT": "research/superseded/brief-v0.json and jit-state-v0.json; retained only as superseded history.",
+    "RETAINED_RAW_COUNTEREVIDENCE": "evidence/aes-loop-audit.json is official plugin audit ok=false/FAIL_CLOSED; retained as evidence, never promoted to PASS.",
+    "DELETED_SCRATCH": "research/lane_blueprints/_work/ and workspace tmp/_g1..3.py; not accepted primary; removed and logged.",
+    "RELOCATED": "workspace-root final readback moved to assurance/remote-readback-pre-closeout.json."
+  },
+  "findings": [
+    {
+      "id": "PA-01",
+      "status": "REMEDIATED",
+      "severity": "nonblocking_hygiene",
+      "finding": "research/lane_blueprints/_work/ (53 files/943,320 bytes) was process scratch in the published tree, not accepted primary evidence.",
+      "action": "Deleted from current local tree; tracked removal in remote closeout commit; hashes preserved in control/hygiene-removed-files.json.",
+      "wrongly_accepted_as_primary": false
+    },
+    {
+      "id": "PA-02",
+      "status": "REMEDIATED",
+      "severity": "nonblocking_placement",
+      "finding": "FINAL_REMOTE_READBACK_MASTER_RESEARCH_2026-12-24.json was at workspace root instead of designated delivery folder.",
+      "action": "Moved byte-identically to assurance/remote-readback-pre-closeout.json."
+    },
+    {
+      "id": "PA-03",
+      "status": "REMEDIATED",
+      "severity": "nonblocking_hygiene",
+      "finding": "workspace tmp/_g1.py.._g3.py were session scratch outside run folder.",
+      "action": "Deleted; hashes in control/hygiene-removed-files.json.",
+      "wrongly_accepted_as_primary": false
+    },
+    {
+      "id": "PA-04",
+      "status": "REMEDIATED",
+      "severity": "nonblocking_metadata",
+      "finding": "initial delivery-manifest reported 93 research files including _work scratch.",
+      "action": "Rebuilt CKRS manifest after cleanup: 40 files/921,102 bytes; verify ok."
+    },
+    {
+      "id": "PA-05",
+      "status": "RETAINED_BY_DESIGN",
+      "severity": "info",
+      "finding": "product/architecture claims in report remain CANDIDATE/HOLD/FAIL-CLOSED/NOT_RUN.",
+      "action": "Not promoted to product claims; artifact-level acceptance does not override product maturity boundaries."
+    },
+    {
+      "id": "PA-06",
+      "status": "RETAINED_BY_DESIGN",
+      "severity": "info",
+      "finding": "AES plugin loop audit raw result is FAIL_CLOSED.",
+      "action": "Kept as counterevidence; not rewritten or used as mission acceptance."
+    }
+  ],
+  "promotion_decision": "ACCEPTED_SESSION_DELIVERABLES_ARE_PRIMARY_RESEARCH_OUTPUTS; NOT_PRODUCT_QUALIFICATION",
+  "conclusion": "No accepted primary item was left only in candidate/disposable layer. Scratch-only files were removed; one misplaced readback was relocated; current local designated folder is authoritative."
+}

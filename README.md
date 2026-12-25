@@ -1,7 +1,7 @@
 # E12 & SUNF-VNMCE — SUNF-VNMCE V2.0-HMGF 工程整合藍圖 v3
 
 > **2026-12-24 新增｜AES × AES-CKRS LOOP 跨來源研究交付**  
-> 依使用者明確授權，本次交付已整合於原本的公開 repo，位置：[`master-research-2026-12-24/README.md`](master-research-2026-12-24/README.md)。此子目錄包含獨立完整的研究報告、65 檔來源清冊、327 條證據、AES 1.0.0／AES-CKRS 0.7.0 控制收據、JIT/LOOP/harness 與 fresh review；**不覆寫** repo 原有的 v3 藍圖、研究、manifest 或分支內容。原始 `source/` 全文沒有上傳（權利與體積限制）；公開的是研究整合、hash/manifest 與短逐字引文。
+> 依使用者明確授權，本次交付已整合於原本的公開 repo，位置：[`master-research-2026-12-24/README.md`](master-research-2026-12-24/README.md)；本次結案與接班入口：[`CLOSEOUT.md`](master-research-2026-12-24/CLOSEOUT.md)、[`HANDOFF.md`](master-research-2026-12-24/HANDOFF.md)。此子目錄包含獨立完整的研究報告、65 檔來源清冊、327 條證據、AES 1.0.0／AES-CKRS 0.7.0 控制收據、JIT/LOOP/harness 與 fresh review；**不覆寫** repo 原有的 v3 藍圖、研究、manifest 或分支內容。原始 `source/` 全文沒有上傳（權利與體積限制）；公開的是研究整合、hash/manifest 與短逐字引文。
 
 
 **公開 repo**：<https://github.com/shw097-team/E12-SUNF-VNMCE>（GitHub repo 名稱不接受 `&` 與空白，故將指定名稱「E12 & SUNF-VNMCE」合法化為 `E12-SUNF-VNMCE`；owner：`shw097-team`。先前誤建的 `E12-SUNF-VNMCE-V3` 已依 Owner 指示刪除；舊 v2 歷史保存於 `v2-archive-20261224` 分支，`main` 承載本 v3 session 交付。）  

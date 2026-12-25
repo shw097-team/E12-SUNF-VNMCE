@@ -23,6 +23,13 @@
 
 ## 先讀哪個
 
+## 結案與移交（2026-12-24 closeout）
+
+- [`CLOSEOUT.md`](CLOSEOUT.md) — 升格／歸位稽核、工程衛生、完整驗證與 公開出版狀態。
+- [`HANDOFF.md`](HANDOFF.md) — 新 SESSION 的可執行接班入口、未完 CR 與不可越界事項。
+- [`control/promotion-audit.json`](control/promotion-audit.json) — 過審項目的主用／候選／可棄層判定。
+- [`control/hygiene-ledger.json`](control/hygiene-ledger.json) — 本次清理、保留與不動範圍。
+
 1. [`research/research-report.md`](research/research-report.md) — 單一 canonical 研究報告（13 維度、全量來源覆蓋）。
 2. [`deliverables/00_EXECUTIVE_REPORT.md`](deliverables/00_EXECUTIVE_REPORT.md) — 一頁總裁決。
 3. [`deliverables/04_CROSS_SOURCE_ADJUDICATION.md`](deliverables/04_CROSS_SOURCE_ADJUDICATION.md) — 衝突裁決、KAF↔SUNDF、狀態 mapping、legacy 邊界。

@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "kind": "SUNF_HMGF_V3_MAIN_MANIFEST",
-  "generated_at": "2026-12-24T12:04:48.817870+00:00",
+  "generated_at": "2026-12-25T03:54:43.197263+00:00",
   "repo": "shw097-team/E12-SUNF-VNMCE",
   "branch": "main",
   "local_designated_folder": "AES_CKRS_LOOP_SUNF_HMGF_BLUEPRINT_V3_2026-12-24",
-  "base_head_before_closeout_commit": "0eba25a414efd7e38a555d8bc4a597c374f70b16",
+  "base_head_before_closeout_commit": "04fd768b73c25a63b8d4b1736710d4375a55d7f3",
   "scope": "All files in this run directory except MANIFEST.json itself and the two dynamic GitHub readback receipts listed below.",
   "self_exclusion_note": "MANIFEST.json is excluded because a file cannot contain its own stable SHA-256. Dynamic receipts are verified by the post-push readback chain.",
   "dynamic_receipts": [
@@ -18,8 +18,8 @@
       "reason": "Created by the post-push closeout readback; verify with the live Git object and file hash."
     }
   ],
-  "file_count": 278,
-  "total_bytes": 3847553,
+  "file_count": 231,
+  "total_bytes": 2933997,
   "lifecycle_counts": {
     "CONTROL_RECORD_OR_LEDGER": 8,
     "CURRENT_ACCEPTANCE_OR_RECEIPT": 5,
@@ -33,7 +33,7 @@
     "PROMOTED_CURRENT_VERIFICATION_HARNESS": 6,
     "PROMOTED_SESSION_PRIMARY": 29,
     "REPOSITORY_CONFIG": 2,
-    "RESEARCH_SUPPORT": 161,
+    "RESEARCH_SUPPORT": 114,
     "SESSION_DOCUMENT": 4,
     "SUPPORTING_INPUT_RELOCATED": 2,
     "SUPPORTING_READ_TIME_EVIDENCE": 10,
@@ -610,14 +610,14 @@
     },
     {
       "path": "master-research-2026-12-24/assurance/ckrs-manifest-build.json",
-      "bytes": 303,
-      "sha256": "37133d397080724dd2c3b89844892266588aff855753d49089eb61b52e0d101f",
+      "bytes": 302,
+      "sha256": "9dd21f1448ec4e1ce500070c46e11dd278ee6085e19e8b113017112e1f337902",
       "lifecycle": "RESEARCH_SUPPORT"
     },
     {
       "path": "master-research-2026-12-24/assurance/ckrs-manifest-verify.json",
       "bytes": 404,
-      "sha256": "7d51ba4bfdd2c4563d988b66b314c1f1e0c41bb3fa43d836a3b8024acc3c403d",
+      "sha256": "ce64da5d8d2ed717071a297b29c7585471d59eb1dc1f2ce11a906d69c0821c74",
       "lifecycle": "RESEARCH_SUPPORT"
     },
     {
@@ -628,8 +628,8 @@
     },
     {
       "path": "master-research-2026-12-24/assurance/final-verification.json",
-      "bytes": 4121,
-      "sha256": "a28caeb2582c4ba7a9d58e1f9e75b55674a5e52b02845edb6377b768d3a4fe30",
+      "bytes": 4658,
+      "sha256": "c03dab5a8c7c7fa3dc6fea191b886a3146d04d0dfdec87105c0c1ed7ed0abce4",
       "lifecycle": "RESEARCH_SUPPORT"
     },
     {
@@ -641,7 +641,13 @@
     {
       "path": "master-research-2026-12-24/assurance/harness-final.json",
       "bytes": 4370,
-      "sha256": "c83a240e069cc3e5dbae3751360680cec7856f37ba2ef21844844982b89a186a",
+      "sha256": "f0d220cddd8ec35446b544b268c89209471fa3c5aa27881cc08e962c6b99a4a5",
+      "lifecycle": "RESEARCH_SUPPORT"
+    },
+    {
+      "path": "master-research-2026-12-24/assurance/remote-readback-pre-closeout.json",
+      "bytes": 574,
+      "sha256": "eba395739fac9b62ee5ffce587aa14047ae8cb9b5ef326800a25838f5a734b63",
       "lifecycle": "RESEARCH_SUPPORT"
     },
     {
@@ -652,8 +658,14 @@
     },
     {
       "path": "master-research-2026-12-24/assurance/secret-scan.json",
-      "bytes": 477,
-      "sha256": "4ef142661b200873c317d0ea715a7c698a1af3d23ccc587dd2bf75f061b0ef4f",
+      "bytes": 476,
+      "sha256": "fcf51bcb82d87abbd35b14288f3de62637ff0414d2775c7f01662db58206fe9a",
+      "lifecycle": "RESEARCH_SUPPORT"
+    },
+    {
+      "path": "master-research-2026-12-24/CLOSEOUT.md",
+      "bytes": 7695,
+      "sha256": "1c8798d8182158c401242d907870b74f7d4681df3bc1e27d690b61956626d812",
       "lifecycle": "RESEARCH_SUPPORT"
     },
     {
@@ -682,8 +694,8 @@
     },
     {
       "path": "master-research-2026-12-24/control/github-publication-status.json",
-      "bytes": 1981,
-      "sha256": "cbc49b14f9edca230f8e05898ab0eb5299789195f9c8da90118de444afbaace1",
+      "bytes": 2414,
+      "sha256": "d7021640264b11b5c2f56ea298a4cae633e9d12f4058ce9899c2dc2a4567b23d",
       "lifecycle": "RESEARCH_SUPPORT"
     },
     {
@@ -696,6 +708,18 @@
       "path": "master-research-2026-12-24/control/host-probe.json",
       "bytes": 3935,
       "sha256": "5e49068571a00fa934d6a81b4f9ed3ed868ea7b174ae1a6ed593088ce33a8920",
+      "lifecycle": "RESEARCH_SUPPORT"
+    },
+    {
+      "path": "master-research-2026-12-24/control/hygiene-ledger.json",
+      "bytes": 3148,
+      "sha256": "a447c00a15f1c1983db1671f5bd4c2788940a56b1cb61ad4d93f058bf9483362",
+      "lifecycle": "RESEARCH_SUPPORT"
+    },
+    {
+      "path": "master-research-2026-12-24/control/hygiene-removed-files.json",
+      "bytes": 15179,
+      "sha256": "ecba67375bb6a5df2df84c1d67eff68cd344371becabf914fa048175efb747cd",
       "lifecycle": "RESEARCH_SUPPORT"
     },
     {
@@ -744,6 +768,12 @@
       "path": "master-research-2026-12-24/control/PLAN_REVISION_R2.json",
       "bytes": 6025,
       "sha256": "ddc15c473d6c3f6711259bf4f89d3deb32d7e09d2fea88b84f422b73c71b03e0",
+      "lifecycle": "RESEARCH_SUPPORT"
+    },
+    {
+      "path": "master-research-2026-12-24/control/promotion-audit.json",
+      "bytes": 6333,
+      "sha256": "abf1f9fc02e7341ced206a557745b21eb73ac94d20e7fd235eb24327755eb88e",
       "lifecycle": "RESEARCH_SUPPORT"
     },
     {
@@ -891,6 +921,12 @@
       "lifecycle": "RESEARCH_SUPPORT"
     },
     {
+      "path": "master-research-2026-12-24/HANDOFF.md",
+      "bytes": 5542,
+      "sha256": "9249b6e362db93072cb082d50123755bea094908eeb72c0607357764a5036d2a",
+      "lifecycle": "RESEARCH_SUPPORT"
+    },
+    {
       "path": "master-research-2026-12-24/harness/secret_scan.py",
       "bytes": 2138,
       "sha256": "66767f647ea339d4c5613b9525a1d8c66daaa7836a13c37aaba21182aae7e6cb",
@@ -910,8 +946,8 @@
     },
     {
       "path": "master-research-2026-12-24/README.md",
-      "bytes": 6869,
-      "sha256": "7369e90c0b95abb461de525da0400966789a545c00277415ff7ab97c8c42b4fb",
+      "bytes": 7369,
+      "sha256": "362d57a0df133238cc6876ca7d3e42cd857f797e0bd3148ee49473081948868c",
       "lifecycle": "RESEARCH_SUPPORT"
     },
     {
@@ -922,332 +958,14 @@
     },
     {
       "path": "master-research-2026-12-24/research/delivery-manifest.json",
-      "bytes": 18475,
-      "sha256": "56de605fa102ef925829e8fdb52caf117bc5f3c40ba772a557c4b21a80bcf1e6",
+      "bytes": 8056,
+      "sha256": "db3daec052bd6e6d7544e9fcedbd5a230654f9ddf23fed2fd1768771b9de9641",
       "lifecycle": "RESEARCH_SUPPORT"
     },
     {
       "path": "master-research-2026-12-24/research/jit-state.json",
       "bytes": 19566,
       "sha256": "54af8ad265dd719c299c597455869344aced37936adcb4b9d2577637b5e58c11",
-      "lifecycle": "RESEARCH_SUPPORT"
-    },
-    {
-      "path": "master-research-2026-12-24/research/lane_blueprints/_work/contain.py",
-      "bytes": 1098,
-      "sha256": "07d3c8102eb30d190ffb43faf9fa1a7a01051bbde79f187f5d5988aed8d60ff0",
-      "lifecycle": "RESEARCH_SUPPORT"
-    },
-    {
-      "path": "master-research-2026-12-24/research/lane_blueprints/_work/dump_ev.py",
-      "bytes": 387,
-      "sha256": "ddc06c64e74f3b9a4e3efff28af226e2c1a1641460bf3ee948736602e8fbd806",
-      "lifecycle": "RESEARCH_SUPPORT"
-    },
-    {
-      "path": "master-research-2026-12-24/research/lane_blueprints/_work/extract_headings.py",
-      "bytes": 788,
-      "sha256": "cdc89b398fa0b688ff0461e1873a01b150a947ce5390e2e4623ef5e17ae7f681",
-      "lifecycle": "RESEARCH_SUPPORT"
-    },
-    {
-      "path": "master-research-2026-12-24/research/lane_blueprints/_work/files.json",
-      "bytes": 2205,
-      "sha256": "ace4eee6dd329bbb3fdd4982db41f66df7eaaf68a5702ba63bd1e871c971bed4",
-      "lifecycle": "RESEARCH_SUPPORT"
-    },
-    {
-      "path": "master-research-2026-12-24/research/lane_blueprints/_work/final_check.py",
-      "bytes": 1897,
-      "sha256": "a38ae516a1c18a63cdc8cdda439d096eb88d27e98f7402c08791ab6929673f98",
-      "lifecycle": "RESEARCH_SUPPORT"
-    },
-    {
-      "path": "master-research-2026-12-24/research/lane_blueprints/_work/fix1.py",
-      "bytes": 603,
-      "sha256": "47cc1ac2582305d12b05b5d19fb9c37287fb7b0f77313572a285f41acc9a8c62",
-      "lifecycle": "RESEARCH_SUPPORT"
-    },
-    {
-      "path": "master-research-2026-12-24/research/lane_blueprints/_work/fix2.py",
-      "bytes": 715,
-      "sha256": "678953a11ee11b606353591757f53b1b28191a86a02039a5eeb6305155ecf322",
-      "lifecycle": "RESEARCH_SUPPORT"
-    },
-    {
-      "path": "master-research-2026-12-24/research/lane_blueprints/_work/gen_coverage.py",
-      "bytes": 26785,
-      "sha256": "449a1d8278495ed983565445352ed78c662d9b2763d6079b95f2f888ca02e5a2",
-      "lifecycle": "RESEARCH_SUPPORT"
-    },
-    {
-      "path": "master-research-2026-12-24/research/lane_blueprints/_work/gen_evidence.py",
-      "bytes": 40784,
-      "sha256": "51c7b66a5aab72be1720baf9bf7f50e6488b43015714e8214d588f793a8e1c72",
-      "lifecycle": "RESEARCH_SUPPORT"
-    },
-    {
-      "path": "master-research-2026-12-24/research/lane_blueprints/_work/gen_evidence2.py",
-      "bytes": 41072,
-      "sha256": "d8f9ce1f0335ed1896487b90527fee2cd51291c28afd402682a830bd03d4b138",
-      "lifecycle": "RESEARCH_SUPPORT"
-    },
-    {
-      "path": "master-research-2026-12-24/research/lane_blueprints/_work/gen_questions.py",
-      "bytes": 17015,
-      "sha256": "c0d0ff3d89e9724e0cc9126dabba274bfb7048b00e1f0bc85d84381b7521c9cf",
-      "lifecycle": "RESEARCH_SUPPORT"
-    },
-    {
-      "path": "master-research-2026-12-24/research/lane_blueprints/_work/headings_00.txt",
-      "bytes": 90220,
-      "sha256": "f7e1a6c23d08756c7439d0ae29d2ef9c45ef4fe4abf9463d9fcf87725986df25",
-      "lifecycle": "RESEARCH_SUPPORT"
-    },
-    {
-      "path": "master-research-2026-12-24/research/lane_blueprints/_work/headings_01.txt",
-      "bytes": 4423,
-      "sha256": "fd2994b1a69cde7bb4068f7bd0a0797fbdced8d4c1e6900a956fc4f0972709ba",
-      "lifecycle": "RESEARCH_SUPPORT"
-    },
-    {
-      "path": "master-research-2026-12-24/research/lane_blueprints/_work/headings_02.txt",
-      "bytes": 27519,
-      "sha256": "97371770a9ef7c169b779227280d7e4674efdd640308cb58a4510534901252c2",
-      "lifecycle": "RESEARCH_SUPPORT"
-    },
-    {
-      "path": "master-research-2026-12-24/research/lane_blueprints/_work/headings_03.txt",
-      "bytes": 23705,
-      "sha256": "43b6da91521588c7dff2a31d8230bb0f24ca4633c9966577785f08999b18aeed",
-      "lifecycle": "RESEARCH_SUPPORT"
-    },
-    {
-      "path": "master-research-2026-12-24/research/lane_blueprints/_work/headings_04.txt",
-      "bytes": 37249,
-      "sha256": "f9f4220420ceb8442c41ef68a3f70c2fa4b151dac8c7c0ee3f42581988b68a17",
-      "lifecycle": "RESEARCH_SUPPORT"
-    },
-    {
-      "path": "master-research-2026-12-24/research/lane_blueprints/_work/headings_05.txt",
-      "bytes": 4137,
-      "sha256": "e233ecd3bf24dfdc12492bfe3203e7ecc6f37f7b0141898acfd082370ff17806",
-      "lifecycle": "RESEARCH_SUPPORT"
-    },
-    {
-      "path": "master-research-2026-12-24/research/lane_blueprints/_work/headings_06.txt",
-      "bytes": 7997,
-      "sha256": "36f9b93e7a31ef414a15f71673b7396ce7c14add30c674f91d327a9937f23ea1",
-      "lifecycle": "RESEARCH_SUPPORT"
-    },
-    {
-      "path": "master-research-2026-12-24/research/lane_blueprints/_work/headings_07.txt",
-      "bytes": 12208,
-      "sha256": "ff73c51fa80135f79ddd2e5679d196efd364ad911cc5dbb2240b7f7e237badb4",
-      "lifecycle": "RESEARCH_SUPPORT"
-    },
-    {
-      "path": "master-research-2026-12-24/research/lane_blueprints/_work/headings_08.txt",
-      "bytes": 11805,
-      "sha256": "c531743fbf1c47d75431d99b47ee0f71410dd771c660e2616fa3cb510be6e008",
-      "lifecycle": "RESEARCH_SUPPORT"
-    },
-    {
-      "path": "master-research-2026-12-24/research/lane_blueprints/_work/headings_09.txt",
-      "bytes": 1601,
-      "sha256": "c25d0016229a4c3b73997e6a080a36b3d3fedcb83c19f44db252a8e76000db98",
-      "lifecycle": "RESEARCH_SUPPORT"
-    },
-    {
-      "path": "master-research-2026-12-24/research/lane_blueprints/_work/headings_10.txt",
-      "bytes": 1427,
-      "sha256": "a9fbab8567bf900b026015f97d31279de1e2e808287a55f98b961500aa3c20c6",
-      "lifecycle": "RESEARCH_SUPPORT"
-    },
-    {
-      "path": "master-research-2026-12-24/research/lane_blueprints/_work/headings_11.txt",
-      "bytes": 9896,
-      "sha256": "6f9e255cc72130cc357e2679cb3ec31ea70d70f5345c729df63c326fed821ce4",
-      "lifecycle": "RESEARCH_SUPPORT"
-    },
-    {
-      "path": "master-research-2026-12-24/research/lane_blueprints/_work/headings_12.txt",
-      "bytes": 29910,
-      "sha256": "02381ab10b2d1d8bb37a7b8a6bb3dac354b056e26b82ccf1404808db4a53f43c",
-      "lifecycle": "RESEARCH_SUPPORT"
-    },
-    {
-      "path": "master-research-2026-12-24/research/lane_blueprints/_work/headings_13.txt",
-      "bytes": 181086,
-      "sha256": "8cf0dfe184a7183e7cf27b7995e3df8d5852addc84cdf90196102d3bf7ae09b3",
-      "lifecycle": "RESEARCH_SUPPORT"
-    },
-    {
-      "path": "master-research-2026-12-24/research/lane_blueprints/_work/headings_14.txt",
-      "bytes": 137073,
-      "sha256": "c63edae5fda398b20e4c5d56b44fe4995d5f744537210e8bde9fac11897ec988",
-      "lifecycle": "RESEARCH_SUPPORT"
-    },
-    {
-      "path": "master-research-2026-12-24/research/lane_blueprints/_work/headings_15.txt",
-      "bytes": 16388,
-      "sha256": "980002612e4b8d2fc6181aa04f5df3aaf6cec438af691046fa078d53afc9990f",
-      "lifecycle": "RESEARCH_SUPPORT"
-    },
-    {
-      "path": "master-research-2026-12-24/research/lane_blueprints/_work/headings_16.txt",
-      "bytes": 90220,
-      "sha256": "f7e1a6c23d08756c7439d0ae29d2ef9c45ef4fe4abf9463d9fcf87725986df25",
-      "lifecycle": "RESEARCH_SUPPORT"
-    },
-    {
-      "path": "master-research-2026-12-24/research/lane_blueprints/_work/headings_17.txt",
-      "bytes": 13636,
-      "sha256": "23a3b173ed48aabd6a92ff2f70859483a1a73eb3a87023a62cbceb659e673b72",
-      "lifecycle": "RESEARCH_SUPPORT"
-    },
-    {
-      "path": "master-research-2026-12-24/research/lane_blueprints/_work/headings_18.txt",
-      "bytes": 10918,
-      "sha256": "de17c4bfd1db4805fa0a3806293e4938a257b13d8e2ea18cb87c85c693d50ecc",
-      "lifecycle": "RESEARCH_SUPPORT"
-    },
-    {
-      "path": "master-research-2026-12-24/research/lane_blueprints/_work/headings_19.txt",
-      "bytes": 10359,
-      "sha256": "49bd60d58101b26e84342d4d330f85e462e269dfb4d11ff62adb7e0b9c894965",
-      "lifecycle": "RESEARCH_SUPPORT"
-    },
-    {
-      "path": "master-research-2026-12-24/research/lane_blueprints/_work/headings_20.txt",
-      "bytes": 9611,
-      "sha256": "3563799502e502d59e2eaa12420ded26536eb38f3cb4fdd48c6bfc895653bc2d",
-      "lifecycle": "RESEARCH_SUPPORT"
-    },
-    {
-      "path": "master-research-2026-12-24/research/lane_blueprints/_work/headings_21.txt",
-      "bytes": 8924,
-      "sha256": "cbbed2bf3dd64624d0e80b67cae741dc86282434547b74f7afb4de69f3e14c9b",
-      "lifecycle": "RESEARCH_SUPPORT"
-    },
-    {
-      "path": "master-research-2026-12-24/research/lane_blueprints/_work/headings_22.txt",
-      "bytes": 9478,
-      "sha256": "385a5451b26c9c0cb180a201918867d709a4909b3afdc54ce83d4a8f901d3345",
-      "lifecycle": "RESEARCH_SUPPORT"
-    },
-    {
-      "path": "master-research-2026-12-24/research/lane_blueprints/_work/headings_23.txt",
-      "bytes": 9353,
-      "sha256": "9c18be5e88a92b837a2127025c57212d6832b7bf082c9e8fb92270edd7e115ba",
-      "lifecycle": "RESEARCH_SUPPORT"
-    },
-    {
-      "path": "master-research-2026-12-24/research/lane_blueprints/_work/headings_24.txt",
-      "bytes": 8637,
-      "sha256": "4388413070b6e2c785f47f525658c8ca93e75e5ec5aba1ea51e04b44370e3e4d",
-      "lifecycle": "RESEARCH_SUPPORT"
-    },
-    {
-      "path": "master-research-2026-12-24/research/lane_blueprints/_work/headings_25.txt",
-      "bytes": 4377,
-      "sha256": "09274c6446e3a8d91adb6cc31bc3457606c8e730abaae603863f0f5a680622a8",
-      "lifecycle": "RESEARCH_SUPPORT"
-    },
-    {
-      "path": "master-research-2026-12-24/research/lane_blueprints/_work/headings_26.txt",
-      "bytes": 5741,
-      "sha256": "924d5e2ccb863471da1bf906c093186281a13201466dac6c821ecede9df01fdf",
-      "lifecycle": "RESEARCH_SUPPORT"
-    },
-    {
-      "path": "master-research-2026-12-24/research/lane_blueprints/_work/headings_27.txt",
-      "bytes": 6761,
-      "sha256": "fd65ff6c7ea74651a68b852be6749dae9b0d1466b8051b49ff17157a3c16058c",
-      "lifecycle": "RESEARCH_SUPPORT"
-    },
-    {
-      "path": "master-research-2026-12-24/research/lane_blueprints/_work/headings_28.txt",
-      "bytes": 6528,
-      "sha256": "9de3b510069cd62005a6365a83ed1ea8e25b0a41e59dfd7bfc6016adf0244842",
-      "lifecycle": "RESEARCH_SUPPORT"
-    },
-    {
-      "path": "master-research-2026-12-24/research/lane_blueprints/_work/locate.py",
-      "bytes": 1330,
-      "sha256": "2fb2a951a2a60233e54762483d54e616894d5ad934822c2550e431502de20c91",
-      "lifecycle": "RESEARCH_SUPPORT"
-    },
-    {
-      "path": "master-research-2026-12-24/research/lane_blueprints/_work/o4_scan_inv.py",
-      "bytes": 617,
-      "sha256": "fd8467e5b4b1636948697afccfed0f829970c44b716b78b62e09b2efb87f9d15",
-      "lifecycle": "RESEARCH_SUPPORT"
-    },
-    {
-      "path": "master-research-2026-12-24/research/lane_blueprints/_work/o4_scan_inv2.py",
-      "bytes": 462,
-      "sha256": "874d428f93e5a3da86492a8aec83d878d7789013c924d0faa67e1b1602d228cd",
-      "lifecycle": "RESEARCH_SUPPORT"
-    },
-    {
-      "path": "master-research-2026-12-24/research/lane_blueprints/_work/o4_scan_v7.py",
-      "bytes": 614,
-      "sha256": "ea8ff09eaf78e0235a9aa511a510f3f9ab08886a54ef25a8d3479deb6f1e2a11",
-      "lifecycle": "RESEARCH_SUPPORT"
-    },
-    {
-      "path": "master-research-2026-12-24/research/lane_blueprints/_work/patch_gen.py",
-      "bytes": 903,
-      "sha256": "a1049e9a978562cb40c1a912b3a8de364d4330a99895775ed3f25a34e4cbf776",
-      "lifecycle": "RESEARCH_SUPPORT"
-    },
-    {
-      "path": "master-research-2026-12-24/research/lane_blueprints/_work/q.py",
-      "bytes": 1340,
-      "sha256": "9c4f141e7d7a2630fd295d9b0acd1bd35bc4ba5e865334e1fe88e89d34c70db6",
-      "lifecycle": "RESEARCH_SUPPORT"
-    },
-    {
-      "path": "master-research-2026-12-24/research/lane_blueprints/_work/show.py",
-      "bytes": 612,
-      "sha256": "6db0a0829dfc1ef24d1e50a54cd2d41130a4c47264bca3e44f934f7cbc239016",
-      "lifecycle": "RESEARCH_SUPPORT"
-    },
-    {
-      "path": "master-research-2026-12-24/research/lane_blueprints/_work/stats.json",
-      "bytes": 7988,
-      "sha256": "95ad5f6c49862b31b826bebceb4025cabc7d78b88b7a595cf23ebd71aef0e93a",
-      "lifecycle": "RESEARCH_SUPPORT"
-    },
-    {
-      "path": "master-research-2026-12-24/research/lane_blueprints/_work/stats2.py",
-      "bytes": 948,
-      "sha256": "1cf2410d90ec3f1e5647fdc777a214e11541e45641b09130b96548229237a05f",
-      "lifecycle": "RESEARCH_SUPPORT"
-    },
-    {
-      "path": "master-research-2026-12-24/research/lane_blueprints/_work/sumtuts.py",
-      "bytes": 1119,
-      "sha256": "4ea92519e5f3cf5dd1af03b215aeec3158bef00173db88548f03b5f5ff0c8f42",
-      "lifecycle": "RESEARCH_SUPPORT"
-    },
-    {
-      "path": "master-research-2026-12-24/research/lane_blueprints/_work/tut_find.py",
-      "bytes": 1219,
-      "sha256": "b316601579370d0309ea6e2a7a2375e3e81c0f03e67d0b03ba615e28249ca97a",
-      "lifecycle": "RESEARCH_SUPPORT"
-    },
-    {
-      "path": "master-research-2026-12-24/research/lane_blueprints/_work/tut_freq.py",
-      "bytes": 814,
-      "sha256": "4852b59b194407d0211bc57ccb5a9ab4ded1afd711bb75b9f6efe63840147d01",
-      "lifecycle": "RESEARCH_SUPPORT"
-    },
-    {
-      "path": "master-research-2026-12-24/research/lane_blueprints/_work/verify_ev.py",
-      "bytes": 818,
-      "sha256": "4c88244557689a7304ab5ff10408c36ddefbcd1b3365d82005bd1e1150a77051",
       "lifecycle": "RESEARCH_SUPPORT"
     },
     {
@@ -1276,8 +994,8 @@
     },
     {
       "path": "master-research-2026-12-24/research/lane_blueprints/lane-blueprints-report.md",
-      "bytes": 106570,
-      "sha256": "5924c3ce2500c7da87f3090f3b09d02ddeae201755d402490275371a98420ebd",
+      "bytes": 106670,
+      "sha256": "bd8f4ea8f433c539e78114331e36f85d0d185002844d47af3ac093d56d9054d3",
       "lifecycle": "RESEARCH_SUPPORT"
     },
     {
@@ -1486,8 +1204,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 19835,
-      "sha256": "6567e4d47e2165b0680f3e0fc6d9d4c0ed3d3a53dd4f90afcea2b0c59c91b510",
+      "bytes": 19979,
+      "sha256": "da6d54e139b2759ce5102a577b105712f2d8fa82f913561abca0a9fe0b692e1e",
       "lifecycle": "SESSION_DOCUMENT"
     },
     {
