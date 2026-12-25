@@ -1,0 +1,183 @@
+{
+  "schema_version": 1,
+  "kind": "E12_KAF_VERIFY_RECEIPT",
+  "claim_scope": "TEST_ENV_ONLY",
+  "host_authenticity_verified": false,
+  "formal_qualification": false,
+  "production_release": false,
+  "status": "LOCAL_STRUCTURAL_PASS_ONLY",
+  "ok": true,
+  "generated_at": "2026-12-25T04:53:31.887854+00:00",
+  "checks_total": 15,
+  "checks_passed": 15,
+  "checks_failed": [],
+  "checks": {
+    "toolchain_aes_ckrs_live_binding": {
+      "ok": true,
+      "detail": {
+        "aes": "1.0.0",
+        "ambp": "2026.12.23-r14",
+        "ckrs": "0.7.0",
+        "ckrs_tree": "25df2984125a6f44b1acd0c569fd29b9d84ce276bb901ff2dc119f47c79e8a7a",
+        "binding": "VERIFIED_READBACK",
+        "host_authenticity_verified": false
+      }
+    },
+    "aes_goal_plan_activation_r2": {
+      "ok": true,
+      "detail": {
+        "activation_id": "act2-7c6fac61f2911e11",
+        "plan_revision": 2,
+        "mode": "M2",
+        "claim_ceiling": "TEST_ENV_ONLY_NOT_ATTESTATION"
+      }
+    },
+    "source_inventory_recompute": {
+      "ok": true,
+      "detail": {
+        "file_count": 65,
+        "total_bytes": 36542820,
+        "unique_sha256": 64,
+        "problems": []
+      }
+    },
+    "evidence_ledger_all_quotes_verified": {
+      "ok": true,
+      "detail": {
+        "count": 195,
+        "verified": 195,
+        "distinct_sources": 36,
+        "errors": 0
+      }
+    },
+    "five_lanes_and_hy_addendum_present": {
+      "ok": true,
+      "detail": {
+        "missing": [],
+        "files": 17
+      }
+    },
+    "ckrs_jit_dynamic_dag_complete": {
+      "ok": true,
+      "detail": {
+        "status": "COMPLETE",
+        "gap_rounds": 1,
+        "triggered": true,
+        "node_bad": [],
+        "required_missing": []
+      }
+    },
+    "ckrs_strict_report_audit": {
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "missing_dimensions": [],
+        "locator_count": 16,
+        "distinct_locator_count": 13,
+        "source_coverage_ratio": 1.0,
+        "valid_file_locators": 3
+      }
+    },
+    "strict_schema_13_defs_and_examples": {
+      "ok": true,
+      "detail": {
+        "definitions": 13,
+        "examples": 13,
+        "bad": {}
+      }
+    },
+    "requirements_goals_work_package_dag": {
+      "ok": true,
+      "detail": {
+        "goals": 8,
+        "requirements": 34,
+        "work_packages": 20,
+        "dag_errors": []
+      }
+    },
+    "evaluation_arms_all_not_run": {
+      "ok": true,
+      "detail": {
+        "arms": [
+          [
+            "A0",
+            "NOT_RUN"
+          ],
+          [
+            "A1",
+            "NOT_RUN"
+          ],
+          [
+            "A2",
+            "NOT_RUN"
+          ],
+          [
+            "A3",
+            "NOT_RUN"
+          ],
+          [
+            "A4",
+            "NOT_RUN"
+          ]
+        ]
+      }
+    },
+    "unresolved_crs_hold_register": {
+      "ok": true,
+      "detail": {
+        "count": 12
+      }
+    },
+    "hy_workspace_absorption_map": {
+      "ok": true,
+      "detail": {
+        "status": "LOCAL_CANDIDATE_ENGINEERING_CLOSURE_VERIFIED",
+        "facets": 5,
+        "files": 5796,
+        "public_commit": "91a1148f093ce5afe959b9af3c01a02cff489910",
+        "open_crs": [
+          "CR-KAF-07",
+          "CR-KAF-08",
+          "CR-KAF-09"
+        ]
+      }
+    },
+    "blueprint_complete_required_tokens": {
+      "ok": true,
+      "detail": {
+        "bytes": 79251,
+        "lines": 813,
+        "missing_tokens": []
+      }
+    },
+    "strict_six_member_bundle": {
+      "ok": true,
+      "detail": {
+        "files": [
+          "bundle.json",
+          "dag.tsv",
+          "packs/PACK01.md",
+          "packs/PACK02.md",
+          "packs/PACK03.md",
+          "packs/PACK04.md"
+        ],
+        "members": 5,
+        "dag_rows": 20,
+        "content_digest": "01b8ce4c658518487f2510864ea0d8e6e94e60b77cd82647a36b3d4477a5b265",
+        "bundle_digest": "2cb9ab00dccc47808b85ca75bef2d3b63659bd5cba46f906413c554a6aec8274",
+        "errors": []
+      }
+    },
+    "secret_scan_zero_findings": {
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "scanned": 133,
+        "findings": 0
+      }
+    }
+  },
+  "limitations": [
+    "Structural and local determinism only; does not prove semantic truth, Owner approval, runtime capability, J5, or external qualification."
+  ]
+}

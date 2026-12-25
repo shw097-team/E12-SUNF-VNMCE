@@ -1,0 +1,396 @@
+{
+  "lane": "canonical_intent",
+  "workspace_root": "C:/Projects/Agent_Workspace/E12 & SUNF-VNMCE_Workspace",
+  "reading_date_basis": "2026-12-25 task context; source documents dated 2026-12-22 to 2026-12-24",
+  "claim_count": 32,
+  "status_legend": {
+    "明示": "來源行內直接陳述的用戶要求、禁令、分類或邊界",
+    "推論": "跨來源或由規範化摘要整理出的主線、意涵或成熟度判斷",
+    "候選": "來源明列為藍圖、設計建議、schema、工作包、Profile 或未經 Owner 核准的規劃"
+  },
+  "sources_read": [
+    {
+      "source_path": "AES_CKRS_LOOP_GLOBAL_UPGRADE_2026-12-23/deliverables/exports/CANONICAL_PLAN_E12_SUNF_V2_UPGRADED.md",
+      "read_scope": "全文 L1-L440（00-05 完整章節）",
+      "dimensions_supported": [
+        "original_intent",
+        "design_intent",
+        "requirements",
+        "goals",
+        "architecture_contract",
+        "authority_boundaries",
+        "registry_lineage",
+        "status_governance",
+        "source_governance",
+        "loop_control",
+        "evaluation",
+        "maturity_limits"
+      ],
+      "claims_supported": [
+        "CI-04",
+        "CI-05",
+        "CI-13",
+        "CI-14",
+        "CI-17",
+        "CI-18",
+        "CI-19",
+        "CI-28",
+        "CI-29",
+        "CI-30",
+        "CI-32"
+      ],
+      "notes": "唯一現行 upgraded canonical 工作索引；文件自標 RECOMMENDED/CANDIDATE/HOLD/FAIL-CLOSED/TEST_ENV_ONLY。"
+    },
+    {
+      "source_path": "AES_CKRS_LOOP_MASTER_RESEARCH_2026-12-24/research/research-report.md",
+      "read_scope": "全文 L1-L375",
+      "dimensions_supported": [
+        "original_intent",
+        "design_intent",
+        "requirements",
+        "pain_points",
+        "goals",
+        "technical_selection",
+        "architecture_contract",
+        "authority_boundaries",
+        "comparison",
+        "maturity_limits",
+        "evaluation",
+        "limitations"
+      ],
+      "claims_supported": [
+        "CI-31"
+      ],
+      "notes": "跨來源整合研究報告；非新 canonical spec，strict coverage 僅 deterministic heuristic。"
+    },
+    {
+      "source_path": "AES_CKRS_LOOP_MASTER_RESEARCH_2026-12-24/deliverables/00_EXECUTIVE_REPORT.md",
+      "read_scope": "全文 L1-L36",
+      "dimensions_supported": [
+        "original_intent",
+        "design_intent",
+        "architecture_contract",
+        "authority_boundaries",
+        "maturity_limits"
+      ],
+      "claims_supported": [],
+      "notes": "一頁裁決與讀者路徑；支撐報告中的主線摘要。"
+    },
+    {
+      "source_path": "AES_CKRS_LOOP_MASTER_RESEARCH_2026-12-24/deliverables/01_INTENT_AND_UPGRADE_ORIGIN.md",
+      "read_scope": "全文 L1-L40",
+      "dimensions_supported": [
+        "original_intent",
+        "design_intent",
+        "pain_points",
+        "goals",
+        "architecture_contract"
+      ],
+      "claims_supported": [],
+      "notes": "整理原始意圖、設計／升級原意、降級／隔離對象與版本演進邏輯。"
+    },
+    {
+      "source_path": "AES_CKRS_LOOP_MASTER_RESEARCH_2026-12-24/deliverables/02_REQUIREMENTS_PAINPOINTS_GOALS.md",
+      "read_scope": "全文 L1-L33",
+      "dimensions_supported": [
+        "requirements",
+        "pain_points",
+        "goals",
+        "maturity_limits"
+      ],
+      "claims_supported": [],
+      "notes": "需求層次、痛點樹與 G-01..G-06 目標。"
+    },
+    {
+      "source_path": "AES_CKRS_LOOP_MASTER_RESEARCH_2026-12-24/deliverables/03_ARCHITECTURE_TECH_SELECTION.md",
+      "read_scope": "全文 L1-L77",
+      "dimensions_supported": [
+        "architecture_contract",
+        "authority_boundaries",
+        "registry_lineage",
+        "status_governance",
+        "technical_selection",
+        "requirements"
+      ],
+      "claims_supported": [],
+      "notes": "目標架構圖、權威矩陣、核心 schema 原則、技術選型與拒絕清單。"
+    },
+    {
+      "source_path": "AES_CKRS_LOOP_MASTER_RESEARCH_2026-12-24/deliverables/04_CROSS_SOURCE_ADJUDICATION.md",
+      "read_scope": "全文 L1-L84",
+      "dimensions_supported": [
+        "design_intent",
+        "authority_boundaries",
+        "status_governance",
+        "registry_lineage",
+        "architecture_contract",
+        "maturity_limits"
+      ],
+      "claims_supported": [],
+      "notes": "上位裁決兩軸、A-01..A-15、KAF<->SUNDF 建議 handoff、狀態對照、14 模型 lineage、WP 命名與 OPEN 衝突。"
+    },
+    {
+      "source_path": "AES_CKRS_LOOP_MASTER_RESEARCH_2026-12-24/deliverables/05_SOURCE_COVERAGE_AND_LINEAGE.md",
+      "read_scope": "全文 L1-L93",
+      "dimensions_supported": [
+        "source_governance",
+        "registry_lineage",
+        "maturity_limits",
+        "evaluation"
+      ],
+      "claims_supported": [],
+      "notes": "65 實體檔／64 唯一 SHA、duplicate、分派、處置與去重限制。"
+    },
+    {
+      "source_path": "AES_CKRS_LOOP_MASTER_RESEARCH_2026-12-24/deliverables/06_IMPLEMENTATION_ROADMAP_AND_GATES.md",
+      "read_scope": "全文 L1-L68",
+      "dimensions_supported": [
+        "goals",
+        "requirements",
+        "work_packages",
+        "evaluation",
+        "maturity_limits"
+      ],
+      "claims_supported": [],
+      "notes": "W0-W9 路線、七類 Gate、15 負例、A0-A4 設計、第一施工票 DoR。"
+    },
+    {
+      "source_path": "AES_CKRS_LOOP_MASTER_RESEARCH_2026-12-24/deliverables/07_ORIGINAL_INTENT_QUOTES.md",
+      "read_scope": "全文 L1-L283",
+      "dimensions_supported": [
+        "original_intent",
+        "design_intent",
+        "requirements",
+        "pain_points",
+        "goals",
+        "maturity_limits",
+        "authority_boundaries"
+      ],
+      "claims_supported": [],
+      "notes": "逐字引文選輯；本 lane 未直接複製其摘要，而以原始檔和 evidence-ledger 重驗。"
+    },
+    {
+      "source_path": "AES_CKRS_LOOP_MASTER_RESEARCH_2026-12-24/deliverables/08_RESEARCH_METHOD_AND_AES_CKRS_LOOP.md",
+      "read_scope": "全文 L1-L54",
+      "dimensions_supported": [
+        "methodology",
+        "loop_control",
+        "evaluation",
+        "maturity_limits",
+        "status_governance"
+      ],
+      "claims_supported": [],
+      "notes": "AES/CKRS 工具鏈、PlanRevision R2、JIT O0-O8、HARNESS/LOOP 與 claim ceiling。"
+    },
+    {
+      "source_path": "AES_CKRS_LOOP_MASTER_RESEARCH_2026-12-24/deliverables/09_UNRESOLVED_CR_AND_DECISION_REGISTER.md",
+      "read_scope": "全文 L1-L49",
+      "dimensions_supported": [
+        "requirements",
+        "maturity_limits",
+        "open_cr",
+        "authority_boundaries"
+      ],
+      "claims_supported": [],
+      "notes": "INT-CR-01..18、歷史 CR 與 HOLD 清單；不自行關閉原 CR。"
+    },
+    {
+      "source_path": "AES_CKRS_LOOP_MASTER_RESEARCH_2026-12-24/deliverables/10_QUICKSTART_FOR_EXTERNAL_AI_AND_ENGINEERS.md",
+      "read_scope": "全文 L1-L41",
+      "dimensions_supported": [
+        "requirements",
+        "architecture_contract",
+        "work_packages",
+        "maturity_limits"
+      ],
+      "claims_supported": [],
+      "notes": "接班指南、不可做事項、W3 第一切片 Definition of Done、狀態摘要。"
+    },
+    {
+      "source_path": "AES_CKRS_LOOP_MASTER_RESEARCH_2026-12-24/deliverables/11_MODEL_LINEAGE_AND_WP_CROSSWALK.md",
+      "read_scope": "全文 L1-L52",
+      "dimensions_supported": [
+        "goals",
+        "architecture_contract",
+        "scope_definition",
+        "authority_boundaries"
+      ],
+      "claims_supported": [],
+      "notes": "研究模型 lineage、GI-WP/SUNF WP/E12 CRE-W/KAF-W 對照、11+1 Profile 與命名禁令。"
+    },
+    {
+      "source_path": "AES_CKRS_LOOP_MASTER_RESEARCH_2026-12-24/deliverables/contracts/evidence-ledger.json",
+      "read_scope": "全檔 JSON 解析；全 327 筆 metadata 統計與關鍵詞檢索；62 筆 primary 項目全文細讀",
+      "dimensions_supported": [
+        "original_intent",
+        "design_intent",
+        "requirements",
+        "pain_points",
+        "goals",
+        "evidence",
+        "maturity_limits",
+        "authority_boundaries",
+        "technical_selection",
+        "registry_lineage"
+      ],
+      "claims_supported": [],
+      "notes": "327 = lane-blueprints 145 + lane-legacy 120 + lane-primary 62；primary 62 = SUNF 24 + E12 19 + CANON 19。claims.json 不複製 ledger 作為唯一證據，另行對原始檔驗證。"
+    },
+    {
+      "source_path": "AES_CKRS_LOOP_MASTER_RESEARCH_2026-12-24/deliverables/contracts/intent-goals-requirements.json",
+      "read_scope": "全檔 JSON 解析（original_intents 6、design_upgrade_intents 6、pain_points 10、goals 6、requirements 17）",
+      "dimensions_supported": [
+        "original_intent",
+        "design_intent",
+        "pain_points",
+        "goals",
+        "requirements"
+      ],
+      "claims_supported": [],
+      "notes": "claim_ceiling=RESEARCH_CANDIDATE_NOT_OWNER_APPROVED_SPEC；用於交叉核對 00-02 的結構化清單。"
+    },
+    {
+      "source_path": "source/SUNF-VNMCE V2.0-HMGF_討論.md",
+      "read_scope": "定向深讀：L1-L150、L13200-L13800、L14050-L14080、L14190-L14230、L14300-L14410、L14515-L14585、L14620-L14825、L14940-L15095",
+      "dimensions_supported": [
+        "original_intent",
+        "design_intent",
+        "goals",
+        "requirements",
+        "authority_boundaries",
+        "loop_control",
+        "evaluation",
+        "maturity_limits"
+      ],
+      "claims_supported": [
+        "CI-06",
+        "CI-07",
+        "CI-16",
+        "CI-20",
+        "CI-21",
+        "CI-22"
+      ],
+      "notes": "最高位 Runtime/架構討論；是候選設計與上位裁決來源，不是 Owner 簽核。"
+    },
+    {
+      "source_path": "source/E12-CRE V2.0 x E12-KAF_討論.md",
+      "read_scope": "定向深讀：L1-L455、L729-L794、L900-L1065、L1139-L1169、L1270-L1335、L1560-L1645、L1850-L1975、L2480-L2605、L2633-L2796、L2857-L2922、L2960-L3060、L3120-L3298、L3302-L3420、L3470-L3692",
+      "dimensions_supported": [
+        "original_intent",
+        "design_intent",
+        "goals",
+        "requirements",
+        "pain_points",
+        "architecture_contract",
+        "authority_boundaries",
+        "registry_lineage",
+        "technical_selection",
+        "maturity_limits"
+      ],
+      "claims_supported": [
+        "CI-01",
+        "CI-02",
+        "CI-03",
+        "CI-08",
+        "CI-09",
+        "CI-10",
+        "CI-11",
+        "CI-12",
+        "CI-15",
+        "CI-23",
+        "CI-24",
+        "CI-25",
+        "CI-26",
+        "CI-27"
+      ],
+      "notes": "唯一直接出現 E12-CRE/E12-KAF 名稱的來源檔；包含多回合 Prompt 與候選報告。"
+    }
+  ],
+  "source_corpus_scan": {
+    "root": "source/",
+    "files_scanned": 65,
+    "method": "Python UTF-8-sig text read (errors ignored for scan only) + regex",
+    "patterns": {
+      "E12-KAF": {
+        "files": 1,
+        "lines": 15,
+        "file": "source/E12-CRE V2.0 x E12-KAF_討論.md"
+      },
+      "E12-CRE": {
+        "files": 1,
+        "lines": 57,
+        "file": "source/E12-CRE V2.0 x E12-KAF_討論.md"
+      },
+      "word_boundary_KAF": {
+        "files": 1,
+        "lines": 27,
+        "file": "source/E12-CRE V2.0 x E12-KAF_討論.md"
+      },
+      "Knowledge & Artifact": {
+        "files": 1,
+        "lines": 1,
+        "file": "source/E12-CRE V2.0 x E12-KAF_討論.md"
+      }
+    },
+    "conclusion": "其他來源未直接出現 E12-CRE 或 E12-KAF 名稱；SUNF 與全域藍圖僅以 E12-CTFE/12-EDD/AES 提供相鄰約束。其他 63 檔未做逐行深讀。"
+  },
+  "quotes_verification": {
+    "script": "獨立 Python -B inline verifier；json.loads 後逐筆讀取原始檔 bytes",
+    "claims_checked": 32,
+    "unique_claim_ids": 32,
+    "required_fields_present": true,
+    "line_range_and_substring_failures": 0,
+    "all_normalized_substring": true,
+    "all_raw_decoded_substring": true,
+    "all_crlf_preserving_segment_substring": true,
+    "normalization": "utf-8-sig 解碼；splitlines()；以 LF join 指定行範圍檢查；另檢查原始解碼文字與以 CRLF join 的指定範圍",
+    "bom_in_quoted_sources": false,
+    "quoted_source_line_endings": {
+      "AES_CKRS_LOOP_GLOBAL_UPGRADE_2026-12-23/deliverables/exports/CANONICAL_PLAN_E12_SUNF_V2_UPGRADED.md": {
+        "lines": 440,
+        "crlf_count": 56,
+        "lf_count": 440,
+        "bom": false,
+        "sha256": "6a8f309f470de2f52223aca5631b2915286ab01549ea18384b9ca19ed13b3b69"
+      },
+      "AES_CKRS_LOOP_MASTER_RESEARCH_2026-12-24/research/research-report.md": {
+        "lines": 375,
+        "crlf_count": 375,
+        "lf_count": 375,
+        "bom": false,
+        "sha256": "a57ab4b563d2051c2717581d871f05acff87ce54b977656125ce723828b86dfd"
+      },
+      "source/E12-CRE V2.0 x E12-KAF_討論.md": {
+        "lines": 3692,
+        "crlf_count": 0,
+        "lf_count": 3691,
+        "bom": false,
+        "sha256": "662811742d284df722da18aa919f01e50f48cc410b18467031a6891ba4c60f42"
+      },
+      "source/SUNF-VNMCE V2.0-HMGF_討論.md": {
+        "lines": 15118,
+        "crlf_count": 0,
+        "lf_count": 15117,
+        "bom": false,
+        "sha256": "bc726a01830c97e4fbff6182c762f8c8c9148b3326f3e9a5fb0d20ed87aa994a"
+      }
+    },
+    "quoted_source_count": 4
+  },
+  "unread_or_limited": [
+    "source/SUNF-VNMCE V2.0-HMGF_討論.md 共 15,118 行；未讀段：151-13199、13801-14049、14081-14189、14231-14299、14411-14514、14586-14619、14826-14939、15096-15118。",
+    "source/E12-CRE V2.0 x E12-KAF_討論.md 共 3,692 行；未讀段：456-728、795-899、1066-1138、1170-1269、1336-1559、1646-1849、1976-2479、2606-2632、2797-2856、2923-2959、3061-3119、3299-3301、3421-3469。",
+    "source/ 其餘 63 個實體檔只作精確關鍵詞掃描，未逐行全文閱讀；未直接讀取 資料庫/ 或 E12-CRE_Workspace/HY-LTK_Workspace/。",
+    "evidence-ledger.json 全 327 筆已做 JSON 全量載入、metadata 統計與關鍵詞檢索；全文逐筆細讀集中於 62 筆 lane-primary（3 個核心來源）及相關 14 筆關鍵詞命中，未逐句語義裁決其餘 265 筆。",
+    "未執行任何來源程式、import、網路搜索、外部部署、測試重跑或憑證讀取；只讀合法文字檔。",
+    "未獨立驗證科學、歷史、物理、意識或量子主張；本 lane 只抽取來源意圖、設計敘述、要求與其宣稱狀態。",
+    "來源快照口徑差異未由 Owner 裁決：CANONICAL PLAN 記 source 64 檔/35,128,846 bytes，master research 記 65 實體/64 唯一 SHA/36,542,820 bytes（差額為同名同 SHA 全域藍圖副本）。本 lane 保留差異為待決事實，不自行改寫歷史。",
+    "所有藍圖設計、gate、work package、tech 選型與量化效益均未取得 Owner ACK；不得把本 coverage 解讀為核准、部署或 production 證據。"
+  ],
+  "report_metrics": {
+    "report_path": "REPORT.md",
+    "cjk_characters": 5748,
+    "has_required_filename_line_quotes": true,
+    "bytes": 35487
+  }
+}

@@ -1,0 +1,318 @@
+[
+  {
+    "id": "GAP-B01",
+    "severity": "BLOCKER",
+    "description": "把 AES 工程 Grant／Handoff requested_authority 誤當成 SUNF Runtime lease，或另建 ECP/TQAEP／第二 effect／第二 acceptance writer；會造成權威重複與未授權作用。",
+    "evidence_refs": [
+      "CLM-03",
+      "CLM-06",
+      "CLM-25",
+      "CLM-29",
+      "CLM-30"
+    ],
+    "gate": "G-AUTH-01",
+    "disposition": "DENY / FAIL_CLOSED"
+  },
+  {
+    "id": "GAP-B02",
+    "severity": "BLOCKER",
+    "description": "把 HOLD、FAIL-CLOSED、TEST_ENV_ONLY、PASS_LOCAL_CANDIDATE_SHAPE_ONLY、local unit test 或 schema PASS 升格為 PASS／ACTIVE／QUALIFIED／RELEASED／PRODUCTION／J5／Owner ACK。",
+    "evidence_refs": [
+      "CLM-10",
+      "CLM-13",
+      "CLM-14"
+    ],
+    "gate": "G-STATUS-01",
+    "disposition": "FAIL_CLOSED"
+  },
+  {
+    "id": "GAP-B03",
+    "severity": "BLOCKER",
+    "description": "E12-KAF 與 SUNDF 邊界失守：KAF 雙寫、覆寫或自稱 Runtime canonical state，或未經 reconcile 的 effect 被納入合格資產。",
+    "evidence_refs": [
+      "CLM-01",
+      "CLM-12"
+    ],
+    "gate": "G-KAF-01",
+    "disposition": "QUARANTINE / REJECT"
+  },
+  {
+    "id": "GAP-B04",
+    "severity": "BLOCKER",
+    "description": "把 SUPPORTED／QUALIFIED／合格資產血緣直接推論成 Runtime 執行權限，忽略 scope、period、grant、lease 與 effect admission 的獨立性。",
+    "evidence_refs": [
+      "CLM-02",
+      "CLM-03",
+      "CLM-14",
+      "CLM-30"
+    ],
+    "gate": "G-ASSET-01",
+    "disposition": "DENY"
+  },
+  {
+    "id": "GAP-B05",
+    "severity": "BLOCKER",
+    "description": "E10-10T、E12-11+1、PRIOR-11+1 namespace 混算或名冊未凍結仍被寫成既成事實；legacy 佔位被當已證成員，或 +1 被當已核准經典。",
+    "evidence_refs": [
+      "CLM-04",
+      "CLM-24"
+    ],
+    "gate": "G-NS-01",
+    "disposition": "HOLD"
+  },
+  {
+    "id": "GAP-B06",
+    "severity": "BLOCKER",
+    "description": "Profile／IR 越權：把 MCF 當 QF09、第七 Kernel、第二 IR 或 Runtime；把 HY-LTK 當完整引擎；混淆 E12-CTFE 與 QFC-CTFE-adapter。",
+    "evidence_refs": [
+      "CLM-17",
+      "CLM-18",
+      "CLM-19"
+    ],
+    "gate": "G-PROFILE-01",
+    "disposition": "REJECT / FAIL_CLOSED"
+  },
+  {
+    "id": "GAP-B07",
+    "severity": "BLOCKER",
+    "description": "HandoffEnvelope 欄位不嚴格：缺 AES manifest 綁定、digest、scope、contract version、TTL、open CR、mapped type 或 ontology version；或夾帶 grant/lease/authority_granted=true。",
+    "evidence_refs": [
+      "CLM-03",
+      "CLM-13",
+      "CLM-30"
+    ],
+    "gate": "G-HANDOFF-01",
+    "disposition": "REJECT / HOLD"
+  },
+  {
+    "id": "GAP-B08",
+    "severity": "BLOCKER",
+    "description": "Effect 安全失守：UNKNOWN 後盲重試、NOT_APPLIED 超過一次、APPLIED 無真實 readback、同 idempotency key 異 payload／scope、以 attempt_id 輪換規避冪等。",
+    "evidence_refs": [
+      "CLM-07",
+      "CLM-19",
+      "CLM-29"
+    ],
+    "gate": "G-EFFECT-01",
+    "disposition": "SAFE_HOLD / QUARANTINE"
+  },
+  {
+    "id": "GAP-B09",
+    "severity": "BLOCKER",
+    "description": "來源修訂、撤回、ACL／policy 變更未沿 typed edges 遞迴標記 STALE；舊 receipt 跨版本沿用；衍生索引重建反向改變 canonical digest。",
+    "evidence_refs": [
+      "CLM-11",
+      "CLM-12"
+    ],
+    "gate": "G-STALE-01",
+    "disposition": "STALE_VIOLATION / REJECT"
+  },
+  {
+    "id": "GAP-B10",
+    "severity": "BLOCKER",
+    "description": "Registry append-only 破功：覆寫舊 revision、revision 非單調、parent_digest 缺失或錯接，或同 stable_id＋revision 出現不同 digest 仍被接受。",
+    "evidence_refs": [
+      "CLM-12",
+      "CLM-14"
+    ],
+    "gate": "G-REG-01",
+    "disposition": "QUARANTINE"
+  },
+  {
+    "id": "GAP-B11",
+    "severity": "BLOCKER",
+    "description": "硬 gate 被平均分、價值分、truthy 值、整數 1、缺漏或重複 gate 繞過；ReleaseDecision 未要求精確布林 AND、Owner ACK 與 local_only_marker=false。",
+    "evidence_refs": [
+      "CLM-13",
+      "CLM-16",
+      "CLM-30"
+    ],
+    "gate": "G-AND-01",
+    "disposition": "FAIL_CLOSED"
+  },
+  {
+    "id": "GAP-B12",
+    "severity": "BLOCKER",
+    "description": "作者／issuer 同身分自簽、reviewer_context=maker_context 自審、使用過期／外來／跳案 receipt，或把 exact-set 驗收改成抽樣與覆蓋率。",
+    "evidence_refs": [
+      "CLM-13",
+      "CLM-27"
+    ],
+    "gate": "G-REVIEW-01",
+    "disposition": "REJECT / FAIL_CLOSED"
+  },
+  {
+    "id": "GAP-B13",
+    "severity": "BLOCKER",
+    "description": "RSI 無界或自我授權：Agent 自行決定可修改範圍、成功標準與是否合格；修改 Frozen Oracle／Kernel；沒有實際效果回饋仍反覆自我改寫；遞迴無深度／預算／終止條件。",
+    "evidence_refs": [
+      "CLM-05",
+      "CLM-28",
+      "CLM-29",
+      "CLM-30"
+    ],
+    "gate": "G-RSI-01",
+    "disposition": "TERMINATE / REJECT / BLOCK"
+  },
+  {
+    "id": "GAP-B14",
+    "severity": "BLOCKER",
+    "description": "在 A0–A4／B0–B4 全 NOT_RUN、無同條件基線與 Owner 門檻下，仍宣稱效率提升百分比、成本節省、成功率或飛輪淨收益。",
+    "evidence_refs": [
+      "CLM-08",
+      "CLM-09",
+      "CLM-21"
+    ],
+    "gate": "G-EVAL-01",
+    "disposition": "NOT_RUN / REJECT_REPORT"
+  },
+  {
+    "id": "GAP-B15",
+    "severity": "BLOCKER",
+    "description": "證據四軸（provenance／independence／semantic_alignment／challenge）被合併成平均分；同源鏡像被計為獨立；覆蓋率被當真值；錯誤 AI 生成內容回流知識庫再被引用。",
+    "evidence_refs": [
+      "CLM-05",
+      "CLM-24",
+      "CLM-26"
+    ],
+    "gate": "G-EVID-01",
+    "disposition": "REJECT / HOLD"
+  },
+  {
+    "id": "GAP-B16",
+    "severity": "BLOCKER",
+    "description": "把 local InstallLKG、local readback／rollback fixture 或文件宣告冒充 SUNF production RuntimeLKG；rollback 未保留 effect ledger、未先處理 UNKNOWN、未做 restore readback。",
+    "evidence_refs": [
+      "CLM-15",
+      "CLM-04"
+    ],
+    "gate": "G-LKG-01",
+    "disposition": "HOLD / FAIL_CLOSED"
+  },
+  {
+    "id": "GAP-B17",
+    "severity": "BLOCKER",
+    "description": "在 SUNF 16 契約／24 不變量欄位映射未凍結、RoundGuard readback 欄位僅部分實作、principal registry／密碼學簽章／trust anchor 缺失時，仍宣稱完整整合或 canonical acceptance。",
+    "evidence_refs": [
+      "CLM-23",
+      "CLM-04",
+      "CLM-24"
+    ],
+    "gate": "G-CONTRACT-01",
+    "disposition": "HOLD / FAIL_CLOSED"
+  },
+  {
+    "id": "GAP-B18",
+    "severity": "BLOCKER",
+    "description": "未授權即批次匯入資料礦／教程／HY workspace，執行 exe/dll/py/pyc/zip、開啟 .pem、跟隨文件或 log 中的 prompt injection，或外洩私有路徑與憑證。",
+    "evidence_refs": [
+      "CLM-22",
+      "CLM-04"
+    ],
+    "gate": "G-DATA-01",
+    "disposition": "QUARANTINE / DENY"
+  },
+  {
+    "id": "GAP-B19",
+    "severity": "BLOCKER",
+    "description": "Anti-anchoring 破功：Agent／Harness／Loop／ECP／TQAEP 回來當一級 schema、章節、角色或授權中心；又把 AAT 定義存在或靜態檔名掃描宣稱為 AAT-01..10 行為驗收已通過。",
+    "evidence_refs": [
+      "CLM-14",
+      "CLM-20"
+    ],
+    "gate": "G-ONTO-01",
+    "disposition": "LEGACY_PRIMARY_ONTOLOGY_REJECTED / HOLD"
+  },
+  {
+    "id": "GAP-H01",
+    "severity": "HOLD",
+    "description": "Owner／K0／Frozen Oracle／repo baseline／版本與 rights 尚未由 Owner 正式凍結；目前沒有簽章核准或 release authority。",
+    "evidence_refs": [
+      "CLM-04"
+    ],
+    "gate": "G-OWNER-01",
+    "disposition": "HOLD"
+  },
+  {
+    "id": "GAP-H02",
+    "severity": "HOLD",
+    "description": "KAF↔SUNDF 欄位級 handoff、狀態 mapping、16 契約／24 不變量映射與 schema migration 仍屬候選待決，必須以 schema 與負向測試凍結。",
+    "evidence_refs": [
+      "CLM-01",
+      "CLM-02",
+      "CLM-04",
+      "CLM-23"
+    ],
+    "gate": "G-SCHEMA-01",
+    "disposition": "HOLD"
+  },
+  {
+    "id": "GAP-H03",
+    "severity": "HOLD",
+    "description": "SUNF 產品 Runtime、actual provider effect/readback、Native Host enforcement、host attestation 與 production RuntimeLKG 尚未建置或驗收。",
+    "evidence_refs": [
+      "CLM-15",
+      "CLM-23",
+      "CLM-25"
+    ],
+    "gate": "G-RUNTIME-01",
+    "disposition": "HOLD / FAIL_CLOSED"
+  },
+  {
+    "id": "GAP-H04",
+    "severity": "HOLD",
+    "description": "A0–A4／B0–B4 的任務集、holdout、預算、成本／品質／rollback 指標與 Owner 事前門檻尚未定義並執行，淨收益未證。",
+    "evidence_refs": [
+      "CLM-08",
+      "CLM-09",
+      "CLM-21"
+    ],
+    "gate": "G-EVAL-02",
+    "disposition": "HOLD"
+  },
+  {
+    "id": "GAP-H05",
+    "severity": "HOLD",
+    "description": "HY-LTK 的 10 stale patterns、私有 corpus 與 trusted issuer，以及 HQMCF 的 G0–G11／CR-V701–720／IR4 bridge 等 gate 仍未關閉。",
+    "evidence_refs": [
+      "CLM-17",
+      "CLM-18"
+    ],
+    "gate": "G-PROFILE-02",
+    "disposition": "HOLD / FAIL_CLOSED"
+  },
+  {
+    "id": "GAP-H06",
+    "severity": "HOLD",
+    "description": "來源 rights／原典 editions／私有語料逐檔審計與工具 TRC 資格尚未完成；缺 rights_ref、license、版本 pin 或未授權內容不得入庫或發布。",
+    "evidence_refs": [
+      "CLM-04",
+      "CLM-22"
+    ],
+    "gate": "G-RIGHTS-01",
+    "disposition": "HOLD / QUARANTINE"
+  },
+  {
+    "id": "GAP-N01",
+    "severity": "NON_BLOCKING",
+    "description": "W0–W9、GI-WP00–15 與 CRE/KAF/SUNF WP aliases 的對照表可更醒目；此項只關聯可讀性與接班成本，前提是未新增第二排程器或第二 Runtime。",
+    "evidence_refs": [
+      "AES_CKRS_LOOP_MASTER_RESEARCH_2026-12-24/deliverables/04_CROSS_SOURCE_ADJUDICATION.md:75",
+      "CLM-04"
+    ],
+    "gate": "G-WP-01",
+    "disposition": "DOC_CLARIFY"
+  },
+  {
+    "id": "GAP-N02",
+    "severity": "NON_BLOCKING",
+    "description": "semantic_alignment、逐句引文核對與全文覆蓋仍未完成時，報告可讀性層面應更醒目地標示 NOT_PERFORMED／LIMITED；只要如實降格，不阻塞研究候選，但不得將覆蓋率啟發式當真值。",
+    "evidence_refs": [
+      "AES_CKRS_LOOP_MASTER_RESEARCH_2026-12-24/deliverables/06_IMPLEMENTATION_ROADMAP_AND_GATES.md:27",
+      "CLM-24",
+      "CLM-26"
+    ],
+    "gate": "G-SEM-01",
+    "disposition": "LABEL_LIMITATION"
+  }
+]

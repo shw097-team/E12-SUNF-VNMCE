@@ -1,0 +1,564 @@
+{
+  "schema_version": 1,
+  "kind": "OutcomeJitDag",
+  "created_at": "2026-12-25T04:26:34.810857+00:00",
+  "status": "COMPLETE",
+  "brief_sha256": "a65aacd2a62fe311edecf972b3fc8f341eb9d26e410ccd054ce6492673dda754",
+  "brief_kind": "ResearchBrief",
+  "research_mode": "adaptive",
+  "outcome_contract": {
+    "schema_version": 1,
+    "kind": "OutcomeContract",
+    "objective": "以《SUNF-VNMCE V2.0-HMGF_討論》>《E12-CRE V2.0 x E12-KAF_討論》>《12-EDD × HY-LTK × SUNF-VNMCE_全域工程整合藍圖》>《12-EDD_12經統一工程解碼字典_藍圖》>《道德經》第一思想領域：道的本體論_SWNF工程解密轉譯>《HQMCF-QFC V7.0-MCF_藍圖》為上位裁決順位，以《CANONICAL PLAN｜E12-CRE V2.0 × E12-KAF × SUNF-VNMCE V2.0-HMGF 全域工程整合方案（v2.0-upgraded）》為主契約骨架、以《SUNF-VNMCE V2.0-HMGF_工程整合藍圖》v3 為上位契約章節，整合 E12-CRE×E12-KAF 討論、原始意圖、設計/升級原意、需求/痛點、功能/定位、技術選型、目標、要求、反證、取捨、風險與可施工 gate，產出完整可用且可追溯的《E12-CRE × E12-KAF_工程整合藍圖》。",
+    "language": "zh-Hant",
+    "research_mode": "adaptive",
+    "requested_dimensions": [
+      "original_intent",
+      "requirements",
+      "pain_points",
+      "functions",
+      "positioning",
+      "goals",
+      "counterevidence",
+      "tradeoffs",
+      "recommendation",
+      "evidence",
+      "limitations"
+    ],
+    "minimum_depth": "multi_lane",
+    "evidence_policy": {
+      "citations": "exact_readable_locator_and_excerpt",
+      "min_independent_origins_for_verified": 2,
+      "semantic_alignment_required_for_material_verified": true,
+      "semantic_alignment_if_absent": "NOT_PERFORMED",
+      "challenge_policy": "trigger_only",
+      "preserve_contrary_evidence": true,
+      "missing_source_is_not_zero_results": true
+    },
+    "budget_profile": {
+      "reference_baseline": "native",
+      "soft_multipliers": {
+        "wall": 1.5,
+        "total_tokens": 2.0
+      },
+      "hard_stop_policy": "stop_or_degrade_before_overrun; never invent telemetry",
+      "token_allocation_targets": {
+        "core_reading_reasoning_report": 0.6,
+        "evidence_and_citations": 0.15,
+        "triggered_verification": 0.1,
+        "orchestration_and_artifacts_max": 0.1
+      },
+      "enforcement": "ADVISORY_UNLESS_HOST_BUDGET_LEDGER_ENFORCED"
+    },
+    "canonical_report": "research-report.md",
+    "required_sections": [
+      "summary",
+      "findings",
+      "evidence",
+      "limitations"
+    ],
+    "lazy_artifacts": [
+      "evidence-ledger.md",
+      "coverage-matrix.csv",
+      "source-manifest.json",
+      "reverse-audit.md",
+      "intent-quotes.md"
+    ],
+    "artifact_policy": "materialize_only_when_requested_or_gap_requires",
+    "coverage_obligations": {
+      "requested_dimensions": [
+        "original_intent",
+        "requirements",
+        "pain_points",
+        "functions",
+        "positioning",
+        "goals",
+        "counterevidence",
+        "tradeoffs",
+        "recommendation",
+        "evidence",
+        "limitations"
+      ],
+      "source_inventory_required": true,
+      "later_or_contrary_sources_required": true,
+      "minimum_depth": "multi_lane",
+      "audit_thresholds": {
+        "min_locators": 12,
+        "min_distinct_source_files": 3,
+        "min_source_coverage_ratio": 0.25,
+        "strict_coverage_recommended": true,
+        "min_source_coverage_note": "ratio of referenced filenames to authorized source inventory; advisory heuristic, not proof of reading"
+      }
+    },
+    "dynamic_dag": {
+      "controller": "ckrs jit-init / jit-advance / jit-status",
+      "executable": true,
+      "static_bundle_is_dag": false,
+      "nodes": [
+        {
+          "id": "O0",
+          "purpose": "corpus map and prompt obligations",
+          "trigger": "always"
+        },
+        {
+          "id": "O1",
+          "purpose": "parallel targeted retrieval",
+          "trigger": "always"
+        },
+        {
+          "id": "O2",
+          "purpose": "coverage outline across requested dimensions",
+          "trigger": "always"
+        },
+        {
+          "id": "O3",
+          "purpose": "deep read and cross-document synthesis",
+          "trigger": "always"
+        },
+        {
+          "id": "O4",
+          "purpose": "coverage gap check",
+          "trigger": "always"
+        },
+        {
+          "id": "O1b",
+          "purpose": "JIT targeted re-read on coverage gap",
+          "trigger": "gap_detected",
+          "optional": true
+        },
+        {
+          "id": "O3b",
+          "purpose": "JIT gap synthesis then O4 recheck",
+          "trigger": "gap_detected",
+          "optional": true
+        },
+        {
+          "id": "O5",
+          "purpose": "material-claim provenance and evidence axes",
+          "trigger": "when_material_claims"
+        },
+        {
+          "id": "O6",
+          "purpose": "triggered challenge or independent check",
+          "trigger": "contrary_or_high_risk_or_decision_flip",
+          "optional": true
+        },
+        {
+          "id": "O7",
+          "purpose": "single canonical report finalization",
+          "trigger": "always"
+        },
+        {
+          "id": "O8",
+          "purpose": "coverage, citations, manifest, budget and consistency check",
+          "trigger": "always"
+        }
+      ]
+    },
+    "completion_criteria": [
+      "canonical report covers every requested dimension or records an explicit gap",
+      "run report-audit and resolve missing dimensions / coverage gaps before finalization",
+      "material findings bind to readable original locators and exact excerpts",
+      "material claims keep provenance, independence, semantic alignment and challenge distinct",
+      "coverage records HIT/NO_MATCH/unavailable/skipped honestly",
+      "limits, alternatives and contrary evidence are preserved",
+      "single canonical report is self-sufficient; lazy artifacts are materialized only when required",
+      "challenge runs only on trigger; semantic alignment is never claimed when NOT_PERFORMED"
+    ]
+  },
+  "requested_dimensions": [
+    "original_intent",
+    "requirements",
+    "pain_points",
+    "functions",
+    "positioning",
+    "goals",
+    "counterevidence",
+    "tradeoffs",
+    "recommendation",
+    "evidence",
+    "limitations"
+  ],
+  "canonical_report": "research-report.md",
+  "lazy_artifacts": [
+    "evidence-ledger.md",
+    "coverage-matrix.csv",
+    "source-manifest.json",
+    "reverse-audit.md",
+    "intent-quotes.md"
+  ],
+  "artifact_policy": "materialize_only_when_requested_or_gap_requires",
+  "budget_profile": {
+    "reference_baseline": "native",
+    "soft_multipliers": {
+      "wall": 1.5,
+      "total_tokens": 2.0
+    },
+    "hard_stop_policy": "stop_or_degrade_before_overrun; never invent telemetry",
+    "token_allocation_targets": {
+      "core_reading_reasoning_report": 0.6,
+      "evidence_and_citations": 0.15,
+      "triggered_verification": 0.1,
+      "orchestration_and_artifacts_max": 0.1
+    },
+    "enforcement": "ADVISORY_UNLESS_HOST_BUDGET_LEDGER_ENFORCED"
+  },
+  "budget_file_ref": null,
+  "nodes": {
+    "O0": {
+      "id": "O0",
+      "depends_on": [],
+      "purpose": "corpus map and prompt obligations",
+      "trigger": "always",
+      "budget_role": "orchestration",
+      "status": "DONE",
+      "attempts": 1,
+      "evidence_refs": [
+        "research/source-inventory.json",
+        "research/scope.json",
+        "research/registry.json"
+      ],
+      "note": "corpus map, 65 files, obligations fixed"
+    },
+    "O1": {
+      "id": "O1",
+      "depends_on": [
+        "O0"
+      ],
+      "purpose": "parallel targeted retrieval",
+      "trigger": "always",
+      "budget_role": "core_reading",
+      "status": "DONE",
+      "attempts": 1,
+      "evidence_refs": [
+        "research/searches/q1b_e12_kaf/query-ledger.json",
+        "research/searches/q2b_navigator/query-ledger.json",
+        "research/searches/q3b_effect_receipt/query-ledger.json",
+        "research/searches/q4b_not_run/query-ledger.json"
+      ],
+      "note": "parallel exact-lexical searches hit 63/47/37/129 counts"
+    },
+    "O2": {
+      "id": "O2",
+      "depends_on": [
+        "O1"
+      ],
+      "purpose": "coverage outline across requested dimensions",
+      "trigger": "always",
+      "budget_role": "core_reading",
+      "status": "DONE",
+      "attempts": 1,
+      "evidence_refs": [
+        "research/coverage-outline.md"
+      ],
+      "note": "13 dimensions mapped to lanes and sections"
+    },
+    "O3": {
+      "id": "O3",
+      "depends_on": [
+        "O2"
+      ],
+      "purpose": "deep read and cross-document synthesis",
+      "trigger": "always",
+      "budget_role": "core_reading",
+      "status": "DONE",
+      "attempts": 1,
+      "evidence_refs": [
+        "research/lanes/canonical_intent/REPORT.md",
+        "research/lanes/e12_cre_kaf/REPORT.md",
+        "research/lanes/sunf_upper/REPORT.md",
+        "research/lanes/lower_lineage/REPORT.md",
+        "research/lanes/redteam_gap/REPORT.md",
+        "research/evidence-ledger.json"
+      ],
+      "note": "five lanes + consolidated 195 verified claims"
+    },
+    "O4": {
+      "id": "O4",
+      "depends_on": [
+        "O3"
+      ],
+      "purpose": "coverage gap check",
+      "trigger": "always",
+      "budget_role": "orchestration",
+      "status": "DONE",
+      "attempts": 2,
+      "evidence_refs": [
+        "research/lanes/redteam_gap/gaps.json",
+        "research/lanes/lower_lineage/HY_WORKSPACE_ADDENDUM.md",
+        "research/lanes/redteam_gap/gaps.json"
+      ],
+      "note": "recheck after gap closure: gaps closed at research/spec level; product/runtime CR remain HOLD"
+    },
+    "O5": {
+      "id": "O5",
+      "depends_on": [
+        "O3"
+      ],
+      "purpose": "material-claim provenance and evidence axes",
+      "trigger": "when_material_claims",
+      "budget_role": "evidence",
+      "status": "DONE",
+      "attempts": 1,
+      "evidence_refs": [
+        "research/evidence-ledger.json"
+      ],
+      "note": "195/195 claims quote+locator verified; four axes kept separate"
+    },
+    "O6": {
+      "id": "O6",
+      "depends_on": [
+        "O4",
+        "O5"
+      ],
+      "purpose": "triggered challenge or independent check",
+      "trigger": "contrary_or_high_risk_or_decision_flip",
+      "budget_role": "triggered_verification",
+      "optional": true,
+      "status": "DONE",
+      "attempts": 1,
+      "evidence_refs": [
+        "research/lanes/redteam_gap/REPORT.md",
+        "research/lanes/redteam_gap/gaps.json",
+        "assurance/fresh-review.md"
+      ],
+      "note": "triggered adversarial challenge: 19 blockers, 6 holds, 2 non-blocking"
+    },
+    "O7": {
+      "id": "O7",
+      "depends_on": [
+        "O4",
+        "O5",
+        "O6"
+      ],
+      "purpose": "single canonical report finalization",
+      "trigger": "always",
+      "budget_role": "core_reading",
+      "status": "DONE",
+      "attempts": 1,
+      "evidence_refs": [
+        "research/research-report.md",
+        "deliverables/E12-CRE × E12-KAF_工程整合藍圖.md"
+      ],
+      "note": "single canonical report and blueprint finalized"
+    },
+    "O8": {
+      "id": "O8",
+      "depends_on": [
+        "O7"
+      ],
+      "purpose": "coverage, citations, manifest, budget and consistency check",
+      "trigger": "always",
+      "budget_role": "orchestration",
+      "status": "DONE",
+      "attempts": 1,
+      "evidence_refs": [
+        "research/report-audit.json",
+        "research/query-summary.json",
+        "research/delivery-manifest.json"
+      ],
+      "note": "strict audit, ledger summary, manifest verified; local structural check"
+    },
+    "O1b": {
+      "id": "O1b",
+      "depends_on": [
+        "O4"
+      ],
+      "purpose": "JIT targeted re-read for reported coverage gaps",
+      "trigger": "gap_detected",
+      "budget_role": "core_reading",
+      "optional": true,
+      "status": "DONE",
+      "attempts": 1,
+      "evidence_refs": [
+        "research/lanes/lower_lineage/HY_WORKSPACE_ADDENDUM.md",
+        "research/lanes/lower_lineage/hy_workspace_claims.json",
+        "deliverables/hy-ltk-absorb-map.json"
+      ],
+      "note": "targeted HY workspace re-read completed; 25 claims verified"
+    },
+    "O3b": {
+      "id": "O3b",
+      "depends_on": [
+        "O1b"
+      ],
+      "purpose": "JIT deep read/synthesis for coverage gaps, then O4 recheck",
+      "trigger": "gap_detected",
+      "budget_role": "core_reading",
+      "optional": true,
+      "status": "DONE",
+      "attempts": 1,
+      "evidence_refs": [
+        "research/lanes/lower_lineage/HY_WORKSPACE_ADDENDUM.md",
+        "deliverables/E12-CRE × E12-KAF_工程整合藍圖.md"
+      ],
+      "note": "HY absorption and cross-field gates synthesized into blueprint and WP DAG"
+    }
+  },
+  "triggered": true,
+  "gaps": [],
+  "gap_rounds": 1,
+  "artifacts": [],
+  "events": [
+    {
+      "at": "2026-12-25T04:43:43.327749+00:00",
+      "node": "O0",
+      "status": "DONE",
+      "note": "corpus map, 65 files, obligations fixed",
+      "evidence_refs": [
+        "research/source-inventory.json",
+        "research/scope.json",
+        "research/registry.json"
+      ],
+      "gaps": [],
+      "triggered": false
+    },
+    {
+      "at": "2026-12-25T04:43:43.737159+00:00",
+      "node": "O1",
+      "status": "DONE",
+      "note": "parallel exact-lexical searches hit 63/47/37/129 counts",
+      "evidence_refs": [
+        "research/searches/q1b_e12_kaf/query-ledger.json",
+        "research/searches/q2b_navigator/query-ledger.json",
+        "research/searches/q3b_effect_receipt/query-ledger.json",
+        "research/searches/q4b_not_run/query-ledger.json"
+      ],
+      "gaps": [],
+      "triggered": false
+    },
+    {
+      "at": "2026-12-25T04:43:44.115358+00:00",
+      "node": "O2",
+      "status": "DONE",
+      "note": "13 dimensions mapped to lanes and sections",
+      "evidence_refs": [
+        "research/coverage-outline.md"
+      ],
+      "gaps": [],
+      "triggered": false
+    },
+    {
+      "at": "2026-12-25T04:43:44.481658+00:00",
+      "node": "O3",
+      "status": "DONE",
+      "note": "five lanes + consolidated 195 verified claims",
+      "evidence_refs": [
+        "research/lanes/canonical_intent/REPORT.md",
+        "research/lanes/e12_cre_kaf/REPORT.md",
+        "research/lanes/sunf_upper/REPORT.md",
+        "research/lanes/lower_lineage/REPORT.md",
+        "research/lanes/redteam_gap/REPORT.md",
+        "research/evidence-ledger.json"
+      ],
+      "gaps": [],
+      "triggered": false
+    },
+    {
+      "at": "2026-12-25T04:43:44.855658+00:00",
+      "node": "O4",
+      "status": "DONE",
+      "note": "real gaps found: HY absorption and cross-field gates",
+      "evidence_refs": [
+        "research/lanes/redteam_gap/gaps.json"
+      ],
+      "gaps": [
+        "HY-LTK_Workspace 5,796-file candidate workspace not yet absorbed; user reminder requires integration plan and isolation boundary",
+        "KAF/schema to SUNF 16-contract and IR4 cross-field negative gates remain partially formalized"
+      ],
+      "triggered": false
+    },
+    {
+      "at": "2026-12-25T04:43:45.226202+00:00",
+      "node": "O1b",
+      "status": "DONE",
+      "note": "targeted HY workspace re-read completed; 25 claims verified",
+      "evidence_refs": [
+        "research/lanes/lower_lineage/HY_WORKSPACE_ADDENDUM.md",
+        "research/lanes/lower_lineage/hy_workspace_claims.json",
+        "deliverables/hy-ltk-absorb-map.json"
+      ],
+      "gaps": [],
+      "triggered": false
+    },
+    {
+      "at": "2026-12-25T04:43:45.589231+00:00",
+      "node": "O3b",
+      "status": "DONE",
+      "note": "HY absorption and cross-field gates synthesized into blueprint and WP DAG",
+      "evidence_refs": [
+        "research/lanes/lower_lineage/HY_WORKSPACE_ADDENDUM.md",
+        "deliverables/E12-CRE × E12-KAF_工程整合藍圖.md"
+      ],
+      "gaps": [],
+      "triggered": false
+    },
+    {
+      "at": "2026-12-25T04:43:45.952566+00:00",
+      "node": "O4",
+      "status": "DONE",
+      "note": "recheck after gap closure: gaps closed at research/spec level; product/runtime CR remain HOLD",
+      "evidence_refs": [
+        "research/lanes/lower_lineage/HY_WORKSPACE_ADDENDUM.md",
+        "research/lanes/redteam_gap/gaps.json"
+      ],
+      "gaps": [],
+      "triggered": false
+    },
+    {
+      "at": "2026-12-25T04:43:46.319996+00:00",
+      "node": "O5",
+      "status": "DONE",
+      "note": "195/195 claims quote+locator verified; four axes kept separate",
+      "evidence_refs": [
+        "research/evidence-ledger.json"
+      ],
+      "gaps": [],
+      "triggered": false
+    },
+    {
+      "at": "2026-12-25T04:43:46.685523+00:00",
+      "node": "O6",
+      "status": "DONE",
+      "note": "triggered adversarial challenge: 19 blockers, 6 holds, 2 non-blocking",
+      "evidence_refs": [
+        "research/lanes/redteam_gap/REPORT.md",
+        "research/lanes/redteam_gap/gaps.json",
+        "assurance/fresh-review.md"
+      ],
+      "gaps": [],
+      "triggered": true
+    },
+    {
+      "at": "2026-12-25T04:43:47.046558+00:00",
+      "node": "O7",
+      "status": "DONE",
+      "note": "single canonical report and blueprint finalized",
+      "evidence_refs": [
+        "research/research-report.md",
+        "deliverables/E12-CRE × E12-KAF_工程整合藍圖.md"
+      ],
+      "gaps": [],
+      "triggered": true
+    },
+    {
+      "at": "2026-12-25T04:45:47.031585+00:00",
+      "node": "O8",
+      "status": "DONE",
+      "note": "strict audit, ledger summary, manifest verified; local structural check",
+      "evidence_refs": [
+        "research/report-audit.json",
+        "research/query-summary.json",
+        "research/delivery-manifest.json"
+      ],
+      "gaps": [],
+      "triggered": true
+    }
+  ],
+  "updated_at": "2026-12-25T04:45:47.031585+00:00",
+  "budget_snapshot": null,
+  "budget_blocked": false,
+  "next_actions": [],
+  "required_missing": [],
+  "pending_gap_closure": false
+}

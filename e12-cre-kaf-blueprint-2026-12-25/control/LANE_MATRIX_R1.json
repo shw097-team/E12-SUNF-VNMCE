@@ -1,0 +1,75 @@
+{
+  "matrix_id": "LM-E12-CRE-KAF-R1",
+  "lanes": [
+    {
+      "lane_id": "main-canonical",
+      "role": "implementer",
+      "write_scope": [
+        "control/",
+        "research/scope.json",
+        "research/registry.json",
+        "research/brief.json",
+        "research/jit-state.json",
+        "research/source-inventory.json",
+        "research/synthesis/",
+        "research/research-report.md",
+        "research/report-audit.json",
+        "research/query-summary.json",
+        "research/delivery-manifest.json",
+        "deliverables/",
+        "bundle/",
+        "harness/",
+        "assurance/",
+        "evidence/",
+        "README.md",
+        "PLAN.md",
+        "CLOSEOUT.md",
+        "HANDOFF.md",
+        "MANIFEST.json"
+      ],
+      "read_only": false,
+      "canonical_writer": false,
+      "worktree": ".worktrees/main-canonical",
+      "base_commit": "caba763ea727bf96c3314e04754bcb201ec39981",
+      "agent_id": "main"
+    },
+    {
+      "lane_id": "lane-research-primary",
+      "role": "researcher",
+      "write_scope": [
+        "research/lanes/canonical_intent/",
+        "research/lanes/e12_cre_kaf/"
+      ],
+      "read_only": true,
+      "canonical_writer": false,
+      "worktree": ".worktrees/lane-research-primary",
+      "base_commit": "caba763ea727bf96c3314e04754bcb201ec39981",
+      "agent_id": "multi-agent-group:canonical_intent+e12_cre_kaf"
+    },
+    {
+      "lane_id": "lane-research-upper",
+      "role": "researcher",
+      "write_scope": [
+        "research/lanes/sunf_upper/"
+      ],
+      "read_only": true,
+      "canonical_writer": false,
+      "worktree": ".worktrees/lane-research-upper",
+      "base_commit": "caba763ea727bf96c3314e04754bcb201ec39981",
+      "agent_id": "01a2ab72-9519-7d83-be75-bd9d77eedfc9"
+    },
+    {
+      "lane_id": "lane-research-lower-redteam",
+      "role": "researcher",
+      "write_scope": [
+        "research/lanes/lower_lineage/",
+        "research/lanes/redteam_gap/"
+      ],
+      "read_only": true,
+      "canonical_writer": false,
+      "worktree": ".worktrees/lane-research-lower-redteam",
+      "base_commit": "caba763ea727bf96c3314e04754bcb201ec39981",
+      "agent_id": "multi-agent-group:lower_lineage+redteam_gap"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "ok": true,
+  "kind": "SearchReceipt",
+  "scope_id": "E12-CRE-KAF-BLUEPRINT-20261225",
+  "query": "E12-CTFE D0-D7 IR0-IR4 Engineering Navigator AFC",
+  "operation_status": "SUCCESS",
+  "retrieval_mode": "exact_lexical_ripgrep",
+  "findings_total": 0,
+  "findings_returned": 0,
+  "findings_truncated": false,
+  "findings_ref": null,
+  "drilldown": {
+    "required": false,
+    "materialized": false,
+    "mode": "rerun_search_with_--drilldown",
+    "artifact_ref": null
+  },
+  "artifacts": [
+    {
+      "path": "query-ledger.json",
+      "sha256": "6741549ae851f134bdff418e11d3ed478f48ca3eb3fea2b57540724b5320c7ea",
+      "bytes": 5962
+    },
+    {
+      "path": "roots-snapshot.json",
+      "sha256": "05eb1db2b1023523edc808c422578019da62ef32adcfef7f5fc61b1fb6796563",
+      "bytes": 2228
+    }
+  ],
+  "scope_limitations": [
+    "C02 source discovery/exact lexical query only; evidence verification and synthesis are C07"
+  ]
+}

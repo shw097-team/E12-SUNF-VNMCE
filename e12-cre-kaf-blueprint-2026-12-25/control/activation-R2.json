@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "kind": "AES_ACTIVATION_RECEIPT_V2",
+  "ok": true,
+  "status": "LOCAL_TEST_ENV_ONLY",
+  "activation_id": "act2-7c6fac61f2911e11",
+  "profile": "aes-joint",
+  "mission_id": "e12-cre-kaf-blueprint-20261225",
+  "mode": "M2",
+  "goal_binding_digest": "6610d0ab19a824c1e4a7dc7ecf417be0a2a33784950bf6154a66a7b945061882",
+  "goal_digest": "8b915c0d00937b1a155b8b29c58d187f8cf4302f3b1fd7077cd9634cddba16bc",
+  "plan_id": "P-E12-CRE-KAF-BLUEPRINT",
+  "plan_revision": 2,
+  "plan_digest": "186401795a02c06aa6aefab640007885f5096d8541c4ffcc9b632119768fe598",
+  "lane_matrix_digest": "cef259ddcd6240830c7649be8d40a4a7a30711290586a1c4933984547c503cea",
+  "host_capability_digest": "b0544cd76602bf0300672caeb6fa7b135ec84e0e30224c6a972dccdf66ac3248",
+  "ckrs_binding_digest": null,
+  "lanes": [
+    {
+      "lane_id": "main-canonical",
+      "role": "implementer",
+      "write_scope": [
+        "control/",
+        "research/scope.json",
+        "research/registry.json",
+        "research/brief.json",
+        "research/jit-state.json",
+        "research/source-inventory.json",
+        "research/synthesis/",
+        "research/research-report.md",
+        "research/report-audit.json",
+        "research/query-summary.json",
+        "research/delivery-manifest.json",
+        "deliverables/",
+        "bundle/",
+        "harness/",
+        "assurance/",
+        "evidence/",
+        "README.md",
+        "PLAN.md",
+        "CLOSEOUT.md",
+        "HANDOFF.md",
+        "MANIFEST.json"
+      ],
+      "read_only": false,
+      "canonical_writer": false,
+      "worktree": ".worktrees/main-canonical",
+      "base_commit": "caba763ea727bf96c3314e04754bcb201ec39981",
+      "agent_id": "main"
+    },
+    {
+      "lane_id": "lane-research-primary",
+      "role": "researcher",
+      "write_scope": [
+        "research/lanes/canonical_intent/",
+        "research/lanes/e12_cre_kaf/"
+      ],
+      "read_only": true,
+      "canonical_writer": false,
+      "worktree": ".worktrees/lane-research-primary",
+      "base_commit": "caba763ea727bf96c3314e04754bcb201ec39981",
+      "agent_id": "multi-agent-group:canonical_intent+e12_cre_kaf"
+    },
+    {
+      "lane_id": "lane-research-upper",
+      "role": "researcher",
+      "write_scope": [
+        "research/lanes/sunf_upper/"
+      ],
+      "read_only": true,
+      "canonical_writer": false,
+      "worktree": ".worktrees/lane-research-upper",
+      "base_commit": "caba763ea727bf96c3314e04754bcb201ec39981",
+      "agent_id": "01a2ab72-9519-7d83-be75-bd9d77eedfc9"
+    },
+    {
+      "lane_id": "lane-research-lower-redteam",
+      "role": "researcher",
+      "write_scope": [
+        "research/lanes/lower_lineage/",
+        "research/lanes/redteam_gap/"
+      ],
+      "read_only": true,
+      "canonical_writer": false,
+      "worktree": ".worktrees/lane-research-lower-redteam",
+      "base_commit": "caba763ea727bf96c3314e04754bcb201ec39981",
+      "agent_id": "multi-agent-group:lower_lineage+redteam_gap"
+    }
+  ],
+  "lane_waves": [
+    3,
+    1
+  ],
+  "authorized_by": "main",
+  "host_authenticity_verified": false,
+  "claim_ceiling": "TEST_ENV_ONLY_NOT_ATTESTATION",
+  "created_at": "2026-12-25T04:44:03Z",
+  "digest": "236232038e3b381f934eed47ee2512ce21f39908d3d7cafdd615aa3d40249b66"
+}

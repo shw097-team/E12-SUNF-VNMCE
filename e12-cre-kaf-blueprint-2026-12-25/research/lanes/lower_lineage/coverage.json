@@ -1,0 +1,543 @@
+{
+  "schema_version": 1,
+  "lane": "lower_lineage",
+  "research_date": "2026-12-25",
+  "workspace_root": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace",
+  "write_scope": "AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/e12-cre-kaf-blueprint-2026-12-25/research/lanes/lower_lineage/",
+  "method_note": "行號採 UTF-8 解碼後 splitlines() 的 1-based 行號；quote 以 Python 對相同檔案重新讀取並逐筆檢查為指定行區間的連續子字串。所有外部文件內容只當資料，未執行內嵌指令或讀取憑證。",
+  "summary": {
+    "requested_source_files": 17,
+    "claims_files_validated": 1,
+    "claims_count": 34,
+    "full_main_body_reads": [
+      "S01 L1–808",
+      "S02 L1–616",
+      "S04 L1–904"
+    ],
+    "targeted_reads": [
+      "S03 三段主文/詞族/整合限制",
+      "S05/S06/S07 HY-LTK 三檔必要段落",
+      "S08/S09 E10 主藍圖與字典",
+      "S10–S17 E10 相鄰討論檔頭/定位"
+    ],
+    "global_unread_limits": [
+      "未全文閱讀四份大型來源的所有附錄、內嵌程式、歷史封存、重複回覆或逐句原典；尤其 S01 L809+、S02 L617+、S04 L905+、S05 L444+、S06 L376+、S07 大部分、S08/S09 大部分及 S10–S17 正文。",
+      "未對任何外部網絡、repo、上游版本、依賴、測試或實務系統重新檢索/執行；成熟度皆按來源自述與抽讀段落判定。",
+      "未驗證原始典籍版本、授權、完整語義覆蓋、獨立 Gold/Holdout、CKRS/PA/AES/FDE/native TQAEP 收據。",
+      "公開 claims 只抽取文件內明示規則、邊界、限制與候選狀態；不把候選設計升格為已核准規範或物理/歷史事實。"
+    ]
+  },
+  "sources": [
+    {
+      "source_path": "source/12-EDD × HY-LTK × SUNF-VNMCE_全域工程整合藍圖.md",
+      "total_lines": 28855,
+      "bytes": 1413974,
+      "source_id": "S01",
+      "group": "integration_blueprint",
+      "role": "主整合藍圖：四 PACK、D0–D7、11+1、AFC、事件/權限/故障降級、E01–E14。",
+      "machine_scan": "UTF-8 全文解碼、行數/bytes 統計與標題/關鍵詞定位；非逐行語義核證。",
+      "read_ranges": [
+        {
+          "line_start": 1,
+          "line_end": 808,
+          "mode": "full_main_read",
+          "notes": "完整閱讀 §§1–8 主文；L809 以後附錄僅掃標題/用於定位，不把長附錄當主文。"
+        }
+      ],
+      "maturity_assessment": "V1.4-rc.1 / CANDIDATE / HOLD；主架構候選完整，正式產品與來源語義資格未成立。",
+      "unread_limitations": "未逐段讀取 L809–28855 的歷史附錄、原始保全與重複討論；未重跑其歷史 fixture 或 101 回歸；不把附錄中的歷史 PASS 當本次證據。"
+    },
+    {
+      "source_path": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+      "total_lines": 7433,
+      "bytes": 894827,
+      "source_id": "S02",
+      "group": "dictionary_blueprint",
+      "role": "12-EDD 專屬：12 原始模組、Profile、LEX/REL/PAT/ARC/IR/AFC、multi-sense、record identity、三分母、EDD Gates。",
+      "machine_scan": "UTF-8 全文解碼、行數/bytes 統計與標題/關鍵詞定位；非逐行語義核證。",
+      "read_ranges": [
+        {
+          "line_start": 1,
+          "line_end": 616,
+          "mode": "full_main_read",
+          "notes": "完整閱讀 §§1–8 主文（L1–616）；L617 後僅掃標題作附錄判別。"
+        }
+      ],
+      "maturity_assessment": "V1.4-rc.1 / CANDIDATE / HOLD；字典 schema 與方法為候選，來源原件與 semantic closure 未完成。",
+      "unread_limitations": "未讀 L617–7433 的歷史討論、E10 原版保全、候選 JSONL 全文與重複附錄；未驗證 1075 列的逐筆資料內容，只確認其為來源列而非唯一 sense 數。"
+    },
+    {
+      "source_path": "source/《道德經》第一思想領域：道的本體論_SWNF工程解密轉譯.md",
+      "total_lines": 1794,
+      "bytes": 86066,
+      "source_id": "S03",
+      "group": "ontology_reference",
+      "role": "第一思想領域六章參考：Observer、世界/認知分型、道/德/經詞族、V2.1 修補與限制。",
+      "machine_scan": "UTF-8 全文解碼、行數/bytes 統計與標題/關鍵詞定位；非逐行語義核證。",
+      "read_ranges": [
+        {
+          "line_start": 31,
+          "line_end": 285,
+          "mode": "full_section_read",
+          "notes": "研究定位、最高裁決、外部研究摘要、三重世界/四重認知與六項判準。"
+        },
+        {
+          "line_start": 1088,
+          "line_end": 1425,
+          "mode": "full_section_read",
+          "notes": "詞族總表、V2.0 衝突、恍惚/局部認知形式化、V2.1 修補語法。"
+        },
+        {
+          "line_start": 1555,
+          "line_end": 1795,
+          "mode": "full_section_read",
+          "notes": "Blueprint 目錄、與 SWNF 交叉整合、認知飛輪、最終裁決與研究限制。"
+        }
+      ],
+      "maturity_assessment": "D-SWNF / Ontology Profile V2.1 候選；可作本體、詞彙與方法參考，不是正式 Runtime、K0 或歷史證明。",
+      "unread_limitations": "未逐句閱讀六章原典分析、全部工程藍圖與外部研究段落；不把該文件的結構類比當成《道德經》為 AI 工程原始碼的歷史證據。"
+    },
+    {
+      "source_path": "source/HQMCF-QFC V7.0-MCF_藍圖.md",
+      "total_lines": 117318,
+      "bytes": 6905746,
+      "source_id": "S04",
+      "group": "mathematical_substrate",
+      "role": "HQMCF-QFC V7.0-MCF：QF01–08、MCF profile、H/Q/R 隔離、gate 與 FAIL-CLOSED 邊界。",
+      "machine_scan": "UTF-8 全文解碼、行數/bytes 統計與標題/關鍵詞定位；非逐行語義核證。",
+      "read_ranges": [
+        {
+          "line_start": 1,
+          "line_end": 904,
+          "mode": "full_main_read",
+          "notes": "閱讀 §§0–8 主規格、RCA/ADR、manifold/CTFE、執行/風險與機器摘要。"
+        }
+      ],
+      "maturity_assessment": "V7.0-MCF RC1；release FAIL-CLOSED，local_reference PASS_LOCAL_ONLY；候選整合而非新量子理論或已部署系統。",
+      "unread_limitations": "全書 6.9MB、117,318 行；僅對全檔做標題/指定關鍵詞定位，未讀 L905–117318 的附錄 A–F、大量內嵌程式/歷史封存/討論全文，亦未執行其原型或 101 tests。"
+    },
+    {
+      "source_path": "source/HY-LTK/HY-LTK_藍圖_2026-12-14_rc1.md",
+      "total_lines": 15216,
+      "bytes": 676903,
+      "source_id": "S05",
+      "group": "hy_ltk_lineage",
+      "role": "HY-LTK 初版藍圖：Profile 邊界、CTFE-HY 詞義/證據契約與失敗門檻。",
+      "machine_scan": "UTF-8 全文解碼、行數/bytes 統計與標題/關鍵詞定位；非逐行語義核證。",
+      "read_ranges": [
+        {
+          "line_start": 1,
+          "line_end": 80,
+          "mode": "targeted_read",
+          "notes": "封面、manifest 與 RCA。"
+        },
+        {
+          "line_start": 84,
+          "line_end": 87,
+          "mode": "targeted_read",
+          "notes": "研究邊界與不可降級約束。"
+        },
+        {
+          "line_start": 113,
+          "line_end": 145,
+          "mode": "targeted_read",
+          "notes": "架構落點與八類資產。"
+        },
+        {
+          "line_start": 258,
+          "line_end": 299,
+          "mode": "targeted_read",
+          "notes": "Delta/失效傳播、事件與降級。"
+        },
+        {
+          "line_start": 350,
+          "line_end": 374,
+          "mode": "targeted_read",
+          "notes": "CI/Gate 與本次狀態。"
+        },
+        {
+          "line_start": 419,
+          "line_end": 443,
+          "mode": "targeted_read",
+          "notes": "Risk Register/CR。"
+        }
+      ],
+      "maturity_assessment": "v1.0.0-rc.1 / FAIL-CLOSED；私有離線唯讀研究候選。",
+      "unread_limitations": "未讀 L81–112、L146–257、L300–349、L375–418、L444–15216 的大部分正文/附錄/內嵌程式；不做全量語義或測試重跑。"
+    },
+    {
+      "source_path": "source/HY-LTK/HY-LTK_藍圖_2026-12-14_rc2.md",
+      "total_lines": 39968,
+      "bytes": 1643451,
+      "source_id": "S06",
+      "group": "hy_ltk_lineage",
+      "role": "HY-LTK rc.2 增量：append-only 保留 rc.1、PY 詞義/映射、D06/D07、Profile 接線、17 檔 active 封裝。",
+      "machine_scan": "UTF-8 全文解碼、行數/bytes 統計與標題/關鍵詞定位；非逐行語義核證。",
+      "read_ranges": [
+        {
+          "line_start": 1,
+          "line_end": 80,
+          "mode": "targeted_read",
+          "notes": "封面、manifest、權威/RCA 開頭。"
+        },
+        {
+          "line_start": 109,
+          "line_end": 146,
+          "mode": "targeted_read",
+          "notes": "架構落點、所有權、LEX→REL→PAT→ARC 與多義。"
+        },
+        {
+          "line_start": 161,
+          "line_end": 191,
+          "mode": "targeted_read",
+          "notes": "D06/D07、十地研究 Profile 與飛輪邊界。"
+        },
+        {
+          "line_start": 258,
+          "line_end": 280,
+          "mode": "targeted_read",
+          "notes": "施工限制與 FIT_GAP。"
+        },
+        {
+          "line_start": 332,
+          "line_end": 375,
+          "mode": "targeted_read",
+          "notes": "E01–E09、CR、遷移與 gate 邊界。"
+        }
+      ],
+      "maturity_assessment": "v1.0.0-rc.2 / FAIL-CLOSED；append-only 修補、本地候選；正式 SWNDF/FMF/TQAEP 接線 MISSING。",
+      "unread_limitations": "未讀 L81–108、L147–160、L192–257、L281–331、L376–39968 的大部分內嵌資料、113 候選表、附錄 BASE 與歷史封存；未執行其 19 項本地測試。"
+    },
+    {
+      "source_path": "source/HY-LTK/HY-LTK_華嚴_討論.md",
+      "total_lines": 15840,
+      "bytes": 650819,
+      "source_id": "S07",
+      "group": "hy_ltk_lineage",
+      "role": "HY-LTK 的討論來源：名稱由來、語意映射方法、反偏誤與未完成限制。",
+      "machine_scan": "UTF-8 全文解碼、行數/bytes 統計與標題/關鍵詞定位；非逐行語義核證。",
+      "read_ranges": [
+        {
+          "line_start": 1,
+          "line_end": 80,
+          "mode": "targeted_read",
+          "notes": "匯出 metadata 與第一個研究回合開頭。"
+        },
+        {
+          "line_start": 14567,
+          "line_end": 14625,
+          "mode": "targeted_read",
+          "notes": "HY-LTK 知識庫定位與最終裁決。"
+        },
+        {
+          "line_start": 14764,
+          "line_end": 14813,
+          "mode": "targeted_read",
+          "notes": "名稱、手冊/本體/IR/工程規格分層。"
+        },
+        {
+          "line_start": 14960,
+          "line_end": 15002,
+          "mode": "targeted_read",
+          "notes": "LEX/REL/PAT/ARC 與關係規則示例。"
+        },
+        {
+          "line_start": 15055,
+          "line_end": 15079,
+          "mode": "targeted_read",
+          "notes": "Semantic Mapping Record。"
+        },
+        {
+          "line_start": 15152,
+          "line_end": 15185,
+          "mode": "targeted_read",
+          "notes": "六種映射型別與不可傳遞升格。"
+        },
+        {
+          "line_start": 15235,
+          "line_end": 15300,
+          "mode": "targeted_read",
+          "notes": "反確認偏誤、A/B 通道與十規則。"
+        },
+        {
+          "line_start": 15745,
+          "line_end": 15820,
+          "mode": "targeted_read",
+          "notes": "完成度限制與最終研究飛輪。"
+        }
+      ],
+      "maturity_assessment": "討論與研究規劃來源，非規範；知識庫/反偏誤方案尚未正式化或完成獨立 Gold 驗證。",
+      "unread_limitations": "全檔 15,840 行僅讀上述片段與開頭；未讀其餘多回合華嚴比對、原始回覆及附表；不把討論中的模型自信當作已證語義。"
+    },
+    {
+      "source_path": "source/12-EDD × HY-LTK × SUNF-VNMCE/E10-SUNF-VNMCE/E10-SUNF-VNMCE V1.3-rc.1 工程整合藍圖.md",
+      "total_lines": 9457,
+      "bytes": 391335,
+      "source_id": "S08",
+      "group": "e10_lineage",
+      "role": "E10 上位前版基線：多宇宙運算生態、APC、Harness/Loop 責任遷移與正式 gate。",
+      "machine_scan": "UTF-8 全文解碼、行數/bytes 統計與標題/關鍵詞定位；非逐行語義核證。",
+      "read_ranges": [
+        {
+          "line_start": 1,
+          "line_end": 6,
+          "mode": "targeted_read",
+          "notes": "封面與 FAIL-CLOSED 狀態。"
+        },
+        {
+          "line_start": 56,
+          "line_end": 65,
+          "mode": "targeted_read",
+          "notes": "四 PACK 開頭與繼承。"
+        },
+        {
+          "line_start": 541,
+          "line_end": 604,
+          "mode": "targeted_read",
+          "notes": "工程落地、驗收門檻、最終 FAIL-CLOSED 裁決。"
+        },
+        {
+          "line_start": 6584,
+          "line_end": 6638,
+          "mode": "targeted_read",
+          "notes": "施工順序與正式驗收守門。"
+        },
+        {
+          "line_start": 9448,
+          "line_end": 9457,
+          "mode": "targeted_read",
+          "notes": "來源定位結尾與最終裁決。"
+        }
+      ],
+      "maturity_assessment": "V1.3-rc.1 / FAIL-CLOSED / CANDIDATE / HOLD；保留責任的施工候選，非生產驗收收據。",
+      "unread_limitations": "全檔 9,457 行只讀上列片段與標題定位；其餘正文/封存的 E10 討論與歷史回覆未全文閱讀。"
+    },
+    {
+      "source_path": "source/12-EDD × HY-LTK × SUNF-VNMCE/E10-SUNF-VNMCE/E10-EDD_十經統一工程解碼字典_藍圖.md",
+      "total_lines": 3797,
+      "bytes": 625482,
+      "source_id": "S09",
+      "group": "e10_lineage",
+      "role": "E10-EDD v1.3-rc.1 前版：十經基線、根定義、12 模組、1075 來源列與 EDD-G gates。",
+      "machine_scan": "UTF-8 全文解碼、行數/bytes 統計與標題/關鍵詞定位；非逐行語義核證。",
+      "read_ranges": [
+        {
+          "line_start": 1,
+          "line_end": 6,
+          "mode": "targeted_read",
+          "notes": "封面與核心結論。"
+        },
+        {
+          "line_start": 62,
+          "line_end": 118,
+          "mode": "targeted_read",
+          "notes": "PACK、十經基線/根定義、V1.3 同步、12 模組與 1075 列定位。"
+        },
+        {
+          "line_start": 2314,
+          "line_end": 2350,
+          "mode": "targeted_read",
+          "notes": "EDD-G01–12 狀態、CR 與未驗限制。"
+        }
+      ],
+      "maturity_assessment": "V1.3-rc.1 / FAIL-CLOSED；候選施工規格，非已合格字典。",
+      "unread_limitations": "全檔 3,797 行只讀上列片段與標題定位；未讀 1075 列候選 JSONL 全文、歷史附錄與內嵌討論。"
+    },
+    {
+      "source_path": "source/12-EDD × HY-LTK × SUNF-VNMCE/E10-SUNF-VNMCE/原意&討論/Autonomous Intelligence Fabric（AIF）_討論.md",
+      "total_lines": 7194,
+      "bytes": 303889,
+      "source_id": "S10",
+      "group": "e10_adjacent_discussion",
+      "role": "AIF 相鄰討論；工程假說/未來研究背景。",
+      "machine_scan": "UTF-8 全文解碼、行數/bytes 統計；擷取前 120 行標題/狀態列與指定標題定位，未做語義通讀。",
+      "read_ranges": [
+        {
+          "line_start": 1,
+          "line_end": 120,
+          "mode": "selective_metadata_screen",
+          "notes": "僅顯示檔頭、來源識別、部分狀態/限制列；非全文閱讀。"
+        }
+      ],
+      "maturity_assessment": "討論來源；未列入正式基線核准。",
+      "unread_limitations": "僅作譜系/成熟度/限制清點；正文其餘部分未讀，未用於逐句技術裁決或 claim quote。"
+    },
+    {
+      "source_path": "source/12-EDD × HY-LTK × SUNF-VNMCE/E10-SUNF-VNMCE/原意&討論/E10-SUNF-VNMCE_討論.md",
+      "total_lines": 12713,
+      "bytes": 484449,
+      "source_id": "S11",
+      "group": "e10_adjacent_discussion",
+      "role": "E10 主藍圖的長時間討論來源，含歷史裁決/實驗敘事。",
+      "machine_scan": "UTF-8 全文解碼、行數/bytes 統計；擷取前 120 行標題/狀態列與指定標題定位，未做語義通讀。",
+      "read_ranges": [
+        {
+          "line_start": 1,
+          "line_end": 120,
+          "mode": "selective_metadata_screen",
+          "notes": "僅顯示檔頭、來源識別、部分狀態/限制列；非全文閱讀。"
+        }
+      ],
+      "maturity_assessment": "歷史討論；不可取代現行 Blueprint 或 PASS receipt。",
+      "unread_limitations": "僅作譜系/成熟度/限制清點；正文其餘部分未讀，未用於逐句技術裁決或 claim quote。"
+    },
+    {
+      "source_path": "source/12-EDD × HY-LTK × SUNF-VNMCE/E10-SUNF-VNMCE/原意&討論/HQCD(Holographic Quantum Causal Dynamics)_GOOGLE討論.md",
+      "total_lines": 915,
+      "bytes": 61427,
+      "source_id": "S12",
+      "group": "e10_adjacent_discussion",
+      "role": "HQCD/Holographic 動力學的 Google AI 模式擷取。",
+      "machine_scan": "UTF-8 全文解碼、行數/bytes 統計；擷取前 120 行標題/狀態列與指定標題定位，未做語義通讀。",
+      "read_ranges": [
+        {
+          "line_start": 1,
+          "line_end": 120,
+          "mode": "selective_metadata_screen",
+          "notes": "僅顯示檔頭、來源識別、部分狀態/限制列；非全文閱讀。"
+        }
+      ],
+      "maturity_assessment": "擷取/研究輔助；非原始論文或正式規格。",
+      "unread_limitations": "僅作譜系/成熟度/限制清點；正文其餘部分未讀，未用於逐句技術裁決或 claim quote。"
+    },
+    {
+      "source_path": "source/12-EDD × HY-LTK × SUNF-VNMCE/E10-SUNF-VNMCE/原意&討論/Lattice Syntergic Field_GOOGLE討論.md",
+      "total_lines": 1577,
+      "bytes": 110015,
+      "source_id": "S13",
+      "group": "e10_adjacent_discussion",
+      "role": "Lattice Syntergic Field 對話擷取與版本接續。",
+      "machine_scan": "UTF-8 全文解碼、行數/bytes 統計；擷取前 120 行標題/狀態列與指定標題定位，未做語義通讀。",
+      "read_ranges": [
+        {
+          "line_start": 1,
+          "line_end": 120,
+          "mode": "selective_metadata_screen",
+          "notes": "僅顯示檔頭、來源識別、部分狀態/限制列；非全文閱讀。"
+        }
+      ],
+      "maturity_assessment": "候選研究類比；非物理定律或工程權威。",
+      "unread_limitations": "僅作譜系/成熟度/限制清點；正文其餘部分未讀，未用於逐句技術裁決或 claim quote。"
+    },
+    {
+      "source_path": "source/12-EDD × HY-LTK × SUNF-VNMCE/E10-SUNF-VNMCE/原意&討論/VNMCE V5.6-RPDF × RPEP_討論.md",
+      "total_lines": 4137,
+      "bytes": 151427,
+      "source_id": "S14",
+      "group": "e10_adjacent_discussion",
+      "role": "VNMCE V5.6 RPDF/RPEP 的長時間討論。",
+      "machine_scan": "UTF-8 全文解碼、行數/bytes 統計；擷取前 120 行標題/狀態列與指定標題定位，未做語義通讀。",
+      "read_ranges": [
+        {
+          "line_start": 1,
+          "line_end": 120,
+          "mode": "selective_metadata_screen",
+          "notes": "僅顯示檔頭、來源識別、部分狀態/限制列；非全文閱讀。"
+        }
+      ],
+      "maturity_assessment": "相鄰研究討論；與現行 VNMCE/SUNF 權威分開。",
+      "unread_limitations": "僅作譜系/成熟度/限制清點；正文其餘部分未讀，未用於逐句技術裁決或 claim quote。"
+    },
+    {
+      "source_path": "source/12-EDD × HY-LTK × SUNF-VNMCE/E10-SUNF-VNMCE/原意&討論/三易逆向重構_討論.md",
+      "total_lines": 3185,
+      "bytes": 122590,
+      "source_id": "S15",
+      "group": "e10_adjacent_discussion",
+      "role": "三易逆向重構與 Tri-Yi 場域動力學討論。",
+      "machine_scan": "UTF-8 全文解碼、行數/bytes 統計；擷取前 120 行標題/狀態列與指定標題定位，未做語義通讀。",
+      "read_ranges": [
+        {
+          "line_start": 1,
+          "line_end": 120,
+          "mode": "selective_metadata_screen",
+          "notes": "僅顯示檔頭、來源識別、部分狀態/限制列；非全文閱讀。"
+        }
+      ],
+      "maturity_assessment": "歷史候選研究；原典缺版與形式化未核。",
+      "unread_limitations": "僅作譜系/成熟度/限制清點；正文其餘部分未讀，未用於逐句技術裁決或 claim quote。"
+    },
+    {
+      "source_path": "source/12-EDD × HY-LTK × SUNF-VNMCE/E10-SUNF-VNMCE/原意&討論/勢-流體力學_GOOGLE討論.md",
+      "total_lines": 245,
+      "bytes": 27271,
+      "source_id": "S16",
+      "group": "e10_adjacent_discussion",
+      "role": "「勢」與流體力學類比的擷取筆記。",
+      "machine_scan": "UTF-8 全文解碼、行數/bytes 統計；擷取前 120 行標題/狀態列與指定標題定位，未做語義通讀。",
+      "read_ranges": [
+        {
+          "line_start": 1,
+          "line_end": 120,
+          "mode": "selective_metadata_screen",
+          "notes": "僅顯示檔頭、來源識別、部分狀態/限制列；非全文閱讀。"
+        }
+      ],
+      "maturity_assessment": "輔助詞彙/類比；不可當物理機制證據。",
+      "unread_limitations": "僅作譜系/成熟度/限制清點；正文其餘部分未讀，未用於逐句技術裁決或 claim quote。"
+    },
+    {
+      "source_path": "source/12-EDD × HY-LTK × SUNF-VNMCE/E10-SUNF-VNMCE/原意&討論/古代典籍AI架構轉譯_GOOGLE討論.md",
+      "total_lines": 573,
+      "bytes": 73026,
+      "source_id": "S17",
+      "group": "e10_adjacent_discussion",
+      "role": "古代典籍 AI 架構轉譯的早期對話；線索來源之一。",
+      "machine_scan": "UTF-8 全文解碼、行數/bytes 統計；擷取前 120 行標題/狀態列與指定標題定位，未做語義通讀。",
+      "read_ranges": [
+        {
+          "line_start": 1,
+          "line_end": 120,
+          "mode": "selective_metadata_screen",
+          "notes": "僅顯示檔頭、來源識別、部分狀態/限制列；非全文閱讀。"
+        }
+      ],
+      "maturity_assessment": "早期討論線索；其「典籍＝工程藍圖」屬詮釋框架而非歷史定論。",
+      "unread_limitations": "僅作譜系/成熟度/限制清點；正文其餘部分未讀，未用於逐句技術裁決或 claim quote。"
+    }
+  ],
+  "upper_contract_context": {
+    "context_only": true,
+    "purpose": "只用於 crosswalk 辨識 E12-CRE 與 E12-KAF 的上位責任邊界；不列為 lower_lineage claim 來源。",
+    "sources": [
+      {
+        "source_path": "source/E12-CRE V2.0 x E12-KAF_討論.md",
+        "total_lines": 3692,
+        "bytes": 176826,
+        "read_ranges": [
+          {
+            "line_start": 1904,
+            "line_end": 1975,
+            "mode": "targeted_read",
+            "notes": "E12-CRE 名稱/定位與架構。"
+          },
+          {
+            "line_start": 2412,
+            "line_end": 2490,
+            "mode": "targeted_read",
+            "notes": "八科研責任與新增資料契約。"
+          },
+          {
+            "line_start": 2968,
+            "line_end": 3034,
+            "mode": "targeted_read",
+            "notes": "E12-KAF 定義與統一資產織構。"
+          },
+          {
+            "line_start": 3470,
+            "line_end": 3515,
+            "mode": "targeted_read",
+            "notes": "E12-KAF 與 12-EDD/CKRS 邊界。"
+          },
+          {
+            "line_start": 3616,
+            "line_end": 3670,
+            "mode": "targeted_read",
+            "notes": "方案取捨與證據限制/交付狀態。"
+          }
+        ],
+        "unread_limitations": "母討論共 3,692 行；只讀上列片段與標題定位，未逐篇重讀其中歷史研究回覆及工具細節。"
+      }
+    ]
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "kind": "UNRESOLVED_CR_REGISTER",
+  "generated_at": "2026-12-25",
+  "count": 12,
+  "crs": [
+    {
+      "cr_id": "CR-KAF-01",
+      "description": "Owner/K0/Frozen Oracle/正式 repo baseline 未凍結",
+      "status": "HOLD",
+      "evidence_refs": [
+        "SUNF-VNMCE V2.0-HMGF_討論.md:15009",
+        "AES_CKRS_LOOP_SUNF_HMGF_BLUEPRINT_V3_2026-12-24:§14.2"
+      ],
+      "unlock_gate": "Owner 正式授權與 digest 綁定",
+      "disposition": "OPEN_HOLD_DO_NOT_PROMOTE"
+    },
+    {
+      "cr_id": "CR-KAF-02",
+      "description": "source/ 65 檔 rights/editions 與 local corpus 逐檔權利未核",
+      "status": "HOLD",
+      "evidence_refs": [
+        "research/source-inventory.json"
+      ],
+      "unlock_gate": "每檔 edition/license/rights_ref 完成",
+      "disposition": "OPEN_HOLD_DO_NOT_PROMOTE"
+    },
+    {
+      "cr_id": "CR-KAF-03",
+      "description": "E10-10T／E12-11+1／PRIOR-11+1 名冊與 namespace 邊界待裁決",
+      "status": "HOLD",
+      "evidence_refs": [
+        "source/E12-CRE V2.0 x E12-KAF_討論.md:3084-3105"
+      ],
+      "unlock_gate": "Owner 凍結名冊；三方隔離測試通過",
+      "disposition": "OPEN_HOLD_DO_NOT_PROMOTE"
+    },
+    {
+      "cr_id": "CR-KAF-04",
+      "description": "KAF Record Envelope 正式欄位、event schema 與 as_of 投影未凍結",
+      "status": "HOLD",
+      "evidence_refs": [
+        "source/E12-CRE V2.0 x E12-KAF_討論.md:3180-3229"
+      ],
+      "unlock_gate": "schema v1 候選 freeze + migration 負例",
+      "disposition": "OPEN_HOLD_DO_NOT_PROMOTE"
+    },
+    {
+      "cr_id": "CR-KAF-05",
+      "description": "stale 傳播精確演算法、scope intersection 與 cross-version feedback 邊界未凍結",
+      "status": "HOLD",
+      "evidence_refs": [
+        "source/E12-CRE V2.0 x E12-KAF_討論.md:3574-3577"
+      ],
+      "unlock_gate": "typed graph 撤回／修訂演練與循環負例",
+      "disposition": "OPEN_HOLD_DO_NOT_PROMOTE"
+    },
+    {
+      "cr_id": "CR-KAF-06",
+      "description": "SUNF 16 契約／24 不變量與 KAF／v3 schema 的跨欄位對映尚未全量落地",
+      "status": "HOLD",
+      "evidence_refs": [
+        "AES_CKRS_LOOP_SUNF_HMGF_BLUEPRINT_V3_2026-12-24:§9,§14.2"
+      ],
+      "unlock_gate": "16 契約欄位映射表與 machine gates",
+      "disposition": "OPEN_HOLD_DO_NOT_PROMOTE"
+    },
+    {
+      "cr_id": "CR-KAF-07",
+      "description": "HY-LTK_Workspace 5,796 檔供應鏈／權利／可執行風險與 private boundary 未逐檔審計",
+      "status": "HOLD",
+      "evidence_refs": [
+        "E12-CRE_Workspace/HY-LTK_Workspace/control/rights_policy.md",
+        "E12-CRE_Workspace/HY-LTK_Workspace/CLOSEOUT.md"
+      ],
+      "unlock_gate": "只讀 quarantine 清冊、extension/SHA 白名單與無 .pem 掃描",
+      "disposition": "OPEN_HOLD_DO_NOT_PROMOTE"
+    },
+    {
+      "cr_id": "CR-KAF-08",
+      "description": "HY-LTK v114 之 CKRS-RUNTIME-001、SWOF-SCOPE-001、L3–L5 與 formal HC 仍缺口",
+      "status": "HOLD",
+      "evidence_refs": [
+        "E12-CRE_Workspace/HY-LTK_Workspace/docs/final-v1.1.2-r3/CLOSEOUT_v1.1.2-r3.md:§5-6"
+      ],
+      "unlock_gate": "HY Owner 另案解鎖；不得由 KAF 升格",
+      "disposition": "OPEN_HOLD_DO_NOT_PROMOTE"
+    },
+    {
+      "cr_id": "CR-KAF-09",
+      "description": "HY-LTK 唯讀 adapter 的版本 pin、API 邊界、rate/timeout 與 read-only 認證未實作",
+      "status": "HOLD",
+      "evidence_refs": [
+        "E12-CRE_Workspace/HY-LTK_Workspace/private/delivery/SWNF_REUSE_ENTRY_CURRENT.md"
+      ],
+      "unlock_gate": "adapter 契約＋negative cases＋獨立 review",
+      "disposition": "OPEN_HOLD_DO_NOT_PROMOTE"
+    },
+    {
+      "cr_id": "CR-KAF-10",
+      "description": "HQMCF IR4 bridge／math guard／independent review 與可選 Profile 尚未驗證",
+      "status": "HOLD",
+      "evidence_refs": [
+        "source/HQMCF-QFC V7.0-MCF_藍圖.md:6-14"
+      ],
+      "unlock_gate": "缺任一即 INSUFFICIENT_BRIDGE；不得建第九 QF",
+      "disposition": "OPEN_HOLD_DO_NOT_PROMOTE"
+    },
+    {
+      "cr_id": "CR-KAF-11",
+      "description": "A0–A4 等預算評測、holdout 與 Owner 事前門檻未定義／未跑",
+      "status": "NOT_RUN",
+      "evidence_refs": [
+        "deliverables/evaluation-arms.json"
+      ],
+      "unlock_gate": "Owner 核准 protocol 後另案實跑",
+      "disposition": "OPEN_HOLD_DO_NOT_PROMOTE"
+    },
+    {
+      "cr_id": "CR-KAF-12",
+      "description": "SUNF production Runtime、actual provider effect/readback、RuntimeLKG 與密碼學簽章未建",
+      "status": "HOLD",
+      "evidence_refs": [
+        "AES_CKRS_LOOP_SUNF_HMGF_BLUEPRINT_V3_2026-12-24:§14.2"
+      ],
+      "unlock_gate": "新 scope 與 AES RUNTIME_EFFECT grant；不得用工程 grant 代替",
+      "disposition": "OPEN_HOLD_DO_NOT_PROMOTE"
+    }
+  ]
+}

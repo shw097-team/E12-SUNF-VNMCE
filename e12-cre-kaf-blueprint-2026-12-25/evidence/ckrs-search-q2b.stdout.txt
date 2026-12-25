@@ -1,0 +1,34 @@
+{
+  "ok": true,
+  "kind": "SearchReceipt",
+  "scope_id": "E12-CRE-KAF-BLUEPRINT-20261225",
+  "query": "Engineering Navigator",
+  "operation_status": "SUCCESS",
+  "retrieval_mode": "exact_lexical_ripgrep",
+  "findings_total": 47,
+  "findings_returned": 0,
+  "findings_truncated": true,
+  "findings_ref": null,
+  "drilldown": {
+    "required": true,
+    "materialized": false,
+    "mode": "rerun_search_with_--drilldown",
+    "artifact_ref": null
+  },
+  "artifacts": [
+    {
+      "path": "query-ledger.json",
+      "sha256": "e3f12bafac4e29fa9ca86e5fb37c06a7bf05fd419bdd64e94d90524903ee9562",
+      "bytes": 21680
+    },
+    {
+      "path": "roots-snapshot.json",
+      "sha256": "93f16b7e2ef2c17d3bd39e074affcc6afd9fa35f1922406bbd59ac2c597680a2",
+      "bytes": 7210
+    }
+  ],
+  "scope_limitations": [
+    "C02 source discovery/exact lexical query only; evidence verification and synthesis are C07",
+    "summary-only: returned 0 of 47 findings; full findings deferred until explicit --drilldown"
+  ]
+}

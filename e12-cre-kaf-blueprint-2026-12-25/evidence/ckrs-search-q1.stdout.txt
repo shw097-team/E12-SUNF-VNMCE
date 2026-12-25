@@ -1,0 +1,33 @@
+{
+  "ok": true,
+  "kind": "SearchReceipt",
+  "scope_id": "E12-CRE-KAF-BLUEPRINT-20261225",
+  "query": "E12-KAF Registry 五類 邏輯資產 append-only stale lineage",
+  "operation_status": "SUCCESS",
+  "retrieval_mode": "exact_lexical_ripgrep",
+  "findings_total": 0,
+  "findings_returned": 0,
+  "findings_truncated": false,
+  "findings_ref": null,
+  "drilldown": {
+    "required": false,
+    "materialized": false,
+    "mode": "rerun_search_with_--drilldown",
+    "artifact_ref": null
+  },
+  "artifacts": [
+    {
+      "path": "query-ledger.json",
+      "sha256": "b1b85d2a16cf186be8ed87fc07c817369f4247e3fda1687791b652de37a72592",
+      "bytes": 6060
+    },
+    {
+      "path": "roots-snapshot.json",
+      "sha256": "4a66a3222b2ec0451d016315b24a3d15d2578e6072767c10d3646b7f8a79a9a5",
+      "bytes": 2284
+    }
+  ],
+  "scope_limitations": [
+    "C02 source discovery/exact lexical query only; evidence verification and synthesis are C07"
+  ]
+}

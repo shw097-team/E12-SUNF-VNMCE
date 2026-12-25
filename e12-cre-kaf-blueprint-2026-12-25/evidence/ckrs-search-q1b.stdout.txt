@@ -1,0 +1,34 @@
+{
+  "ok": true,
+  "kind": "SearchReceipt",
+  "scope_id": "E12-CRE-KAF-BLUEPRINT-20261225",
+  "query": "E12-KAF",
+  "operation_status": "SUCCESS",
+  "retrieval_mode": "exact_lexical_ripgrep",
+  "findings_total": 63,
+  "findings_returned": 0,
+  "findings_truncated": true,
+  "findings_ref": null,
+  "drilldown": {
+    "required": true,
+    "materialized": false,
+    "mode": "rerun_search_with_--drilldown",
+    "artifact_ref": null
+  },
+  "artifacts": [
+    {
+      "path": "query-ledger.json",
+      "sha256": "425999f7c888ae28d138c50c64371457313904a91a09e417a8557a042da98bfe",
+      "bytes": 37974
+    },
+    {
+      "path": "roots-snapshot.json",
+      "sha256": "4fb16d84cab1572e9023f2b3907e265ff5c97f54c54dc9b4bf2d86f4a0cea48a",
+      "bytes": 14942
+    }
+  ],
+  "scope_limitations": [
+    "C02 source discovery/exact lexical query only; evidence verification and synthesis are C07",
+    "summary-only: returned 0 of 63 findings; full findings deferred until explicit --drilldown"
+  ]
+}

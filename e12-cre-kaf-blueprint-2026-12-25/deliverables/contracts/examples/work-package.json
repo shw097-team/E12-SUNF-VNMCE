@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "kind": "WorkPackage",
+  "wp_id": "KAF-W00",
+  "phase": "M0",
+  "title": "Freeze baseline and authority",
+  "depends_on": [],
+  "exit_criteria": [
+    "manifest digest fixed",
+    "Owner scope recorded"
+  ],
+  "rollback": "restore previous manifest pointer",
+  "write_scope": [
+    "control/",
+    "research/source-inventory.json"
+  ],
+  "status": "PLANNED"
+}

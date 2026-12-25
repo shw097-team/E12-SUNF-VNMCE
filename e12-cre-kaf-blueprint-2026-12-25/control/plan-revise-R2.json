@@ -1,0 +1,250 @@
+{
+  "ok": true,
+  "plan_id": "P-E12-CRE-KAF-BLUEPRINT",
+  "revision": 2,
+  "plan_revision": {
+    "schema_version": 1,
+    "kind": "PLAN_REVISION",
+    "plan_id": "P-E12-CRE-KAF-BLUEPRINT",
+    "revision": 2,
+    "mission_id": "e12-cre-kaf-blueprint-20261225",
+    "base_digest": "da584822b5869991b817a5261350eb548f8a3185652cb348962bbfbed0d556bc",
+    "goal_id": "G-E12-CRE-KAF-BLUEPRINT-20261225",
+    "status": "ACTIVE",
+    "tasks": [
+      {
+        "task_id": "T01",
+        "depends_on": [],
+        "lane_id": "main-canonical",
+        "write_scope": [
+          "control",
+          "research/scope.json",
+          "research/registry.json",
+          "research/brief.json",
+          "research/jit-state.json",
+          "research/source-inventory.json",
+          "assurance/toolchain"
+        ],
+        "expected": "AES/CKRS 工具鏈與 Goal/Plan/TASKS/Brief/JIT/source inventory 落地",
+        "input_digest": "c01371761a5b1dde2af4365cf5eea4062176f3a39a62d558fe78fb039dc299c7",
+        "acceptance_ref": "acceptance://T01",
+        "rollback_ref": "重建控制檔；不改來源"
+      },
+      {
+        "task_id": "T02",
+        "depends_on": [
+          "T01"
+        ],
+        "lane_id": "lane-research-primary",
+        "write_scope": [
+          "research/lanes/canonical_intent"
+        ],
+        "expected": "CANONICAL PLAN 骨架、原始意圖、設計/升級原意、需求痛點、目標與要求 lane 報告與 claims",
+        "input_digest": "020bcc149ef6c7d445edace796250b933763eec12db80b6ab8485a24845d43bd",
+        "acceptance_ref": "acceptance://T02",
+        "rollback_ref": "保留 lane raw 報告"
+      },
+      {
+        "task_id": "T03",
+        "depends_on": [
+          "T01"
+        ],
+        "lane_id": "lane-research-primary",
+        "write_scope": [
+          "research/lanes/e12_cre_kaf"
+        ],
+        "expected": "E12-CRE×E12-KAF 討論的五大資產、單一 Registry、D0–D7/IR、Navigator、AFC、選型與風險 lane 報告",
+        "input_digest": "67cb22ed0104910d7e0767ed59cafc4ce7539d2a050159f94d8808fc57a076eb",
+        "acceptance_ref": "acceptance://T03",
+        "rollback_ref": "保留 lane raw 報告"
+      },
+      {
+        "task_id": "T04",
+        "depends_on": [
+          "T01"
+        ],
+        "lane_id": "lane-research-upper",
+        "write_scope": [
+          "research/lanes/sunf_upper"
+        ],
+        "expected": "SUNF-HMGF v3 上位契約、責任邊界、16 契約/24 不變量、Handoff/Effect/Readback/LKG 章節",
+        "input_digest": "7d81b5d704ec901144939c4e9cf0c5a507f5da605df0607d5cdd9bb6ca5b0743",
+        "acceptance_ref": "acceptance://T04",
+        "rollback_ref": "保留 lane raw 報告"
+      },
+      {
+        "task_id": "T05",
+        "depends_on": [
+          "T01"
+        ],
+        "lane_id": "lane-research-lower-redteam",
+        "write_scope": [
+          "research/lanes/lower_lineage"
+        ],
+        "expected": "12-EDD 全域藍圖、12經字典、道德經本體論、HQMCF 與 HY-LTK lineage/crosswalk 及限制",
+        "input_digest": "27f6d7aaf4cec58630a2f1e9b89ee0f4077093bd7c8b6bc14782b83ed035a4ed",
+        "acceptance_ref": "acceptance://T05",
+        "rollback_ref": "保留 lane raw 報告"
+      },
+      {
+        "task_id": "T06",
+        "depends_on": [
+          "T01"
+        ],
+        "lane_id": "lane-research-lower-redteam",
+        "write_scope": [
+          "research/lanes/redteam_gap"
+        ],
+        "expected": "紅隊 blocker、negative cases、反證、HOLD/CR 與可機檢 gate",
+        "input_digest": "f789926f36c0e891b7a38fc3a1ce25b9c602d63aac71a2645ccd046dc9849f64",
+        "acceptance_ref": "acceptance://T06",
+        "rollback_ref": "保留 lane raw 報告"
+      },
+      {
+        "task_id": "T11",
+        "depends_on": [
+          "T01"
+        ],
+        "lane_id": "lane-research-lower-redteam",
+        "write_scope": [
+          "research/lanes/lower_lineage"
+        ],
+        "expected": "O4 gap closure：依用戶追加提醒，唯讀盤點 E12-CRE_Workspace/HY-LTK_Workspace 5,796 檔，產出 HY_WORKSPACE_ADDENDUM.md、25 筆 claims、隔離／五 facet 吸收表與 WP 退出條件。",
+        "input_digest": "0eddef33d910b3ccb272e95f2475f27bfef3518b79346484250c318461833cb5",
+        "acceptance_ref": "acceptance://T11-hy-workspace",
+        "rollback_ref": "保留 HY 工作區原狀與原 lane 報告；撤銷 HY 候選映射"
+      },
+      {
+        "task_id": "T07",
+        "depends_on": [
+          "T02",
+          "T03",
+          "T04",
+          "T05",
+          "T06",
+          "T11"
+        ],
+        "lane_id": "main-canonical",
+        "write_scope": [
+          "research/jit-state.json",
+          "research/research-report.md",
+          "research/report-audit.json",
+          "research/synthesis"
+        ],
+        "expected": "CKRS O0–O8 動態 DAG、gap closure、canonical research report、strict audit",
+        "input_digest": "f4b72191d7ff5b3b721a30b01e2dc699b127c58c5068b6d385726c35c538a2f3",
+        "acceptance_ref": "acceptance://T07",
+        "rollback_ref": "由來源與 lanes 重建"
+      },
+      {
+        "task_id": "T08",
+        "depends_on": [
+          "T07"
+        ],
+        "lane_id": "main-canonical",
+        "write_scope": [
+          "deliverables",
+          "bundle"
+        ],
+        "expected": "完整可用《E12-CRE × E12-KAF_工程整合藍圖》、schema/examples、bundle 六成員與 DAG/requirements 匯出",
+        "input_digest": "cdbbda87de898014c83c2382e7907c4b34e5c1c56ec405a3b2a0afa88dbae3ca",
+        "acceptance_ref": "acceptance://T08",
+        "rollback_ref": "保留 canonical report 重建"
+      },
+      {
+        "task_id": "T09",
+        "depends_on": [
+          "T08"
+        ],
+        "lane_id": "main-canonical",
+        "write_scope": [
+          "harness",
+          "assurance",
+          "evidence",
+          "research/query-summary.json",
+          "research/delivery-manifest.json"
+        ],
+        "expected": "deterministic verifier、negative tests、CKRS manifest、secret scan、fresh review 與 toolchain receipts",
+        "input_digest": "06aa7a95279c54dc46032233c302cd130c2f18208a960bc1941c807724616756",
+        "acceptance_ref": "acceptance://T09",
+        "rollback_ref": "退回受影響交付並重跑"
+      },
+      {
+        "task_id": "T10",
+        "depends_on": [
+          "T09"
+        ],
+        "lane_id": "main-canonical",
+        "write_scope": [
+          "readme.md",
+          "plan.md",
+          "closeout.md",
+          "handoff.md",
+          "manifest.json",
+          "control"
+        ],
+        "expected": "closeout、goal 完成收據、Git commit/tag、public GitHub push 與 remote readback",
+        "input_digest": "d3508a23f4d05f58a8a418eeca1221ab761b1f7b7e91aacc9e81a0e8a80e2a06",
+        "acceptance_ref": "acceptance://T10",
+        "rollback_ref": "保留本地 git 歷史；不 force push"
+      }
+    ],
+    "change_reason": "O4 真實 gap：追加提醒要求吸收 E12-CRE_Workspace/HY-LTK_Workspace，且有 5,796 檔隔離與五 facet 映射需求；新增 T11 並令 T07 納入 HY addendum。",
+    "actor": "main",
+    "created_at": "2026-12-25T04:44:03Z",
+    "digest": "186401795a02c06aa6aefab640007885f5096d8541c4ffcc9b632119768fe598"
+  },
+  "invalidated_tasks": [
+    "T07",
+    "T08",
+    "T09",
+    "T10",
+    "T11"
+  ],
+  "invalidation_codes": {
+    "T07": "REVISION_INVALIDATED",
+    "T08": "REVISION_INVALIDATED",
+    "T09": "REVISION_INVALIDATED",
+    "T10": "REVISION_INVALIDATED",
+    "T11": "REVISION_INVALIDATED"
+  },
+  "revoked_tickets": 0,
+  "revoked_grants": 0,
+  "released_leases": 0,
+  "invalidated_results": 0,
+  "reissue_required_tickets": 0,
+  "reissue_required_grants": 0,
+  "unaffected_tasks": [
+    "T01",
+    "T02",
+    "T03",
+    "T04",
+    "T05",
+    "T06"
+  ],
+  "carried_forward_results": 0,
+  "stale_reviewer_receipts": 0,
+  "stale_acceptance_bindings": 0,
+  "affected_stage_closure": {
+    "earliest_stage": "PLAN_REVISION",
+    "policy": "EARLIEST_AFFECTED_STAGE_CLOSURE",
+    "affected_tasks": [
+      "T07",
+      "T08",
+      "T09",
+      "T10",
+      "T11"
+    ],
+    "unaffected_tasks": [
+      "T01",
+      "T02",
+      "T03",
+      "T04",
+      "T05",
+      "T06"
+    ],
+    "preserve_applied_effects": true
+  },
+  "unknown_effects": 0,
+  "applied_effects_preserved": 0
+}

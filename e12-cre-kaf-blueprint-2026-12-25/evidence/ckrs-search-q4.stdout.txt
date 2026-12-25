@@ -1,0 +1,33 @@
+{
+  "ok": true,
+  "kind": "SearchReceipt",
+  "scope_id": "E12-CRE-KAF-BLUEPRINT-20261225",
+  "query": "A0 A4 評測 NOT_RUN FAIL-CLOSED HOLD 成熟度",
+  "operation_status": "SUCCESS",
+  "retrieval_mode": "exact_lexical_ripgrep",
+  "findings_total": 0,
+  "findings_returned": 0,
+  "findings_truncated": false,
+  "findings_ref": null,
+  "drilldown": {
+    "required": false,
+    "materialized": false,
+    "mode": "rerun_search_with_--drilldown",
+    "artifact_ref": null
+  },
+  "artifacts": [
+    {
+      "path": "query-ledger.json",
+      "sha256": "385bc730da55430dda82303831a4528189d6832d46043241786f7e2aa25f4797",
+      "bytes": 5955
+    },
+    {
+      "path": "roots-snapshot.json",
+      "sha256": "aeaf767e6937275ec3058b20d3281c54d91e27166cd0141626e8bb46f019e2a6",
+      "bytes": 2224
+    }
+  ],
+  "scope_limitations": [
+    "C02 source discovery/exact lexical query only; evidence verification and synthesis are C07"
+  ]
+}

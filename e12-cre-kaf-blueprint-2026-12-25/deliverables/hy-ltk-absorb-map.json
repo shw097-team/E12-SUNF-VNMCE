@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "kind": "HY_LTK_WORKSPACE_ABSORPTION_MAP",
+  "source_workspace": "E12-CRE_Workspace/HY-LTK_Workspace",
+  "version": "v1.1.2-r3 / v114",
+  "status": "LOCAL_CANDIDATE_ENGINEERING_CLOSURE_VERIFIED",
+  "workspace_inventory": {
+    "files": 5796,
+    "bytes": 770325182,
+    "extensions": {
+      ".py": 2456,
+      ".pyc": 2343,
+      ".json": 259,
+      ".md": 248,
+      ".txt": 68,
+      ".zip": 26,
+      ".exe": 21,
+      ".dll": 10,
+      ".pem": "present-not-opened"
+    }
+  },
+  "main_manifest": "private/delivery/delivery_manifest_main.json",
+  "main_manifest_artifacts": 92,
+  "handoff": "private/delivery/current_handoff_main.json",
+  "snapshot_digest": "97aae3a3eee0475cb63a03772655dfd9d03af8612807b09f5f9053b9dfc681e4",
+  "public_commit": "91a1148f093ce5afe959b9af3c01a02cff489910",
+  "absorb_status": "ADAPT_AS_READ_ONLY_REFERENCE_PROFILE_CANDIDATE",
+  "forbidden": [
+    "formal qualification",
+    "production runtime",
+    "training/model run",
+    "second registry",
+    "second gate",
+    "private corpus publication"
+  ],
+  "facets": [
+    {
+      "facet": "Knowledge",
+      "absorb": "ADR/HY-MAP/REL/PAT/HIST/QUESTION candidate semantics and public docs",
+      "source_entry": "private/work/w06/candidate-v2.json",
+      "kaf_record": "KAF-K-HY-*",
+      "state": "CANDIDATE",
+      "gate": "source refs + public/private classifier; no original text"
+    },
+    {
+      "facet": "Algorithm",
+      "absorb": "candidate query/impact/pack workflows and semantic mapping procedures",
+      "source_entry": "private/research/continuation/coverage_ledger_v114.json (metadata only)",
+      "kaf_record": "KAF-A-HY-*",
+      "state": "CANDIDATE",
+      "gate": "read-only procedure; private ledger not copied"
+    },
+    {
+      "facet": "Function",
+      "absorb": "typed read-only functions query/show/impact/pack as adapter contract, not execution in this research",
+      "source_entry": "private/work/product/hy_ltk_cli_current.py",
+      "kaf_record": "KAF-F-HY-*",
+      "state": "SUPPORT_ONLY",
+      "gate": "adapter pin + sandbox + no training/model/authority"
+    },
+    {
+      "facet": "Code",
+      "absorb": "public synthetic validator/tests/docs subset after license and secret scan",
+      "source_entry": "public/HY-LTK @ 91a1148f093c",
+      "kaf_record": "KAF-C-HY-*",
+      "state": "QUARANTINED_CANDIDATE",
+      "gate": "no private code, no .exe/.dll/.pyc/.zip import"
+    },
+    {
+      "facet": "Data",
+      "absorb": "92-artifact main manifest, snapshot digest, synthetic fixtures, sanitized receipts",
+      "source_entry": "private/delivery/delivery_manifest_main.json",
+      "kaf_record": "KAF-D-HY-*",
+      "state": "SUPPORT_ONLY",
+      "gate": "private paths minimized; holdout/CBETA never published"
+    }
+  ],
+  "work_packages": [
+    "KAF-W09",
+    "KAF-W10",
+    "KAF-W11",
+    "KAF-W18",
+    "KAF-W19"
+  ],
+  "open_crs": [
+    "CR-KAF-07",
+    "CR-KAF-08",
+    "CR-KAF-09"
+  ]
+}

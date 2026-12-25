@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "kind": "AES_HOST_CAPABILITY_RECEIPT",
+  "created_at": "2026-12-25T04:28:03Z",
+  "ok": true,
+  "status": "AVAILABLE",
+  "evidence_class": "LOCAL_PROCESS_PROBE",
+  "observed_available": true,
+  "observed_commands": {
+    "git": "C:\\Program Files\\Git\\cmd\\git.EXE",
+    "codex": "C:\\Users\\user\\AppData\\Roaming\\npm\\codex.CMD",
+    "git_worktree": "C:\\Program Files\\Git\\cmd\\git.EXE"
+  },
+  "command_paths": {
+    "git": "C:\\Program Files\\Git\\cmd\\git.EXE",
+    "codex": "C:\\Users\\user\\AppData\\Roaming\\npm\\codex.CMD",
+    "git_worktree": "C:\\Program Files\\Git\\cmd\\git.EXE"
+  },
+  "observed": {
+    "evidence_class": "LOCAL_PROCESS_PROBE",
+    "observed_available": true,
+    "checks": {
+      "git": {
+        "available": true,
+        "command": "C:\\Program Files\\Git\\cmd\\git.EXE",
+        "version": "git version 2.53.0.windows.1",
+        "returncode": 0,
+        "error": null
+      },
+      "codex": {
+        "available": true,
+        "command": "C:\\Users\\user\\AppData\\Roaming\\npm\\codex.CMD",
+        "version": "codex-cli 0.180.0",
+        "returncode": 0,
+        "error": null
+      },
+      "git_worktree": {
+        "available": true,
+        "command": "C:\\Program Files\\Git\\cmd\\git.EXE",
+        "version": "worktree C:/Projects/Agent_Workspace/E12 & SUNF-VNMCE_Workspace/AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25",
+        "returncode": 0,
+        "error": null,
+        "worktree_count": 1
+      }
+    },
+    "git": {
+      "available": true,
+      "command": "C:\\Program Files\\Git\\cmd\\git.EXE",
+      "version": "git version 2.53.0.windows.1",
+      "returncode": 0,
+      "error": null
+    },
+    "codex": {
+      "available": true,
+      "command": "C:\\Users\\user\\AppData\\Roaming\\npm\\codex.CMD",
+      "version": "codex-cli 0.180.0",
+      "returncode": 0,
+      "error": null
+    },
+    "git_worktree": {
+      "available": true,
+      "command": "C:\\Program Files\\Git\\cmd\\git.EXE",
+      "version": "worktree C:/Projects/Agent_Workspace/E12 & SUNF-VNMCE_Workspace/AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25",
+      "returncode": 0,
+      "error": null,
+      "worktree_count": 1
+    },
+    "missing": [],
+    "command_paths": {
+      "git": "C:\\Program Files\\Git\\cmd\\git.EXE",
+      "codex": "C:\\Users\\user\\AppData\\Roaming\\npm\\codex.CMD",
+      "git_worktree": "C:\\Program Files\\Git\\cmd\\git.EXE"
+    },
+    "host_authenticity_verified": false,
+    "limitations": [
+      "LOCAL_PROCESS_PROBE observes local command availability/version only.",
+      "Not a cryptographic host signature or formal host attestation."
+    ]
+  },
+  "observed_missing": [],
+  "caller_tools_complete": true,
+  "tools": [
+    "exec_command",
+    "write_stdin",
+    "apply_patch",
+    "view_image",
+    "list_agent_models",
+    "multi_agent_v1__spawn_agent",
+    "multi_agent_v1__send_input",
+    "multi_agent_v1__wait_agent",
+    "multi_agent_v1__close_agent",
+    "multi_agent_v1__resume_agent",
+    "web_search",
+    "goals__create_goal",
+    "goals__get_goal",
+    "goals__update_goal",
+    "mcp__codex_app__load_workspace_dependencies",
+    "mcp__codex_app__share_thread"
+  ],
+  "goal_available": true,
+  "plan_available": false,
+  "plan_mode": "portable_execplan_fallback",
+  "spawn_available": true,
+  "send_available": true,
+  "wait_available": true,
+  "close_available": true,
+  "required_tool_groups": [
+    "goal",
+    "spawn",
+    "send",
+    "wait",
+    "close"
+  ],
+  "missing": [],
+  "missing_tool_groups": [],
+  "portable_plan_fallback": "PORTABLE_EXECPLAN_FALLBACK_REQUIRED",
+  "strict_native_plan_claim": "BLOCKED_LIMITED_PORTABLE_FALLBACK",
+  "host_authenticity_verified": false,
+  "limitations": [
+    "LOCAL_PROCESS_PROBE observes local command availability/version only.",
+    "Not a cryptographic host signature or formal host attestation."
+  ]
+}

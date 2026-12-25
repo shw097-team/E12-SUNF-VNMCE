@@ -1,0 +1,33 @@
+{
+  "ok": true,
+  "kind": "SearchReceipt",
+  "scope_id": "E12-CRE-KAF-BLUEPRINT-20261225",
+  "query": "SUNF-VNMCE 作用准入 EffectReceipt Readback LKG 24 不變量",
+  "operation_status": "SUCCESS",
+  "retrieval_mode": "exact_lexical_ripgrep",
+  "findings_total": 0,
+  "findings_returned": 0,
+  "findings_truncated": false,
+  "findings_ref": null,
+  "drilldown": {
+    "required": false,
+    "materialized": false,
+    "mode": "rerun_search_with_--drilldown",
+    "artifact_ref": null
+  },
+  "artifacts": [
+    {
+      "path": "query-ledger.json",
+      "sha256": "ecc759fda001f9491308e37a14ebe50c635a4346c397a42401c714ff04419490",
+      "bytes": 6067
+    },
+    {
+      "path": "roots-snapshot.json",
+      "sha256": "4f68c333e3b8ab646b45ec4311ced519574701e397e77e3a1b03e73c8b542b1a",
+      "bytes": 2288
+    }
+  ],
+  "scope_limitations": [
+    "C02 source discovery/exact lexical query only; evidence verification and synthesis are C07"
+  ]
+}
