@@ -14,8 +14,8 @@
 | T06 | DONE | main-canonical | 修補後 SUNF v4／E12 v2 藍圖、18-def contract v2、16/24/12 traceability |
 | T07 | DONE | main-canonical | harness、23 tests、47/47 runner、19/19 verifier、bundle、secret scan |
 | T08 | DONE | main-canonical | canonical research report、103-claim evidence ledger、strict audit、56-file manifest、JIT COMPLETE |
-| T09 | DONE | main-canonical | README/PLAN/TASKS/closeout/handoff/MANIFEST、goal completion |
+| T09 | DONE | main-canonical | README/PLAN/TASKS/closeout/handoff/MANIFEST、goal 狀態收據（現為 PUSH_BLOCKED） |
 | T10 | DONE | lane-redteam-verification | fresh review v1 REJECT→v2 REJECT→v3 ACCEPT（0 blocking；歷史保留） |
-| T11 | DONE | main-canonical | Git commit、非 force push、remote readback、root additive 索引、final closeout |
+| T11 | BLOCKED | main-canonical | 本地 Git commit 與 root additive 索引 DONE；非 force push、remote readback 尚待確切 repo／`main` 分支明確授權（`assurance/github/PUSH_BLOCKED.json`）；Goal ACTIVE |
 
 > 狀態只依真跑證據更新。所有本地收據為 `TEST_ENV_ONLY`；正式產品／Owner ACK／formal qualification／production release 維持 `HOLD／FAIL-CLOSED`。

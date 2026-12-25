@@ -4,7 +4,10 @@
   "goal_id": "G-E12-SUNF-GLOBAL-AUDIT-REMEDIATION-20261225",
   "mission_id": "e12-sunf-global-audit-20261225",
   "plan_id": "P-E12-SUNF-GLOBAL-AUDIT",
-  "status": "COMPLETE_FOR_SCOPE",
+  "status": "PUSH_BLOCKED",
+  "goal_status": "ACTIVE",
+  "local_scope_status": "COMPLETE_FOR_SCOPE",
+  "publication_status": "PUSH_BLOCKED",
   "claim_scope": "TEST_ENV_ONLY",
   "host_authenticity_verified": false,
   "formal_qualification": false,
@@ -19,10 +22,11 @@
     "research/lanes/fresh_review/fresh_review_v3.json",
     "deliverables/GAP_REMEDIATION_LEDGER.json",
     "deliverables/remediation/OPEN_HOLD_REGISTER.json",
-    "assurance/github/remote-readback.json",
-    "assurance/github/final-readback.json"
+    "assurance/github/PUSH_BLOCKED.json"
   ],
-  "completed_scope": "Research/document/schema/local-harness audit and remediation; fresh review v3 ACCEPT; CKRS JIT COMPLETE; Git publication",
+  "completed_scope": "Research/document/schema/local-harness audit and remediation; fresh review v3 ACCEPT; CKRS JIT COMPLETE; local Git commit and root additive index",
+  "pending_scope": "Non-force fast-forward push of the local branch to https://github.com/shw097-team/E12-SUNF-VNMCE.git main and live remote readback",
+  "blocking_reason": "Explicit user authorization for the exact destination repository URL and main branch has not been provided; approval policy rejected the push request before execution. No push and no remote readback were performed.",
   "residual_holds": "12 OPEN_HOLD; Owner ACK/K0/Oracle/rights, RUNTIME_EFFECT authority ratification, SUNF production Runtime/readback/RuntimeLKG, product Registry implementation, external tool installation/TRC, runtime signatures/principal, A0-A4/B0-B4 and AAT-07/08 remain HOLD/NOT_RUN.",
-  "completed_at": "2026-12-25"
+  "recorded_at": "2026-12-25"
 }

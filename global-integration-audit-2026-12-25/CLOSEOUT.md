@@ -1,10 +1,10 @@
 # CLOSEOUT｜E12 × SUNF 全域工程整合審查、RCA 與修補
 
-**狀態**：`COMPLETE_FOR_SCOPE`（研究／文件／schema／local harness）  
+**狀態**：`LOCAL_COMPLETE_PUSH_BLOCKED`（研究／文件／schema／local harness 完成；GitHub push／遠端 readback 尚未完成，Goal `ACTIVE`）  
 **Goal**：`G-E12-SUNF-GLOBAL-AUDIT-REMEDIATION-20261225`  
 **Mission**：`e12-sunf-global-audit-20261225`  
 **Plan**：`P-E12-SUNF-GLOBAL-AUDIT` R1（AES M2 local `TEST_ENV_ONLY`）  
-**Repo 位置**：`shw097-team/E12-SUNF-VNMCE` @ `main` → `global-integration-audit-2026-12-25/`  
+**預定 Repo 位置**：`shw097-team/E12-SUNF-VNMCE` @ `main` → `global-integration-audit-2026-12-25/`（尚未推送）  
 **Claim ceiling**：`TEST_ENV_ONLY / CANDIDATE / HOLD / FAIL-CLOSED`；`host_authenticity_verified=false`；`formal_qualification=false`；`production_release=false`。
 
 ## 1. 結案摘要
@@ -24,7 +24,7 @@
 | CKRS | brief → O0–O8＋動態 O1b/O3b；JIT `COMPLETE`、`triggered=true`、`gap_rounds=1`、`required_missing=[]`；report-audit `ok=true`、missing dimensions `[]`、coverage `0.4154`；delivery manifest 56 files verify ok；evidence ledger 103 claims（101 verified、2 no-locator、0 failed） |
 | Harness | `test_global_audit_gate.py`：23 tests PASS；`redteam_negative_runner.py`：47/47 caught；`global_audit_verify.py`：**19/19 checks PASS**；six-member bundle digest recomputed；secret scan 0 findings（pattern scan only） |
 | Fresh review | v1 `REJECT` → 修補 → v2 `REJECT`（B2-R1/R2）→ 修補 → **v3 `ACCEPT`、0 blocking**；`FRESH_REVIEW.md`／`fresh_review.json`、`FRESH_REVIEW_v2.*`、`FRESH_REVIEW_v3.*` 全部保留歷史 |
-| GitHub | 非 force fast-forward push；remote readback 收據 `assurance/github/remote-readback.json`、`assurance/github/final-readback.json`；live main ref/commit/tree 以 `git ls-remote origin refs/heads/main` 及本機 workspace 根 final readback 為準 |
+| GitHub | `PUSH_BLOCKED`：本地 commit 已建立；非 force fast-forward push 與 remote readback 尚待使用者對確切 repo URL／`main` 分支之明確授權；目前無 `assurance/github/remote-readback.json`／`final-readback.json`，阻擋證據見 `assurance/github/PUSH_BLOCKED.json` |
 
 ## 3. 核心裁決與邊界
 

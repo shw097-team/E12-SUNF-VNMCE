@@ -2,11 +2,11 @@
 
 ## 1. 目前可依賴的狀態
 
-- **狀態**：`COMPLETE_FOR_SCOPE`；研究／文件／schema／local harness 已結案；正式產品、Owner ACK、runtime、release 永久 `HOLD／FAIL-CLOSED`（除非 Owner 另開 Scope／ADR）。
+- **狀態**：本地研究／文件／schema／local harness `COMPLETE_FOR_SCOPE`；**GitHub 出版 `PUSH_BLOCKED`、Goal `ACTIVE`**（尚待對確切 repo URL 與 `main` 分支之明確授權）；正式產品、Owner ACK、runtime、release 永久 `HOLD／FAIL-CLOSED`（除非 Owner 另開 Scope／ADR）。
 - **最終 fresh review**：`research/lanes/fresh_review/FRESH_REVIEW_v3.md`＋`fresh_review_v3.json` = `ACCEPT`、0 blocking；v1/v2 `REJECT` 歷史保留，不得刪改。
 - **CKRS JIT**：`COMPLETE`、`triggered=true`、`gap_rounds=1`、`required_missing=[]`；O0–O8＋O1b/O3b DONE。
 - **最終驗證**：`assurance/global-audit-verify.json` 19/19 checks ok；`harness/test_global_audit_gate.py` 23 tests；`harness/redteam_negative_runner.py` 47/47 caught；`assurance/secret-scan.json` 0 findings。
-- **出版**：repo `shw097-team/E12-SUNF-VNMCE` @ `main` → `global-integration-audit-2026-12-25/`；remote/final readback 收據在 `assurance/github/`，最終 live ref 由 workspace 根 final readback 檔與 `git ls-remote` 驗證。
+- **出版（待完成）**：預定 repo `shw097-team/E12-SUNF-VNMCE` @ `main` → `global-integration-audit-2026-12-25/`；目前尚未 push、無 remote/final readback 收據；本地 commit 已建立，阻擋證據見 `assurance/github/PUSH_BLOCKED.json`。待使用者明確核准後，再以非 force fast-forward push 至確切 repo／`main`，並寫入 `assurance/github/remote-readback.json` 與 `final-readback.json`。
 
 ## 2. 接手第一步
 
