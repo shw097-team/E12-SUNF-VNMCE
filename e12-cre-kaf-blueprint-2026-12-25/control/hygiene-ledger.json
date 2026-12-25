@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "kind": "HYGIENE_LEDGER",
+  "generated_at": "2026-12-25T04:57:58.564263+00:00",
+  "result": "CLEAN",
+  "actions": [
+    {
+      "action": "remove_temp_askpass_helper",
+      "paths": [
+        "e12-cre-kaf-blueprint-2026-12-25/tmp/askpass/askpass.cmd",
+        "e12-cre-kaf-blueprint-2026-12-25/tmp/askpass/askpass.ps1"
+      ],
+      "reason": "temporary Git authentication helper; contained credential path reference only, no secret bytes; removed before metadata commit"
+    }
+  ],
+  "cache_scan": {
+    "pycache": 0,
+    "pytest_cache": 0,
+    "pyc": 0
+  },
+  "tmp_files_remaining": 0,
+  "limitations": [
+    "Secret scan is pattern-based, not proof of absolute absence."
+  ]
+}

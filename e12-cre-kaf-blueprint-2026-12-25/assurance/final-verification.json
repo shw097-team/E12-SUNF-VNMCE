@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "kind": "FINAL_VERIFICATION",
+  "ok": true,
+  "status": "LOCAL_VERIFICATION_PASS_CONTENT_PUSH_READBACK_VERIFIED",
+  "claim_ceiling": "TEST_ENV_ONLY_NOT_HOST_ATTESTATION",
+  "host_authenticity_verified": false,
+  "formal_qualification": false,
+  "production_release": false,
+  "verified_at": "2026-12-25T04:57:58.564263+00:00",
+  "scope": "E12-CRE x E12-KAF integration blueprint candidate, five research lanes, HY-LTK_Workspace absorption plan, CKRS JIT/audit/manifest, AES activation R2, schema/tests/bundle, bundle/manifest, secret scan, fresh review and remote content readback.",
+  "toolchain": {
+    "aes": "1.0.0 / AMBP 2026.12.23-r14",
+    "ckrs": "0.7.0",
+    "aes_doctor_ok": true,
+    "ckrs_live_binding": "VERIFIED_READBACK"
+  },
+  "source": {
+    "physical_files": 65,
+    "bytes": 36542820,
+    "unique_sha256": 64,
+    "evidence_quotes": 195,
+    "verified_quotes": 195,
+    "distinct_sources": 36
+  },
+  "ckrs": {
+    "jit_status": "COMPLETE",
+    "gap_rounds": 1,
+    "triggered": true,
+    "required_missing": [],
+    "audit_ok": true,
+    "audit_missing_dimensions": [],
+    "audit_coverage": 1.0,
+    "audit_distinct_locators": 13,
+    "delivery_manifest_entries": 44
+  },
+  "aes": {
+    "profile": "aes-joint",
+    "plan_revision": 2,
+    "activation_id": "act2-7c6fac61f2911e11",
+    "host_authenticity_verified": false,
+    "claim_ceiling": "TEST_ENV_ONLY_NOT_ATTESTATION"
+  },
+  "harness": {
+    "unit_tests": "86/86 OK",
+    "verify_checks": "15/15",
+    "verify_ok": true,
+    "schema_definitions": 13,
+    "schema_examples": 13,
+    "work_packages": 20,
+    "requirements": 34,
+    "unresolved_crs": 12
+  },
+  "review": {
+    "verdict": "ACCEPT_WITH_NOTES",
+    "blocking": 0,
+    "file": "assurance/fresh-review.md"
+  },
+  "secret_scan": {
+    "ok": true,
+    "files_scanned": 133,
+    "findings": 0
+  },
+  "publication": {
+    "repo": "shw097-team/E12-SUNF-VNMCE",
+    "branch": "main",
+    "subdirectory": "e12-cre-kaf-blueprint-2026-12-25",
+    "content_commit": "7dc3f1466acc402ddf3d7e674d6a06c68bffc8a7",
+    "remote_head": "7dc3f1466acc402ddf3d7e674d6a06c68bffc8a7",
+    "files_verified": 135,
+    "readback_ref": "assurance/github/remote-readback.json",
+    "method": "fast-forward push; no force; existing v3 and master-research subdirs preserved"
+  },
+  "nonblocking_limitations": [
+    "Local receipts are TEST_ENV_ONLY; no Owner ACK, J5, host attestation or production release.",
+    "A0-A4 evaluation arms are NOT_RUN; no performance or cost improvement is claimed.",
+    "HY-LTK_Workspace remains read-only candidate; L3-L5/CKRS-RUNTIME/SWOF scope remain open.",
+    "Report-audit records 10 ambiguous basename locators as non-blocking; explicit file locator validation is valid."
+  ]
+}
