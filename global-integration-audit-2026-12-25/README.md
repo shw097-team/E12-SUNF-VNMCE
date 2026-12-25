@@ -1,9 +1,9 @@
 # 全域工程整合審查與修補｜E12-CRE × E12-KAF × SUNF-VNMCE V2.0-HMGF
 
-**狀態**：本地研究／文件／schema／local harness `COMPLETE_FOR_SCOPE`；**GitHub 出版 `PUSH_BLOCKED`（尚待對確切 repo 與 `main` 分支之明確授權）**；Goal `ACTIVE`。架構 `CANDIDATE_RECOMMENDED`；正式產品／Owner ACK／formal qualification／J5／host attestation／production release 全部 `HOLD／FAIL-CLOSED`。  
+**狀態**：`COMPLETE_FOR_SCOPE`（研究／文件／schema／local harness／GitHub 出版與遠端 readback）；架構 `CANDIDATE_RECOMMENDED`；正式產品／Owner ACK／formal qualification／J5／host attestation／production release 全部 `HOLD／FAIL-CLOSED`。  
 **Goal**：`G-E12-SUNF-GLOBAL-AUDIT-REMEDIATION-20261225`  
 **Mission**：`e12-sunf-global-audit-20261225`｜**Plan**：`P-E12-SUNF-GLOBAL-AUDIT`（AES portable PlanRevision R1，M2 local `TEST_ENV_ONLY`）  
-**GitHub 出版（待完成）**：預定 `shw097-team/E12-SUNF-VNMCE` @ `main` → `global-integration-audit-2026-12-25/`；目前狀態 `PUSH_BLOCKED`，本地 commit 已建立但尚未推送、尚無遠端 readback 收據；阻擋證據見 `assurance/github/PUSH_BLOCKED.json`。
+**GitHub 出版**：已推送至 `shw097-team/E12-SUNF-VNMCE` @ `main` → `global-integration-audit-2026-12-25/`；遠端 readback 收據見 `assurance/github/remote-readback.json` 與 `assurance/github/final-readback.json`。
 
 > 本交付是 2026-12-25 全域審查與 additive 修補 session，不改寫原 SUNF v3、E12 v1、歷史 tags/ZIP 或前 RUN bytes。所有本地收據限 `TEST_ENV_ONLY`；`host_authenticity_verified=false`、`formal_qualification=false`、`production_release=false`。
 

@@ -110,8 +110,8 @@ def main() -> int:
             f"[`CLOSEOUT.md`]({SESSION_NAME}/CLOSEOUT.md)、[`HANDOFF.md`]({SESSION_NAME}/HANDOFF.md)。"
             "本次以 CANONICAL PLAN v2.0-upgraded 為主契約骨架、SUNF v3＋E12-CRE×E12-KAF 為審查對象，"
             "完成 98 raw gap 審查、RCA、additive SUNF v4／E12 v2 修補藍圖、contract v2（18 definitions／18 examples）、"
-            "167-row tool matrix、JIT/HARNESS/LOOP、fresh review；本地 commit 與 root additive 索引已完成，"
-            "GitHub push／remote readback 尚待確切 repo 與 main 分支之明確授權；全部本地收據維持 `TEST_ENV_ONLY`，"
+            "167-row tool matrix、JIT/HARNESS/LOOP、fresh review；已推送至公開 repo 並完成 remote readback；"
+            "全部本地收據維持 `TEST_ENV_ONLY`，"
             "正式產品／Owner ACK／production release 仍 `HOLD／FAIL-CLOSED`。Root `MANIFEST.json` 已 additively 收錄本 SESSION，"
             "既有 v3、master-research、e12-cre-kaf-blueprint 內容保留。\n\n"
         )

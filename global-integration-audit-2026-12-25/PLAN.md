@@ -13,7 +13,7 @@
 - Lane `lane-e12-lower`：唯讀研究 E12/lower/tool，寫 `research/lanes/e12_intent/`、`lower_lineage/`、`toolchain/`（23＋12＋8 gaps、167-row tool matrix）。
 - Lane `lane-redteam-verification`：唯讀紅隊與來源反向，寫 `research/lanes/redteam_gap/`（29 gaps、47 mutations）；fresh reviews v1/v2/v3 亦寫 `research/lanes/fresh_review/`。
 
-## 任務清單（11 tasks：T01–T10 DONE；T11 BLOCKED 待 GitHub push 明確授權）
+## 任務清單（11 tasks，全部 DONE for scope）
 
 | Task | Lane | 狀態 | 輸出 |
 |---|---|---|---|
@@ -25,9 +25,9 @@
 | T06 | main-canonical | DONE | `SUNF v4`／`E12 v2` additive blueprints、A0–A22／R-E12-01–25 annexes、contract v2（18 definitions／18 examples）、167-row tool matrix、16/24/12 traceability、ADR/flywheel/external ledgers |
 | T07 | main-canonical | DONE | `harness/global_audit_gate.py`、23-test suite、`redteam_negative_runner.py`（47/47）、`global_audit_verify.py`（19/19）、bundle、secret scan |
 | T08 | main-canonical | DONE | `research/research-report.md`、103 claims evidence ledger、report-audit `ok=true`、JIT O0–O8 COMPLETE（gap×1、triggered=true）、56-file delivery manifest verify ok |
-| T09 | main-canonical | DONE | `README.md`、`PLAN.md`、`TASKS.md`、`CLOSEOUT.md`、`HANDOFF.md`、`MANIFEST.json`、goal 狀態收據（現為 `PUSH_BLOCKED`） |
+| T09 | main-canonical | DONE | `README.md`、`PLAN.md`、`TASKS.md`、`CLOSEOUT.md`、`HANDOFF.md`、`MANIFEST.json`、goal completion |
 | T10 | lane-redteam-verification | DONE | fresh reviews v1 `REJECT`→修補→v2 `REJECT`→修補→v3 **`ACCEPT`、0 blocking**（歷史原樣保留） |
-| T11 | main-canonical | BLOCKED | 本地 Git commit、root additive README/MANIFEST 與 closeout 狀態修正 DONE；非 force push、remote readback 尚待確切 repo／`main` 分支明確授權（`assurance/github/PUSH_BLOCKED.json`）；Goal ACTIVE |
+| T11 | main-canonical | DONE | Git commit、非 force fast-forward push（`4c175f6..4704197`）、remote readback、root additive README/MANIFEST、final closeout |
 
 ## CKRS 動態研究 DAG
 
