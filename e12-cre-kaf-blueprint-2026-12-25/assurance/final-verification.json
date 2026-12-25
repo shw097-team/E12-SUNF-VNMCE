@@ -2,7 +2,7 @@
   "schema_version": 1,
   "kind": "FINAL_VERIFICATION",
   "ok": true,
-  "status": "LOCAL_VERIFICATION_PASS_CONTENT_PUSH_READBACK_VERIFIED",
+  "status": "LOCAL_VERIFICATION_PASS_PROMOTED_MAIN_MANIFEST_HYGIENE_CLEAN",
   "claim_ceiling": "TEST_ENV_ONLY_NOT_HOST_ATTESTATION",
   "host_authenticity_verified": false,
   "formal_qualification": false,
@@ -76,5 +76,18 @@
     "A0-A4 evaluation arms are NOT_RUN; no performance or cost improvement is claimed.",
     "HY-LTK_Workspace remains read-only candidate; L3-L5/CKRS-RUNTIME/SWOF scope remain open.",
     "Report-audit records 10 ambiguous basename locators as non-blocking; explicit file locator validation is valid."
-  ]
+  ],
+  "promotion_and_hygiene_audit": {
+    "audited_at": "2026-12-25T05:20:10.692702+00:00",
+    "session_items_promoted": true,
+    "repo_main_manifest_included": true,
+    "root_readme_linked": true,
+    "misplaced_accepted_items": [],
+    "deleted_exact_duplicates": 4,
+    "duplicate_scan_after": "NO_EXACT_DUPLICATE_FILES",
+    "empty_tmp_removed": true,
+    "hygiene_ref": "control/hygiene-ledger.json",
+    "promotion_ref": "control/promotion-audit.json",
+    "promotion_ledger_ref": "control/output-promotion-ledger.json"
+  }
 }

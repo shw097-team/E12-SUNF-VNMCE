@@ -57,3 +57,13 @@ python -B harness\build_bundle.py
 ## 7. 邊界
 
 本地所有 receipt 為 `TEST_ENV_ONLY`；不得將本 SESSION 的結構 PASS、GitHub readback 或 review 當成 host attestation、Owner ACK、formal qualification 或 production release。任何正式升格須新 Scope、Owner 手動授權、 fresh independent review 與完整可重算證據鏈。
+
+---
+
+## 8. 升格、主 MANIFEST 與工程衛生狀態（2026-12-25 追加稽核）
+
+- 本 SESSION 已過審的主交付均位於本地指定資料夾 `e12-cre-kaf-blueprint-2026-12-25/`，其 lifecycle 與路徑見 `control/output-promotion-ledger.json`；`tmp/` 已無檔案並移除，無已過審項目被留在可棄層。
+- Repo 根層 `MANIFEST.json` 已 additively 收錄 `e12-cre-kaf-blueprint-2026-12-25/` 與 `included_sessions`，根層 `README.md` 也已加入本 SESSION 入口；請以 live main 的 root `MANIFEST.json` 與 `MANIFEST` 內 `included_sessions` 驗證。
+- 已刪除 4 個 exact duplicate：`deliverables/contracts/evidence-ledger.json`（canonical：`research/evidence-ledger.json`）、`evidence/secret-scan.stdout.json`（canonical：`assurance/secret-scan.json`）、`evidence/aes-plan-revise-R2.txt`（canonical：`control/plan-revise-R2.json`）、`evidence/aes-plan-import.txt`（canonical：`control/plan-import-R1.json`）；詳細 SHA/bytes 見 `control/hygiene-ledger.json`。
+- 新 SESSION 接手時，先讀 root `README.md` → root `MANIFEST.json` → 本 SESSION `CLOSEOUT.md` → `HANDOFF.md` → `deliverables/E12-CRE × E12-KAF_工程整合藍圖.md` → `deliverables/unresolved-crs.json`。
+- 具體未完成項目與工作順序見本檔 §5–§7；所有正式升格仍須新 Owner Scope、手動授權、fresh review 與可重算證據鏈。

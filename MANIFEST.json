@@ -1,43 +1,56 @@
 {
   "schema_version": 1,
   "kind": "SUNF_HMGF_V3_MAIN_MANIFEST",
-  "generated_at": "2026-12-25T03:56:44.439487+00:00",
+  "generated_at": "2026-12-25T05:20:52.233329+00:00",
   "repo": "shw097-team/E12-SUNF-VNMCE",
   "branch": "main",
   "local_designated_folder": "AES_CKRS_LOOP_SUNF_HMGF_BLUEPRINT_V3_2026-12-24",
   "base_head_before_closeout_commit": "0472d37ad91c36c6457b1e387d46823745e0bc82",
-  "scope": "All files in this run directory except MANIFEST.json itself and the two dynamic GitHub readback receipts listed below.",
-  "self_exclusion_note": "MANIFEST.json is excluded because a file cannot contain its own stable SHA-256. Dynamic receipts are verified by the post-push readback chain.",
+  "scope": "All files in repo main working tree except root MANIFEST.json and the four dynamic GitHub readback receipts listed below. Additively includes v3 baseline, master-research-2026-12-24 and e12-cre-kaf-blueprint-2026-12-25.",
+  "self_exclusion_note": "Root MANIFEST.json is excluded because a file cannot contain its own stable sha256. Dynamic readback receipts are verified live after push.",
   "dynamic_receipts": [
     {
       "path": "assurance/github/remote-readback.json",
-      "reason": "Refreshed by a post-push metadata commit; verify with the live Git object and file hash."
+      "reason": "Root v3 post-push readback receipt; verify live Git object."
     },
     {
       "path": "assurance/github/final-readback.json",
-      "reason": "Created by the post-push closeout readback; verify with the live Git object and file hash."
+      "reason": "Root v3 final closeout readback; verify live Git object."
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/assurance/github/remote-readback.json",
+      "reason": "E12 session content-push readback receipt; dynamic and excluded from main manifest."
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/assurance/github/final-readback.json",
+      "reason": "E12 session final readback receipt; dynamic and excluded from main manifest."
     }
   ],
-  "file_count": 232,
-  "total_bytes": 2936952,
+  "file_count": 373,
+  "total_bytes": 4726457,
   "lifecycle_counts": {
-    "CONTROL_RECORD_OR_LEDGER": 8,
+    "CONTROL_RECORD_OR_LEDGER": 27,
     "CURRENT_ACCEPTANCE_OR_RECEIPT": 5,
+    "CURRENT_ASSURANCE_RECEIPT": 3,
     "CURRENT_ASSURANCE_SUPPORT": 2,
-    "CURRENT_COMMAND_RECEIPT": 22,
-    "CURRENT_TOOLCHAIN_RECEIPT": 5,
+    "CURRENT_COMMAND_RECEIPT": 51,
+    "CURRENT_TOOLCHAIN_RECEIPT": 9,
     "HISTORICAL_ARCHIVE": 4,
+    "INDEPENDENT_REVIEW_RECORD": 1,
+    "INHERITED_OR_SUPERSEDED_INPUT": 1,
     "LEGACY_REFERENCE": 2,
     "PROMOTED_CURRENT_INDEPENDENT_REVIEW": 1,
-    "PROMOTED_CURRENT_RESEARCH_RECORD": 4,
-    "PROMOTED_CURRENT_VERIFICATION_HARNESS": 6,
-    "PROMOTED_SESSION_PRIMARY": 29,
+    "PROMOTED_CURRENT_RESEARCH_RECORD": 8,
+    "PROMOTED_CURRENT_VERIFICATION_HARNESS": 13,
+    "PROMOTED_SESSION_PRIMARY": 57,
     "REPOSITORY_CONFIG": 2,
-    "RESEARCH_SUPPORT": 115,
-    "SESSION_DOCUMENT": 4,
+    "RESEARCH_SUPPORT": 122,
+    "SESSION_DOCUMENT": 8,
+    "SESSION_MANIFEST": 1,
     "SUPPORTING_INPUT_RELOCATED": 2,
+    "SUPPORTING_LANE_EVIDENCE": 17,
     "SUPPORTING_READ_TIME_EVIDENCE": 10,
-    "SUPPORTING_RETRIEVAL_EVIDENCE": 11
+    "SUPPORTING_RETRIEVAL_EVIDENCE": 27
   },
   "secret_scan": {
     "ok": true,
@@ -48,10 +61,11 @@
   "promotion_summary": {
     "ref": "control/output-promotion-ledger.json",
     "hygiene_ref": "control/hygiene-ledger.json",
-    "closeout_ref": "CLOSEOUT.md",
-    "handoff_ref": "HANDOFF.md",
+    "closeout_ref": "e12-cre-kaf-blueprint-2026-12-25/CLOSEOUT.md",
+    "handoff_ref": "e12-cre-kaf-blueprint-2026-12-25/HANDOFF.md",
     "accepted_session_deliverables_promoted": true,
     "accepted_items_stranded_in_tmp_or_candidate_layer": false,
+    "e12_session_path": "e12-cre-kaf-blueprint-2026-12-25/",
     "formal_product_status_unchanged": "CANDIDATE / HOLD / FAIL-CLOSED"
   },
   "open_items_ref": "control/handoff-state.json",
@@ -397,6 +411,852 @@
       "bytes": 123372,
       "sha256": "4e5cd76c896033432512110663b8c033be985b64513dbd7720b835142d75c312",
       "lifecycle": "PROMOTED_SESSION_PRIMARY"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/assurance/e12-verify.json",
+      "bytes": 4503,
+      "sha256": "ae728c9c90335d3f057449f63590bedf5fc391717a48e114c70245d2561cbfa3",
+      "lifecycle": "CURRENT_ASSURANCE_RECEIPT"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/assurance/final-verification.json",
+      "bytes": 3384,
+      "sha256": "b414bc3279d954674fb36b586271ffc1185ef098502096e262aeb68bbdc84f02",
+      "lifecycle": "CURRENT_ASSURANCE_RECEIPT"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/assurance/fresh-review.md",
+      "bytes": 1789,
+      "sha256": "31ac041eb8ca26e73d091e291529b1ad5a8492161fc214a86efac5f71eac8c23",
+      "lifecycle": "INDEPENDENT_REVIEW_RECORD"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/assurance/secret-scan.json",
+      "bytes": 335,
+      "sha256": "08717ae02bff57926bb46e2c81b7af485416699374f7209ec78d4dd0674bcbfe",
+      "lifecycle": "CURRENT_ASSURANCE_RECEIPT"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/assurance/toolchain/aes-doctor.json",
+      "bytes": 1280,
+      "sha256": "527087e38d807abad961d831c78d71544d31fbe9dda9eef785343e163d2ca43e",
+      "lifecycle": "CURRENT_TOOLCHAIN_RECEIPT"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/assurance/toolchain/aes-profile.json",
+      "bytes": 6945,
+      "sha256": "6ae38062e0b0b3a36bbfa5778d89e52937f49e125f6aae446d5dfb0dc9fff456",
+      "lifecycle": "CURRENT_TOOLCHAIN_RECEIPT"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/assurance/toolchain/aes-version.json",
+      "bytes": 152,
+      "sha256": "e0ba83e5e5cc9c1adfe32a7f7ceb21e28b3928b912513dd23a8472f6a102f297",
+      "lifecycle": "CURRENT_TOOLCHAIN_RECEIPT"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/assurance/toolchain/ckrs-version.json",
+      "bytes": 1044,
+      "sha256": "9416abbe3c2fb8dbe1a0957f76b46db67c5f0cb99be5e87cbf404e3f1526ea23",
+      "lifecycle": "CURRENT_TOOLCHAIN_RECEIPT"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/bundle/bundle.json",
+      "bytes": 1396,
+      "sha256": "aec503d38362be5787f36c9d75c374f744354997e64dda4db80b47cc5c756151",
+      "lifecycle": "PROMOTED_SESSION_PRIMARY"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/bundle/dag.tsv",
+      "bytes": 5403,
+      "sha256": "6339ec5e4f3334b51852cb84c8ef65213a2f1b94d037d589bb5ffc113ebbc8b1",
+      "lifecycle": "PROMOTED_SESSION_PRIMARY"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/bundle/packs/PACK01.md",
+      "bytes": 542,
+      "sha256": "50a8eb8256903e022dc26a1cf445cfd614d4f1d3203853155e8cc7a5a141c58a",
+      "lifecycle": "PROMOTED_SESSION_PRIMARY"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/bundle/packs/PACK02.md",
+      "bytes": 688,
+      "sha256": "9245712609b62ba6b0123fef6a8afe5be8ec96ccb1dc6be30a572f6de861d5ca",
+      "lifecycle": "PROMOTED_SESSION_PRIMARY"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/bundle/packs/PACK03.md",
+      "bytes": 756,
+      "sha256": "e34cf226d3019fe827970ecc996eb2a77f53b5792a2e9b9e1458432abbec89a8",
+      "lifecycle": "PROMOTED_SESSION_PRIMARY"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/bundle/packs/PACK04.md",
+      "bytes": 577,
+      "sha256": "211bae78550221c0783a4464d031bf925e77871e439151d6e444a47d897d0bfd",
+      "lifecycle": "PROMOTED_SESSION_PRIMARY"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/CLOSEOUT.md",
+      "bytes": 8810,
+      "sha256": "538ebd205a7f1a283803b3ce96b9a510d8ee269a03ed980fa19840be789fb720",
+      "lifecycle": "SESSION_DOCUMENT"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/control/activation-R1.json",
+      "bytes": 3358,
+      "sha256": "b134078e341a126cd61d7820736482713a488d0ca3f966bfad4853259a8bcd9f",
+      "lifecycle": "CONTROL_RECORD_OR_LEDGER"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/control/activation-R2.json",
+      "bytes": 3358,
+      "sha256": "200a50c8f2b6f285425f99eb9bbf31b0aca927013d952759c592ee5c3d7cb644",
+      "lifecycle": "CONTROL_RECORD_OR_LEDGER"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/control/aes-state.db",
+      "bytes": 196608,
+      "sha256": "16824709663c94400ea5ef591f7f6fe1b16a0a21fed2504573e448770247e47a",
+      "lifecycle": "CONTROL_RECORD_OR_LEDGER"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/control/G0_GOAL_CARD.json",
+      "bytes": 3211,
+      "sha256": "24a6447d90ffb0a80849278288532c0e0e4738834a2a2ad14d42b89b8529f11b",
+      "lifecycle": "CONTROL_RECORD_OR_LEDGER"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/control/goal-completion.json",
+      "bytes": 716,
+      "sha256": "e8d3dba8c5a00098ac370dd7ed15ed4fbfd0f62c2f3c600a0fefd487e632a1aa",
+      "lifecycle": "CONTROL_RECORD_OR_LEDGER"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/control/GOAL_BINDING.json",
+      "bytes": 698,
+      "sha256": "20f3c2b1b1ce71191ff674784ff75a2199237aa92cf892b6dc4d6b35c4d2b306",
+      "lifecycle": "CONTROL_RECORD_OR_LEDGER"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/control/host-probe.json",
+      "bytes": 3989,
+      "sha256": "456da16fb81cb43f3ce612abe3e9b144359732854d7456d9a8059f8e1b43df2f",
+      "lifecycle": "CONTROL_RECORD_OR_LEDGER"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/control/hygiene-ledger.json",
+      "bytes": 2516,
+      "sha256": "4a42aaafe859c3cdc458ce6f3e607b2a8e44e45f395317e10491071a4d3f2420",
+      "lifecycle": "CONTROL_RECORD_OR_LEDGER"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/control/LANE_MATRIX_R1.json",
+      "bytes": 2305,
+      "sha256": "3c181875b4482f48b999a7a299ac527fde34e8d55dd258dd43a893e95e9ec039",
+      "lifecycle": "CONTROL_RECORD_OR_LEDGER"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/control/output-promotion-ledger.json",
+      "bytes": 26741,
+      "sha256": "7476bcdfcfccca4012ea639940133d5fbea5522c35f4b1de975b71ac6f9ea537",
+      "lifecycle": "CONTROL_RECORD_OR_LEDGER"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/control/P1_EXECPLAN.json",
+      "bytes": 6543,
+      "sha256": "5ab489abe9eb7b6f40cccfae2b9187b036720296bb2184374ec90828867edba1",
+      "lifecycle": "CONTROL_RECORD_OR_LEDGER"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/control/P2_EXECPLAN.json",
+      "bytes": 7321,
+      "sha256": "c166cf0cefb53c739c59440117f2a55e973a5394e326c4040a389bc8386428f9",
+      "lifecycle": "CONTROL_RECORD_OR_LEDGER"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/control/plan-import-R1.json",
+      "bytes": 7442,
+      "sha256": "b7cbb5ad88bfa9d9b6f13911fd5f59beb4a6b277a971c3f5f8c2cce158d6cdf3",
+      "lifecycle": "CONTROL_RECORD_OR_LEDGER"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/control/plan-revise-R2.json",
+      "bytes": 8616,
+      "sha256": "8f9055059757235ce403895cb3abc7e702e6f7c3b57cbf6a6200efaad425c88b",
+      "lifecycle": "CONTROL_RECORD_OR_LEDGER"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/control/PLAN_REVISION_R1.json",
+      "bytes": 6281,
+      "sha256": "e62348ca856ea501dac9704f476c0330d5e1a403a40d4310b37008c99700eb1c",
+      "lifecycle": "CONTROL_RECORD_OR_LEDGER"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/control/PLAN_REVISION_R2.json",
+      "bytes": 7014,
+      "sha256": "b83c30821f2251c645b3b5bd655b25c8a4ccc5dc7019d9661294a74730ba2259",
+      "lifecycle": "CONTROL_RECORD_OR_LEDGER"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/control/promotion-audit.json",
+      "bytes": 1778,
+      "sha256": "2516e27ecaa9f89a9b455198fe82f65c0bb01703bcba42c9c39fd15f943cdd4c",
+      "lifecycle": "CONTROL_RECORD_OR_LEDGER"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/control/task-completions.json",
+      "bytes": 1744,
+      "sha256": "493521482f54fddd5835fd8e6a5ca46da2d75b51195c50f038d73d1ee77f5d8d",
+      "lifecycle": "CONTROL_RECORD_OR_LEDGER"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/control/TASKS.md",
+      "bytes": 1670,
+      "sha256": "a66de84b8eb88fac3bd327f7fb4af68943428eb4d8434b5ca4f950bcc20c1fc8",
+      "lifecycle": "CONTROL_RECORD_OR_LEDGER"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/deliverables/contracts/e12-cre-kaf-integration-contract-v1.schema.json",
+      "bytes": 19425,
+      "sha256": "abf186a12708292ddf46270fd2002a1be36d55a56222261b6ea411e79b2eea92",
+      "lifecycle": "PROMOTED_SESSION_PRIMARY"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/deliverables/contracts/examples/afc-candidate.json",
+      "bytes": 358,
+      "sha256": "af3f8888ad031f2768d75ddaefb1cf18dab4084795140c0bb8972c5f9c32af7d",
+      "lifecycle": "PROMOTED_SESSION_PRIMARY"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/deliverables/contracts/examples/compile-stage-d7.json",
+      "bytes": 347,
+      "sha256": "bbe98427429ff1e64883b2ebb6be7cc1dae19eac99a1f4f09db731edb81daa09",
+      "lifecycle": "PROMOTED_SESSION_PRIMARY"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/deliverables/contracts/examples/effect-receipt.json",
+      "bytes": 327,
+      "sha256": "546faaeb7494fd2a45c4606f86ee8ae002851823c8965150e5fff8177d8609a9",
+      "lifecycle": "PROMOTED_SESSION_PRIMARY"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/deliverables/contracts/examples/evaluation-arm.json",
+      "bytes": 307,
+      "sha256": "6b2d737c87429977bda90c78ee3871375113ec26b670b8f5305095991f27469d",
+      "lifecycle": "PROMOTED_SESSION_PRIMARY"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/deliverables/contracts/examples/evidence-claim.json",
+      "bytes": 553,
+      "sha256": "791d5d53b3f100167682dd8597a9ce3caab0cc138c3da0c130b5a27447549c49",
+      "lifecycle": "PROMOTED_SESSION_PRIMARY"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/deliverables/contracts/examples/handoff-envelope.json",
+      "bytes": 435,
+      "sha256": "1d6df1d8f4c0a45be2f7ae485a22c9d871492c51bab5a649ab5600923d754abe",
+      "lifecycle": "PROMOTED_SESSION_PRIMARY"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/deliverables/contracts/examples/kaf-record-algorithm.json",
+      "bytes": 573,
+      "sha256": "d046e8fe07017fedaed284751d30f04c687eb942c87328148f63d1bc0a0ad6f5",
+      "lifecycle": "PROMOTED_SESSION_PRIMARY"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/deliverables/contracts/examples/kaf-record-knowledge.json",
+      "bytes": 535,
+      "sha256": "fa8184f7ee744a3d5ec47f4146fb34b68d061c1ff052bae30d3e9b75551cc208",
+      "lifecycle": "PROMOTED_SESSION_PRIMARY"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/deliverables/contracts/examples/maturity-claim.json",
+      "bytes": 491,
+      "sha256": "73947528ef72932e814839a90c53868a6a0cd6e43b04ef613efa17f7ff8dd52b",
+      "lifecycle": "PROMOTED_SESSION_PRIMARY"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/deliverables/contracts/examples/navigator-decision.json",
+      "bytes": 334,
+      "sha256": "07bf79aafc43c1235bb1812f37add3d51fce73439aa2d45154fc7351975d1951",
+      "lifecycle": "PROMOTED_SESSION_PRIMARY"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/deliverables/contracts/examples/requirement.json",
+      "bytes": 374,
+      "sha256": "0fd65ed04b02e81276e8f1819332626557355a6001dd26d3ddea4316337da467",
+      "lifecycle": "PROMOTED_SESSION_PRIMARY"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/deliverables/contracts/examples/source-span.json",
+      "bytes": 462,
+      "sha256": "735c139ec19390794499502345927b0d83f2a7360f5119a56045be006736483e",
+      "lifecycle": "PROMOTED_SESSION_PRIMARY"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/deliverables/contracts/examples/work-package.json",
+      "bytes": 405,
+      "sha256": "2428c0ace895f8cb277da6c06f7c9b352f1c030e86bfcc01edca56654b3fbaa4",
+      "lifecycle": "PROMOTED_SESSION_PRIMARY"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/deliverables/E12-CRE × E12-KAF_工程整合藍圖.md",
+      "bytes": 80064,
+      "sha256": "daff5a31bb024a8df946b2230082c9000bdb2c1cf788cbad36aba84ede396115",
+      "lifecycle": "PROMOTED_SESSION_PRIMARY"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/deliverables/evaluation-arms.json",
+      "bytes": 4005,
+      "sha256": "ff21061ab93df0369e8b663a75857284f40e6383677374bc58ed49105f4aaf51",
+      "lifecycle": "PROMOTED_SESSION_PRIMARY"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/deliverables/goals.json",
+      "bytes": 2238,
+      "sha256": "1fa05f79b3f963a2bf447ca6c3f12b1fe9ba39aeed91d6a520c6726283e70d66",
+      "lifecycle": "PROMOTED_SESSION_PRIMARY"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/deliverables/hy-ltk-absorb-map.json",
+      "bytes": 3048,
+      "sha256": "1a872b3877174172e5ff8b4db9188c3e8bc09c1b08db825736d76caeb6dcb63a",
+      "lifecycle": "PROMOTED_SESSION_PRIMARY"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/deliverables/intent-traceability.json",
+      "bytes": 8377,
+      "sha256": "93af79dc3b1471372689a717194f54431eb2d8652326eef0d5794d49c2b5259b",
+      "lifecycle": "PROMOTED_SESSION_PRIMARY"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/deliverables/requirements.json",
+      "bytes": 22396,
+      "sha256": "5d88911d1c1456770a36c89822ef3ded8b0981488c445d1084581e7e6a9aa90e",
+      "lifecycle": "PROMOTED_SESSION_PRIMARY"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/deliverables/unresolved-crs.json",
+      "bytes": 5024,
+      "sha256": "4b119d4df63fa19b3130af93a38e8dd839ca6ac6fd4bc36434ac93012e33868f",
+      "lifecycle": "PROMOTED_SESSION_PRIMARY"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/deliverables/work-packages.json",
+      "bytes": 12451,
+      "sha256": "9aa1cde64256041ad5b022745886ba6c95a20656c7ae7bb14f9ebf2d1b8cb7a6",
+      "lifecycle": "PROMOTED_SESSION_PRIMARY"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/evidence/aes-activate-R1.txt",
+      "bytes": 3611,
+      "sha256": "1f9096d7116095d4feb287455738e07ebc913cb3d26f2e0277ac56a4f29dd433",
+      "lifecycle": "CURRENT_COMMAND_RECEIPT"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/evidence/aes-activate-R2.txt",
+      "bytes": 3640,
+      "sha256": "655c1d30a491dcf99fb29ab9d91e55359c338b69af2b2dee9e7a044d8c0d57c3",
+      "lifecycle": "CURRENT_COMMAND_RECEIPT"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/evidence/aes-bind-goal.txt",
+      "bytes": 698,
+      "sha256": "d70bc90f57aeeadef8a96dc00b53639f83f24274a8d24d3673a3ba0d51d690f3",
+      "lifecycle": "CURRENT_COMMAND_RECEIPT"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/evidence/ckrs-brief.stdout.txt",
+      "bytes": 277,
+      "sha256": "e023ba1a0dac2f6d2531a22500202a5885a04bb2a6abe196500de3250a779471",
+      "lifecycle": "CURRENT_COMMAND_RECEIPT"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/evidence/ckrs-jit-init.stdout.txt",
+      "bytes": 626,
+      "sha256": "e97e26d8e2968d22eb7e176bc358eb1461fc1d53f17875491d481182bc259b21",
+      "lifecycle": "CURRENT_COMMAND_RECEIPT"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/evidence/ckrs-ledger-summary.txt",
+      "bytes": 240,
+      "sha256": "e2f3aa50c31a89185db3601d7b9679f0e629e4e89ed1e540515bac21c397cfda",
+      "lifecycle": "CURRENT_COMMAND_RECEIPT"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/evidence/ckrs-manifest-build.txt",
+      "bytes": 303,
+      "sha256": "c9f207f1cbbeae7ee322e47e14fa563183406b197fc15e6c361e6dcf320c4fb9",
+      "lifecycle": "CURRENT_COMMAND_RECEIPT"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/evidence/ckrs-manifest-verify.txt",
+      "bytes": 404,
+      "sha256": "536071f593dc4feef189b4a941346b002230668d013d641fb4b90d05de228813",
+      "lifecycle": "CURRENT_COMMAND_RECEIPT"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/evidence/ckrs-search-q1.stdout.txt",
+      "bytes": 980,
+      "sha256": "7ba95173e5545d001d7ffb6b30a410604ff2a6f672b3d8531d776735b8cd9971",
+      "lifecycle": "CURRENT_COMMAND_RECEIPT"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/evidence/ckrs-search-q1b.stdout.txt",
+      "bytes": 1025,
+      "sha256": "1e8ec4b85673492f9f35bd2eb3b05e14fc441cf1213660ce4b1f6439a084a832",
+      "lifecycle": "CURRENT_COMMAND_RECEIPT"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/evidence/ckrs-search-q2.stdout.txt",
+      "bytes": 966,
+      "sha256": "36ece4a3028ad90aded5479052299ec0a42896782bdb5fa6af43740572f9b0d9",
+      "lifecycle": "CURRENT_COMMAND_RECEIPT"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/evidence/ckrs-search-q2b.stdout.txt",
+      "bytes": 1038,
+      "sha256": "1e415ef5955d22bb938b2597467399faa96e20f951edfe7ff6b3e36b4d36c3c3",
+      "lifecycle": "CURRENT_COMMAND_RECEIPT"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/evidence/ckrs-search-q3.stdout.txt",
+      "bytes": 981,
+      "sha256": "fe4620280e79bd702517b13b26ec012f546cb8187b120994b886be8e76486768",
+      "lifecycle": "CURRENT_COMMAND_RECEIPT"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/evidence/ckrs-search-q3b.stdout.txt",
+      "bytes": 1030,
+      "sha256": "49a01d973426288223b61daa4274a736d97e3bac6dc2e43903ce0bfa369b1f18",
+      "lifecycle": "CURRENT_COMMAND_RECEIPT"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/evidence/ckrs-search-q4.stdout.txt",
+      "bytes": 965,
+      "sha256": "3cbad1f2768cbbbc56b6d84b6ff1784deec385fc9f25dc29c7c319596d3157f1",
+      "lifecycle": "CURRENT_COMMAND_RECEIPT"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/evidence/ckrs-search-q4b.stdout.txt",
+      "bytes": 1027,
+      "sha256": "47856f6684ee1e1d657da02a1253c3813502741445b0f0b19455d79706b7362d",
+      "lifecycle": "CURRENT_COMMAND_RECEIPT"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/evidence/jit-O0-done.json",
+      "bytes": 215,
+      "sha256": "68b2c90d01c86934419823be093b87e1c79061b3219a2fd04dfdbbb52524e368",
+      "lifecycle": "CURRENT_COMMAND_RECEIPT"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/evidence/jit-O1-done.json",
+      "bytes": 215,
+      "sha256": "cdf839152f8a6974d32a1d4e7524e9120284e81af393c49578a1e387a832a741",
+      "lifecycle": "CURRENT_COMMAND_RECEIPT"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/evidence/jit-O1b-done.json",
+      "bytes": 228,
+      "sha256": "995fc06db882d615f551fe9d95557001b5f49316d5fa5910510d4394eb58e7fd",
+      "lifecycle": "CURRENT_COMMAND_RECEIPT"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/evidence/jit-O2-done.json",
+      "bytes": 215,
+      "sha256": "5dfc63e9a8e7998def6e47d2b803d0d175f7bd22d31973e5f94fcf2783176e27",
+      "lifecycle": "CURRENT_COMMAND_RECEIPT"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/evidence/jit-O3-done.json",
+      "bytes": 226,
+      "sha256": "5d26fdbf3dda23425d95a35b401bf51e4cd326e256fbc38bee5d3c4d7de0a0bd",
+      "lifecycle": "CURRENT_COMMAND_RECEIPT"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/evidence/jit-O3b-done.json",
+      "bytes": 227,
+      "sha256": "40075cf3854118897fe0618ad152d11adb8a3d61b8214d47e17529e8a6eaa34f",
+      "lifecycle": "CURRENT_COMMAND_RECEIPT"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/evidence/jit-O4-done.json",
+      "bytes": 215,
+      "sha256": "cb31d40dbf5ce1e29d4d947c7c4b313c28b09cb44de5218879b8813101710a04",
+      "lifecycle": "CURRENT_COMMAND_RECEIPT"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/evidence/jit-O5-done.json",
+      "bytes": 201,
+      "sha256": "cbc3b910d93e7d1c9c6c43c20c20dbb2c7016c48777bd090a3905e9345e94b00",
+      "lifecycle": "CURRENT_COMMAND_RECEIPT"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/evidence/jit-O6-done.json",
+      "bytes": 215,
+      "sha256": "b752a05e7f96ed1f092e57c3bb3bafd74f2ea69ef0740ec329ec2c6739bc4000",
+      "lifecycle": "CURRENT_COMMAND_RECEIPT"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/evidence/jit-O7-done.json",
+      "bytes": 215,
+      "sha256": "09c299a7227ae1a753ce6147ebb38d3a990e9e69c115edeafee199e211d11cf8",
+      "lifecycle": "CURRENT_COMMAND_RECEIPT"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/evidence/jit-O8-done.json",
+      "bytes": 198,
+      "sha256": "e302b027d9964d8c8bd789113f9f001b8fce95bc398bb357b83a3e75bf412888",
+      "lifecycle": "CURRENT_COMMAND_RECEIPT"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/evidence/report-audit.stdout.json",
+      "bytes": 301,
+      "sha256": "70ef4247e136f7e91f749206d20dc586056a5f2f412991a4af72da2352733598",
+      "lifecycle": "CURRENT_COMMAND_RECEIPT"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/evidence/unit-tests.txt",
+      "bytes": 190,
+      "sha256": "eb281f52968ee12f82b2dd7426775ff849dd623c5a4f6017f057248dfd33b948",
+      "lifecycle": "CURRENT_COMMAND_RECEIPT"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/HANDOFF.md",
+      "bytes": 6459,
+      "sha256": "82b856588ad33f8b6620b41480ca3dc6ea15544c16aea60dae7d2f463c09edbf",
+      "lifecycle": "SESSION_DOCUMENT"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/harness/build_bundle.py",
+      "bytes": 5243,
+      "sha256": "f8551393f59b025d85db2de27976174d6fed02a556fa486efc5445fcf9e87aaf",
+      "lifecycle": "PROMOTED_CURRENT_VERIFICATION_HARNESS"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/harness/build_main_manifest.py",
+      "bytes": 4159,
+      "sha256": "457a78f5683800def77e82a7436451630d637de685d943979676145c1ca3e448",
+      "lifecycle": "PROMOTED_CURRENT_VERIFICATION_HARNESS"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/harness/build_repo_main_manifest.py",
+      "bytes": 4825,
+      "sha256": "2a09e2c3ee62a48729e70b9f840ce7997b8981248d2bf811782a4e6dd4439d6f",
+      "lifecycle": "PROMOTED_CURRENT_VERIFICATION_HARNESS"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/harness/e12_gate.py",
+      "bytes": 11949,
+      "sha256": "a1fbd7b86a263de4a8f3e8e5fad5720827b2d292706155428a44bcb1bca81aed",
+      "lifecycle": "PROMOTED_CURRENT_VERIFICATION_HARNESS"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/harness/e12_verify.py",
+      "bytes": 10548,
+      "sha256": "6a67c4e7cb2ec888db395b6a7278fe7e89b77cf0150c90f0eaf3dd1e44a407e4",
+      "lifecycle": "PROMOTED_CURRENT_VERIFICATION_HARNESS"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/harness/secret_scan.py",
+      "bytes": 2079,
+      "sha256": "b4aae384dfb4195b5fe7e7ad1443d2bcf3369215d9a603ea094d2076cfc89bee",
+      "lifecycle": "PROMOTED_CURRENT_VERIFICATION_HARNESS"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/harness/test_e12_gate.py",
+      "bytes": 8594,
+      "sha256": "a1a915a3c5ff6b1f880bfa827005b7ac371eaa96359d09a4c314cde0c049ab38",
+      "lifecycle": "PROMOTED_CURRENT_VERIFICATION_HARNESS"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/MANIFEST.json",
+      "bytes": 33171,
+      "sha256": "23870f39a28c5f742487ab94b877ad5f5fa9cf039e5a4f171e78e2b6f5a97ed2",
+      "lifecycle": "SESSION_MANIFEST"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/PLAN.md",
+      "bytes": 2186,
+      "sha256": "7bbf97d5467148e17800538f0c06fcccb095f7f756e8417dbb7126bdb2e782a7",
+      "lifecycle": "SESSION_DOCUMENT"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/README.md",
+      "bytes": 5527,
+      "sha256": "2436aaf07eb62df545509d8e6fbbca5f0f55a6b6775ef8938baee3cce34f432d",
+      "lifecycle": "SESSION_DOCUMENT"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/research/brief.json",
+      "bytes": 14919,
+      "sha256": "a65aacd2a62fe311edecf972b3fc8f341eb9d26e410ccd054ce6492673dda754",
+      "lifecycle": "RESEARCH_SUPPORT"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/research/coverage-outline.md",
+      "bytes": 1417,
+      "sha256": "254d9478818c12625e6d7ace5cf008464051be7f185ee2a5f65529acd6695903",
+      "lifecycle": "RESEARCH_SUPPORT"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/research/delivery-manifest.json",
+      "bytes": 8798,
+      "sha256": "f58d45ee95e9465854262a7ef0aa70f23d46f18bbe5ef94c75387b003ac04405",
+      "lifecycle": "RESEARCH_SUPPORT"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/research/evidence-ledger.json",
+      "bytes": 168352,
+      "sha256": "e5d293a59b576850079ae5077e237bd009c356fad7963a7f3ad7a926a9b2d227",
+      "lifecycle": "PROMOTED_CURRENT_RESEARCH_RECORD"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/research/inputs/inherited-evidence-ledger.json",
+      "bytes": 273387,
+      "sha256": "ae292f9151c7f20324e5e2f754c1c35d51e9337326a433d6477458035f856d40",
+      "lifecycle": "INHERITED_OR_SUPERSEDED_INPUT"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/research/jit-state.json",
+      "bytes": 18061,
+      "sha256": "69ef6d1e1a540ddc6778e22f2fae5d1329ab1e0a66deb02a16b50be27b750275",
+      "lifecycle": "PROMOTED_CURRENT_RESEARCH_RECORD"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/research/lanes/canonical_intent/claims.json",
+      "bytes": 22461,
+      "sha256": "3565eb52aa62fda8f22b611d75b7ca2d7a8ea6eb04c22349e75106e850a87cf0",
+      "lifecycle": "SUPPORTING_LANE_EVIDENCE"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/research/lanes/canonical_intent/coverage.json",
+      "bytes": 15514,
+      "sha256": "2d0ac78afc79bab975acefb09e7ffddc39fd49f5e4e83004289cdd2ca11ebf0f",
+      "lifecycle": "SUPPORTING_LANE_EVIDENCE"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/research/lanes/canonical_intent/REPORT.md",
+      "bytes": 35487,
+      "sha256": "f5c471d8754ac4c257c4a7480ce7675467d2391e7ab20c7b7a0ea9b96ebae4a5",
+      "lifecycle": "SUPPORTING_LANE_EVIDENCE"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/research/lanes/e12_cre_kaf/claims.json",
+      "bytes": 31959,
+      "sha256": "e15da59925d4dbad6c345d51a8718f4b4f0596a9296c06a27fe87a811f0b9f73",
+      "lifecycle": "SUPPORTING_LANE_EVIDENCE"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/research/lanes/e12_cre_kaf/coverage.json",
+      "bytes": 17832,
+      "sha256": "78aae810b00d4be6234542f458f9d4825fb6ff990c7b7f3d2ca12fdfb24ac550",
+      "lifecycle": "SUPPORTING_LANE_EVIDENCE"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/research/lanes/e12_cre_kaf/REPORT.md",
+      "bytes": 44001,
+      "sha256": "f9b5eecf11436260ccfef8a56448946b8d73d8094251295d9e932a78c5d046b0",
+      "lifecycle": "SUPPORTING_LANE_EVIDENCE"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/research/lanes/lower_lineage/claims.json",
+      "bytes": 23088,
+      "sha256": "92806dea7adde44d86fc2607789ddbf3b661c7b6e3ed646669e60f6cb2c087ce",
+      "lifecycle": "SUPPORTING_LANE_EVIDENCE"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/research/lanes/lower_lineage/coverage.json",
+      "bytes": 24719,
+      "sha256": "3cbd1e17287fccbfd563e2221137c0a5070b05f8fdfa3d875f591fdb21dc8da6",
+      "lifecycle": "SUPPORTING_LANE_EVIDENCE"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/research/lanes/lower_lineage/HY_WORKSPACE_ADDENDUM.md",
+      "bytes": 26389,
+      "sha256": "1d00e5cd98c7fca81dd5e573476a911e1d5da5689dd8f284a59486a2de75882f",
+      "lifecycle": "SUPPORTING_LANE_EVIDENCE"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/research/lanes/lower_lineage/hy_workspace_claims.json",
+      "bytes": 18837,
+      "sha256": "ad4e695f172ee6bdfe731ce794aa0344efbb109b9e36e20cde8a940a8555ddde",
+      "lifecycle": "SUPPORTING_LANE_EVIDENCE"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/research/lanes/lower_lineage/REPORT.md",
+      "bytes": 43300,
+      "sha256": "9bf96305aabb85c20576df84e217d0bab102b59e2d40e4678b72d8dc9aeeafca",
+      "lifecycle": "SUPPORTING_LANE_EVIDENCE"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/research/lanes/redteam_gap/claims.json",
+      "bytes": 22902,
+      "sha256": "06ec03e8839402febceba8b984be993786891bf2e89eb411f565edd6550ff3e3",
+      "lifecycle": "SUPPORTING_LANE_EVIDENCE"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/research/lanes/redteam_gap/gaps.json",
+      "bytes": 11021,
+      "sha256": "d5af75f8c71417a6630f2853aa771047b44a2b1108303a522db71aa710a52920",
+      "lifecycle": "SUPPORTING_LANE_EVIDENCE"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/research/lanes/redteam_gap/REPORT.md",
+      "bytes": 30256,
+      "sha256": "0f021cba66a6008bca97369cea26473d4aff9651c1a3fb05a199fe847ebf963a",
+      "lifecycle": "SUPPORTING_LANE_EVIDENCE"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/research/lanes/sunf_upper/claims.json",
+      "bytes": 27633,
+      "sha256": "76758ac97cee13f663ffa49f88d79504281d22f78ee5f5504d1f1fb4abe25f90",
+      "lifecycle": "SUPPORTING_LANE_EVIDENCE"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/research/lanes/sunf_upper/coverage.json",
+      "bytes": 7239,
+      "sha256": "0f3005809bd0a6808add48c11df86b2530a7389324dce9c721dc1acdddad95ef",
+      "lifecycle": "SUPPORTING_LANE_EVIDENCE"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/research/lanes/sunf_upper/REPORT.md",
+      "bytes": 32056,
+      "sha256": "9a38e3f7675abc52587efb92f49c87b3874c6c5e8f07b233e36f0ac8f5594fd3",
+      "lifecycle": "SUPPORTING_LANE_EVIDENCE"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/research/query-summary.json",
+      "bytes": 3676,
+      "sha256": "9e9f3a39732be10743d1c10f5de7408f885bca7542cb31b198c98050c7c15c4b",
+      "lifecycle": "RESEARCH_SUPPORT"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/research/registry.json",
+      "bytes": 1312,
+      "sha256": "24365e6d3ae21dd45369762af307ba1c9c926d834d4bed77fe224ec355205332",
+      "lifecycle": "RESEARCH_SUPPORT"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/research/report-audit.json",
+      "bytes": 5818,
+      "sha256": "e374411cd4223a80cc53f858f87092532e60039ffb0950b623a83768f2e5a793",
+      "lifecycle": "PROMOTED_CURRENT_RESEARCH_RECORD"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/research/research-report.md",
+      "bytes": 21060,
+      "sha256": "31043bc8b2bd3cf6225b1bf0d5bd6b8419c9c29ac46b233f47bf9cbde17197c9",
+      "lifecycle": "PROMOTED_CURRENT_RESEARCH_RECORD"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/research/scope.json",
+      "bytes": 1609,
+      "sha256": "26997ec93174841801f9b0942fa1e5f0b3944d01e61fa1a3423fd6d6f4dca880",
+      "lifecycle": "RESEARCH_SUPPORT"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/research/searches/q1_kaf_registry/query-ledger.json",
+      "bytes": 6060,
+      "sha256": "b1b85d2a16cf186be8ed87fc07c817369f4247e3fda1687791b652de37a72592",
+      "lifecycle": "SUPPORTING_RETRIEVAL_EVIDENCE"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/research/searches/q1_kaf_registry/roots-snapshot.json",
+      "bytes": 2284,
+      "sha256": "4a66a3222b2ec0451d016315b24a3d15d2578e6072767c10d3646b7f8a79a9a5",
+      "lifecycle": "SUPPORTING_RETRIEVAL_EVIDENCE"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/research/searches/q1b_e12_kaf/query-ledger.json",
+      "bytes": 37974,
+      "sha256": "425999f7c888ae28d138c50c64371457313904a91a09e417a8557a042da98bfe",
+      "lifecycle": "SUPPORTING_RETRIEVAL_EVIDENCE"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/research/searches/q1b_e12_kaf/roots-snapshot.json",
+      "bytes": 14942,
+      "sha256": "4fb16d84cab1572e9023f2b3907e265ff5c97f54c54dc9b4bf2d86f4a0cea48a",
+      "lifecycle": "SUPPORTING_RETRIEVAL_EVIDENCE"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/research/searches/q2_ctfe_navigator/query-ledger.json",
+      "bytes": 5962,
+      "sha256": "6741549ae851f134bdff418e11d3ed478f48ca3eb3fea2b57540724b5320c7ea",
+      "lifecycle": "SUPPORTING_RETRIEVAL_EVIDENCE"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/research/searches/q2_ctfe_navigator/roots-snapshot.json",
+      "bytes": 2228,
+      "sha256": "05eb1db2b1023523edc808c422578019da62ef32adcfef7f5fc61b1fb6796563",
+      "lifecycle": "SUPPORTING_RETRIEVAL_EVIDENCE"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/research/searches/q2b_navigator/query-ledger.json",
+      "bytes": 21680,
+      "sha256": "e3f12bafac4e29fa9ca86e5fb37c06a7bf05fd419bdd64e94d90524903ee9562",
+      "lifecycle": "SUPPORTING_RETRIEVAL_EVIDENCE"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/research/searches/q2b_navigator/roots-snapshot.json",
+      "bytes": 7210,
+      "sha256": "93f16b7e2ef2c17d3bd39e074affcc6afd9fa35f1922406bbd59ac2c597680a2",
+      "lifecycle": "SUPPORTING_RETRIEVAL_EVIDENCE"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/research/searches/q3_sunf_effect/query-ledger.json",
+      "bytes": 6067,
+      "sha256": "ecc759fda001f9491308e37a14ebe50c635a4346c397a42401c714ff04419490",
+      "lifecycle": "SUPPORTING_RETRIEVAL_EVIDENCE"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/research/searches/q3_sunf_effect/roots-snapshot.json",
+      "bytes": 2288,
+      "sha256": "4f68c333e3b8ab646b45ec4311ced519574701e397e77e3a1b03e73c8b542b1a",
+      "lifecycle": "SUPPORTING_RETRIEVAL_EVIDENCE"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/research/searches/q3b_effect_receipt/query-ledger.json",
+      "bytes": 27259,
+      "sha256": "ecbefcf9e3328bc774a4ba0adfd7ba941d15465f6d9d2a3558c6c9ba6a7aeb3f",
+      "lifecycle": "SUPPORTING_RETRIEVAL_EVIDENCE"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/research/searches/q3b_effect_receipt/roots-snapshot.json",
+      "bytes": 9857,
+      "sha256": "7338351ea3059c77661656b2d9f24aea652bf2abbe8a2688819cd7ff743bd6d7",
+      "lifecycle": "SUPPORTING_RETRIEVAL_EVIDENCE"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/research/searches/q4_eval_maturity/query-ledger.json",
+      "bytes": 5955,
+      "sha256": "385bc730da55430dda82303831a4528189d6832d46043241786f7e2aa25f4797",
+      "lifecycle": "SUPPORTING_RETRIEVAL_EVIDENCE"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/research/searches/q4_eval_maturity/roots-snapshot.json",
+      "bytes": 2224,
+      "sha256": "aeaf767e6937275ec3058b20d3281c54d91e27166cd0141626e8bb46f019e2a6",
+      "lifecycle": "SUPPORTING_RETRIEVAL_EVIDENCE"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/research/searches/q4b_not_run/query-ledger.json",
+      "bytes": 42519,
+      "sha256": "8173c5f4eb11e4f393861ae3802716e4ebe8d99a0b22df0d63cb10072b4a8b05",
+      "lifecycle": "SUPPORTING_RETRIEVAL_EVIDENCE"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/research/searches/q4b_not_run/roots-snapshot.json",
+      "bytes": 16850,
+      "sha256": "e82a13fc7431745793134709dbb99852b9ae569f43b0c695b92f2cb84b90ea4d",
+      "lifecycle": "SUPPORTING_RETRIEVAL_EVIDENCE"
+    },
+    {
+      "path": "e12-cre-kaf-blueprint-2026-12-25/research/source-inventory.json",
+      "bytes": 16767,
+      "sha256": "40ea2c8f9a0abeac4a2a8660725701b86ff0b612c1cfa23cd71576d82435b1aa",
+      "lifecycle": "RESEARCH_SUPPORT"
     },
     {
       "path": "evidence/bundle-build.json",
@@ -1210,8 +2070,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 19979,
-      "sha256": "da6d54e139b2759ce5102a577b105712f2d8fa82f913561abca0a9fe0b692e1e",
+      "bytes": 20801,
+      "sha256": "6d78def9fe0f5864113bc15a2c350157bce58d8e78b1dc72c11de4b87ae22139",
       "lifecycle": "SESSION_DOCUMENT"
     },
     {
@@ -1447,6 +2307,29 @@
       "bytes": 9068,
       "sha256": "548ffeb74760e1bfb5ac2e90e1d1a3d694576a9750d95e95518052eabdbe7387",
       "lifecycle": "RESEARCH_SUPPORT"
+    }
+  ],
+  "manifest_revision": 2,
+  "included_sessions": [
+    {
+      "id": "sunf-hmgf-v3",
+      "path": ".",
+      "status": "PROMOTED_SESSION_BASELINE",
+      "manifest": "MANIFEST.json (repo root, excluding self and dynamic receipts)"
+    },
+    {
+      "id": "master-research-2026-12-24",
+      "path": "master-research-2026-12-24/",
+      "status": "PROMOTED_SESSION_PRIMARY",
+      "manifest": "master-research-2026-12-24/research/delivery-manifest.json"
+    },
+    {
+      "id": "e12-cre-kaf-blueprint-2026-12-25",
+      "path": "e12-cre-kaf-blueprint-2026-12-25/",
+      "status": "PROMOTED_SESSION_PRIMARY",
+      "manifest": "e12-cre-kaf-blueprint-2026-12-25/MANIFEST.json",
+      "manifest_sha256": "23870f39a28c5f742487ab94b877ad5f5fa9cf039e5a4f171e78e2b6f5a97ed2",
+      "manifest_file_count": 140
     }
   ]
 }

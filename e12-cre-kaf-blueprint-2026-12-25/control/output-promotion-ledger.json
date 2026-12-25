@@ -1,0 +1,760 @@
+{
+  "schema_version": 1,
+  "kind": "OUTPUT_PROMOTION_LEDGER",
+  "generated_at": "2026-12-25T05:20:10.692702+00:00",
+  "session_root": "AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/e12-cre-kaf-blueprint-2026-12-25",
+  "result": "PASS",
+  "accepted_session_items_promoted_to_session_primary": true,
+  "accepted_items_in_tmp_or_disposable_layer": [],
+  "repo_main_manifest_integration": {
+    "expected": true,
+    "repo_main_manifest": "MANIFEST.json",
+    "prefix": "e12-cre-kaf-blueprint-2026-12-25/",
+    "verification": "run harness/build_repo_main_manifest.py and confirm included session entry + file scan"
+  },
+  "deleted_exact_duplicates": [
+    {
+      "path": "deliverables/contracts/evidence-ledger.json",
+      "bytes": 168352,
+      "sha256": "e5d293a59b576850079ae5077e237bd009c356fad7963a7f3ad7a926a9b2d227",
+      "reason": "canonical remains research/evidence-ledger.json (identical SHA-256)",
+      "lifecycle": "DELETED_EXACT_DUPLICATE"
+    },
+    {
+      "path": "evidence/secret-scan.stdout.json",
+      "bytes": 335,
+      "sha256": "08717ae02bff57926bb46e2c81b7af485416699374f7209ec78d4dd0674bcbfe",
+      "reason": "canonical remains assurance/secret-scan.json (identical SHA-256)",
+      "lifecycle": "DELETED_EXACT_DUPLICATE"
+    },
+    {
+      "path": "evidence/aes-plan-revise-R2.txt",
+      "bytes": 8616,
+      "sha256": "8f9055059757235ce403895cb3abc7e702e6f7c3b57cbf6a6200efaad425c88b",
+      "reason": "canonical remains control/plan-revise-R2.json (identical SHA-256)",
+      "lifecycle": "DELETED_EXACT_DUPLICATE"
+    },
+    {
+      "path": "evidence/aes-plan-import.txt",
+      "bytes": 7442,
+      "sha256": "b7cbb5ad88bfa9d9b6f13911fd5f59beb4a6b277a971c3f5f8c2cce158d6cdf3",
+      "reason": "canonical remains control/plan-import-R1.json (identical SHA-256)",
+      "lifecycle": "DELETED_EXACT_DUPLICATE"
+    }
+  ],
+  "lifecycle_counts": {
+    "CURRENT_CONTROL_ASSURANCE_OR_COMMAND_RECEIPT": 55,
+    "INHERITED_INPUT_NOT_PRIMARY": 1,
+    "PROMOTED_CURRENT_RESEARCH_RECORD": 6,
+    "PROMOTED_CURRENT_VERIFICATION_HARNESS": 7,
+    "PROMOTED_SESSION_PRIMARY": 28,
+    "RESEARCH_SUPPORT": 5,
+    "SESSION_DOCUMENT": 4,
+    "SUPPORTING_READ_TIME_EVIDENCE": 17,
+    "SUPPORTING_RETRIEVAL_EVIDENCE": 16
+  },
+  "items": [
+    {
+      "path": "assurance/e12-verify.json",
+      "promoted_group": "CURRENT_CONTROL_ASSURANCE_OR_COMMAND_RECEIPT",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "assurance/final-verification.json",
+      "promoted_group": "CURRENT_CONTROL_ASSURANCE_OR_COMMAND_RECEIPT",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "assurance/fresh-review.md",
+      "promoted_group": "CURRENT_CONTROL_ASSURANCE_OR_COMMAND_RECEIPT",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "assurance/secret-scan.json",
+      "promoted_group": "CURRENT_CONTROL_ASSURANCE_OR_COMMAND_RECEIPT",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "assurance/toolchain/aes-doctor.json",
+      "promoted_group": "CURRENT_CONTROL_ASSURANCE_OR_COMMAND_RECEIPT",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "assurance/toolchain/aes-profile.json",
+      "promoted_group": "CURRENT_CONTROL_ASSURANCE_OR_COMMAND_RECEIPT",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "assurance/toolchain/aes-version.json",
+      "promoted_group": "CURRENT_CONTROL_ASSURANCE_OR_COMMAND_RECEIPT",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "assurance/toolchain/ckrs-version.json",
+      "promoted_group": "CURRENT_CONTROL_ASSURANCE_OR_COMMAND_RECEIPT",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "bundle/bundle.json",
+      "promoted_group": "PROMOTED_SESSION_PRIMARY",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "bundle/dag.tsv",
+      "promoted_group": "PROMOTED_SESSION_PRIMARY",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "bundle/packs/PACK01.md",
+      "promoted_group": "PROMOTED_SESSION_PRIMARY",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "bundle/packs/PACK02.md",
+      "promoted_group": "PROMOTED_SESSION_PRIMARY",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "bundle/packs/PACK03.md",
+      "promoted_group": "PROMOTED_SESSION_PRIMARY",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "bundle/packs/PACK04.md",
+      "promoted_group": "PROMOTED_SESSION_PRIMARY",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "CLOSEOUT.md",
+      "promoted_group": "SESSION_DOCUMENT",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "control/activation-R1.json",
+      "promoted_group": "CURRENT_CONTROL_ASSURANCE_OR_COMMAND_RECEIPT",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "control/activation-R2.json",
+      "promoted_group": "CURRENT_CONTROL_ASSURANCE_OR_COMMAND_RECEIPT",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "control/aes-state.db",
+      "promoted_group": "CURRENT_CONTROL_ASSURANCE_OR_COMMAND_RECEIPT",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "control/G0_GOAL_CARD.json",
+      "promoted_group": "CURRENT_CONTROL_ASSURANCE_OR_COMMAND_RECEIPT",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "control/goal-completion.json",
+      "promoted_group": "CURRENT_CONTROL_ASSURANCE_OR_COMMAND_RECEIPT",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "control/GOAL_BINDING.json",
+      "promoted_group": "CURRENT_CONTROL_ASSURANCE_OR_COMMAND_RECEIPT",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "control/host-probe.json",
+      "promoted_group": "CURRENT_CONTROL_ASSURANCE_OR_COMMAND_RECEIPT",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "control/hygiene-ledger.json",
+      "promoted_group": "CURRENT_CONTROL_ASSURANCE_OR_COMMAND_RECEIPT",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "control/LANE_MATRIX_R1.json",
+      "promoted_group": "CURRENT_CONTROL_ASSURANCE_OR_COMMAND_RECEIPT",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "control/P1_EXECPLAN.json",
+      "promoted_group": "CURRENT_CONTROL_ASSURANCE_OR_COMMAND_RECEIPT",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "control/P2_EXECPLAN.json",
+      "promoted_group": "CURRENT_CONTROL_ASSURANCE_OR_COMMAND_RECEIPT",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "control/plan-import-R1.json",
+      "promoted_group": "CURRENT_CONTROL_ASSURANCE_OR_COMMAND_RECEIPT",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "control/plan-revise-R2.json",
+      "promoted_group": "CURRENT_CONTROL_ASSURANCE_OR_COMMAND_RECEIPT",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "control/PLAN_REVISION_R1.json",
+      "promoted_group": "CURRENT_CONTROL_ASSURANCE_OR_COMMAND_RECEIPT",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "control/PLAN_REVISION_R2.json",
+      "promoted_group": "CURRENT_CONTROL_ASSURANCE_OR_COMMAND_RECEIPT",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "control/promotion-audit.json",
+      "promoted_group": "CURRENT_CONTROL_ASSURANCE_OR_COMMAND_RECEIPT",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "control/task-completions.json",
+      "promoted_group": "CURRENT_CONTROL_ASSURANCE_OR_COMMAND_RECEIPT",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "control/TASKS.md",
+      "promoted_group": "CURRENT_CONTROL_ASSURANCE_OR_COMMAND_RECEIPT",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "deliverables/contracts/e12-cre-kaf-integration-contract-v1.schema.json",
+      "promoted_group": "PROMOTED_SESSION_PRIMARY",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "deliverables/contracts/examples/afc-candidate.json",
+      "promoted_group": "PROMOTED_SESSION_PRIMARY",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "deliverables/contracts/examples/compile-stage-d7.json",
+      "promoted_group": "PROMOTED_SESSION_PRIMARY",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "deliverables/contracts/examples/effect-receipt.json",
+      "promoted_group": "PROMOTED_SESSION_PRIMARY",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "deliverables/contracts/examples/evaluation-arm.json",
+      "promoted_group": "PROMOTED_SESSION_PRIMARY",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "deliverables/contracts/examples/evidence-claim.json",
+      "promoted_group": "PROMOTED_SESSION_PRIMARY",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "deliverables/contracts/examples/handoff-envelope.json",
+      "promoted_group": "PROMOTED_SESSION_PRIMARY",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "deliverables/contracts/examples/kaf-record-algorithm.json",
+      "promoted_group": "PROMOTED_SESSION_PRIMARY",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "deliverables/contracts/examples/kaf-record-knowledge.json",
+      "promoted_group": "PROMOTED_SESSION_PRIMARY",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "deliverables/contracts/examples/maturity-claim.json",
+      "promoted_group": "PROMOTED_SESSION_PRIMARY",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "deliverables/contracts/examples/navigator-decision.json",
+      "promoted_group": "PROMOTED_SESSION_PRIMARY",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "deliverables/contracts/examples/requirement.json",
+      "promoted_group": "PROMOTED_SESSION_PRIMARY",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "deliverables/contracts/examples/source-span.json",
+      "promoted_group": "PROMOTED_SESSION_PRIMARY",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "deliverables/contracts/examples/work-package.json",
+      "promoted_group": "PROMOTED_SESSION_PRIMARY",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "deliverables/E12-CRE × E12-KAF_工程整合藍圖.md",
+      "promoted_group": "PROMOTED_SESSION_PRIMARY",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "deliverables/evaluation-arms.json",
+      "promoted_group": "PROMOTED_SESSION_PRIMARY",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "deliverables/goals.json",
+      "promoted_group": "PROMOTED_SESSION_PRIMARY",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "deliverables/hy-ltk-absorb-map.json",
+      "promoted_group": "PROMOTED_SESSION_PRIMARY",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "deliverables/intent-traceability.json",
+      "promoted_group": "PROMOTED_SESSION_PRIMARY",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "deliverables/requirements.json",
+      "promoted_group": "PROMOTED_SESSION_PRIMARY",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "deliverables/unresolved-crs.json",
+      "promoted_group": "PROMOTED_SESSION_PRIMARY",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "deliverables/work-packages.json",
+      "promoted_group": "PROMOTED_SESSION_PRIMARY",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "evidence/aes-activate-R1.txt",
+      "promoted_group": "CURRENT_CONTROL_ASSURANCE_OR_COMMAND_RECEIPT",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "evidence/aes-activate-R2.txt",
+      "promoted_group": "CURRENT_CONTROL_ASSURANCE_OR_COMMAND_RECEIPT",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "evidence/aes-bind-goal.txt",
+      "promoted_group": "CURRENT_CONTROL_ASSURANCE_OR_COMMAND_RECEIPT",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "evidence/ckrs-brief.stdout.txt",
+      "promoted_group": "CURRENT_CONTROL_ASSURANCE_OR_COMMAND_RECEIPT",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "evidence/ckrs-jit-init.stdout.txt",
+      "promoted_group": "CURRENT_CONTROL_ASSURANCE_OR_COMMAND_RECEIPT",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "evidence/ckrs-ledger-summary.txt",
+      "promoted_group": "CURRENT_CONTROL_ASSURANCE_OR_COMMAND_RECEIPT",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "evidence/ckrs-manifest-build.txt",
+      "promoted_group": "CURRENT_CONTROL_ASSURANCE_OR_COMMAND_RECEIPT",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "evidence/ckrs-manifest-verify.txt",
+      "promoted_group": "CURRENT_CONTROL_ASSURANCE_OR_COMMAND_RECEIPT",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "evidence/ckrs-search-q1.stdout.txt",
+      "promoted_group": "CURRENT_CONTROL_ASSURANCE_OR_COMMAND_RECEIPT",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "evidence/ckrs-search-q1b.stdout.txt",
+      "promoted_group": "CURRENT_CONTROL_ASSURANCE_OR_COMMAND_RECEIPT",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "evidence/ckrs-search-q2.stdout.txt",
+      "promoted_group": "CURRENT_CONTROL_ASSURANCE_OR_COMMAND_RECEIPT",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "evidence/ckrs-search-q2b.stdout.txt",
+      "promoted_group": "CURRENT_CONTROL_ASSURANCE_OR_COMMAND_RECEIPT",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "evidence/ckrs-search-q3.stdout.txt",
+      "promoted_group": "CURRENT_CONTROL_ASSURANCE_OR_COMMAND_RECEIPT",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "evidence/ckrs-search-q3b.stdout.txt",
+      "promoted_group": "CURRENT_CONTROL_ASSURANCE_OR_COMMAND_RECEIPT",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "evidence/ckrs-search-q4.stdout.txt",
+      "promoted_group": "CURRENT_CONTROL_ASSURANCE_OR_COMMAND_RECEIPT",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "evidence/ckrs-search-q4b.stdout.txt",
+      "promoted_group": "CURRENT_CONTROL_ASSURANCE_OR_COMMAND_RECEIPT",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "evidence/jit-O0-done.json",
+      "promoted_group": "CURRENT_CONTROL_ASSURANCE_OR_COMMAND_RECEIPT",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "evidence/jit-O1-done.json",
+      "promoted_group": "CURRENT_CONTROL_ASSURANCE_OR_COMMAND_RECEIPT",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "evidence/jit-O1b-done.json",
+      "promoted_group": "CURRENT_CONTROL_ASSURANCE_OR_COMMAND_RECEIPT",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "evidence/jit-O2-done.json",
+      "promoted_group": "CURRENT_CONTROL_ASSURANCE_OR_COMMAND_RECEIPT",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "evidence/jit-O3-done.json",
+      "promoted_group": "CURRENT_CONTROL_ASSURANCE_OR_COMMAND_RECEIPT",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "evidence/jit-O3b-done.json",
+      "promoted_group": "CURRENT_CONTROL_ASSURANCE_OR_COMMAND_RECEIPT",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "evidence/jit-O4-done.json",
+      "promoted_group": "CURRENT_CONTROL_ASSURANCE_OR_COMMAND_RECEIPT",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "evidence/jit-O5-done.json",
+      "promoted_group": "CURRENT_CONTROL_ASSURANCE_OR_COMMAND_RECEIPT",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "evidence/jit-O6-done.json",
+      "promoted_group": "CURRENT_CONTROL_ASSURANCE_OR_COMMAND_RECEIPT",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "evidence/jit-O7-done.json",
+      "promoted_group": "CURRENT_CONTROL_ASSURANCE_OR_COMMAND_RECEIPT",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "evidence/jit-O8-done.json",
+      "promoted_group": "CURRENT_CONTROL_ASSURANCE_OR_COMMAND_RECEIPT",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "evidence/report-audit.stdout.json",
+      "promoted_group": "CURRENT_CONTROL_ASSURANCE_OR_COMMAND_RECEIPT",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "evidence/unit-tests.txt",
+      "promoted_group": "CURRENT_CONTROL_ASSURANCE_OR_COMMAND_RECEIPT",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "HANDOFF.md",
+      "promoted_group": "SESSION_DOCUMENT",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "harness/build_bundle.py",
+      "promoted_group": "PROMOTED_CURRENT_VERIFICATION_HARNESS",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "harness/build_main_manifest.py",
+      "promoted_group": "PROMOTED_CURRENT_VERIFICATION_HARNESS",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "harness/build_repo_main_manifest.py",
+      "promoted_group": "PROMOTED_CURRENT_VERIFICATION_HARNESS",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "harness/e12_gate.py",
+      "promoted_group": "PROMOTED_CURRENT_VERIFICATION_HARNESS",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "harness/e12_verify.py",
+      "promoted_group": "PROMOTED_CURRENT_VERIFICATION_HARNESS",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "harness/secret_scan.py",
+      "promoted_group": "PROMOTED_CURRENT_VERIFICATION_HARNESS",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "harness/test_e12_gate.py",
+      "promoted_group": "PROMOTED_CURRENT_VERIFICATION_HARNESS",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "PLAN.md",
+      "promoted_group": "SESSION_DOCUMENT",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "README.md",
+      "promoted_group": "SESSION_DOCUMENT",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "research/brief.json",
+      "promoted_group": "RESEARCH_SUPPORT",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "research/coverage-outline.md",
+      "promoted_group": "RESEARCH_SUPPORT",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "research/delivery-manifest.json",
+      "promoted_group": "PROMOTED_CURRENT_RESEARCH_RECORD",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "research/evidence-ledger.json",
+      "promoted_group": "PROMOTED_CURRENT_RESEARCH_RECORD",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "research/inputs/inherited-evidence-ledger.json",
+      "promoted_group": "INHERITED_INPUT_NOT_PRIMARY",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "research/jit-state.json",
+      "promoted_group": "PROMOTED_CURRENT_RESEARCH_RECORD",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "research/lanes/canonical_intent/claims.json",
+      "promoted_group": "SUPPORTING_READ_TIME_EVIDENCE",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "research/lanes/canonical_intent/coverage.json",
+      "promoted_group": "SUPPORTING_READ_TIME_EVIDENCE",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "research/lanes/canonical_intent/REPORT.md",
+      "promoted_group": "SUPPORTING_READ_TIME_EVIDENCE",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "research/lanes/e12_cre_kaf/claims.json",
+      "promoted_group": "SUPPORTING_READ_TIME_EVIDENCE",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "research/lanes/e12_cre_kaf/coverage.json",
+      "promoted_group": "SUPPORTING_READ_TIME_EVIDENCE",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "research/lanes/e12_cre_kaf/REPORT.md",
+      "promoted_group": "SUPPORTING_READ_TIME_EVIDENCE",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "research/lanes/lower_lineage/claims.json",
+      "promoted_group": "SUPPORTING_READ_TIME_EVIDENCE",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "research/lanes/lower_lineage/coverage.json",
+      "promoted_group": "SUPPORTING_READ_TIME_EVIDENCE",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "research/lanes/lower_lineage/HY_WORKSPACE_ADDENDUM.md",
+      "promoted_group": "SUPPORTING_READ_TIME_EVIDENCE",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "research/lanes/lower_lineage/hy_workspace_claims.json",
+      "promoted_group": "SUPPORTING_READ_TIME_EVIDENCE",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "research/lanes/lower_lineage/REPORT.md",
+      "promoted_group": "SUPPORTING_READ_TIME_EVIDENCE",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "research/lanes/redteam_gap/claims.json",
+      "promoted_group": "SUPPORTING_READ_TIME_EVIDENCE",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "research/lanes/redteam_gap/gaps.json",
+      "promoted_group": "SUPPORTING_READ_TIME_EVIDENCE",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "research/lanes/redteam_gap/REPORT.md",
+      "promoted_group": "SUPPORTING_READ_TIME_EVIDENCE",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "research/lanes/sunf_upper/claims.json",
+      "promoted_group": "SUPPORTING_READ_TIME_EVIDENCE",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "research/lanes/sunf_upper/coverage.json",
+      "promoted_group": "SUPPORTING_READ_TIME_EVIDENCE",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "research/lanes/sunf_upper/REPORT.md",
+      "promoted_group": "SUPPORTING_READ_TIME_EVIDENCE",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "research/query-summary.json",
+      "promoted_group": "RESEARCH_SUPPORT",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "research/registry.json",
+      "promoted_group": "RESEARCH_SUPPORT",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "research/report-audit.json",
+      "promoted_group": "PROMOTED_CURRENT_RESEARCH_RECORD",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "research/research-report.md",
+      "promoted_group": "PROMOTED_CURRENT_RESEARCH_RECORD",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "research/scope.json",
+      "promoted_group": "RESEARCH_SUPPORT",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "research/searches/q1_kaf_registry/query-ledger.json",
+      "promoted_group": "SUPPORTING_RETRIEVAL_EVIDENCE",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "research/searches/q1_kaf_registry/roots-snapshot.json",
+      "promoted_group": "SUPPORTING_RETRIEVAL_EVIDENCE",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "research/searches/q1b_e12_kaf/query-ledger.json",
+      "promoted_group": "SUPPORTING_RETRIEVAL_EVIDENCE",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "research/searches/q1b_e12_kaf/roots-snapshot.json",
+      "promoted_group": "SUPPORTING_RETRIEVAL_EVIDENCE",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "research/searches/q2_ctfe_navigator/query-ledger.json",
+      "promoted_group": "SUPPORTING_RETRIEVAL_EVIDENCE",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "research/searches/q2_ctfe_navigator/roots-snapshot.json",
+      "promoted_group": "SUPPORTING_RETRIEVAL_EVIDENCE",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "research/searches/q2b_navigator/query-ledger.json",
+      "promoted_group": "SUPPORTING_RETRIEVAL_EVIDENCE",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "research/searches/q2b_navigator/roots-snapshot.json",
+      "promoted_group": "SUPPORTING_RETRIEVAL_EVIDENCE",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "research/searches/q3_sunf_effect/query-ledger.json",
+      "promoted_group": "SUPPORTING_RETRIEVAL_EVIDENCE",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "research/searches/q3_sunf_effect/roots-snapshot.json",
+      "promoted_group": "SUPPORTING_RETRIEVAL_EVIDENCE",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "research/searches/q3b_effect_receipt/query-ledger.json",
+      "promoted_group": "SUPPORTING_RETRIEVAL_EVIDENCE",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "research/searches/q3b_effect_receipt/roots-snapshot.json",
+      "promoted_group": "SUPPORTING_RETRIEVAL_EVIDENCE",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "research/searches/q4_eval_maturity/query-ledger.json",
+      "promoted_group": "SUPPORTING_RETRIEVAL_EVIDENCE",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "research/searches/q4_eval_maturity/roots-snapshot.json",
+      "promoted_group": "SUPPORTING_RETRIEVAL_EVIDENCE",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "research/searches/q4b_not_run/query-ledger.json",
+      "promoted_group": "SUPPORTING_RETRIEVAL_EVIDENCE",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "research/searches/q4b_not_run/roots-snapshot.json",
+      "promoted_group": "SUPPORTING_RETRIEVAL_EVIDENCE",
+      "in_disposable_or_tmp_layer": false
+    },
+    {
+      "path": "research/source-inventory.json",
+      "promoted_group": "PROMOTED_CURRENT_RESEARCH_RECORD",
+      "in_disposable_or_tmp_layer": false
+    }
+  ],
+  "not_promoted_open_items": [
+    "CR-KAF-01..12",
+    "A0-A4 NOT_RUN evaluation arms",
+    "HY-LTK Workspace formal qualification/L3-L5/private corpus",
+    "SUNF production Runtime/LKG/signatures",
+    "Owner ACK/formal qualification/production release"
+  ]
+}

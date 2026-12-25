@@ -62,3 +62,17 @@
 ## 6. 可宣稱的最終句子
 
 「本 SESSION 完成並驗證可審核、可重算、可移交的《E12-CRE × E12-KAF_工程整合藍圖》候選方案，已納入 HY-LTK_Workspace 的唯讀隔離吸收規劃，並將全部非敏感內容、證據、收據與公開讀回 additive 發佈至 `shw097-team/E12-SUNF-VNMCE`；這不是正式產品 qualification、Owner ACK、J5、host attestation 或 production release。」
+
+---
+
+## 7. 升格／主 MANIFEST／工程衛生追加稽核（2026-12-25）
+
+本次追加稽核確認：
+
+1. **過審項目已升格為主用**：主藍圖、34 REQ、8 goals、20 WP、12 CR、HY-LTK_Workspace 吸收矩陣、13 strict definitions＋13 examples、86-test harness、bundle、研究報告、證據、fresh review、工具鏈與出版收據均位於本地指定資料夾並列為 `PROMOTED_SESSION_PRIMARY`／`PROMOTED_CURRENT_*`；沒有已過審主交付被留在 `tmp/`、`_work/` 或可棄候選層。完整映射見 `control/output-promotion-ledger.json`、`control/promotion-audit.json`。
+2. **已併入 repo 主 MANIFEST**：repo 根層 [`MANIFEST.json`](../../MANIFEST.json) 已由本次追加流程重建為 repo-wide main manifest，`included_sessions` 含 `e12-cre-kaf-blueprint-2026-12-25`，`files` 含本 SESSION 全部已升格檔案；根層 `README.md` 同步加入本 SESSION 入口。原 v3 與 `master-research-2026-12-24/` 內容保留，不改寫其歷史交付。
+3. **工程衛生整理**：刪除 4 個 exact duplicate（canonical 副本保留）並移除空 `tmp/`；刪除清單、bytes 與 SHA-256 記於 [`control/hygiene-ledger.json`](control/hygiene-ledger.json)。清理後全目錄 duplicate scan 為 `NO_EXACT_DUPLICATE_FILES`；`__pycache__`／`.pytest_cache`／`.pyc` 為 0。保留的 `research/inputs/inherited-evidence-ledger.json` 明列 `INHERITED_INPUT_NOT_PRIMARY`，不重複充作本輪主證據。
+4. **未升格項目維持 OPEN/HOLD**：CR-KAF-01..12、A0–A4 `NOT_RUN`、HY-LTK_Workspace formal qualification／L3–L5、SUNF production Runtime／RuntimeLKG、Owner ACK 與 production release 均仍為未升格待辦，不是錯置的主交付。
+5. **出版**：追加稽核的本地收據與主 MANIFEST 更新會以非 force fast-forward commit 推送；最終 remote main 與 commit/tree 以 live `git ls-remote` 及 `assurance/github/final-readback.json` 為準。
+
+本次追加稽核不改變 claim ceiling：`TEST_ENV_ONLY_NOT_HOST_ATTESTATION`；正式產品／Owner ACK／formal qualification／production Runtime／release 仍 `HOLD／FAIL-CLOSED`。

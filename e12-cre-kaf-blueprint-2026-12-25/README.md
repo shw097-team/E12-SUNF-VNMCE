@@ -57,3 +57,10 @@ python -B harness\secret_scan.py
 ## 邊界
 
 本交付不是 Owner ACK、formal qualification、J5、host attestation、production Runtime 或 release；不得把 86 tests、strict schema、CKRS audit 或 Git 出版升格為上述資格。
+
+## 升格與主 MANIFEST 狀態（2026-12-25 追加稽核）
+
+- Repo 根層 `MANIFEST.json` 已收錄本 SESSION 子目錄與 `included_sessions`；根層 `README.md` 已加入本 SESSION 入口。
+- 本 SESSION 通過稽核的主交付皆在本地指定資料夾並已升格為主用；無主交付置於 `tmp/` 或可棄層；精確重複檔與空 `tmp/` 已清理，詳見 `control/hygiene-ledger.json`、`control/promotion-audit.json`、`control/output-promotion-ledger.json`。
+- 未解 CR 與產品成熟度邊界不變：`HOLD／FAIL-CLOSED`、`TEST_ENV_ONLY`。
+

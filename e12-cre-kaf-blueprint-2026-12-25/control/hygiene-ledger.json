@@ -1,16 +1,48 @@
 {
   "schema_version": 1,
   "kind": "HYGIENE_LEDGER",
-  "generated_at": "2026-12-25T04:57:58.564263+00:00",
+  "generated_at": "2026-12-25T05:20:10.692702+00:00",
   "result": "CLEAN",
   "actions": [
     {
-      "action": "remove_temp_askpass_helper",
-      "paths": [
-        "e12-cre-kaf-blueprint-2026-12-25/tmp/askpass/askpass.cmd",
-        "e12-cre-kaf-blueprint-2026-12-25/tmp/askpass/askpass.ps1"
+      "action": "remove_exact_duplicates",
+      "files": [
+        {
+          "path": "deliverables/contracts/evidence-ledger.json",
+          "bytes": 168352,
+          "sha256": "e5d293a59b576850079ae5077e237bd009c356fad7963a7f3ad7a926a9b2d227",
+          "reason": "canonical remains research/evidence-ledger.json (identical SHA-256)",
+          "lifecycle": "DELETED_EXACT_DUPLICATE"
+        },
+        {
+          "path": "evidence/secret-scan.stdout.json",
+          "bytes": 335,
+          "sha256": "08717ae02bff57926bb46e2c81b7af485416699374f7209ec78d4dd0674bcbfe",
+          "reason": "canonical remains assurance/secret-scan.json (identical SHA-256)",
+          "lifecycle": "DELETED_EXACT_DUPLICATE"
+        },
+        {
+          "path": "evidence/aes-plan-revise-R2.txt",
+          "bytes": 8616,
+          "sha256": "8f9055059757235ce403895cb3abc7e702e6f7c3b57cbf6a6200efaad425c88b",
+          "reason": "canonical remains control/plan-revise-R2.json (identical SHA-256)",
+          "lifecycle": "DELETED_EXACT_DUPLICATE"
+        },
+        {
+          "path": "evidence/aes-plan-import.txt",
+          "bytes": 7442,
+          "sha256": "b7cbb5ad88bfa9d9b6f13911fd5f59beb4a6b277a971c3f5f8c2cce158d6cdf3",
+          "reason": "canonical remains control/plan-import-R1.json (identical SHA-256)",
+          "lifecycle": "DELETED_EXACT_DUPLICATE"
+        }
       ],
-      "reason": "temporary Git authentication helper; contained credential path reference only, no secret bytes; removed before metadata commit"
+      "total_files": 4,
+      "total_bytes": 184745
+    },
+    {
+      "action": "remove_empty_directory",
+      "path": "tmp",
+      "reason": "empty temporary directory after auth helper cleanup"
     }
   ],
   "cache_scan": {
@@ -18,8 +50,13 @@
     "pytest_cache": 0,
     "pyc": 0
   },
-  "tmp_files_remaining": 0,
-  "limitations": [
-    "Secret scan is pattern-based, not proof of absolute absence."
-  ]
+  "tmp_exists": false,
+  "notes": [
+    "Inherited prior-session evidence ledger retained as research/inputs/inherited-evidence-ledger.json with lifecycle INHERITED_INPUT; not counted as current primary deliverable.",
+    "All accepted/passed session deliverables are under the session root and listed by session MANIFEST plus repo root MANIFEST.",
+    "After deleting 4 exact duplicates, a full SHA-256 duplicate scan returned NO_EXACT_DUPLICATE_FILES.",
+    "Empty tmp/ directory removed; no disposable layer contains accepted/passed deliverables."
+  ],
+  "post_duplicate_scan": "NO_EXACT_DUPLICATE_FILES",
+  "remaining_empty_dirs": 0
 }

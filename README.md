@@ -1,4 +1,6 @@
 # E12 & SUNF-VNMCE — SUNF-VNMCE V2.0-HMGF 工程整合藍圖 v3
+> **2026-12-25 新增｜E12-CRE × E12-KAF 工程整合藍圖 SESSION**  
+> 本次交付位於 [`e12-cre-kaf-blueprint-2026-12-25/`](e12-cre-kaf-blueprint-2026-12-25/README.md)；結案／交接入口：[`CLOSEOUT.md`](e12-cre-kaf-blueprint-2026-12-25/CLOSEOUT.md)、[`HANDOFF.md`](e12-cre-kaf-blueprint-2026-12-25/HANDOFF.md)。本次以 CANONICAL PLAN 為主契約骨架、SUNF-VNMCE V2.0-HMGF v3 為上位契約章節，交付 E12-CRE × E12-KAF 工程整合藍圖、HY-LTK_Workspace 唯讀吸收規劃、strict schema/examples、86 tests、CKRS JIT 與 fresh review；全部本地收據維持 `TEST_ENV_ONLY`，正式產品／Owner ACK／production release 仍 `HOLD／FAIL-CLOSED`。Root [`MANIFEST.json`](MANIFEST.json) 已 additively 收錄本次子目錄，原 v3 與 `master-research-2026-12-24/` 內容保留。
 
 > **2026-12-24 新增｜AES × AES-CKRS LOOP 跨來源研究交付**  
 > 依使用者明確授權，本次交付已整合於原本的公開 repo，位置：[`master-research-2026-12-24/README.md`](master-research-2026-12-24/README.md)；本次結案與接班入口：[`CLOSEOUT.md`](master-research-2026-12-24/CLOSEOUT.md)、[`HANDOFF.md`](master-research-2026-12-24/HANDOFF.md)。此子目錄包含獨立完整的研究報告、65 檔來源清冊、327 條證據、AES 1.0.0／AES-CKRS 0.7.0 控制收據、JIT/LOOP/harness 與 fresh review；**不覆寫** repo 原有的 v3 藍圖、研究、manifest 或分支內容。原始 `source/` 全文沒有上傳（權利與體積限制）；公開的是研究整合、hash/manifest 與短逐字引文。

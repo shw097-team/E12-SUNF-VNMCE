@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
   "kind": "E12_CRE_KAF_MAIN_MANIFEST",
-  "generated_at": "2026-12-25T04:58:43.242148+00:00",
+  "generated_at": "2026-12-25T05:20:50.688230+00:00",
   "repo": "shw097-team/E12-SUNF-VNMCE",
   "branch": "main",
   "subdirectory": "e12-cre-kaf-blueprint-2026-12-25",
   "local_designated_folder": "AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/e12-cre-kaf-blueprint-2026-12-25",
-  "base_head_before_publish_commit": "7dc3f1466acc402ddf3d7e674d6a06c68bffc8a7",
+  "base_head_before_publish_commit": "0f1fbc6522eb5cfe80568b848362885182c367f4",
   "scope": "All files under session root except MANIFEST.json itself and dynamic GitHub readback receipts.",
   "self_exclusion_note": "MANIFEST.json is excluded because a file cannot contain its own stable sha256. Dynamic receipts are checked live after push.",
   "dynamic_receipts": [
@@ -19,18 +19,18 @@
       "reason": "Final closeout readback chain; verify with live Git object and file hash."
     }
   ],
-  "file_count": 142,
-  "total_bytes": 1901418,
+  "file_count": 140,
+  "total_bytes": 1755512,
   "lifecycle_counts": {
-    "CONTROL_RECORD_OR_LEDGER": 18,
+    "CONTROL_RECORD_OR_LEDGER": 19,
     "CURRENT_ASSURANCE_RECEIPT": 3,
-    "CURRENT_COMMAND_RECEIPT": 32,
+    "CURRENT_COMMAND_RECEIPT": 29,
     "CURRENT_TOOLCHAIN_RECEIPT": 4,
     "INDEPENDENT_REVIEW_RECORD": 1,
     "INHERITED_OR_SUPERSEDED_INPUT": 1,
     "PROMOTED_CURRENT_RESEARCH_RECORD": 4,
-    "PROMOTED_CURRENT_VERIFICATION_HARNESS": 6,
-    "PROMOTED_SESSION_PRIMARY": 29,
+    "PROMOTED_CURRENT_VERIFICATION_HARNESS": 7,
+    "PROMOTED_SESSION_PRIMARY": 28,
     "RESEARCH_SUPPORT": 7,
     "SESSION_DOCUMENT": 4,
     "SUPPORTING_LANE_EVIDENCE": 17,
@@ -53,13 +53,13 @@
     {
       "path": "assurance/e12-verify.json",
       "bytes": 4503,
-      "sha256": "a21d52c1851b5d1bd325896378dca39975ddfdc8eb5ff41c9d0b7cfe5d95be7a",
+      "sha256": "ae728c9c90335d3f057449f63590bedf5fc391717a48e114c70245d2561cbfa3",
       "lifecycle": "CURRENT_ASSURANCE_RECEIPT"
     },
     {
       "path": "assurance/final-verification.json",
-      "bytes": 2834,
-      "sha256": "a5e1fa8d72fa2da82091ea02802b51e8c83787fb4c00829699616d8e56c54a46",
+      "bytes": 3384,
+      "sha256": "b414bc3279d954674fb36b586271ffc1185ef098502096e262aeb68bbdc84f02",
       "lifecycle": "CURRENT_ASSURANCE_RECEIPT"
     },
     {
@@ -136,8 +136,8 @@
     },
     {
       "path": "CLOSEOUT.md",
-      "bytes": 6682,
-      "sha256": "d1bb4e7d1d5679d59c4fdef46655abc58d01b301fd2296bb6b0471ca210b0190",
+      "bytes": 8810,
+      "sha256": "538ebd205a7f1a283803b3ce96b9a510d8ee269a03ed980fa19840be789fb720",
       "lifecycle": "SESSION_DOCUMENT"
     },
     {
@@ -184,14 +184,20 @@
     },
     {
       "path": "control/hygiene-ledger.json",
-      "bytes": 734,
-      "sha256": "bca82d827f926daea75a1eee7afdee27006dd2babec7e9bc94ba07682ab1084b",
+      "bytes": 2516,
+      "sha256": "4a42aaafe859c3cdc458ce6f3e607b2a8e44e45f395317e10491071a4d3f2420",
       "lifecycle": "CONTROL_RECORD_OR_LEDGER"
     },
     {
       "path": "control/LANE_MATRIX_R1.json",
       "bytes": 2305,
       "sha256": "3c181875b4482f48b999a7a299ac527fde34e8d55dd258dd43a893e95e9ec039",
+      "lifecycle": "CONTROL_RECORD_OR_LEDGER"
+    },
+    {
+      "path": "control/output-promotion-ledger.json",
+      "bytes": 26741,
+      "sha256": "7476bcdfcfccca4012ea639940133d5fbea5522c35f4b1de975b71ac6f9ea537",
       "lifecycle": "CONTROL_RECORD_OR_LEDGER"
     },
     {
@@ -232,8 +238,8 @@
     },
     {
       "path": "control/promotion-audit.json",
-      "bytes": 937,
-      "sha256": "8d3fb94c13dfa893b8c0838338c7408433aa0852dd2db1bf7f6b913d3abf2f60",
+      "bytes": 1778,
+      "sha256": "2516e27ecaa9f89a9b455198fe82f65c0bb01703bcba42c9c39fd15f943cdd4c",
       "lifecycle": "CONTROL_RECORD_OR_LEDGER"
     },
     {
@@ -252,12 +258,6 @@
       "path": "deliverables/contracts/e12-cre-kaf-integration-contract-v1.schema.json",
       "bytes": 19425,
       "sha256": "abf186a12708292ddf46270fd2002a1be36d55a56222261b6ea411e79b2eea92",
-      "lifecycle": "PROMOTED_SESSION_PRIMARY"
-    },
-    {
-      "path": "deliverables/contracts/evidence-ledger.json",
-      "bytes": 168352,
-      "sha256": "e5d293a59b576850079ae5077e237bd009c356fad7963a7f3ad7a926a9b2d227",
       "lifecycle": "PROMOTED_SESSION_PRIMARY"
     },
     {
@@ -402,18 +402,6 @@
       "path": "evidence/aes-bind-goal.txt",
       "bytes": 698,
       "sha256": "d70bc90f57aeeadef8a96dc00b53639f83f24274a8d24d3673a3ba0d51d690f3",
-      "lifecycle": "CURRENT_COMMAND_RECEIPT"
-    },
-    {
-      "path": "evidence/aes-plan-import.txt",
-      "bytes": 7442,
-      "sha256": "b7cbb5ad88bfa9d9b6f13911fd5f59beb4a6b277a971c3f5f8c2cce158d6cdf3",
-      "lifecycle": "CURRENT_COMMAND_RECEIPT"
-    },
-    {
-      "path": "evidence/aes-plan-revise-R2.txt",
-      "bytes": 8616,
-      "sha256": "8f9055059757235ce403895cb3abc7e702e6f7c3b57cbf6a6200efaad425c88b",
       "lifecycle": "CURRENT_COMMAND_RECEIPT"
     },
     {
@@ -567,12 +555,6 @@
       "lifecycle": "CURRENT_COMMAND_RECEIPT"
     },
     {
-      "path": "evidence/secret-scan.stdout.json",
-      "bytes": 335,
-      "sha256": "08717ae02bff57926bb46e2c81b7af485416699374f7209ec78d4dd0674bcbfe",
-      "lifecycle": "CURRENT_COMMAND_RECEIPT"
-    },
-    {
       "path": "evidence/unit-tests.txt",
       "bytes": 190,
       "sha256": "eb281f52968ee12f82b2dd7426775ff849dd623c5a4f6017f057248dfd33b948",
@@ -580,8 +562,8 @@
     },
     {
       "path": "HANDOFF.md",
-      "bytes": 5060,
-      "sha256": "17b26f0381a8a6f39531b3f352de1ac02d00db6283ba6ee3ba420c089ccb58b1",
+      "bytes": 6459,
+      "sha256": "82b856588ad33f8b6620b41480ca3dc6ea15544c16aea60dae7d2f463c09edbf",
       "lifecycle": "SESSION_DOCUMENT"
     },
     {
@@ -594,6 +576,12 @@
       "path": "harness/build_main_manifest.py",
       "bytes": 4159,
       "sha256": "457a78f5683800def77e82a7436451630d637de685d943979676145c1ca3e448",
+      "lifecycle": "PROMOTED_CURRENT_VERIFICATION_HARNESS"
+    },
+    {
+      "path": "harness/build_repo_main_manifest.py",
+      "bytes": 4825,
+      "sha256": "2a09e2c3ee62a48729e70b9f840ce7997b8981248d2bf811782a4e6dd4439d6f",
       "lifecycle": "PROMOTED_CURRENT_VERIFICATION_HARNESS"
     },
     {
@@ -628,8 +616,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 4954,
-      "sha256": "0b4b22cc0835f64e23741f97bc68857241a306dae7cfaa2a42ebce2d25d7eeca",
+      "bytes": 5527,
+      "sha256": "2436aaf07eb62df545509d8e6fbbca5f0f55a6b6775ef8938baee3cce34f432d",
       "lifecycle": "SESSION_DOCUMENT"
     },
     {
