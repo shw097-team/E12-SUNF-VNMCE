@@ -1,0 +1,907 @@
+{
+  "schema_version": 1,
+  "kind": "AMBP_REQUIREMENT_CATALOG",
+  "asset_domain": "E12-CRE_x_E12-KAF",
+  "revision": "2026.12.26-ambp-v1.0-full-scope",
+  "requirements": [
+    {
+      "schema_version": 1,
+      "kind": "AMBPRequirement",
+      "req_id": "AMBP-E12-R001",
+      "asset_domain": "E12-CRE_x_E12-KAF",
+      "statement": "文件上位順序必須嚴格為 SUNF-HMGF 討論 > E12-CRE×KAF 討論 > 12-EDD 全域藍圖 > 12-EDD 字典 > 道德經本體論 > HQMCF-QFC；排序只解文件法位，不混同權威域。",
+      "priority": "P0",
+      "category": "kaf_core",
+      "source_locator": "E12 v2 §00.1-§00.4、§04.1-§04.3",
+      "source_req_id": "REQ-KAF-001",
+      "acceptance_refs": [
+        "AC-E12-R001"
+      ],
+      "construction_phase": "P0",
+      "status": "MAIN_EXECUTABLE_CONSTRUCTION_REQUIREMENT",
+      "qualification_state": "NOT_RUN_AT_AMBP_COMPILATION"
+    },
+    {
+      "schema_version": 1,
+      "kind": "AMBPRequirement",
+      "req_id": "AMBP-E12-R002",
+      "asset_domain": "E12-CRE_x_E12-KAF",
+      "statement": "新藍圖必須以 CANONICAL PLAN v2.0-upgraded 的 00–05 章為主契約骨架，SUNF-VNMCE V2.0-HMGF 藍圖 v3 的責任／Handoff／Effect／Assurance／LKG 為上位契約章節。",
+      "priority": "P0",
+      "category": "kaf_core",
+      "source_locator": "E12 v2 §00.1-§00.4、§04.1-§04.3",
+      "source_req_id": "REQ-KAF-002",
+      "acceptance_refs": [
+        "AC-E12-R002"
+      ],
+      "construction_phase": "P0",
+      "status": "MAIN_EXECUTABLE_CONSTRUCTION_REQUIREMENT",
+      "qualification_state": "NOT_RUN_AT_AMBP_COMPILATION"
+    },
+    {
+      "schema_version": 1,
+      "kind": "AMBPRequirement",
+      "req_id": "AMBP-E12-R003",
+      "asset_domain": "E12-CRE_x_E12-KAF",
+      "statement": "唯一工程控制面為 AES，唯一研究證據面為 AES-CKRS，唯一知識 Registry 為 E12-KAF，唯一 Runtime 為 SUNF-VNMCE；不得建第二排程器／Registry／Runtime／ECP／TQAEP。",
+      "priority": "P0",
+      "category": "kaf_core",
+      "source_locator": "E12 v2 §00.1-§00.4、§04.1-§04.3",
+      "source_req_id": "REQ-KAF-003",
+      "acceptance_refs": [
+        "AC-E12-R003"
+      ],
+      "construction_phase": "P0",
+      "status": "MAIN_EXECUTABLE_CONSTRUCTION_REQUIREMENT",
+      "qualification_state": "NOT_RUN_AT_AMBP_COMPILATION"
+    },
+    {
+      "schema_version": 1,
+      "kind": "AMBPRequirement",
+      "req_id": "AMBP-E12-R004",
+      "asset_domain": "E12-CRE_x_E12-KAF",
+      "statement": "E12-CRE 必須保留由靜態字典升級為動態科研引擎的原意：持續發現、反證、形式化、實驗、蒸餾、工程化與知識更新。",
+      "priority": "P0",
+      "category": "kaf_core",
+      "source_locator": "E12 v2 §01.1-§01.5、§06.2",
+      "source_req_id": "REQ-KAF-004",
+      "acceptance_refs": [
+        "AC-E12-R004"
+      ],
+      "construction_phase": "P0",
+      "status": "MAIN_EXECUTABLE_CONSTRUCTION_REQUIREMENT",
+      "qualification_state": "NOT_RUN_AT_AMBP_COMPILATION"
+    },
+    {
+      "schema_version": 1,
+      "kind": "AMBPRequirement",
+      "req_id": "AMBP-E12-R005",
+      "asset_domain": "E12-CRE_x_E12-KAF",
+      "statement": "E12-KAF 必須採單一 Registry，以五類邏輯資產視圖（Knowledge、Algorithm、Function、Code、Data）呈現，不得實作成五套隔離資料庫。",
+      "priority": "P0",
+      "category": "kaf_core",
+      "source_locator": "E12 v2 §01.1-§01.5、§06.2",
+      "source_req_id": "REQ-KAF-005",
+      "acceptance_refs": [
+        "AC-E12-R005"
+      ],
+      "construction_phase": "P1",
+      "status": "MAIN_EXECUTABLE_CONSTRUCTION_REQUIREMENT",
+      "qualification_state": "NOT_RUN_AT_AMBP_COMPILATION"
+    },
+    {
+      "schema_version": 1,
+      "kind": "AMBPRequirement",
+      "req_id": "AMBP-E12-R006",
+      "asset_domain": "E12-CRE_x_E12-KAF",
+      "statement": "Registry 必須 append-only：revision 單調增加、parent_digest 指向前版；同 stable_id+revision 內容 digest 不同時 QUARANTINE，禁原地覆寫。",
+      "priority": "P0",
+      "category": "kaf_core",
+      "source_locator": "E12 v2 §06.2-§06.5",
+      "source_req_id": "REQ-KAF-006",
+      "acceptance_refs": [
+        "AC-E12-R006"
+      ],
+      "construction_phase": "P1",
+      "status": "MAIN_EXECUTABLE_CONSTRUCTION_REQUIREMENT",
+      "qualification_state": "NOT_RUN_AT_AMBP_COMPILATION"
+    },
+    {
+      "schema_version": 1,
+      "kind": "AMBPRequirement",
+      "req_id": "AMBP-E12-R007",
+      "asset_domain": "E12-CRE_x_E12-KAF",
+      "statement": "typed edges 必須記錄端點、revision、digest、type 與 scope；來源修訂／撤回時沿反向依賴遞迴標記 STALE，衍生視圖可重建且不得反向改 canonical digest。",
+      "priority": "P0",
+      "category": "kaf_core",
+      "source_locator": "E12 v2 §06.2-§06.5",
+      "source_req_id": "REQ-KAF-007",
+      "acceptance_refs": [
+        "AC-E12-R007"
+      ],
+      "construction_phase": "P1",
+      "status": "MAIN_EXECUTABLE_CONSTRUCTION_REQUIREMENT",
+      "qualification_state": "NOT_RUN_AT_AMBP_COMPILATION"
+    },
+    {
+      "schema_version": 1,
+      "kind": "AMBPRequirement",
+      "req_id": "AMBP-E12-R008",
+      "asset_domain": "E12-CRE_x_E12-KAF",
+      "statement": "資產狀態機固定 RAW、CANDIDATE、SUPPORTED、QUALIFIED、CONFLICTED、STALE、REJECTED、SUPERSEDED；任何狀態不得直接推導作用權限。",
+      "priority": "P0",
+      "category": "kaf_core",
+      "source_locator": "E12 v2 §06.2-§06.5",
+      "source_req_id": "REQ-KAF-008",
+      "acceptance_refs": [
+        "AC-E12-R008"
+      ],
+      "construction_phase": "P1",
+      "status": "MAIN_EXECUTABLE_CONSTRUCTION_REQUIREMENT",
+      "qualification_state": "NOT_RUN_AT_AMBP_COMPILATION"
+    },
+    {
+      "schema_version": 1,
+      "kind": "AMBPRequirement",
+      "req_id": "AMBP-E12-R009",
+      "asset_domain": "E12-CRE_x_E12-KAF",
+      "statement": "valid_from／valid_to／observation_time 與 recorded_at 必須分欄；查詢採 as_of 事件投影，不得改寫歷史 revision。",
+      "priority": "P0",
+      "category": "kaf_core",
+      "source_locator": "E12 v2 §06.2-§06.5",
+      "source_req_id": "REQ-KAF-009",
+      "acceptance_refs": [
+        "AC-E12-R009"
+      ],
+      "construction_phase": "P1",
+      "status": "MAIN_EXECUTABLE_CONSTRUCTION_REQUIREMENT",
+      "qualification_state": "NOT_RUN_AT_AMBP_COMPILATION"
+    },
+    {
+      "schema_version": 1,
+      "kind": "AMBPRequirement",
+      "req_id": "AMBP-E12-R010",
+      "asset_domain": "E12-CRE_x_E12-KAF",
+      "statement": "來源採 local-first，逐來源保存 edition、rights_ref、license、locator、digest 與 span；缺來源／權利者不得入正式 Registry。",
+      "priority": "P0",
+      "category": "kaf_core",
+      "source_locator": "E12 v2 §01.3、§06.3",
+      "source_req_id": "REQ-KAF-010",
+      "acceptance_refs": [
+        "AC-E12-R010"
+      ],
+      "construction_phase": "P2",
+      "status": "MAIN_EXECUTABLE_CONSTRUCTION_REQUIREMENT",
+      "qualification_state": "NOT_RUN_AT_AMBP_COMPILATION"
+    },
+    {
+      "schema_version": 1,
+      "kind": "AMBPRequirement",
+      "req_id": "AMBP-E12-R011",
+      "asset_domain": "E12-CRE_x_E12-KAF",
+      "statement": "無來源即無規範：每個 requirement、claim、mapping 與 gate 必須有可重算 source locator 或明列缺失並隔離。",
+      "priority": "P0",
+      "category": "kaf_core",
+      "source_locator": "E12 v2 §01.3、§06.3",
+      "source_req_id": "REQ-KAF-011",
+      "acceptance_refs": [
+        "AC-E12-R011"
+      ],
+      "construction_phase": "P2",
+      "status": "MAIN_EXECUTABLE_CONSTRUCTION_REQUIREMENT",
+      "qualification_state": "NOT_RUN_AT_AMBP_COMPILATION"
+    },
+    {
+      "schema_version": 1,
+      "kind": "AMBPRequirement",
+      "req_id": "AMBP-E12-R012",
+      "asset_domain": "E12-CRE_x_E12-KAF",
+      "statement": "E12-CTFE 必須維持 D0–D7 雙階段候選工程流程；每個階段輸出 candidate typed contract，缺證據不得進入下一階段。",
+      "priority": "P0",
+      "category": "kaf_core",
+      "source_locator": "E12 v2 §06.6、§11.1",
+      "source_req_id": "REQ-KAF-012",
+      "acceptance_refs": [
+        "AC-E12-R012"
+      ],
+      "construction_phase": "P2",
+      "status": "MAIN_EXECUTABLE_CONSTRUCTION_REQUIREMENT",
+      "qualification_state": "NOT_RUN_AT_AMBP_COMPILATION"
+    },
+    {
+      "schema_version": 1,
+      "kind": "AMBPRequirement",
+      "req_id": "AMBP-E12-R013",
+      "asset_domain": "E12-CRE_x_E12-KAF",
+      "statement": "IR 層序固定 IR0–IR4，不得新增 IR5 或第二 IR；IR0–IR2 名稱與欄位在 schema 凍結前標 HOLD。",
+      "priority": "P0",
+      "category": "kaf_core",
+      "source_locator": "E12 v2 §06.6、§11.1",
+      "source_req_id": "REQ-KAF-013",
+      "acceptance_refs": [
+        "AC-E12-R013"
+      ],
+      "construction_phase": "P2",
+      "status": "MAIN_EXECUTABLE_CONSTRUCTION_REQUIREMENT",
+      "qualification_state": "NOT_RUN_AT_AMBP_COMPILATION"
+    },
+    {
+      "schema_version": 1,
+      "kind": "AMBPRequirement",
+      "req_id": "AMBP-E12-R014",
+      "asset_domain": "E12-CRE_x_E12-KAF",
+      "statement": "IR4 進入數理／量子候選域必須同時有 approved bridge、math guard 與 independent review；缺任一即 INSUFFICIENT_BRIDGE。",
+      "priority": "P0",
+      "category": "kaf_core",
+      "source_locator": "E12 v2 §06.6、§11.1",
+      "source_req_id": "REQ-KAF-014",
+      "acceptance_refs": [
+        "AC-E12-R014"
+      ],
+      "construction_phase": "P2",
+      "status": "MAIN_EXECUTABLE_CONSTRUCTION_REQUIREMENT",
+      "qualification_state": "NOT_RUN_AT_AMBP_COMPILATION"
+    },
+    {
+      "schema_version": 1,
+      "kind": "AMBPRequirement",
+      "req_id": "AMBP-E12-R015",
+      "asset_domain": "E12-CRE_x_E12-KAF",
+      "statement": "Engineering Navigator 必須依需求導向決策 REUSE、ADAPT、COMPOSE、EXTEND、RESEARCH、REJECT；非強制六階段漏斗，無合法映射可 REJECT。",
+      "priority": "P0",
+      "category": "kaf_core",
+      "source_locator": "E12 v2 §06.7",
+      "source_req_id": "REQ-KAF-015",
+      "acceptance_refs": [
+        "AC-E12-R015"
+      ],
+      "construction_phase": "P2",
+      "status": "MAIN_EXECUTABLE_CONSTRUCTION_REQUIREMENT",
+      "qualification_state": "NOT_RUN_AT_AMBP_COMPILATION"
+    },
+    {
+      "schema_version": 1,
+      "kind": "AMBPRequirement",
+      "req_id": "AMBP-E12-R016",
+      "asset_domain": "E12-CRE_x_E12-KAF",
+      "statement": "AFC 三元組固定 Algorithm／Function／Code，不得壓扁為單一物件；asset identity 須分 stable_id、kind、revision、record_digest，允許多對多 typed edges。",
+      "priority": "P0",
+      "category": "kaf_core",
+      "source_locator": "E12 v2 §06.8",
+      "source_req_id": "REQ-KAF-016",
+      "acceptance_refs": [
+        "AC-E12-R016"
+      ],
+      "construction_phase": "P2",
+      "status": "MAIN_EXECUTABLE_CONSTRUCTION_REQUIREMENT",
+      "qualification_state": "NOT_RUN_AT_AMBP_COMPILATION"
+    },
+    {
+      "schema_version": 1,
+      "kind": "AMBPRequirement",
+      "req_id": "AMBP-E12-R017",
+      "asset_domain": "E12-CRE_x_E12-KAF",
+      "statement": "Profile namespace 必須隔離 E10-10T、E12-11+1、PRIOR-11+1、HY-LTK、HQMCF-QFC、GENERAL；名冊未凍結不得混算。",
+      "priority": "P0",
+      "category": "kaf_core",
+      "source_locator": "E12 v2 §06.3-§06.5、§09.1-§09.2、§11.2",
+      "source_req_id": "REQ-KAF-017",
+      "acceptance_refs": [
+        "AC-E12-R017"
+      ],
+      "construction_phase": "P0",
+      "status": "MAIN_EXECUTABLE_CONSTRUCTION_REQUIREMENT",
+      "qualification_state": "NOT_RUN_AT_AMBP_COMPILATION"
+    },
+    {
+      "schema_version": 1,
+      "kind": "AMBPRequirement",
+      "req_id": "AMBP-E12-R018",
+      "asset_domain": "E12-CRE_x_E12-KAF",
+      "statement": "Registry envelope 至少含 stable_id、asset_type、profile、revision、parent_digest、content_digest、state、source_refs、typed_edges、qualification/revoke 欄位與 authority_granted=false。",
+      "priority": "P0",
+      "category": "kaf_core",
+      "source_locator": "E12 v2 §06.3-§06.5、§09.1-§09.2、§11.2",
+      "source_req_id": "REQ-KAF-018",
+      "acceptance_refs": [
+        "AC-E12-R018"
+      ],
+      "construction_phase": "P1",
+      "status": "MAIN_EXECUTABLE_CONSTRUCTION_REQUIREMENT",
+      "qualification_state": "NOT_RUN_AT_AMBP_COMPILATION"
+    },
+    {
+      "schema_version": 1,
+      "kind": "AMBPRequirement",
+      "req_id": "AMBP-E12-R019",
+      "asset_domain": "E12-CRE_x_E12-KAF",
+      "statement": "KAF→SUNF Handoff 必須是 strict typed request：ontology_version=GEN2_ONTOLOGY_V3、mapped_types 非空、TTL>0、authority_granted=false；不得夾帶 grant/lease。",
+      "priority": "P0",
+      "category": "kaf_core",
+      "source_locator": "E12 v2 §05.1-§05.5、§09.1-§09.3",
+      "source_req_id": "REQ-KAF-019",
+      "acceptance_refs": [
+        "AC-E12-R019"
+      ],
+      "construction_phase": "P5",
+      "status": "MAIN_EXECUTABLE_CONSTRUCTION_REQUIREMENT",
+      "qualification_state": "NOT_RUN_AT_AMBP_COMPILATION"
+    },
+    {
+      "schema_version": 1,
+      "kind": "AMBPRequirement",
+      "req_id": "AMBP-E12-R020",
+      "asset_domain": "E12-CRE_x_E12-KAF",
+      "statement": "Effect 安全：UNKNOWN 只先對帳並 SAFE_HOLD；NOT_APPLIED 同 key/payload/scope 最多一次重試；APPLIED 必備 actual readback；異 payload/scope 即 QUARANTINE。",
+      "priority": "P0",
+      "category": "kaf_core",
+      "source_locator": "E12 v2 §05.1-§05.5、§09.1-§09.3",
+      "source_req_id": "REQ-KAF-020",
+      "acceptance_refs": [
+        "AC-E12-R020"
+      ],
+      "construction_phase": "P5",
+      "status": "MAIN_EXECUTABLE_CONSTRUCTION_REQUIREMENT",
+      "qualification_state": "NOT_RUN_AT_AMBP_COMPILATION"
+    },
+    {
+      "schema_version": 1,
+      "kind": "AMBPRequirement",
+      "req_id": "AMBP-E12-R021",
+      "asset_domain": "E12-CRE_x_E12-KAF",
+      "statement": "獨立保證必須分離 provenance／independence／semantic_alignment／challenge 四軸、exact-set 與 fresh context；不得以平均分或作者自簽替代。",
+      "priority": "P0",
+      "category": "kaf_core",
+      "source_locator": "E12 v2 §05.1-§05.5、§09.1-§09.3",
+      "source_req_id": "REQ-KAF-021",
+      "acceptance_refs": [
+        "AC-E12-R021"
+      ],
+      "construction_phase": "P5",
+      "status": "MAIN_EXECUTABLE_CONSTRUCTION_REQUIREMENT",
+      "qualification_state": "NOT_RUN_AT_AMBP_COMPILATION"
+    },
+    {
+      "schema_version": 1,
+      "kind": "AMBPRequirement",
+      "req_id": "AMBP-E12-R022",
+      "asset_domain": "E12-CRE_x_E12-KAF",
+      "statement": "LKG 必須區分 PA local InstallLKG 與 SUNF production RuntimeLKG；未具 restore drill、effect-ledger checkpoint 與 Owner ACK 不得稱 production LKG。",
+      "priority": "P0",
+      "category": "kaf_core",
+      "source_locator": "E12 v2 §05.5、§11.2-§11.3",
+      "source_req_id": "REQ-KAF-022",
+      "acceptance_refs": [
+        "AC-E12-R022"
+      ],
+      "construction_phase": "P1",
+      "status": "MAIN_EXECUTABLE_CONSTRUCTION_REQUIREMENT",
+      "qualification_state": "NOT_RUN_AT_AMBP_COMPILATION"
+    },
+    {
+      "schema_version": 1,
+      "kind": "AMBPRequirement",
+      "req_id": "AMBP-E12-R023",
+      "asset_domain": "E12-CRE_x_E12-KAF",
+      "statement": "來源、資料礦、教程與工作區一律視為資料；不得執行或 import `.py/.exe/.dll/.pyc/.ps1/.zip`，不得讀 `.pem` 或憑證，公開交付前 secret scan 0 findings。",
+      "priority": "P0",
+      "category": "kaf_core",
+      "source_locator": "E12 v2 §04、§07、§11.4",
+      "source_req_id": "REQ-KAF-023",
+      "acceptance_refs": [
+        "AC-E12-R023"
+      ],
+      "construction_phase": "P0",
+      "status": "MAIN_EXECUTABLE_CONSTRUCTION_REQUIREMENT",
+      "qualification_state": "NOT_RUN_AT_AMBP_COMPILATION"
+    },
+    {
+      "schema_version": 1,
+      "kind": "AMBPRequirement",
+      "req_id": "AMBP-E12-R024",
+      "asset_domain": "E12-CRE_x_E12-KAF",
+      "statement": "技術選型採成熟輪子優先：Git／Markdown／JSON／SQLite/FTS5 為本地權威底座；QMD、Tree-sitter、DuckDB、Parquet、Docling 為可替換候選。",
+      "priority": "P0",
+      "category": "kaf_core",
+      "source_locator": "E12 v2 §01.6、§06.2",
+      "source_req_id": "REQ-KAF-024",
+      "acceptance_refs": [
+        "AC-E12-R024"
+      ],
+      "construction_phase": "P2",
+      "status": "MAIN_EXECUTABLE_CONSTRUCTION_REQUIREMENT",
+      "qualification_state": "NOT_RUN_AT_AMBP_COMPILATION"
+    },
+    {
+      "schema_version": 1,
+      "kind": "AMBPRequirement",
+      "req_id": "AMBP-E12-R025",
+      "asset_domain": "E12-CRE_x_E12-KAF",
+      "statement": "GraphRAG／大型向量平台／多 Agent 框架等不得預設導入；須先有任務量測與 CLI 契約，且不得取代 canonical Registry 或新增排程器。",
+      "priority": "P0",
+      "category": "kaf_core",
+      "source_locator": "E12 v2 §01.6、§06.2",
+      "source_req_id": "REQ-KAF-025",
+      "acceptance_refs": [
+        "AC-E12-R025"
+      ],
+      "construction_phase": "P2",
+      "status": "MAIN_EXECUTABLE_CONSTRUCTION_REQUIREMENT",
+      "qualification_state": "NOT_RUN_AT_AMBP_COMPILATION"
+    },
+    {
+      "schema_version": 1,
+      "kind": "AMBPRequirement",
+      "req_id": "AMBP-E12-R026",
+      "asset_domain": "E12-CRE_x_E12-KAF",
+      "statement": "施工必須先做單一垂直切片（授權 span→claim→候選→KAF record→負例→review），再擴域；不得先鋪全量平台。",
+      "priority": "P0",
+      "category": "kaf_core",
+      "source_locator": "E12 v2 §08.1-§08.5、§13.2",
+      "source_req_id": "REQ-KAF-026",
+      "acceptance_refs": [
+        "AC-E12-R026"
+      ],
+      "construction_phase": "P5",
+      "status": "MAIN_EXECUTABLE_CONSTRUCTION_REQUIREMENT",
+      "qualification_state": "NOT_RUN_AT_AMBP_COMPILATION"
+    },
+    {
+      "schema_version": 1,
+      "kind": "AMBPRequirement",
+      "req_id": "AMBP-E12-R027",
+      "asset_domain": "E12-CRE_x_E12-KAF",
+      "statement": "HY-LTK_Workspace v1.1.2-r3/v114 僅列 LOCAL_CANDIDATE_ENGINEERING_CLOSURE_VERIFIED；以主 manifest／main handoff 為唯讀來源，公開 commit 91a1148 僅作 bounded public projection。",
+      "priority": "P0",
+      "category": "kaf_core",
+      "source_locator": "E12 v2 §07.1-§07.6",
+      "source_req_id": "REQ-KAF-027",
+      "acceptance_refs": [
+        "AC-E12-R027"
+      ],
+      "construction_phase": "P3",
+      "status": "MAIN_EXECUTABLE_CONSTRUCTION_REQUIREMENT",
+      "qualification_state": "NOT_RUN_AT_AMBP_COMPILATION"
+    },
+    {
+      "schema_version": 1,
+      "kind": "AMBPRequirement",
+      "req_id": "AMBP-E12-R028",
+      "asset_domain": "E12-CRE_x_E12-KAF",
+      "statement": "HY-LTK 私有 ledger、CBETA 原文、holdout、私有來源定位與憑證永不公開或整庫入 KAF；只允許 id/裁決與 synthetic public projection。",
+      "priority": "P0",
+      "category": "kaf_core",
+      "source_locator": "E12 v2 §07.1-§07.6",
+      "source_req_id": "REQ-KAF-028",
+      "acceptance_refs": [
+        "AC-E12-R028"
+      ],
+      "construction_phase": "P3",
+      "status": "MAIN_EXECUTABLE_CONSTRUCTION_REQUIREMENT",
+      "qualification_state": "NOT_RUN_AT_AMBP_COMPILATION"
+    },
+    {
+      "schema_version": 1,
+      "kind": "AMBPRequirement",
+      "req_id": "AMBP-E12-R029",
+      "asset_domain": "E12-CRE_x_E12-KAF",
+      "statement": "HY-LTK 只能以唯讀 adapter 接入：不派工、不運行模型、不訓練、不授權、不發布、不自批；不得成為第二 Runtime、Gate 或 Registry。",
+      "priority": "P0",
+      "category": "kaf_core",
+      "source_locator": "E12 v2 §07.1-§07.6",
+      "source_req_id": "REQ-KAF-029",
+      "acceptance_refs": [
+        "AC-E12-R029"
+      ],
+      "construction_phase": "P3",
+      "status": "MAIN_EXECUTABLE_CONSTRUCTION_REQUIREMENT",
+      "qualification_state": "NOT_RUN_AT_AMBP_COMPILATION"
+    },
+    {
+      "schema_version": 1,
+      "kind": "AMBPRequirement",
+      "req_id": "AMBP-E12-R030",
+      "asset_domain": "E12-CRE_x_E12-KAF",
+      "statement": "HY-LTK 五類資產吸收必須先分類：Knowledge 條目／Algorithm 候選／Function 唯讀查詢介面／Code 公開測試子集／Data 合成 manifest 與 readback；其餘隔離為 SUPPORT_ONLY 或 HOLD。",
+      "priority": "P0",
+      "category": "kaf_core",
+      "source_locator": "E12 v2 §07.1-§07.6",
+      "source_req_id": "REQ-KAF-030",
+      "acceptance_refs": [
+        "AC-E12-R030"
+      ],
+      "construction_phase": "P3",
+      "status": "MAIN_EXECUTABLE_CONSTRUCTION_REQUIREMENT",
+      "qualification_state": "NOT_RUN_AT_AMBP_COMPILATION"
+    },
+    {
+      "schema_version": 1,
+      "kind": "AMBPRequirement",
+      "req_id": "AMBP-E12-R031",
+      "asset_domain": "E12-CRE_x_E12-KAF",
+      "statement": "A0–A4 評測在實跑前全部 NOT_RUN；不得捏造成本節省、成功率、品質改善或飛輪淨收益百分比。",
+      "priority": "P0",
+      "category": "kaf_core",
+      "source_locator": "E12 v2 §10.1-§10.3",
+      "source_req_id": "REQ-KAF-031",
+      "acceptance_refs": [
+        "AC-E12-R031"
+      ],
+      "construction_phase": "P5",
+      "status": "MAIN_EXECUTABLE_CONSTRUCTION_REQUIREMENT",
+      "qualification_state": "NOT_RUN_AT_AMBP_COMPILATION"
+    },
+    {
+      "schema_version": 1,
+      "kind": "AMBPRequirement",
+      "req_id": "AMBP-E12-R032",
+      "asset_domain": "E12-CRE_x_E12-KAF",
+      "statement": "所有缺口進入 CR/HOLD register；Owner/K0/Oracle/名冊/權利/schema/qualification 未關閉前，正式產品與 release 一律 HOLD／FAIL-CLOSED。",
+      "priority": "P0",
+      "category": "kaf_core",
+      "source_locator": "E12 v2 §11.1-§11.3、§13.3",
+      "source_req_id": "REQ-KAF-032",
+      "acceptance_refs": [
+        "AC-E12-R032"
+      ],
+      "construction_phase": "P0",
+      "status": "MAIN_EXECUTABLE_CONSTRUCTION_REQUIREMENT",
+      "qualification_state": "NOT_RUN_AT_AMBP_COMPILATION"
+    },
+    {
+      "schema_version": 1,
+      "kind": "AMBPRequirement",
+      "req_id": "AMBP-E12-R033",
+      "asset_domain": "E12-CRE_x_E12-KAF",
+      "statement": "Agent／Harness／Loop／ECP／TQAEP 僅作 legacy compatibility alias 或歷史詞；primary ontology 採 GEN2／MHC／SUNDF／E12-KAF 新詞。",
+      "priority": "P0",
+      "category": "kaf_core",
+      "source_locator": "E12 v2 §04、§06.3、附錄B",
+      "source_req_id": "REQ-KAF-033",
+      "acceptance_refs": [
+        "AC-E12-R033"
+      ],
+      "construction_phase": "P0",
+      "status": "MAIN_EXECUTABLE_CONSTRUCTION_REQUIREMENT",
+      "qualification_state": "NOT_RUN_AT_AMBP_COMPILATION"
+    },
+    {
+      "schema_version": 1,
+      "kind": "AMBPRequirement",
+      "req_id": "AMBP-E12-R034",
+      "asset_domain": "E12-CRE_x_E12-KAF",
+      "statement": "交付必含可重跑 harness、schema/examples、bundle、evidence ledger、closeout/handoff 與外部 AI 可讀 quickstart；本地 PASS 僅達 TEST_ENV_ONLY。",
+      "priority": "P0",
+      "category": "kaf_core",
+      "source_locator": "E12 v2 §12.1-§13.3",
+      "source_req_id": "REQ-KAF-034",
+      "acceptance_refs": [
+        "AC-E12-R034"
+      ],
+      "construction_phase": "P6",
+      "status": "MAIN_EXECUTABLE_CONSTRUCTION_REQUIREMENT",
+      "qualification_state": "NOT_RUN_AT_AMBP_COMPILATION"
+    },
+    {
+      "schema_version": 1,
+      "kind": "AMBPRequirement",
+      "req_id": "AMBP-E12-R035",
+      "asset_domain": "E12-CRE_x_E12-KAF",
+      "statement": "以指定六層上位順位與 CANONICAL PLAN 骨架審查兩份藍圖，不得反轉或混同權威域。",
+      "priority": "P0",
+      "category": "global_audit_overlay",
+      "source_locator": "global-integration-audit-2026-12-25/deliverables/remediation/requirements_remediated.json::REQ-GAUD-001；GAP_REMEDIATION_LEDGER.json",
+      "source_req_id": "REQ-GAUD-001",
+      "acceptance_refs": [
+        "AC-E12-R035"
+      ],
+      "construction_phase": "P0",
+      "status": "MAIN_EXECUTABLE_CONSTRUCTION_REQUIREMENT",
+      "qualification_state": "NOT_RUN_AT_AMBP_COMPILATION",
+      "overlay_acceptance_ref": [
+        "AC-GAUD-001"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "kind": "AMBPRequirement",
+      "req_id": "AMBP-E12-R036",
+      "asset_domain": "E12-CRE_x_E12-KAF",
+      "statement": "AuthoritySupersessionClause 未經 Owner ADR 不得宣稱取代上位，legacy ECP/TQAEP 不得成第二 authority。",
+      "priority": "P0",
+      "category": "global_audit_overlay",
+      "source_locator": "global-integration-audit-2026-12-25/deliverables/remediation/requirements_remediated.json::REQ-GAUD-002；GAP_REMEDIATION_LEDGER.json",
+      "source_req_id": "REQ-GAUD-002",
+      "acceptance_refs": [
+        "AC-E12-R036"
+      ],
+      "construction_phase": "P0",
+      "status": "MAIN_EXECUTABLE_CONSTRUCTION_REQUIREMENT",
+      "qualification_state": "NOT_RUN_AT_AMBP_COMPILATION",
+      "overlay_acceptance_ref": [
+        "AC-GAUD-002"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "kind": "AMBPRequirement",
+      "req_id": "AMBP-E12-R037",
+      "asset_domain": "E12-CRE_x_E12-KAF",
+      "statement": "SUNF 討論原始意圖七狀態、七路徑、QRAE、HFP/TY-UFP、DCL、PCRO 等不得遺失。",
+      "priority": "P0",
+      "category": "global_audit_overlay",
+      "source_locator": "global-integration-audit-2026-12-25/deliverables/remediation/requirements_remediated.json::REQ-GAUD-003；GAP_REMEDIATION_LEDGER.json",
+      "source_req_id": "REQ-GAUD-003",
+      "acceptance_refs": [
+        "AC-E12-R037"
+      ],
+      "construction_phase": "P0",
+      "status": "MAIN_EXECUTABLE_CONSTRUCTION_REQUIREMENT",
+      "qualification_state": "NOT_RUN_AT_AMBP_COMPILATION",
+      "overlay_acceptance_ref": [
+        "AC-GAUD-003"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "kind": "AMBPRequirement",
+      "req_id": "AMBP-E12-R038",
+      "asset_domain": "E12-CRE_x_E12-KAF",
+      "statement": "E12 討論 14 AES 能力、三向轉譯、科研四契約、AIKD、M01–M12、HY L01–L08 不得抽象或漏列。",
+      "priority": "P0",
+      "category": "global_audit_overlay",
+      "source_locator": "global-integration-audit-2026-12-25/deliverables/remediation/requirements_remediated.json::REQ-GAUD-004；GAP_REMEDIATION_LEDGER.json",
+      "source_req_id": "REQ-GAUD-004",
+      "acceptance_refs": [
+        "AC-E12-R038"
+      ],
+      "construction_phase": "P1",
+      "status": "MAIN_EXECUTABLE_CONSTRUCTION_REQUIREMENT",
+      "qualification_state": "NOT_RUN_AT_AMBP_COMPILATION",
+      "overlay_acceptance_ref": [
+        "AC-GAUD-004"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "kind": "AMBPRequirement",
+      "req_id": "AMBP-E12-R039",
+      "asset_domain": "E12-CRE_x_E12-KAF",
+      "statement": "所有 lane gaps 合併為單一 ledger，逐筆 disposition、root cause、oracle、residual hold。",
+      "priority": "P0",
+      "category": "global_audit_overlay",
+      "source_locator": "global-integration-audit-2026-12-25/deliverables/remediation/requirements_remediated.json::REQ-GAUD-005；GAP_REMEDIATION_LEDGER.json",
+      "source_req_id": "REQ-GAUD-005",
+      "acceptance_refs": [
+        "AC-E12-R039"
+      ],
+      "construction_phase": "P2",
+      "status": "MAIN_EXECUTABLE_CONSTRUCTION_REQUIREMENT",
+      "qualification_state": "NOT_RUN_AT_AMBP_COMPILATION",
+      "overlay_acceptance_ref": [
+        "AC-GAUD-005"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "kind": "AMBPRequirement",
+      "req_id": "AMBP-E12-R040",
+      "asset_domain": "E12-CRE_x_E12-KAF",
+      "statement": "E12 contract v2 對齊 SUNF v3 Handoff 並補齊 KAF envelope、TypedEdge、EffectIntent/Attempt/Receipt、ExecutionGrant。",
+      "priority": "P0",
+      "category": "global_audit_overlay",
+      "source_locator": "global-integration-audit-2026-12-25/deliverables/remediation/requirements_remediated.json::REQ-GAUD-006；GAP_REMEDIATION_LEDGER.json",
+      "source_req_id": "REQ-GAUD-006",
+      "acceptance_refs": [
+        "AC-E12-R040"
+      ],
+      "construction_phase": "P1",
+      "status": "MAIN_EXECUTABLE_CONSTRUCTION_REQUIREMENT",
+      "qualification_state": "NOT_RUN_AT_AMBP_COMPILATION",
+      "overlay_acceptance_ref": [
+        "AC-GAUD-006"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "kind": "AMBPRequirement",
+      "req_id": "AMBP-E12-R041",
+      "asset_domain": "E12-CRE_x_E12-KAF",
+      "statement": "四軸、IR4、Navigator、AFC、Maturity、Registry/Effect ledger 等硬 gate 需有正反例並真實執行。",
+      "priority": "P0",
+      "category": "global_audit_overlay",
+      "source_locator": "global-integration-audit-2026-12-25/deliverables/remediation/requirements_remediated.json::REQ-GAUD-007；GAP_REMEDIATION_LEDGER.json",
+      "source_req_id": "REQ-GAUD-007",
+      "acceptance_refs": [
+        "AC-E12-R041"
+      ],
+      "construction_phase": "P2",
+      "status": "MAIN_EXECUTABLE_CONSTRUCTION_REQUIREMENT",
+      "qualification_state": "NOT_RUN_AT_AMBP_COMPILATION",
+      "overlay_acceptance_ref": [
+        "AC-GAUD-007"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "kind": "AMBPRequirement",
+      "req_id": "AMBP-E12-R042",
+      "asset_domain": "E12-CRE_x_E12-KAF",
+      "statement": "SUNF 16 共同契約與 24 不變量逐項映射 owner/carrier/schema/gate/test/status；不得以名稱存在冒充實作。",
+      "priority": "P0",
+      "category": "global_audit_overlay",
+      "source_locator": "global-integration-audit-2026-12-25/deliverables/remediation/requirements_remediated.json::REQ-GAUD-008；GAP_REMEDIATION_LEDGER.json",
+      "source_req_id": "REQ-GAUD-008",
+      "acceptance_refs": [
+        "AC-E12-R042"
+      ],
+      "construction_phase": "P2",
+      "status": "MAIN_EXECUTABLE_CONSTRUCTION_REQUIREMENT",
+      "qualification_state": "NOT_RUN_AT_AMBP_COMPILATION",
+      "overlay_acceptance_ref": [
+        "AC-GAUD-008"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "kind": "AMBPRequirement",
+      "req_id": "AMBP-E12-R043",
+      "asset_domain": "E12-CRE_x_E12-KAF",
+      "statement": "全部來源具名工具、技術、選型、工作流、開源項目以 167-row matrix 具名並標狀態/防降級。",
+      "priority": "P0",
+      "category": "global_audit_overlay",
+      "source_locator": "global-integration-audit-2026-12-25/deliverables/remediation/requirements_remediated.json::REQ-GAUD-009；GAP_REMEDIATION_LEDGER.json",
+      "source_req_id": "REQ-GAUD-009",
+      "acceptance_refs": [
+        "AC-E12-R043"
+      ],
+      "construction_phase": "P3",
+      "status": "MAIN_EXECUTABLE_CONSTRUCTION_REQUIREMENT",
+      "qualification_state": "NOT_RUN_AT_AMBP_COMPILATION",
+      "overlay_acceptance_ref": [
+        "AC-GAUD-009"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "kind": "AMBPRequirement",
+      "req_id": "AMBP-E12-R044",
+      "asset_domain": "E12-CRE_x_E12-KAF",
+      "statement": "HQMCF namespace 使用 hqmcf-qfc-mcf；HY 使用合法 KAF state + disposition，private 不入庫。",
+      "priority": "P0",
+      "category": "global_audit_overlay",
+      "source_locator": "global-integration-audit-2026-12-25/deliverables/remediation/requirements_remediated.json::REQ-GAUD-010；GAP_REMEDIATION_LEDGER.json",
+      "source_req_id": "REQ-GAUD-010",
+      "acceptance_refs": [
+        "AC-E12-R044"
+      ],
+      "construction_phase": "P3",
+      "status": "MAIN_EXECUTABLE_CONSTRUCTION_REQUIREMENT",
+      "qualification_state": "NOT_RUN_AT_AMBP_COMPILATION",
+      "overlay_acceptance_ref": [
+        "AC-GAUD-010"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "kind": "AMBPRequirement",
+      "req_id": "AMBP-E12-R045",
+      "asset_domain": "E12-CRE_x_E12-KAF",
+      "statement": "文件數字、版本、tree digest、引用、snapshot 由 single numeric ledger／source reverse audit 重算。",
+      "priority": "P0",
+      "category": "global_audit_overlay",
+      "source_locator": "global-integration-audit-2026-12-25/deliverables/remediation/requirements_remediated.json::REQ-GAUD-011；GAP_REMEDIATION_LEDGER.json",
+      "source_req_id": "REQ-GAUD-011",
+      "acceptance_refs": [
+        "AC-E12-R045"
+      ],
+      "construction_phase": "P4",
+      "status": "MAIN_EXECUTABLE_CONSTRUCTION_REQUIREMENT",
+      "qualification_state": "NOT_RUN_AT_AMBP_COMPILATION",
+      "overlay_acceptance_ref": [
+        "AC-GAUD-011"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "kind": "AMBPRequirement",
+      "req_id": "AMBP-E12-R046",
+      "asset_domain": "E12-CRE_x_E12-KAF",
+      "statement": "Source reverse 檢查不得有 broken/out-of-range locator；舊 citation drift 要明確更正。",
+      "priority": "P0",
+      "category": "global_audit_overlay",
+      "source_locator": "global-integration-audit-2026-12-25/deliverables/remediation/requirements_remediated.json::REQ-GAUD-012；GAP_REMEDIATION_LEDGER.json",
+      "source_req_id": "REQ-GAUD-012",
+      "acceptance_refs": [
+        "AC-E12-R046"
+      ],
+      "construction_phase": "P4",
+      "status": "MAIN_EXECUTABLE_CONSTRUCTION_REQUIREMENT",
+      "qualification_state": "NOT_RUN_AT_AMBP_COMPILATION",
+      "overlay_acceptance_ref": [
+        "AC-GAUD-012"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "kind": "AMBPRequirement",
+      "req_id": "AMBP-E12-R047",
+      "asset_domain": "E12-CRE_x_E12-KAF",
+      "statement": "破壞性缺漏／47 redteam mutations 與跨文件回歸由 deterministic tests 與 verifier 檢出。",
+      "priority": "P0",
+      "category": "global_audit_overlay",
+      "source_locator": "global-integration-audit-2026-12-25/deliverables/remediation/requirements_remediated.json::REQ-GAUD-013；GAP_REMEDIATION_LEDGER.json",
+      "source_req_id": "REQ-GAUD-013",
+      "acceptance_refs": [
+        "AC-E12-R047"
+      ],
+      "construction_phase": "P5",
+      "status": "MAIN_EXECUTABLE_CONSTRUCTION_REQUIREMENT",
+      "qualification_state": "NOT_RUN_AT_AMBP_COMPILATION",
+      "overlay_acceptance_ref": [
+        "AC-GAUD-013"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "kind": "AMBPRequirement",
+      "req_id": "AMBP-E12-R048",
+      "asset_domain": "E12-CRE_x_E12-KAF",
+      "statement": "A0–A4／B0–B4 全 NOT_RUN；不得宣稱改善率、Owner ACK、formal qualification、J5、production release。",
+      "priority": "P0",
+      "category": "global_audit_overlay",
+      "source_locator": "global-integration-audit-2026-12-25/deliverables/remediation/requirements_remediated.json::REQ-GAUD-014；GAP_REMEDIATION_LEDGER.json",
+      "source_req_id": "REQ-GAUD-014",
+      "acceptance_refs": [
+        "AC-E12-R048"
+      ],
+      "construction_phase": "P5",
+      "status": "MAIN_EXECUTABLE_CONSTRUCTION_REQUIREMENT",
+      "qualification_state": "NOT_RUN_AT_AMBP_COMPILATION",
+      "overlay_acceptance_ref": [
+        "AC-GAUD-014"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "kind": "AMBPRequirement",
+      "req_id": "AMBP-E12-R049",
+      "asset_domain": "E12-CRE_x_E12-KAF",
+      "statement": "殘餘 runtime/Owner/rights/tool 實作缺口明列 OPEN_HOLD，不以文件修補冒充。",
+      "priority": "P0",
+      "category": "global_audit_overlay",
+      "source_locator": "global-integration-audit-2026-12-25/deliverables/remediation/requirements_remediated.json::REQ-GAUD-015；GAP_REMEDIATION_LEDGER.json",
+      "source_req_id": "REQ-GAUD-015",
+      "acceptance_refs": [
+        "AC-E12-R049"
+      ],
+      "construction_phase": "P6",
+      "status": "MAIN_EXECUTABLE_CONSTRUCTION_REQUIREMENT",
+      "qualification_state": "NOT_RUN_AT_AMBP_COMPILATION",
+      "overlay_acceptance_ref": [
+        "AC-GAUD-015"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "kind": "AMBPRequirement",
+      "req_id": "AMBP-E12-R050",
+      "asset_domain": "E12-CRE_x_E12-KAF",
+      "statement": "交付含可重跑 harness、CKRS strict report audit、delivery manifest、Git push 與 remote readback。",
+      "priority": "P0",
+      "category": "global_audit_overlay",
+      "source_locator": "global-integration-audit-2026-12-25/deliverables/remediation/requirements_remediated.json::REQ-GAUD-016；GAP_REMEDIATION_LEDGER.json",
+      "source_req_id": "REQ-GAUD-016",
+      "acceptance_refs": [
+        "AC-E12-R050"
+      ],
+      "construction_phase": "P7",
+      "status": "MAIN_EXECUTABLE_CONSTRUCTION_REQUIREMENT",
+      "qualification_state": "NOT_RUN_AT_AMBP_COMPILATION",
+      "overlay_acceptance_ref": [
+        "AC-GAUD-016"
+      ]
+    }
+  ],
+  "count": 50
+}

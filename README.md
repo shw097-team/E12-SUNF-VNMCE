@@ -1,112 +1,101 @@
-# E12 × SUNF-VNMCE｜全域工程整合升級與 AMBP 編製授權准入
+# E12 × SUNF-VNMCE｜全量 AMBP 施工基線與工程治理入口
 
-**目前狀態**：`OWNER_AUTHORIZED_ADMISSION_FOR_AMBP_COMPILATION`（中文：**授權准入 AMBP 編製**）  
-**Owner 授權日**：2026-12-25  
+**目前狀態**：`MAIN_EXECUTABLE_CONSTRUCTION_BASELINE`（中文：**新版 AMBP 主用 + 可執行施工**）  
+**Owner 直接指示日**：2026-12-26（本次 AMBP 編譯／檢測／修補／獨立審查授權）  
 **Canonical repo**：`https://github.com/shw097-team/E12-SUNF-VNMCE` @ `main`（public）  
-**最新 session**：[`ambp-compilation-admission-2026-12-25/`](ambp-compilation-admission-2026-12-25/README.md)  
-**最新結案／交接**：[`CLOSEOUT.md`](ambp-compilation-admission-2026-12-25/CLOSEOUT.md)｜[`HANDOFF.md`](ambp-compilation-admission-2026-12-25/HANDOFF.md)  
+**最新 session**：[`ambp-compilation-full-2026-12-26/`](ambp-compilation-full-2026-12-26/README.md)  
+**最新結案／交接**：[`CLOSEOUT.md`](ambp-compilation-full-2026-12-26/CLOSEOUT.md)｜[`HANDOFF.md`](ambp-compilation-full-2026-12-26/HANDOFF.md)  
 **Agent 規則**：[`AGENTS.md`](AGENTS.md)（任何 AI／工程接手者先讀）
 
-> 本狀態只表示兩份已受審藍圖與其測試證據已獲 Owner 明確授權，可作為**下一版 AMBP 編製**的 primary inputs。它不授予正式產品 qualification、Owner ACK for product release、J5、host attestation、SUNF product Runtime、actual provider effect/readback 或 production release；所有本地收據維持 `TEST_ENV_ONLY`。
+> 新版 AMBP 已經 fresh-context independent review v2 `ACCEPT`（0 blocking），作為主用＋可執行施工基線。這**不授予**正式產品 qualification、Owner ACK for product release、J5、host attestation、production release、`RUNTIME_EFFECT` scope、第二 Runtime／Registry／authority 或關閉 12 類 `OPEN_HOLD`。所有本地收據為 `TEST_ENV_ONLY`；正式 release 維持 `HOLD／FAIL-CLOSED`。
 
 ---
 
-## 1. 現行 canonical 藍圖（已准入）
+## 1. 現行可施工 AMBP（主用 + 可執行施工）
 
-| 文件 | 版本 | Bytes | SHA-256 | Manifest lifecycle |
+| 文件 | 版本 | Bytes | SHA-256 | 摘要 |
+|---|---|---:|---|---|
+| [`SUNF-VNMCE V2.0-HMGF_AMBP_v1.0.md`](ambp-compilation-full-2026-12-26/deliverables/SUNF-VNMCE%20V2.0-HMGF_AMBP_v1.0.md) | `2026.12.26-ambp-v1.0-full-scope` | 98,977 | `5005c683216dc627e9e69ac2399995448ff1624c0571032bb7a41127bbd77452` | 62 reqs／62 NOT_RUN acceptance／24 WPs／P0–P7／16 contracts／24 invariants／12 events／20 ADR／167 tools／12 holds |
+| [`E12-CRE × E12-KAF_AMBP_v1.0.md`](ambp-compilation-full-2026-12-26/deliverables/E12-CRE%20%C3%97%20E12-KAF_AMBP_v1.0.md) | `2026.12.26-ambp-v1.0-full-scope` | 75,555 | `25e25f05141a94b3cf618717f42245df7cfb6b5f06228340242822fc5528288e` | 50 reqs／50 NOT_RUN acceptance／20 WPs／P0–P7／34 KAF + 16 overlay／12 CRs／167 tools／12 holds |
+
+- **Strict bundles**：`ambp-compilation-full-2026-12-26/bundle/sunf-ambp/`（digest `38d3dc15…f4ea72`）、`bundle/e12-kaf-ambp/`（digest `323ec3e1…01c35`），由 Blueprint Compiler 0.6.0 編譯並通過 official `validate_bundle_v1(require_exact_six=True, require_open=True)`。
+- **獨立審查**：v1 `REJECT`（3 blocking，歷史保留）→ 修補 → v2 fresh-context reviewer `ACCEPT`、0 blocking，subject digest `96ee918b…09b1a4`（93 核心檔）。見 [`deliverables/AMBP_INDEPENDENT_REVIEW.md`](ambp-compilation-full-2026-12-26/deliverables/AMBP_INDEPENDENT_REVIEW.md) 與 [`assurance/independent-review-receipt.json`](ambp-compilation-full-2026-12-26/assurance/independent-review-receipt.json)。
+- **Final verification**：`assurance/ambp-verify.json` ok=true（11/11）；`ambp_gate.validate_all` 16/16；90 tests OK；86/86 destructive negative mutations caught；secret scan 0（pattern scan only）；CKRS JIT `COMPLETE` triggered=true；strict report-audit ok；delivery manifest 7 files verified。
+- **工具鏈**：AES `1.1.0`／AMBP r18 · AES-CKRS `0.8.0` · PA-ASES Blueprint Compiler `0.6.0` · PA-ASES FDE Stack `0.5.0`。
+- **來源與治理**：`sources/ambp_source_manifest.json` 30 entries（14 authority + 10 derived + 6 transitive read-only）；`AMBP_OPEN_HOLD_REGISTER.json` 12 holds；`AMBP_GAP_REMEDIATION_LEDGER.json` 98 gaps（68 doc/schema/harness scope、30 partial residual）；`AMBP_TOOL_COVERAGE.json` 167/167 具名防降級；`AMBP_ADR_RECONCILIATION.json` 20 ADR（AD15/19/20 OWNER_HOLD_AUTHORITY）。
+
+### 配套上位藍圖（已准入、位元組未改寫）
+
+| 文件 | 版本 | Bytes | SHA-256 | Lifecycle |
 |---|---|---:|---|---|
 | [`SUNF-VNMCE V2.0-HMGF_工程整合藍圖 v4`](global-integration-audit-2026-12-25/deliverables/SUNF-VNMCE_V2.0-HMGF_工程整合藍圖_v4_global_audit.md) | `v4.0-global-audit-remediated` | 175,833 | `34cfc046ba6e929f91c2e5633efbfbaac78c94114573c3b9f87a2a6350e8bffb` | `ADMITTED_FOR_AMBP_COMPILATION_PRIMARY` |
 | [`E12-CRE × E12-KAF_工程整合藍圖 v2`](<global-integration-audit-2026-12-25/deliverables/E12-CRE × E12-KAF_工程整合藍圖_v2_global_audit.md>) | `v2.0-global-audit-remediated` | 133,899 | `2041061eaaa14c9e2591cee386943d68191d8a80fbb475f9e6d9a79f8cf14f7e` | `ADMITTED_FOR_AMBP_COMPILATION_PRIMARY` |
 
-### 配套規範與契約
-
-- 補丁附錄：[`SUNF_v4_REMEDIATION_ANNEX.md`](global-integration-audit-2026-12-25/deliverables/remediation/SUNF_v4_REMEDIATION_ANNEX.md)、[`E12_v2_REMEDIATION_ANNEX.md`](global-integration-audit-2026-12-25/deliverables/remediation/E12_v2_REMEDIATION_ANNEX.md)
-- Strict contract：[`e12-cre-kaf-integration-contract-v2.schema.json`](global-integration-audit-2026-12-25/deliverables/contracts/e12-cre-kaf-integration-contract-v2.schema.json)（18 definitions／18 examples）
-- Fresh review：[`FRESH_REVIEW_v3.md`](global-integration-audit-2026-12-25/research/lanes/fresh_review/FRESH_REVIEW_v3.md)｜[`fresh_review_v3.json`](global-integration-audit-2026-12-25/research/lanes/fresh_review/fresh_review_v3.json) = `ACCEPT`、0 blocking
-- 審查／RCA：[`GLOBAL_INTEGRATION_AUDIT_REPORT.md`](global-integration-audit-2026-12-25/deliverables/GLOBAL_INTEGRATION_AUDIT_REPORT.md)、[`RCA.md`](global-integration-audit-2026-12-25/deliverables/RCA.md)、[`GAP_REMEDIATION_LEDGER.json`](global-integration-audit-2026-12-25/deliverables/GAP_REMEDIATION_LEDGER.json)（98 raw gaps）
-- 開放 HOLD：[`OPEN_HOLD_REGISTER.json`](global-integration-audit-2026-12-25/deliverables/remediation/OPEN_HOLD_REGISTER.json)（12 類）
-- 工具矩陣：[`tool-technology-coverage-matrix.json`](global-integration-audit-2026-12-25/deliverables/remediation/tool-technology-coverage-matrix.json)（167 rows）
-- Traceability：[`sunf-16-contract-traceability.json`](global-integration-audit-2026-12-25/deliverables/remediation/sunf-16-contract-traceability.json)、[`sunf-24-invariant-traceability.json`](global-integration-audit-2026-12-25/deliverables/remediation/sunf-24-invariant-traceability.json)、[`SUNF-12-EVENT-TRACEABILITY.json`](global-integration-audit-2026-12-25/deliverables/remediation/SUNF-12-EVENT-TRACEABILITY.json)
-
-> 藍圖內文中的 `CANDIDATE／HOLD／FAIL-CLOSED` 是**正式產品 qualification 與 production release 的 claim ceiling**，不是本次 AMBP 編製准入未完成，也不是這些檔案被放在候選／可棄層。本次准入不改寫受審 bytes。
+- 補丁附錄：`global-integration-audit-2026-12-25/deliverables/remediation/SUNF_v4_REMEDIATION_ANNEX.md`、`E12_v2_REMEDIATION_ANNEX.md`
+- Strict contract：`global-integration-audit-2026-12-25/deliverables/contracts/e12-cre-kaf-integration-contract-v2.schema.json`（18 definitions／18 examples）
+- 12 OPEN_HOLD：`global-integration-audit-2026-12-25/deliverables/remediation/OPEN_HOLD_REGISTER.json`
+- 167 tools：`global-integration-audit-2026-12-25/deliverables/remediation/tool-technology-coverage-matrix.json`
+- 16/24/12 traceability：`sunf-16-contract-traceability.json`、`sunf-24-invariant-traceability.json`、`SUNF-12-EVENT-TRACEABILITY.json`
 
 ---
 
-## 2. 最新准入與結案入口
+## 2. 最新 session 入口
 
-1. **Owner 授權**：[`OWNER_AUTHORIZATION.json`](ambp-compilation-admission-2026-12-25/control/OWNER_AUTHORIZATION.json)｜[`OWNER_AUTHORIZATION.md`](ambp-compilation-admission-2026-12-25/control/OWNER_AUTHORIZATION.md)
-2. **升格及位置稽核**：[`PROMOTION_AUDIT.json`](ambp-compilation-admission-2026-12-25/control/PROMOTION_AUDIT.json)
-3. **准入驗證收據**：[`admission-verify.json`](ambp-compilation-admission-2026-12-25/assurance/admission-verify.json)
-4. **測試證據索引**：[`TEST_EVIDENCE.md`](ambp-compilation-admission-2026-12-25/evidence/TEST_EVIDENCE.md)
-5. **工程衛生紀錄**：[`HYGIENE_LEDGER.json`](ambp-compilation-admission-2026-12-25/control/HYGIENE_LEDGER.json)
-6. **完整結案**：[`CLOSEOUT.md`](ambp-compilation-admission-2026-12-25/CLOSEOUT.md)
-7. **新 SESSION 交接**：[`HANDOFF.md`](ambp-compilation-admission-2026-12-25/HANDOFF.md)
-8. **Readback 收據**：`ambp-compilation-admission-2026-12-25/assurance/github/remote-readback.json`、`final-readback.json`
-
-### 准入後的判定
-
-| 問題 | 判定 |
-|---|---|
-| 已過審項目是否已在 canonical main？ | 是；v4/v2 與相關證據已在 main、本 session folder、root MANIFEST。 |
-| 是否曾被錯放 `tmp/`／discard／candidate layer？ | 否；名稱含 `candidate` 的檔案是 domain schema fixture `AfcCandidate`。 |
-| 是否已從泛化 `AUDITED_SESSION_ARTIFACT` 升格？ | 是；root manifest 已標 `ADMITTED_FOR_AMBP_COMPILATION_PRIMARY` 及對應 evidence lifecycle。 |
-| 是否因此成為正式產品／release？ | 否；`formal_qualification=false`、`production_release=false`，12 類 OPEN_HOLD 維持。 |
+1. [`README.md`](ambp-compilation-full-2026-12-26/README.md)
+2. [`CLOSEOUT.md`](ambp-compilation-full-2026-12-26/CLOSEOUT.md)｜[`HANDOFF.md`](ambp-compilation-full-2026-12-26/HANDOFF.md)
+3. [`GOAL.md`](ambp-compilation-full-2026-12-26/GOAL.md)｜[`PLAN.md`](ambp-compilation-full-2026-12-26/PLAN.md)｜[`TASKS.md`](ambp-compilation-full-2026-12-26/TASKS.md)
+4. [`deliverables/AMBP_SELF_AUDIT.md`](ambp-compilation-full-2026-12-26/deliverables/AMBP_SELF_AUDIT.md)
+5. [`assurance/ambp-verify.json`](ambp-compilation-full-2026-12-26/assurance/ambp-verify.json)｜[`assurance/independent-review-receipt.json`](ambp-compilation-full-2026-12-26/assurance/independent-review-receipt.json)
+6. [`research/jit-state.json`](ambp-compilation-full-2026-12-26/research/jit-state.json)｜[`research/report-audit.json`](ambp-compilation-full-2026-12-26/research/report-audit.json)
+7. GitHub readback（dynamic receipts）：`ambp-compilation-full-2026-12-26/assurance/github/remote-readback.json`、`final-readback.json`
+8. Root manifest：`MANIFEST.json`
 
 ---
 
-## 3. 版本與 session 索引（歷史保留）
+## 3. Session 索引（歷史保留）
 
-| Session／baseline | 角色 | 入口 |
+| Session | 角色 | 入口 |
 |---|---|---|
-| `ambp-compilation-admission-2026-12-25/` | **最新**：Owner 授權准入 AMBP 編製、首頁／AGENTS 升級、衛生與結案移交 | [`README.md`](ambp-compilation-admission-2026-12-25/README.md)｜[`CLOSEOUT.md`](ambp-compilation-admission-2026-12-25/CLOSEOUT.md)｜[`HANDOFF.md`](ambp-compilation-admission-2026-12-25/HANDOFF.md) |
-| `global-integration-audit-2026-12-25/` | 全域審查、98 gap ledger、RCA、v4／v2 修補藍圖、contract v2、fresh review v3 | [`README.md`](global-integration-audit-2026-12-25/README.md)｜[`CLOSEOUT.md`](global-integration-audit-2026-12-25/CLOSEOUT.md)｜[`HANDOFF.md`](global-integration-audit-2026-12-25/HANDOFF.md) |
-| `e12-cre-kaf-blueprint-2026-12-25/` | E12-CRE × E12-KAF v1 藍圖、HY-LTK 吸收規劃、86 tests | [`README.md`](e12-cre-kaf-blueprint-2026-12-25/README.md) |
+| `ambp-compilation-full-2026-12-26/` | **最新**：全量 SUNF/E12 AMBP 編譯、v1 REJECT 修補、v2 ACCEPT、完整工具鏈與出版 | [`README.md`](ambp-compilation-full-2026-12-26/README.md) |
+| `ambp-compilation-admission-2026-12-25/` | Owner 授權准入 AMBP 編製、v4/v2 升格、repo 入口升級 | [`README.md`](ambp-compilation-admission-2026-12-25/README.md) |
+| `global-integration-audit-2026-12-25/` | 98 gap ledger、RCA、v4/v2 修補藍圖、contract v2、fresh review v3 | [`README.md`](global-integration-audit-2026-12-25/README.md) |
+| `e12-cre-kaf-blueprint-2026-12-25/` | E12-CRE × E12-KAF v1 藍圖、HY-LTK 規劃、86 tests | [`README.md`](e12-cre-kaf-blueprint-2026-12-25/README.md) |
 | `master-research-2026-12-24/` | AES × AES-CKRS 跨來源研究交付 | [`README.md`](master-research-2026-12-24/README.md) |
-| Repo root v3 baseline（root `CLOSEOUT.md`／`HANDOFF.md`／`PLAN.md` 等） | v3 基線與歷史 evidence；仍保留原 bytes | 由 root manifest 與 git history 追溯 |
+| Repo root v3 baseline | 歷史 v3 基線與 evidence，唯讀保留 | git history／root `MANIFEST.json` |
 
 ---
 
-## 4. 主要驗證（本輪重跑）
-
-- Unit tests：**23 tests OK**（`harness/test_global_audit_gate.py`）
-- Redteam mutations：**47/47 caught**
-- Global audit verifier：**19/19 PASS**
-- Secret scan：**0 findings**（pattern scan only）
-- CKRS delivery manifest verify：**ok=true**
-- Strict contract：**18 definitions／18 examples**
-- Gap ledger：**98 raw gaps**；**68** document/schema/local-harness closed；**30** partial with residual hold
-- OPEN_HOLD：**12 類**
-- Tool matrix：**167 rows**
-- Traceability：**16** contracts／**24** invariants／**12** events
-
-完整輸出與 hash 見 [`evidence/TEST_EVIDENCE.md`](ambp-compilation-admission-2026-12-25/evidence/TEST_EVIDENCE.md) 與 [`assurance/admission-verify.json`](ambp-compilation-admission-2026-12-25/assurance/admission-verify.json)。
-
-### 快速重跑
+## 4. 驗證與重跑（最新 session）
 
 ```powershell
 $env:PYTHONDONTWRITEBYTECODE='1'; $env:PYTHONUTF8='1'
-Set-Location global-integration-audit-2026-12-25
-python -B -m unittest discover -s harness -p 'test_global_audit_gate.py' -q
+Set-Location ambp-compilation-full-2026-12-26
+python -B -m unittest discover -s harness -p "test_ambp_gate.py" -v
 python -B harness/redteam_negative_runner.py
-python -B harness/global_audit_verify.py
+python -B harness/collect_toolchain.py
+python -B harness/ambp_verify.py --stage final
 python -B harness/secret_scan.py
-
-Set-Location ..\ambp-compilation-admission-2026-12-25
-python -B harness/secret_scan.py
-python -B harness/admission_verify.py --check-only
 ```
 
-> 若重跑 verifier 或修改任何受 manifest 約束的檔案，必須重建 session manifest 與 root `MANIFEST.json`，再跑 admission verification；不得沿用過期收據。
+> 注意到 `redteam_negative_runner.py`、`collect_toolchain.py`、`ambp_verify.py`、`secret_scan.py` 會重寫 **dynamic/exclusion receipts**；不得任意重寫 reviewed subject。若改動任何 review subject 內檔案，需重建 `control/REVIEW_SUBJECT_MANIFEST.json` 並取得新的 fresh-context review。
+
+歷史基線（選用）：
+
+```powershell
+Set-Location ambp-compilation-admission-2026-12-25
+python -B harness/admission_verify.py --check-only
+Set-Location ..\global-integration-audit-2026-12-25
+python -B -m unittest discover -s harness -p "test_global_audit_gate.py" -q
+python -B harness/global_audit_verify.py
+```
 
 ---
 
 ## 5. 邊界紅線
 
-1. **Owner 是最終升格／release 權威**：local PASS、fresh review ACCEPT、Git readback 都不等於 Owner ACK、J5、host attestation 或 production release。
-2. **一個可執行控制與保證核心**：AES 1.0.0／AMBP r14；`ASC-SUNF-E12-001` 仍 `CANDIDATE_OWNER_HOLD`，未經 Owner ADR 前 `RUNTIME_EFFECT` 全 HOLD；禁止第二 grant／lease／ledger／terminal／issuer。
-3. **產品 Runtime／Registry 尚未成立**：SUNF product Runtime、actual provider readback、RuntimeLKG、E12-KAF product Registry/store、HY/HQMCF qualification 全 `HOLD／NOT_RUN`。
-4. **來源與秘密安全**：不執行 `source/`、`資料庫/`、`E12-CRE_Workspace/HY-LTK_Workspace/` 程式；不讀 `.pem`／憑證入 repo、log 或 prompt；憑證只可在暫存記憶體 askpass 使用。
-5. **不改寫已受審 bytes**：v4／v2 與 fresh review v3 綁定 hash；修改藍圖／schema／harness 後必須新版本＋fresh-context review，不得借用舊 `ACCEPT`。
-6. **不改寫歷史**：v3、E12 v1、master research、fresh review v1/v2 `REJECT`、歷史 tags/ZIP 與前 RUN 檔案保留唯讀。
-
-更完整操作規則請讀 [`AGENTS.md`](AGENTS.md)；接續工作請從 [`ambp-compilation-admission-2026-12-25/HANDOFF.md`](ambp-compilation-admission-2026-12-25/HANDOFF.md) 開始。
+1. **主用 + 可執行施工 ≠ 正式產品 release**：`formal_qualification=false`、`production_release=false`、`host_authenticity_verified=false`、`owner_ack_for_product_release=MISSING`。
+2. **唯一權威**：Owner 最終升格/scope/K0/Oracle/rights/release；AES 1.1.0 唯一工程控制/保證核心；AES-CKRS 0.8.0 唯一研究證據；E12-KAF 單一 Registry；SUNF 單一產品 Runtime；Main 唯一 canonical writer。禁止第二 grant／lease／ledger／terminal writer／issuer／排程器。
+3. **12 OPEN_HOLD 不關閉**；`ASC-SUNF-E12-001`、actual `RUNTIME_EFFECT`、SUNF product Runtime、E12-KAF product Registry/store/migration、production RuntimeLKG、HY/HQMCF qualification、AAT/評測、TRC、密碼學簽章與 production release 仍需新 Owner scope/ADR。
+4. **不改寫歷史**：v4/v2、舊 sessions、v1 REJECT、歷史 tags/證據保留；已受審 AMBP 修訂需新 revision＋新 fresh review。
+5. **來源安全**：不執行/import `source/`、`資料庫/`、`HY-LTK_Workspace` 程式；不讀 `.pem`/憑證；公開 repo 不放秘密或私有語料；secret scan 0 僅 pattern-based。
+6. **不縮小 scope**：P0–P7 全量施工階段與 24/20 WPs 保留；M3 只作早期驗證里程碑；任何 hold 只阻斷其 gate，不刪除後續 scope。

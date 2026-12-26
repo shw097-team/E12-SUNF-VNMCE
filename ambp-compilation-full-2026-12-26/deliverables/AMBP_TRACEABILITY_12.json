@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "kind": "SUNF_12_EVENT_TRACEABILITY",
+  "source": "source/SUNF-VNMCE V2.0-HMGF_討論.md:14498-14517",
+  "note": "Event owner mapping is candidate under ASC-SUNF-E12-001; authority-bearing rows remain HOLD until Owner ADR. All events require ID/scope/version/source/causal parent/time/evidence/idempotency key.",
+  "events": [
+    {
+      "event": "CellSpawned",
+      "legacy_source_owner": "Native Habitat",
+      "v4_owner": "Native Habitat",
+      "unique_writer_candidate": "CELL-HABITAT",
+      "responsibility": "生命周期/資源",
+      "minimal_invariants": "scope/resource/lifecycle",
+      "status": "CANDIDATE"
+    },
+    {
+      "event": "ChartProjected",
+      "legacy_source_owner": "SUNDF",
+      "v4_owner": "SUNDF",
+      "unique_writer_candidate": "SUNDF",
+      "responsibility": "投影",
+      "minimal_invariants": "projection/information loss",
+      "status": "CANDIDATE"
+    },
+    {
+      "event": "CompositionProposed",
+      "legacy_source_owner": "Semantic Topology JIT",
+      "v4_owner": "Semantic Topology JIT",
+      "unique_writer_candidate": "ST-JIT",
+      "responsibility": "候選",
+      "minimal_invariants": "no authority",
+      "status": "CANDIDATE"
+    },
+    {
+      "event": "CompositionValidated",
+      "legacy_source_owner": "原生共同可行性責任",
+      "v4_owner": "SUNF/HMGF joint feasibility",
+      "unique_writer_candidate": "HMGF-JOINT",
+      "responsibility": "共同可行",
+      "minimal_invariants": "TopologyWitness",
+      "status": "CANDIDATE"
+    },
+    {
+      "event": "LeaseGranted",
+      "legacy_source_owner": "ONE ECP/alias",
+      "v4_owner": "AES Execution Admission (AES-EAG) candidate／OWNER_HOLD",
+      "unique_writer_candidate": "AES-EAG",
+      "responsibility": "AES orchestrator single writer",
+      "minimal_invariants": "lease/scope/fence + TEST_ENV_ONLY",
+      "status": "CANDIDATE_OWNER_HOLD"
+    },
+    {
+      "event": "EffectRequested",
+      "legacy_source_owner": "MHC/RPEP",
+      "v4_owner": "MHC/RPEP + AES RoundGuard",
+      "unique_writer_candidate": "AES-RG",
+      "responsibility": "AES RoundGuard",
+      "minimal_invariants": "effect intent/admission",
+      "status": "CANDIDATE"
+    },
+    {
+      "event": "EffectObserved",
+      "legacy_source_owner": "Provider",
+      "v4_owner": "Provider/Native Host",
+      "unique_writer_candidate": "PROVIDER",
+      "responsibility": "provider readback",
+      "minimal_invariants": "actual readback triple",
+      "status": "CANDIDATE"
+    },
+    {
+      "event": "EffectReconciled",
+      "legacy_source_owner": "SUNDF/RPEP",
+      "v4_owner": "AES RoundGuard + SUNDF projection",
+      "unique_writer_candidate": "AES-RG",
+      "responsibility": "AES RoundGuard",
+      "minimal_invariants": "UNKNOWN reconcile only",
+      "status": "CANDIDATE"
+    },
+    {
+      "event": "TaskAccepted",
+      "legacy_source_owner": "TQAEP alias",
+      "v4_owner": "AES Independent Assurance (AES-IAG) candidate／OWNER_HOLD",
+      "unique_writer_candidate": "AES-IAG",
+      "responsibility": "only from verify_accept",
+      "minimal_invariants": "RRR/ABAR/FSAR/exact-set",
+      "status": "CANDIDATE_OWNER_HOLD"
+    },
+    {
+      "event": "EvolutionProposed",
+      "legacy_source_owner": "SREM/MAKER",
+      "v4_owner": "SREM/MAKER",
+      "unique_writer_candidate": "SUNF-EVOLUTION",
+      "responsibility": "candidate only",
+      "minimal_invariants": "no self-approval",
+      "status": "CANDIDATE"
+    },
+    {
+      "event": "CapabilityQualified",
+      "legacy_source_owner": "原生資格權威",
+      "v4_owner": "AES-IAG + Owner",
+      "unique_writer_candidate": "AES-IAG",
+      "responsibility": "Owner qualification",
+      "minimal_invariants": "independent receipt/scope/expiry",
+      "status": "CANDIDATE_OWNER_HOLD"
+    },
+    {
+      "event": "CellDissolved",
+      "legacy_source_owner": "Native Habitat",
+      "v4_owner": "Native Habitat",
+      "unique_writer_candidate": "CELL-HABITAT",
+      "responsibility": "effect/resources settled",
+      "minimal_invariants": "history preserved",
+      "status": "CANDIDATE"
+    }
+  ],
+  "events_total": 12,
+  "amPb_binding": {
+    "preserved_verbatim_counts": true,
+    "claim_scope": "TEST_ENV_ONLY",
+    "source_file": "AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/global-integration-audit-2026-12-25/deliverables/remediation/SUNF-12-EVENT-TRACEABILITY.json"
+  }
+}

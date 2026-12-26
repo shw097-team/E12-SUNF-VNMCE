@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "kind": "AMBP_MULTI_AGENT_LANE_RECEIPTS",
+  "claim_scope": "TEST_ENV_ONLY",
+  "parallel": true,
+  "main_canonical_writer": "Main (single writer)",
+  "agents": [
+    {
+      "agent_id": "01a2afe7-4e2e-7712-a923-834a90c8df96",
+      "nickname": "Raman",
+      "lane": "SUNF full-scope analysis",
+      "read_only": true,
+      "wrote_files": [],
+      "status": "completed",
+      "report_ref": "evidence/agent-lanes/sunf/REPORT.md"
+    },
+    {
+      "agent_id": "01a2afe7-51a6-79e1-ab20-b8e9c1d0530d",
+      "nickname": "Nash",
+      "lane": "E12/KAF full-scope analysis",
+      "read_only": true,
+      "wrote_files": [],
+      "status": "completed",
+      "report_ref": "evidence/agent-lanes/e12/REPORT.md"
+    },
+    {
+      "agent_id": "01a2afe7-54e8-7ea0-82d0-a3952900220e",
+      "nickname": "Banach",
+      "lane": "Verifier and destructive negative test design",
+      "read_only": true,
+      "wrote_files": [],
+      "status": "completed",
+      "report_ref": "evidence/agent-lanes/audit/REPORT.md"
+    }
+  ],
+  "note": "Three read-only subagents ran in parallel; Main was the only canonical writer."
+}

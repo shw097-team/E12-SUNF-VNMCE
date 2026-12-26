@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "kind": "AMBP_CLOSEOUT_LEDGER",
+  "status": "COMPLETE_FOR_AMBP_COMPILATION_AND_CONSTRUCTION_BASELINE_SCOPE",
+  "closed_at": "2026-12-26T01:59:54.661927+00:00",
+  "goal_id": "G-E12-SUNF-AMBP-FULL-20261226",
+  "plan_id": "P-AMBP-FULL-COMPILATION-R1",
+  "claim_scope": "TEST_ENV_ONLY",
+  "summary": {
+    "sunf_req": 62,
+    "sunf_acc": 62,
+    "sunf_wp": 24,
+    "e12_req": 50,
+    "e12_acc": 50,
+    "e12_wp": 20,
+    "tools": 167,
+    "holds": 12,
+    "gaps": 98,
+    "contracts": 16,
+    "invariants": 24,
+    "events": 12,
+    "adr": 20,
+    "tests": 90,
+    "negative_mutations": 86,
+    "gate_checks": 16,
+    "review_subject_files": 93,
+    "review_subject_bytes": 1422099,
+    "review_subject_digest": "96ee918b7eff8d233af4b217b3331aba6b0bb65e0fdf94bf801629b57f09b1a4"
+  },
+  "verdicts": {
+    "unit_tests": "PASS",
+    "redteam_negative": "86/86_CAUGHT",
+    "ambp_gate": "16/16_PASS",
+    "official_compiler_v1": "BOTH_BUNDLES_PASS",
+    "ckrs_jit": "COMPLETE_TRIGGERED",
+    "ckrs_report_audit": "STRICT_OK",
+    "ckrs_delivery_manifest": "OK_7_FILES",
+    "independent_review_v2": "ACCEPT_0_BLOCKING",
+    "final_ambp_verify": "OK_11_OF_11"
+  },
+  "open_holds_preserved": 12,
+  "not_granted": [
+    "formal product qualification",
+    "Owner ACK for product release",
+    "J5",
+    "host attestation",
+    "production release",
+    "RUNTIME_EFFECT authority",
+    "second Runtime/Registry/authority"
+  ]
+}

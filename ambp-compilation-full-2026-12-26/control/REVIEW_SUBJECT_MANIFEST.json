@@ -1,0 +1,502 @@
+{
+  "schema_version": 1,
+  "kind": "AMBP_REVIEW_SUBJECT_MANIFEST",
+  "claim_scope": "TEST_ENV_ONLY",
+  "excluded_note": "Only packaging, dynamic receipts, closeout/handoff and review outputs are excluded; all substantive AMBP deliverables, requirements, bundles, harness, research, evidence and self-audit are included.",
+  "excluded_exact": [
+    "CLOSEOUT.md",
+    "GOAL.md",
+    "HANDOFF.md",
+    "MANIFEST.json",
+    "PLAN.md",
+    "README.md",
+    "TASKS.md",
+    "assurance/ambp-verify.json",
+    "assurance/independent-review-receipt.json",
+    "assurance/pre-review-verify.json",
+    "assurance/secret-scan.json",
+    "control/CLOSEOUT_LEDGER.json",
+    "control/HANDOFF_STATE.json",
+    "control/HYGIENE_LEDGER.json",
+    "control/INDEPENDENT_REVIEW_LEDGER.json",
+    "control/REVIEW_SUBJECT_MANIFEST.json",
+    "deliverables/AMBP_INDEPENDENT_REVIEW.md",
+    "evidence/unit-tests-final.txt",
+    "research/delivery-manifest.json",
+    "research/jit-state.json",
+    "research/query-summary.json"
+  ],
+  "excluded_prefixes": [
+    "assurance/github/"
+  ],
+  "file_count": 93,
+  "total_bytes": 1422099,
+  "files": [
+    {
+      "path": "acceptance/e12_cases.tsv",
+      "bytes": 9935,
+      "sha256": "ec0087a6611c4208425d2250ae09526eea99d0b60075ce9edb14dec89ad3879d"
+    },
+    {
+      "path": "acceptance/sunf_cases.tsv",
+      "bytes": 11864,
+      "sha256": "fabafc482175d8cb530dc194b407a749e6577b6b6c28e7c7e6dc153c962b07f5"
+    },
+    {
+      "path": "assurance/independent-review-receipt-v1.json",
+      "bytes": 1019,
+      "sha256": "6d5945bea644f0a4efe7653de9d872ebcaf0834ca7dbeca9e446e3591f9220b2"
+    },
+    {
+      "path": "assurance/redteam-negative-runner.json",
+      "bytes": 10109,
+      "sha256": "2c170b060427c4dddd7a06d7cf5daa5da97d04f9f9979d31c8d13958cc0641e1"
+    },
+    {
+      "path": "assurance/toolchain/aes-doctor.json",
+      "bytes": 2011,
+      "sha256": "c4cd6ec76b077833f34a3faaeed91d0a43ab4c1afa129b093a21dd3bca7e61a2"
+    },
+    {
+      "path": "assurance/toolchain/aes-version.json",
+      "bytes": 416,
+      "sha256": "600f0d6040ddec539c2d03450927b0a055976df060f8b77e6677cbee7bd2f2a6"
+    },
+    {
+      "path": "assurance/toolchain/blueprint-compiler-version.json",
+      "bytes": 1606,
+      "sha256": "1ad1a885f5da000412267fa4edf9f247084c461f814e7a6f5bae6d6fa944b878"
+    },
+    {
+      "path": "assurance/toolchain/ckrs-version.json",
+      "bytes": 1744,
+      "sha256": "e63442225347892d810eedf97758ccfd65761c245b217468f1096f09de129aeb"
+    },
+    {
+      "path": "assurance/toolchain/fde-stack-version.json",
+      "bytes": 1328,
+      "sha256": "1d53f61007f85d129b043d698fa8b747567e56072081486c39afe92430a7ba9a"
+    },
+    {
+      "path": "assurance/toolchain/index.json",
+      "bytes": 635,
+      "sha256": "82455dc1c9daa9fbfaa02130a0fe0e3574251d01267d427f1fbfd277fa6995dc"
+    },
+    {
+      "path": "bundle/e12-kaf-ambp/bundle.json",
+      "bytes": 2250,
+      "sha256": "b212566ace115ee36049fff7eb55adc15e0a385a74ebc5643a551617e9e1cc24"
+    },
+    {
+      "path": "bundle/e12-kaf-ambp/dag.tsv",
+      "bytes": 4032,
+      "sha256": "80eaa976926c169509b0c6afce7b5af3b607d6e3867b296d8b76c2337177f3d3"
+    },
+    {
+      "path": "bundle/e12-kaf-ambp/discovery.json",
+      "bytes": 4299,
+      "sha256": "58654c37313fbcfec487800beff94d80d263584de72474273697c1dfdcb32bd2"
+    },
+    {
+      "path": "bundle/e12-kaf-ambp/packs/01-intent-outcomes.md",
+      "bytes": 4919,
+      "sha256": "493c06579f80deff4f54877a900e3acb0b0c7ebb2d92646569d134e2e0c81bec"
+    },
+    {
+      "path": "bundle/e12-kaf-ambp/packs/02-domain-requirements.md",
+      "bytes": 9447,
+      "sha256": "dbd5979404a400813fb0c5db2c19586ac7fb0b67528e226b7c24ad78b002151f"
+    },
+    {
+      "path": "bundle/e12-kaf-ambp/packs/03-architecture-contracts.md",
+      "bytes": 2586,
+      "sha256": "530d3e43eb1288766586eb4e969a8c44a2f7b4824e532777e17c8e3b5e3ce30f"
+    },
+    {
+      "path": "bundle/e12-kaf-ambp/packs/04-implementation-verification.md",
+      "bytes": 10984,
+      "sha256": "c4bdea9db3ee40233fe1b1c95cfbc4fbff5bca9c46350349f2c7aae7adc14cf9"
+    },
+    {
+      "path": "bundle/sunf-ambp/bundle.json",
+      "bytes": 2259,
+      "sha256": "d9ed0bf653e5b698db476373c2c4928bf7ffbf5d65e9c71749f6abbb1f2ae2d2"
+    },
+    {
+      "path": "bundle/sunf-ambp/dag.tsv",
+      "bytes": 4709,
+      "sha256": "99955334f939fc9ebd631e44b47b0c2195a0eceda9e16ed74c8358329d480f44"
+    },
+    {
+      "path": "bundle/sunf-ambp/discovery.json",
+      "bytes": 4306,
+      "sha256": "720cba9e20c8212b9926474df78f554c8a823b448b90cd19950b0e26ecfb3807"
+    },
+    {
+      "path": "bundle/sunf-ambp/packs/01-intent-outcomes.md",
+      "bytes": 4921,
+      "sha256": "4af9effd532e4b0bec84b765f32ed0f3078113c0194b773aae3ffdb1a0d2ff7f"
+    },
+    {
+      "path": "bundle/sunf-ambp/packs/02-domain-requirements.md",
+      "bytes": 18284,
+      "sha256": "0f81cb0ce069ceb7d7d2db163a85944b478b0d84634a941f068c473833057835"
+    },
+    {
+      "path": "bundle/sunf-ambp/packs/03-architecture-contracts.md",
+      "bytes": 2372,
+      "sha256": "f6964d9af73ba16ab562fa89a964e51e742ced003bf30a69429acdb4277cd505"
+    },
+    {
+      "path": "bundle/sunf-ambp/packs/04-implementation-verification.md",
+      "bytes": 12841,
+      "sha256": "e5d23291ef0ce5f045b6a724db9963a0828cf72ec6e4cbc58556c6e500467ac6"
+    },
+    {
+      "path": "control/AMBP_INTENT_LEDGER.json",
+      "bytes": 9174,
+      "sha256": "3cd137208b26d1214af2d6a9e2f1c8ed11daca0b1c2c2f8498b59085eeaae9a3"
+    },
+    {
+      "path": "control/G0_GOAL_CARD.json",
+      "bytes": 971,
+      "sha256": "0b79af4e9c991c3f7f56c50e6fd4df30d2c4619fe3ff1c5f2635ea2039edf7f1"
+    },
+    {
+      "path": "control/P1_EXECPLAN.json",
+      "bytes": 993,
+      "sha256": "09746e9da11481570b26725fb0476bc3f42a7223779053cad16c2368ab5404a1"
+    },
+    {
+      "path": "control/REPAIR_LEDGER.json",
+      "bytes": 2896,
+      "sha256": "5dce77e7c076edb6fe6ca71d16322d13aa59cb7380aca4fd66facc5b3a997f7c"
+    },
+    {
+      "path": "control/sources_e12_ambp.json",
+      "bytes": 44154,
+      "sha256": "abf21edf91bbae44fe6484abc7ac97a8d97d698a370720e4b87373adad0b3073"
+    },
+    {
+      "path": "control/sources_sunf_ambp.json",
+      "bytes": 56542,
+      "sha256": "3e426ffd605fd5c342335b4b027f7aba1279b0873f5173da26c5110f1e9b2365"
+    },
+    {
+      "path": "control/TASKS.json",
+      "bytes": 1101,
+      "sha256": "217658fa63a14e5301e00c11cd15cac0d503c77711d7a475a85b67b416574c89"
+    },
+    {
+      "path": "deliverables/AMBP_ADR_RECONCILIATION.json",
+      "bytes": 7132,
+      "sha256": "d4e998382039e77b88ef6af797a0a49b8399dcc42cf9bd6dba802f38e3cae916"
+    },
+    {
+      "path": "deliverables/AMBP_GAP_REMEDIATION_LEDGER.json",
+      "bytes": 184838,
+      "sha256": "5a73400dd08be2320c96c10544ea7acc83f8a97c99e3d0d9c14f181fc35b16fb"
+    },
+    {
+      "path": "deliverables/AMBP_GOALS.json",
+      "bytes": 3222,
+      "sha256": "8fde6feb157a23cb0a868c0ba51bb59cb3eb047dc023ce22864927276695edd3"
+    },
+    {
+      "path": "deliverables/AMBP_INDEPENDENT_REVIEW_v1.md",
+      "bytes": 2841,
+      "sha256": "0c61501cd5020e89b838828826db532f2399a65e59c958a32c78b88200ea8a6a"
+    },
+    {
+      "path": "deliverables/AMBP_OPEN_HOLD_REGISTER.json",
+      "bytes": 3831,
+      "sha256": "76d3935c6fe7730a6e970cfa1850e2722383c4d96ab0dc9f595b1c5b48e36b8c"
+    },
+    {
+      "path": "deliverables/AMBP_REQUIREMENT_TRACEABILITY.tsv",
+      "bytes": 19101,
+      "sha256": "7e00fe9e36230972fe497f5936fc349a74fafdf60869a3c29931d614a87a4b85"
+    },
+    {
+      "path": "deliverables/AMBP_SELF_AUDIT.md",
+      "bytes": 7802,
+      "sha256": "ce3da7db071a98961e704d5c9aed5b7d09a7f79e71bea8501a90d1618343098d"
+    },
+    {
+      "path": "deliverables/AMBP_SOURCE_REVERSE_TRACEABILITY.tsv",
+      "bytes": 7213,
+      "sha256": "0458e41549fd42e9cce3dfe6ca72f125d16276ec6c5960667c0346f2b42e7342"
+    },
+    {
+      "path": "deliverables/AMBP_TOOL_COVERAGE.json",
+      "bytes": 245281,
+      "sha256": "334799c425f93ac7fecaee2dd9ffc905061d13827af0c117c9e24b2b0c58d2c2"
+    },
+    {
+      "path": "deliverables/AMBP_TOOL_COVERAGE.tsv",
+      "bytes": 14273,
+      "sha256": "f7727ab434067b80a5f9212abdc2423b7dfef5f1c63da313c9c718fbdd1af818"
+    },
+    {
+      "path": "deliverables/AMBP_TRACEABILITY_12.json",
+      "bytes": 4544,
+      "sha256": "a2bbbbbbfe21855b9d57314e74b2a2e33d67def186c2f528a403be27448bfd08"
+    },
+    {
+      "path": "deliverables/AMBP_TRACEABILITY_16.json",
+      "bytes": 9230,
+      "sha256": "1a3ceb30a4f57fa5a40db269b1a2bb9796a38c5c2d763b24328dcb55dde90c1b"
+    },
+    {
+      "path": "deliverables/AMBP_TRACEABILITY_24.json",
+      "bytes": 10846,
+      "sha256": "91ca9262356d6bdf281a70c1bc3de03ebd407f61b37055da093ca6b8054dacee"
+    },
+    {
+      "path": "deliverables/E12-CRE × E12-KAF_AMBP_v1.0.md",
+      "bytes": 75555,
+      "sha256": "25e25f05141a94b3cf618717f42245df7cfb6b5f06228340242822fc5528288e"
+    },
+    {
+      "path": "deliverables/E12_AMBP_ACCEPTANCE.json",
+      "bytes": 25876,
+      "sha256": "98effee6fdc37749487cbd81e934c5e97105c2abeb25ca97c35ff13cf8d158b6"
+    },
+    {
+      "path": "deliverables/E12_AMBP_ACCEPTANCE.tsv",
+      "bytes": 9935,
+      "sha256": "ec0087a6611c4208425d2250ae09526eea99d0b60075ce9edb14dec89ad3879d"
+    },
+    {
+      "path": "deliverables/E12_AMBP_REQUIREMENTS.json",
+      "bytes": 37778,
+      "sha256": "f1511d996688d71d6ec1b2094c394744a1402299ff8847abc07e9abae61f1adc"
+    },
+    {
+      "path": "deliverables/E12_AMBP_WORK_PACKAGES.json",
+      "bytes": 19890,
+      "sha256": "a7d6f9c0b1da872a1f7e036e73ebcc9d7fe1d61e864c420fa0795563efe3ee95"
+    },
+    {
+      "path": "deliverables/SUNF-VNMCE V2.0-HMGF_AMBP_v1.0.md",
+      "bytes": 98977,
+      "sha256": "5005c683216dc627e9e69ac2399995448ff1624c0571032bb7a41127bbd77452"
+    },
+    {
+      "path": "deliverables/SUNF_AMBP_ACCEPTANCE.json",
+      "bytes": 31786,
+      "sha256": "4f860575813479bce92703902cf5983128c3e1f8b30a28592c5becf1074a8a76"
+    },
+    {
+      "path": "deliverables/SUNF_AMBP_ACCEPTANCE.tsv",
+      "bytes": 11864,
+      "sha256": "fabafc482175d8cb530dc194b407a749e6577b6b6c28e7c7e6dc153c962b07f5"
+    },
+    {
+      "path": "deliverables/SUNF_AMBP_REQUIREMENTS.json",
+      "bytes": 62852,
+      "sha256": "fef43a8f9b061c63b6bf4ce4e70db1011752925be446316b993bbb62bed06563"
+    },
+    {
+      "path": "deliverables/SUNF_AMBP_WORK_PACKAGES.json",
+      "bytes": 21983,
+      "sha256": "527d4d540063a0e27198c09f0a9871f5fa270172e38ecc662dea2d0090dd0b9b"
+    },
+    {
+      "path": "evidence/agent-lanes/AGENT_RECEIPTS.json",
+      "bytes": 1177,
+      "sha256": "91514f7a4d922c70688654c4de5601ac991b2536c23bc7926a57fe6287a49006"
+    },
+    {
+      "path": "evidence/agent-lanes/audit/REPORT.md",
+      "bytes": 4347,
+      "sha256": "331e0e09dceb90fbd84d2fd62d6dcb05f4e3bf0c9e4577e4ceb1b8520248712d"
+    },
+    {
+      "path": "evidence/agent-lanes/e12/REPORT.md",
+      "bytes": 3258,
+      "sha256": "f535c222bff24ac3cac102adf8de884c6eeda9335bb3e4ded8371fe0a66374b4"
+    },
+    {
+      "path": "evidence/agent-lanes/sunf/REPORT.md",
+      "bytes": 3281,
+      "sha256": "1982634357eef569b98c9f31630026539bd3a353d203bfa780a02c2c90cf3507"
+    },
+    {
+      "path": "evidence/ambp-build-summary.json",
+      "bytes": 725,
+      "sha256": "7828a208943cf434430f6a5538249dfd79d22f1c357de98829ee9383a4a595ca"
+    },
+    {
+      "path": "evidence/ckrs-jit-init.stdout.json",
+      "bytes": 489,
+      "sha256": "0b5d6d295394b88d5c00b1359c714712b66c55a21e4fb4e96bb0b50f0993475e"
+    },
+    {
+      "path": "evidence/ckrs-jit-O0-done.json",
+      "bytes": 215,
+      "sha256": "b2967b272995591dddcc08c9187d93a612c744527faa9f1d3d0d5eb739d023bb"
+    },
+    {
+      "path": "evidence/ckrs-jit-O1-done.json",
+      "bytes": 215,
+      "sha256": "288f9b1507d53c92c21a5cc7f9f06b31367cf0e78cbe85cb3348fbfc9b5a3da2"
+    },
+    {
+      "path": "evidence/ckrs-jit-O1b-done.json",
+      "bytes": 228,
+      "sha256": "84ebb695dd84ecc6147780274474ce3f5bae060cd60461f44f9a389ab5271033"
+    },
+    {
+      "path": "evidence/ckrs-jit-O2-done.json",
+      "bytes": 215,
+      "sha256": "4a413f456e6df36b278e43955fb202c89cbd5505bd52a54e8a228879b2d928e3"
+    },
+    {
+      "path": "evidence/ckrs-jit-O3-done.json",
+      "bytes": 226,
+      "sha256": "6a9f77a9c0cd40505badabd79ad0ef4d3e1e2918bc808c494d417a3e035214b1"
+    },
+    {
+      "path": "evidence/ckrs-jit-O3b-done.json",
+      "bytes": 227,
+      "sha256": "5c1af4cf40c05a076898469f8cf4c9168bec1978b58ea1624f46ef84edec6489"
+    },
+    {
+      "path": "evidence/ckrs-jit-O4-done.json",
+      "bytes": 215,
+      "sha256": "58f1aa6b31650f1bd047a4dbd64fd36b99e38a8ec574f90c022ca6e0091d23a4"
+    },
+    {
+      "path": "evidence/ckrs-jit-O5-done.json",
+      "bytes": 201,
+      "sha256": "dfea8722cdcdf5b38897f7b604abee2952d2d1d4ec2cca52dde23aa7ff3dc870"
+    },
+    {
+      "path": "evidence/ckrs-report-audit.stdout.json",
+      "bytes": 304,
+      "sha256": "0e3bfc17a72298a01bd508fc68bbf01e02ff3af49509b08f10a142007c2806ec"
+    },
+    {
+      "path": "evidence/compiler-e12-compile.json",
+      "bytes": 2337,
+      "sha256": "76be324577cf3e8261e62b5106b723f72e554d99b7711296acf98b8b8d7bbc79"
+    },
+    {
+      "path": "evidence/compiler-sunf-compile.json",
+      "bytes": 2346,
+      "sha256": "873a9da96ae7050e9685ec4ca5cfcd05c1a0afd308201185577b6df0791078d5"
+    },
+    {
+      "path": "evidence/compiler-v1-e12.json",
+      "bytes": 348,
+      "sha256": "399f225ad336567a0fcd33ecde8390db503f4f76c304aa97d5b73841d3f43743"
+    },
+    {
+      "path": "evidence/compiler-v1-e12.stdout.txt",
+      "bytes": 359,
+      "sha256": "b711d90ee1a5ce661e19f5887c8542f373a0b764c4cd4776f5d99f739a646c59"
+    },
+    {
+      "path": "evidence/compiler-v1-sunf.json",
+      "bytes": 345,
+      "sha256": "0bbaafbc22d584ff313580990f3f8284dbfcb9306b0118c7a4e23437c492dae2"
+    },
+    {
+      "path": "evidence/compiler-v1-sunf.stdout.txt",
+      "bytes": 356,
+      "sha256": "2af4e9ccfde40d17e662a9ced987726fa9926ab56e2e719c2c987a847370316e"
+    },
+    {
+      "path": "evidence/redteam-negative-runner.txt",
+      "bytes": 72,
+      "sha256": "8a5592522c0a15155fc0511393d418edc9d0296eed6364f887fc30b0c64e3369"
+    },
+    {
+      "path": "evidence/secret-scan.txt",
+      "bytes": 51,
+      "sha256": "4925d6b92f651394b14874eecc6c46b03ec9e18433a342d595771ebde34c465d"
+    },
+    {
+      "path": "evidence/toolchain-collect.txt",
+      "bytes": 635,
+      "sha256": "82455dc1c9daa9fbfaa02130a0fe0e3574251d01267d427f1fbfd277fa6995dc"
+    },
+    {
+      "path": "evidence/unit-tests.txt",
+      "bytes": 9122,
+      "sha256": "220cb07b3d694d6455895a6cc576994dcc11776838cb31041852192ada15c949"
+    },
+    {
+      "path": "harness/ambp_gate.py",
+      "bytes": 33144,
+      "sha256": "fd57d537b9e8036c77dd526695d848ca77057dda54d7f11ca55cd722a92a9b92"
+    },
+    {
+      "path": "harness/ambp_verify.py",
+      "bytes": 8316,
+      "sha256": "681bb7c1851b16a77c879a9489b843a81168489c631d1ae0d8914d29f5a3fd9c"
+    },
+    {
+      "path": "harness/build_ambp.py",
+      "bytes": 112178,
+      "sha256": "032b4537553d5e5e2ae3dd49a9b07957a7770e40e4febc1db4e29caed5a2de1f"
+    },
+    {
+      "path": "harness/collect_toolchain.py",
+      "bytes": 3335,
+      "sha256": "ae5ce19228088bd4c6ba07ef490301f2c37e45ee151f178c4bb22b0c86c7ee78"
+    },
+    {
+      "path": "harness/redteam_negative_runner.py",
+      "bytes": 3039,
+      "sha256": "24e1baca893d9aa2ff7881805f6a3b25e597d0568f47135a3c769c3dfcfc4bb0"
+    },
+    {
+      "path": "harness/review_subject.py",
+      "bytes": 2408,
+      "sha256": "8a153ae1018a3c32499530f29bd21ba1bac70fd6ac8fb323563e0bf3cfefa4c2"
+    },
+    {
+      "path": "harness/secret_scan.py",
+      "bytes": 2473,
+      "sha256": "3efd6ab9d030c553f3ca2d27e1859f37987b8b48a9978b5c122457d433db98b4"
+    },
+    {
+      "path": "harness/test_ambp_gate.py",
+      "bytes": 24764,
+      "sha256": "5f764899fad6be59fecc1970a46d8506ddb323c9b0533bf5b1dd29d3089d5bc3"
+    },
+    {
+      "path": "research/brief.json",
+      "bytes": 12831,
+      "sha256": "c5f76eabf99d07e29d794b841914eb70b7a159e604e8f814d59ac68bc1bbc875"
+    },
+    {
+      "path": "research/coverage-outline.md",
+      "bytes": 146,
+      "sha256": "730354a314ac17685b89b374f55cbf45fc3215a4732097bda52c067fc56bdaff"
+    },
+    {
+      "path": "research/report-audit.json",
+      "bytes": 3523,
+      "sha256": "61cbcc2be19b5b95ee095029bb862c27dd4430dc6277af2f843303ce14bae6d4"
+    },
+    {
+      "path": "research/research-report.md",
+      "bytes": 8655,
+      "sha256": "71a001e188095265932d0215272006c1f45fec67510d6c6de160824e31929230"
+    },
+    {
+      "path": "research/scope.json",
+      "bytes": 1424,
+      "sha256": "058d014389e6598edb6ea17a9b1af325c18e2c2aaa20d9d42744a835c9cdc4c4"
+    },
+    {
+      "path": "sources/ambp_source_manifest.json",
+      "bytes": 13212,
+      "sha256": "ab69673844b5fa6314de656247fd75493efa79a11dbe3164e7f2aa50f9269328"
+    }
+  ],
+  "subject_digest": "96ee918b7eff8d233af4b217b3331aba6b0bb65e0fdf94bf801629b57f09b1a4"
+}

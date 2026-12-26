@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "kind": "AMBP_HYGIENE_LEDGER",
+  "at": "2026-12-26T01:59:54.661927+00:00",
+  "claim_scope": "TEST_ENV_ONLY",
+  "actions": [
+    {
+      "action": "no_op_preserved_historical_reviews",
+      "detail": "v1 REJECT review/receipt and old blueprints/sessions preserved; no overwrite"
+    },
+    {
+      "action": "redacted_public_owner_paths",
+      "detail": "U07 local credential path and absolute workspace path replaced with @LOCAL_CREDENTIAL_REF@ and @WORKSPACE@"
+    },
+    {
+      "action": "no_pycache_in_session",
+      "detail": "all Python commands run with -B / PYTHONDONTWRITEBYTECODE=1; verification shows no __pycache__/.pyc"
+    },
+    {
+      "action": "dynamic_receipts_excluded_from_static_manifest",
+      "detail": "assurance/github readback receipts and review/verify outputs are dynamic and excluded from static review subject"
+    },
+    {
+      "action": "removed_generated_pycache",
+      "detail": "removed harness/__pycache__ created by a local import; all rechecks run with -B; no .pyc remains in session"
+    }
+  ],
+  "removed_files": [],
+  "private_corpus_copied": false,
+  "credentials_committed": false
+}

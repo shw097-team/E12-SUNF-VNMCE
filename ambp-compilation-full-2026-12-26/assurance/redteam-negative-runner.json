@@ -1,0 +1,463 @@
+{
+  "schema_version": 1,
+  "kind": "AMBP_REDTEAM_NEGATIVE_RUNNER",
+  "claim_scope": "TEST_ENV_ONLY",
+  "positive_control_ok": true,
+  "positive_controls": {
+    "test_000_positive_control_all": {
+      "ok": true,
+      "failures": [],
+      "errors": []
+    },
+    "test_010_bundle_positive": {
+      "ok": true,
+      "failures": [],
+      "errors": []
+    },
+    "test_030_dag_positive": {
+      "ok": true,
+      "failures": [],
+      "errors": []
+    },
+    "test_102_intent_ledger_positive": {
+      "ok": true,
+      "failures": [],
+      "errors": []
+    }
+  },
+  "total": 86,
+  "caught": 86,
+  "missed": [],
+  "results": [
+    {
+      "case_id": "test_001_source_hash_mismatch",
+      "caught": true,
+      "detail": ""
+    },
+    {
+      "case_id": "test_002_source_bytes_mismatch",
+      "caught": true,
+      "detail": ""
+    },
+    {
+      "case_id": "test_003_source_lines_mismatch",
+      "caught": true,
+      "detail": ""
+    },
+    {
+      "case_id": "test_004_source_entry_dropped",
+      "caught": true,
+      "detail": ""
+    },
+    {
+      "case_id": "test_005_source_missing_file",
+      "caught": true,
+      "detail": ""
+    },
+    {
+      "case_id": "test_006_source_unsafe_traversal",
+      "caught": true,
+      "detail": ""
+    },
+    {
+      "case_id": "test_007_source_duplicate_id",
+      "caught": true,
+      "detail": ""
+    },
+    {
+      "case_id": "test_008_source_totals_mismatch",
+      "caught": true,
+      "detail": ""
+    },
+    {
+      "case_id": "test_011_bundle_missing_manifest",
+      "caught": true,
+      "detail": ""
+    },
+    {
+      "case_id": "test_012_bundle_unexpected_extra_file",
+      "caught": true,
+      "detail": ""
+    },
+    {
+      "case_id": "test_013_bundle_five_members",
+      "caught": true,
+      "detail": ""
+    },
+    {
+      "case_id": "test_014_bundle_missing_role",
+      "caught": true,
+      "detail": ""
+    },
+    {
+      "case_id": "test_015_bundle_wrong_role",
+      "caught": true,
+      "detail": ""
+    },
+    {
+      "case_id": "test_016_bundle_duplicate_member",
+      "caught": true,
+      "detail": ""
+    },
+    {
+      "case_id": "test_017_bundle_unsafe_path",
+      "caught": true,
+      "detail": ""
+    },
+    {
+      "case_id": "test_018_bundle_digest_tamper",
+      "caught": true,
+      "detail": ""
+    },
+    {
+      "case_id": "test_019_bundle_content_digest_tamper",
+      "caught": true,
+      "detail": ""
+    },
+    {
+      "case_id": "test_020_bundle_member_hash_tamper",
+      "caught": true,
+      "detail": ""
+    },
+    {
+      "case_id": "test_021_bundle_schema_version",
+      "caught": true,
+      "detail": ""
+    },
+    {
+      "case_id": "test_022_bundle_integer_revision",
+      "caught": true,
+      "detail": ""
+    },
+    {
+      "case_id": "test_023_bundle_scope_state_closed",
+      "caught": true,
+      "detail": ""
+    },
+    {
+      "case_id": "test_024_bundle_scope_state_hold",
+      "caught": true,
+      "detail": ""
+    },
+    {
+      "case_id": "test_025_bundle_discovery_blocked",
+      "caught": true,
+      "detail": ""
+    },
+    {
+      "case_id": "test_026_bundle_discovery_has_missing",
+      "caught": true,
+      "detail": ""
+    },
+    {
+      "case_id": "test_027_bundle_duplicate_json_key",
+      "caught": true,
+      "detail": ""
+    },
+    {
+      "case_id": "test_028_bundle_wrong_mission",
+      "caught": true,
+      "detail": ""
+    },
+    {
+      "case_id": "test_031_dag_cycle",
+      "caught": true,
+      "detail": ""
+    },
+    {
+      "case_id": "test_032_dag_unknown_dependency",
+      "caught": true,
+      "detail": ""
+    },
+    {
+      "case_id": "test_033_dag_self_dependency",
+      "caught": true,
+      "detail": ""
+    },
+    {
+      "case_id": "test_034_dag_duplicate_task",
+      "caught": true,
+      "detail": ""
+    },
+    {
+      "case_id": "test_035_dag_bad_header",
+      "caught": true,
+      "detail": ""
+    },
+    {
+      "case_id": "test_036_dag_empty_expected",
+      "caught": true,
+      "detail": ""
+    },
+    {
+      "case_id": "test_037_dag_empty_write_scope",
+      "caught": true,
+      "detail": ""
+    },
+    {
+      "case_id": "test_040_requirement_dropped",
+      "caught": true,
+      "detail": ""
+    },
+    {
+      "case_id": "test_041_requirement_duplicate",
+      "caught": true,
+      "detail": ""
+    },
+    {
+      "case_id": "test_042_requirement_bad_prefix",
+      "caught": true,
+      "detail": ""
+    },
+    {
+      "case_id": "test_043_requirement_bad_phase",
+      "caught": true,
+      "detail": ""
+    },
+    {
+      "case_id": "test_044_requirement_qualification_promoted",
+      "caught": true,
+      "detail": ""
+    },
+    {
+      "case_id": "test_045_requirement_missing_locator",
+      "caught": true,
+      "detail": ""
+    },
+    {
+      "case_id": "test_046_acceptance_unmapped",
+      "caught": true,
+      "detail": ""
+    },
+    {
+      "case_id": "test_047_acceptance_promoted_pass",
+      "caught": true,
+      "detail": ""
+    },
+    {
+      "case_id": "test_048_acceptance_count_dropped",
+      "caught": true,
+      "detail": ""
+    },
+    {
+      "case_id": "test_050_wp_count",
+      "caught": true,
+      "detail": ""
+    },
+    {
+      "case_id": "test_051_wp_dag_set_mismatch",
+      "caught": true,
+      "detail": ""
+    },
+    {
+      "case_id": "test_052_wp_bad_phase",
+      "caught": true,
+      "detail": ""
+    },
+    {
+      "case_id": "test_053_wp_missing_rollback",
+      "caught": true,
+      "detail": ""
+    },
+    {
+      "case_id": "test_054_wp_missing_write_scope",
+      "caught": true,
+      "detail": ""
+    },
+    {
+      "case_id": "test_055_wp_write_scope_overlap",
+      "caught": true,
+      "detail": ""
+    },
+    {
+      "case_id": "test_056_wp_write_scope_ancestor_overlap",
+      "caught": true,
+      "detail": ""
+    },
+    {
+      "case_id": "test_057_wp_unknown_dependency",
+      "caught": true,
+      "detail": ""
+    },
+    {
+      "case_id": "test_058_wp_cycle",
+      "caught": true,
+      "detail": ""
+    },
+    {
+      "case_id": "test_059_wp_phase_dropped",
+      "caught": true,
+      "detail": ""
+    },
+    {
+      "case_id": "test_060_wp_phase_requirement_gap",
+      "caught": true,
+      "detail": ""
+    },
+    {
+      "case_id": "test_061_wp_phase_optional",
+      "caught": true,
+      "detail": ""
+    },
+    {
+      "case_id": "test_062_wp_phase_req_mismatch",
+      "caught": true,
+      "detail": ""
+    },
+    {
+      "case_id": "test_070_tools_dropped",
+      "caught": true,
+      "detail": ""
+    },
+    {
+      "case_id": "test_071_tool_unknown_polars",
+      "caught": true,
+      "detail": ""
+    },
+    {
+      "case_id": "test_072_tool_status_downgraded",
+      "caught": true,
+      "detail": ""
+    },
+    {
+      "case_id": "test_073_tool_owner_gate_false",
+      "caught": true,
+      "detail": ""
+    },
+    {
+      "case_id": "test_074_tool_missing_from_document",
+      "caught": true,
+      "detail": ""
+    },
+    {
+      "case_id": "test_075_tool_summary_dropped",
+      "caught": true,
+      "detail": ""
+    },
+    {
+      "case_id": "test_076_tool_duplicate_id",
+      "caught": true,
+      "detail": ""
+    },
+    {
+      "case_id": "test_080_hold_closed",
+      "caught": true,
+      "detail": ""
+    },
+    {
+      "case_id": "test_081_hold_dropped",
+      "caught": true,
+      "detail": ""
+    },
+    {
+      "case_id": "test_082_hold_unlock_cleared",
+      "caught": true,
+      "detail": ""
+    },
+    {
+      "case_id": "test_083_hold_binding_false",
+      "caught": true,
+      "detail": ""
+    },
+    {
+      "case_id": "test_084_gap_dropped",
+      "caught": true,
+      "detail": ""
+    },
+    {
+      "case_id": "test_085_gap_disposition_changed",
+      "caught": true,
+      "detail": ""
+    },
+    {
+      "case_id": "test_086_gap_residual_cleared",
+      "caught": true,
+      "detail": ""
+    },
+    {
+      "case_id": "test_090_doc_ceiling_removed",
+      "caught": true,
+      "detail": ""
+    },
+    {
+      "case_id": "test_091_doc_claim_upgraded",
+      "caught": true,
+      "detail": ""
+    },
+    {
+      "case_id": "test_092_doc_owner_promotion_removed",
+      "caught": true,
+      "detail": ""
+    },
+    {
+      "case_id": "test_093_doc_no_reduction_removed",
+      "caught": true,
+      "detail": ""
+    },
+    {
+      "case_id": "test_094_doc_phase_removed",
+      "caught": true,
+      "detail": ""
+    },
+    {
+      "case_id": "test_095_doc_requirement_missing",
+      "caught": true,
+      "detail": ""
+    },
+    {
+      "case_id": "test_096_doc_too_small",
+      "caught": true,
+      "detail": ""
+    },
+    {
+      "case_id": "test_100_traceability_16_dropped",
+      "caught": true,
+      "detail": ""
+    },
+    {
+      "case_id": "test_101_traceability_event_writer_empty",
+      "caught": true,
+      "detail": ""
+    },
+    {
+      "case_id": "test_103_intent_status_invalid",
+      "caught": true,
+      "detail": ""
+    },
+    {
+      "case_id": "test_104_intent_quote_not_verbatim",
+      "caught": true,
+      "detail": ""
+    },
+    {
+      "case_id": "test_105_intent_projection_unmapped",
+      "caught": true,
+      "detail": ""
+    },
+    {
+      "case_id": "test_106_intent_projection_no_landing",
+      "caught": true,
+      "detail": ""
+    },
+    {
+      "case_id": "test_107_intent_atom_dropped",
+      "caught": true,
+      "detail": ""
+    },
+    {
+      "case_id": "test_108_bundle_atom_quote_not_verbatim",
+      "caught": true,
+      "detail": ""
+    },
+    {
+      "case_id": "test_109_adr_table_incomplete",
+      "caught": true,
+      "detail": ""
+    },
+    {
+      "case_id": "test_110_e12_w00_stale_toolchain",
+      "caught": true,
+      "detail": ""
+    }
+  ]
+}

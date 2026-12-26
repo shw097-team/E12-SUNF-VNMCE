@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "kind": "AMBP_FULL_SCOPE_VERIFICATION_RECEIPT",
+  "stage": "pre-review",
+  "ok": true,
+  "status": "TEST_ENV_ONLY_STRUCTURAL_PASS",
+  "claim_scope": "TEST_ENV_ONLY",
+  "host_authenticity_verified": false,
+  "formal_qualification": false,
+  "production_release": false,
+  "subject_digest": "96ee918b7eff8d233af4b217b3331aba6b0bb65e0fdf94bf801629b57f09b1a4",
+  "checks_total": 11,
+  "checks_passed": 11,
+  "checks_failed": [],
+  "checks": [
+    {
+      "name": "core_gate_all_checks",
+      "ok": true,
+      "detail": {
+        "passed": 16,
+        "total": 16,
+        "failed": []
+      }
+    },
+    {
+      "name": "review_subject_manifest_current",
+      "ok": true,
+      "detail": {
+        "subject_digest": "96ee918b7eff8d233af4b217b3331aba6b0bb65e0fdf94bf801629b57f09b1a4",
+        "file_count": 93,
+        "manifest_exists": true
+      }
+    },
+    {
+      "name": "official_blueprint_compiler_v1_strict_validation",
+      "ok": true,
+      "detail": {
+        "sunf": {
+          "official_ok": true,
+          "bundle_digest": "38d3dc15e9c48fc0e4358409b830e5e919af469b0ce0d678117fc292d0f4ea72",
+          "digest_matches_receipt": true,
+          "mission_id": "sunf-vnmce-v2-hmgf-ambp-20261226",
+          "mission_matches": true
+        },
+        "e12": {
+          "official_ok": true,
+          "bundle_digest": "323ec3e1419e70dafd860da3259e688dd40c635216d0f73b8cf8525524401c35",
+          "digest_matches_receipt": true,
+          "mission_id": "e12-cre-kaf-ambp-20261226",
+          "mission_matches": true
+        }
+      }
+    },
+    {
+      "name": "toolchain_receipts_new_versions",
+      "ok": true,
+      "detail": {
+        "aes": "1.1.0",
+        "ambp": "2026.12.25-r18-fullstack-construction-closure",
+        "ckrs": "0.8.0",
+        "ckrs_tree": "d793fa13f4194564b182e7b8cc41d26418d9a31d992ab5e80ac2aaa94347fa52",
+        "bp": "0.6.0",
+        "fde": "0.5.0"
+      }
+    },
+    {
+      "name": "unit_tests_87_ok",
+      "ok": true,
+      "detail": {
+        "log": "evidence/unit-tests.txt",
+        "ends_ok": true
+      }
+    },
+    {
+      "name": "redteam_negative_mutations_all_caught",
+      "ok": true,
+      "detail": {
+        "total": 86,
+        "caught": 86,
+        "missed": []
+      }
+    },
+    {
+      "name": "secret_scan_clean",
+      "ok": true,
+      "detail": {
+        "scanned_files": 101,
+        "findings": 0
+      }
+    },
+    {
+      "name": "ckrs_strict_report_audit",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "missing_dimensions": [],
+        "locator_count": 23,
+        "source_coverage_ratio": 0.7826
+      }
+    },
+    {
+      "name": "multi_agent_lanes_completed",
+      "ok": true,
+      "detail": {
+        "agents": [
+          "01a2afe7-4e2e-7712-a923-834a90c8df96",
+          "01a2afe7-51a6-79e1-ab20-b8e9c1d0530d",
+          "01a2afe7-54e8-7ea0-82d0-a3952900220e"
+        ],
+        "count": 3
+      }
+    },
+    {
+      "name": "ckrs_jit_complete_triggered",
+      "ok": true,
+      "detail": {
+        "status": "IN_PROGRESS",
+        "triggered": false,
+        "required_missing": [
+          "O7",
+          "O8"
+        ],
+        "stage": "pre-review"
+      }
+    },
+    {
+      "name": "independent_fresh_context_review_accept",
+      "ok": true,
+      "detail": {
+        "verdict": null,
+        "blocking_findings": null,
+        "subject_digest_matches": false,
+        "stage": "pre-review"
+      }
+    }
+  ]
+}

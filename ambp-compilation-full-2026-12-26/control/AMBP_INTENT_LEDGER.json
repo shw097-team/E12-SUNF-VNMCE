@@ -1,0 +1,193 @@
+{
+  "schema_version": 1,
+  "kind": "AMBP_OWNER_INTENT_LEDGER",
+  "status": "OWNER_INTENT_PRESERVED",
+  "claim_scope": "TEST_ENV_ONLY",
+  "authority_mode": "OWNER_DIRECT_EXPLICIT",
+  "owner_directives": [
+    {
+      "turn": "U01",
+      "role": "explicit",
+      "text": "你必須先讀取「新版《SUNF-VNMCE V2.0-HMGF_工程整合藍圖》&《E12-CRE × E12-KAF_工程整合藍圖》」SESSION的HANDOFF，**以新版《SUNF-VNMCE V2.0-HMGF_工程整合藍圖》&《E12-CRE × E12-KAF_工程整合藍圖》為上位藍圖，**參考《CANONICAL PLAN｜E12-CRE V2.0 × E12-KAF × SUNF-VNMCE V2.0-HMGF 全域工程整合方案（v2.0-upgraded）》為**主契約為骨架，並依照「用戶現況、原始意圖、設計原意、需求、目標」，最後進行「SUNF-VNMCE V2.0-HMGF AMBP」&「E12-CRE × E12-KAF AMBP」的完整全量編寫製作，並進行自檢修補。**"
+    },
+    {
+      "turn": "U02",
+      "role": "explicit",
+      "text": "你必須先對本次任務設置可用的「goal 、PLAN、 任務清單」**。**"
+    },
+    {
+      "turn": "U03",
+      "role": "explicit",
+      "text": "AMBP不可直接縮小施工範圍或切片，而是要求在施工LOOP內分施工階段，但最終必須要求是完整全量的版本被落地實作施工。"
+    },
+    {
+      "turn": "U04",
+      "role": "explicit",
+      "text": "你必須啟用「多子代理併行協作+ \"AES、AES-CKRS、AES-PA-ASES Blueprint Compiler \" + 完整對應工具鏈」。"
+    },
+    {
+      "turn": "U05",
+      "role": "explicit",
+      "text": "你必須以「JIT orchestration +HARNESS + LOOP+動態DAG」，對「goal 、PLAN、 任務清單」進行自動化「 編制升級AMBP→檢測/審查/檢查 → 研究 → RCA → 修補 → 回歸 → 驗收」，直到完成任務目標、任務清單。"
+    },
+    {
+      "turn": "U06",
+      "role": "explicit",
+      "text": "你必須對交付物(新版AMBP)進行對應且必須的「原意保真審查；破壞性缺漏測試；來源反向檢查；整合/升級回歸審查；飄移審查；需求覆蓋審查；全部「工具、技術、選型、工作流、開源項目」的覆蓋度&具名&防降級審查；落地可行性檢查；全系統單一單人Owner；Native E2E 自主執行閉環；適合無人值守高自動化執行；內部衝突；各種阻斷；鏈路問題；治理過重 」的完整「可行/可達成性、檢測、檢查、修補」，最後產出完整可執行、可直接進入實作施工的修補升級新版定案「AMBP」。"
+    },
+    {
+      "turn": "U07",
+      "role": "explicit",
+      "text": "授權你使用本地「@LOCAL_CREDENTIAL_REF@」憑證，將執行過程的內容、證據、產物和交付上推到\"執行目標\"的REPO，供外部AI 和工程團隊可以參照REPO進行後續開發。本次任務執行過程的產物，必須分別妥善放在「@WORKSPACE@」。"
+    },
+    {
+      "turn": "U08",
+      "role": "explicit",
+      "text": "用戶預授權，對於進行「檢測、檢查、修補」後產出的修補升級新版**AMBP** **，直接升格/授權/宣達為「主用 + 可執行施工」。**"
+    },
+    {
+      "turn": "U09",
+      "role": "explicit",
+      "text": "必須收到獨立審查通知，沒問題了才可以結案。"
+    },
+    {
+      "turn": "I01",
+      "role": "inferred",
+      "text": "以既有 v4/v2 已受審 bytes、ANSI/UTF-8 JSON/Markdown/SQLite 本地可重算證據、六成員 Blueprint Compiler bundle、CKRS JIT 與 fresh-context 獨立審查組成可維持的編譯閉環。"
+    }
+  ],
+  "active_atoms": [
+    {
+      "atom_id": "ATOM-01",
+      "source_turn": "U01",
+      "authority": "OWNER_EXPLICIT",
+      "verbatim": true,
+      "quote": "完整全量編寫製作，並進行自檢修補",
+      "projection_hint": "兩份 AMBP 主文與 requirements/acceptance"
+    },
+    {
+      "atom_id": "ATOM-02",
+      "source_turn": "U03",
+      "authority": "OWNER_EXPLICIT",
+      "verbatim": true,
+      "quote": "AMBP不可直接縮小施工範圍或切片",
+      "projection_hint": "§0 全量範圍條款、P0-P7 phase、PACK04"
+    },
+    {
+      "atom_id": "ATOM-03",
+      "source_turn": "U03",
+      "authority": "OWNER_EXPLICIT",
+      "verbatim": true,
+      "quote": "最終必須要求是完整全量的版本被落地實作施工",
+      "projection_hint": "§0、P0-P7 全量施工 DAG"
+    },
+    {
+      "atom_id": "ATOM-04",
+      "source_turn": "U04",
+      "authority": "OWNER_EXPLICIT",
+      "verbatim": true,
+      "quote": "多子代理併行協作",
+      "projection_hint": "evidence/agent-lanes/ 與獨立審查"
+    },
+    {
+      "atom_id": "ATOM-05",
+      "source_turn": "U05",
+      "authority": "OWNER_EXPLICIT",
+      "verbatim": true,
+      "quote": "JIT orchestration +HARNESS + LOOP+動態DAG",
+      "projection_hint": "research/JIT、harness、PACK04 DAG"
+    },
+    {
+      "atom_id": "ATOM-06",
+      "source_turn": "U09",
+      "authority": "OWNER_EXPLICIT",
+      "verbatim": true,
+      "quote": "必須收到獨立審查通知，沒問題了才可以結案",
+      "projection_hint": "deliverables/AMBP_SELF_AUDIT.md 與 fresh review gate"
+    },
+    {
+      "atom_id": "ATOM-07",
+      "source_turn": "U08",
+      "authority": "OWNER_EXPLICIT",
+      "verbatim": true,
+      "quote": "直接升格/授權/宣達為「主用 + 可執行施工」",
+      "projection_hint": "§0 授權狀態與 root README/AGENTS"
+    },
+    {
+      "atom_id": "ATOM-08",
+      "source_turn": "U07",
+      "authority": "OWNER_EXPLICIT",
+      "verbatim": true,
+      "quote": "本次任務執行過程的產物，必須分別妥善放在",
+      "projection_hint": "新 session folder、source manifest 與 review subject"
+    }
+  ],
+  "projections": [
+    {
+      "projection_id": "IP-01",
+      "source_atom_ids": [
+        "ATOM-01",
+        "ATOM-02",
+        "ATOM-03"
+      ],
+      "disposition": "PRESERVED",
+      "landing_ref": "deliverables/SUNF-VNMCE V2.0-HMGF_AMBP_v1.0.md#0; deliverables/E12-CRE × E12-KAF_AMBP_v1.0.md#0",
+      "note": "全量 scope 未縮減；M3 只作已標記驗證里程碑。"
+    },
+    {
+      "projection_id": "IP-02",
+      "source_atom_ids": [
+        "ATOM-04"
+      ],
+      "disposition": "PRESERVED",
+      "landing_ref": "evidence/agent-lanes/; deliverables/AMBP_SELF_AUDIT.md#0",
+      "note": "三條唯讀子代理 lane 已執行；fresh reviewer 為結案 gate，receipt 於 review 後另行封裝。"
+    },
+    {
+      "projection_id": "IP-03",
+      "source_atom_ids": [
+        "ATOM-05"
+      ],
+      "disposition": "PRESERVED",
+      "landing_ref": "research/jit-state.json; harness/ambp_verify.py; bundle/sunf-ambp/dag.tsv; bundle/e12-kaf-ambp/dag.tsv",
+      "note": "JIT、HARNESS、LOOP、DAG 分開保存，不建第二排程器。"
+    },
+    {
+      "projection_id": "IP-04",
+      "source_atom_ids": [
+        "ATOM-06"
+      ],
+      "disposition": "PRESERVED",
+      "landing_ref": "deliverables/AMBP_SELF_AUDIT.md; harness/ambp_verify.py",
+      "note": "fresh-context 獨立審查為結案 gate；未 ACCEPT 不得完成，review files 於 review 後加入封裝。"
+    },
+    {
+      "projection_id": "IP-05",
+      "source_atom_ids": [
+        "ATOM-07"
+      ],
+      "disposition": "PRESERVED",
+      "landing_ref": "deliverables/SUNF-VNMCE V2.0-HMGF_AMBP_v1.0.md#0; deliverables/E12-CRE × E12-KAF_AMBP_v1.0.md#0; README.md; GOAL.md",
+      "note": "主用 + 可執行施工；正式產品 release 仍 HOLD/FAIL-CLOSED。"
+    },
+    {
+      "projection_id": "IP-06",
+      "source_atom_ids": [
+        "ATOM-08"
+      ],
+      "disposition": "PRESERVED",
+      "landing_ref": "sources/ambp_source_manifest.json; deliverables/AMBP_SOURCE_REVERSE_TRACEABILITY.tsv; control/REVIEW_SUBJECT_MANIFEST.json",
+      "note": "全部本次產物在 E12 & SUNF-VNMCE_Workspace 之 canonical repo session；final MANIFEST/readback 於封裝時另存。"
+    }
+  ],
+  "non_goals": [
+    "不得建立第二 Runtime、第二 Registry、第二 grant/lease/ledger/issuer 或第二排程器。",
+    "不得把 AMBP 升格為正式產品 qualification、J5、host attestation 或 production release。",
+    "不得在未取得新 Owner RUNTIME_EFFECT scope/ADR 前執行實際 provider effect 或發布 production RuntimeLKG。",
+    "不得執行或 import source/、資料庫/、HY-LTK_Workspace 內程式，也不得讀取 .pem/憑證內容。",
+    "不得以 M3 垂直切片或任何第一階段最小切片縮減最終全量施工範圍。",
+    "不得把 local PASS、schema PASS、review ACCEPT 或 Git readback 寫成 Owner ACK 或正式 release。"
+  ],
+  "public_redaction_note": "Local absolute workspace and credential paths in U07 are replaced with @WORKSPACE@ and @LOCAL_CREDENTIAL_REF@ for public repo hygiene; semantic directive preserved.",
+  "note": "Verbatim substring check is enforced by build_intent_ledger and validate_intent_ledger; this is not a cryptographic signature."
+}

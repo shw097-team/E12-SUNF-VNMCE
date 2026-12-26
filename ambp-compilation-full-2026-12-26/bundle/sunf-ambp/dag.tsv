@@ -1,0 +1,25 @@
+task_id	depends_on	write_scope	expected
+SUNF-AMBP-W00		SUNF-VNMCE V2.0-HMGF_Workspace/control/baseline/	鎖定 v4/annex/plan/contract/toolchain hash、Owner scope 與 12 HOLD；未凍結不施工。
+SUNF-AMBP-W01	SUNF-AMBP-W00	SUNF-VNMCE V2.0-HMGF_Workspace/control/source-rights/	每筆來源有 edition/license/rights_ref/digest；E10/E12/PRIOR/HY/HQMCF namespace 隔離。
+SUNF-AMBP-W02	SUNF-AMBP-W00	SUNF-VNMCE V2.0-HMGF_Workspace/control/plan/	P0-P7、62 requirements、24 WPs 全部在 DAG；任一 requirement 無 phase/acceptance/rollback 即阻斷。
+SUNF-AMBP-W03	SUNF-AMBP-W01,SUNF-AMBP-W02	SUNF-VNMCE V2.0-HMGF_Workspace/schemas/core/	contract v2 18 defs/18 examples、SUNF v3 schema refs 全部校驗；未知欄與 type coercion 拒收。
+SUNF-AMBP-W04	SUNF-AMBP-W03	SUNF-VNMCE V2.0-HMGF_Workspace/src/handoff/	aes_manifest_ref、GEN2 ontology、scope/digest/TTL、mapped_types、authority_granted=false；越權欄位全拒。
+SUNF-AMBP-W05	SUNF-AMBP-W04	SUNF-VNMCE V2.0-HMGF_Workspace/src/effect/	UNKNOWN/NOT_APPLIED/APPLIED/REFUSED 狀態機、idempotency 與 provider/readback/digest 全綁定。
+SUNF-AMBP-W06	SUNF-AMBP-W05	SUNF-VNMCE V2.0-HMGF_Workspace/src/runtime/	UNKNOWN 只 reconcile；NOT_APPLIED 同 key/payload/scope 最多一次；異 payload/scope 即 QUARANTINE。
+SUNF-AMBP-W07	SUNF-AMBP-W04	SUNF-VNMCE V2.0-HMGF_Workspace/src/admission/	七硬 AND 全精確 true；exact-set 完全相等；fresh review 與 maker 分離；拒 skip/foreign/stale/tamper。
+SUNF-AMBP-W08	SUNF-AMBP-W05,SUNF-AMBP-W07	SUNF-VNMCE V2.0-HMGF_Workspace/src/lkg/	不可變 snapshot、effect-ledger checkpoint、restore drill、digest readback、revoke/stale 可重算；InstallLKG 不冒充 RuntimeLKG。
+SUNF-AMBP-W09	SUNF-AMBP-W03	SUNF-VNMCE V2.0-HMGF_Workspace/schemas/contracts/	16/16 契約有 owner、carrier、schema/field、gate、positive/negative cases、status 不被升格。
+SUNF-AMBP-W10	SUNF-AMBP-W09	SUNF-VNMCE V2.0-HMGF_Workspace/tests/invariants/	24/24 不變量有正例、反例、oracle 與 failure disposition；local gate 不升級 qualification。
+SUNF-AMBP-W11	SUNF-AMBP-W09	SUNF-VNMCE V2.0-HMGF_Workspace/src/events/	12/12 事件唯一 writer candidate、八欄 envelope、重播/碰撞/legacy negative cases。
+SUNF-AMBP-W12	SUNF-AMBP-W03	SUNF-VNMCE V2.0-HMGF_Workspace/src/profiles/core/	L0-L7、五平面、MHC、BoundaryMapSpec、CompositionContract 有 schema/gate；缺 mapper 即 HOLD。
+SUNF-AMBP-W13	SUNF-AMBP-W12	SUNF-VNMCE V2.0-HMGF_Workspace/src/profiles/adapters/	HY 不派工/不訓練/不自批；HQMCF 無第九 QF/第二 IR；IR4 缺 bridge+math guard+review 即 INSUFFICIENT_BRIDGE。
+SUNF-AMBP-W14	SUNF-AMBP-W12	SUNF-VNMCE V2.0-HMGF_Workspace/src/topology/	候選 IR/AFC/拓撲型別關係與邊界 guard 全部有 contract/gate；無第二 compiler 或第二 ontology。
+SUNF-AMBP-W15	SUNF-AMBP-W00	SUNF-VNMCE V2.0-HMGF_Workspace/toolchain/	167/167 具名、狀態、anti_downgrade、owner gate；未 pin/license/smoke/rollback 不升 Qualified/Active。
+SUNF-AMBP-W16	SUNF-AMBP-W05,SUNF-AMBP-W07,SUNF-AMBP-W10	SUNF-VNMCE V2.0-HMGF_Workspace/tests/negative/	T01-T20 全部有 expected reject/block/quarantine/revoke；secret scan 0；未授權 executable/.pem 不讀不跑。
+SUNF-AMBP-W17	SUNF-AMBP-W15,SUNF-AMBP-W16	SUNF-VNMCE V2.0-HMGF_Workspace/evaluation/	pre-registered protocol/holdout/Owner threshold；未跑一律 NOT_RUN；AAT 定義與實跑分離。
+SUNF-AMBP-W18	SUNF-AMBP-W05,SUNF-AMBP-W06,SUNF-AMBP-W07	SUNF-VNMCE V2.0-HMGF_Workspace/src/native-host/	需另開 RUNTIME_EFFECT scope/ADR；provider receipt、readback、observed digest、audit log、fence、idempotency 可重算。
+SUNF-AMBP-W19	SUNF-AMBP-W08,SUNF-AMBP-W18	SUNF-VNMCE V2.0-HMGF_Workspace/release/lkg/	snapshot/readback/restore/rollback/effect-ledger checkpoint 全套真跑且獨立 review；Owner ACK 分開記錄。
+SUNF-AMBP-W20	SUNF-AMBP-W11,SUNF-AMBP-W13,SUNF-AMBP-W17,SUNF-AMBP-W18	SUNF-VNMCE V2.0-HMGF_Workspace/tests/e2e/	全 scope 可重放路徑、16/24/12、Effect/Readback、LKG、Profile 與評測 chain 全部有 raw receipts；未過 Owner scope 保持 HOLD。
+SUNF-AMBP-W21	SUNF-AMBP-W20	SUNF-VNMCE V2.0-HMGF_Workspace/evidence/review/	fresh context reviewer 不承接作者結論；exact-set、負例、claim ceiling、未跑項與 12 HOLD 全部獨立核對。
+SUNF-AMBP-W22	SUNF-AMBP-W19,SUNF-AMBP-W21	SUNF-VNMCE V2.0-HMGF_Workspace/control/release/	12 HOLD 不關閉；release 是全必要 gate＋Owner ACK 的 AND；local receipt 保持 TEST_ENV_ONLY。
+SUNF-AMBP-W23	SUNF-AMBP-W22	SUNF-VNMCE V2.0-HMGF_Workspace/delivery/	所有交付 SHA/bytes/來源、schema、tests、tools、hold register、runbook 與 closeout/handoff 可讀回且 hash 一致。

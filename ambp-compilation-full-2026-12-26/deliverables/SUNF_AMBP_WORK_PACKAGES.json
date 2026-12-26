@@ -1,0 +1,650 @@
+{
+  "schema_version": 1,
+  "kind": "AMBP_WORK_PACKAGE_DAG",
+  "asset_domain": "SUNF-VNMCE_V2.0-HMGF",
+  "phases": [
+    {
+      "phase_id": "P0",
+      "title": "治理與來源凍結",
+      "requirement_ids": [
+        "AMBP-SUNF-R053",
+        "AMBP-SUNF-R054",
+        "AMBP-SUNF-R059"
+      ],
+      "work_packages": [
+        "SUNF-AMBP-W00",
+        "SUNF-AMBP-W01",
+        "SUNF-AMBP-W02"
+      ],
+      "scope_completion": "REQUIRED_FULL_SCOPE",
+      "optional": false,
+      "exit_gate": "所有 phase WPs 的 acceptance/oracle/rollback/review 全通過；任何 OPEN_HOLD 保留而不刪除後續 scope。"
+    },
+    {
+      "phase_id": "P1",
+      "title": "契約、Schema 與 Handoff 基底",
+      "requirement_ids": [
+        "AMBP-SUNF-R055"
+      ],
+      "work_packages": [
+        "SUNF-AMBP-W03",
+        "SUNF-AMBP-W04"
+      ],
+      "scope_completion": "REQUIRED_FULL_SCOPE",
+      "optional": false,
+      "exit_gate": "所有 phase WPs 的 acceptance/oracle/rollback/review 全通過；任何 OPEN_HOLD 保留而不刪除後續 scope。"
+    },
+    {
+      "phase_id": "P2",
+      "title": "Effect/Readback/Reconcile 與編譯核心",
+      "requirement_ids": [
+        "AMBP-SUNF-R056"
+      ],
+      "work_packages": [
+        "SUNF-AMBP-W05",
+        "SUNF-AMBP-W06"
+      ],
+      "scope_completion": "REQUIRED_FULL_SCOPE",
+      "optional": false,
+      "exit_gate": "所有 phase WPs 的 acceptance/oracle/rollback/review 全通過；任何 OPEN_HOLD 保留而不刪除後續 scope。"
+    },
+    {
+      "phase_id": "P3",
+      "title": "獨立保證、LKG 與 Rollback",
+      "requirement_ids": [
+        "AMBP-SUNF-R057",
+        "AMBP-SUNF-R058"
+      ],
+      "work_packages": [
+        "SUNF-AMBP-W07",
+        "SUNF-AMBP-W08"
+      ],
+      "scope_completion": "REQUIRED_FULL_SCOPE",
+      "optional": false,
+      "exit_gate": "所有 phase WPs 的 acceptance/oracle/rollback/review 全通過；任何 OPEN_HOLD 保留而不刪除後續 scope。"
+    },
+    {
+      "phase_id": "P4",
+      "title": "16 契約、24 不變量與 12 事件全量落地",
+      "requirement_ids": [
+        "AMBP-SUNF-R001",
+        "AMBP-SUNF-R002",
+        "AMBP-SUNF-R003",
+        "AMBP-SUNF-R004",
+        "AMBP-SUNF-R005",
+        "AMBP-SUNF-R006",
+        "AMBP-SUNF-R007",
+        "AMBP-SUNF-R008",
+        "AMBP-SUNF-R009",
+        "AMBP-SUNF-R010",
+        "AMBP-SUNF-R011",
+        "AMBP-SUNF-R012",
+        "AMBP-SUNF-R013",
+        "AMBP-SUNF-R014",
+        "AMBP-SUNF-R015",
+        "AMBP-SUNF-R016",
+        "AMBP-SUNF-R017",
+        "AMBP-SUNF-R018",
+        "AMBP-SUNF-R019",
+        "AMBP-SUNF-R020",
+        "AMBP-SUNF-R021",
+        "AMBP-SUNF-R022",
+        "AMBP-SUNF-R023",
+        "AMBP-SUNF-R024",
+        "AMBP-SUNF-R025",
+        "AMBP-SUNF-R026",
+        "AMBP-SUNF-R027",
+        "AMBP-SUNF-R028",
+        "AMBP-SUNF-R029",
+        "AMBP-SUNF-R030",
+        "AMBP-SUNF-R031",
+        "AMBP-SUNF-R032",
+        "AMBP-SUNF-R033",
+        "AMBP-SUNF-R034",
+        "AMBP-SUNF-R035",
+        "AMBP-SUNF-R036",
+        "AMBP-SUNF-R037",
+        "AMBP-SUNF-R038",
+        "AMBP-SUNF-R039",
+        "AMBP-SUNF-R040",
+        "AMBP-SUNF-R041",
+        "AMBP-SUNF-R042",
+        "AMBP-SUNF-R043",
+        "AMBP-SUNF-R044",
+        "AMBP-SUNF-R045",
+        "AMBP-SUNF-R046",
+        "AMBP-SUNF-R047",
+        "AMBP-SUNF-R048",
+        "AMBP-SUNF-R049",
+        "AMBP-SUNF-R050",
+        "AMBP-SUNF-R051",
+        "AMBP-SUNF-R052"
+      ],
+      "work_packages": [
+        "SUNF-AMBP-W09",
+        "SUNF-AMBP-W10",
+        "SUNF-AMBP-W11"
+      ],
+      "scope_completion": "REQUIRED_FULL_SCOPE",
+      "optional": false,
+      "exit_gate": "所有 phase WPs 的 acceptance/oracle/rollback/review 全通過；任何 OPEN_HOLD 保留而不刪除後續 scope。"
+    },
+    {
+      "phase_id": "P5",
+      "title": "Profile、HY/HQMCF 與 Semantic Topology",
+      "requirement_ids": [
+        "AMBP-SUNF-R061"
+      ],
+      "work_packages": [
+        "SUNF-AMBP-W12",
+        "SUNF-AMBP-W13",
+        "SUNF-AMBP-W14"
+      ],
+      "scope_completion": "REQUIRED_FULL_SCOPE",
+      "optional": false,
+      "exit_gate": "所有 phase WPs 的 acceptance/oracle/rollback/review 全通過；任何 OPEN_HOLD 保留而不刪除後續 scope。"
+    },
+    {
+      "phase_id": "P6",
+      "title": "工具 TRC、安全負測與評測",
+      "requirement_ids": [
+        "AMBP-SUNF-R060"
+      ],
+      "work_packages": [
+        "SUNF-AMBP-W15",
+        "SUNF-AMBP-W16",
+        "SUNF-AMBP-W17"
+      ],
+      "scope_completion": "REQUIRED_FULL_SCOPE",
+      "optional": false,
+      "exit_gate": "所有 phase WPs 的 acceptance/oracle/rollback/review 全通過；任何 OPEN_HOLD 保留而不刪除後續 scope。"
+    },
+    {
+      "phase_id": "P7",
+      "title": "Native Runtime E2E、Independent Review 與 Release Gate",
+      "requirement_ids": [
+        "AMBP-SUNF-R062"
+      ],
+      "work_packages": [
+        "SUNF-AMBP-W18",
+        "SUNF-AMBP-W19",
+        "SUNF-AMBP-W20",
+        "SUNF-AMBP-W21",
+        "SUNF-AMBP-W22",
+        "SUNF-AMBP-W23"
+      ],
+      "scope_completion": "REQUIRED_FULL_SCOPE",
+      "optional": false,
+      "exit_gate": "所有 phase WPs 的 acceptance/oracle/rollback/review 全通過；任何 OPEN_HOLD 保留而不刪除後續 scope。"
+    }
+  ],
+  "work_packages": [
+    {
+      "schema_version": 2,
+      "kind": "WorkPackage",
+      "wp_id": "SUNF-AMBP-W00",
+      "phase": "P0",
+      "title": "Owner／K0／Oracle／來源與四工具鏈凍結",
+      "depends_on": [],
+      "exit_criteria": [
+        "鎖定 v4/annex/plan/contract/toolchain hash、Owner scope 與 12 HOLD；未凍結不施工。"
+      ],
+      "rollback": "回退本輪 control/manifest，不覆寫已准入 bytes。",
+      "write_scope": [
+        "SUNF-VNMCE V2.0-HMGF_Workspace/control/baseline/"
+      ],
+      "status": "PLANNED",
+      "scope_completion": "FULL_SCOPE_REQUIRED_NOT_OPTIONAL"
+    },
+    {
+      "schema_version": 2,
+      "kind": "WorkPackage",
+      "wp_id": "SUNF-AMBP-W01",
+      "phase": "P0",
+      "title": "權利、editions、Profile namespace 與來源清冊",
+      "depends_on": [
+        "SUNF-AMBP-W00"
+      ],
+      "exit_criteria": [
+        "每筆來源有 edition/license/rights_ref/digest；E10/E12/PRIOR/HY/HQMCF namespace 隔離。"
+      ],
+      "rollback": "保留原 source 與 rights ledger，撤回未授權映射。",
+      "write_scope": [
+        "SUNF-VNMCE V2.0-HMGF_Workspace/control/source-rights/"
+      ],
+      "status": "PLANNED",
+      "scope_completion": "FULL_SCOPE_REQUIRED_NOT_OPTIONAL"
+    },
+    {
+      "schema_version": 2,
+      "kind": "WorkPackage",
+      "wp_id": "SUNF-AMBP-W02",
+      "phase": "P0",
+      "title": "全量施工 DAG 與 held-scope 進入 gate",
+      "depends_on": [
+        "SUNF-AMBP-W00"
+      ],
+      "exit_criteria": [
+        "P0-P7、62 requirements、24 WPs 全部在 DAG；任一 requirement 無 phase/acceptance/rollback 即阻斷。"
+      ],
+      "rollback": "回退 PlanRevision；保留 FAIL raw。",
+      "write_scope": [
+        "SUNF-VNMCE V2.0-HMGF_Workspace/control/plan/"
+      ],
+      "status": "PLANNED",
+      "scope_completion": "FULL_SCOPE_REQUIRED_NOT_OPTIONAL"
+    },
+    {
+      "schema_version": 2,
+      "kind": "WorkPackage",
+      "wp_id": "SUNF-AMBP-W03",
+      "phase": "P1",
+      "title": "Strict schema、18 definitions 與 cross-schema refs",
+      "depends_on": [
+        "SUNF-AMBP-W01",
+        "SUNF-AMBP-W02"
+      ],
+      "exit_criteria": [
+        "contract v2 18 defs/18 examples、SUNF v3 schema refs 全部校驗；未知欄與 type coercion 拒收。"
+      ],
+      "rollback": "保留舊 schema bytes，切回前版。",
+      "write_scope": [
+        "SUNF-VNMCE V2.0-HMGF_Workspace/schemas/core/"
+      ],
+      "status": "PLANNED",
+      "scope_completion": "FULL_SCOPE_REQUIRED_NOT_OPTIONAL"
+    },
+    {
+      "schema_version": 2,
+      "kind": "WorkPackage",
+      "wp_id": "SUNF-AMBP-W04",
+      "phase": "P1",
+      "title": "HandoffEnvelope v3 與 typed request boundary",
+      "depends_on": [
+        "SUNF-AMBP-W03"
+      ],
+      "exit_criteria": [
+        "aes_manifest_ref、GEN2 ontology、scope/digest/TTL、mapped_types、authority_granted=false；越權欄位全拒。"
+      ],
+      "rollback": "停用新 decoder，保留 raw envelope 作負例。",
+      "write_scope": [
+        "SUNF-VNMCE V2.0-HMGF_Workspace/src/handoff/"
+      ],
+      "status": "PLANNED",
+      "scope_completion": "FULL_SCOPE_REQUIRED_NOT_OPTIONAL"
+    },
+    {
+      "schema_version": 2,
+      "kind": "WorkPackage",
+      "wp_id": "SUNF-AMBP-W05",
+      "phase": "P2",
+      "title": "EffectIntent／Attempt／Receipt 與 readback-bound state machine",
+      "depends_on": [
+        "SUNF-AMBP-W04"
+      ],
+      "exit_criteria": [
+        "UNKNOWN/NOT_APPLIED/APPLIED/REFUSED 狀態機、idempotency 與 provider/readback/digest 全綁定。"
+      ],
+      "rollback": "封 effect；保留 ledger；回到前 checkpoint。",
+      "write_scope": [
+        "SUNF-VNMCE V2.0-HMGF_Workspace/src/effect/"
+      ],
+      "status": "PLANNED",
+      "scope_completion": "FULL_SCOPE_REQUIRED_NOT_OPTIONAL"
+    },
+    {
+      "schema_version": 2,
+      "kind": "WorkPackage",
+      "wp_id": "SUNF-AMBP-W06",
+      "phase": "P2",
+      "title": "RoundGuard 對帳、碰撞 quarantine 與一次重試",
+      "depends_on": [
+        "SUNF-AMBP-W05"
+      ],
+      "exit_criteria": [
+        "UNKNOWN 只 reconcile；NOT_APPLIED 同 key/payload/scope 最多一次；異 payload/scope 即 QUARANTINE。"
+      ],
+      "rollback": "隔離衝突 key，禁止重送與覆寫。",
+      "write_scope": [
+        "SUNF-VNMCE V2.0-HMGF_Workspace/src/runtime/"
+      ],
+      "status": "PLANNED",
+      "scope_completion": "FULL_SCOPE_REQUIRED_NOT_OPTIONAL"
+    },
+    {
+      "schema_version": 2,
+      "kind": "WorkPackage",
+      "wp_id": "SUNF-AMBP-W07",
+      "phase": "P3",
+      "title": "AES-EAG 七項硬 AND 與 AES-IAG exact-set 驗收",
+      "depends_on": [
+        "SUNF-AMBP-W04"
+      ],
+      "exit_criteria": [
+        "七硬 AND 全精確 true；exact-set 完全相等；fresh review 與 maker 分離；拒 skip/foreign/stale/tamper。"
+      ],
+      "rollback": "FAIL_CLOSED，保留失敗 receipt。",
+      "write_scope": [
+        "SUNF-VNMCE V2.0-HMGF_Workspace/src/admission/"
+      ],
+      "status": "PLANNED",
+      "scope_completion": "FULL_SCOPE_REQUIRED_NOT_OPTIONAL"
+    },
+    {
+      "schema_version": 2,
+      "kind": "WorkPackage",
+      "wp_id": "SUNF-AMBP-W08",
+      "phase": "P3",
+      "title": "LKG／Revoke／STALE 遞迴傳播與 rollback",
+      "depends_on": [
+        "SUNF-AMBP-W05",
+        "SUNF-AMBP-W07"
+      ],
+      "exit_criteria": [
+        "不可變 snapshot、effect-ledger checkpoint、restore drill、digest readback、revoke/stale 可重算；InstallLKG 不冒充 RuntimeLKG。"
+      ],
+      "rollback": "隔離還原，保留 history，撤銷 release candidate。",
+      "write_scope": [
+        "SUNF-VNMCE V2.0-HMGF_Workspace/src/lkg/"
+      ],
+      "status": "PLANNED",
+      "scope_completion": "FULL_SCOPE_REQUIRED_NOT_OPTIONAL"
+    },
+    {
+      "schema_version": 2,
+      "kind": "WorkPackage",
+      "wp_id": "SUNF-AMBP-W09",
+      "phase": "P4",
+      "title": "16 個 SUNF 原生共同契約全量映射",
+      "depends_on": [
+        "SUNF-AMBP-W03"
+      ],
+      "exit_criteria": [
+        "16/16 契約有 owner、carrier、schema/field、gate、positive/negative cases、status 不被升格。"
+      ],
+      "rollback": "保留 TRACEABILITY_ONLY_HOLD/PARTIAL_SCHEMA 原標記。",
+      "write_scope": [
+        "SUNF-VNMCE V2.0-HMGF_Workspace/schemas/contracts/"
+      ],
+      "status": "PLANNED",
+      "scope_completion": "FULL_SCOPE_REQUIRED_NOT_OPTIONAL"
+    },
+    {
+      "schema_version": 2,
+      "kind": "WorkPackage",
+      "wp_id": "SUNF-AMBP-W10",
+      "phase": "P4",
+      "title": "24 個核心不變量機檢與反例",
+      "depends_on": [
+        "SUNF-AMBP-W09"
+      ],
+      "exit_criteria": [
+        "24/24 不變量有正例、反例、oracle 與 failure disposition；local gate 不升級 qualification。"
+      ],
+      "rollback": "保留 FAIL raw，停用受影響 gate。",
+      "write_scope": [
+        "SUNF-VNMCE V2.0-HMGF_Workspace/tests/invariants/"
+      ],
+      "status": "PLANNED",
+      "scope_completion": "FULL_SCOPE_REQUIRED_NOT_OPTIONAL"
+    },
+    {
+      "schema_version": 2,
+      "kind": "WorkPackage",
+      "wp_id": "SUNF-AMBP-W11",
+      "phase": "P4",
+      "title": "12 個共同事件 unique-writer 與 envelope 實作",
+      "depends_on": [
+        "SUNF-AMBP-W09"
+      ],
+      "exit_criteria": [
+        "12/12 事件唯一 writer candidate、八欄 envelope、重播/碰撞/legacy negative cases。"
+      ],
+      "rollback": "停止非唯一 writer，回退 event schema。",
+      "write_scope": [
+        "SUNF-VNMCE V2.0-HMGF_Workspace/src/events/"
+      ],
+      "status": "PLANNED",
+      "scope_completion": "FULL_SCOPE_REQUIRED_NOT_OPTIONAL"
+    },
+    {
+      "schema_version": 2,
+      "kind": "WorkPackage",
+      "wp_id": "SUNF-AMBP-W12",
+      "phase": "P5",
+      "title": "MHC／SUNDF／SUNMF／RPDF 與邊界映射 Profile",
+      "depends_on": [
+        "SUNF-AMBP-W03"
+      ],
+      "exit_criteria": [
+        "L0-L7、五平面、MHC、BoundaryMapSpec、CompositionContract 有 schema/gate；缺 mapper 即 HOLD。"
+      ],
+      "rollback": "關閉 Profile adapter，其他 Profile 不受影響。",
+      "write_scope": [
+        "SUNF-VNMCE V2.0-HMGF_Workspace/src/profiles/core/"
+      ],
+      "status": "PLANNED",
+      "scope_completion": "FULL_SCOPE_REQUIRED_NOT_OPTIONAL"
+    },
+    {
+      "schema_version": 2,
+      "kind": "WorkPackage",
+      "wp_id": "SUNF-AMBP-W13",
+      "phase": "P5",
+      "title": "HY-LTK 唯讀候選與 HQMCF 可選 Profile/IR4 guard",
+      "depends_on": [
+        "SUNF-AMBP-W12"
+      ],
+      "exit_criteria": [
+        "HY 不派工/不訓練/不自批；HQMCF 無第九 QF/第二 IR；IR4 缺 bridge+math guard+review 即 INSUFFICIENT_BRIDGE。"
+      ],
+      "rollback": "撤回 adapter；維持 FAIL-CLOSED。",
+      "write_scope": [
+        "SUNF-VNMCE V2.0-HMGF_Workspace/src/profiles/adapters/"
+      ],
+      "status": "PLANNED",
+      "scope_completion": "FULL_SCOPE_REQUIRED_NOT_OPTIONAL"
+    },
+    {
+      "schema_version": 2,
+      "kind": "WorkPackage",
+      "wp_id": "SUNF-AMBP-W14",
+      "phase": "P5",
+      "title": "AFC、DCL、PCRO、HFP×TY-UFP、Semantic Topology JIT",
+      "depends_on": [
+        "SUNF-AMBP-W12"
+      ],
+      "exit_criteria": [
+        "候選 IR/AFC/拓撲型別關係與邊界 guard 全部有 contract/gate；無第二 compiler 或第二 ontology。"
+      ],
+      "rollback": "停用新候選，回退前一 schema。",
+      "write_scope": [
+        "SUNF-VNMCE V2.0-HMGF_Workspace/src/topology/"
+      ],
+      "status": "PLANNED",
+      "scope_completion": "FULL_SCOPE_REQUIRED_NOT_OPTIONAL"
+    },
+    {
+      "schema_version": 2,
+      "kind": "WorkPackage",
+      "wp_id": "SUNF-AMBP-W15",
+      "phase": "P6",
+      "title": "167 工具/技術/工作流/開源項目 TRC、SBB 與防降級",
+      "depends_on": [
+        "SUNF-AMBP-W00"
+      ],
+      "exit_criteria": [
+        "167/167 具名、狀態、anti_downgrade、owner gate；未 pin/license/smoke/rollback 不升 Qualified/Active。"
+      ],
+      "rollback": "不自動安裝；保留 named/candidate，拒絕 usage。",
+      "write_scope": [
+        "SUNF-VNMCE V2.0-HMGF_Workspace/toolchain/"
+      ],
+      "status": "PLANNED",
+      "scope_completion": "FULL_SCOPE_REQUIRED_NOT_OPTIONAL"
+    },
+    {
+      "schema_version": 2,
+      "kind": "WorkPackage",
+      "wp_id": "SUNF-AMBP-W16",
+      "phase": "P6",
+      "title": "T01-T20、安全供應鏈與 secret scan 負測",
+      "depends_on": [
+        "SUNF-AMBP-W05",
+        "SUNF-AMBP-W07",
+        "SUNF-AMBP-W10"
+      ],
+      "exit_criteria": [
+        "T01-T20 全部有 expected reject/block/quarantine/revoke；secret scan 0；未授權 executable/.pem 不讀不跑。"
+      ],
+      "rollback": "停止施工，隔離來源，輪替受影響憑證。",
+      "write_scope": [
+        "SUNF-VNMCE V2.0-HMGF_Workspace/tests/negative/"
+      ],
+      "status": "PLANNED",
+      "scope_completion": "FULL_SCOPE_REQUIRED_NOT_OPTIONAL"
+    },
+    {
+      "schema_version": 2,
+      "kind": "WorkPackage",
+      "wp_id": "SUNF-AMBP-W17",
+      "phase": "P6",
+      "title": "A0-A4／B0-B4 等預算評測與 AAT-01..10 行為驗收",
+      "depends_on": [
+        "SUNF-AMBP-W15",
+        "SUNF-AMBP-W16"
+      ],
+      "exit_criteria": [
+        "pre-registered protocol/holdout/Owner threshold；未跑一律 NOT_RUN；AAT 定義與實跑分離。"
+      ],
+      "rollback": "保留 NOT_RUN，不填改善率或成功率。",
+      "write_scope": [
+        "SUNF-VNMCE V2.0-HMGF_Workspace/evaluation/"
+      ],
+      "status": "PLANNED",
+      "scope_completion": "FULL_SCOPE_REQUIRED_NOT_OPTIONAL"
+    },
+    {
+      "schema_version": 2,
+      "kind": "WorkPackage",
+      "wp_id": "SUNF-AMBP-W18",
+      "phase": "P7",
+      "title": "Native Host 強制執行、actual provider effect/readback 與 audit log",
+      "depends_on": [
+        "SUNF-AMBP-W05",
+        "SUNF-AMBP-W06",
+        "SUNF-AMBP-W07"
+      ],
+      "exit_criteria": [
+        "需另開 RUNTIME_EFFECT scope/ADR；provider receipt、readback、observed digest、audit log、fence、idempotency 可重算。"
+      ],
+      "rollback": "撤銷 grant/lease，隔離 UNKNOWN，保留 raw。",
+      "write_scope": [
+        "SUNF-VNMCE V2.0-HMGF_Workspace/src/native-host/"
+      ],
+      "status": "PLANNED",
+      "scope_completion": "FULL_SCOPE_REQUIRED_NOT_OPTIONAL"
+    },
+    {
+      "schema_version": 2,
+      "kind": "WorkPackage",
+      "wp_id": "SUNF-AMBP-W19",
+      "phase": "P7",
+      "title": "Production RuntimeLKG、restore drill 與完整 rollback",
+      "depends_on": [
+        "SUNF-AMBP-W08",
+        "SUNF-AMBP-W18"
+      ],
+      "exit_criteria": [
+        "snapshot/readback/restore/rollback/effect-ledger checkpoint 全套真跑且獨立 review；Owner ACK 分開記錄。"
+      ],
+      "rollback": "隔離還原，回退前一 LKG，保留 history。",
+      "write_scope": [
+        "SUNF-VNMCE V2.0-HMGF_Workspace/release/lkg/"
+      ],
+      "status": "PLANNED",
+      "scope_completion": "FULL_SCOPE_REQUIRED_NOT_OPTIONAL"
+    },
+    {
+      "schema_version": 2,
+      "kind": "WorkPackage",
+      "wp_id": "SUNF-AMBP-W20",
+      "phase": "P7",
+      "title": "SUNF Runtime 全量 E2E、integration 與 qualification dry-run",
+      "depends_on": [
+        "SUNF-AMBP-W11",
+        "SUNF-AMBP-W13",
+        "SUNF-AMBP-W17",
+        "SUNF-AMBP-W18"
+      ],
+      "exit_criteria": [
+        "全 scope 可重放路徑、16/24/12、Effect/Readback、LKG、Profile 與評測 chain 全部有 raw receipts；未過 Owner scope 保持 HOLD。"
+      ],
+      "rollback": "FAIL_CLOSED，回退受影響 phase。",
+      "write_scope": [
+        "SUNF-VNMCE V2.0-HMGF_Workspace/tests/e2e/"
+      ],
+      "status": "PLANNED",
+      "scope_completion": "FULL_SCOPE_REQUIRED_NOT_OPTIONAL"
+    },
+    {
+      "schema_version": 2,
+      "kind": "WorkPackage",
+      "wp_id": "SUNF-AMBP-W21",
+      "phase": "P7",
+      "title": "全量回歸、fresh-context 獨立 review 與 AAT 行為驗收",
+      "depends_on": [
+        "SUNF-AMBP-W20"
+      ],
+      "exit_criteria": [
+        "fresh context reviewer 不承接作者結論；exact-set、負例、claim ceiling、未跑項與 12 HOLD 全部獨立核對。"
+      ],
+      "rollback": "REJECT 則 REPAIR；原 raw 保留。",
+      "write_scope": [
+        "SUNF-VNMCE V2.0-HMGF_Workspace/evidence/review/"
+      ],
+      "status": "PLANNED",
+      "scope_completion": "FULL_SCOPE_REQUIRED_NOT_OPTIONAL"
+    },
+    {
+      "schema_version": 2,
+      "kind": "WorkPackage",
+      "wp_id": "SUNF-AMBP-W22",
+      "phase": "P7",
+      "title": "12 OPEN_HOLD、CR 狀態、Owner release gate 與 closeout/handoff",
+      "depends_on": [
+        "SUNF-AMBP-W19",
+        "SUNF-AMBP-W21"
+      ],
+      "exit_criteria": [
+        "12 HOLD 不關閉；release 是全必要 gate＋Owner ACK 的 AND；local receipt 保持 TEST_ENV_ONLY。"
+      ],
+      "rollback": "不發布；撤回 release candidate，保留本地證據。",
+      "write_scope": [
+        "SUNF-VNMCE V2.0-HMGF_Workspace/control/release/"
+      ],
+      "status": "PLANNED",
+      "scope_completion": "FULL_SCOPE_REQUIRED_NOT_OPTIONAL"
+    },
+    {
+      "schema_version": 2,
+      "kind": "WorkPackage",
+      "wp_id": "SUNF-AMBP-W23",
+      "phase": "P7",
+      "title": "完整 manifest、readback 與外部團隊交接包",
+      "depends_on": [
+        "SUNF-AMBP-W22"
+      ],
+      "exit_criteria": [
+        "所有交付 SHA/bytes/來源、schema、tests、tools、hold register、runbook 與 closeout/handoff 可讀回且 hash 一致。"
+      ],
+      "rollback": "停止發布，修正 manifest 後重跑。",
+      "write_scope": [
+        "SUNF-VNMCE V2.0-HMGF_Workspace/delivery/"
+      ],
+      "status": "PLANNED",
+      "scope_completion": "FULL_SCOPE_REQUIRED_NOT_OPTIONAL"
+    }
+  ],
+  "count": 24
+}

@@ -1,0 +1,1156 @@
+{
+  "schema_version": 1,
+  "mission_id": "sunf-vnmce-v2-hmgf-ambp-20261226",
+  "revision": "2026.12.26-sunf-ambp-v1.0-full-scope",
+  "base_ref": "admitted:SUNF-v4@34cfc046ba6e929f91c2e5633efbfbaac78c94114573c3b9f87a2a6350e8bffb",
+  "target_ref": "refs/heads/main",
+  "acceptance_ref": "acceptance/sunf_cases.tsv",
+  "scope_ref": "scope://authorized/E12-SUNF-VNMCE/sunf-v2.0-hmgf/full-ambp-construction",
+  "turns": [
+    {
+      "id": "U01",
+      "speaker": "Owner",
+      "role": "explicit",
+      "blocking": true,
+      "text": "你必須先讀取「新版《SUNF-VNMCE V2.0-HMGF_工程整合藍圖》&《E12-CRE × E12-KAF_工程整合藍圖》」SESSION的HANDOFF，**以新版《SUNF-VNMCE V2.0-HMGF_工程整合藍圖》&《E12-CRE × E12-KAF_工程整合藍圖》為上位藍圖，**參考《CANONICAL PLAN｜E12-CRE V2.0 × E12-KAF × SUNF-VNMCE V2.0-HMGF 全域工程整合方案（v2.0-upgraded）》為**主契約為骨架，並依照「用戶現況、原始意圖、設計原意、需求、目標」，最後進行「SUNF-VNMCE V2.0-HMGF AMBP」&「E12-CRE × E12-KAF AMBP」的完整全量編寫製作，並進行自檢修補。**"
+    },
+    {
+      "id": "U02",
+      "speaker": "Owner",
+      "role": "explicit",
+      "blocking": true,
+      "text": "你必須先對本次任務設置可用的「goal 、PLAN、 任務清單」**。**"
+    },
+    {
+      "id": "U03",
+      "speaker": "Owner",
+      "role": "explicit",
+      "blocking": true,
+      "text": "AMBP不可直接縮小施工範圍或切片，而是要求在施工LOOP內分施工階段，但最終必須要求是完整全量的版本被落地實作施工。"
+    },
+    {
+      "id": "U04",
+      "speaker": "Owner",
+      "role": "explicit",
+      "blocking": true,
+      "text": "你必須啟用「多子代理併行協作+ \"AES、AES-CKRS、AES-PA-ASES Blueprint Compiler \" + 完整對應工具鏈」。"
+    },
+    {
+      "id": "U05",
+      "speaker": "Owner",
+      "role": "explicit",
+      "blocking": true,
+      "text": "你必須以「JIT orchestration +HARNESS + LOOP+動態DAG」，對「goal 、PLAN、 任務清單」進行自動化「 編制升級AMBP→檢測/審查/檢查 → 研究 → RCA → 修補 → 回歸 → 驗收」，直到完成任務目標、任務清單。"
+    },
+    {
+      "id": "U06",
+      "speaker": "Owner",
+      "role": "explicit",
+      "blocking": true,
+      "text": "你必須對交付物(新版AMBP)進行對應且必須的「原意保真審查；破壞性缺漏測試；來源反向檢查；整合/升級回歸審查；飄移審查；需求覆蓋審查；全部「工具、技術、選型、工作流、開源項目」的覆蓋度&具名&防降級審查；落地可行性檢查；全系統單一單人Owner；Native E2E 自主執行閉環；適合無人值守高自動化執行；內部衝突；各種阻斷；鏈路問題；治理過重 」的完整「可行/可達成性、檢測、檢查、修補」，最後產出完整可執行、可直接進入實作施工的修補升級新版定案「AMBP」。"
+    },
+    {
+      "id": "U07",
+      "speaker": "Owner",
+      "role": "explicit",
+      "blocking": true,
+      "text": "授權你使用本地「@LOCAL_CREDENTIAL_REF@」憑證，將執行過程的內容、證據、產物和交付上推到\"執行目標\"的REPO，供外部AI 和工程團隊可以參照REPO進行後續開發。本次任務執行過程的產物，必須分別妥善放在「@WORKSPACE@」。",
+      "public_redaction": "Local credential path and absolute workspace path replaced with @LOCAL_CREDENTIAL_REF@ and @WORKSPACE@ for public-repo hygiene; semantic directive preserved."
+    },
+    {
+      "id": "U08",
+      "speaker": "Owner",
+      "role": "explicit",
+      "blocking": true,
+      "text": "用戶預授權，對於進行「檢測、檢查、修補」後產出的修補升級新版**AMBP** **，直接升格/授權/宣達為「主用 + 可執行施工」。**"
+    },
+    {
+      "id": "U09",
+      "speaker": "Owner",
+      "role": "explicit",
+      "blocking": true,
+      "text": "必須收到獨立審查通知，沒問題了才可以結案。"
+    },
+    {
+      "id": "I01",
+      "speaker": "assistant",
+      "role": "inferred",
+      "text": "以既有 v4/v2 已受審 bytes、ANSI/UTF-8 JSON/Markdown/SQLite 本地可重算證據、六成員 Blueprint Compiler bundle、CKRS JIT 與 fresh-context 獨立審查組成可維持的編譯閉環。",
+      "refs": [
+        "U01",
+        "U03",
+        "U05",
+        "U06",
+        "U08"
+      ]
+    }
+  ],
+  "attachments": [
+    {
+      "id": "SUNF-V4-PRIMARY",
+      "name": "SUNF-VNMCE_V2.0-HMGF_工程整合藍圖_v4_global_audit.md",
+      "sha256": "34cfc046ba6e929f91c2e5633efbfbaac78c94114573c3b9f87a2a6350e8bffb",
+      "bytes": 175833
+    },
+    {
+      "id": "E12-V2-PRIMARY",
+      "name": "E12-CRE × E12-KAF_工程整合藍圖_v2_global_audit.md",
+      "sha256": "2041061eaaa14c9e2591cee386943d68191d8a80fbb475f9e6d9a79f8cf14f7e",
+      "bytes": 133899
+    },
+    {
+      "id": "SUNF-V4-ANNEX",
+      "name": "SUNF_v4_REMEDIATION_ANNEX.md",
+      "sha256": "55a3770c6d7e01acfef50ffb99bb9685f52681eb0efac60626f3c3d76fddd6de",
+      "bytes": 17726
+    },
+    {
+      "id": "E12-V2-ANNEX",
+      "name": "E12_v2_REMEDIATION_ANNEX.md",
+      "sha256": "49736eed9a0f6d435ae43bddcb14e09e928ad1dbd9f2cb583c59413b0b3cf391",
+      "bytes": 19191
+    },
+    {
+      "id": "CANONICAL-PLAN-UPGRADED",
+      "name": "CANONICAL_PLAN_E12_SUNF_V2_UPGRADED.md",
+      "sha256": "6a8f309f470de2f52223aca5631b2915286ab01549ea18384b9ca19ed13b3b69",
+      "bytes": 53552
+    },
+    {
+      "id": "STRICT-CONTRACT-V2",
+      "name": "e12-cre-kaf-integration-contract-v2.schema.json",
+      "sha256": "1aea5f2bc5205da0ef696c2a851580fd6cb4bd8037c821bbc6b859a50da59fa3",
+      "bytes": 40649
+    },
+    {
+      "id": "SUNF-16-CONTRACT-TRACE",
+      "name": "sunf-16-contract-traceability.json",
+      "sha256": "dfd1990c205030296595bb52d60ae790b489ad3c3a26ce4f592ed70bdf6b708c",
+      "bytes": 8961
+    },
+    {
+      "id": "SUNF-24-INVARIANT-TRACE",
+      "name": "sunf-24-invariant-traceability.json",
+      "sha256": "a027fa2e7b6ff800bc1f311d61373c5acb20af1fda6847c44375c4a2fe91084d",
+      "bytes": 10576
+    },
+    {
+      "id": "SUNF-12-EVENT-TRACE",
+      "name": "SUNF-12-EVENT-TRACEABILITY.json",
+      "sha256": "d7633fe5f3bd6f8ee573b75e91bf3da85f60856dce37708c706faec6ce3267e2",
+      "bytes": 4278
+    },
+    {
+      "id": "GAP-LEDGER-98",
+      "name": "GAP_REMEDIATION_LEDGER.json",
+      "sha256": "956b014416cc7f5ea53dccff80f313b6c21e6709b45a7bccda5600f4c5a635c8",
+      "bytes": 184572
+    },
+    {
+      "id": "OPEN-HOLD-12",
+      "name": "OPEN_HOLD_REGISTER.json",
+      "sha256": "9e413d47d38e0834a73528cbff874692b384406f66266d9d742bb2bd788794c3",
+      "bytes": 3658
+    },
+    {
+      "id": "TOOL-MATRIX-167",
+      "name": "tool-technology-coverage-matrix.json",
+      "sha256": "8b3dca9e36aa8e94ecb742ec71aed2ac769898b2073b102d1c7864709034d9d1",
+      "bytes": 195159
+    },
+    {
+      "id": "OWNER-AMBP-ADMISSION",
+      "name": "OWNER_AUTHORIZATION.json",
+      "sha256": "a3776db1c12d2b517013282241724abd4d7678081b9d28e2b86c54085560c051",
+      "bytes": 5695
+    },
+    {
+      "id": "FRESH-REVIEW-V3",
+      "name": "fresh_review_v3.json",
+      "sha256": "d8baf751621387d770df5f219f347fa793449d8b64ab61e440f6ed016c114d5a",
+      "bytes": 11387
+    }
+  ],
+  "requirements": [
+    {
+      "id": "AMBP-SUNF-R001",
+      "text": "契約 CellProfile 必須由 SUNF-VNMCE/MHC 承載；native carrier=CellProfile native contract (candidate, not implemented)；schema/field=HandoffEnvelope.mapped_types[CellProfile]; profile_ref/capability_refs/boundary_ref；gate=Handoff mapped-types gate + AAT-03 authority-map gate；不得把 TRACEABILITY_ONLY_HOLD 宣稱為已實作。",
+      "phase": "P4"
+    },
+    {
+      "id": "AMBP-SUNF-R002",
+      "text": "契約 CellInstance 必須由 SUNF-VNMCE/Native Habitat 承載；native carrier=CellInstance lifecycle record (candidate)；schema/field=HandoffEnvelope.records[] -> EffectIntent.scope; WorkOrder refs；gate=Lifecycle/lease/effect admission gate；不得把 TRACEABILITY_ONLY_HOLD 宣稱為已實作。",
+      "phase": "P4"
+    },
+    {
+      "id": "AMBP-SUNF-R003",
+      "text": "契約 IntentContract 必須由 SUNF-VNMCE/Owner scope 承載；native carrier=IntentContract native contract (candidate)；schema/field=HandoffEnvelope.work_order_ref, scope_ref, scope_digest, open_crs；gate=scope/digest/TTL gate；不得把 PARTIAL_SCHEMA 宣稱為已實作。",
+      "phase": "P4"
+    },
+    {
+      "id": "AMBP-SUNF-R004",
+      "text": "契約 LocalChartSpec 必須由 SUNF-VNMCE/SUNDF 承載；native carrier=LocalChartSpec (candidate)；schema/field=Projection/loss fields in SUNF native schema (not yet)；gate=Projection-loss safety gate；不得把 TRACEABILITY_ONLY_HOLD 宣稱為已實作。",
+      "phase": "P4"
+    },
+    {
+      "id": "AMBP-SUNF-R005",
+      "text": "契約 ProjectionContract 必須由 SUNF-VNMCE/SUNDF 承載；native carrier=ProjectionContract (candidate)；schema/field=HandoffEnvelope.mapped_types[ProjectionContract]；gate=Mapped type + information-loss gate；不得把 TRACEABILITY_ONLY_HOLD 宣稱為已實作。",
+      "phase": "P4"
+    },
+    {
+      "id": "AMBP-SUNF-R006",
+      "text": "契約 BoundaryContract 必須由 SUNF-VNMCE/AES-EAG boundary 承載；native carrier=BoundaryContract + AES scope/grant boundary；schema/field=EffectIntent.scope, grant_ref, lease_ref, fencing_token；gate=AES/Effect scope/fence gate；不得把 PARTIAL_SCHEMA 宣稱為已實作。",
+      "phase": "P4"
+    },
+    {
+      "id": "AMBP-SUNF-R007",
+      "text": "契約 BoundaryMapSpec 必須由 SUNF-VNMCE/HMGF 承載；native carrier=BoundaryMapSpec (candidate)；schema/field=HandoffEnvelope.mapped_types[BoundaryMapSpec]；gate=Explicit mapper required; missing -> HOLD；不得把 TRACEABILITY_ONLY_HOLD 宣稱為已實作。",
+      "phase": "P4"
+    },
+    {
+      "id": "AMBP-SUNF-R008",
+      "text": "契約 CompositionContract 必須由 SUNF-VNMCE/HMGF & Semantic Topology JIT 承載；native carrier=CompositionContract (candidate)；schema/field=TopologyWitness/Composition refs in Handoff.records[]；gate=Joint feasibility / composition gate；不得把 TRACEABILITY_ONLY_HOLD 宣稱為已實作。",
+      "phase": "P4"
+    },
+    {
+      "id": "AMBP-SUNF-R009",
+      "text": "契約 TopologyWitness 必須由 SUNF-VNMCE/Semantic Topology JIT 承載；native carrier=TopologyWitness (candidate)；schema/field=HandoffEnvelope.evidence_refs[]; WorkPackage witness refs；gate=Witness-required-for-composition gate；不得把 TRACEABILITY_ONLY_HOLD 宣稱為已實作。",
+      "phase": "P4"
+    },
+    {
+      "id": "AMBP-SUNF-R010",
+      "text": "契約 WorkOrder 必須由 Owner/AES-EAG -> SUNF 承載；native carrier=WorkOrder (SUNF) + AES DispatchTicket/ExecutionGrant；schema/field=HandoffEnvelope.work_order_ref; WorkPackage.id；gate=WorkOrder + current Plan/Grant gate；不得把 DIRECT_SCHEMA 宣稱為已實作。",
+      "phase": "P4"
+    },
+    {
+      "id": "AMBP-SUNF-R011",
+      "text": "契約 CoordinationLease 必須由 AES Execution Admission (AES-EAG) 承載；native carrier=AES ExecutionGrant + LaneLease + fencing_token; SUNF domain projection；schema/field=EffectIntent.grant_ref, lease_ref, fencing_token；gate=verify-grant / lease / fence gate；不得把 PARTIAL_SCHEMA 宣稱為已實作。",
+      "phase": "P4"
+    },
+    {
+      "id": "AMBP-SUNF-R012",
+      "text": "契約 EffectIntent 必須由 AES RoundGuard / Native Host 承載；native carrier=EffectIntent v3/v2 strict schema；schema/field=EffectReceipt.intent_ref; mission_id/effect_id/attempt_id/idempotency/payload/scope digest；gate=admit_effect / EffectReceipt v2 gate；不得把 DIRECT_SCHEMA 宣稱為已實作。",
+      "phase": "P4"
+    },
+    {
+      "id": "AMBP-SUNF-R013",
+      "text": "契約 EffectReceipt 必須由 AES RoundGuard / Native Host Provider 承載；native carrier=EffectReceipt v3 (SUNF) / v2 (E12 remediation)；schema/field=provider_receipt_ref + readback_ref/digest/time + reconcile_evidence_ref；gate=EffectReceipt v2 gate + reconcile_effect；不得把 DIRECT_SCHEMA 宣稱為已實作。",
+      "phase": "P4"
+    },
+    {
+      "id": "AMBP-SUNF-R014",
+      "text": "契約 RechartProposal 必須由 SUNF-VNMCE/Local Bounded Recovery 承載；native carrier=RechartProposal (candidate)；schema/field=EvolutionProposal / WorkPackage rollback_refs (candidate)；gate=History preservation + UNKNOWN reconcile gate；不得把 TRACEABILITY_ONLY_HOLD 宣稱為已實作。",
+      "phase": "P4"
+    },
+    {
+      "id": "AMBP-SUNF-R015",
+      "text": "契約 EvolutionProposal 必須由 SUNF-VNMCE/Cell Forge & OE 承載；native carrier=EvolutionProposal (candidate)；schema/field=WorkPackage candidate + LKG/rollback gate；gate=Independent evaluation / version / rollback gate；不得把 TRACEABILITY_ONLY_HOLD 宣稱為已實作。",
+      "phase": "P4"
+    },
+    {
+      "id": "AMBP-SUNF-R016",
+      "text": "契約 QualificationReceipt 必須由 AES Independent Assurance (AES-IAG) + Owner 承載；native carrier=QualificationReceipt v3 strict schema；schema/field=GateReceipt/QualificationReceipt subject/scope/exact-set/signature_ref；gate=Independent qualification gate + Release AND；不得把 DIRECT_SCHEMA 宣稱為已實作。",
+      "phase": "P4"
+    },
+    {
+      "id": "AMBP-SUNF-R017",
+      "text": "不變量 INV-01「身分不等於模型」必須由 SUNF-VNMCE/MHC + AES ontology gate 強制；gate=AuthorityBinding + LegacyAliasBinding gate；原 traceability status=LOCAL_GATE，不得把 local gate 當 runtime qualification。",
+      "phase": "P4"
+    },
+    {
+      "id": "AMBP-SUNF-R018",
+      "text": "不變量 INV-02「表示不等於外部事實」必須由 SUNF-VNMCE/SUNDF + CKRS evidence 強制；gate=SourceSpan/Evidence axes + manifest recompute；原 traceability status=PARTIAL_LOCAL_GATE，不得把 local gate 當 runtime qualification。",
+      "phase": "P4"
+    },
+    {
+      "id": "AMBP-SUNF-R019",
+      "text": "不變量 INV-03「局部狀態不等於全域狀態」必須由 SUNF-VNMCE/SUNDF + E12-KAF scope 強制；gate=Scope/global feasibility gate; stale closure；原 traceability status=PARTIAL_LOCAL_GATE，不得把 local gate 當 runtime qualification。",
+      "phase": "P4"
+    },
+    {
+      "id": "AMBP-SUNF-R020",
+      "text": "不變量 INV-04「能力不等於權限」必須由 AES-EAG + Owner 強制；gate=Handoff authority_granted=false + verify-grant；原 traceability status=LOCAL_GATE，不得把 local gate 當 runtime qualification。",
+      "phase": "P4"
+    },
+    {
+      "id": "AMBP-SUNF-R021",
+      "text": "不變量 INV-05「資格不等於授權」必須由 AES-IAG + Owner 強制；gate=QualificationReceipt + release gate; KAF authority false；原 traceability status=LOCAL_GATE，不得把 local gate 當 runtime qualification。",
+      "phase": "P4"
+    },
+    {
+      "id": "AMBP-SUNF-R022",
+      "text": "不變量 INV-06「合作不產生隱含權限」必須由 SUNF-VNMCE/HMGF + AES boundary 強制；gate=No parallel_authority; scope cover gate；原 traceability status=LOCAL_GATE，不得把 local gate 當 runtime qualification。",
+      "phase": "P4"
+    },
+    {
+      "id": "AMBP-SUNF-R023",
+      "text": "不變量 INV-07「子 Cell 委派權限不得超越母體」必須由 AES-EAG / CoordinationLease 強制；gate=scope containment + parent lease/fence gate；原 traceability status=PARTIAL_LOCAL_GATE，不得把 local gate 當 runtime qualification。",
+      "phase": "P4"
+    },
+    {
+      "id": "AMBP-SUNF-R024",
+      "text": "不變量 INV-08「動態協調者不等於根權威」必須由 AES / Owner 強制；gate=Single authority map; no second ECP/TQAEP；原 traceability status=LOCAL_GATE，不得把 local gate 當 runtime qualification。",
+      "phase": "P4"
+    },
+    {
+      "id": "AMBP-SUNF-R025",
+      "text": "不變量 INV-09「軟邊界不得直接提交正式作用」必須由 AES-EAG + Native Host 強制；gate=EffectIntent/AES admission hard AND；原 traceability status=PARTIAL_LOCAL_GATE，不得把 local gate 當 runtime qualification。",
+      "phase": "P4"
+    },
+    {
+      "id": "AMBP-SUNF-R026",
+      "text": "不變量 INV-10「同一正式記錄不得存在未調和的競爭權威」必須由 AES / SUNDF / E12-KAF 強制；gate=Single-writer + collision quarantine + legacy parallel reject；原 traceability status=LOCAL_GATE，不得把 local gate 當 runtime qualification。",
+      "phase": "P4"
+    },
+    {
+      "id": "AMBP-SUNF-R027",
+      "text": "不變量 INV-11「局部相容不等於共同可行」必須由 SUNF-VNMCE/Composition & HMGF 強制；gate=Handoff mapped types/TopologyWitness requirement；原 traceability status=TRACEABILITY_ONLY_HOLD，不得把 local gate 當 runtime qualification。",
+      "phase": "P4"
+    },
+    {
+      "id": "AMBP-SUNF-R028",
+      "text": "不變量 INV-12「一致性不等於事實正確」必須由 AES-CKRS / evidence challenge 強制；gate=Four-axis evidence + challenge trigger；原 traceability status=PARTIAL_LOCAL_GATE，不得把 local gate 當 runtime qualification。",
+      "phase": "P4"
+    },
+    {
+      "id": "AMBP-SUNF-R029",
+      "text": "不變量 INV-13「預測不等於實際效果」必須由 AES RoundGuard / Native Host Provider 強制；gate=EffectReceipt APPLIED readback triple；原 traceability status=LOCAL_GATE，不得把 local gate 當 runtime qualification。",
+      "phase": "P4"
+    },
+    {
+      "id": "AMBP-SUNF-R030",
+      "text": "不變量 INV-14「預測風險不等於已確認根因」必須由 AES-CKRS / RCA 強制；gate=Evidence axes + RCA hypothesis isolation；原 traceability status=PARTIAL_LOCAL_GATE，不得把 local gate 當 runtime qualification。",
+      "phase": "P4"
+    },
+    {
+      "id": "AMBP-SUNF-R031",
+      "text": "不變量 INV-15「未知外部效果必須先對帳」必須由 AES RoundGuard 強制；gate=reconcile_effect UNKNOWN -> SAFE_HOLD / reconcile-only；原 traceability status=LOCAL_GATE，不得把 local gate 當 runtime qualification。",
+      "phase": "P4"
+    },
+    {
+      "id": "AMBP-SUNF-R032",
+      "text": "不變量 INV-16「任務成功不等於能力合格」必須由 AES-IAG / PA assure 強制；gate=Qualification vs task receipt separation；原 traceability status=LOCAL_GATE，不得把 local gate 當 runtime qualification。",
+      "phase": "P4"
+    },
+    {
+      "id": "AMBP-SUNF-R033",
+      "text": "不變量 INV-17「能力合格不等於架構合格」必須由 Owner/AES final gate + SUNF architecture gate 強制；gate=Release AND including architecture review；原 traceability status=PARTIAL_LOCAL_GATE，不得把 local gate 當 runtime qualification。",
+      "phase": "P4"
+    },
+    {
+      "id": "AMBP-SUNF-R034",
+      "text": "不變量 INV-18「RSI 不得自行驗收」必須由 AES-IAG + independent reviewer 強制；gate=Self-issued/self-review rejection；原 traceability status=LOCAL_GATE，不得把 local gate 當 runtime qualification。",
+      "phase": "P4"
+    },
+    {
+      "id": "AMBP-SUNF-R035",
+      "text": "不變量 INV-19「不得自行修改 Frozen Oracle」必須由 Owner / AES oracle digest binding 強制；gate=Oracle digest in GateReceipt + no mutation path；原 traceability status=PARTIAL_LOCAL_GATE，不得把 local gate 當 runtime qualification。",
+      "phase": "P4"
+    },
+    {
+      "id": "AMBP-SUNF-R036",
+      "text": "不變量 INV-20「遞迴生成及回饋必須有界」必須由 AES Bounded Recovery + E12/SUNF DAG 強制；gate=DAG acyclicity + retry budget <=1；原 traceability status=LOCAL_GATE，不得把 local gate 當 runtime qualification。",
+      "phase": "P4"
+    },
+    {
+      "id": "AMBP-SUNF-R037",
+      "text": "不變量 INV-21「Re-charting 不得遺失作用歷史」必須由 SUNF-VNMCE/LKG + AES RoundGuard 強制；gate=LKGManifest requires effect_ledger_ref/preserved_history_ref；原 traceability status=PARTIAL_LOCAL_GATE，不得把 local gate 當 runtime qualification。",
+      "phase": "P4"
+    },
+    {
+      "id": "AMBP-SUNF-R038",
+      "text": "不變量 INV-22「失效資格必須傳播、撤銷或降級」必須由 E12-KAF + AES plan revision 強制；gate=stale closure + revoke_ref/validity gate；原 traceability status=LOCAL_GATE，不得把 local gate 當 runtime qualification。",
+      "phase": "P4"
+    },
+    {
+      "id": "AMBP-SUNF-R039",
+      "text": "不變量 INV-23「正式演化必須具備版本及回退」必須由 AES delivery + SUNF LKG + KAF append-only 強制；gate=Revision monotonic + parent digest + rollback refs；原 traceability status=PARTIAL_LOCAL_GATE，不得把 local gate 當 runtime qualification。",
+      "phase": "P4"
+    },
+    {
+      "id": "AMBP-SUNF-R040",
+      "text": "不變量 INV-24「研究假說不得直接升格為物理事實」必須由 Owner / CKRS claim ceiling 強制；gate=Maturity/claim ceiling gate + A0–A4 NOT_RUN；原 traceability status=LOCAL_GATE，不得把 local gate 當 runtime qualification。",
+      "phase": "P4"
+    },
+    {
+      "id": "AMBP-SUNF-R041",
+      "text": "事件 CellSpawned 必須由 Native Habitat 為唯一 writer candidate（CELL-HABITAT）；責任=生命周期/資源；最小欄位=scope/resource/lifecycle；狀態=CANDIDATE，authority-bearing 部分在 Owner ADR 前維持 HOLD。",
+      "phase": "P4"
+    },
+    {
+      "id": "AMBP-SUNF-R042",
+      "text": "事件 ChartProjected 必須由 SUNDF 為唯一 writer candidate（SUNDF）；責任=投影；最小欄位=projection/information loss；狀態=CANDIDATE，authority-bearing 部分在 Owner ADR 前維持 HOLD。",
+      "phase": "P4"
+    },
+    {
+      "id": "AMBP-SUNF-R043",
+      "text": "事件 CompositionProposed 必須由 Semantic Topology JIT 為唯一 writer candidate（ST-JIT）；責任=候選；最小欄位=no authority；狀態=CANDIDATE，authority-bearing 部分在 Owner ADR 前維持 HOLD。",
+      "phase": "P4"
+    },
+    {
+      "id": "AMBP-SUNF-R044",
+      "text": "事件 CompositionValidated 必須由 SUNF/HMGF joint feasibility 為唯一 writer candidate（HMGF-JOINT）；責任=共同可行；最小欄位=TopologyWitness；狀態=CANDIDATE，authority-bearing 部分在 Owner ADR 前維持 HOLD。",
+      "phase": "P4"
+    },
+    {
+      "id": "AMBP-SUNF-R045",
+      "text": "事件 LeaseGranted 必須由 AES Execution Admission (AES-EAG) candidate／OWNER_HOLD 為唯一 writer candidate（AES-EAG）；責任=AES orchestrator single writer；最小欄位=lease/scope/fence + TEST_ENV_ONLY；狀態=CANDIDATE_OWNER_HOLD，authority-bearing 部分在 Owner ADR 前維持 HOLD。",
+      "phase": "P4"
+    },
+    {
+      "id": "AMBP-SUNF-R046",
+      "text": "事件 EffectRequested 必須由 MHC/RPEP + AES RoundGuard 為唯一 writer candidate（AES-RG）；責任=AES RoundGuard；最小欄位=effect intent/admission；狀態=CANDIDATE，authority-bearing 部分在 Owner ADR 前維持 HOLD。",
+      "phase": "P4"
+    },
+    {
+      "id": "AMBP-SUNF-R047",
+      "text": "事件 EffectObserved 必須由 Provider/Native Host 為唯一 writer candidate（PROVIDER）；責任=provider readback；最小欄位=actual readback triple；狀態=CANDIDATE，authority-bearing 部分在 Owner ADR 前維持 HOLD。",
+      "phase": "P4"
+    },
+    {
+      "id": "AMBP-SUNF-R048",
+      "text": "事件 EffectReconciled 必須由 AES RoundGuard + SUNDF projection 為唯一 writer candidate（AES-RG）；責任=AES RoundGuard；最小欄位=UNKNOWN reconcile only；狀態=CANDIDATE，authority-bearing 部分在 Owner ADR 前維持 HOLD。",
+      "phase": "P4"
+    },
+    {
+      "id": "AMBP-SUNF-R049",
+      "text": "事件 TaskAccepted 必須由 AES Independent Assurance (AES-IAG) candidate／OWNER_HOLD 為唯一 writer candidate（AES-IAG）；責任=only from verify_accept；最小欄位=RRR/ABAR/FSAR/exact-set；狀態=CANDIDATE_OWNER_HOLD，authority-bearing 部分在 Owner ADR 前維持 HOLD。",
+      "phase": "P4"
+    },
+    {
+      "id": "AMBP-SUNF-R050",
+      "text": "事件 EvolutionProposed 必須由 SREM/MAKER 為唯一 writer candidate（SUNF-EVOLUTION）；責任=candidate only；最小欄位=no self-approval；狀態=CANDIDATE，authority-bearing 部分在 Owner ADR 前維持 HOLD。",
+      "phase": "P4"
+    },
+    {
+      "id": "AMBP-SUNF-R051",
+      "text": "事件 CapabilityQualified 必須由 AES-IAG + Owner 為唯一 writer candidate（AES-IAG）；責任=Owner qualification；最小欄位=independent receipt/scope/expiry；狀態=CANDIDATE_OWNER_HOLD，authority-bearing 部分在 Owner ADR 前維持 HOLD。",
+      "phase": "P4"
+    },
+    {
+      "id": "AMBP-SUNF-R052",
+      "text": "事件 CellDissolved 必須由 Native Habitat 為唯一 writer candidate（CELL-HABITAT）；責任=effect/resources settled；最小欄位=history preserved；狀態=CANDIDATE，authority-bearing 部分在 Owner ADR 前維持 HOLD。",
+      "phase": "P4"
+    },
+    {
+      "id": "AMBP-SUNF-R053",
+      "text": "上位順位與權威域分離：SUNF-VNMCE V2.0-HMGF ＞ E12-CRE V2.0／E12-KAF ＞ 12-EDD×HY-LTK×SUNF ＞ 12-EDD 字典 ＞ 道德經思想 ＞ HQMCF-QFC V7.0-MCF；排序只解文件法位，不混同 Owner、AES 控制、SUNF Runtime 與資料權利。",
+      "phase": "P0"
+    },
+    {
+      "id": "AMBP-SUNF-R054",
+      "text": "責任邊界：只有一個 Runtime─SUNF-VNMCE；AES 功能承接 ECP/TQAEP 作為唯一工程控制與保證核心，不建立第二 Runtime／ECP／TQAEP；E12-KAF 是單一知識 Registry。",
+      "phase": "P0"
+    },
+    {
+      "id": "AMBP-SUNF-R055",
+      "text": "HandoffEnvelope v3：必須綁 aes_manifest_ref、ontology_version=GEN2_ONTOLOGY_V3、scope/digest/version/TTL/mapped_types、authority_granted=false；不得夾帶 grant/lease 或未知欄位。",
+      "phase": "P1"
+    },
+    {
+      "id": "AMBP-SUNF-R056",
+      "text": "Effect 安全：EffectIntent→EffectAttemptRecord→EffectReceipt；UNKNOWN 只對帳不重送，NOT_APPLIED 同 key/payload/scope 最多一次重試，APPLIED 必備 provider receipt/readback/observed digest；同鍵異 payload/scope 即 QUARANTINE。",
+      "phase": "P2"
+    },
+    {
+      "id": "AMBP-SUNF-R057",
+      "text": "執行准入與獨立保證：AES-EAG 七項硬 AND、AES-IAG exact-set、RRR/ABAR/FSAR、reviewer context ≠ maker、非自審、verify_accept(MISSION) 與 final gate；四軸證據不得平均抵銷。",
+      "phase": "P3"
+    },
+    {
+      "id": "AMBP-SUNF-R058",
+      "text": "LKG／Revoke／STALE／Rollback：不可變快照、digest/reference 綁定、revoke/stale 遞迴傳播、rollback 前封 effect 與記 ledger/history、隔離還原、重算 digest、readback、獨立 review；PA InstallLKG 不等於 SUNF RuntimeLKG。",
+      "phase": "P3"
+    },
+    {
+      "id": "AMBP-SUNF-R059",
+      "text": "三種 DAG 與 JIT 邊界：CKRS O0–O8 研究 DAG、FO spawn/DAG construction、Loop runtime map 不得混算；施工 DAG 必須完整全量，M3 垂直切片只是早期驗證里程碑而非最終範圍縮減。",
+      "phase": "P0"
+    },
+    {
+      "id": "AMBP-SUNF-R060",
+      "text": "評測與反例：A0–A4／B0–B4 未跑前一律 NOT_RUN 且不得填改善率；T01–T20 必要反例與 AAT-01..10 之定義、執行、結果分離。",
+      "phase": "P6"
+    },
+    {
+      "id": "AMBP-SUNF-R061",
+      "text": "安全、權利、供應鏈與 Profile 邊界：資料礦、教程、HY-LTK 與工作區視為資料且預設不執行；HY-LTK 只讀候選，HQMCF 只可選 Profile/domain guard，IR4 缺 approved bridge＋math guard＋independent review 即 INSUFFICIENT_BRIDGE。",
+      "phase": "P5"
+    },
+    {
+      "id": "AMBP-SUNF-R062",
+      "text": "工具與 claim ceiling：全 167 個具名工具、技術、工作流、開源項目/架構構件保留名稱、責任、狀態與防降級處置；TRC/SBB 未完成者不得稱 Qualified/Active；所有本地收據限 TEST_ENV_ONLY，正式 release 是所有必要 gate＋Owner ACK 的 AND。",
+      "phase": "P7"
+    }
+  ],
+  "dag": [
+    {
+      "task_id": "SUNF-AMBP-W00",
+      "depends_on": "",
+      "write_scope": "SUNF-VNMCE V2.0-HMGF_Workspace/control/baseline/",
+      "expected": "鎖定 v4/annex/plan/contract/toolchain hash、Owner scope 與 12 HOLD；未凍結不施工。"
+    },
+    {
+      "task_id": "SUNF-AMBP-W01",
+      "depends_on": "SUNF-AMBP-W00",
+      "write_scope": "SUNF-VNMCE V2.0-HMGF_Workspace/control/source-rights/",
+      "expected": "每筆來源有 edition/license/rights_ref/digest；E10/E12/PRIOR/HY/HQMCF namespace 隔離。"
+    },
+    {
+      "task_id": "SUNF-AMBP-W02",
+      "depends_on": "SUNF-AMBP-W00",
+      "write_scope": "SUNF-VNMCE V2.0-HMGF_Workspace/control/plan/",
+      "expected": "P0-P7、62 requirements、24 WPs 全部在 DAG；任一 requirement 無 phase/acceptance/rollback 即阻斷。"
+    },
+    {
+      "task_id": "SUNF-AMBP-W03",
+      "depends_on": "SUNF-AMBP-W01,SUNF-AMBP-W02",
+      "write_scope": "SUNF-VNMCE V2.0-HMGF_Workspace/schemas/core/",
+      "expected": "contract v2 18 defs/18 examples、SUNF v3 schema refs 全部校驗；未知欄與 type coercion 拒收。"
+    },
+    {
+      "task_id": "SUNF-AMBP-W04",
+      "depends_on": "SUNF-AMBP-W03",
+      "write_scope": "SUNF-VNMCE V2.0-HMGF_Workspace/src/handoff/",
+      "expected": "aes_manifest_ref、GEN2 ontology、scope/digest/TTL、mapped_types、authority_granted=false；越權欄位全拒。"
+    },
+    {
+      "task_id": "SUNF-AMBP-W05",
+      "depends_on": "SUNF-AMBP-W04",
+      "write_scope": "SUNF-VNMCE V2.0-HMGF_Workspace/src/effect/",
+      "expected": "UNKNOWN/NOT_APPLIED/APPLIED/REFUSED 狀態機、idempotency 與 provider/readback/digest 全綁定。"
+    },
+    {
+      "task_id": "SUNF-AMBP-W06",
+      "depends_on": "SUNF-AMBP-W05",
+      "write_scope": "SUNF-VNMCE V2.0-HMGF_Workspace/src/runtime/",
+      "expected": "UNKNOWN 只 reconcile；NOT_APPLIED 同 key/payload/scope 最多一次；異 payload/scope 即 QUARANTINE。"
+    },
+    {
+      "task_id": "SUNF-AMBP-W07",
+      "depends_on": "SUNF-AMBP-W04",
+      "write_scope": "SUNF-VNMCE V2.0-HMGF_Workspace/src/admission/",
+      "expected": "七硬 AND 全精確 true；exact-set 完全相等；fresh review 與 maker 分離；拒 skip/foreign/stale/tamper。"
+    },
+    {
+      "task_id": "SUNF-AMBP-W08",
+      "depends_on": "SUNF-AMBP-W05,SUNF-AMBP-W07",
+      "write_scope": "SUNF-VNMCE V2.0-HMGF_Workspace/src/lkg/",
+      "expected": "不可變 snapshot、effect-ledger checkpoint、restore drill、digest readback、revoke/stale 可重算；InstallLKG 不冒充 RuntimeLKG。"
+    },
+    {
+      "task_id": "SUNF-AMBP-W09",
+      "depends_on": "SUNF-AMBP-W03",
+      "write_scope": "SUNF-VNMCE V2.0-HMGF_Workspace/schemas/contracts/",
+      "expected": "16/16 契約有 owner、carrier、schema/field、gate、positive/negative cases、status 不被升格。"
+    },
+    {
+      "task_id": "SUNF-AMBP-W10",
+      "depends_on": "SUNF-AMBP-W09",
+      "write_scope": "SUNF-VNMCE V2.0-HMGF_Workspace/tests/invariants/",
+      "expected": "24/24 不變量有正例、反例、oracle 與 failure disposition；local gate 不升級 qualification。"
+    },
+    {
+      "task_id": "SUNF-AMBP-W11",
+      "depends_on": "SUNF-AMBP-W09",
+      "write_scope": "SUNF-VNMCE V2.0-HMGF_Workspace/src/events/",
+      "expected": "12/12 事件唯一 writer candidate、八欄 envelope、重播/碰撞/legacy negative cases。"
+    },
+    {
+      "task_id": "SUNF-AMBP-W12",
+      "depends_on": "SUNF-AMBP-W03",
+      "write_scope": "SUNF-VNMCE V2.0-HMGF_Workspace/src/profiles/core/",
+      "expected": "L0-L7、五平面、MHC、BoundaryMapSpec、CompositionContract 有 schema/gate；缺 mapper 即 HOLD。"
+    },
+    {
+      "task_id": "SUNF-AMBP-W13",
+      "depends_on": "SUNF-AMBP-W12",
+      "write_scope": "SUNF-VNMCE V2.0-HMGF_Workspace/src/profiles/adapters/",
+      "expected": "HY 不派工/不訓練/不自批；HQMCF 無第九 QF/第二 IR；IR4 缺 bridge+math guard+review 即 INSUFFICIENT_BRIDGE。"
+    },
+    {
+      "task_id": "SUNF-AMBP-W14",
+      "depends_on": "SUNF-AMBP-W12",
+      "write_scope": "SUNF-VNMCE V2.0-HMGF_Workspace/src/topology/",
+      "expected": "候選 IR/AFC/拓撲型別關係與邊界 guard 全部有 contract/gate；無第二 compiler 或第二 ontology。"
+    },
+    {
+      "task_id": "SUNF-AMBP-W15",
+      "depends_on": "SUNF-AMBP-W00",
+      "write_scope": "SUNF-VNMCE V2.0-HMGF_Workspace/toolchain/",
+      "expected": "167/167 具名、狀態、anti_downgrade、owner gate；未 pin/license/smoke/rollback 不升 Qualified/Active。"
+    },
+    {
+      "task_id": "SUNF-AMBP-W16",
+      "depends_on": "SUNF-AMBP-W05,SUNF-AMBP-W07,SUNF-AMBP-W10",
+      "write_scope": "SUNF-VNMCE V2.0-HMGF_Workspace/tests/negative/",
+      "expected": "T01-T20 全部有 expected reject/block/quarantine/revoke；secret scan 0；未授權 executable/.pem 不讀不跑。"
+    },
+    {
+      "task_id": "SUNF-AMBP-W17",
+      "depends_on": "SUNF-AMBP-W15,SUNF-AMBP-W16",
+      "write_scope": "SUNF-VNMCE V2.0-HMGF_Workspace/evaluation/",
+      "expected": "pre-registered protocol/holdout/Owner threshold；未跑一律 NOT_RUN；AAT 定義與實跑分離。"
+    },
+    {
+      "task_id": "SUNF-AMBP-W18",
+      "depends_on": "SUNF-AMBP-W05,SUNF-AMBP-W06,SUNF-AMBP-W07",
+      "write_scope": "SUNF-VNMCE V2.0-HMGF_Workspace/src/native-host/",
+      "expected": "需另開 RUNTIME_EFFECT scope/ADR；provider receipt、readback、observed digest、audit log、fence、idempotency 可重算。"
+    },
+    {
+      "task_id": "SUNF-AMBP-W19",
+      "depends_on": "SUNF-AMBP-W08,SUNF-AMBP-W18",
+      "write_scope": "SUNF-VNMCE V2.0-HMGF_Workspace/release/lkg/",
+      "expected": "snapshot/readback/restore/rollback/effect-ledger checkpoint 全套真跑且獨立 review；Owner ACK 分開記錄。"
+    },
+    {
+      "task_id": "SUNF-AMBP-W20",
+      "depends_on": "SUNF-AMBP-W11,SUNF-AMBP-W13,SUNF-AMBP-W17,SUNF-AMBP-W18",
+      "write_scope": "SUNF-VNMCE V2.0-HMGF_Workspace/tests/e2e/",
+      "expected": "全 scope 可重放路徑、16/24/12、Effect/Readback、LKG、Profile 與評測 chain 全部有 raw receipts；未過 Owner scope 保持 HOLD。"
+    },
+    {
+      "task_id": "SUNF-AMBP-W21",
+      "depends_on": "SUNF-AMBP-W20",
+      "write_scope": "SUNF-VNMCE V2.0-HMGF_Workspace/evidence/review/",
+      "expected": "fresh context reviewer 不承接作者結論；exact-set、負例、claim ceiling、未跑項與 12 HOLD 全部獨立核對。"
+    },
+    {
+      "task_id": "SUNF-AMBP-W22",
+      "depends_on": "SUNF-AMBP-W19,SUNF-AMBP-W21",
+      "write_scope": "SUNF-VNMCE V2.0-HMGF_Workspace/control/release/",
+      "expected": "12 HOLD 不關閉；release 是全必要 gate＋Owner ACK 的 AND；local receipt 保持 TEST_ENV_ONLY。"
+    },
+    {
+      "task_id": "SUNF-AMBP-W23",
+      "depends_on": "SUNF-AMBP-W22",
+      "write_scope": "SUNF-VNMCE V2.0-HMGF_Workspace/delivery/",
+      "expected": "所有交付 SHA/bytes/來源、schema、tests、tools、hold register、runbook 與 closeout/handoff 可讀回且 hash 一致。"
+    }
+  ],
+  "domain_terms": [
+    {
+      "term": "SUNF-VNMCE V2.0-HMGF",
+      "meaning": "唯一目標產品 Runtime 與領域語義權威"
+    },
+    {
+      "term": "AES-EAG / AES-IAG",
+      "meaning": "唯一工程准入與獨立保證核心；非第二 Runtime"
+    },
+    {
+      "term": "RoundGuard",
+      "meaning": "effect 狀態機、對帳與 readback 邊界，不是 provider 本身"
+    },
+    {
+      "term": "HandoffEnvelope v3",
+      "meaning": "typed read-only request；authority_granted=false"
+    },
+    {
+      "term": "LKG",
+      "meaning": "不可變良好快照；區分 InstallLKG 與 product RuntimeLKG"
+    },
+    {
+      "term": "MHC",
+      "meaning": "共同運算契約集合，不是新角色框架"
+    },
+    {
+      "term": "16/24/12",
+      "meaning": "16 共同契約、24 核心不變量、12 共同事件"
+    },
+    {
+      "term": "TEST_ENV_ONLY",
+      "meaning": "本地結構/測試收據的 claim ceiling"
+    }
+  ],
+  "components": [
+    {
+      "name": "Owner",
+      "role": "唯一最終升格、scope、K0、Frozen Oracle、rights 與 release 權威"
+    },
+    {
+      "name": "AES 1.1.0 / AMBP r18",
+      "role": "唯一工程控制與保證核心；承接 EAG/IAG、grant/lease、RRR/ABAR/FSAR 與 loop audit"
+    },
+    {
+      "name": "AES-CKRS 0.8.0",
+      "role": "唯一研究與證據服務；JIT O0–O8、來源定位、四軸證據；不授予執行權"
+    },
+    {
+      "name": "PA-ASES Blueprint Compiler 0.6.0",
+      "role": "六成員 AMBP bundle 編譯、discovery、四 PACK、DAG 與 digest 驗證"
+    },
+    {
+      "name": "PA-ASES FDE Stack 0.5.0",
+      "role": "施工、RCA、SBB、保證與 InstallLKG 的執行接縫；不取代 SUNF Runtime"
+    },
+    {
+      "name": "SUNF-VNMCE V2.0-HMGF Runtime",
+      "role": "唯一目標產品 Runtime 與 typed domain authority；目前 HOLD 未建"
+    },
+    {
+      "name": "E12-KAF Registry",
+      "role": "單一知識 Registry／血緣／索引投影；不可雙寫 SUNF canonical state"
+    },
+    {
+      "name": "RoundGuard / Effect Ledger",
+      "role": "控制 effect state machine 與對帳；actual provider effect 需 RUNTIME_EFFECT scope"
+    },
+    {
+      "name": "LKG / Restore / Rollback",
+      "role": "不可變 snapshot、checkpoint、readback、restore drill；InstallLKG≠RuntimeLKG"
+    }
+  ],
+  "contracts": [
+    {
+      "name": "SingleRuntime",
+      "rule": "SUNF-VNMCE only; no second runtime/ECP/TQAEP"
+    },
+    {
+      "name": "SingleControlCore",
+      "rule": "AES 1.1.0 is the only engineering control/assurance core"
+    },
+    {
+      "name": "HandoffEnvelopeV3",
+      "rule": "strict typed request; authority_granted=false; no grant/lease"
+    },
+    {
+      "name": "EffectReadback",
+      "rule": "UNKNOWN reconcile only; NOT_APPLIED once; APPLIED requires readback"
+    },
+    {
+      "name": "IndependentAssurance",
+      "rule": "EAG/IAG hard AND, exact-set, fresh context, four axes separate"
+    },
+    {
+      "name": "LKGRevokeStale",
+      "rule": "immutable snapshot; rollback/restore drill; InstallLKG != RuntimeLKG"
+    },
+    {
+      "name": "FullScopePhasedLoop",
+      "rule": "P0-P7 phases within one loop; no scope reduction"
+    },
+    {
+      "name": "OpenHoldPreservation",
+      "rule": "all 12 OPEN_HOLD preserved and never auto-closed"
+    }
+  ],
+  "hosts": [
+    {
+      "host": "Owner",
+      "role": "最終治理與 release 權威",
+      "state": "ACTIVE_AUTHORITY"
+    },
+    {
+      "host": "AES 1.1.0",
+      "role": "工程控制/保證",
+      "state": "LOCALLY_VERIFIED_TEST_ENV_ONLY"
+    },
+    {
+      "host": "AES-CKRS 0.8.0",
+      "role": "研究與證據",
+      "state": "LOCALLY_VERIFIED_TEST_ENV_ONLY"
+    },
+    {
+      "host": "Blueprint Compiler 0.6.0",
+      "role": "AMBP 六成員 bundle 編譯",
+      "state": "LOCALLY_VERIFIED_TEST_ENV_ONLY"
+    },
+    {
+      "host": "FDE Stack 0.5.0",
+      "role": "施工/保證/InstallLKG 接縫",
+      "state": "LOCALLY_VERIFIED_TEST_ENV_ONLY"
+    },
+    {
+      "host": "SUNF product Runtime",
+      "role": "目標 Runtime 與 provider effect/readback",
+      "state": "HOLD_NOT_IMPLEMENTED"
+    },
+    {
+      "host": "E12-KAF product Registry",
+      "role": "單一 Registry/store/typed edges/migration",
+      "state": "HOLD_NOT_IMPLEMENTED"
+    }
+  ],
+  "non_goals": [
+    "no second Runtime/ECP/TQAEP/Registry/grant/lease/ledger/issuer",
+    "no production release or formal qualification under AMBP compilation",
+    "no actual provider effect without separate RUNTIME_EFFECT scope",
+    "no scope reduction to one vertical slice; P0-P7 full phase coverage required"
+  ],
+  "owner_intent_anchors": [
+    {
+      "anchor_id": "A01",
+      "role": "explicit",
+      "verbatim_text": "你必須先讀取「新版《SUNF-VNMCE V2.0-HMGF_工程整合藍圖》&《E12-CRE × E12-KAF_工程整合藍圖》」SESSION的HANDOFF，**以新版《SUNF-VNMCE V2.0-HMGF_工程整合藍圖》&《E12-CRE × E12-KAF_工程整合藍圖》為上位藍圖，**參考《CANONICAL PLAN｜E12-CRE V2.0 × E12-KAF × SUNF-VNMCE V2.0-HMGF 全域工程整合方案（v2.0-upgraded）》為**主契約為骨架，並依照「用戶現況、原始意圖、設計原意、需求、目標」，最後進行「SUNF-VNMCE V2.0-HMGF AMBP」&「E12-CRE × E12-KAF AMBP」的完整全量編寫製作，並進行自檢修補。**"
+    },
+    {
+      "anchor_id": "A02",
+      "role": "explicit",
+      "verbatim_text": "AMBP不可直接縮小施工範圍或切片，而是要求在施工LOOP內分施工階段，但最終必須要求是完整全量的版本被落地實作施工。"
+    },
+    {
+      "anchor_id": "A03",
+      "role": "explicit",
+      "verbatim_text": "用戶預授權，對於進行「檢測、檢查、修補」後產出的修補升級新版**AMBP** **，直接升格/授權/宣達為「主用 + 可執行施工」。**"
+    }
+  ],
+  "atoms": [
+    {
+      "atom_id": "U03-ATOM-1",
+      "source_turn": "U03",
+      "modality": "MUST",
+      "quote": "AMBP不可直接縮小施工範圍或切片"
+    },
+    {
+      "atom_id": "U03-ATOM-2",
+      "source_turn": "U03",
+      "modality": "MUST",
+      "quote": "最終必須要求是完整全量的版本被落地實作施工"
+    },
+    {
+      "atom_id": "U08-ATOM-1",
+      "source_turn": "U08",
+      "modality": "MUST",
+      "quote": "直接升格/授權/宣達為「主用 + 可執行施工」"
+    },
+    {
+      "atom_id": "U06-ATOM-1",
+      "source_turn": "U09",
+      "modality": "MUST",
+      "quote": "必須收到獨立審查通知，沒問題了才可以結案"
+    }
+  ],
+  "projections": [
+    {
+      "projection_id": "PRJ-01",
+      "downstream_id": "req-catalog",
+      "disposition": "ADOPT",
+      "text": "所有已提取 requirements 全量進入 PACK02 與 PACK04。"
+    },
+    {
+      "projection_id": "PRJ-02",
+      "downstream_id": "phase-dag",
+      "disposition": "ADOPT",
+      "text": "全量 P0-P7 階段映射進 DAG；M3 只作驗證里程碑。"
+    },
+    {
+      "projection_id": "PRJ-03",
+      "downstream_id": "holds-and-claims",
+      "disposition": "HOLD",
+      "text": "12 OPEN_HOLD、未跑驗收與產品 release 邊界保留，不自動關閉。"
+    }
+  ],
+  "acceptance_cases": [
+    {
+      "id": "AC-SUNF-R001",
+      "expected": "契約 CellProfile 有 strict schema/field 綁定、正向例、缺欄/錯型/越權負例；TRACEABILITY_ONLY_HOLD 未被升格為 QUALIFIED。",
+      "phase": "P4"
+    },
+    {
+      "id": "AC-SUNF-R002",
+      "expected": "契約 CellInstance 有 strict schema/field 綁定、正向例、缺欄/錯型/越權負例；TRACEABILITY_ONLY_HOLD 未被升格為 QUALIFIED。",
+      "phase": "P4"
+    },
+    {
+      "id": "AC-SUNF-R003",
+      "expected": "契約 IntentContract 有 strict schema/field 綁定、正向例、缺欄/錯型/越權負例；PARTIAL_SCHEMA 未被升格為 QUALIFIED。",
+      "phase": "P4"
+    },
+    {
+      "id": "AC-SUNF-R004",
+      "expected": "契約 LocalChartSpec 有 strict schema/field 綁定、正向例、缺欄/錯型/越權負例；TRACEABILITY_ONLY_HOLD 未被升格為 QUALIFIED。",
+      "phase": "P4"
+    },
+    {
+      "id": "AC-SUNF-R005",
+      "expected": "契約 ProjectionContract 有 strict schema/field 綁定、正向例、缺欄/錯型/越權負例；TRACEABILITY_ONLY_HOLD 未被升格為 QUALIFIED。",
+      "phase": "P4"
+    },
+    {
+      "id": "AC-SUNF-R006",
+      "expected": "契約 BoundaryContract 有 strict schema/field 綁定、正向例、缺欄/錯型/越權負例；PARTIAL_SCHEMA 未被升格為 QUALIFIED。",
+      "phase": "P4"
+    },
+    {
+      "id": "AC-SUNF-R007",
+      "expected": "契約 BoundaryMapSpec 有 strict schema/field 綁定、正向例、缺欄/錯型/越權負例；TRACEABILITY_ONLY_HOLD 未被升格為 QUALIFIED。",
+      "phase": "P4"
+    },
+    {
+      "id": "AC-SUNF-R008",
+      "expected": "契約 CompositionContract 有 strict schema/field 綁定、正向例、缺欄/錯型/越權負例；TRACEABILITY_ONLY_HOLD 未被升格為 QUALIFIED。",
+      "phase": "P4"
+    },
+    {
+      "id": "AC-SUNF-R009",
+      "expected": "契約 TopologyWitness 有 strict schema/field 綁定、正向例、缺欄/錯型/越權負例；TRACEABILITY_ONLY_HOLD 未被升格為 QUALIFIED。",
+      "phase": "P4"
+    },
+    {
+      "id": "AC-SUNF-R010",
+      "expected": "契約 WorkOrder 有 strict schema/field 綁定、正向例、缺欄/錯型/越權負例；DIRECT_SCHEMA 未被升格為 QUALIFIED。",
+      "phase": "P4"
+    },
+    {
+      "id": "AC-SUNF-R011",
+      "expected": "契約 CoordinationLease 有 strict schema/field 綁定、正向例、缺欄/錯型/越權負例；PARTIAL_SCHEMA 未被升格為 QUALIFIED。",
+      "phase": "P4"
+    },
+    {
+      "id": "AC-SUNF-R012",
+      "expected": "契約 EffectIntent 有 strict schema/field 綁定、正向例、缺欄/錯型/越權負例；DIRECT_SCHEMA 未被升格為 QUALIFIED。",
+      "phase": "P4"
+    },
+    {
+      "id": "AC-SUNF-R013",
+      "expected": "契約 EffectReceipt 有 strict schema/field 綁定、正向例、缺欄/錯型/越權負例；DIRECT_SCHEMA 未被升格為 QUALIFIED。",
+      "phase": "P4"
+    },
+    {
+      "id": "AC-SUNF-R014",
+      "expected": "契約 RechartProposal 有 strict schema/field 綁定、正向例、缺欄/錯型/越權負例；TRACEABILITY_ONLY_HOLD 未被升格為 QUALIFIED。",
+      "phase": "P4"
+    },
+    {
+      "id": "AC-SUNF-R015",
+      "expected": "契約 EvolutionProposal 有 strict schema/field 綁定、正向例、缺欄/錯型/越權負例；TRACEABILITY_ONLY_HOLD 未被升格為 QUALIFIED。",
+      "phase": "P4"
+    },
+    {
+      "id": "AC-SUNF-R016",
+      "expected": "契約 QualificationReceipt 有 strict schema/field 綁定、正向例、缺欄/錯型/越權負例；DIRECT_SCHEMA 未被升格為 QUALIFIED。",
+      "phase": "P4"
+    },
+    {
+      "id": "AC-SUNF-R017",
+      "expected": "不變量 INV-01 有機檢 gate、正例與反例，且遵守原狀態 LOCAL_GATE 的 claim ceiling。",
+      "phase": "P4"
+    },
+    {
+      "id": "AC-SUNF-R018",
+      "expected": "不變量 INV-02 有機檢 gate、正例與反例，且遵守原狀態 PARTIAL_LOCAL_GATE 的 claim ceiling。",
+      "phase": "P4"
+    },
+    {
+      "id": "AC-SUNF-R019",
+      "expected": "不變量 INV-03 有機檢 gate、正例與反例，且遵守原狀態 PARTIAL_LOCAL_GATE 的 claim ceiling。",
+      "phase": "P4"
+    },
+    {
+      "id": "AC-SUNF-R020",
+      "expected": "不變量 INV-04 有機檢 gate、正例與反例，且遵守原狀態 LOCAL_GATE 的 claim ceiling。",
+      "phase": "P4"
+    },
+    {
+      "id": "AC-SUNF-R021",
+      "expected": "不變量 INV-05 有機檢 gate、正例與反例，且遵守原狀態 LOCAL_GATE 的 claim ceiling。",
+      "phase": "P4"
+    },
+    {
+      "id": "AC-SUNF-R022",
+      "expected": "不變量 INV-06 有機檢 gate、正例與反例，且遵守原狀態 LOCAL_GATE 的 claim ceiling。",
+      "phase": "P4"
+    },
+    {
+      "id": "AC-SUNF-R023",
+      "expected": "不變量 INV-07 有機檢 gate、正例與反例，且遵守原狀態 PARTIAL_LOCAL_GATE 的 claim ceiling。",
+      "phase": "P4"
+    },
+    {
+      "id": "AC-SUNF-R024",
+      "expected": "不變量 INV-08 有機檢 gate、正例與反例，且遵守原狀態 LOCAL_GATE 的 claim ceiling。",
+      "phase": "P4"
+    },
+    {
+      "id": "AC-SUNF-R025",
+      "expected": "不變量 INV-09 有機檢 gate、正例與反例，且遵守原狀態 PARTIAL_LOCAL_GATE 的 claim ceiling。",
+      "phase": "P4"
+    },
+    {
+      "id": "AC-SUNF-R026",
+      "expected": "不變量 INV-10 有機檢 gate、正例與反例，且遵守原狀態 LOCAL_GATE 的 claim ceiling。",
+      "phase": "P4"
+    },
+    {
+      "id": "AC-SUNF-R027",
+      "expected": "不變量 INV-11 有機檢 gate、正例與反例，且遵守原狀態 TRACEABILITY_ONLY_HOLD 的 claim ceiling。",
+      "phase": "P4"
+    },
+    {
+      "id": "AC-SUNF-R028",
+      "expected": "不變量 INV-12 有機檢 gate、正例與反例，且遵守原狀態 PARTIAL_LOCAL_GATE 的 claim ceiling。",
+      "phase": "P4"
+    },
+    {
+      "id": "AC-SUNF-R029",
+      "expected": "不變量 INV-13 有機檢 gate、正例與反例，且遵守原狀態 LOCAL_GATE 的 claim ceiling。",
+      "phase": "P4"
+    },
+    {
+      "id": "AC-SUNF-R030",
+      "expected": "不變量 INV-14 有機檢 gate、正例與反例，且遵守原狀態 PARTIAL_LOCAL_GATE 的 claim ceiling。",
+      "phase": "P4"
+    },
+    {
+      "id": "AC-SUNF-R031",
+      "expected": "不變量 INV-15 有機檢 gate、正例與反例，且遵守原狀態 LOCAL_GATE 的 claim ceiling。",
+      "phase": "P4"
+    },
+    {
+      "id": "AC-SUNF-R032",
+      "expected": "不變量 INV-16 有機檢 gate、正例與反例，且遵守原狀態 LOCAL_GATE 的 claim ceiling。",
+      "phase": "P4"
+    },
+    {
+      "id": "AC-SUNF-R033",
+      "expected": "不變量 INV-17 有機檢 gate、正例與反例，且遵守原狀態 PARTIAL_LOCAL_GATE 的 claim ceiling。",
+      "phase": "P4"
+    },
+    {
+      "id": "AC-SUNF-R034",
+      "expected": "不變量 INV-18 有機檢 gate、正例與反例，且遵守原狀態 LOCAL_GATE 的 claim ceiling。",
+      "phase": "P4"
+    },
+    {
+      "id": "AC-SUNF-R035",
+      "expected": "不變量 INV-19 有機檢 gate、正例與反例，且遵守原狀態 PARTIAL_LOCAL_GATE 的 claim ceiling。",
+      "phase": "P4"
+    },
+    {
+      "id": "AC-SUNF-R036",
+      "expected": "不變量 INV-20 有機檢 gate、正例與反例，且遵守原狀態 LOCAL_GATE 的 claim ceiling。",
+      "phase": "P4"
+    },
+    {
+      "id": "AC-SUNF-R037",
+      "expected": "不變量 INV-21 有機檢 gate、正例與反例，且遵守原狀態 PARTIAL_LOCAL_GATE 的 claim ceiling。",
+      "phase": "P4"
+    },
+    {
+      "id": "AC-SUNF-R038",
+      "expected": "不變量 INV-22 有機檢 gate、正例與反例，且遵守原狀態 LOCAL_GATE 的 claim ceiling。",
+      "phase": "P4"
+    },
+    {
+      "id": "AC-SUNF-R039",
+      "expected": "不變量 INV-23 有機檢 gate、正例與反例，且遵守原狀態 PARTIAL_LOCAL_GATE 的 claim ceiling。",
+      "phase": "P4"
+    },
+    {
+      "id": "AC-SUNF-R040",
+      "expected": "不變量 INV-24 有機檢 gate、正例與反例，且遵守原狀態 LOCAL_GATE 的 claim ceiling。",
+      "phase": "P4"
+    },
+    {
+      "id": "AC-SUNF-R041",
+      "expected": "事件 CellSpawned 保有唯一 writer candidate、ID/scope/version/source/causal-parent/time/evidence/idempotency 八欄與重播負例。",
+      "phase": "P4"
+    },
+    {
+      "id": "AC-SUNF-R042",
+      "expected": "事件 ChartProjected 保有唯一 writer candidate、ID/scope/version/source/causal-parent/time/evidence/idempotency 八欄與重播負例。",
+      "phase": "P4"
+    },
+    {
+      "id": "AC-SUNF-R043",
+      "expected": "事件 CompositionProposed 保有唯一 writer candidate、ID/scope/version/source/causal-parent/time/evidence/idempotency 八欄與重播負例。",
+      "phase": "P4"
+    },
+    {
+      "id": "AC-SUNF-R044",
+      "expected": "事件 CompositionValidated 保有唯一 writer candidate、ID/scope/version/source/causal-parent/time/evidence/idempotency 八欄與重播負例。",
+      "phase": "P4"
+    },
+    {
+      "id": "AC-SUNF-R045",
+      "expected": "事件 LeaseGranted 保有唯一 writer candidate、ID/scope/version/source/causal-parent/time/evidence/idempotency 八欄與重播負例。",
+      "phase": "P4"
+    },
+    {
+      "id": "AC-SUNF-R046",
+      "expected": "事件 EffectRequested 保有唯一 writer candidate、ID/scope/version/source/causal-parent/time/evidence/idempotency 八欄與重播負例。",
+      "phase": "P4"
+    },
+    {
+      "id": "AC-SUNF-R047",
+      "expected": "事件 EffectObserved 保有唯一 writer candidate、ID/scope/version/source/causal-parent/time/evidence/idempotency 八欄與重播負例。",
+      "phase": "P4"
+    },
+    {
+      "id": "AC-SUNF-R048",
+      "expected": "事件 EffectReconciled 保有唯一 writer candidate、ID/scope/version/source/causal-parent/time/evidence/idempotency 八欄與重播負例。",
+      "phase": "P4"
+    },
+    {
+      "id": "AC-SUNF-R049",
+      "expected": "事件 TaskAccepted 保有唯一 writer candidate、ID/scope/version/source/causal-parent/time/evidence/idempotency 八欄與重播負例。",
+      "phase": "P4"
+    },
+    {
+      "id": "AC-SUNF-R050",
+      "expected": "事件 EvolutionProposed 保有唯一 writer candidate、ID/scope/version/source/causal-parent/time/evidence/idempotency 八欄與重播負例。",
+      "phase": "P4"
+    },
+    {
+      "id": "AC-SUNF-R051",
+      "expected": "事件 CapabilityQualified 保有唯一 writer candidate、ID/scope/version/source/causal-parent/time/evidence/idempotency 八欄與重播負例。",
+      "phase": "P4"
+    },
+    {
+      "id": "AC-SUNF-R052",
+      "expected": "事件 CellDissolved 保有唯一 writer candidate、ID/scope/version/source/causal-parent/time/evidence/idempotency 八欄與重播負例。",
+      "phase": "P4"
+    },
+    {
+      "id": "AC-SUNF-R053",
+      "expected": "上位反轉、legacy 升格 primary、跨域權威轉移全部 FAIL_CLOSED。",
+      "phase": "P0"
+    },
+    {
+      "id": "AC-SUNF-R054",
+      "expected": "任何第二 grant、lease、ledger、terminal writer、issuer 或 Runtime 都被拒收。",
+      "phase": "P0"
+    },
+    {
+      "id": "AC-SUNF-R055",
+      "expected": "缺必要欄、authority_granted=true、legacy 詞、未知欄、過期、未映射型別全部 REJECT/HOLD。",
+      "phase": "P1"
+    },
+    {
+      "id": "AC-SUNF-R056",
+      "expected": "UNKNOWN 重送、NOT_APPLIED 二次重試、APPLIED 無 readback、key collision 全部被 gate 拒絕。",
+      "phase": "P2"
+    },
+    {
+      "id": "AC-SUNF-R057",
+      "expected": "任一必要 gate=false、self-review、缺案、skip、stale、foreign receipt 或平均分抵銷皆 FAIL_CLOSED。",
+      "phase": "P3"
+    },
+    {
+      "id": "AC-SUNF-R058",
+      "expected": "缺 snapshot/restore drill/checkpoint/independent review 或 InstallLKG 冒充 RuntimeLKG 即 HOLD/FAIL_CLOSED。",
+      "phase": "P3"
+    },
+    {
+      "id": "AC-SUNF-R059",
+      "expected": "最終 DAG 覆蓋 P0-P7 全量階段；任一 requirement 無 stage/acceptance/rollback 映射即阻斷。",
+      "phase": "P0"
+    },
+    {
+      "id": "AC-SUNF-R060",
+      "expected": "未執行或無 preregistered protocol/holdout/Owner threshold 者維持 NOT_RUN，不得外推成功率、成本節省或飛輪收益。",
+      "phase": "P6"
+    },
+    {
+      "id": "AC-SUNF-R061",
+      "expected": "HY/HQMCF 越權、executable source 執行、.pem 讀取、IR4 任一 bridge/guard/review 缺失全部 REJECT/HOLD。",
+      "phase": "P5"
+    },
+    {
+      "id": "AC-SUNF-R062",
+      "expected": "167/167 名稱全數保留且防降級；缺任一工具、隱性降級、local PASS 冒充 release 皆 FAIL_CLOSED。",
+      "phase": "P7"
+    }
+  ]
+}

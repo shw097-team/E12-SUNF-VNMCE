@@ -1,0 +1,1032 @@
+{
+  "schema_version": 1,
+  "mission_id": "e12-cre-kaf-ambp-20261226",
+  "revision": "2026.12.26-e12-kaf-ambp-v1.0-full-scope",
+  "base_ref": "admitted:E12-v2@2041061eaaa14c9e2591cee386943d68191d8a80fbb475f9e6d9a79f8cf14f7e",
+  "target_ref": "refs/heads/main",
+  "acceptance_ref": "acceptance/e12_cases.tsv",
+  "scope_ref": "scope://authorized/E12-SUNF-VNMCE/e12-cre-kaf/full-ambp-construction",
+  "turns": [
+    {
+      "id": "U01",
+      "speaker": "Owner",
+      "role": "explicit",
+      "blocking": true,
+      "text": "你必須先讀取「新版《SUNF-VNMCE V2.0-HMGF_工程整合藍圖》&《E12-CRE × E12-KAF_工程整合藍圖》」SESSION的HANDOFF，**以新版《SUNF-VNMCE V2.0-HMGF_工程整合藍圖》&《E12-CRE × E12-KAF_工程整合藍圖》為上位藍圖，**參考《CANONICAL PLAN｜E12-CRE V2.0 × E12-KAF × SUNF-VNMCE V2.0-HMGF 全域工程整合方案（v2.0-upgraded）》為**主契約為骨架，並依照「用戶現況、原始意圖、設計原意、需求、目標」，最後進行「SUNF-VNMCE V2.0-HMGF AMBP」&「E12-CRE × E12-KAF AMBP」的完整全量編寫製作，並進行自檢修補。**"
+    },
+    {
+      "id": "U02",
+      "speaker": "Owner",
+      "role": "explicit",
+      "blocking": true,
+      "text": "你必須先對本次任務設置可用的「goal 、PLAN、 任務清單」**。**"
+    },
+    {
+      "id": "U03",
+      "speaker": "Owner",
+      "role": "explicit",
+      "blocking": true,
+      "text": "AMBP不可直接縮小施工範圍或切片，而是要求在施工LOOP內分施工階段，但最終必須要求是完整全量的版本被落地實作施工。"
+    },
+    {
+      "id": "U04",
+      "speaker": "Owner",
+      "role": "explicit",
+      "blocking": true,
+      "text": "你必須啟用「多子代理併行協作+ \"AES、AES-CKRS、AES-PA-ASES Blueprint Compiler \" + 完整對應工具鏈」。"
+    },
+    {
+      "id": "U05",
+      "speaker": "Owner",
+      "role": "explicit",
+      "blocking": true,
+      "text": "你必須以「JIT orchestration +HARNESS + LOOP+動態DAG」，對「goal 、PLAN、 任務清單」進行自動化「 編制升級AMBP→檢測/審查/檢查 → 研究 → RCA → 修補 → 回歸 → 驗收」，直到完成任務目標、任務清單。"
+    },
+    {
+      "id": "U06",
+      "speaker": "Owner",
+      "role": "explicit",
+      "blocking": true,
+      "text": "你必須對交付物(新版AMBP)進行對應且必須的「原意保真審查；破壞性缺漏測試；來源反向檢查；整合/升級回歸審查；飄移審查；需求覆蓋審查；全部「工具、技術、選型、工作流、開源項目」的覆蓋度&具名&防降級審查；落地可行性檢查；全系統單一單人Owner；Native E2E 自主執行閉環；適合無人值守高自動化執行；內部衝突；各種阻斷；鏈路問題；治理過重 」的完整「可行/可達成性、檢測、檢查、修補」，最後產出完整可執行、可直接進入實作施工的修補升級新版定案「AMBP」。"
+    },
+    {
+      "id": "U07",
+      "speaker": "Owner",
+      "role": "explicit",
+      "blocking": true,
+      "text": "授權你使用本地「@LOCAL_CREDENTIAL_REF@」憑證，將執行過程的內容、證據、產物和交付上推到\"執行目標\"的REPO，供外部AI 和工程團隊可以參照REPO進行後續開發。本次任務執行過程的產物，必須分別妥善放在「@WORKSPACE@」。",
+      "public_redaction": "Local credential path and absolute workspace path replaced with @LOCAL_CREDENTIAL_REF@ and @WORKSPACE@ for public-repo hygiene; semantic directive preserved."
+    },
+    {
+      "id": "U08",
+      "speaker": "Owner",
+      "role": "explicit",
+      "blocking": true,
+      "text": "用戶預授權，對於進行「檢測、檢查、修補」後產出的修補升級新版**AMBP** **，直接升格/授權/宣達為「主用 + 可執行施工」。**"
+    },
+    {
+      "id": "U09",
+      "speaker": "Owner",
+      "role": "explicit",
+      "blocking": true,
+      "text": "必須收到獨立審查通知，沒問題了才可以結案。"
+    },
+    {
+      "id": "I01",
+      "speaker": "assistant",
+      "role": "inferred",
+      "text": "以既有 v4/v2 已受審 bytes、ANSI/UTF-8 JSON/Markdown/SQLite 本地可重算證據、六成員 Blueprint Compiler bundle、CKRS JIT 與 fresh-context 獨立審查組成可維持的編譯閉環。",
+      "refs": [
+        "U01",
+        "U03",
+        "U05",
+        "U06",
+        "U08"
+      ]
+    }
+  ],
+  "attachments": [
+    {
+      "id": "SUNF-V4-PRIMARY",
+      "name": "SUNF-VNMCE_V2.0-HMGF_工程整合藍圖_v4_global_audit.md",
+      "sha256": "34cfc046ba6e929f91c2e5633efbfbaac78c94114573c3b9f87a2a6350e8bffb",
+      "bytes": 175833
+    },
+    {
+      "id": "E12-V2-PRIMARY",
+      "name": "E12-CRE × E12-KAF_工程整合藍圖_v2_global_audit.md",
+      "sha256": "2041061eaaa14c9e2591cee386943d68191d8a80fbb475f9e6d9a79f8cf14f7e",
+      "bytes": 133899
+    },
+    {
+      "id": "SUNF-V4-ANNEX",
+      "name": "SUNF_v4_REMEDIATION_ANNEX.md",
+      "sha256": "55a3770c6d7e01acfef50ffb99bb9685f52681eb0efac60626f3c3d76fddd6de",
+      "bytes": 17726
+    },
+    {
+      "id": "E12-V2-ANNEX",
+      "name": "E12_v2_REMEDIATION_ANNEX.md",
+      "sha256": "49736eed9a0f6d435ae43bddcb14e09e928ad1dbd9f2cb583c59413b0b3cf391",
+      "bytes": 19191
+    },
+    {
+      "id": "CANONICAL-PLAN-UPGRADED",
+      "name": "CANONICAL_PLAN_E12_SUNF_V2_UPGRADED.md",
+      "sha256": "6a8f309f470de2f52223aca5631b2915286ab01549ea18384b9ca19ed13b3b69",
+      "bytes": 53552
+    },
+    {
+      "id": "STRICT-CONTRACT-V2",
+      "name": "e12-cre-kaf-integration-contract-v2.schema.json",
+      "sha256": "1aea5f2bc5205da0ef696c2a851580fd6cb4bd8037c821bbc6b859a50da59fa3",
+      "bytes": 40649
+    },
+    {
+      "id": "SUNF-16-CONTRACT-TRACE",
+      "name": "sunf-16-contract-traceability.json",
+      "sha256": "dfd1990c205030296595bb52d60ae790b489ad3c3a26ce4f592ed70bdf6b708c",
+      "bytes": 8961
+    },
+    {
+      "id": "SUNF-24-INVARIANT-TRACE",
+      "name": "sunf-24-invariant-traceability.json",
+      "sha256": "a027fa2e7b6ff800bc1f311d61373c5acb20af1fda6847c44375c4a2fe91084d",
+      "bytes": 10576
+    },
+    {
+      "id": "SUNF-12-EVENT-TRACE",
+      "name": "SUNF-12-EVENT-TRACEABILITY.json",
+      "sha256": "d7633fe5f3bd6f8ee573b75e91bf3da85f60856dce37708c706faec6ce3267e2",
+      "bytes": 4278
+    },
+    {
+      "id": "GAP-LEDGER-98",
+      "name": "GAP_REMEDIATION_LEDGER.json",
+      "sha256": "956b014416cc7f5ea53dccff80f313b6c21e6709b45a7bccda5600f4c5a635c8",
+      "bytes": 184572
+    },
+    {
+      "id": "OPEN-HOLD-12",
+      "name": "OPEN_HOLD_REGISTER.json",
+      "sha256": "9e413d47d38e0834a73528cbff874692b384406f66266d9d742bb2bd788794c3",
+      "bytes": 3658
+    },
+    {
+      "id": "TOOL-MATRIX-167",
+      "name": "tool-technology-coverage-matrix.json",
+      "sha256": "8b3dca9e36aa8e94ecb742ec71aed2ac769898b2073b102d1c7864709034d9d1",
+      "bytes": 195159
+    },
+    {
+      "id": "OWNER-AMBP-ADMISSION",
+      "name": "OWNER_AUTHORIZATION.json",
+      "sha256": "a3776db1c12d2b517013282241724abd4d7678081b9d28e2b86c54085560c051",
+      "bytes": 5695
+    },
+    {
+      "id": "FRESH-REVIEW-V3",
+      "name": "fresh_review_v3.json",
+      "sha256": "d8baf751621387d770df5f219f347fa793449d8b64ab61e440f6ed016c114d5a",
+      "bytes": 11387
+    }
+  ],
+  "requirements": [
+    {
+      "id": "AMBP-E12-R001",
+      "text": "文件上位順序必須嚴格為 SUNF-HMGF 討論 > E12-CRE×KAF 討論 > 12-EDD 全域藍圖 > 12-EDD 字典 > 道德經本體論 > HQMCF-QFC；排序只解文件法位，不混同權威域。",
+      "phase": "P0"
+    },
+    {
+      "id": "AMBP-E12-R002",
+      "text": "新藍圖必須以 CANONICAL PLAN v2.0-upgraded 的 00–05 章為主契約骨架，SUNF-VNMCE V2.0-HMGF 藍圖 v3 的責任／Handoff／Effect／Assurance／LKG 為上位契約章節。",
+      "phase": "P0"
+    },
+    {
+      "id": "AMBP-E12-R003",
+      "text": "唯一工程控制面為 AES，唯一研究證據面為 AES-CKRS，唯一知識 Registry 為 E12-KAF，唯一 Runtime 為 SUNF-VNMCE；不得建第二排程器／Registry／Runtime／ECP／TQAEP。",
+      "phase": "P0"
+    },
+    {
+      "id": "AMBP-E12-R004",
+      "text": "E12-CRE 必須保留由靜態字典升級為動態科研引擎的原意：持續發現、反證、形式化、實驗、蒸餾、工程化與知識更新。",
+      "phase": "P0"
+    },
+    {
+      "id": "AMBP-E12-R005",
+      "text": "E12-KAF 必須採單一 Registry，以五類邏輯資產視圖（Knowledge、Algorithm、Function、Code、Data）呈現，不得實作成五套隔離資料庫。",
+      "phase": "P1"
+    },
+    {
+      "id": "AMBP-E12-R006",
+      "text": "Registry 必須 append-only：revision 單調增加、parent_digest 指向前版；同 stable_id+revision 內容 digest 不同時 QUARANTINE，禁原地覆寫。",
+      "phase": "P1"
+    },
+    {
+      "id": "AMBP-E12-R007",
+      "text": "typed edges 必須記錄端點、revision、digest、type 與 scope；來源修訂／撤回時沿反向依賴遞迴標記 STALE，衍生視圖可重建且不得反向改 canonical digest。",
+      "phase": "P1"
+    },
+    {
+      "id": "AMBP-E12-R008",
+      "text": "資產狀態機固定 RAW、CANDIDATE、SUPPORTED、QUALIFIED、CONFLICTED、STALE、REJECTED、SUPERSEDED；任何狀態不得直接推導作用權限。",
+      "phase": "P1"
+    },
+    {
+      "id": "AMBP-E12-R009",
+      "text": "valid_from／valid_to／observation_time 與 recorded_at 必須分欄；查詢採 as_of 事件投影，不得改寫歷史 revision。",
+      "phase": "P1"
+    },
+    {
+      "id": "AMBP-E12-R010",
+      "text": "來源採 local-first，逐來源保存 edition、rights_ref、license、locator、digest 與 span；缺來源／權利者不得入正式 Registry。",
+      "phase": "P2"
+    },
+    {
+      "id": "AMBP-E12-R011",
+      "text": "無來源即無規範：每個 requirement、claim、mapping 與 gate 必須有可重算 source locator 或明列缺失並隔離。",
+      "phase": "P2"
+    },
+    {
+      "id": "AMBP-E12-R012",
+      "text": "E12-CTFE 必須維持 D0–D7 雙階段候選工程流程；每個階段輸出 candidate typed contract，缺證據不得進入下一階段。",
+      "phase": "P2"
+    },
+    {
+      "id": "AMBP-E12-R013",
+      "text": "IR 層序固定 IR0–IR4，不得新增 IR5 或第二 IR；IR0–IR2 名稱與欄位在 schema 凍結前標 HOLD。",
+      "phase": "P2"
+    },
+    {
+      "id": "AMBP-E12-R014",
+      "text": "IR4 進入數理／量子候選域必須同時有 approved bridge、math guard 與 independent review；缺任一即 INSUFFICIENT_BRIDGE。",
+      "phase": "P2"
+    },
+    {
+      "id": "AMBP-E12-R015",
+      "text": "Engineering Navigator 必須依需求導向決策 REUSE、ADAPT、COMPOSE、EXTEND、RESEARCH、REJECT；非強制六階段漏斗，無合法映射可 REJECT。",
+      "phase": "P2"
+    },
+    {
+      "id": "AMBP-E12-R016",
+      "text": "AFC 三元組固定 Algorithm／Function／Code，不得壓扁為單一物件；asset identity 須分 stable_id、kind、revision、record_digest，允許多對多 typed edges。",
+      "phase": "P2"
+    },
+    {
+      "id": "AMBP-E12-R017",
+      "text": "Profile namespace 必須隔離 E10-10T、E12-11+1、PRIOR-11+1、HY-LTK、HQMCF-QFC、GENERAL；名冊未凍結不得混算。",
+      "phase": "P0"
+    },
+    {
+      "id": "AMBP-E12-R018",
+      "text": "Registry envelope 至少含 stable_id、asset_type、profile、revision、parent_digest、content_digest、state、source_refs、typed_edges、qualification/revoke 欄位與 authority_granted=false。",
+      "phase": "P1"
+    },
+    {
+      "id": "AMBP-E12-R019",
+      "text": "KAF→SUNF Handoff 必須是 strict typed request：ontology_version=GEN2_ONTOLOGY_V3、mapped_types 非空、TTL>0、authority_granted=false；不得夾帶 grant/lease。",
+      "phase": "P5"
+    },
+    {
+      "id": "AMBP-E12-R020",
+      "text": "Effect 安全：UNKNOWN 只先對帳並 SAFE_HOLD；NOT_APPLIED 同 key/payload/scope 最多一次重試；APPLIED 必備 actual readback；異 payload/scope 即 QUARANTINE。",
+      "phase": "P5"
+    },
+    {
+      "id": "AMBP-E12-R021",
+      "text": "獨立保證必須分離 provenance／independence／semantic_alignment／challenge 四軸、exact-set 與 fresh context；不得以平均分或作者自簽替代。",
+      "phase": "P5"
+    },
+    {
+      "id": "AMBP-E12-R022",
+      "text": "LKG 必須區分 PA local InstallLKG 與 SUNF production RuntimeLKG；未具 restore drill、effect-ledger checkpoint 與 Owner ACK 不得稱 production LKG。",
+      "phase": "P1"
+    },
+    {
+      "id": "AMBP-E12-R023",
+      "text": "來源、資料礦、教程與工作區一律視為資料；不得執行或 import `.py/.exe/.dll/.pyc/.ps1/.zip`，不得讀 `.pem` 或憑證，公開交付前 secret scan 0 findings。",
+      "phase": "P0"
+    },
+    {
+      "id": "AMBP-E12-R024",
+      "text": "技術選型採成熟輪子優先：Git／Markdown／JSON／SQLite/FTS5 為本地權威底座；QMD、Tree-sitter、DuckDB、Parquet、Docling 為可替換候選。",
+      "phase": "P2"
+    },
+    {
+      "id": "AMBP-E12-R025",
+      "text": "GraphRAG／大型向量平台／多 Agent 框架等不得預設導入；須先有任務量測與 CLI 契約，且不得取代 canonical Registry 或新增排程器。",
+      "phase": "P2"
+    },
+    {
+      "id": "AMBP-E12-R026",
+      "text": "施工必須先做單一垂直切片（授權 span→claim→候選→KAF record→負例→review），再擴域；不得先鋪全量平台。",
+      "phase": "P5"
+    },
+    {
+      "id": "AMBP-E12-R027",
+      "text": "HY-LTK_Workspace v1.1.2-r3/v114 僅列 LOCAL_CANDIDATE_ENGINEERING_CLOSURE_VERIFIED；以主 manifest／main handoff 為唯讀來源，公開 commit 91a1148 僅作 bounded public projection。",
+      "phase": "P3"
+    },
+    {
+      "id": "AMBP-E12-R028",
+      "text": "HY-LTK 私有 ledger、CBETA 原文、holdout、私有來源定位與憑證永不公開或整庫入 KAF；只允許 id/裁決與 synthetic public projection。",
+      "phase": "P3"
+    },
+    {
+      "id": "AMBP-E12-R029",
+      "text": "HY-LTK 只能以唯讀 adapter 接入：不派工、不運行模型、不訓練、不授權、不發布、不自批；不得成為第二 Runtime、Gate 或 Registry。",
+      "phase": "P3"
+    },
+    {
+      "id": "AMBP-E12-R030",
+      "text": "HY-LTK 五類資產吸收必須先分類：Knowledge 條目／Algorithm 候選／Function 唯讀查詢介面／Code 公開測試子集／Data 合成 manifest 與 readback；其餘隔離為 SUPPORT_ONLY 或 HOLD。",
+      "phase": "P3"
+    },
+    {
+      "id": "AMBP-E12-R031",
+      "text": "A0–A4 評測在實跑前全部 NOT_RUN；不得捏造成本節省、成功率、品質改善或飛輪淨收益百分比。",
+      "phase": "P5"
+    },
+    {
+      "id": "AMBP-E12-R032",
+      "text": "所有缺口進入 CR/HOLD register；Owner/K0/Oracle/名冊/權利/schema/qualification 未關閉前，正式產品與 release 一律 HOLD／FAIL-CLOSED。",
+      "phase": "P0"
+    },
+    {
+      "id": "AMBP-E12-R033",
+      "text": "Agent／Harness／Loop／ECP／TQAEP 僅作 legacy compatibility alias 或歷史詞；primary ontology 採 GEN2／MHC／SUNDF／E12-KAF 新詞。",
+      "phase": "P0"
+    },
+    {
+      "id": "AMBP-E12-R034",
+      "text": "交付必含可重跑 harness、schema/examples、bundle、evidence ledger、closeout/handoff 與外部 AI 可讀 quickstart；本地 PASS 僅達 TEST_ENV_ONLY。",
+      "phase": "P6"
+    },
+    {
+      "id": "AMBP-E12-R035",
+      "text": "以指定六層上位順位與 CANONICAL PLAN 骨架審查兩份藍圖，不得反轉或混同權威域。",
+      "phase": "P0"
+    },
+    {
+      "id": "AMBP-E12-R036",
+      "text": "AuthoritySupersessionClause 未經 Owner ADR 不得宣稱取代上位，legacy ECP/TQAEP 不得成第二 authority。",
+      "phase": "P0"
+    },
+    {
+      "id": "AMBP-E12-R037",
+      "text": "SUNF 討論原始意圖七狀態、七路徑、QRAE、HFP/TY-UFP、DCL、PCRO 等不得遺失。",
+      "phase": "P0"
+    },
+    {
+      "id": "AMBP-E12-R038",
+      "text": "E12 討論 14 AES 能力、三向轉譯、科研四契約、AIKD、M01–M12、HY L01–L08 不得抽象或漏列。",
+      "phase": "P1"
+    },
+    {
+      "id": "AMBP-E12-R039",
+      "text": "所有 lane gaps 合併為單一 ledger，逐筆 disposition、root cause、oracle、residual hold。",
+      "phase": "P2"
+    },
+    {
+      "id": "AMBP-E12-R040",
+      "text": "E12 contract v2 對齊 SUNF v3 Handoff 並補齊 KAF envelope、TypedEdge、EffectIntent/Attempt/Receipt、ExecutionGrant。",
+      "phase": "P1"
+    },
+    {
+      "id": "AMBP-E12-R041",
+      "text": "四軸、IR4、Navigator、AFC、Maturity、Registry/Effect ledger 等硬 gate 需有正反例並真實執行。",
+      "phase": "P2"
+    },
+    {
+      "id": "AMBP-E12-R042",
+      "text": "SUNF 16 共同契約與 24 不變量逐項映射 owner/carrier/schema/gate/test/status；不得以名稱存在冒充實作。",
+      "phase": "P2"
+    },
+    {
+      "id": "AMBP-E12-R043",
+      "text": "全部來源具名工具、技術、選型、工作流、開源項目以 167-row matrix 具名並標狀態/防降級。",
+      "phase": "P3"
+    },
+    {
+      "id": "AMBP-E12-R044",
+      "text": "HQMCF namespace 使用 hqmcf-qfc-mcf；HY 使用合法 KAF state + disposition，private 不入庫。",
+      "phase": "P3"
+    },
+    {
+      "id": "AMBP-E12-R045",
+      "text": "文件數字、版本、tree digest、引用、snapshot 由 single numeric ledger／source reverse audit 重算。",
+      "phase": "P4"
+    },
+    {
+      "id": "AMBP-E12-R046",
+      "text": "Source reverse 檢查不得有 broken/out-of-range locator；舊 citation drift 要明確更正。",
+      "phase": "P4"
+    },
+    {
+      "id": "AMBP-E12-R047",
+      "text": "破壞性缺漏／47 redteam mutations 與跨文件回歸由 deterministic tests 與 verifier 檢出。",
+      "phase": "P5"
+    },
+    {
+      "id": "AMBP-E12-R048",
+      "text": "A0–A4／B0–B4 全 NOT_RUN；不得宣稱改善率、Owner ACK、formal qualification、J5、production release。",
+      "phase": "P5"
+    },
+    {
+      "id": "AMBP-E12-R049",
+      "text": "殘餘 runtime/Owner/rights/tool 實作缺口明列 OPEN_HOLD，不以文件修補冒充。",
+      "phase": "P6"
+    },
+    {
+      "id": "AMBP-E12-R050",
+      "text": "交付含可重跑 harness、CKRS strict report audit、delivery manifest、Git push 與 remote readback。",
+      "phase": "P7"
+    }
+  ],
+  "dag": [
+    {
+      "task_id": "KAF-W00",
+      "depends_on": "",
+      "write_scope": "E12-CRE_Workspace/E12-KAF/control/baseline/",
+      "expected": "記錄 AES 1.1.0／AMBP 2026.12.25-r18、AES-CKRS 0.8.0、PA-ASES Blueprint Compiler 0.6.0、PA-ASES FDE Stack 0.5.0 工具鏈收據 ; 30-entry source manifest（14 authority + 10 derived + 6 transitive read-only sources）bytes/SHA/lines 固定 ; Owner scope／K0／Frozen Oracle／名冊待決清單明列"
+    },
+    {
+      "task_id": "KAF-W01",
+      "depends_on": "KAF-W00",
+      "write_scope": "E12-CRE_Workspace/E12-KAF/specs/source-rights/",
+      "expected": "每個來源具 edition/license/rights_ref 或缺證 HOLD ; E10/E12/PRIOR/HY/HQMCF namespace 隔離"
+    },
+    {
+      "task_id": "KAF-W02",
+      "depends_on": "KAF-W01",
+      "write_scope": "E12-CRE_Workspace/E12-KAF/specs/registry-envelope/",
+      "expected": "KafRecordEnvelope strict schema 通過 ; append-only/revision/parent_digest/digest collision negative tests 通過"
+    },
+    {
+      "task_id": "KAF-W03",
+      "depends_on": "KAF-W01",
+      "write_scope": "E12-CRE_Workspace/E12-KAF/specs/evidence-contracts/",
+      "expected": "claim 必須綁 source_span/quote/axes ; provenance／independence／semantic_alignment／challenge 不可平均抵銷"
+    },
+    {
+      "task_id": "KAF-W04",
+      "depends_on": "KAF-W02,KAF-W03",
+      "write_scope": "E12-CRE_Workspace/E12-KAF/specs/ctfe-ir/",
+      "expected": "每階段 candidate_only=true ; IR4 三項 bridge/guard/review 缺一即拒收"
+    },
+    {
+      "task_id": "KAF-W05",
+      "depends_on": "KAF-W04",
+      "write_scope": "E12-CRE_Workspace/E12-KAF/specs/navigator/",
+      "expected": "REUSE/ADAPT/COMPOSE/EXTEND/RESEARCH/REJECT 均有正反例 ; 任何決策不得產出作用權限"
+    },
+    {
+      "task_id": "KAF-W06",
+      "depends_on": "KAF-W02",
+      "write_scope": "E12-CRE_Workspace/E12-KAF/specs/afc-facets/",
+      "expected": "Knowledge/Algorithm/Function/Code/Data 各一 strict example ; AFC 三元組不可壓扁，typed edges 可多對多"
+    },
+    {
+      "task_id": "KAF-W07",
+      "depends_on": "KAF-W02,KAF-W06",
+      "write_scope": "E12-CRE_Workspace/E12-KAF/specs/lineage-stale/",
+      "expected": "revision/revoke 事件可沿 reverse edges 找受影響節點 ; 索引重建不改 canonical digest"
+    },
+    {
+      "task_id": "KAF-W08",
+      "depends_on": "KAF-W07",
+      "write_scope": "E12-CRE_Workspace/E12-KAF/projections/search-index/",
+      "expected": "SQLite FTS5／QMD／symbol index 任一投影可由 canonical records 重建 ; 投影不含唯一權威資料"
+    },
+    {
+      "task_id": "KAF-W09",
+      "depends_on": "KAF-W01",
+      "write_scope": "E12-CRE_Workspace/E12-KAF/quarantine/hy-inventory/",
+      "expected": "5,796 檔／770,325,182 bytes 盤點與 extension 風險表 ; 92-artifact main manifest 與 snapshot digest 97aae3a3… 驗證 ; 清單排除 .pem/私有原文/executable，不執行"
+    },
+    {
+      "task_id": "KAF-W10",
+      "depends_on": "KAF-W09",
+      "write_scope": "E12-CRE_Workspace/E12-KAF/adapters/hy-readonly/",
+      "expected": "adapter 僅允許 query/show/impact 類唯讀操作 ; 不得 training/model run/grant/promote ; 版本 pin 91a1148 與 snapshot digest 固定"
+    },
+    {
+      "task_id": "KAF-W11",
+      "depends_on": "KAF-W06,KAF-W10",
+      "write_scope": "E12-CRE_Workspace/E12-KAF/specs/hy-mapping/",
+      "expected": "Knowledge/Algorithm/Function/Code/Data 映射表全數有退出／隔離狀態 ; 私有 ledger 與 CBETA 原文 0 入庫 ; 候選不需也不得自動升格"
+    },
+    {
+      "task_id": "KAF-W12",
+      "depends_on": "KAF-W04",
+      "write_scope": "E12-CRE_Workspace/E12-KAF/specs/hqmcf-profile/",
+      "expected": "QF01–08 僅作可選 Profile 功能族 ; 第九 QF／第七 Kernel／第二 IR 負例全拒收"
+    },
+    {
+      "task_id": "KAF-W13",
+      "depends_on": "KAF-W03,KAF-W05,KAF-W07",
+      "write_scope": "E12-CRE_Workspace/E12-KAF/tests/vertical-slice/",
+      "expected": "一合法來源 span → claim → D0–D7 候選 → KAF record → 負例 → fresh review 全鏈可重播 ; 結果僅 TEST_ENV_ONLY"
+    },
+    {
+      "task_id": "KAF-W14",
+      "depends_on": "KAF-W08",
+      "write_scope": "E12-CRE_Workspace/E12-KAF/workbench/readonly-query/",
+      "expected": "以 record id、source locator、state、stale 導航 ; 不得編輯 canonical record 或簽資格"
+    },
+    {
+      "task_id": "KAF-W15",
+      "depends_on": "KAF-W05,KAF-W06,KAF-W07",
+      "write_scope": "E12-CRE_Workspace/E12-KAF/tests/registry/",
+      "expected": "strict contract v2 18 definitions／18 examples 與 16/24/12 traceability 全部通過 ; 90+ unit tests、86+ destructive negative mutations 與 harness 真跑 ; delivery manifest 可重算"
+    },
+    {
+      "task_id": "KAF-W16",
+      "depends_on": "KAF-W09",
+      "write_scope": "E12-CRE_Workspace/E12-KAF/security/supply-chain/",
+      "expected": "secret scan 0 findings ; 不執行工作區程式、不讀 .pem、不公開私有定位 ; push 前後 readback 一致"
+    },
+    {
+      "task_id": "KAF-W17",
+      "depends_on": "KAF-W01,KAF-W13",
+      "write_scope": "E12-CRE_Workspace/E12-KAF/evaluation/arms/",
+      "expected": "五臂等預算、同任務集、盲評、holdout、成本／品質／rollback 指標 ; 全部標 NOT_RUN"
+    },
+    {
+      "task_id": "KAF-W18",
+      "depends_on": "KAF-W11,KAF-W16",
+      "write_scope": "E12-CRE_Workspace/E12-KAF/specs/sunf-handoff/",
+      "expected": "Handoff authority_granted=false、GEN2 ontology、mapped_types 非空 ; EffectReceipt UNKNOWN/APPLIED/NOT_APPLIED 負例通過 ; 不發任何真實 Runtime 租約"
+    },
+    {
+      "task_id": "KAF-W19",
+      "depends_on": "KAF-W15,KAF-W17,KAF-W18",
+      "write_scope": "E12-CRE_Workspace/E12-KAF/control/owner-release/",
+      "expected": "CR-KAF-01..12 逐條列 gate 與解鎖事件 ; InstallLKG 與 RuntimeLKG 分帳 ; Owner ACK/公開 release 仍 HOLD"
+    }
+  ],
+  "domain_terms": [
+    {
+      "term": "E12-CRE",
+      "meaning": "科研引擎；不是靜態字典或第二 Runtime"
+    },
+    {
+      "term": "E12-KAF",
+      "meaning": "單一 append-only Registry 與五類邏輯資產視圖"
+    },
+    {
+      "term": "E12-CTFE",
+      "meaning": "D0-D7 候選編譯流程；與 QFC-CTFE-adapter 全稱區分"
+    },
+    {
+      "term": "IR0-IR4",
+      "meaning": "唯一 IR 層序；IR4 需 bridge/math guard/review"
+    },
+    {
+      "term": "Engineering Navigator",
+      "meaning": "六種決策，非強制漏斗、不授予執行權"
+    },
+    {
+      "term": "AFC",
+      "meaning": "Algorithm/Function/Code 三元組候選資產"
+    },
+    {
+      "term": "HY-LTK_Workspace",
+      "meaning": "唯讀候選 Reference Profile 與隔離研究礦"
+    },
+    {
+      "term": "HQMCF-QFC/MCF",
+      "meaning": "可選數理 Profile/domain guard，FAIL-CLOSED"
+    },
+    {
+      "term": "TEST_ENV_ONLY",
+      "meaning": "本地結構/測試收據的 claim ceiling"
+    }
+  ],
+  "components": [
+    {
+      "name": "Owner",
+      "role": "scope/K0/Oracle/rights/版本/預算與最終升格權威"
+    },
+    {
+      "name": "AES 1.1.0 / AMBP r18",
+      "role": "唯一工程控制與保證核心；提供 Goal/Plan/Grant/Ledger/Review 收據"
+    },
+    {
+      "name": "AES-CKRS 0.8.0",
+      "role": "研究、來源定位與四軸證據服務；JIT 動態 DAG"
+    },
+    {
+      "name": "PA-ASES Blueprint Compiler 0.6.0",
+      "role": "AMBP 六成員 bundle 編譯與 strict validation"
+    },
+    {
+      "name": "PA-ASES FDE Stack 0.5.0",
+      "role": "Builder、RCA、SBB 與 exact-set assurance"
+    },
+    {
+      "name": "E12-CRE",
+      "role": "科研引擎：發現、反證、形式化、實驗、蒸餾、工程化與知識更新"
+    },
+    {
+      "name": "E12-KAF",
+      "role": "唯一 append-only Registry，五類邏輯資產視圖與 typed lineage"
+    },
+    {
+      "name": "E12-CTFE / IR0–IR4",
+      "role": "D0–D7 候選編譯層；IR4 受 bridge/math guard/independent review 約束"
+    },
+    {
+      "name": "Engineering Navigator",
+      "role": "REUSE/ADAPT/COMPOSE/EXTEND/RESEARCH/REJECT 六決策，不產生執行權"
+    },
+    {
+      "name": "AFC 三元組",
+      "role": "Algorithm／Function／Code 三族侯選資產與多對多 typed edges"
+    },
+    {
+      "name": "HY-LTK Workspace",
+      "role": "唯讀候選 Reference Profile 與隔離研究礦，不派工、不訓練、不授權"
+    },
+    {
+      "name": "HQMCF V7",
+      "role": "可選數理 Profile/domain guard，FAIL-CLOSED，不建第九 QF 或第二 Kernel"
+    }
+  ],
+  "contracts": [
+    {
+      "name": "SingleRegistry",
+      "rule": "E12-KAF only; five logical asset views; no five isolated DBs"
+    },
+    {
+      "name": "AppendOnlyRevision",
+      "rule": "monotonic revision; parent_digest; same id+revision diff digest => QUARANTINE"
+    },
+    {
+      "name": "TypedLineageStale",
+      "rule": "typed edges with endpoint/revision/digest/type/scope; reverse stale propagation"
+    },
+    {
+      "name": "EvidenceAxes",
+      "rule": "provenance/independence/semantic_alignment/challenge separated"
+    },
+    {
+      "name": "CTFEIR",
+      "rule": "D0-D7 candidate compile; IR0-IR4 only; IR4 requires bridge+guard+review"
+    },
+    {
+      "name": "NavigatorAFC",
+      "rule": "six decisions, no automatic grant; AFC triplet not flattened"
+    },
+    {
+      "name": "HYHQMCFBoundary",
+      "rule": "HY read-only candidate; HQMCF optional profile, FAIL-CLOSED"
+    },
+    {
+      "name": "FullScopePhasedLoop",
+      "rule": "P0-P7 phases within one loop; no scope reduction"
+    },
+    {
+      "name": "OpenHoldPreservation",
+      "rule": "all 12 OPEN_HOLD and 12 CRs preserved"
+    }
+  ],
+  "hosts": [
+    {
+      "host": "Owner",
+      "role": "最終治理與 release 權威",
+      "state": "ACTIVE_AUTHORITY"
+    },
+    {
+      "host": "AES 1.1.0",
+      "role": "工程控制/保證",
+      "state": "LOCALLY_VERIFIED_TEST_ENV_ONLY"
+    },
+    {
+      "host": "AES-CKRS 0.8.0",
+      "role": "研究與證據",
+      "state": "LOCALLY_VERIFIED_TEST_ENV_ONLY"
+    },
+    {
+      "host": "Blueprint Compiler 0.6.0",
+      "role": "AMBP 六成員 bundle 編譯",
+      "state": "LOCALLY_VERIFIED_TEST_ENV_ONLY"
+    },
+    {
+      "host": "FDE Stack 0.5.0",
+      "role": "施工/保證/InstallLKG 接縫",
+      "state": "LOCALLY_VERIFIED_TEST_ENV_ONLY"
+    },
+    {
+      "host": "SUNF product Runtime",
+      "role": "目標 Runtime 與 provider effect/readback",
+      "state": "HOLD_NOT_IMPLEMENTED"
+    },
+    {
+      "host": "E12-KAF product Registry",
+      "role": "單一 Registry/store/typed edges/migration",
+      "state": "HOLD_NOT_IMPLEMENTED"
+    }
+  ],
+  "non_goals": [
+    "no second Registry/Runtime/ECP/TQAEP or parallel authority",
+    "no automatic promotion from CANDIDATE/SUPPORTED/QUALIFIED to grant or release",
+    "no executing/importing HY-LTK or source programs; no .pem reads",
+    "no scope reduction to one vertical slice; P0-P7 full phase coverage required"
+  ],
+  "owner_intent_anchors": [
+    {
+      "anchor_id": "A01",
+      "role": "explicit",
+      "verbatim_text": "你必須先讀取「新版《SUNF-VNMCE V2.0-HMGF_工程整合藍圖》&《E12-CRE × E12-KAF_工程整合藍圖》」SESSION的HANDOFF，**以新版《SUNF-VNMCE V2.0-HMGF_工程整合藍圖》&《E12-CRE × E12-KAF_工程整合藍圖》為上位藍圖，**參考《CANONICAL PLAN｜E12-CRE V2.0 × E12-KAF × SUNF-VNMCE V2.0-HMGF 全域工程整合方案（v2.0-upgraded）》為**主契約為骨架，並依照「用戶現況、原始意圖、設計原意、需求、目標」，最後進行「SUNF-VNMCE V2.0-HMGF AMBP」&「E12-CRE × E12-KAF AMBP」的完整全量編寫製作，並進行自檢修補。**"
+    },
+    {
+      "anchor_id": "A02",
+      "role": "explicit",
+      "verbatim_text": "AMBP不可直接縮小施工範圍或切片，而是要求在施工LOOP內分施工階段，但最終必須要求是完整全量的版本被落地實作施工。"
+    },
+    {
+      "anchor_id": "A03",
+      "role": "explicit",
+      "verbatim_text": "用戶預授權，對於進行「檢測、檢查、修補」後產出的修補升級新版**AMBP** **，直接升格/授權/宣達為「主用 + 可執行施工」。**"
+    }
+  ],
+  "atoms": [
+    {
+      "atom_id": "U03-ATOM-1",
+      "source_turn": "U03",
+      "modality": "MUST",
+      "quote": "AMBP不可直接縮小施工範圍或切片"
+    },
+    {
+      "atom_id": "U03-ATOM-2",
+      "source_turn": "U03",
+      "modality": "MUST",
+      "quote": "最終必須要求是完整全量的版本被落地實作施工"
+    },
+    {
+      "atom_id": "U08-ATOM-1",
+      "source_turn": "U08",
+      "modality": "MUST",
+      "quote": "直接升格/授權/宣達為「主用 + 可執行施工」"
+    },
+    {
+      "atom_id": "U06-ATOM-1",
+      "source_turn": "U09",
+      "modality": "MUST",
+      "quote": "必須收到獨立審查通知，沒問題了才可以結案"
+    }
+  ],
+  "projections": [
+    {
+      "projection_id": "PRJ-01",
+      "downstream_id": "req-catalog",
+      "disposition": "ADOPT",
+      "text": "所有已提取 requirements 全量進入 PACK02 與 PACK04。"
+    },
+    {
+      "projection_id": "PRJ-02",
+      "downstream_id": "phase-dag",
+      "disposition": "ADOPT",
+      "text": "全量 P0-P7 階段映射進 DAG；M3 只作驗證里程碑。"
+    },
+    {
+      "projection_id": "PRJ-03",
+      "downstream_id": "holds-and-claims",
+      "disposition": "HOLD",
+      "text": "12 OPEN_HOLD、未跑驗收與產品 release 邊界保留，不自動關閉。"
+    }
+  ],
+  "acceptance_cases": [
+    {
+      "id": "AC-E12-R001",
+      "expected": "REQ REQ-KAF-001 有 strict schema/contract、正例、缺欄/錯型/越權負例與可重算 acceptance；未實作前維持 NOT_RUN。",
+      "phase": "P0"
+    },
+    {
+      "id": "AC-E12-R002",
+      "expected": "REQ REQ-KAF-002 有 strict schema/contract、正例、缺欄/錯型/越權負例與可重算 acceptance；未實作前維持 NOT_RUN。",
+      "phase": "P0"
+    },
+    {
+      "id": "AC-E12-R003",
+      "expected": "REQ REQ-KAF-003 有 strict schema/contract、正例、缺欄/錯型/越權負例與可重算 acceptance；未實作前維持 NOT_RUN。",
+      "phase": "P0"
+    },
+    {
+      "id": "AC-E12-R004",
+      "expected": "REQ REQ-KAF-004 有 strict schema/contract、正例、缺欄/錯型/越權負例與可重算 acceptance；未實作前維持 NOT_RUN。",
+      "phase": "P0"
+    },
+    {
+      "id": "AC-E12-R005",
+      "expected": "REQ REQ-KAF-005 有 strict schema/contract、正例、缺欄/錯型/越權負例與可重算 acceptance；未實作前維持 NOT_RUN。",
+      "phase": "P1"
+    },
+    {
+      "id": "AC-E12-R006",
+      "expected": "REQ REQ-KAF-006 有 strict schema/contract、正例、缺欄/錯型/越權負例與可重算 acceptance；未實作前維持 NOT_RUN。",
+      "phase": "P1"
+    },
+    {
+      "id": "AC-E12-R007",
+      "expected": "REQ REQ-KAF-007 有 strict schema/contract、正例、缺欄/錯型/越權負例與可重算 acceptance；未實作前維持 NOT_RUN。",
+      "phase": "P1"
+    },
+    {
+      "id": "AC-E12-R008",
+      "expected": "REQ REQ-KAF-008 有 strict schema/contract、正例、缺欄/錯型/越權負例與可重算 acceptance；未實作前維持 NOT_RUN。",
+      "phase": "P1"
+    },
+    {
+      "id": "AC-E12-R009",
+      "expected": "REQ REQ-KAF-009 有 strict schema/contract、正例、缺欄/錯型/越權負例與可重算 acceptance；未實作前維持 NOT_RUN。",
+      "phase": "P1"
+    },
+    {
+      "id": "AC-E12-R010",
+      "expected": "REQ REQ-KAF-010 有 strict schema/contract、正例、缺欄/錯型/越權負例與可重算 acceptance；未實作前維持 NOT_RUN。",
+      "phase": "P2"
+    },
+    {
+      "id": "AC-E12-R011",
+      "expected": "REQ REQ-KAF-011 有 strict schema/contract、正例、缺欄/錯型/越權負例與可重算 acceptance；未實作前維持 NOT_RUN。",
+      "phase": "P2"
+    },
+    {
+      "id": "AC-E12-R012",
+      "expected": "REQ REQ-KAF-012 有 strict schema/contract、正例、缺欄/錯型/越權負例與可重算 acceptance；未實作前維持 NOT_RUN。",
+      "phase": "P2"
+    },
+    {
+      "id": "AC-E12-R013",
+      "expected": "REQ REQ-KAF-013 有 strict schema/contract、正例、缺欄/錯型/越權負例與可重算 acceptance；未實作前維持 NOT_RUN。",
+      "phase": "P2"
+    },
+    {
+      "id": "AC-E12-R014",
+      "expected": "REQ REQ-KAF-014 有 strict schema/contract、正例、缺欄/錯型/越權負例與可重算 acceptance；未實作前維持 NOT_RUN。",
+      "phase": "P2"
+    },
+    {
+      "id": "AC-E12-R015",
+      "expected": "REQ REQ-KAF-015 有 strict schema/contract、正例、缺欄/錯型/越權負例與可重算 acceptance；未實作前維持 NOT_RUN。",
+      "phase": "P2"
+    },
+    {
+      "id": "AC-E12-R016",
+      "expected": "REQ REQ-KAF-016 有 strict schema/contract、正例、缺欄/錯型/越權負例與可重算 acceptance；未實作前維持 NOT_RUN。",
+      "phase": "P2"
+    },
+    {
+      "id": "AC-E12-R017",
+      "expected": "REQ REQ-KAF-017 有 strict schema/contract、正例、缺欄/錯型/越權負例與可重算 acceptance；未實作前維持 NOT_RUN。",
+      "phase": "P0"
+    },
+    {
+      "id": "AC-E12-R018",
+      "expected": "REQ REQ-KAF-018 有 strict schema/contract、正例、缺欄/錯型/越權負例與可重算 acceptance；未實作前維持 NOT_RUN。",
+      "phase": "P1"
+    },
+    {
+      "id": "AC-E12-R019",
+      "expected": "REQ REQ-KAF-019 有 strict schema/contract、正例、缺欄/錯型/越權負例與可重算 acceptance；未實作前維持 NOT_RUN。",
+      "phase": "P5"
+    },
+    {
+      "id": "AC-E12-R020",
+      "expected": "REQ REQ-KAF-020 有 strict schema/contract、正例、缺欄/錯型/越權負例與可重算 acceptance；未實作前維持 NOT_RUN。",
+      "phase": "P5"
+    },
+    {
+      "id": "AC-E12-R021",
+      "expected": "REQ REQ-KAF-021 有 strict schema/contract、正例、缺欄/錯型/越權負例與可重算 acceptance；未實作前維持 NOT_RUN。",
+      "phase": "P5"
+    },
+    {
+      "id": "AC-E12-R022",
+      "expected": "REQ REQ-KAF-022 有 strict schema/contract、正例、缺欄/錯型/越權負例與可重算 acceptance；未實作前維持 NOT_RUN。",
+      "phase": "P1"
+    },
+    {
+      "id": "AC-E12-R023",
+      "expected": "REQ REQ-KAF-023 有 strict schema/contract、正例、缺欄/錯型/越權負例與可重算 acceptance；未實作前維持 NOT_RUN。",
+      "phase": "P0"
+    },
+    {
+      "id": "AC-E12-R024",
+      "expected": "REQ REQ-KAF-024 有 strict schema/contract、正例、缺欄/錯型/越權負例與可重算 acceptance；未實作前維持 NOT_RUN。",
+      "phase": "P2"
+    },
+    {
+      "id": "AC-E12-R025",
+      "expected": "REQ REQ-KAF-025 有 strict schema/contract、正例、缺欄/錯型/越權負例與可重算 acceptance；未實作前維持 NOT_RUN。",
+      "phase": "P2"
+    },
+    {
+      "id": "AC-E12-R026",
+      "expected": "REQ REQ-KAF-026 有 strict schema/contract、正例、缺欄/錯型/越權負例與可重算 acceptance；未實作前維持 NOT_RUN。",
+      "phase": "P5"
+    },
+    {
+      "id": "AC-E12-R027",
+      "expected": "REQ REQ-KAF-027 有 strict schema/contract、正例、缺欄/錯型/越權負例與可重算 acceptance；未實作前維持 NOT_RUN。",
+      "phase": "P3"
+    },
+    {
+      "id": "AC-E12-R028",
+      "expected": "REQ REQ-KAF-028 有 strict schema/contract、正例、缺欄/錯型/越權負例與可重算 acceptance；未實作前維持 NOT_RUN。",
+      "phase": "P3"
+    },
+    {
+      "id": "AC-E12-R029",
+      "expected": "REQ REQ-KAF-029 有 strict schema/contract、正例、缺欄/錯型/越權負例與可重算 acceptance；未實作前維持 NOT_RUN。",
+      "phase": "P3"
+    },
+    {
+      "id": "AC-E12-R030",
+      "expected": "REQ REQ-KAF-030 有 strict schema/contract、正例、缺欄/錯型/越權負例與可重算 acceptance；未實作前維持 NOT_RUN。",
+      "phase": "P3"
+    },
+    {
+      "id": "AC-E12-R031",
+      "expected": "REQ REQ-KAF-031 有 strict schema/contract、正例、缺欄/錯型/越權負例與可重算 acceptance；未實作前維持 NOT_RUN。",
+      "phase": "P5"
+    },
+    {
+      "id": "AC-E12-R032",
+      "expected": "REQ REQ-KAF-032 有 strict schema/contract、正例、缺欄/錯型/越權負例與可重算 acceptance；未實作前維持 NOT_RUN。",
+      "phase": "P0"
+    },
+    {
+      "id": "AC-E12-R033",
+      "expected": "REQ REQ-KAF-033 有 strict schema/contract、正例、缺欄/錯型/越權負例與可重算 acceptance；未實作前維持 NOT_RUN。",
+      "phase": "P0"
+    },
+    {
+      "id": "AC-E12-R034",
+      "expected": "REQ REQ-KAF-034 有 strict schema/contract、正例、缺欄/錯型/越權負例與可重算 acceptance；未實作前維持 NOT_RUN。",
+      "phase": "P6"
+    },
+    {
+      "id": "AC-E12-R035",
+      "expected": "補丁需求 REQ-GAUD-001 對應到 E12 AMBP、strict contract、negative test 與 regression gate，不倒退為文件空話。",
+      "phase": "P0"
+    },
+    {
+      "id": "AC-E12-R036",
+      "expected": "補丁需求 REQ-GAUD-002 對應到 E12 AMBP、strict contract、negative test 與 regression gate，不倒退為文件空話。",
+      "phase": "P0"
+    },
+    {
+      "id": "AC-E12-R037",
+      "expected": "補丁需求 REQ-GAUD-003 對應到 E12 AMBP、strict contract、negative test 與 regression gate，不倒退為文件空話。",
+      "phase": "P0"
+    },
+    {
+      "id": "AC-E12-R038",
+      "expected": "補丁需求 REQ-GAUD-004 對應到 E12 AMBP、strict contract、negative test 與 regression gate，不倒退為文件空話。",
+      "phase": "P1"
+    },
+    {
+      "id": "AC-E12-R039",
+      "expected": "補丁需求 REQ-GAUD-005 對應到 E12 AMBP、strict contract、negative test 與 regression gate，不倒退為文件空話。",
+      "phase": "P2"
+    },
+    {
+      "id": "AC-E12-R040",
+      "expected": "補丁需求 REQ-GAUD-006 對應到 E12 AMBP、strict contract、negative test 與 regression gate，不倒退為文件空話。",
+      "phase": "P1"
+    },
+    {
+      "id": "AC-E12-R041",
+      "expected": "補丁需求 REQ-GAUD-007 對應到 E12 AMBP、strict contract、negative test 與 regression gate，不倒退為文件空話。",
+      "phase": "P2"
+    },
+    {
+      "id": "AC-E12-R042",
+      "expected": "補丁需求 REQ-GAUD-008 對應到 E12 AMBP、strict contract、negative test 與 regression gate，不倒退為文件空話。",
+      "phase": "P2"
+    },
+    {
+      "id": "AC-E12-R043",
+      "expected": "補丁需求 REQ-GAUD-009 對應到 E12 AMBP、strict contract、negative test 與 regression gate，不倒退為文件空話。",
+      "phase": "P3"
+    },
+    {
+      "id": "AC-E12-R044",
+      "expected": "補丁需求 REQ-GAUD-010 對應到 E12 AMBP、strict contract、negative test 與 regression gate，不倒退為文件空話。",
+      "phase": "P3"
+    },
+    {
+      "id": "AC-E12-R045",
+      "expected": "補丁需求 REQ-GAUD-011 對應到 E12 AMBP、strict contract、negative test 與 regression gate，不倒退為文件空話。",
+      "phase": "P4"
+    },
+    {
+      "id": "AC-E12-R046",
+      "expected": "補丁需求 REQ-GAUD-012 對應到 E12 AMBP、strict contract、negative test 與 regression gate，不倒退為文件空話。",
+      "phase": "P4"
+    },
+    {
+      "id": "AC-E12-R047",
+      "expected": "補丁需求 REQ-GAUD-013 對應到 E12 AMBP、strict contract、negative test 與 regression gate，不倒退為文件空話。",
+      "phase": "P5"
+    },
+    {
+      "id": "AC-E12-R048",
+      "expected": "補丁需求 REQ-GAUD-014 對應到 E12 AMBP、strict contract、negative test 與 regression gate，不倒退為文件空話。",
+      "phase": "P5"
+    },
+    {
+      "id": "AC-E12-R049",
+      "expected": "補丁需求 REQ-GAUD-015 對應到 E12 AMBP、strict contract、negative test 與 regression gate，不倒退為文件空話。",
+      "phase": "P6"
+    },
+    {
+      "id": "AC-E12-R050",
+      "expected": "補丁需求 REQ-GAUD-016 對應到 E12 AMBP、strict contract、negative test 與 regression gate，不倒退為文件空話。",
+      "phase": "P7"
+    }
+  ]
+}

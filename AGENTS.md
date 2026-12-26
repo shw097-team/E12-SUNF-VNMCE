@@ -5,21 +5,24 @@ This file applies to every automation, coding agent, and human collaborator work
 ## 1. Current canonical state
 
 - **Repo**：`shw097-team/E12-SUNF-VNMCE`，canonical branch `main`，public。
-- **Admission status**：`OWNER_AUTHORIZED_ADMISSION_FOR_AMBP_COMPILATION`（中文：**授權准入 AMBP 編製**），授權日 2026-12-25。
-- **Current primary blueprints**（已通過 fresh review v3 `ACCEPT`、0 blocking，reviewed bytes 不可改寫）：
-  - `global-integration-audit-2026-12-25/deliverables/SUNF-VNMCE_V2.0-HMGF_工程整合藍圖_v4_global_audit.md`（175,833 bytes；SHA-256 `34cfc046ba6e929f91c2e5633efbfbaac78c94114573c3b9f87a2a6350e8bffb`）
-  - `global-integration-audit-2026-12-25/deliverables/E12-CRE × E12-KAF_工程整合藍圖_v2_global_audit.md`（133,899 bytes；SHA-256 `2041061eaaa14c9e2591cee386943d68191d8a80fbb475f9e6d9a79f8cf14f7e`）
+- **Current AMBP status**：`MAIN_EXECUTABLE_CONSTRUCTION_BASELINE`（中文：**新版 AMBP 主用 + 可執行施工**），Owner 直接指示日 2026-12-26；fresh-context review v2 `ACCEPT`、0 blocking。
+- **Current primary executable AMBPs**（fresh-context review v2 `ACCEPT`、0 blocking；維持主用 + 可執行施工）：
+  - `ambp-compilation-full-2026-12-26/deliverables/SUNF-VNMCE V2.0-HMGF_AMBP_v1.0.md`（98,977 bytes；SHA-256 `5005c683216dc627e9e69ac2399995448ff1624c0571032bb7a41127bbd77452`；62 reqs／24 WPs）
+  - `ambp-compilation-full-2026-12-26/deliverables/E12-CRE × E12-KAF_AMBP_v1.0.md`（75,555 bytes；SHA-256 `25e25f05141a94b3cf618717f42245df7cfb6b5f06228340242822fc5528288e`；50 reqs／20 WPs）
+- **Current session**：`ambp-compilation-full-2026-12-26/`；**closeout/handoff**：`ambp-compilation-full-2026-12-26/CLOSEOUT.md`、`HANDOFF.md`
+- **Independent review**：`ambp-compilation-full-2026-12-26/deliverables/AMBP_INDEPENDENT_REVIEW.md`、`assurance/independent-review-receipt.json`（v2 ACCEPT；v1 REJECT 歷史保留）
+- **Final verification**：`ambp-compilation-full-2026-12-26/assurance/ambp-verify.json`；**review subject**：`control/REVIEW_SUBJECT_MANIFEST.json`（digest `96ee918b…09b1a4`）
+- **Admitted upper blueprints**（位元組未改寫）：
+  - `global-integration-audit-2026-12-25/deliverables/SUNF-VNMCE_V2.0-HMGF_工程整合藍圖_v4_global_audit.md`（175,833 bytes；SHA-256 `34cfc046…8bffb`）
+  - `global-integration-audit-2026-12-25/deliverables/E12-CRE × E12-KAF_工程整合藍圖_v2_global_audit.md`（133,899 bytes；SHA-256 `2041061e…f14f7e`）
 - **Admission authority record**：`ambp-compilation-admission-2026-12-25/control/OWNER_AUTHORIZATION.json`
-- **Placement/promotion audit**：`ambp-compilation-admission-2026-12-25/control/PROMOTION_AUDIT.json`
-- **Admission verification**：`ambp-compilation-admission-2026-12-25/assurance/admission-verify.json`
-- **Current closeout / handoff**：`ambp-compilation-admission-2026-12-25/CLOSEOUT.md`、`ambp-compilation-admission-2026-12-25/HANDOFF.md`
 - **Root main manifest**：`MANIFEST.json`
 
-### What admission means
+### What current AMBP status means
 
-The two v4/v2 blueprints, normative annexes, contract v2, examples, fresh review and related verification evidence are admitted as **Owner-authorized inputs for compiling the next AMBP revision**.
+The two v4/v2 blueprints remain admitted upper inputs. The compiled full-scope AMBPs in `ambp-compilation-full-2026-12-26/` are **Main executable construction baselines** after detection, repair, v1-v2 fresh-context review and publication. `RUNTIME_EFFECT`, product qualification and production release are still not granted.
 
-### What admission does not mean
+### What AMBP main executable construction does not mean
 
 - No formal product qualification, Owner ACK for product release, J5, host attestation or production release.
 - No `RUNTIME_EFFECT` authority; `ASC-SUNF-E12-001` remains `CANDIDATE_OWNER_HOLD`.
@@ -32,22 +35,25 @@ All local receipts are `TEST_ENV_ONLY`; `host_authenticity_verified=false`, `for
 
 1. This `AGENTS.md`
 2. `README.md`
-3. `ambp-compilation-admission-2026-12-25/HANDOFF.md`
-4. `ambp-compilation-admission-2026-12-25/CLOSEOUT.md`
-5. `ambp-compilation-admission-2026-12-25/control/OWNER_AUTHORIZATION.json`
-6. `ambp-compilation-admission-2026-12-25/control/PROMOTION_AUDIT.json`
-7. `ambp-compilation-admission-2026-12-25/assurance/admission-verify.json`
-8. `global-integration-audit-2026-12-25/README.md` and the two blueprints listed above
-9. `global-integration-audit-2026-12-25/deliverables/remediation/OPEN_HOLD_REGISTER.json`
-10. `global-integration-audit-2026-12-25/deliverables/GAP_REMEDIATION_LEDGER.json`
+3. `ambp-compilation-full-2026-12-26/README.md`
+4. `ambp-compilation-full-2026-12-26/CLOSEOUT.md`
+5. `ambp-compilation-full-2026-12-26/HANDOFF.md`
+6. `ambp-compilation-full-2026-12-26/GOAL.md` / `PLAN.md` / `TASKS.md`
+7. `ambp-compilation-full-2026-12-26/deliverables/SUNF-VNMCE V2.0-HMGF_AMBP_v1.0.md` and `E12-CRE × E12-KAF_AMBP_v1.0.md`
+8. `ambp-compilation-full-2026-12-26/deliverables/AMBP_SELF_AUDIT.md` and `AMBP_INDEPENDENT_REVIEW.md`
+9. `ambp-compilation-full-2026-12-26/assurance/ambp-verify.json` and `independent-review-receipt.json`
+10. `ambp-compilation-full-2026-12-26/assurance/github/final-readback.json` (dynamic) and root `MANIFEST.json`
+11. `global-integration-audit-2026-12-25/deliverables/remediation/OPEN_HOLD_REGISTER.json`
+12. `global-integration-audit-2026-12-25/deliverables/GAP_REMEDIATION_LEDGER.json`
 
 Do not rely on old conversation memory or on the old v3 root README. Use `README.md` + `MANIFEST.json` + current session docs as authority.
 
 ## 3. Authority and responsibility boundaries
 
 - **Owner**：final authority for scope, K0, Oracle, rights, admission and release.
-- **AES 1.0.0 / AMBP r14**：single executable engineering control and assurance core; do not create a second ECP/TQAEP, Runtime, Registry, grant, lease, ledger, terminal writer or issuer.
-- **AES-CKRS 0.7.0**：single research/evidence service; does not grant execution authority or promote claims.
+- **AES 1.1.0 / AMBP r18**：single executable engineering control and assurance core; do not create a second ECP/TQAEP, Runtime, Registry, grant, lease, ledger, terminal writer or issuer.
+- **AES-CKRS 0.8.0**：single research/evidence service; does not grant execution authority or promote claims.
+- **Current AMBPs**：`ambp-compilation-full-2026-12-26/` are authorized main executable construction baselines, not formal product qualification or release.
 - **SUNF-VNMCE V2.0-HMGF**：single target product-domain semantic/Runtime authority.
 - **PA-ASES / FDE Stack**：construction, oracle and canonical writer role under explicit scope.
 - **Six-document hierarchy** only resolves document legal position; it never transfers Owner power across authority domains.
@@ -66,10 +72,10 @@ Hard authority red lines:
 
 The current accepted local toolchain baseline is:
 
-- AES `1.0.0` / AMBP `2026.12.23-r14`
-- AES-CKRS `0.7.0`
-- PA-ASES Blueprint Compiler `0.5.0`
-- PA-ASES FDE Stack `0.4.0`
+- AES `1.1.0` / AMBP `2026.12.25-r18-fullstack-construction-closure`
+- AES-CKRS `0.8.0`
+- PA-ASES Blueprint Compiler `0.6.0`
+- PA-ASES FDE Stack `0.5.0`
 
 Record actual local versions/receipts when a session requires toolchain evidence. Do not claim host authenticity from local doctor receipts; they are `TEST_ENV_ONLY`.
 
@@ -84,10 +90,20 @@ Record actual local versions/receipts when a session requires toolchain evidence
 7. Do not use old receipts after modifying inputs; regenerate them.
 8. Update `README.md` / `MANIFEST.json` only through a deliberate lifecycle change; never leave admitted deliverables only in `tmp/` or scratch.
 
-For this session's admission verification:
+For the current AMBP compilation/construction baseline verification:
 
 ```powershell
 $env:PYTHONDONTWRITEBYTECODE='1'; $env:PYTHONUTF8='1'
+Set-Location ambp-compilation-full-2026-12-26
+python -B -m unittest discover -s harness -p "test_ambp_gate.py" -v
+python -B harness/redteam_negative_runner.py
+python -B harness/ambp_verify.py --stage final
+python -B harness/secret_scan.py
+```
+
+For the previous admission-only baseline:
+
+```powershell
 Set-Location ambp-compilation-admission-2026-12-25
 python -B harness/admission_verify.py --check-only
 ```
@@ -111,7 +127,7 @@ Expected baseline: 23 tests OK, 47/47 mutations caught, 19/19 verifier checks, s
   - an entry in its session manifest;
   - an entry in root `MANIFEST.json`;
   - actual SHA-256/bytes matching the manifest;
-  - a lifecycle reflecting its status (for current blueprints: `ADMITTED_FOR_AMBP_COMPILATION_PRIMARY`).
+  - a lifecycle reflecting its status (for current AMBPs: `PRIMARY_EXECUTABLE_CONSTRUCTION_AMBP`; upper blueprints remain `ADMITTED_FOR_AMBP_COMPILATION_PRIMARY`).
 - Dynamic post-push receipts (`assurance/github/remote-readback.json`, `final-readback.json` at root or session level) are intentionally excluded from static manifest file lists and listed in `dynamic_receipts`.
 - After modifying any file: rebuild session manifest first, then root manifest; validate all hashes.
 - Never delete accepted deliverables as "hygiene". Move legacy/historical items only with a recorded reason in a hygiene ledger and preserve original bytes/hashes.
@@ -143,6 +159,6 @@ See `global-integration-audit-2026-12-25/deliverables/remediation/OPEN_HOLD_REGI
 - Preserve `REJECT` reviews, raw evidence needed for audit and original accepted bytes.
 - End each session with a complete `CLOSEOUT.md`, `HANDOFF.md`, manifest update, verification receipt and readback receipt; next session must be able to continue without reading prior chat logs.
 
-## 10. Immediate next step after this admission
+## 10. Immediate next step after current AMBP compilation
 
-Use the admitted v4/v2 blueprints and annexes as the canonical source baseline for the next AMBP compilation session. Preserve the current hashes; map every new AMBP requirement to a source locator and verification oracle; keep every residual hold explicit. Do not start product-runtime implementation or production release under this admission alone.
+Follow `ambp-compilation-full-2026-12-26/deliverables/SUNF-VNMCE V2.0-HMGF_AMBP_v1.0.md` and `E12-CRE × E12-KAF_AMBP_v1.0.md` P0–P7 DAGs under the current main executable construction baseline. Preserve reviewed subject digest `96ee918b…09b1a4` until a new revision/review; do not close 12 OPEN_HOLD, do not attempt `RUNTIME_EFFECT` or production release without a new Owner scope/ADR, and never create a second Runtime/Registry/authority.

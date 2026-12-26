@@ -1,0 +1,615 @@
+{
+  "schema_version": 1,
+  "kind": "AMBP_WORK_PACKAGE_DAG",
+  "asset_domain": "E12-CRE_x_E12-KAF",
+  "phases": [
+    {
+      "phase_id": "P0",
+      "title": "治理、來源與 Owner 邊界",
+      "requirement_ids": [
+        "AMBP-E12-R001",
+        "AMBP-E12-R002",
+        "AMBP-E12-R003",
+        "AMBP-E12-R004",
+        "AMBP-E12-R017",
+        "AMBP-E12-R023",
+        "AMBP-E12-R032",
+        "AMBP-E12-R033",
+        "AMBP-E12-R035",
+        "AMBP-E12-R036",
+        "AMBP-E12-R037"
+      ],
+      "work_packages": [
+        "KAF-W00",
+        "KAF-W01"
+      ],
+      "scope_completion": "REQUIRED_FULL_SCOPE",
+      "optional": false,
+      "exit_gate": "所有 phase WPs 的 acceptance/oracle/rollback/review 全通過；任何 OPEN_HOLD 保留而不刪除後續 scope。"
+    },
+    {
+      "phase_id": "P1",
+      "title": "單一 Registry、append-only 與 stale 契約",
+      "requirement_ids": [
+        "AMBP-E12-R005",
+        "AMBP-E12-R006",
+        "AMBP-E12-R007",
+        "AMBP-E12-R008",
+        "AMBP-E12-R009",
+        "AMBP-E12-R018",
+        "AMBP-E12-R022",
+        "AMBP-E12-R038",
+        "AMBP-E12-R040"
+      ],
+      "work_packages": [
+        "KAF-W02",
+        "KAF-W03",
+        "KAF-W04"
+      ],
+      "scope_completion": "REQUIRED_FULL_SCOPE",
+      "optional": false,
+      "exit_gate": "所有 phase WPs 的 acceptance/oracle/rollback/review 全通過；任何 OPEN_HOLD 保留而不刪除後續 scope。"
+    },
+    {
+      "phase_id": "P2",
+      "title": "證據四軸、CTFE D0-D7、IR0-IR4、Navigator、AFC",
+      "requirement_ids": [
+        "AMBP-E12-R010",
+        "AMBP-E12-R011",
+        "AMBP-E12-R012",
+        "AMBP-E12-R013",
+        "AMBP-E12-R014",
+        "AMBP-E12-R015",
+        "AMBP-E12-R016",
+        "AMBP-E12-R024",
+        "AMBP-E12-R025",
+        "AMBP-E12-R039",
+        "AMBP-E12-R041",
+        "AMBP-E12-R042"
+      ],
+      "work_packages": [
+        "KAF-W05",
+        "KAF-W06",
+        "KAF-W07"
+      ],
+      "scope_completion": "REQUIRED_FULL_SCOPE",
+      "optional": false,
+      "exit_gate": "所有 phase WPs 的 acceptance/oracle/rollback/review 全通過；任何 OPEN_HOLD 保留而不刪除後續 scope。"
+    },
+    {
+      "phase_id": "P3",
+      "title": "HY 隔離、HQMCF 可選 Profile 與語義邊界",
+      "requirement_ids": [
+        "AMBP-E12-R027",
+        "AMBP-E12-R028",
+        "AMBP-E12-R029",
+        "AMBP-E12-R030",
+        "AMBP-E12-R043",
+        "AMBP-E12-R044"
+      ],
+      "work_packages": [
+        "KAF-W09",
+        "KAF-W10",
+        "KAF-W11",
+        "KAF-W12"
+      ],
+      "scope_completion": "REQUIRED_FULL_SCOPE",
+      "optional": false,
+      "exit_gate": "所有 phase WPs 的 acceptance/oracle/rollback/review 全通過；任何 OPEN_HOLD 保留而不刪除後續 scope。"
+    },
+    {
+      "phase_id": "P4",
+      "title": "投影、索引重建、唯讀 Workbench 與單一垂直切片 E2E",
+      "requirement_ids": [
+        "AMBP-E12-R045",
+        "AMBP-E12-R046"
+      ],
+      "work_packages": [
+        "KAF-W08",
+        "KAF-W13",
+        "KAF-W14"
+      ],
+      "scope_completion": "REQUIRED_FULL_SCOPE",
+      "optional": false,
+      "exit_gate": "所有 phase WPs 的 acceptance/oracle/rollback/review 全通過；任何 OPEN_HOLD 保留而不刪除後續 scope。"
+    },
+    {
+      "phase_id": "P5",
+      "title": "科研引擎、DOP/RCC/TRC/JIT/EDL、AIKD 與三向轉譯",
+      "requirement_ids": [
+        "AMBP-E12-R019",
+        "AMBP-E12-R020",
+        "AMBP-E12-R021",
+        "AMBP-E12-R026",
+        "AMBP-E12-R031",
+        "AMBP-E12-R047",
+        "AMBP-E12-R048"
+      ],
+      "work_packages": [
+        "KAF-W15",
+        "KAF-W18"
+      ],
+      "scope_completion": "REQUIRED_FULL_SCOPE",
+      "optional": false,
+      "exit_gate": "所有 phase WPs 的 acceptance/oracle/rollback/review 全通過；任何 OPEN_HOLD 保留而不刪除後續 scope。"
+    },
+    {
+      "phase_id": "P6",
+      "title": "Strict harness、負測、安全供應鏈與 A0-A4 評測",
+      "requirement_ids": [
+        "AMBP-E12-R034",
+        "AMBP-E12-R049"
+      ],
+      "work_packages": [
+        "KAF-W16",
+        "KAF-W17"
+      ],
+      "scope_completion": "REQUIRED_FULL_SCOPE",
+      "optional": false,
+      "exit_gate": "所有 phase WPs 的 acceptance/oracle/rollback/review 全通過；任何 OPEN_HOLD 保留而不刪除後續 scope。"
+    },
+    {
+      "phase_id": "P7",
+      "title": "SUNF 唯讀 Handoff、Effect mock、CR/HOLD、Owner 升格與交接",
+      "requirement_ids": [
+        "AMBP-E12-R050"
+      ],
+      "work_packages": [
+        "KAF-W19"
+      ],
+      "scope_completion": "REQUIRED_FULL_SCOPE",
+      "optional": false,
+      "exit_gate": "所有 phase WPs 的 acceptance/oracle/rollback/review 全通過；任何 OPEN_HOLD 保留而不刪除後續 scope。"
+    }
+  ],
+  "work_packages": [
+    {
+      "schema_version": 2,
+      "kind": "WorkPackage",
+      "wp_id": "KAF-W00",
+      "phase": "P0",
+      "source_phase": "M0",
+      "title": "鎖定來源、工具鏈與 Owner 邊界",
+      "depends_on": [],
+      "exit_criteria": [
+        "記錄 AES 1.1.0／AMBP 2026.12.25-r18、AES-CKRS 0.8.0、PA-ASES Blueprint Compiler 0.6.0、PA-ASES FDE Stack 0.5.0 工具鏈收據",
+        "30-entry source manifest（14 authority + 10 derived + 6 transitive read-only sources）bytes/SHA/lines 固定",
+        "Owner scope／K0／Frozen Oracle／名冊待決清單明列"
+      ],
+      "rollback": "保留本輪控制收據，不改歷史來源",
+      "write_scope": [
+        "E12-CRE_Workspace/E12-KAF/control/baseline/"
+      ],
+      "status": "PLANNED",
+      "scope_completion": "FULL_SCOPE_REQUIRED_NOT_OPTIONAL"
+    },
+    {
+      "schema_version": 2,
+      "kind": "WorkPackage",
+      "wp_id": "KAF-W01",
+      "phase": "P0",
+      "source_phase": "M0",
+      "title": "來源權利、edition 與 Profile namespace 清冊",
+      "depends_on": [
+        "KAF-W00"
+      ],
+      "exit_criteria": [
+        "每個來源具 edition/license/rights_ref 或缺證 HOLD",
+        "E10/E12/PRIOR/HY/HQMCF namespace 隔離"
+      ],
+      "rollback": "source manifest 回退上一版 digest",
+      "write_scope": [
+        "E12-CRE_Workspace/E12-KAF/specs/source-rights/"
+      ],
+      "status": "PLANNED",
+      "scope_completion": "FULL_SCOPE_REQUIRED_NOT_OPTIONAL"
+    },
+    {
+      "schema_version": 2,
+      "kind": "WorkPackage",
+      "wp_id": "KAF-W02",
+      "phase": "P1",
+      "source_phase": "M1",
+      "title": "單一 Registry envelope 與 revision 規則",
+      "depends_on": [
+        "KAF-W01"
+      ],
+      "exit_criteria": [
+        "KafRecordEnvelope strict schema 通過",
+        "append-only/revision/parent_digest/digest collision negative tests 通過"
+      ],
+      "rollback": "schema 版本回退，保留舊 bytes",
+      "write_scope": [
+        "E12-CRE_Workspace/E12-KAF/specs/registry-envelope/"
+      ],
+      "status": "PLANNED",
+      "scope_completion": "FULL_SCOPE_REQUIRED_NOT_OPTIONAL"
+    },
+    {
+      "schema_version": 2,
+      "kind": "WorkPackage",
+      "wp_id": "KAF-W03",
+      "phase": "P1",
+      "source_phase": "M1",
+      "title": "SourceSpan／EvidenceClaim／四軸證據管線",
+      "depends_on": [
+        "KAF-W01"
+      ],
+      "exit_criteria": [
+        "claim 必須綁 source_span/quote/axes",
+        "provenance／independence／semantic_alignment／challenge 不可平均抵銷"
+      ],
+      "rollback": "證據帳本可依原始來源重建",
+      "write_scope": [
+        "E12-CRE_Workspace/E12-KAF/specs/evidence-contracts/"
+      ],
+      "status": "PLANNED",
+      "scope_completion": "FULL_SCOPE_REQUIRED_NOT_OPTIONAL"
+    },
+    {
+      "schema_version": 2,
+      "kind": "WorkPackage",
+      "wp_id": "KAF-W04",
+      "phase": "P1",
+      "source_phase": "M1",
+      "title": "E12-CTFE D0–D7 與 IR0–IR4 候選契約",
+      "depends_on": [
+        "KAF-W02",
+        "KAF-W03"
+      ],
+      "exit_criteria": [
+        "每階段 candidate_only=true",
+        "IR4 三項 bridge/guard/review 缺一即拒收"
+      ],
+      "rollback": "保留前一版 CompileStageRecord schema",
+      "write_scope": [
+        "E12-CRE_Workspace/E12-KAF/specs/ctfe-ir/"
+      ],
+      "status": "PLANNED",
+      "scope_completion": "FULL_SCOPE_REQUIRED_NOT_OPTIONAL"
+    },
+    {
+      "schema_version": 2,
+      "kind": "WorkPackage",
+      "wp_id": "KAF-W05",
+      "phase": "P2",
+      "source_phase": "M2",
+      "title": "Engineering Navigator 六決策引擎",
+      "depends_on": [
+        "KAF-W04"
+      ],
+      "exit_criteria": [
+        "REUSE/ADAPT/COMPOSE/EXTEND/RESEARCH/REJECT 均有正反例",
+        "任何決策不得產出作用權限"
+      ],
+      "rollback": "停用引擎回到只讀決策日誌",
+      "write_scope": [
+        "E12-CRE_Workspace/E12-KAF/specs/navigator/"
+      ],
+      "status": "PLANNED",
+      "scope_completion": "FULL_SCOPE_REQUIRED_NOT_OPTIONAL"
+    },
+    {
+      "schema_version": 2,
+      "kind": "WorkPackage",
+      "wp_id": "KAF-W06",
+      "phase": "P2",
+      "source_phase": "M2",
+      "title": "五類資產 facets 與 AFC 身份關聯",
+      "depends_on": [
+        "KAF-W02"
+      ],
+      "exit_criteria": [
+        "Knowledge/Algorithm/Function/Code/Data 各一 strict example",
+        "AFC 三元組不可壓扁，typed edges 可多對多"
+      ],
+      "rollback": "回退 facets 映射表，保留原 canonical records",
+      "write_scope": [
+        "E12-CRE_Workspace/E12-KAF/specs/afc-facets/"
+      ],
+      "status": "PLANNED",
+      "scope_completion": "FULL_SCOPE_REQUIRED_NOT_OPTIONAL"
+    },
+    {
+      "schema_version": 2,
+      "kind": "WorkPackage",
+      "wp_id": "KAF-W07",
+      "phase": "P2",
+      "source_phase": "M2",
+      "title": "append-only typed lineage 與 stale 遞迴傳播",
+      "depends_on": [
+        "KAF-W02",
+        "KAF-W06"
+      ],
+      "exit_criteria": [
+        "revision/revoke 事件可沿 reverse edges 找受影響節點",
+        "索引重建不改 canonical digest"
+      ],
+      "rollback": "保留事件日誌並停用受影響投影",
+      "write_scope": [
+        "E12-CRE_Workspace/E12-KAF/specs/lineage-stale/"
+      ],
+      "status": "PLANNED",
+      "scope_completion": "FULL_SCOPE_REQUIRED_NOT_OPTIONAL"
+    },
+    {
+      "schema_version": 2,
+      "kind": "WorkPackage",
+      "wp_id": "KAF-W08",
+      "phase": "P4",
+      "source_phase": "M3",
+      "title": "可重建索引與檢索投影",
+      "depends_on": [
+        "KAF-W07"
+      ],
+      "exit_criteria": [
+        "SQLite FTS5／QMD／symbol index 任一投影可由 canonical records 重建",
+        "投影不含唯一權威資料"
+      ],
+      "rollback": "刪除投影後重建，不改 Registry",
+      "write_scope": [
+        "E12-CRE_Workspace/E12-KAF/projections/search-index/"
+      ],
+      "status": "PLANNED",
+      "scope_completion": "FULL_SCOPE_REQUIRED_NOT_OPTIONAL"
+    },
+    {
+      "schema_version": 2,
+      "kind": "WorkPackage",
+      "wp_id": "KAF-W09",
+      "phase": "P3",
+      "source_phase": "M3",
+      "title": "HY-LTK_Workspace v1.1.2-r3 入庫前隔離與清冊",
+      "depends_on": [
+        "KAF-W01"
+      ],
+      "exit_criteria": [
+        "5,796 檔／770,325,182 bytes 盤點與 extension 風險表",
+        "92-artifact main manifest 與 snapshot digest 97aae3a3… 驗證",
+        "清單排除 .pem/私有原文/executable，不執行"
+      ],
+      "rollback": "保留現有 workspace 原狀，撤銷 KAF import 候選",
+      "write_scope": [
+        "E12-CRE_Workspace/E12-KAF/quarantine/hy-inventory/"
+      ],
+      "status": "PLANNED",
+      "scope_completion": "FULL_SCOPE_REQUIRED_NOT_OPTIONAL",
+      "hy_namespace_alias": "HY-WP01",
+      "legacy_label_collision": "LEGACY_LABEL_COLLISION_REPAIRED"
+    },
+    {
+      "schema_version": 2,
+      "kind": "WorkPackage",
+      "wp_id": "KAF-W10",
+      "phase": "P3",
+      "source_phase": "M3",
+      "title": "HY-LTK 唯讀 adapter 契約",
+      "depends_on": [
+        "KAF-W09"
+      ],
+      "exit_criteria": [
+        "adapter 僅允許 query/show/impact 類唯讀操作",
+        "不得 training/model run/grant/promote",
+        "版本 pin 91a1148 與 snapshot digest 固定"
+      ],
+      "rollback": "移除 adapter 實作，HY workspace 保持唯讀",
+      "write_scope": [
+        "E12-CRE_Workspace/E12-KAF/adapters/hy-readonly/"
+      ],
+      "status": "PLANNED",
+      "scope_completion": "FULL_SCOPE_REQUIRED_NOT_OPTIONAL",
+      "hy_namespace_alias": "HY-WP02",
+      "legacy_label_collision": "LEGACY_LABEL_COLLISION_REPAIRED"
+    },
+    {
+      "schema_version": 2,
+      "kind": "WorkPackage",
+      "wp_id": "KAF-W11",
+      "phase": "P3",
+      "source_phase": "M4",
+      "title": "HY-LTK 五類資產映射與候選登錄",
+      "depends_on": [
+        "KAF-W06",
+        "KAF-W10"
+      ],
+      "exit_criteria": [
+        "Knowledge/Algorithm/Function/Code/Data 映射表全數有退出／隔離狀態",
+        "私有 ledger 與 CBETA 原文 0 入庫",
+        "候選不需也不得自動升格"
+      ],
+      "rollback": "撤銷 HY 候選 records，保留 lineage 記錄",
+      "write_scope": [
+        "E12-CRE_Workspace/E12-KAF/specs/hy-mapping/"
+      ],
+      "status": "PLANNED",
+      "scope_completion": "FULL_SCOPE_REQUIRED_NOT_OPTIONAL",
+      "hy_namespace_alias": "HY-WP03",
+      "legacy_label_collision": "LEGACY_LABEL_COLLISION_REPAIRED"
+    },
+    {
+      "schema_version": 2,
+      "kind": "WorkPackage",
+      "wp_id": "KAF-W12",
+      "phase": "P3",
+      "source_phase": "M4",
+      "title": "HQMCF 可選數理 Profile 與 IR4 guard",
+      "depends_on": [
+        "KAF-W04"
+      ],
+      "exit_criteria": [
+        "QF01–08 僅作可選 Profile 功能族",
+        "第九 QF／第七 Kernel／第二 IR 負例全拒收"
+      ],
+      "rollback": "關閉 HQMCF adapter，其他 Profile 不受影響",
+      "write_scope": [
+        "E12-CRE_Workspace/E12-KAF/specs/hqmcf-profile/"
+      ],
+      "status": "PLANNED",
+      "scope_completion": "FULL_SCOPE_REQUIRED_NOT_OPTIONAL"
+    },
+    {
+      "schema_version": 2,
+      "kind": "WorkPackage",
+      "wp_id": "KAF-W13",
+      "phase": "P4",
+      "source_phase": "M4",
+      "title": "單一垂直切片 E2E",
+      "depends_on": [
+        "KAF-W03",
+        "KAF-W05",
+        "KAF-W07"
+      ],
+      "exit_criteria": [
+        "一合法來源 span → claim → D0–D7 候選 → KAF record → 負例 → fresh review 全鏈可重播",
+        "結果僅 TEST_ENV_ONLY"
+      ],
+      "rollback": "保留 raw，不升格，回到前一 checkpoint",
+      "write_scope": [
+        "E12-CRE_Workspace/E12-KAF/tests/vertical-slice/"
+      ],
+      "status": "PLANNED",
+      "scope_completion": "FULL_SCOPE_REQUIRED_NOT_OPTIONAL"
+    },
+    {
+      "schema_version": 2,
+      "kind": "WorkPackage",
+      "wp_id": "KAF-W14",
+      "phase": "P4",
+      "source_phase": "M4",
+      "title": "查詢／審核 workbench 唯讀介面",
+      "depends_on": [
+        "KAF-W08"
+      ],
+      "exit_criteria": [
+        "以 record id、source locator、state、stale 導航",
+        "不得編輯 canonical record 或簽資格"
+      ],
+      "rollback": "停用 UI，資料層不受影響",
+      "write_scope": [
+        "E12-CRE_Workspace/E12-KAF/workbench/readonly-query/"
+      ],
+      "status": "PLANNED",
+      "scope_completion": "FULL_SCOPE_REQUIRED_NOT_OPTIONAL"
+    },
+    {
+      "schema_version": 2,
+      "kind": "WorkPackage",
+      "wp_id": "KAF-W15",
+      "phase": "P5",
+      "source_phase": "M5",
+      "title": "deterministic gate／negative suite／manifest",
+      "depends_on": [
+        "KAF-W05",
+        "KAF-W06",
+        "KAF-W07"
+      ],
+      "exit_criteria": [
+        "strict contract v2 18 definitions／18 examples 與 16/24/12 traceability 全部通過",
+        "90+ unit tests、86+ destructive negative mutations 與 harness 真跑",
+        "delivery manifest 可重算"
+      ],
+      "rollback": "保留 FAIL raw，退回受影響交付",
+      "write_scope": [
+        "E12-CRE_Workspace/E12-KAF/tests/registry/"
+      ],
+      "status": "PLANNED",
+      "scope_completion": "FULL_SCOPE_REQUIRED_NOT_OPTIONAL"
+    },
+    {
+      "schema_version": 2,
+      "kind": "WorkPackage",
+      "wp_id": "KAF-W16",
+      "phase": "P6",
+      "source_phase": "M5",
+      "title": "安全、供應鏈與出版邊界",
+      "depends_on": [
+        "KAF-W09"
+      ],
+      "exit_criteria": [
+        "secret scan 0 findings",
+        "不執行工作區程式、不讀 .pem、不公開私有定位",
+        "push 前後 readback 一致"
+      ],
+      "rollback": "停止出版並輪替洩漏憑證",
+      "write_scope": [
+        "E12-CRE_Workspace/E12-KAF/security/supply-chain/"
+      ],
+      "status": "PLANNED",
+      "scope_completion": "FULL_SCOPE_REQUIRED_NOT_OPTIONAL"
+    },
+    {
+      "schema_version": 2,
+      "kind": "WorkPackage",
+      "wp_id": "KAF-W17",
+      "phase": "P6",
+      "source_phase": "M5",
+      "title": "A0–A4 評測預註冊與 holdout 規格",
+      "depends_on": [
+        "KAF-W01",
+        "KAF-W13"
+      ],
+      "exit_criteria": [
+        "五臂等預算、同任務集、盲評、holdout、成本／品質／rollback 指標",
+        "全部標 NOT_RUN"
+      ],
+      "rollback": "保留 NOT_RUN，不填改善率",
+      "write_scope": [
+        "E12-CRE_Workspace/E12-KAF/evaluation/arms/"
+      ],
+      "status": "PLANNED",
+      "scope_completion": "FULL_SCOPE_REQUIRED_NOT_OPTIONAL"
+    },
+    {
+      "schema_version": 2,
+      "kind": "WorkPackage",
+      "wp_id": "KAF-W18",
+      "phase": "P5",
+      "source_phase": "M6",
+      "title": "SUNF 唯讀 HandoffEnvelope 與 effect mock gate",
+      "depends_on": [
+        "KAF-W11",
+        "KAF-W16"
+      ],
+      "exit_criteria": [
+        "Handoff authority_granted=false、GEN2 ontology、mapped_types 非空",
+        "EffectReceipt UNKNOWN/APPLIED/NOT_APPLIED 負例通過",
+        "不發任何真實 Runtime 租約"
+      ],
+      "rollback": "停止 handoff dry-run，無外部作用",
+      "write_scope": [
+        "E12-CRE_Workspace/E12-KAF/specs/sunf-handoff/"
+      ],
+      "status": "PLANNED",
+      "scope_completion": "FULL_SCOPE_REQUIRED_NOT_OPTIONAL",
+      "hy_namespace_alias": "HY-WP04",
+      "legacy_label_collision": "LEGACY_LABEL_COLLISION_REPAIRED"
+    },
+    {
+      "schema_version": 2,
+      "kind": "WorkPackage",
+      "wp_id": "KAF-W19",
+      "phase": "P7",
+      "source_phase": "M6",
+      "title": "Owner 升格／CR register／LKG 演練計畫",
+      "depends_on": [
+        "KAF-W15",
+        "KAF-W17",
+        "KAF-W18"
+      ],
+      "exit_criteria": [
+        "CR-KAF-01..12 逐條列 gate 與解鎖事件",
+        "InstallLKG 與 RuntimeLKG 分帳",
+        "Owner ACK/公開 release 仍 HOLD"
+      ],
+      "rollback": "保留本地 closeout，撤銷發布候選",
+      "write_scope": [
+        "E12-CRE_Workspace/E12-KAF/control/owner-release/"
+      ],
+      "status": "PLANNED",
+      "scope_completion": "FULL_SCOPE_REQUIRED_NOT_OPTIONAL",
+      "hy_namespace_alias": "HY-WP05",
+      "legacy_label_collision": "LEGACY_LABEL_COLLISION_REPAIRED"
+    }
+  ],
+  "count": 20
+}

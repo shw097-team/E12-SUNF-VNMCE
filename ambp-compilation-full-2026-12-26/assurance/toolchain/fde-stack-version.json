@@ -1,0 +1,29 @@
+{
+  "plugin_name": "pa-ases-fde-stack",
+  "expected_version": "0.5.0",
+  "plugin_json": {
+    "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+    "name": "pa-ases-fde-stack",
+    "version": "0.5.0",
+    "buildRevision": "r17-20261225",
+    "description": "Runs the PA-ASES builder loop on the host's native Goal/Plan: real implementation and runs, project-native tests plus fresh review, exact-set evidence when required, and private delivery with LKG rollback.",
+    "author": {
+      "name": "PA-ASES Owner"
+    },
+    "extensions": {
+      "com.openai": {
+        "interface": {
+          "displayName": "PA-ASES FDE Stack",
+          "shortDescription": "Autonomous build and assurance",
+          "longDescription": "Runs the PA-ASES builder loop on the host's native Goal/Plan: real implementation and runs, project-native tests plus fresh review, exact-set evidence when required, and private delivery with LKG rollback.",
+          "developerName": "PA-ASES Owner",
+          "category": "Developer Tools",
+          "capabilities": [],
+          "defaultPrompt": "Run fde-execute on the imported bundle and report the next READY slice."
+        }
+      }
+    }
+  },
+  "plugin_path_role": "@PLUGIN_CACHE@/pa-ases-fde-stack/0.5.0",
+  "claim_scope": "TEST_ENV_ONLY"
+}

@@ -1,0 +1,60 @@
+{
+  "cmd": [
+    "C:\\Users\\user\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+    "-B",
+    "-m",
+    "aes",
+    "doctor",
+    "--ckrs-root",
+    "C:\\Users\\user\\.codex\\plugins\\cache\\aes-fullstack-v110-20261226\\ckrs\\0.8.0"
+  ],
+  "returncode": 0,
+  "json": {
+    "ok": true,
+    "checks": {
+      "profile": {
+        "ok": true,
+        "profile": "aes-joint",
+        "version": "1.1.0"
+      },
+      "ambp_bundle": {
+        "ok": true,
+        "bundle_digest": "4e0ae29859211e2defa45867e18bfd9ad203f78dac995849845e756d6dfbac9b",
+        "revision": "2026.12.23-r14",
+        "files_verified": 6
+      },
+      "ckrs_live_binding": {
+        "ok": true,
+        "status": "VERIFIED_READBACK",
+        "tree_variant": null,
+        "obs_version": "0.8.0",
+        "obs_plugin_tree_sha256": "d793fa13f4194564b182e7b8cc41d26418d9a31d992ab5e80ac2aaa94347fa52",
+        "expected_version": "0.8.0",
+        "expected_plugin_tree_sha256": "d793fa13f4194564b182e7b8cc41d26418d9a31d992ab5e80ac2aaa94347fa52",
+        "expected_plugin_tree_lf_sha256": "d793fa13f4194564b182e7b8cc41d26418d9a31d992ab5e80ac2aaa94347fa52",
+        "runtime_dependency_on_pa_ases": false,
+        "basis": "CLI_VERSION_AND_TREE_READBACK_NOT_ATTESTATION"
+      },
+      "v1_live_bindings": {
+        "ok": null,
+        "checked": false,
+        "status": "NOT_IN_SPLIT_WORKSPACE",
+        "note": "live plugin bindings are checked from the AES workspace root"
+      },
+      "version": {
+        "ok": true,
+        "version": "1.1.0",
+        "ambp_revision": "2026.12.25-r18-fullstack-construction-closure"
+      },
+      "intent_fidelity": {
+        "ok": null,
+        "status": "UNVERIFIED_LEGACY",
+        "note": "no --intent-ledger supplied; legacy artifacts remain read-only"
+      }
+    },
+    "limitations": [
+      "doctor is read-only and structural; no host attestation or formal qualification"
+    ]
+  },
+  "claim_scope": "TEST_ENV_ONLY"
+}

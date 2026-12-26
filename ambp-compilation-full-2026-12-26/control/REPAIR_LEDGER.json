@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "kind": "AMBP_REPAIR_LEDGER",
+  "claim_scope": "TEST_ENV_ONLY",
+  "repairs": [
+    {
+      "id": "R-01",
+      "finding": "SUNF WP write_scope overlapped",
+      "repair": "narrowed schemas/core, control/baseline, profiles/core",
+      "regression": "WP_WRITE_SCOPE_OVERLAP tests + gate"
+    },
+    {
+      "id": "R-02",
+      "finding": "E12 WP scopes overlapped and P5 had no WP",
+      "repair": "20 unique WP directories; phase_map P5/P6/P7 populated",
+      "regression": "90 tests + gate"
+    },
+    {
+      "id": "R-03",
+      "finding": "HY WP namespace collision",
+      "repair": "HY-WP01..05 alias with legacy collision notes",
+      "regression": "namespace table + WP validation"
+    },
+    {
+      "id": "R-04",
+      "finding": "D-to-IR two candidate mappings",
+      "repair": "documented HOLD/RECONCILIATION_REQUIRED; no arbitrary selection",
+      "regression": "self-audit conflict axis + review"
+    },
+    {
+      "id": "R-05",
+      "finding": "SUNF P7 had zero requirement IDs",
+      "repair": "assigned tool/claim core requirement and P7 WPs",
+      "regression": "phase coverage gate"
+    },
+    {
+      "id": "R-06",
+      "finding": "intent ledger verbatim atoms needed",
+      "repair": "8 owner atoms + 6 projections; U07 paths redacted",
+      "regression": "INTENT_QUOTE tests"
+    },
+    {
+      "id": "R-07",
+      "finding": "independent review v1 B1: KAF-W00 stale toolchain/source count and TOOL-001 stale metadata",
+      "repair": "updated KAF-W00 to AES 1.1.0/r18 + CKRS 0.8.0 + Compiler 0.6.0 + FDE 0.5.0 + 30-entry manifest; updated W15; updated TOOL-001 role/repair; regenerated JSON/docs/PACK04/dag/control sources",
+      "regression": "TOOLCHAIN_DRIFT test + compiler/redo gate"
+    },
+    {
+      "id": "R-08",
+      "finding": "independent review v1 B2: SUNF ADR table placeholders",
+      "repair": "full 20 ADR table with decision/reconciles_to/status/owner/derived_from; AD15/19/20 OWNER_HOLD_AUTHORITY; added AMBP_ADR_RECONCILIATION.json",
+      "regression": "ADR_TABLE_INCOMPLETE + ADR_OWNER_HOLD_MISSING tests"
+    },
+    {
+      "id": "R-09",
+      "finding": "independent review v1 B3: bundle U06 atom non-verbatim",
+      "repair": "U09 exact owner turn and quote; source_turn field; bundle sources regenerated",
+      "regression": "validate_bundle_sources_atoms + INTENT_QUOTE_NOT_VERBATIM tests"
+    },
+    {
+      "id": "R-10",
+      "finding": "advisories: phase summary min-max misleading; E12 gap wording; stale compiler stdout; intent landing refs; plan/task numbering; public path hygiene",
+      "repair": "phase summary lists full IDs; E12 wording 68/30; compiler stdout refreshed; landing refs updated; docs aligned; U07 paths normalized",
+      "regression": "CKRS strict audit + compiler refresh + secret scan + gate"
+    }
+  ]
+}

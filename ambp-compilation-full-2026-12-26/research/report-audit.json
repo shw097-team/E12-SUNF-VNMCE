@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "kind": "ReportAudit",
+  "at": "2026-12-26T01:47:02.272798+00:00",
+  "report_ref": "research-report.md",
+  "report_sha256": "71a001e188095265932d0215272006c1f45fec67510d6c6de160824e31929230",
+  "report_bytes": 8655,
+  "report_lines": 51,
+  "non_whitespace_chars": 5556,
+  "requested_dimensions": [
+    "original_intent",
+    "requirements",
+    "evidence",
+    "limitations"
+  ],
+  "covered_dimensions": [
+    "original_intent",
+    "requirements",
+    "evidence",
+    "limitations"
+  ],
+  "missing_dimensions": [],
+  "locator_count": 23,
+  "distinct_locator_count": 23,
+  "locator_pattern_counts": {
+    "file_ref": 23,
+    "bracket_ref": 0,
+    "L_ref": 0,
+    "line_cn": 0,
+    "filename_line": 0
+  },
+  "distinct_locator_sample": [
+    "file:CANONICAL_ADR_RECONCILIATION.json:1-20",
+    "file:E12_v2_REMEDIATION_ANNEX.md:1-20",
+    "file:E12_v2_REMEDIATION_ANNEX.md:1-40",
+    "file:E12_v2_REMEDIATION_ANNEX.md:55-57",
+    "file:E12_v2_REMEDIATION_ANNEX.md:98-103",
+    "file:OPEN_HOLD_REGISTER.json:1-20",
+    "file:OPEN_HOLD_REGISTER.json:21-60",
+    "file:RELEASE-GATE-CROSSWALK.json:1-20",
+    "file:SOURCE_REVERSE_AUDIT.json:1-20",
+    "file:SUNF-12-EVENT-TRACEABILITY.json:1-20",
+    "file:SUNF_v4_REMEDIATION_ANNEX.md:1-20",
+    "file:SUNF_v4_REMEDIATION_ANNEX.md:1-40",
+    "file:TOOL_REGISTER.md:1-20",
+    "file:acceptance-register.json:1-20",
+    "file:evaluation-arms-remediated.json:1-20",
+    "file:goals-remediated.json:1-20",
+    "file:intent-traceability-remediated.json:1-20",
+    "file:profile-gate-status-register.json:1-20",
+    "file:requirements_remediated.json:1-20",
+    "file:sunf-16-contract-traceability.json:1-20",
+    "file:sunf-24-invariant-traceability.json:1-20",
+    "file:tool-technology-coverage-matrix.json:1-20",
+    "file:work-packages-remediated.json:1-20"
+  ],
+  "explicit_file_locators": {
+    "checked": 23,
+    "valid": 23,
+    "invalid": [],
+    "unresolved": []
+  },
+  "source_inventory": {
+    "source_root_basename": "remediation",
+    "inventory_file_count": 23,
+    "referenced_source_files": 18,
+    "source_coverage_ratio": 0.7826,
+    "referenced_sample": [
+      "CANONICAL_ADR_RECONCILIATION.json",
+      "E12_v2_REMEDIATION_ANNEX.md",
+      "OPEN_HOLD_REGISTER.json",
+      "RELEASE-GATE-CROSSWALK.json",
+      "SOURCE_REVERSE_AUDIT.json",
+      "SUNF-12-EVENT-TRACEABILITY.json",
+      "SUNF_v4_REMEDIATION_ANNEX.md",
+      "TOOL_REGISTER.md",
+      "acceptance-register.json",
+      "evaluation-arms-remediated.json",
+      "goals-remediated.json",
+      "intent-traceability-remediated.json",
+      "profile-gate-status-register.json",
+      "requirements_remediated.json",
+      "sunf-16-contract-traceability.json",
+      "sunf-24-invariant-traceability.json",
+      "tool-technology-coverage-matrix.json",
+      "work-packages-remediated.json"
+    ],
+    "unreferenced_sample": [
+      "AUTHORITY_SUPERSESSION_CLAUSE.json",
+      "CROSS_DOCUMENT_CONSISTENCY_MATRIX.json",
+      "EXTERNAL_RESEARCH_LEDGER.json",
+      "FLYWHEEL_REGISTRY.json",
+      "M01_M12_MAPPING.json"
+    ],
+    "scan_errors": []
+  },
+  "thresholds": {
+    "min_locators": 12,
+    "min_distinct_source_files": 3,
+    "min_source_coverage_ratio": 0.25,
+    "strict_coverage": true
+  },
+  "errors": [],
+  "warnings": [],
+  "ok": true,
+  "limitations": [
+    "Deterministic coverage audit only; it does not prove semantic truth or completeness of every cited passage.",
+    "Source coverage detects filename mentions, not necessarily substantive reading."
+  ]
+}

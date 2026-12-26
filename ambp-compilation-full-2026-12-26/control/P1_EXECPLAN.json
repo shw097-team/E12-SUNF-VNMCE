@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "kind": "AES_EXECUTION_PLAN",
+  "plan_id": "P-AMBP-FULL-COMPILATION-R1",
+  "goal_id": "G-E12-SUNF-AMBP-FULL-20261226",
+  "phases": [
+    {
+      "phase": "P0",
+      "name": "governance/source/toolchain freeze",
+      "status": "EVIDENCE_READY"
+    },
+    {
+      "phase": "P1",
+      "name": "AMBP full compilation and strict bundles",
+      "status": "EVIDENCE_READY"
+    },
+    {
+      "phase": "P2",
+      "name": "gate/negative tests/self-audit + independent review v1 repair",
+      "status": "EVIDENCE_READY"
+    },
+    {
+      "phase": "P3",
+      "name": "fresh-context independent review v2",
+      "status": "PENDING"
+    },
+    {
+      "phase": "P4",
+      "name": "final verify/manifest/GitHub push/readback/closeout",
+      "status": "PENDING"
+    }
+  ],
+  "single_owner": "Owner final authority; Main single canonical writer; AES single control/assurance core; SUNF single product Runtime; E12-KAF single Registry"
+}

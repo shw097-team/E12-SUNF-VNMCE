@@ -1,0 +1,1207 @@
+{
+  "schema_version": 1,
+  "kind": "AMBP_REQUIREMENT_CATALOG",
+  "asset_domain": "SUNF-VNMCE_V2.0-HMGF",
+  "revision": "2026.12.26-ambp-v1.0-full-scope",
+  "requirements": [
+    {
+      "schema_version": 1,
+      "kind": "AMBPRequirement",
+      "req_id": "AMBP-SUNF-R001",
+      "asset_domain": "SUNF-VNMCE_V2.0-HMGF",
+      "statement": "契約 CellProfile 必須由 SUNF-VNMCE/MHC 承載；native carrier=CellProfile native contract (candidate, not implemented)；schema/field=HandoffEnvelope.mapped_types[CellProfile]; profile_ref/capability_refs/boundary_ref；gate=Handoff mapped-types gate + AAT-03 authority-map gate；不得把 TRACEABILITY_ONLY_HOLD 宣稱為已實作。",
+      "priority": "P0",
+      "category": "contract",
+      "source_locator": "SUNF v4 §9.1 + remediation/sunf-16-contract-traceability.json::CellProfile",
+      "acceptance_refs": [
+        "AC-SUNF-R001"
+      ],
+      "construction_phase": "P4",
+      "status": "MAIN_EXECUTABLE_CONSTRUCTION_REQUIREMENT",
+      "qualification_state": "NOT_RUN_AT_AMBP_COMPILATION",
+      "evidence_state_basis": "TRACEABILITY_ONLY_HOLD",
+      "contract": "CellProfile",
+      "source_gate": "Handoff mapped-types gate + AAT-03 authority-map gate",
+      "source_test": "test_authority_stack_and_legacy_alias; test_handoff_v2_requires_sunf_v3_fields_and_rejects_legacy"
+    },
+    {
+      "schema_version": 1,
+      "kind": "AMBPRequirement",
+      "req_id": "AMBP-SUNF-R002",
+      "asset_domain": "SUNF-VNMCE_V2.0-HMGF",
+      "statement": "契約 CellInstance 必須由 SUNF-VNMCE/Native Habitat 承載；native carrier=CellInstance lifecycle record (candidate)；schema/field=HandoffEnvelope.records[] -> EffectIntent.scope; WorkOrder refs；gate=Lifecycle/lease/effect admission gate；不得把 TRACEABILITY_ONLY_HOLD 宣稱為已實作。",
+      "priority": "P0",
+      "category": "contract",
+      "source_locator": "SUNF v4 §9.1 + remediation/sunf-16-contract-traceability.json::CellInstance",
+      "acceptance_refs": [
+        "AC-SUNF-R002"
+      ],
+      "construction_phase": "P4",
+      "status": "MAIN_EXECUTABLE_CONSTRUCTION_REQUIREMENT",
+      "qualification_state": "NOT_RUN_AT_AMBP_COMPILATION",
+      "evidence_state_basis": "TRACEABILITY_ONLY_HOLD",
+      "contract": "CellInstance",
+      "source_gate": "Lifecycle/lease/effect admission gate",
+      "source_test": "test_effect_receipt_hard_rules; test_schema_has_18_defs_and_18_valid_examples"
+    },
+    {
+      "schema_version": 1,
+      "kind": "AMBPRequirement",
+      "req_id": "AMBP-SUNF-R003",
+      "asset_domain": "SUNF-VNMCE_V2.0-HMGF",
+      "statement": "契約 IntentContract 必須由 SUNF-VNMCE/Owner scope 承載；native carrier=IntentContract native contract (candidate)；schema/field=HandoffEnvelope.work_order_ref, scope_ref, scope_digest, open_crs；gate=scope/digest/TTL gate；不得把 PARTIAL_SCHEMA 宣稱為已實作。",
+      "priority": "P0",
+      "category": "contract",
+      "source_locator": "SUNF v4 §9.1 + remediation/sunf-16-contract-traceability.json::IntentContract",
+      "acceptance_refs": [
+        "AC-SUNF-R003"
+      ],
+      "construction_phase": "P4",
+      "status": "MAIN_EXECUTABLE_CONSTRUCTION_REQUIREMENT",
+      "qualification_state": "NOT_RUN_AT_AMBP_COMPILATION",
+      "evidence_state_basis": "PARTIAL_SCHEMA",
+      "contract": "IntentContract",
+      "source_gate": "scope/digest/TTL gate",
+      "source_test": "test_handoff_v2_requires_sunf_v3_fields_and_rejects_legacy"
+    },
+    {
+      "schema_version": 1,
+      "kind": "AMBPRequirement",
+      "req_id": "AMBP-SUNF-R004",
+      "asset_domain": "SUNF-VNMCE_V2.0-HMGF",
+      "statement": "契約 LocalChartSpec 必須由 SUNF-VNMCE/SUNDF 承載；native carrier=LocalChartSpec (candidate)；schema/field=Projection/loss fields in SUNF native schema (not yet)；gate=Projection-loss safety gate；不得把 TRACEABILITY_ONLY_HOLD 宣稱為已實作。",
+      "priority": "P0",
+      "category": "contract",
+      "source_locator": "SUNF v4 §9.1 + remediation/sunf-16-contract-traceability.json::LocalChartSpec",
+      "acceptance_refs": [
+        "AC-SUNF-R004"
+      ],
+      "construction_phase": "P4",
+      "status": "MAIN_EXECUTABLE_CONSTRUCTION_REQUIREMENT",
+      "qualification_state": "NOT_RUN_AT_AMBP_COMPILATION",
+      "evidence_state_basis": "TRACEABILITY_ONLY_HOLD",
+      "contract": "LocalChartSpec",
+      "source_gate": "Projection-loss safety gate",
+      "source_test": "test_schema_has_18_defs_and_18_valid_examples"
+    },
+    {
+      "schema_version": 1,
+      "kind": "AMBPRequirement",
+      "req_id": "AMBP-SUNF-R005",
+      "asset_domain": "SUNF-VNMCE_V2.0-HMGF",
+      "statement": "契約 ProjectionContract 必須由 SUNF-VNMCE/SUNDF 承載；native carrier=ProjectionContract (candidate)；schema/field=HandoffEnvelope.mapped_types[ProjectionContract]；gate=Mapped type + information-loss gate；不得把 TRACEABILITY_ONLY_HOLD 宣稱為已實作。",
+      "priority": "P0",
+      "category": "contract",
+      "source_locator": "SUNF v4 §9.1 + remediation/sunf-16-contract-traceability.json::ProjectionContract",
+      "acceptance_refs": [
+        "AC-SUNF-R005"
+      ],
+      "construction_phase": "P4",
+      "status": "MAIN_EXECUTABLE_CONSTRUCTION_REQUIREMENT",
+      "qualification_state": "NOT_RUN_AT_AMBP_COMPILATION",
+      "evidence_state_basis": "TRACEABILITY_ONLY_HOLD",
+      "contract": "ProjectionContract",
+      "source_gate": "Mapped type + information-loss gate",
+      "source_test": "test_schema_has_18_defs_and_18_valid_examples; test_handoff_v2_requires_sunf_v3_fields_and_rejects_legacy"
+    },
+    {
+      "schema_version": 1,
+      "kind": "AMBPRequirement",
+      "req_id": "AMBP-SUNF-R006",
+      "asset_domain": "SUNF-VNMCE_V2.0-HMGF",
+      "statement": "契約 BoundaryContract 必須由 SUNF-VNMCE/AES-EAG boundary 承載；native carrier=BoundaryContract + AES scope/grant boundary；schema/field=EffectIntent.scope, grant_ref, lease_ref, fencing_token；gate=AES/Effect scope/fence gate；不得把 PARTIAL_SCHEMA 宣稱為已實作。",
+      "priority": "P0",
+      "category": "contract",
+      "source_locator": "SUNF v4 §9.1 + remediation/sunf-16-contract-traceability.json::BoundaryContract",
+      "acceptance_refs": [
+        "AC-SUNF-R006"
+      ],
+      "construction_phase": "P4",
+      "status": "MAIN_EXECUTABLE_CONSTRUCTION_REQUIREMENT",
+      "qualification_state": "NOT_RUN_AT_AMBP_COMPILATION",
+      "evidence_state_basis": "PARTIAL_SCHEMA",
+      "contract": "BoundaryContract",
+      "source_gate": "AES/Effect scope/fence gate",
+      "source_test": "test_execution_grant_and_effect_admission_hard_and"
+    },
+    {
+      "schema_version": 1,
+      "kind": "AMBPRequirement",
+      "req_id": "AMBP-SUNF-R007",
+      "asset_domain": "SUNF-VNMCE_V2.0-HMGF",
+      "statement": "契約 BoundaryMapSpec 必須由 SUNF-VNMCE/HMGF 承載；native carrier=BoundaryMapSpec (candidate)；schema/field=HandoffEnvelope.mapped_types[BoundaryMapSpec]；gate=Explicit mapper required; missing -> HOLD；不得把 TRACEABILITY_ONLY_HOLD 宣稱為已實作。",
+      "priority": "P0",
+      "category": "contract",
+      "source_locator": "SUNF v4 §9.1 + remediation/sunf-16-contract-traceability.json::BoundaryMapSpec",
+      "acceptance_refs": [
+        "AC-SUNF-R007"
+      ],
+      "construction_phase": "P4",
+      "status": "MAIN_EXECUTABLE_CONSTRUCTION_REQUIREMENT",
+      "qualification_state": "NOT_RUN_AT_AMBP_COMPILATION",
+      "evidence_state_basis": "TRACEABILITY_ONLY_HOLD",
+      "contract": "BoundaryMapSpec",
+      "source_gate": "Explicit mapper required; missing -> HOLD",
+      "source_test": "test_handoff_v2_requires_sunf_v3_fields_and_rejects_legacy"
+    },
+    {
+      "schema_version": 1,
+      "kind": "AMBPRequirement",
+      "req_id": "AMBP-SUNF-R008",
+      "asset_domain": "SUNF-VNMCE_V2.0-HMGF",
+      "statement": "契約 CompositionContract 必須由 SUNF-VNMCE/HMGF & Semantic Topology JIT 承載；native carrier=CompositionContract (candidate)；schema/field=TopologyWitness/Composition refs in Handoff.records[]；gate=Joint feasibility / composition gate；不得把 TRACEABILITY_ONLY_HOLD 宣稱為已實作。",
+      "priority": "P0",
+      "category": "contract",
+      "source_locator": "SUNF v4 §9.1 + remediation/sunf-16-contract-traceability.json::CompositionContract",
+      "acceptance_refs": [
+        "AC-SUNF-R008"
+      ],
+      "construction_phase": "P4",
+      "status": "MAIN_EXECUTABLE_CONSTRUCTION_REQUIREMENT",
+      "qualification_state": "NOT_RUN_AT_AMBP_COMPILATION",
+      "evidence_state_basis": "TRACEABILITY_ONLY_HOLD",
+      "contract": "CompositionContract",
+      "source_gate": "Joint feasibility / composition gate",
+      "source_test": "test_compile_ir4_and_navigator_and_afc"
+    },
+    {
+      "schema_version": 1,
+      "kind": "AMBPRequirement",
+      "req_id": "AMBP-SUNF-R009",
+      "asset_domain": "SUNF-VNMCE_V2.0-HMGF",
+      "statement": "契約 TopologyWitness 必須由 SUNF-VNMCE/Semantic Topology JIT 承載；native carrier=TopologyWitness (candidate)；schema/field=HandoffEnvelope.evidence_refs[]; WorkPackage witness refs；gate=Witness-required-for-composition gate；不得把 TRACEABILITY_ONLY_HOLD 宣稱為已實作。",
+      "priority": "P0",
+      "category": "contract",
+      "source_locator": "SUNF v4 §9.1 + remediation/sunf-16-contract-traceability.json::TopologyWitness",
+      "acceptance_refs": [
+        "AC-SUNF-R009"
+      ],
+      "construction_phase": "P4",
+      "status": "MAIN_EXECUTABLE_CONSTRUCTION_REQUIREMENT",
+      "qualification_state": "NOT_RUN_AT_AMBP_COMPILATION",
+      "evidence_state_basis": "TRACEABILITY_ONLY_HOLD",
+      "contract": "TopologyWitness",
+      "source_gate": "Witness-required-for-composition gate",
+      "source_test": "test_authority_stack_and_legacy_alias; test_compile_ir4_and_navigator_and_afc"
+    },
+    {
+      "schema_version": 1,
+      "kind": "AMBPRequirement",
+      "req_id": "AMBP-SUNF-R010",
+      "asset_domain": "SUNF-VNMCE_V2.0-HMGF",
+      "statement": "契約 WorkOrder 必須由 Owner/AES-EAG -> SUNF 承載；native carrier=WorkOrder (SUNF) + AES DispatchTicket/ExecutionGrant；schema/field=HandoffEnvelope.work_order_ref; WorkPackage.id；gate=WorkOrder + current Plan/Grant gate；不得把 DIRECT_SCHEMA 宣稱為已實作。",
+      "priority": "P0",
+      "category": "contract",
+      "source_locator": "SUNF v4 §9.1 + remediation/sunf-16-contract-traceability.json::WorkOrder",
+      "acceptance_refs": [
+        "AC-SUNF-R010"
+      ],
+      "construction_phase": "P4",
+      "status": "MAIN_EXECUTABLE_CONSTRUCTION_REQUIREMENT",
+      "qualification_state": "NOT_RUN_AT_AMBP_COMPILATION",
+      "evidence_state_basis": "DIRECT_SCHEMA",
+      "contract": "WorkOrder",
+      "source_gate": "WorkOrder + current Plan/Grant gate",
+      "source_test": "test_handoff_v2_requires_sunf_v3_fields_and_rejects_legacy; test_work_package_disjoint_and_requirement_traceability"
+    },
+    {
+      "schema_version": 1,
+      "kind": "AMBPRequirement",
+      "req_id": "AMBP-SUNF-R011",
+      "asset_domain": "SUNF-VNMCE_V2.0-HMGF",
+      "statement": "契約 CoordinationLease 必須由 AES Execution Admission (AES-EAG) 承載；native carrier=AES ExecutionGrant + LaneLease + fencing_token; SUNF domain projection；schema/field=EffectIntent.grant_ref, lease_ref, fencing_token；gate=verify-grant / lease / fence gate；不得把 PARTIAL_SCHEMA 宣稱為已實作。",
+      "priority": "P0",
+      "category": "contract",
+      "source_locator": "SUNF v4 §9.1 + remediation/sunf-16-contract-traceability.json::CoordinationLease",
+      "acceptance_refs": [
+        "AC-SUNF-R011"
+      ],
+      "construction_phase": "P4",
+      "status": "MAIN_EXECUTABLE_CONSTRUCTION_REQUIREMENT",
+      "qualification_state": "NOT_RUN_AT_AMBP_COMPILATION",
+      "evidence_state_basis": "PARTIAL_SCHEMA",
+      "contract": "CoordinationLease",
+      "source_gate": "verify-grant / lease / fence gate",
+      "source_test": "test_execution_grant_and_effect_admission_hard_and"
+    },
+    {
+      "schema_version": 1,
+      "kind": "AMBPRequirement",
+      "req_id": "AMBP-SUNF-R012",
+      "asset_domain": "SUNF-VNMCE_V2.0-HMGF",
+      "statement": "契約 EffectIntent 必須由 AES RoundGuard / Native Host 承載；native carrier=EffectIntent v3/v2 strict schema；schema/field=EffectReceipt.intent_ref; mission_id/effect_id/attempt_id/idempotency/payload/scope digest；gate=admit_effect / EffectReceipt v2 gate；不得把 DIRECT_SCHEMA 宣稱為已實作。",
+      "priority": "P0",
+      "category": "contract",
+      "source_locator": "SUNF v4 §9.1 + remediation/sunf-16-contract-traceability.json::EffectIntent",
+      "acceptance_refs": [
+        "AC-SUNF-R012"
+      ],
+      "construction_phase": "P4",
+      "status": "MAIN_EXECUTABLE_CONSTRUCTION_REQUIREMENT",
+      "qualification_state": "NOT_RUN_AT_AMBP_COMPILATION",
+      "evidence_state_basis": "DIRECT_SCHEMA",
+      "contract": "EffectIntent",
+      "source_gate": "admit_effect / EffectReceipt v2 gate",
+      "source_test": "test_effect_receipt_hard_rules; test_execution_grant_and_effect_admission_hard_and"
+    },
+    {
+      "schema_version": 1,
+      "kind": "AMBPRequirement",
+      "req_id": "AMBP-SUNF-R013",
+      "asset_domain": "SUNF-VNMCE_V2.0-HMGF",
+      "statement": "契約 EffectReceipt 必須由 AES RoundGuard / Native Host Provider 承載；native carrier=EffectReceipt v3 (SUNF) / v2 (E12 remediation)；schema/field=provider_receipt_ref + readback_ref/digest/time + reconcile_evidence_ref；gate=EffectReceipt v2 gate + reconcile_effect；不得把 DIRECT_SCHEMA 宣稱為已實作。",
+      "priority": "P0",
+      "category": "contract",
+      "source_locator": "SUNF v4 §9.1 + remediation/sunf-16-contract-traceability.json::EffectReceipt",
+      "acceptance_refs": [
+        "AC-SUNF-R013"
+      ],
+      "construction_phase": "P4",
+      "status": "MAIN_EXECUTABLE_CONSTRUCTION_REQUIREMENT",
+      "qualification_state": "NOT_RUN_AT_AMBP_COMPILATION",
+      "evidence_state_basis": "DIRECT_SCHEMA",
+      "contract": "EffectReceipt",
+      "source_gate": "EffectReceipt v2 gate + reconcile_effect",
+      "source_test": "test_effect_receipt_hard_rules; test_effect_ledger_idempotency_without_caller_prior"
+    },
+    {
+      "schema_version": 1,
+      "kind": "AMBPRequirement",
+      "req_id": "AMBP-SUNF-R014",
+      "asset_domain": "SUNF-VNMCE_V2.0-HMGF",
+      "statement": "契約 RechartProposal 必須由 SUNF-VNMCE/Local Bounded Recovery 承載；native carrier=RechartProposal (candidate)；schema/field=EvolutionProposal / WorkPackage rollback_refs (candidate)；gate=History preservation + UNKNOWN reconcile gate；不得把 TRACEABILITY_ONLY_HOLD 宣稱為已實作。",
+      "priority": "P0",
+      "category": "contract",
+      "source_locator": "SUNF v4 §9.1 + remediation/sunf-16-contract-traceability.json::RechartProposal",
+      "acceptance_refs": [
+        "AC-SUNF-R014"
+      ],
+      "construction_phase": "P4",
+      "status": "MAIN_EXECUTABLE_CONSTRUCTION_REQUIREMENT",
+      "qualification_state": "NOT_RUN_AT_AMBP_COMPILATION",
+      "evidence_state_basis": "TRACEABILITY_ONLY_HOLD",
+      "contract": "RechartProposal",
+      "source_gate": "History preservation + UNKNOWN reconcile gate",
+      "source_test": "test_effect_ledger_idempotency_without_caller_prior"
+    },
+    {
+      "schema_version": 1,
+      "kind": "AMBPRequirement",
+      "req_id": "AMBP-SUNF-R015",
+      "asset_domain": "SUNF-VNMCE_V2.0-HMGF",
+      "statement": "契約 EvolutionProposal 必須由 SUNF-VNMCE/Cell Forge & OE 承載；native carrier=EvolutionProposal (candidate)；schema/field=WorkPackage candidate + LKG/rollback gate；gate=Independent evaluation / version / rollback gate；不得把 TRACEABILITY_ONLY_HOLD 宣稱為已實作。",
+      "priority": "P0",
+      "category": "contract",
+      "source_locator": "SUNF v4 §9.1 + remediation/sunf-16-contract-traceability.json::EvolutionProposal",
+      "acceptance_refs": [
+        "AC-SUNF-R015"
+      ],
+      "construction_phase": "P4",
+      "status": "MAIN_EXECUTABLE_CONSTRUCTION_REQUIREMENT",
+      "qualification_state": "NOT_RUN_AT_AMBP_COMPILATION",
+      "evidence_state_basis": "TRACEABILITY_ONLY_HOLD",
+      "contract": "EvolutionProposal",
+      "source_gate": "Independent evaluation / version / rollback gate",
+      "source_test": "test_work_package_disjoint_and_requirement_traceability; test_maturity_claim_overclaim_rejected"
+    },
+    {
+      "schema_version": 1,
+      "kind": "AMBPRequirement",
+      "req_id": "AMBP-SUNF-R016",
+      "asset_domain": "SUNF-VNMCE_V2.0-HMGF",
+      "statement": "契約 QualificationReceipt 必須由 AES Independent Assurance (AES-IAG) + Owner 承載；native carrier=QualificationReceipt v3 strict schema；schema/field=GateReceipt/QualificationReceipt subject/scope/exact-set/signature_ref；gate=Independent qualification gate + Release AND；不得把 DIRECT_SCHEMA 宣稱為已實作。",
+      "priority": "P0",
+      "category": "contract",
+      "source_locator": "SUNF v4 §9.1 + remediation/sunf-16-contract-traceability.json::QualificationReceipt",
+      "acceptance_refs": [
+        "AC-SUNF-R016"
+      ],
+      "construction_phase": "P4",
+      "status": "MAIN_EXECUTABLE_CONSTRUCTION_REQUIREMENT",
+      "qualification_state": "NOT_RUN_AT_AMBP_COMPILATION",
+      "evidence_state_basis": "DIRECT_SCHEMA",
+      "contract": "QualificationReceipt",
+      "source_gate": "Independent qualification gate + Release AND",
+      "source_test": "test_gate_qualification_release_and_lkg_hard_gates; test_maturity_claim_overclaim_rejected"
+    },
+    {
+      "schema_version": 1,
+      "kind": "AMBPRequirement",
+      "req_id": "AMBP-SUNF-R017",
+      "asset_domain": "SUNF-VNMCE_V2.0-HMGF",
+      "statement": "不變量 INV-01「身分不等於模型」必須由 SUNF-VNMCE/MHC + AES ontology gate 強制；gate=AuthorityBinding + LegacyAliasBinding gate；原 traceability status=LOCAL_GATE，不得把 local gate 當 runtime qualification。",
+      "priority": "P0",
+      "category": "invariant",
+      "source_locator": "SUNF v4 §9.2 + remediation/sunf-24-invariant-traceability.json::INV-01",
+      "acceptance_refs": [
+        "AC-SUNF-R017"
+      ],
+      "construction_phase": "P4",
+      "status": "MAIN_EXECUTABLE_CONSTRUCTION_REQUIREMENT",
+      "qualification_state": "NOT_RUN_AT_AMBP_COMPILATION",
+      "evidence_state_basis": "LOCAL_GATE",
+      "invariant_id": "INV-01",
+      "source_gate": "AuthorityBinding + LegacyAliasBinding gate",
+      "source_test": "test_authority_stack_and_legacy_alias"
+    },
+    {
+      "schema_version": 1,
+      "kind": "AMBPRequirement",
+      "req_id": "AMBP-SUNF-R018",
+      "asset_domain": "SUNF-VNMCE_V2.0-HMGF",
+      "statement": "不變量 INV-02「表示不等於外部事實」必須由 SUNF-VNMCE/SUNDF + CKRS evidence 強制；gate=SourceSpan/Evidence axes + manifest recompute；原 traceability status=PARTIAL_LOCAL_GATE，不得把 local gate 當 runtime qualification。",
+      "priority": "P0",
+      "category": "invariant",
+      "source_locator": "SUNF v4 §9.2 + remediation/sunf-24-invariant-traceability.json::INV-02",
+      "acceptance_refs": [
+        "AC-SUNF-R018"
+      ],
+      "construction_phase": "P4",
+      "status": "MAIN_EXECUTABLE_CONSTRUCTION_REQUIREMENT",
+      "qualification_state": "NOT_RUN_AT_AMBP_COMPILATION",
+      "evidence_state_basis": "PARTIAL_LOCAL_GATE",
+      "invariant_id": "INV-02",
+      "source_gate": "SourceSpan/Evidence axes + manifest recompute",
+      "source_test": "test_evidence_axes_hard_gate; test_handoff_v2_requires_sunf_v3_fields_and_rejects_legacy"
+    },
+    {
+      "schema_version": 1,
+      "kind": "AMBPRequirement",
+      "req_id": "AMBP-SUNF-R019",
+      "asset_domain": "SUNF-VNMCE_V2.0-HMGF",
+      "statement": "不變量 INV-03「局部狀態不等於全域狀態」必須由 SUNF-VNMCE/SUNDF + E12-KAF scope 強制；gate=Scope/global feasibility gate; stale closure；原 traceability status=PARTIAL_LOCAL_GATE，不得把 local gate 當 runtime qualification。",
+      "priority": "P0",
+      "category": "invariant",
+      "source_locator": "SUNF v4 §9.2 + remediation/sunf-24-invariant-traceability.json::INV-03",
+      "acceptance_refs": [
+        "AC-SUNF-R019"
+      ],
+      "construction_phase": "P4",
+      "status": "MAIN_EXECUTABLE_CONSTRUCTION_REQUIREMENT",
+      "qualification_state": "NOT_RUN_AT_AMBP_COMPILATION",
+      "evidence_state_basis": "PARTIAL_LOCAL_GATE",
+      "invariant_id": "INV-03",
+      "source_gate": "Scope/global feasibility gate; stale closure",
+      "source_test": "test_registry_ledger_collision_revision_and_stale_closure"
+    },
+    {
+      "schema_version": 1,
+      "kind": "AMBPRequirement",
+      "req_id": "AMBP-SUNF-R020",
+      "asset_domain": "SUNF-VNMCE_V2.0-HMGF",
+      "statement": "不變量 INV-04「能力不等於權限」必須由 AES-EAG + Owner 強制；gate=Handoff authority_granted=false + verify-grant；原 traceability status=LOCAL_GATE，不得把 local gate 當 runtime qualification。",
+      "priority": "P0",
+      "category": "invariant",
+      "source_locator": "SUNF v4 §9.2 + remediation/sunf-24-invariant-traceability.json::INV-04",
+      "acceptance_refs": [
+        "AC-SUNF-R020"
+      ],
+      "construction_phase": "P4",
+      "status": "MAIN_EXECUTABLE_CONSTRUCTION_REQUIREMENT",
+      "qualification_state": "NOT_RUN_AT_AMBP_COMPILATION",
+      "evidence_state_basis": "LOCAL_GATE",
+      "invariant_id": "INV-04",
+      "source_gate": "Handoff authority_granted=false + verify-grant",
+      "source_test": "test_handoff_v2_requires_sunf_v3_fields_and_rejects_legacy; test_handoff_rejects_embedded_grant_by_schema"
+    },
+    {
+      "schema_version": 1,
+      "kind": "AMBPRequirement",
+      "req_id": "AMBP-SUNF-R021",
+      "asset_domain": "SUNF-VNMCE_V2.0-HMGF",
+      "statement": "不變量 INV-05「資格不等於授權」必須由 AES-IAG + Owner 強制；gate=QualificationReceipt + release gate; KAF authority false；原 traceability status=LOCAL_GATE，不得把 local gate 當 runtime qualification。",
+      "priority": "P0",
+      "category": "invariant",
+      "source_locator": "SUNF v4 §9.2 + remediation/sunf-24-invariant-traceability.json::INV-05",
+      "acceptance_refs": [
+        "AC-SUNF-R021"
+      ],
+      "construction_phase": "P4",
+      "status": "MAIN_EXECUTABLE_CONSTRUCTION_REQUIREMENT",
+      "qualification_state": "NOT_RUN_AT_AMBP_COMPILATION",
+      "evidence_state_basis": "LOCAL_GATE",
+      "invariant_id": "INV-05",
+      "source_gate": "QualificationReceipt + release gate; KAF authority false",
+      "source_test": "test_kaf_invalid_state_support_only_rejected_disposition_ok; test_gate_qualification_release_and_lkg_hard_gates"
+    },
+    {
+      "schema_version": 1,
+      "kind": "AMBPRequirement",
+      "req_id": "AMBP-SUNF-R022",
+      "asset_domain": "SUNF-VNMCE_V2.0-HMGF",
+      "statement": "不變量 INV-06「合作不產生隱含權限」必須由 SUNF-VNMCE/HMGF + AES boundary 強制；gate=No parallel_authority; scope cover gate；原 traceability status=LOCAL_GATE，不得把 local gate 當 runtime qualification。",
+      "priority": "P0",
+      "category": "invariant",
+      "source_locator": "SUNF v4 §9.2 + remediation/sunf-24-invariant-traceability.json::INV-06",
+      "acceptance_refs": [
+        "AC-SUNF-R022"
+      ],
+      "construction_phase": "P4",
+      "status": "MAIN_EXECUTABLE_CONSTRUCTION_REQUIREMENT",
+      "qualification_state": "NOT_RUN_AT_AMBP_COMPILATION",
+      "evidence_state_basis": "LOCAL_GATE",
+      "invariant_id": "INV-06",
+      "source_gate": "No parallel_authority; scope cover gate",
+      "source_test": "test_authority_stack_and_legacy_alias; test_handoff_rejects_embedded_grant_by_schema"
+    },
+    {
+      "schema_version": 1,
+      "kind": "AMBPRequirement",
+      "req_id": "AMBP-SUNF-R023",
+      "asset_domain": "SUNF-VNMCE_V2.0-HMGF",
+      "statement": "不變量 INV-07「子 Cell 委派權限不得超越母體」必須由 AES-EAG / CoordinationLease 強制；gate=scope containment + parent lease/fence gate；原 traceability status=PARTIAL_LOCAL_GATE，不得把 local gate 當 runtime qualification。",
+      "priority": "P0",
+      "category": "invariant",
+      "source_locator": "SUNF v4 §9.2 + remediation/sunf-24-invariant-traceability.json::INV-07",
+      "acceptance_refs": [
+        "AC-SUNF-R023"
+      ],
+      "construction_phase": "P4",
+      "status": "MAIN_EXECUTABLE_CONSTRUCTION_REQUIREMENT",
+      "qualification_state": "NOT_RUN_AT_AMBP_COMPILATION",
+      "evidence_state_basis": "PARTIAL_LOCAL_GATE",
+      "invariant_id": "INV-07",
+      "source_gate": "scope containment + parent lease/fence gate",
+      "source_test": "test_execution_grant_and_effect_admission_hard_and"
+    },
+    {
+      "schema_version": 1,
+      "kind": "AMBPRequirement",
+      "req_id": "AMBP-SUNF-R024",
+      "asset_domain": "SUNF-VNMCE_V2.0-HMGF",
+      "statement": "不變量 INV-08「動態協調者不等於根權威」必須由 AES / Owner 強制；gate=Single authority map; no second ECP/TQAEP；原 traceability status=LOCAL_GATE，不得把 local gate 當 runtime qualification。",
+      "priority": "P0",
+      "category": "invariant",
+      "source_locator": "SUNF v4 §9.2 + remediation/sunf-24-invariant-traceability.json::INV-08",
+      "acceptance_refs": [
+        "AC-SUNF-R024"
+      ],
+      "construction_phase": "P4",
+      "status": "MAIN_EXECUTABLE_CONSTRUCTION_REQUIREMENT",
+      "qualification_state": "NOT_RUN_AT_AMBP_COMPILATION",
+      "evidence_state_basis": "LOCAL_GATE",
+      "invariant_id": "INV-08",
+      "source_gate": "Single authority map; no second ECP/TQAEP",
+      "source_test": "test_authority_supersession_requires_hold_until_ratified"
+    },
+    {
+      "schema_version": 1,
+      "kind": "AMBPRequirement",
+      "req_id": "AMBP-SUNF-R025",
+      "asset_domain": "SUNF-VNMCE_V2.0-HMGF",
+      "statement": "不變量 INV-09「軟邊界不得直接提交正式作用」必須由 AES-EAG + Native Host 強制；gate=EffectIntent/AES admission hard AND；原 traceability status=PARTIAL_LOCAL_GATE，不得把 local gate 當 runtime qualification。",
+      "priority": "P0",
+      "category": "invariant",
+      "source_locator": "SUNF v4 §9.2 + remediation/sunf-24-invariant-traceability.json::INV-09",
+      "acceptance_refs": [
+        "AC-SUNF-R025"
+      ],
+      "construction_phase": "P4",
+      "status": "MAIN_EXECUTABLE_CONSTRUCTION_REQUIREMENT",
+      "qualification_state": "NOT_RUN_AT_AMBP_COMPILATION",
+      "evidence_state_basis": "PARTIAL_LOCAL_GATE",
+      "invariant_id": "INV-09",
+      "source_gate": "EffectIntent/AES admission hard AND",
+      "source_test": "test_effect_receipt_hard_rules; test_execution_grant_and_effect_admission_hard_and"
+    },
+    {
+      "schema_version": 1,
+      "kind": "AMBPRequirement",
+      "req_id": "AMBP-SUNF-R026",
+      "asset_domain": "SUNF-VNMCE_V2.0-HMGF",
+      "statement": "不變量 INV-10「同一正式記錄不得存在未調和的競爭權威」必須由 AES / SUNDF / E12-KAF 強制；gate=Single-writer + collision quarantine + legacy parallel reject；原 traceability status=LOCAL_GATE，不得把 local gate 當 runtime qualification。",
+      "priority": "P0",
+      "category": "invariant",
+      "source_locator": "SUNF v4 §9.2 + remediation/sunf-24-invariant-traceability.json::INV-10",
+      "acceptance_refs": [
+        "AC-SUNF-R026"
+      ],
+      "construction_phase": "P4",
+      "status": "MAIN_EXECUTABLE_CONSTRUCTION_REQUIREMENT",
+      "qualification_state": "NOT_RUN_AT_AMBP_COMPILATION",
+      "evidence_state_basis": "LOCAL_GATE",
+      "invariant_id": "INV-10",
+      "source_gate": "Single-writer + collision quarantine + legacy parallel reject",
+      "source_test": "test_registry_ledger_collision_revision_and_stale_closure"
+    },
+    {
+      "schema_version": 1,
+      "kind": "AMBPRequirement",
+      "req_id": "AMBP-SUNF-R027",
+      "asset_domain": "SUNF-VNMCE_V2.0-HMGF",
+      "statement": "不變量 INV-11「局部相容不等於共同可行」必須由 SUNF-VNMCE/Composition & HMGF 強制；gate=Handoff mapped types/TopologyWitness requirement；原 traceability status=TRACEABILITY_ONLY_HOLD，不得把 local gate 當 runtime qualification。",
+      "priority": "P0",
+      "category": "invariant",
+      "source_locator": "SUNF v4 §9.2 + remediation/sunf-24-invariant-traceability.json::INV-11",
+      "acceptance_refs": [
+        "AC-SUNF-R027"
+      ],
+      "construction_phase": "P4",
+      "status": "MAIN_EXECUTABLE_CONSTRUCTION_REQUIREMENT",
+      "qualification_state": "NOT_RUN_AT_AMBP_COMPILATION",
+      "evidence_state_basis": "TRACEABILITY_ONLY_HOLD",
+      "invariant_id": "INV-11",
+      "source_gate": "Handoff mapped types/TopologyWitness requirement",
+      "source_test": "test_navigator_six_decisions_positive_and_negative; test_compile_ir4_and_navigator_and_afc"
+    },
+    {
+      "schema_version": 1,
+      "kind": "AMBPRequirement",
+      "req_id": "AMBP-SUNF-R028",
+      "asset_domain": "SUNF-VNMCE_V2.0-HMGF",
+      "statement": "不變量 INV-12「一致性不等於事實正確」必須由 AES-CKRS / evidence challenge 強制；gate=Four-axis evidence + challenge trigger；原 traceability status=PARTIAL_LOCAL_GATE，不得把 local gate 當 runtime qualification。",
+      "priority": "P0",
+      "category": "invariant",
+      "source_locator": "SUNF v4 §9.2 + remediation/sunf-24-invariant-traceability.json::INV-12",
+      "acceptance_refs": [
+        "AC-SUNF-R028"
+      ],
+      "construction_phase": "P4",
+      "status": "MAIN_EXECUTABLE_CONSTRUCTION_REQUIREMENT",
+      "qualification_state": "NOT_RUN_AT_AMBP_COMPILATION",
+      "evidence_state_basis": "PARTIAL_LOCAL_GATE",
+      "invariant_id": "INV-12",
+      "source_gate": "Four-axis evidence + challenge trigger",
+      "source_test": "test_evidence_axes_hard_gate"
+    },
+    {
+      "schema_version": 1,
+      "kind": "AMBPRequirement",
+      "req_id": "AMBP-SUNF-R029",
+      "asset_domain": "SUNF-VNMCE_V2.0-HMGF",
+      "statement": "不變量 INV-13「預測不等於實際效果」必須由 AES RoundGuard / Native Host Provider 強制；gate=EffectReceipt APPLIED readback triple；原 traceability status=LOCAL_GATE，不得把 local gate 當 runtime qualification。",
+      "priority": "P0",
+      "category": "invariant",
+      "source_locator": "SUNF v4 §9.2 + remediation/sunf-24-invariant-traceability.json::INV-13",
+      "acceptance_refs": [
+        "AC-SUNF-R029"
+      ],
+      "construction_phase": "P4",
+      "status": "MAIN_EXECUTABLE_CONSTRUCTION_REQUIREMENT",
+      "qualification_state": "NOT_RUN_AT_AMBP_COMPILATION",
+      "evidence_state_basis": "LOCAL_GATE",
+      "invariant_id": "INV-13",
+      "source_gate": "EffectReceipt APPLIED readback triple",
+      "source_test": "test_effect_receipt_hard_rules"
+    },
+    {
+      "schema_version": 1,
+      "kind": "AMBPRequirement",
+      "req_id": "AMBP-SUNF-R030",
+      "asset_domain": "SUNF-VNMCE_V2.0-HMGF",
+      "statement": "不變量 INV-14「預測風險不等於已確認根因」必須由 AES-CKRS / RCA 強制；gate=Evidence axes + RCA hypothesis isolation；原 traceability status=PARTIAL_LOCAL_GATE，不得把 local gate 當 runtime qualification。",
+      "priority": "P0",
+      "category": "invariant",
+      "source_locator": "SUNF v4 §9.2 + remediation/sunf-24-invariant-traceability.json::INV-14",
+      "acceptance_refs": [
+        "AC-SUNF-R030"
+      ],
+      "construction_phase": "P4",
+      "status": "MAIN_EXECUTABLE_CONSTRUCTION_REQUIREMENT",
+      "qualification_state": "NOT_RUN_AT_AMBP_COMPILATION",
+      "evidence_state_basis": "PARTIAL_LOCAL_GATE",
+      "invariant_id": "INV-14",
+      "source_gate": "Evidence axes + RCA hypothesis isolation",
+      "source_test": "test_evidence_axes_hard_gate; test_all_47_redteam_mutations_detected"
+    },
+    {
+      "schema_version": 1,
+      "kind": "AMBPRequirement",
+      "req_id": "AMBP-SUNF-R031",
+      "asset_domain": "SUNF-VNMCE_V2.0-HMGF",
+      "statement": "不變量 INV-15「未知外部效果必須先對帳」必須由 AES RoundGuard 強制；gate=reconcile_effect UNKNOWN -> SAFE_HOLD / reconcile-only；原 traceability status=LOCAL_GATE，不得把 local gate 當 runtime qualification。",
+      "priority": "P0",
+      "category": "invariant",
+      "source_locator": "SUNF v4 §9.2 + remediation/sunf-24-invariant-traceability.json::INV-15",
+      "acceptance_refs": [
+        "AC-SUNF-R031"
+      ],
+      "construction_phase": "P4",
+      "status": "MAIN_EXECUTABLE_CONSTRUCTION_REQUIREMENT",
+      "qualification_state": "NOT_RUN_AT_AMBP_COMPILATION",
+      "evidence_state_basis": "LOCAL_GATE",
+      "invariant_id": "INV-15",
+      "source_gate": "reconcile_effect UNKNOWN -> SAFE_HOLD / reconcile-only",
+      "source_test": "test_effect_ledger_idempotency_without_caller_prior"
+    },
+    {
+      "schema_version": 1,
+      "kind": "AMBPRequirement",
+      "req_id": "AMBP-SUNF-R032",
+      "asset_domain": "SUNF-VNMCE_V2.0-HMGF",
+      "statement": "不變量 INV-16「任務成功不等於能力合格」必須由 AES-IAG / PA assure 強制；gate=Qualification vs task receipt separation；原 traceability status=LOCAL_GATE，不得把 local gate 當 runtime qualification。",
+      "priority": "P0",
+      "category": "invariant",
+      "source_locator": "SUNF v4 §9.2 + remediation/sunf-24-invariant-traceability.json::INV-16",
+      "acceptance_refs": [
+        "AC-SUNF-R032"
+      ],
+      "construction_phase": "P4",
+      "status": "MAIN_EXECUTABLE_CONSTRUCTION_REQUIREMENT",
+      "qualification_state": "NOT_RUN_AT_AMBP_COMPILATION",
+      "evidence_state_basis": "LOCAL_GATE",
+      "invariant_id": "INV-16",
+      "source_gate": "Qualification vs task receipt separation",
+      "source_test": "test_gate_qualification_release_and_lkg_hard_gates"
+    },
+    {
+      "schema_version": 1,
+      "kind": "AMBPRequirement",
+      "req_id": "AMBP-SUNF-R033",
+      "asset_domain": "SUNF-VNMCE_V2.0-HMGF",
+      "statement": "不變量 INV-17「能力合格不等於架構合格」必須由 Owner/AES final gate + SUNF architecture gate 強制；gate=Release AND including architecture review；原 traceability status=PARTIAL_LOCAL_GATE，不得把 local gate 當 runtime qualification。",
+      "priority": "P0",
+      "category": "invariant",
+      "source_locator": "SUNF v4 §9.2 + remediation/sunf-24-invariant-traceability.json::INV-17",
+      "acceptance_refs": [
+        "AC-SUNF-R033"
+      ],
+      "construction_phase": "P4",
+      "status": "MAIN_EXECUTABLE_CONSTRUCTION_REQUIREMENT",
+      "qualification_state": "NOT_RUN_AT_AMBP_COMPILATION",
+      "evidence_state_basis": "PARTIAL_LOCAL_GATE",
+      "invariant_id": "INV-17",
+      "source_gate": "Release AND including architecture review",
+      "source_test": "test_maturity_claim_overclaim_rejected; test_gate_qualification_release_and_lkg_hard_gates"
+    },
+    {
+      "schema_version": 1,
+      "kind": "AMBPRequirement",
+      "req_id": "AMBP-SUNF-R034",
+      "asset_domain": "SUNF-VNMCE_V2.0-HMGF",
+      "statement": "不變量 INV-18「RSI 不得自行驗收」必須由 AES-IAG + independent reviewer 強制；gate=Self-issued/self-review rejection；原 traceability status=LOCAL_GATE，不得把 local gate 當 runtime qualification。",
+      "priority": "P0",
+      "category": "invariant",
+      "source_locator": "SUNF v4 §9.2 + remediation/sunf-24-invariant-traceability.json::INV-18",
+      "acceptance_refs": [
+        "AC-SUNF-R034"
+      ],
+      "construction_phase": "P4",
+      "status": "MAIN_EXECUTABLE_CONSTRUCTION_REQUIREMENT",
+      "qualification_state": "NOT_RUN_AT_AMBP_COMPILATION",
+      "evidence_state_basis": "LOCAL_GATE",
+      "invariant_id": "INV-18",
+      "source_gate": "Self-issued/self-review rejection",
+      "source_test": "test_authority_supersession_requires_hold_until_ratified; test_gate_qualification_release_and_lkg_hard_gates; test_execution_grant_and_effect_admission_hard_and"
+    },
+    {
+      "schema_version": 1,
+      "kind": "AMBPRequirement",
+      "req_id": "AMBP-SUNF-R035",
+      "asset_domain": "SUNF-VNMCE_V2.0-HMGF",
+      "statement": "不變量 INV-19「不得自行修改 Frozen Oracle」必須由 Owner / AES oracle digest binding 強制；gate=Oracle digest in GateReceipt + no mutation path；原 traceability status=PARTIAL_LOCAL_GATE，不得把 local gate 當 runtime qualification。",
+      "priority": "P0",
+      "category": "invariant",
+      "source_locator": "SUNF v4 §9.2 + remediation/sunf-24-invariant-traceability.json::INV-19",
+      "acceptance_refs": [
+        "AC-SUNF-R035"
+      ],
+      "construction_phase": "P4",
+      "status": "MAIN_EXECUTABLE_CONSTRUCTION_REQUIREMENT",
+      "qualification_state": "NOT_RUN_AT_AMBP_COMPILATION",
+      "evidence_state_basis": "PARTIAL_LOCAL_GATE",
+      "invariant_id": "INV-19",
+      "source_gate": "Oracle digest in GateReceipt + no mutation path",
+      "source_test": "test_maturity_claim_overclaim_rejected; test_profile_register_source_required_and_claim_scan"
+    },
+    {
+      "schema_version": 1,
+      "kind": "AMBPRequirement",
+      "req_id": "AMBP-SUNF-R036",
+      "asset_domain": "SUNF-VNMCE_V2.0-HMGF",
+      "statement": "不變量 INV-20「遞迴生成及回饋必須有界」必須由 AES Bounded Recovery + E12/SUNF DAG 強制；gate=DAG acyclicity + retry budget <=1；原 traceability status=LOCAL_GATE，不得把 local gate 當 runtime qualification。",
+      "priority": "P0",
+      "category": "invariant",
+      "source_locator": "SUNF v4 §9.2 + remediation/sunf-24-invariant-traceability.json::INV-20",
+      "acceptance_refs": [
+        "AC-SUNF-R036"
+      ],
+      "construction_phase": "P4",
+      "status": "MAIN_EXECUTABLE_CONSTRUCTION_REQUIREMENT",
+      "qualification_state": "NOT_RUN_AT_AMBP_COMPILATION",
+      "evidence_state_basis": "LOCAL_GATE",
+      "invariant_id": "INV-20",
+      "source_gate": "DAG acyclicity + retry budget <=1",
+      "source_test": "test_registry_ledger_collision_revision_and_stale_closure; test_work_package_disjoint_and_requirement_traceability"
+    },
+    {
+      "schema_version": 1,
+      "kind": "AMBPRequirement",
+      "req_id": "AMBP-SUNF-R037",
+      "asset_domain": "SUNF-VNMCE_V2.0-HMGF",
+      "statement": "不變量 INV-21「Re-charting 不得遺失作用歷史」必須由 SUNF-VNMCE/LKG + AES RoundGuard 強制；gate=LKGManifest requires effect_ledger_ref/preserved_history_ref；原 traceability status=PARTIAL_LOCAL_GATE，不得把 local gate 當 runtime qualification。",
+      "priority": "P0",
+      "category": "invariant",
+      "source_locator": "SUNF v4 §9.2 + remediation/sunf-24-invariant-traceability.json::INV-21",
+      "acceptance_refs": [
+        "AC-SUNF-R037"
+      ],
+      "construction_phase": "P4",
+      "status": "MAIN_EXECUTABLE_CONSTRUCTION_REQUIREMENT",
+      "qualification_state": "NOT_RUN_AT_AMBP_COMPILATION",
+      "evidence_state_basis": "PARTIAL_LOCAL_GATE",
+      "invariant_id": "INV-21",
+      "source_gate": "LKGManifest requires effect_ledger_ref/preserved_history_ref",
+      "source_test": "test_gate_qualification_release_and_lkg_hard_gates"
+    },
+    {
+      "schema_version": 1,
+      "kind": "AMBPRequirement",
+      "req_id": "AMBP-SUNF-R038",
+      "asset_domain": "SUNF-VNMCE_V2.0-HMGF",
+      "statement": "不變量 INV-22「失效資格必須傳播、撤銷或降級」必須由 E12-KAF + AES plan revision 強制；gate=stale closure + revoke_ref/validity gate；原 traceability status=LOCAL_GATE，不得把 local gate 當 runtime qualification。",
+      "priority": "P0",
+      "category": "invariant",
+      "source_locator": "SUNF v4 §9.2 + remediation/sunf-24-invariant-traceability.json::INV-22",
+      "acceptance_refs": [
+        "AC-SUNF-R038"
+      ],
+      "construction_phase": "P4",
+      "status": "MAIN_EXECUTABLE_CONSTRUCTION_REQUIREMENT",
+      "qualification_state": "NOT_RUN_AT_AMBP_COMPILATION",
+      "evidence_state_basis": "LOCAL_GATE",
+      "invariant_id": "INV-22",
+      "source_gate": "stale closure + revoke_ref/validity gate",
+      "source_test": "test_registry_ledger_collision_revision_and_stale_closure; test_kaf_missing_envelope_fields_rejected"
+    },
+    {
+      "schema_version": 1,
+      "kind": "AMBPRequirement",
+      "req_id": "AMBP-SUNF-R039",
+      "asset_domain": "SUNF-VNMCE_V2.0-HMGF",
+      "statement": "不變量 INV-23「正式演化必須具備版本及回退」必須由 AES delivery + SUNF LKG + KAF append-only 強制；gate=Revision monotonic + parent digest + rollback refs；原 traceability status=PARTIAL_LOCAL_GATE，不得把 local gate 當 runtime qualification。",
+      "priority": "P0",
+      "category": "invariant",
+      "source_locator": "SUNF v4 §9.2 + remediation/sunf-24-invariant-traceability.json::INV-23",
+      "acceptance_refs": [
+        "AC-SUNF-R039"
+      ],
+      "construction_phase": "P4",
+      "status": "MAIN_EXECUTABLE_CONSTRUCTION_REQUIREMENT",
+      "qualification_state": "NOT_RUN_AT_AMBP_COMPILATION",
+      "evidence_state_basis": "PARTIAL_LOCAL_GATE",
+      "invariant_id": "INV-23",
+      "source_gate": "Revision monotonic + parent digest + rollback refs",
+      "source_test": "test_registry_ledger_collision_revision_and_stale_closure; test_gate_qualification_release_and_lkg_hard_gates"
+    },
+    {
+      "schema_version": 1,
+      "kind": "AMBPRequirement",
+      "req_id": "AMBP-SUNF-R040",
+      "asset_domain": "SUNF-VNMCE_V2.0-HMGF",
+      "statement": "不變量 INV-24「研究假說不得直接升格為物理事實」必須由 Owner / CKRS claim ceiling 強制；gate=Maturity/claim ceiling gate + A0–A4 NOT_RUN；原 traceability status=LOCAL_GATE，不得把 local gate 當 runtime qualification。",
+      "priority": "P0",
+      "category": "invariant",
+      "source_locator": "SUNF v4 §9.2 + remediation/sunf-24-invariant-traceability.json::INV-24",
+      "acceptance_refs": [
+        "AC-SUNF-R040"
+      ],
+      "construction_phase": "P4",
+      "status": "MAIN_EXECUTABLE_CONSTRUCTION_REQUIREMENT",
+      "qualification_state": "NOT_RUN_AT_AMBP_COMPILATION",
+      "evidence_state_basis": "LOCAL_GATE",
+      "invariant_id": "INV-24",
+      "source_gate": "Maturity/claim ceiling gate + A0–A4 NOT_RUN",
+      "source_test": "test_maturity_claim_overclaim_rejected; test_profile_register_source_required_and_claim_scan; test_evidence_axes_hard_gate"
+    },
+    {
+      "schema_version": 1,
+      "kind": "AMBPRequirement",
+      "req_id": "AMBP-SUNF-R041",
+      "asset_domain": "SUNF-VNMCE_V2.0-HMGF",
+      "statement": "事件 CellSpawned 必須由 Native Habitat 為唯一 writer candidate（CELL-HABITAT）；責任=生命周期/資源；最小欄位=scope/resource/lifecycle；狀態=CANDIDATE，authority-bearing 部分在 Owner ADR 前維持 HOLD。",
+      "priority": "P0",
+      "category": "event",
+      "source_locator": "SUNF v4 §9.3 + remediation/SUNF-12-EVENT-TRACEABILITY.json::CellSpawned",
+      "acceptance_refs": [
+        "AC-SUNF-R041"
+      ],
+      "construction_phase": "P4",
+      "status": "MAIN_EXECUTABLE_CONSTRUCTION_REQUIREMENT",
+      "qualification_state": "NOT_RUN_AT_AMBP_COMPILATION",
+      "evidence_state_basis": "CANDIDATE",
+      "event": "CellSpawned",
+      "source_owner": "Native Habitat"
+    },
+    {
+      "schema_version": 1,
+      "kind": "AMBPRequirement",
+      "req_id": "AMBP-SUNF-R042",
+      "asset_domain": "SUNF-VNMCE_V2.0-HMGF",
+      "statement": "事件 ChartProjected 必須由 SUNDF 為唯一 writer candidate（SUNDF）；責任=投影；最小欄位=projection/information loss；狀態=CANDIDATE，authority-bearing 部分在 Owner ADR 前維持 HOLD。",
+      "priority": "P0",
+      "category": "event",
+      "source_locator": "SUNF v4 §9.3 + remediation/SUNF-12-EVENT-TRACEABILITY.json::ChartProjected",
+      "acceptance_refs": [
+        "AC-SUNF-R042"
+      ],
+      "construction_phase": "P4",
+      "status": "MAIN_EXECUTABLE_CONSTRUCTION_REQUIREMENT",
+      "qualification_state": "NOT_RUN_AT_AMBP_COMPILATION",
+      "evidence_state_basis": "CANDIDATE",
+      "event": "ChartProjected",
+      "source_owner": "SUNDF"
+    },
+    {
+      "schema_version": 1,
+      "kind": "AMBPRequirement",
+      "req_id": "AMBP-SUNF-R043",
+      "asset_domain": "SUNF-VNMCE_V2.0-HMGF",
+      "statement": "事件 CompositionProposed 必須由 Semantic Topology JIT 為唯一 writer candidate（ST-JIT）；責任=候選；最小欄位=no authority；狀態=CANDIDATE，authority-bearing 部分在 Owner ADR 前維持 HOLD。",
+      "priority": "P0",
+      "category": "event",
+      "source_locator": "SUNF v4 §9.3 + remediation/SUNF-12-EVENT-TRACEABILITY.json::CompositionProposed",
+      "acceptance_refs": [
+        "AC-SUNF-R043"
+      ],
+      "construction_phase": "P4",
+      "status": "MAIN_EXECUTABLE_CONSTRUCTION_REQUIREMENT",
+      "qualification_state": "NOT_RUN_AT_AMBP_COMPILATION",
+      "evidence_state_basis": "CANDIDATE",
+      "event": "CompositionProposed",
+      "source_owner": "Semantic Topology JIT"
+    },
+    {
+      "schema_version": 1,
+      "kind": "AMBPRequirement",
+      "req_id": "AMBP-SUNF-R044",
+      "asset_domain": "SUNF-VNMCE_V2.0-HMGF",
+      "statement": "事件 CompositionValidated 必須由 SUNF/HMGF joint feasibility 為唯一 writer candidate（HMGF-JOINT）；責任=共同可行；最小欄位=TopologyWitness；狀態=CANDIDATE，authority-bearing 部分在 Owner ADR 前維持 HOLD。",
+      "priority": "P0",
+      "category": "event",
+      "source_locator": "SUNF v4 §9.3 + remediation/SUNF-12-EVENT-TRACEABILITY.json::CompositionValidated",
+      "acceptance_refs": [
+        "AC-SUNF-R044"
+      ],
+      "construction_phase": "P4",
+      "status": "MAIN_EXECUTABLE_CONSTRUCTION_REQUIREMENT",
+      "qualification_state": "NOT_RUN_AT_AMBP_COMPILATION",
+      "evidence_state_basis": "CANDIDATE",
+      "event": "CompositionValidated",
+      "source_owner": "原生共同可行性責任"
+    },
+    {
+      "schema_version": 1,
+      "kind": "AMBPRequirement",
+      "req_id": "AMBP-SUNF-R045",
+      "asset_domain": "SUNF-VNMCE_V2.0-HMGF",
+      "statement": "事件 LeaseGranted 必須由 AES Execution Admission (AES-EAG) candidate／OWNER_HOLD 為唯一 writer candidate（AES-EAG）；責任=AES orchestrator single writer；最小欄位=lease/scope/fence + TEST_ENV_ONLY；狀態=CANDIDATE_OWNER_HOLD，authority-bearing 部分在 Owner ADR 前維持 HOLD。",
+      "priority": "P0",
+      "category": "event",
+      "source_locator": "SUNF v4 §9.3 + remediation/SUNF-12-EVENT-TRACEABILITY.json::LeaseGranted",
+      "acceptance_refs": [
+        "AC-SUNF-R045"
+      ],
+      "construction_phase": "P4",
+      "status": "MAIN_EXECUTABLE_CONSTRUCTION_REQUIREMENT",
+      "qualification_state": "NOT_RUN_AT_AMBP_COMPILATION",
+      "evidence_state_basis": "CANDIDATE_OWNER_HOLD",
+      "event": "LeaseGranted",
+      "source_owner": "ONE ECP/alias"
+    },
+    {
+      "schema_version": 1,
+      "kind": "AMBPRequirement",
+      "req_id": "AMBP-SUNF-R046",
+      "asset_domain": "SUNF-VNMCE_V2.0-HMGF",
+      "statement": "事件 EffectRequested 必須由 MHC/RPEP + AES RoundGuard 為唯一 writer candidate（AES-RG）；責任=AES RoundGuard；最小欄位=effect intent/admission；狀態=CANDIDATE，authority-bearing 部分在 Owner ADR 前維持 HOLD。",
+      "priority": "P0",
+      "category": "event",
+      "source_locator": "SUNF v4 §9.3 + remediation/SUNF-12-EVENT-TRACEABILITY.json::EffectRequested",
+      "acceptance_refs": [
+        "AC-SUNF-R046"
+      ],
+      "construction_phase": "P4",
+      "status": "MAIN_EXECUTABLE_CONSTRUCTION_REQUIREMENT",
+      "qualification_state": "NOT_RUN_AT_AMBP_COMPILATION",
+      "evidence_state_basis": "CANDIDATE",
+      "event": "EffectRequested",
+      "source_owner": "MHC/RPEP"
+    },
+    {
+      "schema_version": 1,
+      "kind": "AMBPRequirement",
+      "req_id": "AMBP-SUNF-R047",
+      "asset_domain": "SUNF-VNMCE_V2.0-HMGF",
+      "statement": "事件 EffectObserved 必須由 Provider/Native Host 為唯一 writer candidate（PROVIDER）；責任=provider readback；最小欄位=actual readback triple；狀態=CANDIDATE，authority-bearing 部分在 Owner ADR 前維持 HOLD。",
+      "priority": "P0",
+      "category": "event",
+      "source_locator": "SUNF v4 §9.3 + remediation/SUNF-12-EVENT-TRACEABILITY.json::EffectObserved",
+      "acceptance_refs": [
+        "AC-SUNF-R047"
+      ],
+      "construction_phase": "P4",
+      "status": "MAIN_EXECUTABLE_CONSTRUCTION_REQUIREMENT",
+      "qualification_state": "NOT_RUN_AT_AMBP_COMPILATION",
+      "evidence_state_basis": "CANDIDATE",
+      "event": "EffectObserved",
+      "source_owner": "Provider"
+    },
+    {
+      "schema_version": 1,
+      "kind": "AMBPRequirement",
+      "req_id": "AMBP-SUNF-R048",
+      "asset_domain": "SUNF-VNMCE_V2.0-HMGF",
+      "statement": "事件 EffectReconciled 必須由 AES RoundGuard + SUNDF projection 為唯一 writer candidate（AES-RG）；責任=AES RoundGuard；最小欄位=UNKNOWN reconcile only；狀態=CANDIDATE，authority-bearing 部分在 Owner ADR 前維持 HOLD。",
+      "priority": "P0",
+      "category": "event",
+      "source_locator": "SUNF v4 §9.3 + remediation/SUNF-12-EVENT-TRACEABILITY.json::EffectReconciled",
+      "acceptance_refs": [
+        "AC-SUNF-R048"
+      ],
+      "construction_phase": "P4",
+      "status": "MAIN_EXECUTABLE_CONSTRUCTION_REQUIREMENT",
+      "qualification_state": "NOT_RUN_AT_AMBP_COMPILATION",
+      "evidence_state_basis": "CANDIDATE",
+      "event": "EffectReconciled",
+      "source_owner": "SUNDF/RPEP"
+    },
+    {
+      "schema_version": 1,
+      "kind": "AMBPRequirement",
+      "req_id": "AMBP-SUNF-R049",
+      "asset_domain": "SUNF-VNMCE_V2.0-HMGF",
+      "statement": "事件 TaskAccepted 必須由 AES Independent Assurance (AES-IAG) candidate／OWNER_HOLD 為唯一 writer candidate（AES-IAG）；責任=only from verify_accept；最小欄位=RRR/ABAR/FSAR/exact-set；狀態=CANDIDATE_OWNER_HOLD，authority-bearing 部分在 Owner ADR 前維持 HOLD。",
+      "priority": "P0",
+      "category": "event",
+      "source_locator": "SUNF v4 §9.3 + remediation/SUNF-12-EVENT-TRACEABILITY.json::TaskAccepted",
+      "acceptance_refs": [
+        "AC-SUNF-R049"
+      ],
+      "construction_phase": "P4",
+      "status": "MAIN_EXECUTABLE_CONSTRUCTION_REQUIREMENT",
+      "qualification_state": "NOT_RUN_AT_AMBP_COMPILATION",
+      "evidence_state_basis": "CANDIDATE_OWNER_HOLD",
+      "event": "TaskAccepted",
+      "source_owner": "TQAEP alias"
+    },
+    {
+      "schema_version": 1,
+      "kind": "AMBPRequirement",
+      "req_id": "AMBP-SUNF-R050",
+      "asset_domain": "SUNF-VNMCE_V2.0-HMGF",
+      "statement": "事件 EvolutionProposed 必須由 SREM/MAKER 為唯一 writer candidate（SUNF-EVOLUTION）；責任=candidate only；最小欄位=no self-approval；狀態=CANDIDATE，authority-bearing 部分在 Owner ADR 前維持 HOLD。",
+      "priority": "P0",
+      "category": "event",
+      "source_locator": "SUNF v4 §9.3 + remediation/SUNF-12-EVENT-TRACEABILITY.json::EvolutionProposed",
+      "acceptance_refs": [
+        "AC-SUNF-R050"
+      ],
+      "construction_phase": "P4",
+      "status": "MAIN_EXECUTABLE_CONSTRUCTION_REQUIREMENT",
+      "qualification_state": "NOT_RUN_AT_AMBP_COMPILATION",
+      "evidence_state_basis": "CANDIDATE",
+      "event": "EvolutionProposed",
+      "source_owner": "SREM/MAKER"
+    },
+    {
+      "schema_version": 1,
+      "kind": "AMBPRequirement",
+      "req_id": "AMBP-SUNF-R051",
+      "asset_domain": "SUNF-VNMCE_V2.0-HMGF",
+      "statement": "事件 CapabilityQualified 必須由 AES-IAG + Owner 為唯一 writer candidate（AES-IAG）；責任=Owner qualification；最小欄位=independent receipt/scope/expiry；狀態=CANDIDATE_OWNER_HOLD，authority-bearing 部分在 Owner ADR 前維持 HOLD。",
+      "priority": "P0",
+      "category": "event",
+      "source_locator": "SUNF v4 §9.3 + remediation/SUNF-12-EVENT-TRACEABILITY.json::CapabilityQualified",
+      "acceptance_refs": [
+        "AC-SUNF-R051"
+      ],
+      "construction_phase": "P4",
+      "status": "MAIN_EXECUTABLE_CONSTRUCTION_REQUIREMENT",
+      "qualification_state": "NOT_RUN_AT_AMBP_COMPILATION",
+      "evidence_state_basis": "CANDIDATE_OWNER_HOLD",
+      "event": "CapabilityQualified",
+      "source_owner": "原生資格權威"
+    },
+    {
+      "schema_version": 1,
+      "kind": "AMBPRequirement",
+      "req_id": "AMBP-SUNF-R052",
+      "asset_domain": "SUNF-VNMCE_V2.0-HMGF",
+      "statement": "事件 CellDissolved 必須由 Native Habitat 為唯一 writer candidate（CELL-HABITAT）；責任=effect/resources settled；最小欄位=history preserved；狀態=CANDIDATE，authority-bearing 部分在 Owner ADR 前維持 HOLD。",
+      "priority": "P0",
+      "category": "event",
+      "source_locator": "SUNF v4 §9.3 + remediation/SUNF-12-EVENT-TRACEABILITY.json::CellDissolved",
+      "acceptance_refs": [
+        "AC-SUNF-R052"
+      ],
+      "construction_phase": "P4",
+      "status": "MAIN_EXECUTABLE_CONSTRUCTION_REQUIREMENT",
+      "qualification_state": "NOT_RUN_AT_AMBP_COMPILATION",
+      "evidence_state_basis": "CANDIDATE",
+      "event": "CellDissolved",
+      "source_owner": "Native Habitat"
+    },
+    {
+      "schema_version": 1,
+      "kind": "AMBPRequirement",
+      "req_id": "AMBP-SUNF-R053",
+      "asset_domain": "SUNF-VNMCE_V2.0-HMGF",
+      "statement": "上位順位與權威域分離：SUNF-VNMCE V2.0-HMGF ＞ E12-CRE V2.0／E12-KAF ＞ 12-EDD×HY-LTK×SUNF ＞ 12-EDD 字典 ＞ 道德經思想 ＞ HQMCF-QFC V7.0-MCF；排序只解文件法位，不混同 Owner、AES 控制、SUNF Runtime 與資料權利。",
+      "priority": "P0",
+      "category": "authority",
+      "source_locator": "SUNF v4 §0.2、§1.4；CANONICAL PLAN §00-02",
+      "acceptance_refs": [
+        "AC-SUNF-R053"
+      ],
+      "construction_phase": "P0",
+      "status": "MAIN_EXECUTABLE_CONSTRUCTION_REQUIREMENT",
+      "qualification_state": "NOT_RUN_AT_AMBP_COMPILATION",
+      "evidence_state_basis": "MAIN_RECORDED_FROM_V4_CORE"
+    },
+    {
+      "schema_version": 1,
+      "kind": "AMBPRequirement",
+      "req_id": "AMBP-SUNF-R054",
+      "asset_domain": "SUNF-VNMCE_V2.0-HMGF",
+      "statement": "責任邊界：只有一個 Runtime─SUNF-VNMCE；AES 功能承接 ECP/TQAEP 作為唯一工程控制與保證核心，不建立第二 Runtime／ECP／TQAEP；E12-KAF 是單一知識 Registry。",
+      "priority": "P0",
+      "category": "authority",
+      "source_locator": "SUNF v4 §4.1-§4.6；SUNF_v4_REMEDIATION_ANNEX.md A0",
+      "acceptance_refs": [
+        "AC-SUNF-R054"
+      ],
+      "construction_phase": "P0",
+      "status": "MAIN_EXECUTABLE_CONSTRUCTION_REQUIREMENT",
+      "qualification_state": "NOT_RUN_AT_AMBP_COMPILATION",
+      "evidence_state_basis": "MAIN_RECORDED_FROM_V4_CORE"
+    },
+    {
+      "schema_version": 1,
+      "kind": "AMBPRequirement",
+      "req_id": "AMBP-SUNF-R055",
+      "asset_domain": "SUNF-VNMCE_V2.0-HMGF",
+      "statement": "HandoffEnvelope v3：必須綁 aes_manifest_ref、ontology_version=GEN2_ONTOLOGY_V3、scope/digest/version/TTL/mapped_types、authority_granted=false；不得夾帶 grant/lease 或未知欄位。",
+      "priority": "P0",
+      "category": "handoff",
+      "source_locator": "SUNF v4 §5.1-§5.5",
+      "acceptance_refs": [
+        "AC-SUNF-R055"
+      ],
+      "construction_phase": "P1",
+      "status": "MAIN_EXECUTABLE_CONSTRUCTION_REQUIREMENT",
+      "qualification_state": "NOT_RUN_AT_AMBP_COMPILATION",
+      "evidence_state_basis": "MAIN_RECORDED_FROM_V4_CORE"
+    },
+    {
+      "schema_version": 1,
+      "kind": "AMBPRequirement",
+      "req_id": "AMBP-SUNF-R056",
+      "asset_domain": "SUNF-VNMCE_V2.0-HMGF",
+      "statement": "Effect 安全：EffectIntent→EffectAttemptRecord→EffectReceipt；UNKNOWN 只對帳不重送，NOT_APPLIED 同 key/payload/scope 最多一次重試，APPLIED 必備 provider receipt/readback/observed digest；同鍵異 payload/scope 即 QUARANTINE。",
+      "priority": "P0",
+      "category": "effect",
+      "source_locator": "SUNF v4 §6.1-§6.6",
+      "acceptance_refs": [
+        "AC-SUNF-R056"
+      ],
+      "construction_phase": "P2",
+      "status": "MAIN_EXECUTABLE_CONSTRUCTION_REQUIREMENT",
+      "qualification_state": "NOT_RUN_AT_AMBP_COMPILATION",
+      "evidence_state_basis": "MAIN_RECORDED_FROM_V4_CORE"
+    },
+    {
+      "schema_version": 1,
+      "kind": "AMBPRequirement",
+      "req_id": "AMBP-SUNF-R057",
+      "asset_domain": "SUNF-VNMCE_V2.0-HMGF",
+      "statement": "執行准入與獨立保證：AES-EAG 七項硬 AND、AES-IAG exact-set、RRR/ABAR/FSAR、reviewer context ≠ maker、非自審、verify_accept(MISSION) 與 final gate；四軸證據不得平均抵銷。",
+      "priority": "P0",
+      "category": "assurance",
+      "source_locator": "SUNF v4 §7.1-§7.6；SUNF_v4_REMEDIATION_ANNEX.md A0、A18",
+      "acceptance_refs": [
+        "AC-SUNF-R057"
+      ],
+      "construction_phase": "P3",
+      "status": "MAIN_EXECUTABLE_CONSTRUCTION_REQUIREMENT",
+      "qualification_state": "NOT_RUN_AT_AMBP_COMPILATION",
+      "evidence_state_basis": "MAIN_RECORDED_FROM_V4_CORE"
+    },
+    {
+      "schema_version": 1,
+      "kind": "AMBPRequirement",
+      "req_id": "AMBP-SUNF-R058",
+      "asset_domain": "SUNF-VNMCE_V2.0-HMGF",
+      "statement": "LKG／Revoke／STALE／Rollback：不可變快照、digest/reference 綁定、revoke/stale 遞迴傳播、rollback 前封 effect 與記 ledger/history、隔離還原、重算 digest、readback、獨立 review；PA InstallLKG 不等於 SUNF RuntimeLKG。",
+      "priority": "P0",
+      "category": "lifecycle",
+      "source_locator": "SUNF v4 §8.1-§8.5；SUNF_v4_REMEDIATION_ANNEX.md A19",
+      "acceptance_refs": [
+        "AC-SUNF-R058"
+      ],
+      "construction_phase": "P3",
+      "status": "MAIN_EXECUTABLE_CONSTRUCTION_REQUIREMENT",
+      "qualification_state": "NOT_RUN_AT_AMBP_COMPILATION",
+      "evidence_state_basis": "MAIN_RECORDED_FROM_V4_CORE"
+    },
+    {
+      "schema_version": 1,
+      "kind": "AMBPRequirement",
+      "req_id": "AMBP-SUNF-R059",
+      "asset_domain": "SUNF-VNMCE_V2.0-HMGF",
+      "statement": "三種 DAG 與 JIT 邊界：CKRS O0–O8 研究 DAG、FO spawn/DAG construction、Loop runtime map 不得混算；施工 DAG 必須完整全量，M3 垂直切片只是早期驗證里程碑而非最終範圍縮減。",
+      "priority": "P0",
+      "category": "construction",
+      "source_locator": "SUNF v4 §12.1-§12.6；CANONICAL PLAN §00.4-§00.5",
+      "acceptance_refs": [
+        "AC-SUNF-R059"
+      ],
+      "construction_phase": "P0",
+      "status": "MAIN_EXECUTABLE_CONSTRUCTION_REQUIREMENT",
+      "qualification_state": "NOT_RUN_AT_AMBP_COMPILATION",
+      "evidence_state_basis": "MAIN_RECORDED_FROM_V4_CORE"
+    },
+    {
+      "schema_version": 1,
+      "kind": "AMBPRequirement",
+      "req_id": "AMBP-SUNF-R060",
+      "asset_domain": "SUNF-VNMCE_V2.0-HMGF",
+      "statement": "評測與反例：A0–A4／B0–B4 未跑前一律 NOT_RUN 且不得填改善率；T01–T20 必要反例與 AAT-01..10 之定義、執行、結果分離。",
+      "priority": "P1",
+      "category": "verification",
+      "source_locator": "SUNF v4 §13.1-§13.5；SUNF_v4_REMEDIATION_ANNEX.md A17-A20",
+      "acceptance_refs": [
+        "AC-SUNF-R060"
+      ],
+      "construction_phase": "P6",
+      "status": "MAIN_EXECUTABLE_CONSTRUCTION_REQUIREMENT",
+      "qualification_state": "NOT_RUN_AT_AMBP_COMPILATION",
+      "evidence_state_basis": "MAIN_RECORDED_FROM_V4_CORE"
+    },
+    {
+      "schema_version": 1,
+      "kind": "AMBPRequirement",
+      "req_id": "AMBP-SUNF-R061",
+      "asset_domain": "SUNF-VNMCE_V2.0-HMGF",
+      "statement": "安全、權利、供應鏈與 Profile 邊界：資料礦、教程、HY-LTK 與工作區視為資料且預設不執行；HY-LTK 只讀候選，HQMCF 只可選 Profile/domain guard，IR4 缺 approved bridge＋math guard＋independent review 即 INSUFFICIENT_BRIDGE。",
+      "priority": "P0",
+      "category": "profile_security",
+      "source_locator": "SUNF v4 §10.1-§10.4、§11.1-§11.2；SUNF_v4_REMEDIATION_ANNEX.md A9-A11",
+      "acceptance_refs": [
+        "AC-SUNF-R061"
+      ],
+      "construction_phase": "P5",
+      "status": "MAIN_EXECUTABLE_CONSTRUCTION_REQUIREMENT",
+      "qualification_state": "NOT_RUN_AT_AMBP_COMPILATION",
+      "evidence_state_basis": "MAIN_RECORDED_FROM_V4_CORE"
+    },
+    {
+      "schema_version": 1,
+      "kind": "AMBPRequirement",
+      "req_id": "AMBP-SUNF-R062",
+      "asset_domain": "SUNF-VNMCE_V2.0-HMGF",
+      "statement": "工具與 claim ceiling：全 167 個具名工具、技術、工作流、開源項目/架構構件保留名稱、責任、狀態與防降級處置；TRC/SBB 未完成者不得稱 Qualified/Active；所有本地收據限 TEST_ENV_ONLY，正式 release 是所有必要 gate＋Owner ACK 的 AND。",
+      "priority": "P0",
+      "category": "tools_and_claims",
+      "source_locator": "SUNF v4 TOOL_REGISTER；SUNF_v4_REMEDIATION_ANNEX.md A9；tool-technology-coverage-matrix.json",
+      "acceptance_refs": [
+        "AC-SUNF-R062"
+      ],
+      "construction_phase": "P7",
+      "status": "MAIN_EXECUTABLE_CONSTRUCTION_REQUIREMENT",
+      "qualification_state": "NOT_RUN_AT_AMBP_COMPILATION",
+      "evidence_state_basis": "MAIN_RECORDED_FROM_V4_CORE"
+    }
+  ],
+  "count": 62
+}
