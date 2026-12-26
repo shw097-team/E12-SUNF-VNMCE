@@ -17,6 +17,7 @@ This file applies to every automation, coding agent, and human collaborator work
   - `global-integration-audit-2026-12-25/deliverables/E12-CRE × E12-KAF_工程整合藍圖_v2_global_audit.md`（133,899 bytes；SHA-256 `2041061e…f14f7e`）
 - **Admission authority record**：`ambp-compilation-admission-2026-12-25/control/OWNER_AUTHORIZATION.json`
 - **Root main manifest**：`MANIFEST.json`
+- **Promotion/hygiene/closeout audit**：`ambp-compilation-full-2026-12-26/CLOSEOUT.md` §6–§8 與 `control/HYGIENE_LEDGER.json` 已確認 reviewed AMBPs 為 `PRIMARY_EXECUTABLE_CONSTRUCTION_AMBP`、在 root/session manifest 與 GitHub main，候選/可棄層 0 誤放，repo/session cache/temp 0 殘留。
 
 ### What current AMBP status means
 

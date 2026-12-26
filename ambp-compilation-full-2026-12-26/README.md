@@ -2,7 +2,8 @@
 
 **Session**：`ambp-compilation-full-2026-12-26`  
 **Goal / Plan**：`G-E12-SUNF-AMBP-FULL-20261226` / `P-AMBP-FULL-COMPILATION-R1`  
-**最終狀態**：`COMPLETE_FOR_AMBP_COMPILATION_AND_CONSTRUCTION_BASELINE_SCOPE`  
+**最終狀態**：`COMPLETE_FOR_AMBP_COMPILATION_AND_CONSTRUCTION_BASELINE_SCOPE`／`PROMOTION_HYGIENE_CLOSEOUT_VERIFIED`
+**升格／位置／衛生／遠端稽核**：已核對 `PRIMARY_EXECUTABLE_CONSTRUCTION_AMBP`、root/session MANIFEST、remote head、候選/可棄層 0 誤放與 cache 0 殘留（見 `CLOSEOUT.md` §6–§8、`control/HYGIENE_LEDGER.json`）  
 **AMBP 狀態**：`MAIN_EXECUTABLE_CONSTRUCTION_BASELINE`（主用 + 可執行施工）；`formal_qualification=false`、`production_release=false`、`host_authenticity_verified=false`。  
 **Toolchain**：AES 1.1.0（AMBP r18）· AES-CKRS 0.8.0 · PA-ASES Blueprint Compiler 0.6.0 · PA-ASES FDE Stack 0.5.0。  
 **Claim ceiling**：所有本地 receipts 為 `TEST_ENV_ONLY`；12 類 `OPEN_HOLD` 維持 HOLD。

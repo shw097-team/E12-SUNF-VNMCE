@@ -27,5 +27,36 @@
   ],
   "removed_files": [],
   "private_corpus_copied": false,
-  "credentials_committed": false
+  "credentials_committed": false,
+  "promotion_hygiene_audit": {
+    "at": "2026-12-26T02:23:30.704276+00:00",
+    "scope": "current session ambp-compilation-full-2026-12-26 and canonical repo",
+    "repo_worktree_clean_before_audit": true,
+    "untracked_or_ignored_in_repo": 0,
+    "session_manifest_ok": true,
+    "root_manifest_ok": true,
+    "review_subject_digest": "96ee918b7eff8d233af4b217b3331aba6b0bb65e0fdf94bf801629b57f09b1a4",
+    "review_subject_match": true,
+    "final_verify_ok": true,
+    "gate_checks": "16/16",
+    "unit_tests": "90 OK",
+    "negative_mutations": "86/86 caught",
+    "reviewed_candidate_or_discard_misplacements": [],
+    "canonical_deliverables_found": [
+      "ambp-compilation-full-2026-12-26/deliverables/SUNF-VNMCE V2.0-HMGF_AMBP_v1.0.md",
+      "ambp-compilation-full-2026-12-26/deliverables/E12-CRE × E12-KAF_AMBP_v1.0.md",
+      "ambp-compilation-full-2026-12-26/deliverables/AMBP_SELF_AUDIT.md",
+      "ambp-compilation-full-2026-12-26/deliverables/AMBP_INDEPENDENT_REVIEW.md"
+    ],
+    "cache_or_temp_artifacts_in_repo_or_session": [],
+    "secret_pattern_scan": "0 findings (pattern-based only)",
+    "preexisting_out_of_scope_workspace_tmp_preserved": [
+      "E12 & SUNF-VNMCE_Workspace/tmp/ckrs-light-dynamics-field",
+      "E12 & SUNF-VNMCE_Workspace/tmp/ckrs-light-rpdf",
+      "E12 & SUNF-VNMCE_Workspace/tmp/ckrs-light-shangde"
+    ],
+    "actions": [],
+    "no_lifecycle_deletion_required": true,
+    "note": "No reviewed artifact was stranded in tmp/candidate/discard/archive. No cache/temp file produced by this session remains. Preexisting top-level ckrs-light-* directories belong to earlier runs and were preserved untouched."
+  }
 }

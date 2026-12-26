@@ -72,3 +72,12 @@ python -B harness/secret_scan.py
 - Harness：`harness/ambp_gate.py`、`test_ambp_gate.py`、`redteam_negative_runner.py`、`ambp_verify.py`
 - Research：`research/research-report.md`、`research/jit-state.json`、`research/report-audit.json`、`research/delivery-manifest.json`
 - Publishing：`assurance/github/*`、root `MANIFEST.json`、root `README.md`、root `AGENTS.md`
+
+## 6. 最新升格／位置／遠端 readback 稽核（新 SESSION 接手前必讀）
+
+- 過審的兩份新版 AMBP 已在 canonical session、session `MANIFEST.json` 與 root `MANIFEST.json` 中標記 `PRIMARY_EXECUTABLE_CONSTRUCTION_AMBP`；不在 `tmp`／`candidate`／`discard`／`archive`。
+- root manifest 706 entries、session manifest 112 entries；`review_subject.compute(ROOT)` 仍為 `96ee918b7eff8d233af4b217b3331aba6b0bb65e0fdf94bf801629b57f09b1a4`，v2 review ACCEPT 仍綁定同一 subject。
+- 在本次查核時間點：local `HEAD` = `origin/main` = live `7fbbe6f`；AMBP content commit 為 `956f005`；root README/AGENTS 與 GitHub main 均已同步。
+- 工程衛生：repo/session 無 `__pycache__`/`.pyc`/`.pytest_cache`/`.pem`/`.key`，無未追蹤或忽略殘留；本 session 無 `tmp/`；workspace 頂層既有的 `tmp/ckrs-light-*` 屬前 RUN 保留不動。
+- 新 SESSION 第一步仍應重新執行 read-only `git status --short --branch`、`git log -5 --oneline`、`git ls-remote origin refs/heads/main`、root/session manifest hash 檢核；不要依賴本 HANDOFF 的靜態 commit 字串取代 live readback。
+- 尚未完成項目一律維持 `HOLD／NOT_RUN／FAIL-CLOSED`：12 OPEN_HOLD、Owner K0/Oracle/rights、`RUNTIME_EFFECT`、SUNF product Runtime/actual readback/RuntimeLKG、E12-KAF product Registry/store/migration、HY/HQMCF、AAT/評測/TRC、密碼學簽章、formal qualification/release。

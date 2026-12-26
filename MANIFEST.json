@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
   "kind": "E12_SUNF_VNMCE_MAIN_MANIFEST",
-  "generated_at": "2026-12-26T02:04:00.441345+00:00",
+  "generated_at": "2026-12-26T02:24:14.662645+00:00",
   "repo": "shw097-team/E12-SUNF-VNMCE",
   "branch": "main",
   "local_designated_folder": "AES_CKRS_LOOP_SUNF_HMGF_BLUEPRINT_V3_2026-12-24",
   "base_head_before_closeout_commit": "0472d37ad91c36c6457b1e387d46823745e0bc82",
-  "scope": "Current canonical repo main: full-scope SUNF-VNMCE V2.0-HMGF and E12-CRE x E12-KAF AMBPs compiled, reviewed (v2 ACCEPT 0 blocking), authorized as main executable construction baseline, with prior admitted blueprints and sessions preserved. Formal product qualification/release remain HOLD/FAIL-CLOSED.",
+  "scope": "Current canonical repo main: full-scope SUNF-VNMCE V2.0-HMGF and E12-CRE x E12-KAF AMBPs compiled, reviewed (v2 ACCEPT 0 blocking), promoted as main executable construction baseline, promotion/hygiene/closeout verified; prior admitted blueprints and sessions preserved. Formal product qualification/release remain HOLD/FAIL-CLOSED.",
   "self_exclusion_note": "Root MANIFEST.json is excluded; dynamic remote/final readback receipts are live objects excluded from static hashes.",
   "dynamic_receipts": [
     {
@@ -43,7 +43,7 @@
     }
   ],
   "file_count": 706,
-  "total_bytes": 9092481,
+  "total_bytes": 9101321,
   "lifecycle_counts": {
     "ADMITTED_FOR_AMBP_COMPILATION_BUNDLE_EVIDENCE": 6,
     "ADMITTED_FOR_AMBP_COMPILATION_CONTRACT": 1,
@@ -112,9 +112,9 @@
   },
   "promotion_summary": {
     "ref": "control/output-promotion-ledger.json",
-    "hygiene_ref": "control/hygiene-ledger.json",
-    "closeout_ref": "e12-cre-kaf-blueprint-2026-12-25/CLOSEOUT.md",
-    "handoff_ref": "e12-cre-kaf-blueprint-2026-12-25/HANDOFF.md",
+    "hygiene_ref": "ambp-compilation-full-2026-12-26/control/HYGIENE_LEDGER.json",
+    "closeout_ref": "ambp-compilation-full-2026-12-26/CLOSEOUT.md",
+    "handoff_ref": "ambp-compilation-full-2026-12-26/HANDOFF.md",
     "accepted_session_deliverables_promoted": true,
     "accepted_items_stranded_in_tmp_or_candidate_layer": false,
     "e12_session_path": "e12-cre-kaf-blueprint-2026-12-25/",
@@ -155,19 +155,25 @@
         "sha256": "5005c683216dc627e9e69ac2399995448ff1624c0571032bb7a41127bbd77452",
         "bytes": 98977,
         "requirements": 62,
-        "work_packages": 24
+        "work_packages": 24,
+        "lifecycle": "PRIMARY_EXECUTABLE_CONSTRUCTION_AMBP"
       },
       {
         "path": "ambp-compilation-full-2026-12-26/deliverables/E12-CRE × E12-KAF_AMBP_v1.0.md",
         "sha256": "25e25f05141a94b3cf618717f42245df7cfb6b5f06228340242822fc5528288e",
         "bytes": 75555,
         "requirements": 50,
-        "work_packages": 20
+        "work_packages": 20,
+        "lifecycle": "PRIMARY_EXECUTABLE_CONSTRUCTION_AMBP"
       }
     ],
     "current_ambp_review": "fresh-context independent review v2 ACCEPT, 0 blocking, subject digest 96ee918b7eff8d233af4b217b3331aba6b0bb65e0fdf94bf801629b57f09b1a4 (93 files)",
     "current_ambp_claim_ceiling": "MAIN_EXECUTABLE_CONSTRUCTION_BASELINE; formal product qualification, Owner ACK for release, J5, host attestation, RUNTIME_EFFECT and production release remain HOLD/FAIL-CLOSED; local receipts TEST_ENV_ONLY.",
-    "current_admission_status_preserved": "OWNER_AUTHORIZED_ADMISSION_FOR_AMBP_COMPILATION"
+    "current_admission_status_preserved": "OWNER_AUTHORIZED_ADMISSION_FOR_AMBP_COMPILATION",
+    "promotion_hygiene_closeout_verified": true,
+    "promotion_hygiene_closeout_verified_at": "2026-12-26T02:24:14.662645+00:00",
+    "candidate_or_discard_misplacements": 0,
+    "remote_main_head_at_audit": "7fbbe6faf4642fd58af9e18d5fe48d47fccfc4f0"
   },
   "open_items_ref": "control/handoff-state.json",
   "files": [
@@ -185,8 +191,8 @@
     },
     {
       "path": "AGENTS.md",
-      "bytes": 12404,
-      "sha256": "12b88b7891f482cfbeaf39454f221a7930d7467eac3860637d1aff8f78f0faaf",
+      "bytes": 12715,
+      "sha256": "ccf41c1859a6d498be1ead2b1b60fde2e64e8fa1364f806abec0e105bc74fc85",
       "lifecycle": "REPO_AGENT_INSTRUCTIONS_CURRENT"
     },
     {
@@ -497,8 +503,8 @@
     },
     {
       "path": "ambp-compilation-full-2026-12-26/CLOSEOUT.md",
-      "bytes": 5662,
-      "sha256": "212eceaee6c91ff784cea64e6d7d49bf653f60a4e6fbdf654b440af4c3202b5a",
+      "bytes": 8825,
+      "sha256": "9a124d7b1cdc64e871921612a9f7a6903d57a7ab79f669e46ae6e85a335e5c9b",
       "lifecycle": "AMBP_COMPILATION_SESSION_DOCUMENT"
     },
     {
@@ -509,8 +515,8 @@
     },
     {
       "path": "ambp-compilation-full-2026-12-26/control/CLOSEOUT_LEDGER.json",
-      "bytes": 1494,
-      "sha256": "fe59b617168a043a73720ae3ad2b186907288efa4b02852e28ba828e97c0b241",
+      "bytes": 2572,
+      "sha256": "e2fb39322c195175a46ba1f6bac588d71f9c52176f3822ec06ce22b102d95575",
       "lifecycle": "AMBP_COMPILATION_CONTROL_RECORD"
     },
     {
@@ -521,14 +527,14 @@
     },
     {
       "path": "ambp-compilation-full-2026-12-26/control/HANDOFF_STATE.json",
-      "bytes": 992,
-      "sha256": "4ac87b1c6ee6623a00d464d6f1e79e178ac52dc6a0cd442d27194cbd5d4f22c8",
+      "bytes": 1428,
+      "sha256": "c343edd3b830dd1467346492c33f745d5598873c87896ab943539366e7eef9b7",
       "lifecycle": "AMBP_COMPILATION_CONTROL_RECORD"
     },
     {
       "path": "ambp-compilation-full-2026-12-26/control/HYGIENE_LEDGER.json",
-      "bytes": 1191,
-      "sha256": "8260d4a15aad115f652c38ee8b39c41a9f33782d616dfd18181acff415e3f8fe",
+      "bytes": 2883,
+      "sha256": "004d1a0b2cf4055a87e62b3e4451dcf774a32e2b0b7518674403df51983d0eb2",
       "lifecycle": "AMBP_COMPILATION_CONTROL_RECORD"
     },
     {
@@ -875,8 +881,8 @@
     },
     {
       "path": "ambp-compilation-full-2026-12-26/HANDOFF.md",
-      "bytes": 5648,
-      "sha256": "c2f64ca3125b2f448fbc27988b8ea16fc5ecdd4d26ac5c2652dc3f469d64bf8e",
+      "bytes": 7098,
+      "sha256": "e98497974a599fc7a6e7a59b170689115fa8846d337523f072eec77f896f4f48",
       "lifecycle": "AMBP_COMPILATION_SESSION_DOCUMENT"
     },
     {
@@ -929,8 +935,8 @@
     },
     {
       "path": "ambp-compilation-full-2026-12-26/MANIFEST.json",
-      "bytes": 27046,
-      "sha256": "a0bc46cd9c53502f0e2f595b9873276b3856928f0d0ed053b17ffe363b04a9d1",
+      "bytes": 27132,
+      "sha256": "3b2f174ea7ec5a02ab3cd1ee9e513c9701a1943e3c0f4b3be9d81c3f5937659e",
       "lifecycle": "AMBP_COMPILATION_SESSION_MANIFEST"
     },
     {
@@ -941,8 +947,8 @@
     },
     {
       "path": "ambp-compilation-full-2026-12-26/README.md",
-      "bytes": 4111,
-      "sha256": "f20476e15412687ee28e721d23997755121ce646f0d4172643951eb4fc921a2f",
+      "bytes": 4396,
+      "sha256": "b099beec4ae2afc9cbbd357b25391baa3f234b1708362e2dc08ba0f6c360e0b7",
       "lifecycle": "AMBP_COMPILATION_SESSION_DOCUMENT"
     },
     {
@@ -4169,8 +4175,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 9567,
-      "sha256": "6975fc158f513bae75a05211300dbd8e5a03c721db88e9c3fe404d7b17dffb7d",
+      "bytes": 9906,
+      "sha256": "d6f6b09f086ae83aa5f62fb0545aa1588e2a8236c382d2165165734fc394df8e",
       "lifecycle": "REPO_INDEX_CURRENT"
     },
     {
@@ -4408,7 +4414,7 @@
       "lifecycle": "RESEARCH_SUPPORT"
     }
   ],
-  "manifest_revision": 16,
+  "manifest_revision": 17,
   "included_sessions": [
     {
       "id": "sunf-hmgf-v3",
@@ -4451,9 +4457,9 @@
     {
       "id": "ambp-compilation-full-2026-12-26",
       "path": "ambp-compilation-full-2026-12-26/",
-      "status": "MAIN_EXECUTABLE_CONSTRUCTION_AMBP_FULL_SCOPE",
+      "status": "MAIN_EXECUTABLE_CONSTRUCTION_AMBP_FULL_SCOPE__PROMOTION_HYGIENE_CLOSEOUT_VERIFIED",
       "manifest": "ambp-compilation-full-2026-12-26/MANIFEST.json",
-      "manifest_sha256": "a0bc46cd9c53502f0e2f595b9873276b3856928f0d0ed053b17ffe363b04a9d1",
+      "manifest_sha256": "3b2f174ea7ec5a02ab3cd1ee9e513c9701a1943e3c0f4b3be9d81c3f5937659e",
       "manifest_file_count": 112
     }
   ]

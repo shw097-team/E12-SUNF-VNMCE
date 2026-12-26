@@ -6,6 +6,7 @@
 **最新 session**：[`ambp-compilation-full-2026-12-26/`](ambp-compilation-full-2026-12-26/README.md)  
 **最新結案／交接**：[`CLOSEOUT.md`](ambp-compilation-full-2026-12-26/CLOSEOUT.md)｜[`HANDOFF.md`](ambp-compilation-full-2026-12-26/HANDOFF.md)  
 **Agent 規則**：[`AGENTS.md`](AGENTS.md)（任何 AI／工程接手者先讀）
+**升格／位置／衛生稽核**：已核對兩份新版 AMBP 為 `PRIMARY_EXECUTABLE_CONSTRUCTION_AMBP`、已在 root/session MANIFEST 與 GitHub `main`、未落入 `tmp`／`candidate`／`discard`／`archive`；repo/session 無快取或暫存殘留。詳見 [`CLOSEOUT.md`](ambp-compilation-full-2026-12-26/CLOSEOUT.md) §6–§8。  
 
 > 新版 AMBP 已經 fresh-context independent review v2 `ACCEPT`（0 blocking），作為主用＋可執行施工基線。這**不授予**正式產品 qualification、Owner ACK for product release、J5、host attestation、production release、`RUNTIME_EFFECT` scope、第二 Runtime／Registry／authority 或關閉 12 類 `OPEN_HOLD`。所有本地收據為 `TEST_ENV_ONLY`；正式 release 維持 `HOLD／FAIL-CLOSED`。
 
