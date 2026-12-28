@@ -1,28 +1,28 @@
 id	phase	task	owner	status	depends_on	acceptance	evidence_or_output
 T-01	P0	建立 goal/PLAN/TASKS/TASK-LIST 與工作目錄	Main	DONE	-	四件存在且內容一致	GOAL.md;PLAN.md;TASKS.tsv;TASK-LIST.md
 T-02	P0	封存研究包與 PC 原件起始快照	Main	DONE	T-01	137 檔＋PC 原件清單與 hash 落盤	evidence/SOURCE-SNAPSHOT-BEFORE.json;evidence/PC-ORIGINALS-SNAPSHOT-BEFORE.json
-T-03	P0	CKRS brief＋jit-init＋plugin identity	Main	IN_PROGRESS	T-01	OutcomeContract、DAG、plugin version 收據	ckrs/brief.json;ckrs/jit-state.json;ckrs/ckrs-version.json
-T-04	P0	AES P0 結案狀態核實與影響	Main	IN_PROGRESS	T-01	以實際檔況核實 ACTIVE／CLOSED，不引用失時摘要	07_AES_P0結案狀態核實與影響.md;evidence/AES-P0-STATUS.json
-T-05	P1	獨立複現：versions、清單、schema、P0、研究包結構	Main	PENDING	T-02,T-03	可重跑或唯讀快照逐項標級	evidence/INDEPENDENT-REPRODUCTION.json;10_獨立複現報告.md
-T-06	P1	獨立複現封存（manifest＋hash）	Main	PENDING	T-05	封存前不可拿報告結論充事實	evidence/INDEPENDENT-SEAL.json
-T-07	P2	唯讀 lane A：01–06 原始意圖與大型總規劃	Subagent	PENDING	T-05	逐檔覆蓋、定位句、待驗點	lanes/LANE-A_REPORT.md
-T-08	P2	唯讀 lane B：07–10 GENIE／MAKER／ARTIFICIAL／UIUX＋PC 原件	Subagent	PENDING	T-05	逐檔覆蓋、PC 對照、缺口	lanes/LANE-B_REPORT.md
-T-09	P2	唯讀 lane C：11–26 SPFR／PAVE／CAME／IOEL 接口與選型	Subagent	PENDING	T-05	逐檔覆蓋、選型衝突、介面不變量	lanes/LANE-C_REPORT.md
-T-10	P2	唯讀 lane D：27–38 全域整合、LAFE、試驗與反對立場	Subagent	PENDING	T-05	逐檔覆蓋、反證、supersede 鏈	lanes/LANE-D_REPORT.md
-T-11	P2	唯讀 lane E：39 收斂修訂版＋40 升級新版總規劃現行口徑	Subagent	PENDING	T-05	完整抽取現行口徑、門檻、依賴與矛盾	lanes/LANE-E_REPORT.md
-T-12	P2	唯讀 lane F：AES P0／工具鏈／可執行性與治理紅線	Subagent	PENDING	T-05	P0 現況、施工障礙、紅線、宿主層證據	lanes/LANE-F_REPORT.md
-T-13	P2	逐主張抽取與對帳帳本	Main	PENDING	T-07..T-12	每主張具來源定位、事實、狀態、反證、影響	02_逐主張對帳帳本.tsv;02_逐主張對帳說明.md
-T-14	P2	O4 缺口動態補核與反證挑戰	Main	PENDING	T-13	缺維度全補；反證具名且可定位	03_反證與推翻清單.md;ckrs/jit-state.json
-T-15	P3	外部 2026-11-01 後查證（GitHub/arXiv/官方/社群）	Subagent+Main	PENDING	T-05	每來源含日期、HTTP/抓取等級、引文、用途	08_外部2026-11後查證.md;evidence/WEB-LEDGER.json
-T-16	P3	核實 39/40 外部引用真偽與過度解讀	Main	PENDING	T-15	列出真／疑／不可驗證；不採納清單	08_外部2026-11後查證.md
-T-17	P4	門檻總表（可證偽四欄＋樣本＋故障動作）	Main	PENDING	T-13,T-14	每門檻有分子/分母/判定者/樣本下限/現況	04_門檻總表.tsv;04_門檻總表說明.md
-T-18	P4	雙判定（研究採信＋施工准入）	Main	PENDING	T-13..T-17	兩判定分開、可反駁、條件明列	01_最終研究主報告.md;03_雙判定與推翻清單.md
-T-19	P4	第 0 代施工工單包（P0 結案/E0/紙面）	Main	PENDING	T-17,T-18	研究 only、依賴、驗收、停點、零裁決預設、證據	workorders/GEN0_施工工單包.md
-T-20	P4	第 1 代施工工單包（MAKER＋首版四件/E12 shadow）	Main	PENDING	T-17,T-18	前置門、禁止事項、退出條件、量測與退場	workorders/GEN1_施工工單包.md
-T-21	P5	全量覆蓋審計與 CKRS report-audit	Main	PENDING	T-14,T-16	01–40 全目錄覆蓋；缺項清單	evidence/COVERAGE-AUDIT.json;ckrs/report-audit.json
-T-22	P5	ledger-summary／manifest-build／manifest-verify	Main	PENDING	T-21	digest 一致、無絕對路徑、無遺漏	ckrs/query-summary.json;delivery-manifest.json
-T-23	P5	更新 00_索引.md 追加 28 號（只追加）	Main	PENDING	T-22	索引可讀、指向主報告與交付物	00_索引.md
-T-24	P5	GitHub 推送與遠端讀回（憑證不落盤）	Main	PENDING	T-22,T-23	commit/push/readback 一致、secret scan 0	evidence/GITHUB-READBACK.json
-T-25	P5	最終原件不變驗證與白話回報	Main	PENDING	T-24	01–40/PC 原件 hash 不變（00 索引除外）	evidence/ORIGINAL-IMMUTABILITY-AFTER.json;00_README_交付索引.md
-T-26	P5	研究者自檢、停止與待授權	Main	PENDING	T-25	不越權施工，列下一授權建議	11_交接與下一授權建議.md
+T-03	P0	CKRS brief＋jit-init＋plugin identity	Main	DONE	T-01	OutcomeContract、DAG、plugin version 收據	ckrs/brief.json;ckrs/jit-state.json;ckrs/ckrs-version.json
+T-04	P0	AES P0 結案狀態核實與影響	Main	DONE	T-01	以實際檔況核實 ACTIVE／CLOSED，不引用失時摘要	07_AES_P0結案狀態核實與影響.md;evidence/AES-P0-STATUS.json
+T-05	P1	獨立複現：versions、清單、schema、P0、研究包結構	Main	DONE	T-02,T-03	可重跑或唯讀快照逐項標級	evidence/INDEPENDENT-REPRODUCTION.json;10_獨立複現報告.md
+T-06	P1	獨立複現封存（manifest＋hash）	Main	DONE	T-05	封存前不可拿報告結論充事實	evidence/INDEPENDENT-SEAL.json
+T-07	P2	唯讀 lane A：01–06 原始意圖與大型總規劃	Subagent	DONE	T-05	逐檔覆蓋、定位句、待驗點	lanes/LANE-A_REPORT.md
+T-08	P2	唯讀 lane B：07–10 GENIE／MAKER／ARTIFICIAL／UIUX＋PC 原件	Subagent	DONE	T-05	逐檔覆蓋、PC 對照、缺口	lanes/LANE-B_REPORT.md
+T-09	P2	唯讀 lane C：11–26 SPFR／PAVE／CAME／IOEL 接口與選型	Subagent	DONE	T-05	逐檔覆蓋、選型衝突、介面不變量	lanes/LANE-C_REPORT.md
+T-10	P2	唯讀 lane D：27–38 全域整合、LAFE、試驗與反對立場	Subagent	DONE	T-05	逐檔覆蓋、反證、supersede 鏈	lanes/LANE-D_REPORT.md
+T-11	P2	唯讀 lane E：39 收斂修訂版＋40 升級新版總規劃現行口徑	Subagent	DONE	T-05	完整抽取現行口徑、門檻、依賴與矛盾	lanes/LANE-E_REPORT.md
+T-12	P2	唯讀 lane F：AES P0／工具鏈／可執行性與治理紅線	Subagent	DONE	T-05	P0 現況、施工障礙、紅線、宿主層證據	lanes/LANE-F_REPORT.md
+T-13	P2	逐主張抽取與對帳帳本	Main	DONE	T-07..T-12	每主張具來源定位、事實、狀態、反證、影響	02_逐主張對帳帳本.tsv;02_逐主張對帳說明.md
+T-14	P2	O4 缺口動態補核與反證挑戰	Main	DONE	T-13	缺維度全補；反證具名且可定位	03_反證與推翻清單.md;ckrs/jit-state.json
+T-15	P3	外部 2026-11-01 後查證（GitHub/arXiv/官方/社群）	Subagent+Main	DONE	T-05	每來源含日期、HTTP/抓取等級、引文、用途	08_外部2026-11後查證.md;evidence/WEB-LEDGER.json
+T-16	P3	核實 39/40 外部引用真偽與過度解讀	Main	DONE	T-15	列出真／疑／不可驗證；不採納清單	08_外部2026-11後查證.md
+T-17	P4	門檻總表（可證偽四欄＋樣本＋故障動作）	Main	DONE	T-13,T-14	每門檻有分子/分母/判定者/樣本下限/現況	04_門檻總表.tsv;04_門檻總表說明.md
+T-18	P4	雙判定（研究採信＋施工准入）	Main	DONE	T-13..T-17	兩判定分開、可反駁、條件明列	01_最終研究主報告.md;03_雙判定與推翻清單.md
+T-19	P4	第 0 代施工工單包（P0 結案/E0/紙面）	Main	DONE	T-17,T-18	研究 only、依賴、驗收、停點、零裁決預設、證據	workorders/GEN0_施工工單包.md
+T-20	P4	第 1 代施工工單包（MAKER＋首版四件/E12 shadow）	Main	DONE	T-17,T-18	前置門、禁止事項、退出條件、量測與退場	workorders/GEN1_施工工單包.md
+T-21	P5	全量覆蓋審計與 CKRS report-audit	Main	DONE	T-14,T-16	01–40 全目錄覆蓋；缺項清單	evidence/COVERAGE-AUDIT.json;ckrs/report-audit.json
+T-22	P5	ledger-summary／manifest-build／manifest-verify	Main	DONE	T-21	digest 一致、無絕對路徑、無遺漏	ckrs/query-summary.json;delivery-manifest.json
+T-23	P5	更新 00_索引.md 追加 28 號（只追加）	Main	DONE	T-22	索引可讀、指向主報告與交付物	00_索引.md
+T-24	P5	GitHub 推送與遠端讀回（憑證不落盤）	Main	DONE	T-22,T-23	commit/push/readback 一致、secret scan 0	evidence/GITHUB-READBACK.json
+T-25	P5	最終原件不變驗證與白話回報	Main	DONE	T-24	01–40/PC 原件 hash 不變（00 索引除外）	evidence/ORIGINAL-IMMUTABILITY-AFTER.json;00_README_交付索引.md
+T-26	P5	研究者自檢、停止與待授權	Main	DONE	T-25	不越權施工，列下一授權建議	11_交接與下一授權建議.md
 T-27	P2/Owner-supplement	對帳 Owner 更新版 40「全自動化 4+1 疊合 GATE」（四重＋A實驗/獨立驗收；自動化分級/事前登記/校準/保留集/成本漏斗）	Main	DONE	T-13	以 updated 57,812B 40 為準；框架有入冊、營運欄位缺口入雙判定與 Gen0/Gen1 工單	evidence/OWNER-SUPPLEMENT-FOUR-GATE-COUNTS.json;02_逐主張對帳帳本.tsv(CL-51);04_門檻總表.tsv(M36);workorders/GEN0_施工工單包.md;workorders/GEN1_施工工單包.md

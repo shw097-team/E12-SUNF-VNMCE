@@ -75,6 +75,8 @@
 - `evidence/SOURCE-UPDATE-40-4PLUS1.json`、`evidence/AES-P0-STATUS.json`、`evidence/TOOLCHAIN-VERSIONS.json`
 - `evidence/GAP-CLOSURE.json`、`evidence/EVIDENCE-AXES.json`
 - `DELIVERY-MANIFEST-28.json`＋`DELIVERY-MANIFEST-28-VERIFY.json`（本包全檔案雜湊）
+- `evidence/GITHUB-READBACK.json`／`evidence/GITHUB-READBACK-FINAL.json`（遠端 commit／關鍵檔 SHA-256 讀回）
+- `evidence/ORIGINAL-IMMUTABILITY-AFTER.json`（原始 01–40 僅 00/40 依授權變更；PC 原件 hash 0 變動）
 - `ckrs/`：brief、jit-state（O0–O8，含 O1b/O3b gap-closure）、searches q1–q8、query-summary、report-audit、delivery-manifest/manifest-verify、scope、version
 - `web/`：citations-probe、search-round1/2 ledger、WEB-LEDGER、raw pages
 
