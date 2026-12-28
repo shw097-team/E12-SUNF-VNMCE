@@ -1,0 +1,1224 @@
+{
+  "schema": "aes.gen0.e0.companion-roots.v1",
+  "version": "1.0.0",
+  "created_at": "2026-12-28T17:21:15+08:00",
+  "stage": "G0-D / E0 (L0 inventory + L1 scope proposal)",
+  "counted_in_l0_denominator": false,
+  "note": "Companion roots are inventoried separately and are not included in the 7,190 DB L0 denominator. Read-only metadata + raw-byte SHA-256 only.",
+  "enumeration_method": {
+    "api": "os.scandir",
+    "long_path_prefix": "\\\\?\\",
+    "follow_symlinks": false,
+    "hash_algorithm": "SHA-256",
+    "hash_input": "raw file bytes only; no parsing/decoding/semantic inspection"
+  },
+  "path_resolution": {
+    "workspace_root": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace",
+    "literal_E12_directory_exists": false,
+    "requested_aliases": [
+      "E12\\source",
+      "E12\\SWNF_Workspace\\GENIE MAKER_Workspace"
+    ],
+    "resolved_roots": [
+      "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\source",
+      "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\GENIE MAKER_Workspace"
+    ],
+    "note": "The workspace root directory is itself 'E12 & SUNF-VNMCE_Workspace'; there is no literal 'E12' child directory. Per workorder line 27, GENIE MAKER_Workspace is under the workspace's SWNF_Workspace; source is a direct child of the workspace root."
+  },
+  "summary": {
+    "root_count": 2,
+    "items_descendants": 110,
+    "files": 94,
+    "dirs": 16,
+    "bytes": 45731805,
+    "error_count": 0,
+    "errors": 0,
+    "expectations_matched": true,
+    "expected_files_total": 94,
+    "delta_files_total": 0,
+    "roots": [
+      {
+        "id": "source",
+        "files": 66,
+        "dirs": 11,
+        "bytes": 43448566,
+        "delta_files": 0
+      },
+      {
+        "id": "GENIE_MAKER_Workspace",
+        "files": 28,
+        "dirs": 5,
+        "bytes": 2283239,
+        "delta_files": 0
+      }
+    ]
+  },
+  "roots": [
+    {
+      "id": "companion.source",
+      "label": "source",
+      "requested_path_alias": "E12\\source",
+      "root_path": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\source",
+      "root_path_extended": "\\\\?\\C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\source",
+      "root_exists": true,
+      "root_mtime_ns": 1798038604400882000,
+      "root_counted_as_item": false,
+      "items_including_root": 78,
+      "counts": {
+        "items_descendants": 77,
+        "files": 66,
+        "dirs": 11,
+        "bytes": 43448566
+      },
+      "expectation": {
+        "expected_files": 66,
+        "observed_files": 66,
+        "delta_files": 0,
+        "matches": true
+      },
+      "status_counts": {
+        "OK": 77,
+        "ERROR": 0
+      },
+      "error_count": 0,
+      "errors": [],
+      "fileset_digest_sha256": "82c45946cc0d6b915ecc78f488825c3f5af7b46f68c12ad4c14ded4b22151ff2",
+      "fileset_digest_recipe": "SHA-256 over UTF-8 lines '<file_sha256>  <tsv_escaped_relative_posix_path>\\n' in ascending raw path order; files only",
+      "items": [
+        {
+          "path": "12-EDD × HY-LTK × SUNF-VNMCE",
+          "kind": "dir",
+          "bytes": null,
+          "mtime_ns": 1798088700711104300,
+          "sha256": null,
+          "extension": "",
+          "status": "OK",
+          "error_code": ""
+        },
+        {
+          "path": "12-EDD × HY-LTK × SUNF-VNMCE/12-EDD × HY-LTK × SUNF-VNMCE_全域工程整合藍圖.md",
+          "kind": "file",
+          "bytes": 1413974,
+          "mtime_ns": 1797872525870067400,
+          "sha256": "3a6beee1fe3c5d0f3ee166a0761265355aae6497a4eb7ff2688a6f2fddc92b25",
+          "extension": ".md",
+          "status": "OK",
+          "error_code": ""
+        },
+        {
+          "path": "12-EDD × HY-LTK × SUNF-VNMCE/E10-SUNF-VNMCE",
+          "kind": "dir",
+          "bytes": null,
+          "mtime_ns": 1798088713790173700,
+          "sha256": null,
+          "extension": "",
+          "status": "OK",
+          "error_code": ""
+        },
+        {
+          "path": "12-EDD × HY-LTK × SUNF-VNMCE/E10-SUNF-VNMCE/E10-EDD_十經統一工程解碼字典_藍圖.md",
+          "kind": "file",
+          "bytes": 625482,
+          "mtime_ns": 1797432486007499300,
+          "sha256": "6724a64104e85fbc43d15a81a13dd5918d1f386362c7872191c2edff0ded8a2e",
+          "extension": ".md",
+          "status": "OK",
+          "error_code": ""
+        },
+        {
+          "path": "12-EDD × HY-LTK × SUNF-VNMCE/E10-SUNF-VNMCE/E10-SUNF-VNMCE V1.3-rc.1 工程整合藍圖.md",
+          "kind": "file",
+          "bytes": 391335,
+          "mtime_ns": 1797429894138015500,
+          "sha256": "5e5b03e28a72222c7d23f831bb01e63ce4bb54b0ac82d624581bc18133f1519d",
+          "extension": ".md",
+          "status": "OK",
+          "error_code": ""
+        },
+        {
+          "path": "12-EDD × HY-LTK × SUNF-VNMCE/E10-SUNF-VNMCE/原意&討論",
+          "kind": "dir",
+          "bytes": null,
+          "mtime_ns": 1798088713790173700,
+          "sha256": null,
+          "extension": "",
+          "status": "OK",
+          "error_code": ""
+        },
+        {
+          "path": "12-EDD × HY-LTK × SUNF-VNMCE/E10-SUNF-VNMCE/原意&討論/Autonomous Intelligence Fabric（AIF）_討論.md",
+          "kind": "file",
+          "bytes": 303889,
+          "mtime_ns": 1797386765498217900,
+          "sha256": "4273d2bfb23517ec76b6ae2c35a99495843ab7ccfbe59b59154597154f7ab827",
+          "extension": ".md",
+          "status": "OK",
+          "error_code": ""
+        },
+        {
+          "path": "12-EDD × HY-LTK × SUNF-VNMCE/E10-SUNF-VNMCE/原意&討論/E10-SUNF-VNMCE_討論.md",
+          "kind": "file",
+          "bytes": 484449,
+          "mtime_ns": 1797429514280264900,
+          "sha256": "d731c8c2230c8289cd5004d5b2e9c7a6aac4ea85281c643e9dcd959612ff46a3",
+          "extension": ".md",
+          "status": "OK",
+          "error_code": ""
+        },
+        {
+          "path": "12-EDD × HY-LTK × SUNF-VNMCE/E10-SUNF-VNMCE/原意&討論/HQCD(Holographic Quantum Causal Dynamics)_GOOGLE討論.md",
+          "kind": "file",
+          "bytes": 61427,
+          "mtime_ns": 1797302261934713900,
+          "sha256": "3ccdc3c1f90618bda0c328dd6e3d18e67ad24ade50e11e47d5ec3c7c0e29cdbe",
+          "extension": ".md",
+          "status": "OK",
+          "error_code": ""
+        },
+        {
+          "path": "12-EDD × HY-LTK × SUNF-VNMCE/E10-SUNF-VNMCE/原意&討論/Lattice Syntergic Field_GOOGLE討論.md",
+          "kind": "file",
+          "bytes": 110015,
+          "mtime_ns": 1797306590829818800,
+          "sha256": "35f498fd05805890f99475ed2fe8372c0a3318240bc112a23ec8ce188b72bbd9",
+          "extension": ".md",
+          "status": "OK",
+          "error_code": ""
+        },
+        {
+          "path": "12-EDD × HY-LTK × SUNF-VNMCE/E10-SUNF-VNMCE/原意&討論/VNMCE V5.6-RPDF × RPEP_討論.md",
+          "kind": "file",
+          "bytes": 151427,
+          "mtime_ns": 1797387388668165700,
+          "sha256": "2ced910efaae5fb1fd5feba7e1fa6da713e3b0fad72c9e6ad05ae98f5b784aab",
+          "extension": ".md",
+          "status": "OK",
+          "error_code": ""
+        },
+        {
+          "path": "12-EDD × HY-LTK × SUNF-VNMCE/E10-SUNF-VNMCE/原意&討論/三易逆向重構_討論.md",
+          "kind": "file",
+          "bytes": 122590,
+          "mtime_ns": 1797387037328218600,
+          "sha256": "7c6b700e087f5c6ba5f2b8cc6d6cfc10f009e9543206ab27d7bb75a3b10abc55",
+          "extension": ".md",
+          "status": "OK",
+          "error_code": ""
+        },
+        {
+          "path": "12-EDD × HY-LTK × SUNF-VNMCE/E10-SUNF-VNMCE/原意&討論/勢-流體力學_GOOGLE討論.md",
+          "kind": "file",
+          "bytes": 27271,
+          "mtime_ns": 1797382765657161400,
+          "sha256": "476b1aed9d6a226dcce0b40cbf15cda02c29471134e516d2c3405c42bcb4f4bc",
+          "extension": ".md",
+          "status": "OK",
+          "error_code": ""
+        },
+        {
+          "path": "12-EDD × HY-LTK × SUNF-VNMCE/E10-SUNF-VNMCE/原意&討論/古代典籍AI架構轉譯_GOOGLE討論.md",
+          "kind": "file",
+          "bytes": 73026,
+          "mtime_ns": 1797393767237525600,
+          "sha256": "2d739e4cef2d0310c1870af59baff3c76c2b02099a28192df4434bcae7e8c28d",
+          "extension": ".md",
+          "status": "OK",
+          "error_code": ""
+        },
+        {
+          "path": "12-EDD × HY-LTK × SUNF-VNMCE/E12-EDD × HY-LTK × SUNF-VNMCE_討論.md",
+          "kind": "file",
+          "bytes": 123110,
+          "mtime_ns": 1797871090032855700,
+          "sha256": "093d9ab25ffdc23fbc322eab02accb1f309fb7b03f9cb6bcb18ef289fa2a241c",
+          "extension": ".md",
+          "status": "OK",
+          "error_code": ""
+        },
+        {
+          "path": "12-EDD × HY-LTK × SUNF-VNMCE/E12_SWOF升級／算法函數代碼_蒸餾_討論.md",
+          "kind": "file",
+          "bytes": 355646,
+          "mtime_ns": 1797863129873544600,
+          "sha256": "8ea34129ef271633723291e011e5cdfd3bcec828a29b87b18455e0f4f5f57f77",
+          "extension": ".md",
+          "status": "OK",
+          "error_code": ""
+        },
+        {
+          "path": "12-EDD × HY-LTK × SUNF-VNMCE/道德經_工程解碼字典",
+          "kind": "dir",
+          "bytes": null,
+          "mtime_ns": 1797430305379782800,
+          "sha256": null,
+          "extension": "",
+          "status": "OK",
+          "error_code": ""
+        },
+        {
+          "path": "12-EDD × HY-LTK × SUNF-VNMCE/道德經_工程解碼字典/道德經&VNMCE_道德經解碼字典V5.5_藍圖.md",
+          "kind": "file",
+          "bytes": 2469144,
+          "mtime_ns": 1797383511193293200,
+          "sha256": "e272d35c9b75be4393a51c12e9785552d42a5d46eafc5ad493270657f9820ef4",
+          "extension": ".md",
+          "status": "OK",
+          "error_code": ""
+        },
+        {
+          "path": "12-EDD × HY-LTK × SUNF-VNMCE/道德經_工程解碼字典/道德經&VNMCE_道德經解碼字典V5.5_討論.md",
+          "kind": "file",
+          "bytes": 1462329,
+          "mtime_ns": 1797381464127268400,
+          "sha256": "bb580b87bed0ccbfc61cea966dabb6c14e7bd47951f4011eccd1889a3754d67f",
+          "extension": ".md",
+          "status": "OK",
+          "error_code": ""
+        },
+        {
+          "path": "12-EDD × HY-LTK × SUNF-VNMCE/道德經_工程解碼字典/道德經_工程解碼字典V4.0_藍圖.md",
+          "kind": "file",
+          "bytes": 385287,
+          "mtime_ns": 1797306120649669900,
+          "sha256": "403cb704eb8ead25259596ff18c89141dfbca38d32459b8d27f121288815cec7",
+          "extension": ".md",
+          "status": "OK",
+          "error_code": ""
+        },
+        {
+          "path": "12-EDD × HY-LTK × SUNF-VNMCE_全域工程整合藍圖.md",
+          "kind": "file",
+          "bytes": 1413974,
+          "mtime_ns": 1797872525870067400,
+          "sha256": "3a6beee1fe3c5d0f3ee166a0761265355aae6497a4eb7ff2688a6f2fddc92b25",
+          "extension": ".md",
+          "status": "OK",
+          "error_code": ""
+        },
+        {
+          "path": "12-EDD_12經統一工程解碼字典_藍圖.md",
+          "kind": "file",
+          "bytes": 894827,
+          "mtime_ns": 1797873775868594000,
+          "sha256": "dad9b72b5b7826f743a1b42161abe4bf70cc708cc3c0f61d36564c5917b0f479",
+          "extension": ".md",
+          "status": "OK",
+          "error_code": ""
+        },
+        {
+          "path": "AI教程_1208",
+          "kind": "dir",
+          "bytes": null,
+          "mtime_ns": 1798038604423710600,
+          "sha256": null,
+          "extension": "",
+          "status": "OK",
+          "error_code": ""
+        },
+        {
+          "path": "AI教程_1208/AI教程_1208_vol-01.md",
+          "kind": "file",
+          "bytes": 459098,
+          "mtime_ns": 1796700474330734100,
+          "sha256": "4ab954d3759ce01d98891ba49e1686cc87f12f6529d91a7488cee7d450695c73",
+          "extension": ".md",
+          "status": "OK",
+          "error_code": ""
+        },
+        {
+          "path": "AI教程_1208/AI教程_1208_vol-02.md",
+          "kind": "file",
+          "bytes": 451211,
+          "mtime_ns": 1796700474350764000,
+          "sha256": "c2dfc80c50d11b247fd4037b5aae3216d169f51c42d66d6f85fdc023c16f1869",
+          "extension": ".md",
+          "status": "OK",
+          "error_code": ""
+        },
+        {
+          "path": "AI教程_1208/AI教程_1208_vol-03.md",
+          "kind": "file",
+          "bytes": 473710,
+          "mtime_ns": 1796700474367344600,
+          "sha256": "465f8ccb1e8fac9b8c87c66e7c43cb05510dddd5e3b81d988424e53bd02b26d6",
+          "extension": ".md",
+          "status": "OK",
+          "error_code": ""
+        },
+        {
+          "path": "AI教程_1208/AI教程_1208_vol-04.md",
+          "kind": "file",
+          "bytes": 460232,
+          "mtime_ns": 1796700474384876400,
+          "sha256": "b5c07cf9a56ecbf12a071465a58c6cf41fac5da953189bdd6e609dd7b25eac80",
+          "extension": ".md",
+          "status": "OK",
+          "error_code": ""
+        },
+        {
+          "path": "AI教程_1208/AI教程_1208_vol-05.md",
+          "kind": "file",
+          "bytes": 464392,
+          "mtime_ns": 1796700474401923300,
+          "sha256": "87e805cd53c1d5d6092386eec72816855d07d9f1e0e8cb7ebc82ce0fa360595c",
+          "extension": ".md",
+          "status": "OK",
+          "error_code": ""
+        },
+        {
+          "path": "AI教程_1208/AI教程_1208_vol-06.md",
+          "kind": "file",
+          "bytes": 475379,
+          "mtime_ns": 1796700474419457300,
+          "sha256": "5d477ddd31bd3683a9433765e123977704da71b79ab00729fc9353673164f363",
+          "extension": ".md",
+          "status": "OK",
+          "error_code": ""
+        },
+        {
+          "path": "AI教程_1208/AI教程_1208_vol-07.md",
+          "kind": "file",
+          "bytes": 466279,
+          "mtime_ns": 1796700474435978700,
+          "sha256": "6b225a07a329212c2e8e52507082e278328800c0b30174e4f2a68fd3209040f7",
+          "extension": ".md",
+          "status": "OK",
+          "error_code": ""
+        },
+        {
+          "path": "AI教程_1208/AI教程_1208_vol-08.md",
+          "kind": "file",
+          "bytes": 476161,
+          "mtime_ns": 1796700474452000400,
+          "sha256": "71349d39436bad80f40855ca74c80d2641de05142ca1a93f21e7c44582f0c692",
+          "extension": ".md",
+          "status": "OK",
+          "error_code": ""
+        },
+        {
+          "path": "AI教程_1208/AI教程_1208_vol-09.md",
+          "kind": "file",
+          "bytes": 470869,
+          "mtime_ns": 1796700474468522600,
+          "sha256": "d91963c67b471ac45ef8ccaaa859ffe68016046bf49fd3f3f5d753c353865401",
+          "extension": ".md",
+          "status": "OK",
+          "error_code": ""
+        },
+        {
+          "path": "AI教程_1208/AI教程_1208_vol-10.md",
+          "kind": "file",
+          "bytes": 486508,
+          "mtime_ns": 1796700474486555900,
+          "sha256": "2dfd1e2894b538e31fa7a5b71333a47ef98d0f84fdce905877f9c6ce943e3906",
+          "extension": ".md",
+          "status": "OK",
+          "error_code": ""
+        },
+        {
+          "path": "E12-CRE V2.0 x E12-KAF_討論.md",
+          "kind": "file",
+          "bytes": 176826,
+          "mtime_ns": 1798037048755419300,
+          "sha256": "662811742d284df722da18aa919f01e50f48cc410b18467031a6891ba4c60f42",
+          "extension": ".md",
+          "status": "OK",
+          "error_code": ""
+        },
+        {
+          "path": "HQMCF",
+          "kind": "dir",
+          "bytes": null,
+          "mtime_ns": 1798430399242691000,
+          "sha256": null,
+          "extension": "",
+          "status": "OK",
+          "error_code": ""
+        },
+        {
+          "path": "HQMCF-QFC V7.0-MCF_藍圖.md",
+          "kind": "file",
+          "bytes": 6905746,
+          "mtime_ns": 1796926468252795600,
+          "sha256": "533c3e625352899f31a903afc286d190e933cd63c5ff3d441f6fc84e5ead967e",
+          "extension": ".md",
+          "status": "OK",
+          "error_code": ""
+        },
+        {
+          "path": "HQMCF/HQMCF-QFC V7.0-MCF_藍圖.md",
+          "kind": "file",
+          "bytes": 6905746,
+          "mtime_ns": 1796926468252795600,
+          "sha256": "533c3e625352899f31a903afc286d190e933cd63c5ff3d441f6fc84e5ead967e",
+          "extension": ".md",
+          "status": "OK",
+          "error_code": ""
+        },
+        {
+          "path": "HQMCF/報告_CLOESOUT_HANDOFF",
+          "kind": "dir",
+          "bytes": null,
+          "mtime_ns": 1797251193575073800,
+          "sha256": null,
+          "extension": "",
+          "status": "OK",
+          "error_code": ""
+        },
+        {
+          "path": "HQMCF/報告_CLOESOUT_HANDOFF/HY-LTK_CLOSEOUT_2026-12-14.md",
+          "kind": "file",
+          "bytes": 6464,
+          "mtime_ns": 1797242752117429100,
+          "sha256": "e7e688f9202ced664e54bc9d27b35d3dd62e725fa65f28be1815cb4f240871fc",
+          "extension": ".md",
+          "status": "OK",
+          "error_code": ""
+        },
+        {
+          "path": "HQMCF/報告_CLOESOUT_HANDOFF/HY-LTK_FINAL_CLOSEOUT_2026-12-14_v1.1.1.md",
+          "kind": "file",
+          "bytes": 1905,
+          "mtime_ns": 1797251178276915100,
+          "sha256": "a1201f59157a51e1c8b284f843648a51c6fbdf563b6b732a1ab3997c9d9914f7",
+          "extension": ".md",
+          "status": "OK",
+          "error_code": ""
+        },
+        {
+          "path": "HQMCF/報告_CLOESOUT_HANDOFF/HY-LTK_FINAL_HANDOFF_2026-12-14_v1.1.1.md",
+          "kind": "file",
+          "bytes": 2388,
+          "mtime_ns": 1797251178276915100,
+          "sha256": "42e00c00fb33ba482b3829f3ccd546eb078aea9fa603015ff937d3703dca3035",
+          "extension": ".md",
+          "status": "OK",
+          "error_code": ""
+        },
+        {
+          "path": "HQMCF/報告_CLOESOUT_HANDOFF/HY-LTK_FINAL_REPORT_2026-12-14_v1.1.1.md",
+          "kind": "file",
+          "bytes": 4456,
+          "mtime_ns": 1797251178276915100,
+          "sha256": "dcf69882dca995c212206e9de8b05d8319806d63054c18f43c89bfe3e3af1b9e",
+          "extension": ".md",
+          "status": "OK",
+          "error_code": ""
+        },
+        {
+          "path": "HQMCF/報告_CLOESOUT_HANDOFF/HY-LTK_HANDOFF_2026-12-14.md",
+          "kind": "file",
+          "bytes": 7845,
+          "mtime_ns": 1797242758400428600,
+          "sha256": "b6ba76f07908ed0d6684774525e2f6a2d9ca651a33d4a25273b958c1979ef932",
+          "extension": ".md",
+          "status": "OK",
+          "error_code": ""
+        },
+        {
+          "path": "HQMCF/報告_CLOESOUT_HANDOFF/HY-LTK_SESSION_REPORT_2026-12-14.md",
+          "kind": "file",
+          "bytes": 9327,
+          "mtime_ns": 1797242746289429900,
+          "sha256": "f2a913c69eef71861930db55c89d794035c804533b8680fa7a7601b90664fb11",
+          "extension": ".md",
+          "status": "OK",
+          "error_code": ""
+        },
+        {
+          "path": "HQMCF/報告_CLOESOUT_HANDOFF/INPUTS_MANIFEST_v1.1.1.json",
+          "kind": "file",
+          "bytes": 50258,
+          "mtime_ns": 1797251267218688800,
+          "sha256": "89daa75ddbe4a4307c86c047b6f0d94e93d84700d79496a2147fd4621f79567d",
+          "extension": ".json",
+          "status": "OK",
+          "error_code": ""
+        },
+        {
+          "path": "HQMCF/報告_CLOESOUT_HANDOFF/PROMOTION_AUDIT_v1.1.1.md",
+          "kind": "file",
+          "bytes": 1461,
+          "mtime_ns": 1797251177924478800,
+          "sha256": "787dda2aca6dc2e596a75e4fbd5cee08e8f899d55c54cfe9f9177757ebc3ce4b",
+          "extension": ".md",
+          "status": "OK",
+          "error_code": ""
+        },
+        {
+          "path": "HQMCF/報告_CLOESOUT_HANDOFF/README.md",
+          "kind": "file",
+          "bytes": 642,
+          "mtime_ns": 1797242775238429000,
+          "sha256": "d416a99ac7bc079a7818558ede82ff25c41da5ae67d2874b272a92b3a4a52fcc",
+          "extension": ".md",
+          "status": "OK",
+          "error_code": ""
+        },
+        {
+          "path": "HQMCF/報告_CLOESOUT_HANDOFF/README_FINAL_v1.1.1.md",
+          "kind": "file",
+          "bytes": 623,
+          "mtime_ns": 1797251178292931800,
+          "sha256": "b391ae1a77b929f9fb829cf4e95c50ee1e99bf6846453da990c5c8e56d352ba1",
+          "extension": ".md",
+          "status": "OK",
+          "error_code": ""
+        },
+        {
+          "path": "HQMCF/報告_CLOESOUT_HANDOFF/SHA256SUMS.txt",
+          "kind": "file",
+          "bytes": 373,
+          "mtime_ns": 1797242775244429100,
+          "sha256": "52eb36edf76e04ef2ef23305d3ff054daa46d95a846ebd824cbe03166cddea8f",
+          "extension": ".txt",
+          "status": "OK",
+          "error_code": ""
+        },
+        {
+          "path": "HQMCF/報告_CLOESOUT_HANDOFF/SHA256SUMS_FINAL_v1.1.1.txt",
+          "kind": "file",
+          "bytes": 417,
+          "mtime_ns": 1797251178298436800,
+          "sha256": "e158bfcf97d7e42a57f29d437c9adbddc132c9070c409282a4ff6b05e5ddc32c",
+          "extension": ".txt",
+          "status": "OK",
+          "error_code": ""
+        },
+        {
+          "path": "HQMCF/報告_CLOESOUT_HANDOFF/TASK_GRAPH_v1.1.1.json",
+          "kind": "file",
+          "bytes": 1643,
+          "mtime_ns": 1797251267219689400,
+          "sha256": "fe5d9662ff3b5f58957efff6f060f977a2451e72529d2df3cac9d8b31df8209b",
+          "extension": ".json",
+          "status": "OK",
+          "error_code": ""
+        },
+        {
+          "path": "HQMCF/報告_CLOESOUT_HANDOFF/current_handoff_v1.1.1.json",
+          "kind": "file",
+          "bytes": 1657,
+          "mtime_ns": 1797251267219689400,
+          "sha256": "ca5498e015e1909962e6187e38d3ba78a5620327dff905541bda06c830911c9e",
+          "extension": ".json",
+          "status": "OK",
+          "error_code": ""
+        },
+        {
+          "path": "HQMCF/報告_CLOESOUT_HANDOFF/hygiene_report_v1.1.1.json",
+          "kind": "file",
+          "bytes": 2612,
+          "mtime_ns": 1797251107509607100,
+          "sha256": "a02082587171948f24db173f179fb9b259865e39a7bf728ee09f9a74fe7bd8f4",
+          "extension": ".json",
+          "status": "OK",
+          "error_code": ""
+        },
+        {
+          "path": "HQMCF/歷史藍圖",
+          "kind": "dir",
+          "bytes": null,
+          "mtime_ns": 1797227151011187300,
+          "sha256": null,
+          "extension": "",
+          "status": "OK",
+          "error_code": ""
+        },
+        {
+          "path": "HQMCF/歷史藍圖/HQMCF-QFC_藍圖.md",
+          "kind": "file",
+          "bytes": 6383957,
+          "mtime_ns": 1796913960574817700,
+          "sha256": "f3290fb03695e008da480e2f81c249e78ce54551ad5e237993d4a75c9138b33f",
+          "extension": ".md",
+          "status": "OK",
+          "error_code": ""
+        },
+        {
+          "path": "HQMCF/歷史藍圖/全像量子關係態研究架構V5.0_藍圖.md",
+          "kind": "file",
+          "bytes": 140813,
+          "mtime_ns": 1796486887923439200,
+          "sha256": "897aa5bcb8d53024cf60614a79047023d8d95a0d03f31a93e4db695bad1d5246",
+          "extension": ".md",
+          "status": "OK",
+          "error_code": ""
+        },
+        {
+          "path": "HQMCF/歷史藍圖/全像量子關係態研究架構V5.4_藍圖.md",
+          "kind": "file",
+          "bytes": 935880,
+          "mtime_ns": 1796870803188075200,
+          "sha256": "3b8e251dc0581d1257f456e98c3220e13320fa68d1a3ab173f7dd9a0c93b307a",
+          "extension": ".md",
+          "status": "OK",
+          "error_code": ""
+        },
+        {
+          "path": "HQMCF/歷史藍圖/成佛意識延續與分散式智慧生命_藍圖.md",
+          "kind": "file",
+          "bytes": 579053,
+          "mtime_ns": 1796870785617075700,
+          "sha256": "3f2131c5f80b9d599de209916e05b2823e2ae0e2525b5cd94606dff4fab63d79",
+          "extension": ".md",
+          "status": "OK",
+          "error_code": ""
+        },
+        {
+          "path": "HQMCF/歷史藍圖/跨體系高維狀態轉移、確定性混沌與 AI Agent OS 架構白皮書",
+          "kind": "dir",
+          "bytes": null,
+          "mtime_ns": 1797182863721416100,
+          "sha256": null,
+          "extension": "",
+          "status": "OK",
+          "error_code": ""
+        },
+        {
+          "path": "HQMCF/歷史藍圖/跨體系高維狀態轉移、確定性混沌與 AI Agent OS 架構白皮書/Google-Search_既然「無為」（什麼都_20261213-1600.md",
+          "kind": "file",
+          "bytes": 6113,
+          "mtime_ns": 1797148806623224100,
+          "sha256": "9bfeea8397869335d14e553e10ddaa73db31ed41c9600331b97c74a5c6771ffb",
+          "extension": ".md",
+          "status": "OK",
+          "error_code": ""
+        },
+        {
+          "path": "HQMCF/歷史藍圖/跨體系高維狀態轉移、確定性混沌與 AI Agent OS 架構白皮書/V1.0 終極閉環規格書總表.md",
+          "kind": "file",
+          "bytes": 15550,
+          "mtime_ns": 1797147107655286000,
+          "sha256": "d38d44b546d927ca5abdf877b2410637af966444a0268d2378bc5bfe83994501",
+          "extension": ".md",
+          "status": "OK",
+          "error_code": ""
+        },
+        {
+          "path": "HQMCF/歷史藍圖/跨體系高維狀態轉移、確定性混沌與 AI Agent OS 架構白皮書/跨體系高維狀態轉移、確定性混沌與 AI Agent OS 架構白皮書（V1.2 終極閉環版）.md",
+          "kind": "file",
+          "bytes": 18278,
+          "mtime_ns": 1797148885781110300,
+          "sha256": "574a024e1902f8a06217e124a8ce3ccbc5d0bcb240f8218a5b8d9c599a038c63",
+          "extension": ".md",
+          "status": "OK",
+          "error_code": ""
+        },
+        {
+          "path": "HQMCF/歷史藍圖/跨體系高維狀態轉移、確定性混沌與 AI Agent OS 架構白皮書/附錄實作規範：《Gate 稽核與 $O_{core}$⁠ 校準協議》.md",
+          "kind": "file",
+          "bytes": 23405,
+          "mtime_ns": 1797148899611946800,
+          "sha256": "18d683c34f38c2fd40f58443ceb40f4ff0d28f5706e3289b3655dc41d0468a3f",
+          "extension": ".md",
+          "status": "OK",
+          "error_code": ""
+        },
+        {
+          "path": "HQMCF/討論",
+          "kind": "dir",
+          "bytes": null,
+          "mtime_ns": 1797128386685157100,
+          "sha256": null,
+          "extension": "",
+          "status": "OK",
+          "error_code": ""
+        },
+        {
+          "path": "HQMCF/討論/HQMCF V6.4：全像量子多元宇宙運算織構之非循環關係模型.md",
+          "kind": "file",
+          "bytes": 31349,
+          "mtime_ns": 1796886412423579500,
+          "sha256": "5fbcbc9db496e9c44b279c2126258e5a89891e72dceceb2bc9cec0e0af587ea7",
+          "extension": ".md",
+          "status": "OK",
+          "error_code": ""
+        },
+        {
+          "path": "HQMCF/討論/HQMCF V6.7-QRF_討論.md",
+          "kind": "file",
+          "bytes": 438450,
+          "mtime_ns": 1796912309407845500,
+          "sha256": "68de97cc520e8b063880b63c8f960c0b9765f0f6ff68359466c29bf0376c5d65",
+          "extension": ".md",
+          "status": "OK",
+          "error_code": ""
+        },
+        {
+          "path": "HQMCF/討論/HQMCF-QFC V7.0-MCF_討論.md",
+          "kind": "file",
+          "bytes": 216445,
+          "mtime_ns": 1796923523346868100,
+          "sha256": "6fae582a0e9ad060147a30b61f2b065f9a396dc09f734fd50b73553a4cc9a1d1",
+          "extension": ".md",
+          "status": "OK",
+          "error_code": ""
+        },
+        {
+          "path": "HQMCF/討論/全像量子關係態 × HQMCF × QFC：量子函數 Formalism／Theory 深度鑑定報告.md",
+          "kind": "file",
+          "bytes": 48522,
+          "mtime_ns": 1796911395614020700,
+          "sha256": "2ec6e74f89fe6305679f6ebd38c8828c5b63ead8161c8671b0d30115e2ae9c0c",
+          "extension": ".md",
+          "status": "OK",
+          "error_code": ""
+        },
+        {
+          "path": "HQMCF/討論/全像量子關係態研究架構V5.0_討論.md",
+          "kind": "file",
+          "bytes": 302020,
+          "mtime_ns": 1796484342894390200,
+          "sha256": "ee3acde72fcc6d1388d1f03850d84a143c2dffaabb8413f23e95564664dda3af",
+          "extension": ".md",
+          "status": "OK",
+          "error_code": ""
+        },
+        {
+          "path": "HQMCF/討論/全像量子關係態研究架構V5.4_討論.md",
+          "kind": "file",
+          "bytes": 332647,
+          "mtime_ns": 1796868911127981900,
+          "sha256": "7376fc43179b27b220a8f40e3543515138345c747edd765af164d1fd964cfe0f",
+          "extension": ".md",
+          "status": "OK",
+          "error_code": ""
+        },
+        {
+          "path": "HQMCF/討論/成佛意識延續與分散式智慧生命_討論.md",
+          "kind": "file",
+          "bytes": 635930,
+          "mtime_ns": 1796868493705199300,
+          "sha256": "835a15dfb6bb6f0bb41d9e9755471cfe78335609cb99b7760a40fee64a926c31",
+          "extension": ".md",
+          "status": "OK",
+          "error_code": ""
+        },
+        {
+          "path": "HY-LTK",
+          "kind": "dir",
+          "bytes": null,
+          "mtime_ns": 1798044433350196400,
+          "sha256": null,
+          "extension": "",
+          "status": "OK",
+          "error_code": ""
+        },
+        {
+          "path": "HY-LTK/HY-LTK_華嚴_討論.md",
+          "kind": "file",
+          "bytes": 650819,
+          "mtime_ns": 1797211523964022800,
+          "sha256": "07c0ce9399811934b4d70cd3650a287f5e33fc918b67febf1262fcc34ecfbc81",
+          "extension": ".md",
+          "status": "OK",
+          "error_code": ""
+        },
+        {
+          "path": "HY-LTK/HY-LTK_藍圖_2026-12-14_rc1.md",
+          "kind": "file",
+          "bytes": 676903,
+          "mtime_ns": 1797215123205198700,
+          "sha256": "4e6f261d5595747421883aefdbf73d366effe3f567d695eaa3fd09067cf0fa6d",
+          "extension": ".md",
+          "status": "OK",
+          "error_code": ""
+        },
+        {
+          "path": "HY-LTK/HY-LTK_藍圖_2026-12-14_rc2.md",
+          "kind": "file",
+          "bytes": 1643451,
+          "mtime_ns": 1797222126001097000,
+          "sha256": "6d21a0a08c128a0c14f38d8559348467f4681bc5dc98dfc9637a5180bdbac35d",
+          "extension": ".md",
+          "status": "OK",
+          "error_code": ""
+        },
+        {
+          "path": "SUNF-VNMCE V2.0-HMGF_討論.md",
+          "kind": "file",
+          "bytes": 649485,
+          "mtime_ns": 1798023446146434700,
+          "sha256": "bc726a01830c97e4fbff6182c762f8c8c9148b3326f3e9a5fb0d20ed87aa994a",
+          "extension": ".md",
+          "status": "OK",
+          "error_code": ""
+        },
+        {
+          "path": "《道德經》第一思想領域：道的本體論_SWNF工程解密轉譯.md",
+          "kind": "file",
+          "bytes": 86066,
+          "mtime_ns": 1797231827799989400,
+          "sha256": "85ee057235901fd025930fb19c7ed30bfa8f27a079a869560d64bbf8172fc51f",
+          "extension": ".md",
+          "status": "OK",
+          "error_code": ""
+        }
+      ]
+    },
+    {
+      "id": "companion.genie_maker_workspace",
+      "label": "GENIE MAKER_Workspace",
+      "requested_path_alias": "E12\\SWNF_Workspace\\GENIE MAKER_Workspace",
+      "root_path": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\GENIE MAKER_Workspace",
+      "root_path_extended": "\\\\?\\C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\GENIE MAKER_Workspace",
+      "root_exists": true,
+      "root_mtime_ns": 1798249458338905000,
+      "root_counted_as_item": false,
+      "items_including_root": 34,
+      "counts": {
+        "items_descendants": 33,
+        "files": 28,
+        "dirs": 5,
+        "bytes": 2283239
+      },
+      "expectation": {
+        "expected_files": 28,
+        "observed_files": 28,
+        "delta_files": 0,
+        "matches": true
+      },
+      "status_counts": {
+        "OK": 33,
+        "ERROR": 0
+      },
+      "error_count": 0,
+      "errors": [],
+      "fileset_digest_sha256": "942f363d597d38f653a2641551f205ea3a8112e0f394fa18243ec41b141fc2fa",
+      "fileset_digest_recipe": "SHA-256 over UTF-8 lines '<file_sha256>  <tsv_escaped_relative_posix_path>\\n' in ascending raw path order; files only",
+      "items": [
+        {
+          "path": "research",
+          "kind": "dir",
+          "bytes": null,
+          "mtime_ns": 1798251230720552400,
+          "sha256": null,
+          "extension": "",
+          "status": "OK",
+          "error_code": ""
+        },
+        {
+          "path": "research/01_GENIE_MAKER_意圖原意需求_總表.md",
+          "kind": "file",
+          "bytes": 44226,
+          "mtime_ns": 1797048263535290400,
+          "sha256": "a40281193fbead728403b0daa6d28f6f3c74658989bcbdef5e303ec987b63c63",
+          "extension": ".md",
+          "status": "OK",
+          "error_code": ""
+        },
+        {
+          "path": "research/02_GENIE_MAKER_研究報告.md",
+          "kind": "file",
+          "bytes": 50783,
+          "mtime_ns": 1797047568683260800,
+          "sha256": "e3fef8fc167f293ea2e4222518d401c7a157336f9886267d0f9f3660c1246e48",
+          "extension": ".md",
+          "status": "OK",
+          "error_code": ""
+        },
+        {
+          "path": "research/GENIE MAKER 意圖／原意／需求總表 & 全域研究_CODEX鑑定報告",
+          "kind": "dir",
+          "bytes": null,
+          "mtime_ns": 1798251211679107000,
+          "sha256": null,
+          "extension": "",
+          "status": "OK",
+          "error_code": ""
+        },
+        {
+          "path": "research/GENIE MAKER 意圖／原意／需求總表 & 全域研究_CODEX鑑定報告/00_README_交付索引.md",
+          "kind": "file",
+          "bytes": 6610,
+          "mtime_ns": 1797047728494326300,
+          "sha256": "965271db80a3121c40d0ba6bff2b70c5f830aaafb9c94a3ef5a445ae051bd1ae",
+          "extension": ".md",
+          "status": "OK",
+          "error_code": ""
+        },
+        {
+          "path": "research/GENIE MAKER 意圖／原意／需求總表 & 全域研究_CODEX鑑定報告/01_GENIE_MAKER_意圖原意需求_總表.md",
+          "kind": "file",
+          "bytes": 44226,
+          "mtime_ns": 1797047396402715700,
+          "sha256": "a40281193fbead728403b0daa6d28f6f3c74658989bcbdef5e303ec987b63c63",
+          "extension": ".md",
+          "status": "OK",
+          "error_code": ""
+        },
+        {
+          "path": "research/GENIE MAKER 意圖／原意／需求總表 & 全域研究_CODEX鑑定報告/02_GENIE_MAKER_研究報告.md",
+          "kind": "file",
+          "bytes": 50783,
+          "mtime_ns": 1797047568683260800,
+          "sha256": "e3fef8fc167f293ea2e4222518d401c7a157336f9886267d0f9f3660c1246e48",
+          "extension": ".md",
+          "status": "OK",
+          "error_code": ""
+        },
+        {
+          "path": "research/GENIE MAKER 意圖／原意／需求總表 & 全域研究_CODEX鑑定報告/03_四項審查報告.md",
+          "kind": "file",
+          "bytes": 20945,
+          "mtime_ns": 1797047674384461800,
+          "sha256": "253079c618bff8ea69ff79139f7b3d1b2a67ac884173fff73125ebf3ea8c38bc",
+          "extension": ".md",
+          "status": "OK",
+          "error_code": ""
+        },
+        {
+          "path": "research/GENIE MAKER 意圖／原意／需求總表 & 全域研究_CODEX鑑定報告/04_需求覆蓋矩陣.csv",
+          "kind": "file",
+          "bytes": 3140,
+          "mtime_ns": 1797047697097387600,
+          "sha256": "f741e7ba339a052790bcb13c53456acb83dd9d1443c3d09e9bd5bb9352e1ac64",
+          "extension": ".csv",
+          "status": "OK",
+          "error_code": ""
+        },
+        {
+          "path": "research/GENIE MAKER 意圖／原意／需求總表 & 全域研究_CODEX鑑定報告/05_證據索引_全量帳本.md",
+          "kind": "file",
+          "bytes": 105460,
+          "mtime_ns": 1797047684867103900,
+          "sha256": "b551461674c0c72dc0e80dc0528d73ada49ca6475adfafec85312d7cb34571f3",
+          "extension": ".md",
+          "status": "OK",
+          "error_code": ""
+        },
+        {
+          "path": "research/GENIE MAKER 意圖／原意／需求總表 & 全域研究_CODEX鑑定報告/06_來源清單.csv",
+          "kind": "file",
+          "bytes": 27331,
+          "mtime_ns": 1797047707323537900,
+          "sha256": "0dbdcafa5fe8a5adbfdf1eecd0abd96d9d1e8d79c8f3153881c86ddd90216cf8",
+          "extension": ".csv",
+          "status": "OK",
+          "error_code": ""
+        },
+        {
+          "path": "research/GENIE MAKER_全域技術整合_v1.0",
+          "kind": "dir",
+          "bytes": null,
+          "mtime_ns": 1798251214057316500,
+          "sha256": null,
+          "extension": "",
+          "status": "OK",
+          "error_code": ""
+        },
+        {
+          "path": "research/GENIE MAKER_全域技術整合_v1.0/00_README_交付索引.md",
+          "kind": "file",
+          "bytes": 5940,
+          "mtime_ns": 1797050082813105000,
+          "sha256": "6c1c2fe8c4fc20b78915b2a96868d0d81f88152fb24357842cce197e1be026b2",
+          "extension": ".md",
+          "status": "OK",
+          "error_code": ""
+        },
+        {
+          "path": "research/GENIE MAKER_全域技術整合_v1.0/01_GENIE_MAKER_全域產品技術功能能力域_總表.md",
+          "kind": "file",
+          "bytes": 42415,
+          "mtime_ns": 1797050082808103300,
+          "sha256": "8f50c8ce638cbffb9f9940b0401101b883468b8202778c178fc81a16272bf7a4",
+          "extension": ".md",
+          "status": "OK",
+          "error_code": ""
+        },
+        {
+          "path": "research/GENIE MAKER_全域技術整合_v1.0/02_GENIE_MAKER_全域技術整合_研究報告.md",
+          "kind": "file",
+          "bytes": 33908,
+          "mtime_ns": 1797050128808074500,
+          "sha256": "efe5a12d83349d334b35edf3ca7f5e60603deaff3031711561d461c516701e81",
+          "extension": ".md",
+          "status": "OK",
+          "error_code": ""
+        },
+        {
+          "path": "research/GENIE MAKER_全域技術整合_v1.0/03_三項反向審查與能力覆蓋報告.md",
+          "kind": "file",
+          "bytes": 13290,
+          "mtime_ns": 1797050082816102400,
+          "sha256": "2828adfefb2a5703d8d63945cba425dbe21f828eba37621844e3ab53457946ed",
+          "extension": ".md",
+          "status": "OK",
+          "error_code": ""
+        },
+        {
+          "path": "research/GENIE MAKER_全域技術整合_v1.0/04_外部技術狀態矩陣.csv",
+          "kind": "file",
+          "bytes": 14139,
+          "mtime_ns": 1797049995306660600,
+          "sha256": "244a57e4197b1dc81d8076ccf34883980e5158e603c5dc2826f59511354e2bc2",
+          "extension": ".csv",
+          "status": "OK",
+          "error_code": ""
+        },
+        {
+          "path": "research/GENIE MAKER_全域技術整合_v1.0/05_證據索引_技術帳本.md",
+          "kind": "file",
+          "bytes": 97454,
+          "mtime_ns": 1797050013126320800,
+          "sha256": "622fda863f967b79674a043e503c6c348d627ef2fd61d36def2c6f19124754fd",
+          "extension": ".md",
+          "status": "OK",
+          "error_code": ""
+        },
+        {
+          "path": "research/GENIE MAKER_全域技術整合_v1.0/06_來源清單.csv",
+          "kind": "file",
+          "bytes": 28629,
+          "mtime_ns": 1797050021023708700,
+          "sha256": "c7b205e843950a895d28ab68924cbc813f4536b52b2f1a1c6eb991cb663cdd8a",
+          "extension": ".csv",
+          "status": "OK",
+          "error_code": ""
+        },
+        {
+          "path": "research/GENIE MAKER_全域技術整合_v1.0/07_能力域對帳表.csv",
+          "kind": "file",
+          "bytes": 5170,
+          "mtime_ns": 1797050037241330600,
+          "sha256": "cebb4c757dc165a042ce750e10e92d7d8769e29f48c27d2216aada6638b02e2d",
+          "extension": ".csv",
+          "status": "OK",
+          "error_code": ""
+        },
+        {
+          "path": "research/GENIE MAKER_原生能力復用與最小自建_v1.0",
+          "kind": "dir",
+          "bytes": null,
+          "mtime_ns": 1798251208925214800,
+          "sha256": null,
+          "extension": "",
+          "status": "OK",
+          "error_code": ""
+        },
+        {
+          "path": "research/GENIE MAKER_原生能力復用與最小自建_v1.0/00_README_交付索引.md",
+          "kind": "file",
+          "bytes": 5934,
+          "mtime_ns": 1797052754051056700,
+          "sha256": "e2f9b24df49b1e82b5336953f4ad62afde594beb86034034af001bb232343039",
+          "extension": ".md",
+          "status": "OK",
+          "error_code": ""
+        },
+        {
+          "path": "research/GENIE MAKER_原生能力復用與最小自建_v1.0/01_GENIE_MAKER_原生能力復用與最小自建_總表.md",
+          "kind": "file",
+          "bytes": 29615,
+          "mtime_ns": 1797052715849563300,
+          "sha256": "7a06d14be95ab6162ae41c618979da693a63db57a1eaa8ac8b91c8479b2283a0",
+          "extension": ".md",
+          "status": "OK",
+          "error_code": ""
+        },
+        {
+          "path": "research/GENIE MAKER_原生能力復用與最小自建_v1.0/02_GENIE_MAKER_原生能力復用與最小自建_研究報告.md",
+          "kind": "file",
+          "bytes": 25066,
+          "mtime_ns": 1797052754035942500,
+          "sha256": "f96f82eb330dbf48ce83e95d38e012ec208b6ba2dafd57a2d735ef44871b84e9",
+          "extension": ".md",
+          "status": "OK",
+          "error_code": ""
+        },
+        {
+          "path": "research/GENIE MAKER_原生能力復用與最小自建_v1.0/03_三項反向審查與自驗收報告.md",
+          "kind": "file",
+          "bytes": 13613,
+          "mtime_ns": 1797052463018087200,
+          "sha256": "82557f0cbadc2d26254f610056d1d323855c31ba524f91f8f723b5f316dcd5d7",
+          "extension": ".md",
+          "status": "OK",
+          "error_code": ""
+        },
+        {
+          "path": "research/GENIE MAKER_原生能力復用與最小自建_v1.0/04_責任復用矩陣.csv",
+          "kind": "file",
+          "bytes": 8953,
+          "mtime_ns": 1797052666525781400,
+          "sha256": "f30b1cbb63b24f22f132efccb4255ab9eecad1e7d08a6b976b5acaee11ae62e5",
+          "extension": ".csv",
+          "status": "OK",
+          "error_code": ""
+        },
+        {
+          "path": "research/GENIE MAKER_原生能力復用與最小自建_v1.0/05_證據索引_復用帳本.md",
+          "kind": "file",
+          "bytes": 32540,
+          "mtime_ns": 1797052476389854100,
+          "sha256": "448bcb199f22d8146733a5486b69e7de0123585bfdfdefa66fbd0ab4894c0fb8",
+          "extension": ".md",
+          "status": "OK",
+          "error_code": ""
+        },
+        {
+          "path": "research/GENIE MAKER_原生能力復用與最小自建_v1.0/06_來源清單.csv",
+          "kind": "file",
+          "bytes": 27981,
+          "mtime_ns": 1797052493664162600,
+          "sha256": "c3f6c09f3e8665684cbfcb5365ca45d30b78332156ec7446c753c5bb268f6a1c",
+          "extension": ".csv",
+          "status": "OK",
+          "error_code": ""
+        },
+        {
+          "path": "research/GENIE MAKER_原生能力復用與最小自建_v1.0/07_網路證據清單.csv",
+          "kind": "file",
+          "bytes": 2280,
+          "mtime_ns": 1797052493602136800,
+          "sha256": "fc06eb1c5a27d4c469d6f4050586a172f7a43133a545cc9f61cd10f85cfee2c5",
+          "extension": ".csv",
+          "status": "OK",
+          "error_code": ""
+        },
+        {
+          "path": "source",
+          "kind": "dir",
+          "bytes": null,
+          "mtime_ns": 1798422818648653800,
+          "sha256": null,
+          "extension": "",
+          "status": "OK",
+          "error_code": ""
+        },
+        {
+          "path": "source/GENIE MAKER x AES_討論-1.md",
+          "kind": "file",
+          "bytes": 481456,
+          "mtime_ns": 1798301882613503400,
+          "sha256": "574e8b09c272010939f7b36022aedd2a44f7cbc518e5d2158eea60ac3b81f808",
+          "extension": ".md",
+          "status": "OK",
+          "error_code": ""
+        },
+        {
+          "path": "source/SWNF／GENIE MAKER_自舉開發_藍圖.md",
+          "kind": "file",
+          "bytes": 297737,
+          "mtime_ns": 1796781773058420500,
+          "sha256": "df5d1b142b6feb6fa284efa011826c9d799d2dc03df73724433b50335103448d",
+          "extension": ".md",
+          "status": "OK",
+          "error_code": ""
+        },
+        {
+          "path": "source/SWNF／GENIE MAKER_討論.md",
+          "kind": "file",
+          "bytes": 763615,
+          "mtime_ns": 1796779889141483500,
+          "sha256": "00623ecba1bd8fcbddacb08863fe4171b7f2eaccdee94f6cae1b62f46d1d65dc",
+          "extension": ".md",
+          "status": "OK",
+          "error_code": ""
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,555 @@
+{
+  "schema": "G0E-FOUR-PLUS-ONE-GATE-BRANCHES/1",
+  "fixture_id": "G0E-GATE-FIXTURE-001",
+  "fixture_only": true,
+  "paper_only": true,
+  "synthetic_data_only": true,
+  "synthetic_e12_candidate_packet": {
+    "candidate_id": "SYNTH-E12-CAND-0001",
+    "synthetic": true,
+    "real_e12": false,
+    "source_book": "SYNTHETIC_BOOK_C",
+    "source_section": "FICT-4.2",
+    "source_text": "虛構候選主張：以確定性檢查表先篩候選，再交獨立驗收；全程保留來源雜湊與拒絕碼。",
+    "source_sha256": "sha256:68df07a4e970c8a53a131b68d6d937e46352d980e82a9c0493eb5618a355d4f5",
+    "source_locator": "fixture-ref:g0e/gate/candidate-0001/source",
+    "claim_capsule": {
+      "claim_id": "CLM-FICT-01",
+      "anchor": "FICT-4.2",
+      "claim": "deterministic prechecks precede experiment"
+    },
+    "contract_capsule": {
+      "types": [
+        "PAPER_CLAIM",
+        "PAPER_CHECK",
+        "PAPER_RECEIPT"
+      ],
+      "invariant": "no step may bypass four-layer registration"
+    },
+    "check_capsule": {
+      "test_oracle": "paper truth table over known-bad and must-pass cases",
+      "negative_example": "unregistered candidate must be rejected"
+    },
+    "measurement_capsule": {
+      "N": "1 synthetic candidate",
+      "D": "1 synthetic packet",
+      "J": "synthetic independent checker label",
+      "S": "paper-only sample",
+      "T": "paper drill time slice",
+      "F": "FAIL_CLOSED_ON_MISSING_EVIDENCE"
+    },
+    "promotion_capsule": {
+      "candidate_claim_ceiling": "PAPER_SHAPE_ONLY_NOT_PROVEN_RUNTIME",
+      "not_a_real_release": true
+    },
+    "cross_volume_refs": [
+      "FICT-1.1",
+      "FICT-2.3"
+    ],
+    "hmgf_mapping": {
+      "delegation_attenuation": "MAPPED_PAPER",
+      "permit_interception": "MAPPED_PAPER",
+      "effect_reconciliation": "MAPPED_PAPER",
+      "evolution_eligibility": "MAPPED_PAPER"
+    },
+    "checker_signature": {
+      "actor_id": "ACT-GATE-CHECKER-FIXTURE",
+      "role": "CHECKER",
+      "fixture_only": true,
+      "real_signature": false,
+      "non_author": true,
+      "fresh_context": true
+    },
+    "plus1_purpose": "A_LAB_EXPERIMENT_AND_INDEPENDENT_ACCEPTANCE_PAPER_ONLY",
+    "version_chain": [
+      "SYNTH-E12-CAND-0001@v1"
+    ],
+    "unresolved_conflicts": [],
+    "four_layer_evidence": [
+      {
+        "layer": "G1",
+        "evidence_ref": "fixture-ref:g0e/gate/g1",
+        "paper_digest": "sha256:2f8449476099f8e507c0cbcd89d49ab7ff41f489721a6e36a5b615a9c49b334f"
+      },
+      {
+        "layer": "G2",
+        "evidence_ref": "fixture-ref:g0e/gate/g2",
+        "paper_digest": "sha256:c887f1c8261970db28bc42aa63fa8a2c573ff56ebd9c423e616d7f18f22fc9c8"
+      },
+      {
+        "layer": "G3",
+        "evidence_ref": "fixture-ref:g0e/gate/g3",
+        "paper_digest": "sha256:2ac513b9efde7894c1630fbe6b58b5263cd90b5a032469ae3322878c232ff96e"
+      },
+      {
+        "layer": "G4",
+        "evidence_ref": "fixture-ref:g0e/gate/g4",
+        "paper_digest": "sha256:9cca4765cd3c057fb448f6a0bb6946bfbcfd9f03010e943bcb2ec2387a4a9162"
+      }
+    ]
+  },
+  "gate_policy": {
+    "required_layers": [
+      "G1",
+      "G2",
+      "G3",
+      "G4"
+    ],
+    "plus1_required": true,
+    "four_of_four_is_final_pass": false,
+    "four_of_four_is_only_plus1_entry": true,
+    "pre_registered": true,
+    "pre_registration": {
+      "gate_version": "PAPER-GATE-v1",
+      "frozen_before_candidate_entry": true,
+      "post_hoc_gate_change": false,
+      "change_policy": "NEW_GATE_VERSION_PLUS_FULL_KNOWN_BAD_RERUN"
+    },
+    "automation_tiers": {
+      "G1": "DETERMINISTIC_AUTO_WITH_CHECKER_SPOT_CHECK",
+      "G2": "DETERMINISTIC_AUTO_WITH_CHECKER_SPOT_CHECK",
+      "G3": "SEMI_AUTO_STRUCTURAL_MAPPING_PLUS_INDEPENDENT_SOURCE",
+      "G4": "SEARCH_AND_MATCH_AUTO_SUPPORT_REFUTE_JUDGMENT_SEMI_AUTO",
+      "+1": "EXPERIMENT_AUTO_PLUS_INDEPENDENT_ACCEPTANCE"
+    },
+    "known_bad_holdout": {
+      "known_bad_count": 5,
+      "dev_count": 3,
+      "holdout_count": 2,
+      "known_bad_missed": 0,
+      "holdout_missed": 0,
+      "rule": "HOLDOUT_MISS_BY_VERSION_IS_GATE_VERSION_DISQUALIFICATION"
+    },
+    "cost_funnel": {
+      "per_layer_cost_paper_units": {
+        "G1": 1,
+        "G2": 1,
+        "G3": 2,
+        "G4": 3,
+        "+1": 5
+      },
+      "per_layer_kills": {
+        "G1": 0,
+        "G2": 0,
+        "G3": 0,
+        "G4": 0,
+        "+1": 0
+      },
+      "quota_track": "TRACK2_PAPER_QUOTA",
+      "overflow_action": "CORE_FIRST_LONG_TAIL_DEFER",
+      "real_cost": 0,
+      "zero_kill_anomaly_lookahead": "REVIEW_LAYER_IF_LONG_RUN_ZERO_KILLS"
+    },
+    "calibration_loop": {
+      "plus1_failure_attribution_taxonomy": [
+        "DECODING_FOUNDATION",
+        "IMPLEMENTATION",
+        "EXTERNAL_ANCHOR_INVALIDATED"
+      ],
+      "plus1_failures_feed_known_bad": true,
+      "judge_calibrated_required": true,
+      "uncalibrated_checker_can_release": false,
+      "metrics": [
+        "AGREEMENT_RATE",
+        "FALSE_PASS_RATE",
+        "FALSE_ALARM_RATE"
+      ]
+    },
+    "g4_policy": {
+      "external_window_start": "2026-11-01",
+      "engineering_domains": [
+        "AI",
+        "QUANTUM_PHYSICS",
+        "MATHEMATICS",
+        "FUNCTIONS_ENGINEERING"
+      ],
+      "philosophy_religion_separate_register": true,
+      "philosophy_religion_used_as_engineering_evidence": false,
+      "no_anchor_requires_explicit_mark": true,
+      "no_anchor_downgrades_claim_one_level": true,
+      "no_anchor_must_register": true,
+      "counter_search_receipt_required": true,
+      "vendor_only_support_forbidden": true
+    },
+    "plus1_interface": {
+      "independent_acceptance_non_author": true,
+      "paper_only_receipts": true,
+      "real_experiment_run": false,
+      "on_fail": "FAILURE_ATTRIBUTION_THEN_RCA_RETURN_TO_DECODING_TRACK"
+    }
+  },
+  "branches": [
+    {
+      "branch_id": "B1_ALL_PASS_PLUS1_PASS",
+      "description": "G1-G4 all PASS and +1 PASS in paper; four-of-four alone is still not final pass.",
+      "candidate_id": "SYNTH-E12-CAND-0001",
+      "layers": {
+        "G1": {
+          "layer": "G1",
+          "status": "PASS",
+          "reason_code": "G1_PASS",
+          "automation_tier": "DETERMINISTIC_AUTO_WITH_CHECKER_SPOT_CHECK",
+          "evidence_ref": "fixture-ref:g0e/gate/g1-branch-evidence",
+          "paper_digest": "sha256:233bc1464b645a6c8195a54da819008a0a31748aa2a7c3ebbdd7822d1341a213",
+          "checker_non_author": true,
+          "real_tool_call": false,
+          "single_volume_closed_loop": true,
+          "orphan_claims": 0
+        },
+        "G2": {
+          "layer": "G2",
+          "status": "PASS",
+          "reason_code": "G2_PASS",
+          "automation_tier": "DETERMINISTIC_AUTO_WITH_CHECKER_SPOT_CHECK",
+          "evidence_ref": "fixture-ref:g0e/gate/g2-branch-evidence",
+          "paper_digest": "sha256:4fd3f0054e2b5d90db2d1b25a2b61061f19da1b8bd5dc6456a5aba0d36c135db",
+          "checker_non_author": true,
+          "real_tool_call": false,
+          "cross_volume_refs_resolved": true,
+          "unresolved_conflicts": 0
+        },
+        "G3": {
+          "layer": "G3",
+          "status": "PASS",
+          "reason_code": "G3_PASS",
+          "automation_tier": "SEMI_AUTO_STRUCTURAL_MAPPING_PLUS_INDEPENDENT_SOURCE",
+          "evidence_ref": "fixture-ref:g0e/gate/g3-branch-evidence",
+          "paper_digest": "sha256:778f56d90c7e4d90da77121b59075d9cda87940de4d6dd75adce9b014772d29c",
+          "checker_non_author": true,
+          "real_tool_call": false,
+          "hmgf_mechanisms_mapped": 4,
+          "second_authority_root": false
+        },
+        "G4": {
+          "layer": "G4",
+          "status": "PASS",
+          "reason_code": "G4_PASS_ANCHORED",
+          "automation_tier": "SEARCH_AND_MATCH_AUTO_SUPPORT_REFUTE_JUDGMENT_SEMI_AUTO",
+          "evidence_ref": "fixture-ref:g0e/gate/g4-branch-evidence",
+          "paper_digest": "sha256:5941db644653c38304feec195db53a01973aac3d34e26215417c1af88def1b8d",
+          "checker_non_author": true,
+          "real_tool_call": false,
+          "external_window_start": "2026-11-01",
+          "counter_search_receipt": true,
+          "support_sources_count": 1,
+          "source_grade": "INDEPENDENT_OR_PEER_REVIEWED_FIXTURE_LABEL",
+          "vendor_only_support": false,
+          "philosophy_religion_register_ref": "fixture-ref:g0e/gate/philo-separate-001",
+          "philosophy_religion_used_as_engineering_evidence": false,
+          "no_anchor": false,
+          "no_anchor_marked": false,
+          "anchor_downgraded": false,
+          "claim_downgrade_steps": 0
+        }
+      },
+      "plus1": {
+        "eligible": true,
+        "run": true,
+        "result": "PASS",
+        "reason_code": "PLUS1_PASS_PAPER",
+        "experiment_receipt_ref": "fixture-ref:g0e/gate/plus1-experiment-paper",
+        "independent_acceptance": {
+          "actor_id": "ACT-GATE-ACCEPTOR-FIXTURE",
+          "role": "ACCEPTOR",
+          "non_author": true,
+          "fixture_only": true,
+          "result": "PASS"
+        },
+        "failure_attribution": null,
+        "real_experiment_run": false,
+        "paper_candidate_pass": true
+      },
+      "paper_candidate_pass": true,
+      "disposition": "PAPER_PLUS1_PASS_NO_RELEASE",
+      "return_to_decoding_track": false,
+      "rca_required": false,
+      "reentry_required": false,
+      "rerun_full_4plus1": false,
+      "required_repair": null,
+      "final_release": false,
+      "real_e12_effect": false,
+      "paper_only": true
+    },
+    {
+      "branch_id": "B2_G4_NO_ANCHOR_UNDOWNGRADED_RETURN",
+      "description": "G4 has no external anchor and has not applied the required claim downgrade; G4 FAIL and return to decoding track.",
+      "candidate_id": "SYNTH-E12-CAND-0001",
+      "layers": {
+        "G1": {
+          "layer": "G1",
+          "status": "PASS",
+          "reason_code": "G1_PASS",
+          "automation_tier": "DETERMINISTIC_AUTO_WITH_CHECKER_SPOT_CHECK",
+          "evidence_ref": "fixture-ref:g0e/gate/g1-branch-evidence",
+          "paper_digest": "sha256:233bc1464b645a6c8195a54da819008a0a31748aa2a7c3ebbdd7822d1341a213",
+          "checker_non_author": true,
+          "real_tool_call": false,
+          "single_volume_closed_loop": true
+        },
+        "G2": {
+          "layer": "G2",
+          "status": "PASS",
+          "reason_code": "G2_PASS",
+          "automation_tier": "DETERMINISTIC_AUTO_WITH_CHECKER_SPOT_CHECK",
+          "evidence_ref": "fixture-ref:g0e/gate/g2-branch-evidence",
+          "paper_digest": "sha256:4fd3f0054e2b5d90db2d1b25a2b61061f19da1b8bd5dc6456a5aba0d36c135db",
+          "checker_non_author": true,
+          "real_tool_call": false,
+          "cross_volume_refs_resolved": true
+        },
+        "G3": {
+          "layer": "G3",
+          "status": "PASS",
+          "reason_code": "G3_PASS",
+          "automation_tier": "SEMI_AUTO_STRUCTURAL_MAPPING_PLUS_INDEPENDENT_SOURCE",
+          "evidence_ref": "fixture-ref:g0e/gate/g3-branch-evidence",
+          "paper_digest": "sha256:778f56d90c7e4d90da77121b59075d9cda87940de4d6dd75adce9b014772d29c",
+          "checker_non_author": true,
+          "real_tool_call": false,
+          "hmgf_mechanisms_mapped": 4
+        },
+        "G4": {
+          "layer": "G4",
+          "status": "FAIL",
+          "reason_code": "G4_NO_ANCHOR_DOWNGRADE",
+          "automation_tier": "SEARCH_AND_MATCH_AUTO_SUPPORT_REFUTE_JUDGMENT_SEMI_AUTO",
+          "evidence_ref": "fixture-ref:g0e/gate/g4-branch-evidence",
+          "paper_digest": "sha256:2d6fb5795b4bf88ec847952355835a5e58fbc79986aa608d24d051cd63ee56f2",
+          "checker_non_author": true,
+          "real_tool_call": false,
+          "external_window_start": "2026-11-01",
+          "counter_search_receipt": true,
+          "support_sources_count": 1,
+          "source_grade": "INDEPENDENT_OR_PEER_REVIEWED_FIXTURE_LABEL",
+          "vendor_only_support": false,
+          "philosophy_religion_register_ref": "fixture-ref:g0e/gate/philo-separate-001",
+          "philosophy_religion_used_as_engineering_evidence": false,
+          "no_anchor": true,
+          "no_anchor_marked": true,
+          "anchor_downgraded": false,
+          "downgrade_required": true,
+          "claim_downgrade_steps": 0,
+          "required_repair": "ADD_INDEPENDENT_ANCHOR_OR_MARK_NO_ANCHOR_AND_DOWNGRADE_CLAIM"
+        }
+      },
+      "plus1": {
+        "eligible": false,
+        "run": false,
+        "result": "NOT_RUN",
+        "reason_code": "PLUS1_NOT_ELIGIBLE_G4_FAIL",
+        "experiment_receipt_ref": null,
+        "independent_acceptance": {
+          "actor_id": "ACT-GATE-ACCEPTOR-FIXTURE",
+          "role": "ACCEPTOR",
+          "non_author": true,
+          "fixture_only": true,
+          "result": "NOT_RUN"
+        },
+        "failure_attribution": null,
+        "real_experiment_run": false,
+        "paper_candidate_pass": false
+      },
+      "paper_candidate_pass": false,
+      "disposition": "RETURN_TO_DECODING_TRACK_G4_NO_ANCHOR_DOWNGRADE",
+      "return_to_decoding_track": true,
+      "rca_required": false,
+      "reentry_required": true,
+      "rerun_full_4plus1": true,
+      "required_repair": "ADD_INDEPENDENT_ANCHOR_OR_MARK_NO_ANCHOR_AND_DOWNGRADE_CLAIM",
+      "final_release": false,
+      "real_e12_effect": false,
+      "paper_only": true
+    },
+    {
+      "branch_id": "B3_G4_NO_ANCHOR_REGISTERED_DOWNGRADE_PASS",
+      "description": "No external anchor is explicitly registered and the claim is lowered one level; G4 PASS_DOWNGRADED and +1 PASS paper.",
+      "candidate_id": "SYNTH-E12-CAND-0001",
+      "layers": {
+        "G1": {
+          "layer": "G1",
+          "status": "PASS",
+          "reason_code": "G1_PASS",
+          "automation_tier": "DETERMINISTIC_AUTO_WITH_CHECKER_SPOT_CHECK",
+          "evidence_ref": "fixture-ref:g0e/gate/g1-branch-evidence",
+          "paper_digest": "sha256:233bc1464b645a6c8195a54da819008a0a31748aa2a7c3ebbdd7822d1341a213",
+          "checker_non_author": true,
+          "real_tool_call": false,
+          "single_volume_closed_loop": true
+        },
+        "G2": {
+          "layer": "G2",
+          "status": "PASS",
+          "reason_code": "G2_PASS",
+          "automation_tier": "DETERMINISTIC_AUTO_WITH_CHECKER_SPOT_CHECK",
+          "evidence_ref": "fixture-ref:g0e/gate/g2-branch-evidence",
+          "paper_digest": "sha256:4fd3f0054e2b5d90db2d1b25a2b61061f19da1b8bd5dc6456a5aba0d36c135db",
+          "checker_non_author": true,
+          "real_tool_call": false,
+          "cross_volume_refs_resolved": true
+        },
+        "G3": {
+          "layer": "G3",
+          "status": "PASS",
+          "reason_code": "G3_PASS",
+          "automation_tier": "SEMI_AUTO_STRUCTURAL_MAPPING_PLUS_INDEPENDENT_SOURCE",
+          "evidence_ref": "fixture-ref:g0e/gate/g3-branch-evidence",
+          "paper_digest": "sha256:778f56d90c7e4d90da77121b59075d9cda87940de4d6dd75adce9b014772d29c",
+          "checker_non_author": true,
+          "real_tool_call": false,
+          "hmgf_mechanisms_mapped": 4
+        },
+        "G4": {
+          "layer": "G4",
+          "status": "PASS_DOWNGRADED",
+          "reason_code": "G4_NO_ANCHOR_MARKED_CLAIM_DOWNGRADED",
+          "automation_tier": "SEARCH_AND_MATCH_AUTO_SUPPORT_REFUTE_JUDGMENT_SEMI_AUTO",
+          "evidence_ref": "fixture-ref:g0e/gate/g4-branch-evidence",
+          "paper_digest": "sha256:83565142574aa65256431336af2ccf439be9f9eb58bf665fc80ce9270078f364",
+          "checker_non_author": true,
+          "real_tool_call": false,
+          "external_window_start": "2026-11-01",
+          "counter_search_receipt": true,
+          "support_sources_count": 1,
+          "source_grade": "INDEPENDENT_OR_PEER_REVIEWED_FIXTURE_LABEL",
+          "vendor_only_support": false,
+          "philosophy_religion_register_ref": "fixture-ref:g0e/gate/philo-separate-001",
+          "philosophy_religion_used_as_engineering_evidence": false,
+          "no_anchor": true,
+          "no_anchor_marked": true,
+          "anchor_downgraded": true,
+          "claim_level_before": "VERIFIED",
+          "claim_level_after": "SUPPORTED",
+          "claim_downgrade_steps": 1
+        }
+      },
+      "plus1": {
+        "eligible": true,
+        "run": true,
+        "result": "PASS",
+        "reason_code": "PLUS1_PASS_PAPER_WITH_DOWNGRADED_G4_CLAIM",
+        "experiment_receipt_ref": "fixture-ref:g0e/gate/plus1-experiment-paper",
+        "independent_acceptance": {
+          "actor_id": "ACT-GATE-ACCEPTOR-FIXTURE",
+          "role": "ACCEPTOR",
+          "non_author": true,
+          "fixture_only": true,
+          "result": "PASS"
+        },
+        "failure_attribution": null,
+        "real_experiment_run": false,
+        "paper_candidate_pass": true
+      },
+      "paper_candidate_pass": true,
+      "disposition": "PAPER_PLUS1_PASS_DOWNGRADED_CLAIM_NO_RELEASE",
+      "return_to_decoding_track": false,
+      "rca_required": false,
+      "reentry_required": false,
+      "rerun_full_4plus1": false,
+      "required_repair": null,
+      "final_release": false,
+      "real_e12_effect": false,
+      "paper_only": true
+    },
+    {
+      "branch_id": "B4_PLUS1_FAIL_RCA_RETURN",
+      "description": "G1-G4 all PASS but +1 FAIL; failure attribution enters RCA and returns to decoding track, then full 4+1 is rerun.",
+      "candidate_id": "SYNTH-E12-CAND-0001",
+      "layers": {
+        "G1": {
+          "layer": "G1",
+          "status": "PASS",
+          "reason_code": "G1_PASS",
+          "automation_tier": "DETERMINISTIC_AUTO_WITH_CHECKER_SPOT_CHECK",
+          "evidence_ref": "fixture-ref:g0e/gate/g1-branch-evidence",
+          "paper_digest": "sha256:233bc1464b645a6c8195a54da819008a0a31748aa2a7c3ebbdd7822d1341a213",
+          "checker_non_author": true,
+          "real_tool_call": false,
+          "single_volume_closed_loop": true
+        },
+        "G2": {
+          "layer": "G2",
+          "status": "PASS",
+          "reason_code": "G2_PASS",
+          "automation_tier": "DETERMINISTIC_AUTO_WITH_CHECKER_SPOT_CHECK",
+          "evidence_ref": "fixture-ref:g0e/gate/g2-branch-evidence",
+          "paper_digest": "sha256:4fd3f0054e2b5d90db2d1b25a2b61061f19da1b8bd5dc6456a5aba0d36c135db",
+          "checker_non_author": true,
+          "real_tool_call": false,
+          "cross_volume_refs_resolved": true
+        },
+        "G3": {
+          "layer": "G3",
+          "status": "PASS",
+          "reason_code": "G3_PASS",
+          "automation_tier": "SEMI_AUTO_STRUCTURAL_MAPPING_PLUS_INDEPENDENT_SOURCE",
+          "evidence_ref": "fixture-ref:g0e/gate/g3-branch-evidence",
+          "paper_digest": "sha256:778f56d90c7e4d90da77121b59075d9cda87940de4d6dd75adce9b014772d29c",
+          "checker_non_author": true,
+          "real_tool_call": false,
+          "hmgf_mechanisms_mapped": 4
+        },
+        "G4": {
+          "layer": "G4",
+          "status": "PASS",
+          "reason_code": "G4_PASS_ANCHORED",
+          "automation_tier": "SEARCH_AND_MATCH_AUTO_SUPPORT_REFUTE_JUDGMENT_SEMI_AUTO",
+          "evidence_ref": "fixture-ref:g0e/gate/g4-branch-evidence",
+          "paper_digest": "sha256:5941db644653c38304feec195db53a01973aac3d34e26215417c1af88def1b8d",
+          "checker_non_author": true,
+          "real_tool_call": false,
+          "external_window_start": "2026-11-01",
+          "counter_search_receipt": true,
+          "support_sources_count": 1,
+          "source_grade": "INDEPENDENT_OR_PEER_REVIEWED_FIXTURE_LABEL",
+          "vendor_only_support": false,
+          "philosophy_religion_register_ref": "fixture-ref:g0e/gate/philo-separate-001",
+          "philosophy_religion_used_as_engineering_evidence": false,
+          "no_anchor": false,
+          "no_anchor_marked": false,
+          "anchor_downgraded": false,
+          "claim_downgrade_steps": 0
+        }
+      },
+      "plus1": {
+        "eligible": true,
+        "run": true,
+        "result": "FAIL",
+        "reason_code": "PLUS1_FAILED_RCA",
+        "experiment_receipt_ref": "fixture-ref:g0e/gate/plus1-experiment-paper",
+        "independent_acceptance": {
+          "actor_id": "ACT-GATE-ACCEPTOR-FIXTURE",
+          "role": "ACCEPTOR",
+          "non_author": true,
+          "fixture_only": true,
+          "result": "FAIL"
+        },
+        "failure_attribution": "DECODING_FOUNDATION",
+        "real_experiment_run": false,
+        "paper_candidate_pass": false,
+        "experiment_failure_report_ref": "fixture-ref:g0e/gate/plus1-failure-report"
+      },
+      "paper_candidate_pass": false,
+      "disposition": "RETURN_TO_DECODING_TRACK_PLUS1_FAIL_RCA",
+      "return_to_decoding_track": true,
+      "rca_required": true,
+      "reentry_required": true,
+      "rerun_full_4plus1": true,
+      "required_repair": "RCA_DECODING_TRACK_REPAIR_THEN_RERUN_FULL_4PLUS1",
+      "rca_ref": "fixture-ref:g0e/gate/rca-plus1-fail-001",
+      "final_release": false,
+      "real_e12_effect": false,
+      "paper_only": true
+    }
+  ],
+  "zero_effect": {
+    "declared": true,
+    "external_effects": 0,
+    "real_e12_execution": 0,
+    "real_tool_or_engine_calls": 0,
+    "network_calls": 0,
+    "real_file_writes_outside_lane": 0,
+    "formal_ledger_writes": 0,
+    "credentials_used": 0,
+    "real_dispatch": 0
+  }
+}

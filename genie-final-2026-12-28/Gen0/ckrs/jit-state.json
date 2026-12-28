@@ -1,0 +1,478 @@
+{
+  "schema_version": 1,
+  "kind": "OutcomeJitDag",
+  "created_at": "2026-12-28T09:12:11.017759+00:00",
+  "status": "COMPLETE",
+  "brief_sha256": "40a3bc2418bc315d73939fe9862fa7b3c57913417394733a4dabfd49e2a8480c",
+  "brief_kind": "ResearchBrief",
+  "research_mode": "adaptive",
+  "outcome_contract": {
+    "schema_version": 1,
+    "kind": "OutcomeContract",
+    "objective": "GENIE-FINAL-GEN0：依研究包28號Gen0工單，做紙面定版與E0唯讀盤點。原始意圖、設計原意、需求、痛點、功能、定位、目標；比較並解門檻互斥；反證挑戰；RCA根因與取捨成本風險；建議。交付4+1 GATE可執行schema、門檻表vNext補齊N/D/J/S/T/F、法位/狀態單一表、E0現測7,190項L0/L1範圍凍結、紙面全鏈演練與缺口銷帳；不施工、不接線、不裝引擎、不真派工、不產正式帳本效果、不改原件；證據與限制明列。",
+    "language": "zh-Hant",
+    "research_mode": "adaptive",
+    "requested_dimensions": [
+      "original_intent",
+      "design_intent",
+      "requirements",
+      "pain_points",
+      "functions",
+      "positioning",
+      "goals",
+      "comparison",
+      "counterevidence",
+      "root_cause",
+      "tradeoffs",
+      "recommendation",
+      "evidence",
+      "limitations"
+    ],
+    "minimum_depth": "multi_lane",
+    "evidence_policy": {
+      "citations": "exact_readable_locator_and_excerpt",
+      "min_independent_origins_for_verified": 2,
+      "semantic_alignment_required_for_material_verified": true,
+      "semantic_alignment_if_absent": "NOT_PERFORMED",
+      "challenge_policy": "trigger_only",
+      "preserve_contrary_evidence": true,
+      "missing_source_is_not_zero_results": true
+    },
+    "budget_profile": {
+      "reference_baseline": "native",
+      "soft_multipliers": {
+        "wall": 1.5,
+        "total_tokens": 2.0
+      },
+      "hard_stop_policy": "stop_or_degrade_before_overrun; never invent telemetry",
+      "token_allocation_targets": {
+        "core_reading_reasoning_report": 0.6,
+        "evidence_and_citations": 0.15,
+        "triggered_verification": 0.1,
+        "orchestration_and_artifacts_max": 0.1
+      },
+      "enforcement": "ADVISORY_UNLESS_HOST_BUDGET_LEDGER_ENFORCED"
+    },
+    "canonical_report": "research-report.md",
+    "required_sections": [
+      "summary",
+      "findings",
+      "evidence",
+      "limitations"
+    ],
+    "lazy_artifacts": [
+      "evidence-ledger.md",
+      "coverage-matrix.csv",
+      "source-manifest.json",
+      "reverse-audit.md",
+      "intent-quotes.md"
+    ],
+    "artifact_policy": "materialize_only_when_requested_or_gap_requires",
+    "coverage_obligations": {
+      "requested_dimensions": [
+        "original_intent",
+        "design_intent",
+        "requirements",
+        "pain_points",
+        "functions",
+        "positioning",
+        "goals",
+        "comparison",
+        "counterevidence",
+        "root_cause",
+        "tradeoffs",
+        "recommendation",
+        "evidence",
+        "limitations"
+      ],
+      "source_inventory_required": true,
+      "later_or_contrary_sources_required": true,
+      "minimum_depth": "multi_lane",
+      "audit_thresholds": {
+        "min_locators": 12,
+        "min_distinct_source_files": 3,
+        "min_source_coverage_ratio": 0.25,
+        "strict_coverage_recommended": true,
+        "min_source_coverage_note": "ratio of referenced filenames to authorized source inventory; advisory heuristic, not proof of reading"
+      }
+    },
+    "dynamic_dag": {
+      "controller": "ckrs jit-init / jit-advance / jit-status",
+      "executable": true,
+      "static_bundle_is_dag": false,
+      "nodes": [
+        {
+          "id": "O0",
+          "purpose": "corpus map and prompt obligations",
+          "trigger": "always"
+        },
+        {
+          "id": "O1",
+          "purpose": "parallel targeted retrieval",
+          "trigger": "always"
+        },
+        {
+          "id": "O2",
+          "purpose": "coverage outline across requested dimensions",
+          "trigger": "always"
+        },
+        {
+          "id": "O3",
+          "purpose": "deep read and cross-document synthesis",
+          "trigger": "always"
+        },
+        {
+          "id": "O4",
+          "purpose": "coverage gap check",
+          "trigger": "always"
+        },
+        {
+          "id": "O1b",
+          "purpose": "JIT targeted re-read on coverage gap",
+          "trigger": "gap_detected",
+          "optional": true
+        },
+        {
+          "id": "O3b",
+          "purpose": "JIT gap synthesis then O4 recheck",
+          "trigger": "gap_detected",
+          "optional": true
+        },
+        {
+          "id": "O5",
+          "purpose": "material-claim provenance and evidence axes",
+          "trigger": "when_material_claims"
+        },
+        {
+          "id": "O6",
+          "purpose": "triggered challenge or independent check",
+          "trigger": "contrary_or_high_risk_or_decision_flip",
+          "optional": true
+        },
+        {
+          "id": "O7",
+          "purpose": "single canonical report finalization",
+          "trigger": "always"
+        },
+        {
+          "id": "O8",
+          "purpose": "coverage, citations, manifest, budget and consistency check",
+          "trigger": "always"
+        }
+      ]
+    },
+    "completion_criteria": [
+      "canonical report covers every requested dimension or records an explicit gap",
+      "run report-audit and resolve missing dimensions / coverage gaps before finalization",
+      "material findings bind to readable original locators and exact excerpts",
+      "material claims keep provenance, independence, semantic alignment and challenge distinct",
+      "coverage records HIT/NO_MATCH/unavailable/skipped honestly",
+      "limits, alternatives and contrary evidence are preserved",
+      "single canonical report is self-sufficient; lazy artifacts are materialized only when required",
+      "challenge runs only on trigger; semantic alignment is never claimed when NOT_PERFORMED"
+    ]
+  },
+  "requested_dimensions": [
+    "original_intent",
+    "design_intent",
+    "requirements",
+    "pain_points",
+    "functions",
+    "positioning",
+    "goals",
+    "comparison",
+    "counterevidence",
+    "root_cause",
+    "tradeoffs",
+    "recommendation",
+    "evidence",
+    "limitations"
+  ],
+  "canonical_report": "research-report.md",
+  "lazy_artifacts": [
+    "evidence-ledger.md",
+    "coverage-matrix.csv",
+    "source-manifest.json",
+    "reverse-audit.md",
+    "intent-quotes.md"
+  ],
+  "artifact_policy": "materialize_only_when_requested_or_gap_requires",
+  "budget_profile": {
+    "reference_baseline": "native",
+    "soft_multipliers": {
+      "wall": 1.5,
+      "total_tokens": 2.0
+    },
+    "hard_stop_policy": "stop_or_degrade_before_overrun; never invent telemetry",
+    "token_allocation_targets": {
+      "core_reading_reasoning_report": 0.6,
+      "evidence_and_citations": 0.15,
+      "triggered_verification": 0.1,
+      "orchestration_and_artifacts_max": 0.1
+    },
+    "enforcement": "ADVISORY_UNLESS_HOST_BUDGET_LEDGER_ENFORCED"
+  },
+  "budget_file_ref": null,
+  "nodes": {
+    "O0": {
+      "id": "O0",
+      "depends_on": [],
+      "purpose": "corpus map and prompt obligations",
+      "trigger": "always",
+      "budget_role": "orchestration",
+      "status": "DONE",
+      "attempts": 1,
+      "evidence_refs": [
+        "evidence/GEN0-SNAPSHOT-BEFORE.json",
+        "P0-STATUS-READONLY.json"
+      ],
+      "note": "corpus/inputs mapped; P0 readonly status captured"
+    },
+    "O1": {
+      "id": "O1",
+      "depends_on": [
+        "O0"
+      ],
+      "purpose": "parallel targeted retrieval",
+      "trigger": "always",
+      "budget_role": "core_reading",
+      "status": "DONE",
+      "attempts": 1,
+      "evidence_refs": [
+        "ckrs/brief.json",
+        "evidence/GEN0-SNAPSHOT-BEFORE.json"
+      ],
+      "note": "parallel targeted retrieval across 28 Gen0 inputs and lanes A-E"
+    },
+    "O2": {
+      "id": "O2",
+      "depends_on": [
+        "O1"
+      ],
+      "purpose": "coverage outline across requested dimensions",
+      "trigger": "always",
+      "budget_role": "core_reading",
+      "status": "DONE",
+      "attempts": 1,
+      "evidence_refs": [
+        "ckrs/research-report.md"
+      ],
+      "note": "coverage outline covers 14 requested dimensions"
+    },
+    "O3": {
+      "id": "O3",
+      "depends_on": [
+        "O2"
+      ],
+      "purpose": "deep read and cross-document synthesis",
+      "trigger": "always",
+      "budget_role": "core_reading",
+      "status": "DONE",
+      "attempts": 1,
+      "evidence_refs": [
+        "ckrs/research-report.md"
+      ],
+      "note": "deep read and cross-document synthesis of Gen0 outputs and source claims"
+    },
+    "O4": {
+      "id": "O4",
+      "depends_on": [
+        "O3"
+      ],
+      "purpose": "coverage gap check",
+      "trigger": "always",
+      "budget_role": "orchestration",
+      "status": "DONE",
+      "attempts": 1,
+      "evidence_refs": [
+        "evidence/GEN0-SANITY.json"
+      ],
+      "note": "coverage gap check: 14/14 dimensions covered; 108/108 explicit locators valid; 168/394 source files referenced (0.4264)"
+    },
+    "O5": {
+      "id": "O5",
+      "depends_on": [
+        "O3"
+      ],
+      "purpose": "material-claim provenance and evidence axes",
+      "trigger": "when_material_claims",
+      "budget_role": "evidence",
+      "status": "DONE",
+      "attempts": 1,
+      "evidence_refs": [
+        "ckrs/report-audit.json",
+        "03_GAP_CLOSURE.tsv"
+      ],
+      "note": "material claims bound to file locators and receipts; provenance/independence/semantic alignment kept distinct"
+    },
+    "O6": {
+      "id": "O6",
+      "depends_on": [
+        "O4",
+        "O5"
+      ],
+      "purpose": "triggered challenge or independent check",
+      "trigger": "contrary_or_high_risk_or_decision_flip",
+      "budget_role": "triggered_verification",
+      "optional": true,
+      "status": "DONE",
+      "attempts": 1,
+      "evidence_refs": [
+        "03_GAP_CLOSURE.tsv",
+        "authority/AUTHORITY-STATUS.md"
+      ],
+      "note": "triggered: contrary evidence and high-risk P0/Gen1 boundary; independent challenge recorded in research-report section 9"
+    },
+    "O7": {
+      "id": "O7",
+      "depends_on": [
+        "O4",
+        "O5",
+        "O6"
+      ],
+      "purpose": "single canonical report finalization",
+      "trigger": "always",
+      "budget_role": "core_reading",
+      "status": "DONE",
+      "attempts": 1,
+      "evidence_refs": [
+        "ckrs/research-report.md",
+        "00_GEN0_EXIT_REPORT.md"
+      ],
+      "note": "single canonical report finalized with 14 dimensions and explicit locators"
+    },
+    "O8": {
+      "id": "O8",
+      "depends_on": [
+        "O7"
+      ],
+      "purpose": "coverage, citations, manifest, budget and consistency check",
+      "trigger": "always",
+      "budget_role": "orchestration",
+      "status": "DONE",
+      "attempts": 1,
+      "evidence_refs": [
+        "ckrs/report-audit.json",
+        "evidence/GEN0-SANITY.json"
+      ],
+      "note": "report audit ok=true errors=0; sanity 17/17 PASS; JIT required_missing empty"
+    }
+  },
+  "triggered": true,
+  "gaps": [],
+  "gap_rounds": 0,
+  "artifacts": [],
+  "events": [
+    {
+      "at": "2026-12-28T09:13:31.207789+00:00",
+      "node": "O0",
+      "status": "DONE",
+      "note": "corpus/inputs mapped; P0 readonly status captured",
+      "evidence_refs": [
+        "evidence/GEN0-SNAPSHOT-BEFORE.json",
+        "P0-STATUS-READONLY.json"
+      ],
+      "gaps": [],
+      "triggered": false
+    },
+    {
+      "at": "2026-12-28T09:48:58.830681+00:00",
+      "node": "O1",
+      "status": "DONE",
+      "note": "parallel targeted retrieval across 28 Gen0 inputs and lanes A-E",
+      "evidence_refs": [
+        "ckrs/brief.json",
+        "evidence/GEN0-SNAPSHOT-BEFORE.json"
+      ],
+      "gaps": [],
+      "triggered": false
+    },
+    {
+      "at": "2026-12-28T09:48:59.187276+00:00",
+      "node": "O2",
+      "status": "DONE",
+      "note": "coverage outline covers 14 requested dimensions",
+      "evidence_refs": [
+        "ckrs/research-report.md"
+      ],
+      "gaps": [],
+      "triggered": false
+    },
+    {
+      "at": "2026-12-28T09:48:59.543357+00:00",
+      "node": "O3",
+      "status": "DONE",
+      "note": "deep read and cross-document synthesis of Gen0 outputs and source claims",
+      "evidence_refs": [
+        "ckrs/research-report.md"
+      ],
+      "gaps": [],
+      "triggered": false
+    },
+    {
+      "at": "2026-12-28T09:48:59.891995+00:00",
+      "node": "O4",
+      "status": "DONE",
+      "note": "coverage gap check: 14/14 dimensions covered; 108/108 explicit locators valid; 168/394 source files referenced (0.4264)",
+      "evidence_refs": [
+        "evidence/GEN0-SANITY.json"
+      ],
+      "gaps": [],
+      "triggered": false
+    },
+    {
+      "at": "2026-12-28T09:49:00.259570+00:00",
+      "node": "O5",
+      "status": "DONE",
+      "note": "material claims bound to file locators and receipts; provenance/independence/semantic alignment kept distinct",
+      "evidence_refs": [
+        "ckrs/report-audit.json",
+        "03_GAP_CLOSURE.tsv"
+      ],
+      "gaps": [],
+      "triggered": false
+    },
+    {
+      "at": "2026-12-28T09:49:00.616667+00:00",
+      "node": "O6",
+      "status": "DONE",
+      "note": "triggered: contrary evidence and high-risk P0/Gen1 boundary; independent challenge recorded in research-report section 9",
+      "evidence_refs": [
+        "03_GAP_CLOSURE.tsv",
+        "authority/AUTHORITY-STATUS.md"
+      ],
+      "gaps": [],
+      "triggered": true
+    },
+    {
+      "at": "2026-12-28T09:49:00.981270+00:00",
+      "node": "O7",
+      "status": "DONE",
+      "note": "single canonical report finalized with 14 dimensions and explicit locators",
+      "evidence_refs": [
+        "ckrs/research-report.md",
+        "00_GEN0_EXIT_REPORT.md"
+      ],
+      "gaps": [],
+      "triggered": true
+    },
+    {
+      "at": "2026-12-28T09:49:01.327890+00:00",
+      "node": "O8",
+      "status": "DONE",
+      "note": "report audit ok=true errors=0; sanity 17/17 PASS; JIT required_missing empty",
+      "evidence_refs": [
+        "ckrs/report-audit.json",
+        "evidence/GEN0-SANITY.json"
+      ],
+      "gaps": [],
+      "triggered": true
+    }
+  ],
+  "updated_at": "2026-12-28T09:49:01.327890+00:00",
+  "budget_snapshot": null,
+  "budget_blocked": false,
+  "next_actions": [],
+  "required_missing": [],
+  "pending_gap_closure": false
+}

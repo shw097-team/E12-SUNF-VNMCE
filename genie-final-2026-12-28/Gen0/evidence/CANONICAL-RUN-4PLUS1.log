@@ -1,0 +1,24 @@
+suite_result=PASS exit=0 total=22 positive_pass=1/1 negative_fail=21/21 matched=22
+PASS fixtures/positive_case.json codes=- matched=True
+FAIL fixtures/negative_g1_fail.json codes=G1_ORPHAN matched=True
+FAIL fixtures/negative_g2_fail.json codes=G2_UNRESOLVED_CONFLICT matched=True
+FAIL fixtures/negative_g3_fail.json codes=G3_SEMANTIC_DRIFT matched=True
+FAIL fixtures/negative_g4_fail.json codes=G4_COUNTER_SEARCH_MISSING matched=True
+FAIL fixtures/negative_candidate_missing_prerequisite.json codes=CANDIDATE_PREREQUISITE_MISSING matched=True
+FAIL fixtures/negative_no_anchor_not_downgraded.json codes=G4_NO_ANCHOR_DOWNGRADE matched=True
+FAIL fixtures/negative_philosophy_religion_as_engineering_evidence.json codes=G4_PHILO_RELIGION_MISUSED matched=True
+FAIL fixtures/negative_plus1_not_run.json codes=PLUS1_NOT_RUN matched=True
+FAIL fixtures/negative_plus1_fail_without_rca.json codes=PLUS1_FAILED_RCA matched=True
+FAIL fixtures/negative_uncalibrated_checker.json codes=GATE_UNCALIBRATED_CHECKER matched=True
+FAIL fixtures/negative_holdout_missed.json codes=GATE_HOLDOUT_MISSED,GATE_VERSION_UNQUALIFIED matched=True
+FAIL fixtures/negative_cost_overflow_no_downgrade.json codes=GATE_COST_OVERFLOW matched=True
+FAIL fixtures/negative_post_hoc_gate_change.json codes=GATE_POST_HOC_TUNING matched=True
+FAIL fixtures/negative_automation_overclaim.json codes=GATE_AUTOMATION_OVERCLAIM matched=True
+FAIL fixtures/negative_four_of_four_direct_final_pass.json codes=FOUR_OF_FOUR_NOT_FINAL_PASS,PLUS1_NOT_RUN matched=True
+FAIL fixtures/negative_unregistered_field.json codes=GATE_UNREGISTERED_FIELD matched=True
+FAIL fixtures/negative_unknown_enters_plus1.json codes=FOUR_OF_FOUR_NOT_FINAL_PASS,G3_UNKNOWN,G3_UNMAPPED_OBLIGATION,UNKNOWN_BLOCKS_PLUS1 matched=True
+FAIL fixtures/negative_calibration_floor_and_ci_fail.json codes=GATE_FALSE_RELEASE_CI_EXCEEDED,GATE_SAMPLE_FLOOR_NOT_MET,GATE_UNCALIBRATED_CHECKER matched=True
+FAIL fixtures/negative_role_separation_violation.json codes=ROLE_SEPARATION_VIOLATION matched=True
+FAIL fixtures/negative_plus1_self_acceptance.json codes=PLUS1_SELF_ACCEPT matched=True
+FAIL fixtures/negative_known_bad_missed.json codes=GATE_KNOWN_BAD_MISSED,GATE_VERSION_UNQUALIFIED matched=True
+wrote=C:\Projects\Agent_Workspace\E12 & SUNF-VNMCE_Workspace\research\2026-12-27_五SESSION_SUNF-VNMCE整合研究包\28_最終研究AES-CKRS_GENIE五件全域整合\Gen0\gate\VALIDATION-RESULTS.json

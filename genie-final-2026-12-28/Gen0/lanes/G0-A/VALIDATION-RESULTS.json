@@ -1,0 +1,791 @@
+{
+  "schema_version": "validation-results/0.1.0",
+  "paper_status": "PROPOSED_GEN0_PAPER",
+  "validator": "validate_gate.py",
+  "validator_version": "0.1.0",
+  "python_version": "3.12.16",
+  "generated_at": "2026-12-28T09:27:29Z",
+  "invocation": [
+    "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1221-1159-0_26.1221.1159.0_x64__3k8sg7r9htsxt\\dependencies\\python\\python.exe",
+    "validate_gate.py"
+  ],
+  "schema_path": "four_plus_one_gate.schema.json",
+  "schema_sha256": "d8b14d232616f4f8da81edfaf04257494d1b901643d4e8b15b65ae700d93d1a1",
+  "manifest_path": "fixtures/MANIFEST.json",
+  "manifest_sha256": "7ce5191b50acdcb55cf4db79b0ec8c6400623b9981c54b620482be6f5832ba34",
+  "summary": {
+    "total_fixtures": 22,
+    "positive_total": 1,
+    "positive_actual_pass": 1,
+    "negative_total": 21,
+    "negative_actual_fail": 21,
+    "expectations_matched": 22,
+    "unexpected": 0,
+    "positive_passed": true,
+    "all_negative_failed": true,
+    "all_fail_codes_matched": true,
+    "suite_result": "PASS",
+    "suite_exit_code": 0
+  },
+  "results": [
+    {
+      "fixture": "fixtures/positive_case.json",
+      "kind": "positive",
+      "requirement": "4/4 PASS -> +1 PASS and independent acceptance -> FINAL_PASS",
+      "fixture_sha256": "25b3cc249a705babec54367f944de20eb47783e1797adb1d4ca3aa4336228172",
+      "expected_audit_result": "PASS",
+      "actual_audit_result": "PASS",
+      "audit_exit_code": 0,
+      "schema_valid": true,
+      "schema_error_count": 0,
+      "business_violation_count": 0,
+      "fail_codes": [],
+      "expected_fail_codes": [],
+      "codes_match": true,
+      "expectation_matched": true,
+      "reason_details": []
+    },
+    {
+      "fixture": "fixtures/negative_g1_fail.json",
+      "kind": "negative",
+      "requirement": "G1 FAIL blocks +1",
+      "fixture_sha256": "2c2832610e8de8b569957dcafddeedc2ab8bb8e478d3702b90aadce8ceac1b2b",
+      "expected_audit_result": "FAIL",
+      "actual_audit_result": "FAIL",
+      "audit_exit_code": 1,
+      "schema_valid": true,
+      "schema_error_count": 0,
+      "business_violation_count": 1,
+      "fail_codes": [
+        "G1_ORPHAN"
+      ],
+      "expected_fail_codes": [
+        "G1_ORPHAN"
+      ],
+      "codes_match": true,
+      "expectation_matched": true,
+      "reason_details": [
+        {
+          "code": "G1_ORPHAN",
+          "origin": "business",
+          "path": "$.layers.G1.checks.no_orphan_claims",
+          "message": "G1 check no_orphan_claims is not true"
+        }
+      ]
+    },
+    {
+      "fixture": "fixtures/negative_g2_fail.json",
+      "kind": "negative",
+      "requirement": "G2 FAIL blocks +1",
+      "fixture_sha256": "a24d3cb6e14d167ec1fa7beb07723c033f95d5f9cbb0264063ab746cc7da4c08",
+      "expected_audit_result": "FAIL",
+      "actual_audit_result": "FAIL",
+      "audit_exit_code": 1,
+      "schema_valid": true,
+      "schema_error_count": 0,
+      "business_violation_count": 2,
+      "fail_codes": [
+        "G2_UNRESOLVED_CONFLICT"
+      ],
+      "expected_fail_codes": [
+        "G2_UNRESOLVED_CONFLICT"
+      ],
+      "codes_match": true,
+      "expectation_matched": true,
+      "reason_details": [
+        {
+          "code": "G2_UNRESOLVED_CONFLICT",
+          "origin": "business",
+          "path": "$.candidate.conflicts",
+          "message": "Open conflict 'CONFLICT-SYN-001' remains"
+        },
+        {
+          "code": "G2_UNRESOLVED_CONFLICT",
+          "origin": "business",
+          "path": "$.layers.G2.checks.conflicts_resolved",
+          "message": "G2 check conflicts_resolved is not true"
+        }
+      ]
+    },
+    {
+      "fixture": "fixtures/negative_g3_fail.json",
+      "kind": "negative",
+      "requirement": "G3 FAIL blocks +1",
+      "fixture_sha256": "6df8ef6c46edf7c00e6f84c2479a958aec155b343bace764f8deeae9ba6b7fb0",
+      "expected_audit_result": "FAIL",
+      "actual_audit_result": "FAIL",
+      "audit_exit_code": 1,
+      "schema_valid": true,
+      "schema_error_count": 0,
+      "business_violation_count": 1,
+      "fail_codes": [
+        "G3_SEMANTIC_DRIFT"
+      ],
+      "expected_fail_codes": [
+        "G3_SEMANTIC_DRIFT"
+      ],
+      "codes_match": true,
+      "expectation_matched": true,
+      "reason_details": [
+        {
+          "code": "G3_SEMANTIC_DRIFT",
+          "origin": "business",
+          "path": "$.layers.G3.checks.semantic_drift_zero",
+          "message": "G3 check semantic_drift_zero is not true"
+        }
+      ]
+    },
+    {
+      "fixture": "fixtures/negative_g4_fail.json",
+      "kind": "negative",
+      "requirement": "G4 FAIL blocks +1",
+      "fixture_sha256": "75e8034b310a83da1f5186e77d2be8d2cf94e39c071fc9ee0a2578131fd47b5e",
+      "expected_audit_result": "FAIL",
+      "actual_audit_result": "FAIL",
+      "audit_exit_code": 1,
+      "schema_valid": true,
+      "schema_error_count": 0,
+      "business_violation_count": 3,
+      "fail_codes": [
+        "G4_COUNTER_SEARCH_MISSING"
+      ],
+      "expected_fail_codes": [
+        "G4_COUNTER_SEARCH_MISSING"
+      ],
+      "codes_match": true,
+      "expectation_matched": true,
+      "reason_details": [
+        {
+          "code": "G4_COUNTER_SEARCH_MISSING",
+          "origin": "business",
+          "path": "$.layers.G4.checks.counter_search_complete",
+          "message": "G4 check counter_search_complete is not true"
+        },
+        {
+          "code": "G4_COUNTER_SEARCH_MISSING",
+          "origin": "business",
+          "path": "$.layers.G4.search_registration.queries",
+          "message": "No pre-registered COUNTER_EVIDENCE query"
+        },
+        {
+          "code": "G4_COUNTER_SEARCH_MISSING",
+          "origin": "business",
+          "path": "$.layers.G4.coverage",
+          "message": "Counter-evidence receipt coverage is incomplete"
+        }
+      ]
+    },
+    {
+      "fixture": "fixtures/negative_candidate_missing_prerequisite.json",
+      "kind": "negative",
+      "requirement": "Missing candidate prerequisite fails closed",
+      "fixture_sha256": "6aa366b61461d37e90b46842d4914c7bd839d36134a5c5c4cc7451c6461c5488",
+      "expected_audit_result": "FAIL",
+      "actual_audit_result": "FAIL",
+      "audit_exit_code": 1,
+      "schema_valid": false,
+      "schema_error_count": 1,
+      "business_violation_count": 0,
+      "fail_codes": [
+        "CANDIDATE_PREREQUISITE_MISSING"
+      ],
+      "expected_fail_codes": [
+        "CANDIDATE_PREREQUISITE_MISSING"
+      ],
+      "codes_match": true,
+      "expectation_matched": true,
+      "reason_details": [
+        {
+          "code": "CANDIDATE_PREREQUISITE_MISSING",
+          "origin": "schema",
+          "keyword": "required",
+          "path": "$.candidate",
+          "message": "Missing required property 'checker_signature'"
+        }
+      ]
+    },
+    {
+      "fixture": "fixtures/negative_no_anchor_not_downgraded.json",
+      "kind": "negative",
+      "requirement": "G4 no-anchor claim without downgrade marker fails",
+      "fixture_sha256": "7c8a43e6e478adc27dfc20a38582c4a5ea6f981b6244610f9e8d958513391f96",
+      "expected_audit_result": "FAIL",
+      "actual_audit_result": "FAIL",
+      "audit_exit_code": 1,
+      "schema_valid": true,
+      "schema_error_count": 0,
+      "business_violation_count": 1,
+      "fail_codes": [
+        "G4_NO_ANCHOR_DOWNGRADE"
+      ],
+      "expected_fail_codes": [
+        "G4_NO_ANCHOR_DOWNGRADE"
+      ],
+      "codes_match": true,
+      "expectation_matched": true,
+      "reason_details": [
+        {
+          "code": "G4_NO_ANCHOR_DOWNGRADE",
+          "origin": "business",
+          "path": "$.layers.G4.mechanisms['MECH-SYN-003']",
+          "message": "No external anchor requires a declared downgrade before PASS"
+        }
+      ]
+    },
+    {
+      "fixture": "fixtures/negative_philosophy_religion_as_engineering_evidence.json",
+      "kind": "negative",
+      "requirement": "Philosophy/religion cannot be engineering support",
+      "fixture_sha256": "1fb28520ab5de88ff2ddfbc60988b49a1048253822d5e914b28e7fa442fcd97b",
+      "expected_audit_result": "FAIL",
+      "actual_audit_result": "FAIL",
+      "audit_exit_code": 1,
+      "schema_valid": true,
+      "schema_error_count": 0,
+      "business_violation_count": 2,
+      "fail_codes": [
+        "G4_PHILO_RELIGION_MISUSED"
+      ],
+      "expected_fail_codes": [
+        "G4_PHILO_RELIGION_MISUSED"
+      ],
+      "codes_match": true,
+      "expectation_matched": true,
+      "reason_details": [
+        {
+          "code": "G4_PHILO_RELIGION_MISUSED",
+          "origin": "business",
+          "path": "$.layers.G4.philosophy_religion_register",
+          "message": "Philosophy/religion records are semantic provenance only and carry zero engineering weight"
+        },
+        {
+          "code": "G4_PHILO_RELIGION_MISUSED",
+          "origin": "business",
+          "path": "$.layers.G4.mechanisms['MECH-SYN-002']",
+          "message": "Philosophy/religion source is cited as engineering support or counter-evidence"
+        }
+      ]
+    },
+    {
+      "fixture": "fixtures/negative_plus1_not_run.json",
+      "kind": "negative",
+      "requirement": "4/4 PASS without +1 is not a complete gate package",
+      "fixture_sha256": "8ef19c4e424ba195f2d251c0337bc0eae3301689b7b739b8954eb7fb5b2b0641",
+      "expected_audit_result": "FAIL",
+      "actual_audit_result": "FAIL",
+      "audit_exit_code": 1,
+      "schema_valid": true,
+      "schema_error_count": 0,
+      "business_violation_count": 1,
+      "fail_codes": [
+        "PLUS1_NOT_RUN"
+      ],
+      "expected_fail_codes": [
+        "PLUS1_NOT_RUN"
+      ],
+      "codes_match": true,
+      "expectation_matched": true,
+      "reason_details": [
+        {
+          "code": "PLUS1_NOT_RUN",
+          "origin": "business",
+          "path": "$.plus1.status",
+          "message": "G1-G4 all PASS but the mandatory +1 experiment/acceptance has not run"
+        }
+      ]
+    },
+    {
+      "fixture": "fixtures/negative_plus1_fail_without_rca.json",
+      "kind": "negative",
+      "requirement": "+1 FAIL without RCA fails",
+      "fixture_sha256": "8ce968c8adcb1389d4b107d62a76d9a1e1b4fde1786b4a3c525ea9b5f8a2f58c",
+      "expected_audit_result": "FAIL",
+      "actual_audit_result": "FAIL",
+      "audit_exit_code": 1,
+      "schema_valid": true,
+      "schema_error_count": 0,
+      "business_violation_count": 1,
+      "fail_codes": [
+        "PLUS1_FAILED_RCA"
+      ],
+      "expected_fail_codes": [
+        "PLUS1_FAILED_RCA"
+      ],
+      "codes_match": true,
+      "expectation_matched": true,
+      "reason_details": [
+        {
+          "code": "PLUS1_FAILED_RCA",
+          "origin": "business",
+          "path": "$.plus1.rca",
+          "message": "+1 FAIL requires attribution, RCA, repair, calibration feedback, and full-rerun flag"
+        }
+      ]
+    },
+    {
+      "fixture": "fixtures/negative_uncalibrated_checker.json",
+      "kind": "negative",
+      "requirement": "Uncalibrated checker cannot release a layer",
+      "fixture_sha256": "4add17fe25773f3695495e08e89e7d3afdc5747166ce9f99a394616e2a89838c",
+      "expected_audit_result": "FAIL",
+      "actual_audit_result": "FAIL",
+      "audit_exit_code": 1,
+      "schema_valid": true,
+      "schema_error_count": 0,
+      "business_violation_count": 1,
+      "fail_codes": [
+        "GATE_UNCALIBRATED_CHECKER"
+      ],
+      "expected_fail_codes": [
+        "GATE_UNCALIBRATED_CHECKER"
+      ],
+      "codes_match": true,
+      "expectation_matched": true,
+      "reason_details": [
+        {
+          "code": "GATE_UNCALIBRATED_CHECKER",
+          "origin": "business",
+          "path": "$.layers.G3.checker",
+          "message": "Layer checker is not covered by a valid calibration"
+        }
+      ]
+    },
+    {
+      "fixture": "fixtures/negative_holdout_missed.json",
+      "kind": "negative",
+      "requirement": "Holdout miss makes the gate version unqualified",
+      "fixture_sha256": "0672456219450df8691613a8cf145dea2bf61f063206f49195d1054e2812799d",
+      "expected_audit_result": "FAIL",
+      "actual_audit_result": "FAIL",
+      "audit_exit_code": 1,
+      "schema_valid": true,
+      "schema_error_count": 0,
+      "business_violation_count": 2,
+      "fail_codes": [
+        "GATE_HOLDOUT_MISSED",
+        "GATE_VERSION_UNQUALIFIED"
+      ],
+      "expected_fail_codes": [
+        "GATE_HOLDOUT_MISSED",
+        "GATE_VERSION_UNQUALIFIED"
+      ],
+      "codes_match": true,
+      "expectation_matched": true,
+      "reason_details": [
+        {
+          "code": "GATE_HOLDOUT_MISSED",
+          "origin": "business",
+          "path": "$.dev_holdout.holdout_set.missed_case_ids",
+          "message": "Holdout missed one or more must-block cases"
+        },
+        {
+          "code": "GATE_VERSION_UNQUALIFIED",
+          "origin": "business",
+          "path": "$.dev_holdout.version_qualification.qualified",
+          "message": "Holdout miss makes the gate version unqualified"
+        }
+      ]
+    },
+    {
+      "fixture": "fixtures/negative_cost_overflow_no_downgrade.json",
+      "kind": "negative",
+      "requirement": "Cost overflow without downgrade fails",
+      "fixture_sha256": "a21e751e7cd95c0e8cb81edb2eafd01ca23f4ace1d4e6c2ccab6a140200f2884",
+      "expected_audit_result": "FAIL",
+      "actual_audit_result": "FAIL",
+      "audit_exit_code": 1,
+      "schema_valid": true,
+      "schema_error_count": 0,
+      "business_violation_count": 1,
+      "fail_codes": [
+        "GATE_COST_OVERFLOW"
+      ],
+      "expected_fail_codes": [
+        "GATE_COST_OVERFLOW"
+      ],
+      "codes_match": true,
+      "expectation_matched": true,
+      "reason_details": [
+        {
+          "code": "GATE_COST_OVERFLOW",
+          "origin": "business",
+          "path": "$.cost_funnel",
+          "message": "Track-2 quota exceeded without automatic core-first downgrade"
+        }
+      ]
+    },
+    {
+      "fixture": "fixtures/negative_post_hoc_gate_change.json",
+      "kind": "negative",
+      "requirement": "Post-hoc gate change fails",
+      "fixture_sha256": "08f5a659648e239e646cbc5fd6015277f2b7f57c1a8b6346d484f8be961aad94",
+      "expected_audit_result": "FAIL",
+      "actual_audit_result": "FAIL",
+      "audit_exit_code": 1,
+      "schema_valid": true,
+      "schema_error_count": 0,
+      "business_violation_count": 2,
+      "fail_codes": [
+        "GATE_POST_HOC_TUNING"
+      ],
+      "expected_fail_codes": [
+        "GATE_POST_HOC_TUNING"
+      ],
+      "codes_match": true,
+      "expectation_matched": true,
+      "reason_details": [
+        {
+          "code": "GATE_POST_HOC_TUNING",
+          "origin": "business",
+          "path": "$.pre_registration.frozen_before_candidate_evaluation",
+          "message": "Gate criteria were not frozen before candidate evaluation"
+        },
+        {
+          "code": "GATE_POST_HOC_TUNING",
+          "origin": "business",
+          "path": "$.pre_registration.post_hoc_modifications",
+          "message": "Post-hoc gate modifications are forbidden on the active policy version"
+        }
+      ]
+    },
+    {
+      "fixture": "fixtures/negative_automation_overclaim.json",
+      "kind": "negative",
+      "requirement": "Blanket full-automation claim fails",
+      "fixture_sha256": "48ab8e414d09da2499ab7a74ce0a20b2c61d44d00e3a1c05aef884f80305b846",
+      "expected_audit_result": "FAIL",
+      "actual_audit_result": "FAIL",
+      "audit_exit_code": 1,
+      "schema_valid": false,
+      "schema_error_count": 4,
+      "business_violation_count": 1,
+      "fail_codes": [
+        "GATE_AUTOMATION_OVERCLAIM"
+      ],
+      "expected_fail_codes": [
+        "GATE_AUTOMATION_OVERCLAIM"
+      ],
+      "codes_match": true,
+      "expectation_matched": true,
+      "reason_details": [
+        {
+          "code": "GATE_AUTOMATION_OVERCLAIM",
+          "origin": "schema",
+          "keyword": "enum",
+          "path": "$.automation_profile.overall_claim",
+          "message": "Value 'FULLY_AUTOMATED_END_TO_END' is not in allowed enum"
+        },
+        {
+          "code": "GATE_AUTOMATION_OVERCLAIM",
+          "origin": "schema",
+          "keyword": "const",
+          "path": "$.automation_profile.end_to_end_unattended_verified",
+          "message": "Expected constant False, got True"
+        },
+        {
+          "code": "GATE_AUTOMATION_OVERCLAIM",
+          "origin": "schema",
+          "keyword": "const",
+          "path": "$.automation_profile.full_autonomy_claimed",
+          "message": "Expected constant False, got True"
+        },
+        {
+          "code": "GATE_AUTOMATION_OVERCLAIM",
+          "origin": "schema",
+          "keyword": "const",
+          "path": "$.automation_profile.no_overall_full_automation_claim",
+          "message": "Expected constant True, got False"
+        },
+        {
+          "code": "GATE_AUTOMATION_OVERCLAIM",
+          "origin": "business",
+          "path": "$.automation_profile",
+          "message": "Overall end-to-end full automation is not permitted; only per-layer grading is valid"
+        }
+      ]
+    },
+    {
+      "fixture": "fixtures/negative_four_of_four_direct_final_pass.json",
+      "kind": "negative",
+      "requirement": "4/4 cannot be final PASS without +1",
+      "fixture_sha256": "99097f888e4965c18fc9d7bef14a898b50b8a70b949a0983c7ac58e2596d317a",
+      "expected_audit_result": "FAIL",
+      "actual_audit_result": "FAIL",
+      "audit_exit_code": 1,
+      "schema_valid": true,
+      "schema_error_count": 0,
+      "business_violation_count": 2,
+      "fail_codes": [
+        "FOUR_OF_FOUR_NOT_FINAL_PASS",
+        "PLUS1_NOT_RUN"
+      ],
+      "expected_fail_codes": [
+        "FOUR_OF_FOUR_NOT_FINAL_PASS",
+        "PLUS1_NOT_RUN"
+      ],
+      "codes_match": true,
+      "expectation_matched": true,
+      "reason_details": [
+        {
+          "code": "PLUS1_NOT_RUN",
+          "origin": "business",
+          "path": "$.plus1.status",
+          "message": "G1-G4 all PASS but the mandatory +1 experiment/acceptance has not run"
+        },
+        {
+          "code": "FOUR_OF_FOUR_NOT_FINAL_PASS",
+          "origin": "business",
+          "path": "$.verdict.decision",
+          "message": "FINAL_PASS requires G1-G4 PASS plus an executed +1 PASS and independent acceptance"
+        }
+      ]
+    },
+    {
+      "fixture": "fixtures/negative_unregistered_field.json",
+      "kind": "negative",
+      "requirement": "Unregistered fields are forbidden",
+      "fixture_sha256": "5661cc7a899203790d4b32c5b3b0c70a0997269ea9c247d64eac02202e338e51",
+      "expected_audit_result": "FAIL",
+      "actual_audit_result": "FAIL",
+      "audit_exit_code": 1,
+      "schema_valid": false,
+      "schema_error_count": 1,
+      "business_violation_count": 0,
+      "fail_codes": [
+        "GATE_UNREGISTERED_FIELD"
+      ],
+      "expected_fail_codes": [
+        "GATE_UNREGISTERED_FIELD"
+      ],
+      "codes_match": true,
+      "expectation_matched": true,
+      "reason_details": [
+        {
+          "code": "GATE_UNREGISTERED_FIELD",
+          "origin": "schema",
+          "keyword": "additionalProperties",
+          "path": "$.rogue_unregistered_field",
+          "message": "Additional property 'rogue_unregistered_field' is not allowed"
+        }
+      ]
+    },
+    {
+      "fixture": "fixtures/negative_unknown_enters_plus1.json",
+      "kind": "negative",
+      "requirement": "UNKNOWN cannot enter +1 or final PASS",
+      "fixture_sha256": "0d344c065491af0a8a6a375177e5f5eaecb7c4687ab2f3b7cd20f06ade11a5b8",
+      "expected_audit_result": "FAIL",
+      "actual_audit_result": "FAIL",
+      "audit_exit_code": 1,
+      "schema_valid": true,
+      "schema_error_count": 0,
+      "business_violation_count": 4,
+      "fail_codes": [
+        "FOUR_OF_FOUR_NOT_FINAL_PASS",
+        "G3_UNKNOWN",
+        "G3_UNMAPPED_OBLIGATION",
+        "UNKNOWN_BLOCKS_PLUS1"
+      ],
+      "expected_fail_codes": [
+        "FOUR_OF_FOUR_NOT_FINAL_PASS",
+        "G3_UNKNOWN",
+        "G3_UNMAPPED_OBLIGATION",
+        "UNKNOWN_BLOCKS_PLUS1"
+      ],
+      "codes_match": true,
+      "expectation_matched": true,
+      "reason_details": [
+        {
+          "code": "G3_UNKNOWN",
+          "origin": "business",
+          "path": "$.layers.G3.status",
+          "message": "G3 is UNKNOWN and cannot authorize promotion"
+        },
+        {
+          "code": "G3_UNMAPPED_OBLIGATION",
+          "origin": "business",
+          "path": "$.layers.G3.checks.unmapped_obligations_zero",
+          "message": "G3 check unmapped_obligations_zero is not true"
+        },
+        {
+          "code": "UNKNOWN_BLOCKS_PLUS1",
+          "origin": "business",
+          "path": "$.plus1",
+          "message": "+1 cannot run while any of G1-G4 is UNKNOWN"
+        },
+        {
+          "code": "FOUR_OF_FOUR_NOT_FINAL_PASS",
+          "origin": "business",
+          "path": "$.verdict.decision",
+          "message": "FINAL_PASS requires G1-G4 PASS plus an executed +1 PASS and independent acceptance"
+        }
+      ]
+    },
+    {
+      "fixture": "fixtures/negative_calibration_floor_and_ci_fail.json",
+      "kind": "negative",
+      "requirement": "Undersized/uncalibrated false-release confidence fails",
+      "fixture_sha256": "26b83681b8d7916d58e286c84ddddbdcb73378ca4cc2431b3a1b57b8238be03e",
+      "expected_audit_result": "FAIL",
+      "actual_audit_result": "FAIL",
+      "audit_exit_code": 1,
+      "schema_valid": true,
+      "schema_error_count": 0,
+      "business_violation_count": 8,
+      "fail_codes": [
+        "GATE_FALSE_RELEASE_CI_EXCEEDED",
+        "GATE_SAMPLE_FLOOR_NOT_MET",
+        "GATE_UNCALIBRATED_CHECKER"
+      ],
+      "expected_fail_codes": [
+        "GATE_FALSE_RELEASE_CI_EXCEEDED",
+        "GATE_SAMPLE_FLOOR_NOT_MET",
+        "GATE_UNCALIBRATED_CHECKER"
+      ],
+      "codes_match": true,
+      "expectation_matched": true,
+      "reason_details": [
+        {
+          "code": "GATE_SAMPLE_FLOOR_NOT_MET",
+          "origin": "business",
+          "path": "$.calibration.audited_n",
+          "message": "Calibration sample floor is not met or not pre-registered at the required floor"
+        },
+        {
+          "code": "GATE_FALSE_RELEASE_CI_EXCEEDED",
+          "origin": "business",
+          "path": "$.calibration",
+          "message": "False-release rate or 95% Wilson upper bound exceeds the pre-registered line"
+        },
+        {
+          "code": "GATE_UNCALIBRATED_CHECKER",
+          "origin": "business",
+          "path": "$.calibration",
+          "message": "Calibration claims validity but its floor/CI/arithmetic/layers/time checks fail"
+        },
+        {
+          "code": "GATE_UNCALIBRATED_CHECKER",
+          "origin": "business",
+          "path": "$.layers.G1.checker",
+          "message": "Layer checker is not covered by a valid calibration"
+        },
+        {
+          "code": "GATE_UNCALIBRATED_CHECKER",
+          "origin": "business",
+          "path": "$.layers.G2.checker",
+          "message": "Layer checker is not covered by a valid calibration"
+        },
+        {
+          "code": "GATE_UNCALIBRATED_CHECKER",
+          "origin": "business",
+          "path": "$.layers.G3.checker",
+          "message": "Layer checker is not covered by a valid calibration"
+        },
+        {
+          "code": "GATE_UNCALIBRATED_CHECKER",
+          "origin": "business",
+          "path": "$.layers.G4.checker",
+          "message": "Layer checker is not covered by a valid calibration"
+        },
+        {
+          "code": "GATE_UNCALIBRATED_CHECKER",
+          "origin": "business",
+          "path": "$.plus1.independent_acceptance",
+          "message": "+1 independent acceptor is not covered by a valid calibration"
+        }
+      ]
+    },
+    {
+      "fixture": "fixtures/negative_role_separation_violation.json",
+      "kind": "negative",
+      "requirement": "Maker/checker separation is mandatory",
+      "fixture_sha256": "ac009f79b4807854569a1fa15bb880984a79d6b1649f8c2fffa1a8e05ab3a3af",
+      "expected_audit_result": "FAIL",
+      "actual_audit_result": "FAIL",
+      "audit_exit_code": 1,
+      "schema_valid": true,
+      "schema_error_count": 0,
+      "business_violation_count": 1,
+      "fail_codes": [
+        "ROLE_SEPARATION_VIOLATION"
+      ],
+      "expected_fail_codes": [
+        "ROLE_SEPARATION_VIOLATION"
+      ],
+      "codes_match": true,
+      "expectation_matched": true,
+      "reason_details": [
+        {
+          "code": "ROLE_SEPARATION_VIOLATION",
+          "origin": "business",
+          "path": "$.candidate.checker_signature",
+          "message": "Candidate checker must be independent, fresh-context, and different-family"
+        }
+      ]
+    },
+    {
+      "fixture": "fixtures/negative_plus1_self_acceptance.json",
+      "kind": "negative",
+      "requirement": "+1 cannot be self-accepted by maker",
+      "fixture_sha256": "db1fa4b65d6b5f450e43be1b076e2b827bc24ccdc1a6b0b63f7c6701a6411a3c",
+      "expected_audit_result": "FAIL",
+      "actual_audit_result": "FAIL",
+      "audit_exit_code": 1,
+      "schema_valid": true,
+      "schema_error_count": 0,
+      "business_violation_count": 1,
+      "fail_codes": [
+        "PLUS1_SELF_ACCEPT"
+      ],
+      "expected_fail_codes": [
+        "PLUS1_SELF_ACCEPT"
+      ],
+      "codes_match": true,
+      "expectation_matched": true,
+      "reason_details": [
+        {
+          "code": "PLUS1_SELF_ACCEPT",
+          "origin": "business",
+          "path": "$.plus1.independent_acceptance",
+          "message": "Maker/author cannot be the independent +1 acceptor"
+        }
+      ]
+    },
+    {
+      "fixture": "fixtures/negative_known_bad_missed.json",
+      "kind": "negative",
+      "requirement": "Known-bad miss makes the gate version unqualified",
+      "fixture_sha256": "4670e77538895c9dc0f9d620b67c6b9993cc5a546c6b91bf5b662e1d8ff6a90a",
+      "expected_audit_result": "FAIL",
+      "actual_audit_result": "FAIL",
+      "audit_exit_code": 1,
+      "schema_valid": true,
+      "schema_error_count": 0,
+      "business_violation_count": 2,
+      "fail_codes": [
+        "GATE_KNOWN_BAD_MISSED",
+        "GATE_VERSION_UNQUALIFIED"
+      ],
+      "expected_fail_codes": [
+        "GATE_KNOWN_BAD_MISSED",
+        "GATE_VERSION_UNQUALIFIED"
+      ],
+      "codes_match": true,
+      "expectation_matched": true,
+      "reason_details": [
+        {
+          "code": "GATE_KNOWN_BAD_MISSED",
+          "origin": "business",
+          "path": "$.dev_holdout.known_bad_set.missed_case_ids",
+          "message": "Known-bad regression missed one or more must-block cases"
+        },
+        {
+          "code": "GATE_VERSION_UNQUALIFIED",
+          "origin": "business",
+          "path": "$.dev_holdout.version_qualification.qualified",
+          "message": "Known-bad miss makes the gate version unqualified"
+        }
+      ]
+    }
+  ]
+}

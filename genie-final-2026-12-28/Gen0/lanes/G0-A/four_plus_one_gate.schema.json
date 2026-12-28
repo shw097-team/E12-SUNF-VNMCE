@@ -1,0 +1,2185 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:gen0:paper:4plus1-gate:0.1.0",
+  "title": "PROPOSED_GEN0_PAPER Four-Plus-One Overlay Gate Artifact",
+  "description": "Paper-only strict schema for a 4+1 gate evidence package. It records, but does not itself prove, G1-G4, +1, per-layer automation, pre-registration, calibration, dev/holdout, cost funnel, verdict, receipt and typed reasons.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "paper_status",
+    "case_id",
+    "synthetic_only",
+    "candidate",
+    "pre_registration",
+    "automation_profile",
+    "dev_holdout",
+    "calibration",
+    "cost_funnel",
+    "layers",
+    "plus1",
+    "verdict",
+    "receipt",
+    "reasons"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "4plus1-gate/0.1.0"
+    },
+    "paper_status": {
+      "const": "PROPOSED_GEN0_PAPER"
+    },
+    "case_id": {
+      "type": "string",
+      "pattern": "^GATE-CASE-[A-Z0-9_-]+$"
+    },
+    "synthetic_only": {
+      "const": true
+    },
+    "candidate": {
+      "$ref": "#/$defs/candidate"
+    },
+    "pre_registration": {
+      "$ref": "#/$defs/pre_registration"
+    },
+    "automation_profile": {
+      "$ref": "#/$defs/automation_profile"
+    },
+    "dev_holdout": {
+      "$ref": "#/$defs/dev_holdout"
+    },
+    "calibration": {
+      "$ref": "#/$defs/calibration"
+    },
+    "cost_funnel": {
+      "$ref": "#/$defs/cost_funnel"
+    },
+    "layers": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["G1", "G2", "G3", "G4"],
+      "properties": {
+        "G1": {
+          "$ref": "#/$defs/g1_layer"
+        },
+        "G2": {
+          "$ref": "#/$defs/g2_layer"
+        },
+        "G3": {
+          "$ref": "#/$defs/g3_layer"
+        },
+        "G4": {
+          "$ref": "#/$defs/g4_layer"
+        }
+      }
+    },
+    "plus1": {
+      "$ref": "#/$defs/plus1"
+    },
+    "verdict": {
+      "$ref": "#/$defs/verdict"
+    },
+    "receipt": {
+      "$ref": "#/$defs/receipt"
+    },
+    "reasons": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/reason"
+      }
+    }
+  },
+  "$defs": {
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "iso_datetime": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\\.[0-9]+)?Z$"
+    },
+    "utc_date": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
+    "nonempty": {
+      "type": "string",
+      "minLength": 1
+    },
+    "code_string": {
+      "type": "string",
+      "pattern": "^[A-Z0-9_+]+$"
+    },
+    "evidence_cell": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["evidence_ref", "digest", "locator", "summary"],
+      "properties": {
+        "evidence_ref": {
+          "$ref": "#/$defs/nonempty"
+        },
+        "digest": {
+          "$ref": "#/$defs/sha256"
+        },
+        "locator": {
+          "$ref": "#/$defs/nonempty"
+        },
+        "summary": {
+          "$ref": "#/$defs/nonempty"
+        }
+      }
+    },
+    "checker_audit_sample": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["n", "population_n", "seed", "selection_method"],
+      "properties": {
+        "n": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "population_n": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "seed": {
+          "$ref": "#/$defs/nonempty"
+        },
+        "selection_method": {
+          "$ref": "#/$defs/nonempty"
+        }
+      }
+    },
+    "layer_checker": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "checker_id",
+        "role",
+        "model_family",
+        "independent_from_author",
+        "fresh_context",
+        "different_model_family",
+        "calibrated",
+        "calibration_id",
+        "audit_sample"
+      ],
+      "properties": {
+        "checker_id": {
+          "$ref": "#/$defs/nonempty"
+        },
+        "role": {
+          "const": "INDEPENDENT_CHECKER"
+        },
+        "model_family": {
+          "$ref": "#/$defs/nonempty"
+        },
+        "independent_from_author": {
+          "type": "boolean"
+        },
+        "fresh_context": {
+          "type": "boolean"
+        },
+        "different_model_family": {
+          "type": "boolean"
+        },
+        "calibrated": {
+          "type": "boolean"
+        },
+        "calibration_id": {
+          "$ref": "#/$defs/nonempty"
+        },
+        "audit_sample": {
+          "$ref": "#/$defs/checker_audit_sample"
+        }
+      }
+    },
+    "coverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["denominator", "processed", "unresolved", "coverage_rate"],
+      "properties": {
+        "denominator": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "processed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unresolved": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "coverage_rate": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    "candidate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "candidate_id",
+        "title",
+        "book_ids",
+        "source",
+        "four_layer_evidence",
+        "promotion",
+        "plus1_purpose",
+        "checker_signature",
+        "version_chain",
+        "conflicts",
+        "known_no_anchor_declaration",
+        "declared_claim_ceiling"
+      ],
+      "properties": {
+        "candidate_id": {
+          "type": "string",
+          "pattern": "^CAND-[A-Z0-9_-]+$"
+        },
+        "title": {
+          "$ref": "#/$defs/nonempty"
+        },
+        "book_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/nonempty"
+          }
+        },
+        "source": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["source_file", "sha256", "locator"],
+          "properties": {
+            "source_file": {
+              "$ref": "#/$defs/nonempty"
+            },
+            "sha256": {
+              "$ref": "#/$defs/sha256"
+            },
+            "locator": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["start_line", "end_line", "anchor_text"],
+              "properties": {
+                "start_line": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "end_line": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "anchor_text": {
+                  "$ref": "#/$defs/nonempty"
+                }
+              }
+            }
+          }
+        },
+        "four_layer_evidence": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["claim", "contract", "check", "measurement"],
+          "properties": {
+            "claim": {
+              "$ref": "#/$defs/evidence_cell"
+            },
+            "contract": {
+              "$ref": "#/$defs/evidence_cell"
+            },
+            "check": {
+              "$ref": "#/$defs/evidence_cell"
+            },
+            "measurement": {
+              "$ref": "#/$defs/evidence_cell"
+            }
+          }
+        },
+        "promotion": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["promotion_ref", "promotion_claim_ceiling", "basis_evidence_refs"],
+          "properties": {
+            "promotion_ref": {
+              "$ref": "#/$defs/nonempty"
+            },
+            "promotion_claim_ceiling": {
+              "enum": ["DESIGN_ONLY", "A_EXPERIMENT_ELIGIBLE", "A_EXPERIMENT_VERIFIED"]
+            },
+            "basis_evidence_refs": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "$ref": "#/$defs/nonempty"
+              }
+            }
+          }
+        },
+        "plus1_purpose": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "purpose_type",
+            "purpose_ref",
+            "experiment_plan_ref",
+            "expected_effect",
+            "falsification_condition"
+          ],
+          "properties": {
+            "purpose_type": {
+              "enum": ["A_EXPERIMENT_CANDIDATE", "ACCESS_0_REGISTRATION"]
+            },
+            "purpose_ref": {
+              "$ref": "#/$defs/nonempty"
+            },
+            "experiment_plan_ref": {
+              "$ref": "#/$defs/nonempty"
+            },
+            "expected_effect": {
+              "$ref": "#/$defs/nonempty"
+            },
+            "falsification_condition": {
+              "$ref": "#/$defs/nonempty"
+            }
+          }
+        },
+        "checker_signature": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "author_id",
+            "author_model_family",
+            "checker_id",
+            "checker_model_family",
+            "role",
+            "signature_ref",
+            "signed_at",
+            "independent_from_author",
+            "fresh_context",
+            "different_model_family",
+            "calibrated",
+            "calibration_id"
+          ],
+          "properties": {
+            "author_id": {
+              "$ref": "#/$defs/nonempty"
+            },
+            "author_model_family": {
+              "$ref": "#/$defs/nonempty"
+            },
+            "checker_id": {
+              "$ref": "#/$defs/nonempty"
+            },
+            "checker_model_family": {
+              "$ref": "#/$defs/nonempty"
+            },
+            "role": {
+              "const": "INDEPENDENT_CHECKER"
+            },
+            "signature_ref": {
+              "$ref": "#/$defs/nonempty"
+            },
+            "signed_at": {
+              "$ref": "#/$defs/iso_datetime"
+            },
+            "independent_from_author": {
+              "type": "boolean"
+            },
+            "fresh_context": {
+              "type": "boolean"
+            },
+            "different_model_family": {
+              "type": "boolean"
+            },
+            "calibrated": {
+              "type": "boolean"
+            },
+            "calibration_id": {
+              "$ref": "#/$defs/nonempty"
+            }
+          }
+        },
+        "version_chain": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "version",
+            "supersedes",
+            "superseded_by",
+            "source_hash_immutable",
+            "reentry_count",
+            "prior_failure_codes",
+            "rca_ref"
+          ],
+          "properties": {
+            "version": {
+              "$ref": "#/$defs/nonempty"
+            },
+            "supersedes": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/nonempty"
+              }
+            },
+            "superseded_by": {
+              "type": ["string", "null"]
+            },
+            "source_hash_immutable": {
+              "type": "boolean"
+            },
+            "reentry_count": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "prior_failure_codes": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/code_string"
+              }
+            },
+            "rca_ref": {
+              "type": ["string", "null"]
+            }
+          }
+        },
+        "conflicts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["conflict_id", "status", "description", "resolution_ref"],
+            "properties": {
+              "conflict_id": {
+                "$ref": "#/$defs/nonempty"
+              },
+              "status": {
+                "enum": ["RESOLVED", "OPEN", "REJECTED_NON_CONFLICT"]
+              },
+              "description": {
+                "$ref": "#/$defs/nonempty"
+              },
+              "resolution_ref": {
+                "type": ["string", "null"]
+              }
+            }
+          }
+        },
+        "known_no_anchor_declaration": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["present", "declarations"],
+          "properties": {
+            "present": {
+              "type": "boolean"
+            },
+            "declarations": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "claim_or_mechanism_id",
+                  "declaration_ref",
+                  "declared_at",
+                  "downgrade_applied",
+                  "downgrade_steps",
+                  "claim_ceiling_before",
+                  "claim_ceiling_after"
+                ],
+                "properties": {
+                  "claim_or_mechanism_id": {
+                    "$ref": "#/$defs/nonempty"
+                  },
+                  "declaration_ref": {
+                    "$ref": "#/$defs/nonempty"
+                  },
+                  "declared_at": {
+                    "$ref": "#/$defs/iso_datetime"
+                  },
+                  "downgrade_applied": {
+                    "type": "boolean"
+                  },
+                  "downgrade_steps": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "claim_ceiling_before": {
+                    "$ref": "#/$defs/nonempty"
+                  },
+                  "claim_ceiling_after": {
+                    "$ref": "#/$defs/nonempty"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "declared_claim_ceiling": {
+          "enum": ["DESIGN_ONLY", "A_EXPERIMENT_ELIGIBLE", "A_EXPERIMENT_VERIFIED"]
+        }
+      }
+    },
+    "pre_registration": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "policy_id",
+        "policy_version",
+        "paper_status",
+        "verdict_policy",
+        "registered_at",
+        "candidate_entry_at",
+        "frozen_before_candidate_evaluation",
+        "post_hoc_modifications",
+        "registration_digest",
+        "frozen_criteria_refs",
+        "sample_floors",
+        "release_lines"
+      ],
+      "properties": {
+        "policy_id": {
+          "$ref": "#/$defs/nonempty"
+        },
+        "policy_version": {
+          "$ref": "#/$defs/nonempty"
+        },
+        "paper_status": {
+          "const": "PROPOSED_GEN0_PAPER"
+        },
+        "verdict_policy": {
+          "const": "FOUR_OF_FOUR_IS_ELIGIBILITY_ONLY_PLUS1_IS_FINAL"
+        },
+        "registered_at": {
+          "$ref": "#/$defs/iso_datetime"
+        },
+        "candidate_entry_at": {
+          "$ref": "#/$defs/iso_datetime"
+        },
+        "frozen_before_candidate_evaluation": {
+          "type": "boolean"
+        },
+        "post_hoc_modifications": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["modified_at", "change", "operator", "new_policy_version"],
+            "properties": {
+              "modified_at": {
+                "$ref": "#/$defs/iso_datetime"
+              },
+              "change": {
+                "$ref": "#/$defs/nonempty"
+              },
+              "operator": {
+                "$ref": "#/$defs/nonempty"
+              },
+              "new_policy_version": {
+                "$ref": "#/$defs/nonempty"
+              }
+            }
+          }
+        },
+        "registration_digest": {
+          "$ref": "#/$defs/sha256"
+        },
+        "frozen_criteria_refs": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["G1", "G2", "G3", "G4", "+1"],
+          "properties": {
+            "G1": {
+              "$ref": "#/$defs/nonempty"
+            },
+            "G2": {
+              "$ref": "#/$defs/nonempty"
+            },
+            "G3": {
+              "$ref": "#/$defs/nonempty"
+            },
+            "G4": {
+              "$ref": "#/$defs/nonempty"
+            },
+            "+1": {
+              "$ref": "#/$defs/nonempty"
+            }
+          }
+        },
+        "sample_floors": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "checker_audit_n",
+            "calibration_n",
+            "known_bad_n",
+            "holdout_n",
+            "cost_kill_anomaly_min_n",
+            "plus1_acceptance_n"
+          ],
+          "properties": {
+            "checker_audit_n": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "calibration_n": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "known_bad_n": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "holdout_n": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "cost_kill_anomaly_min_n": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "plus1_acceptance_n": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        },
+        "release_lines": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "checker_false_release_max",
+            "known_bad_missed_max",
+            "holdout_missed_max",
+            "unregistered_entry_max",
+            "g4_counter_receipt_rate_min",
+            "g4_no_anchor_downgrade_rate_min"
+          ],
+          "properties": {
+            "checker_false_release_max": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "known_bad_missed_max": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "holdout_missed_max": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "unregistered_entry_max": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "g4_counter_receipt_rate_min": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "g4_no_anchor_downgrade_rate_min": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          }
+        }
+      }
+    },
+    "automation_profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "profile_id",
+        "overall_claim",
+        "end_to_end_unattended_verified",
+        "full_autonomy_claimed",
+        "no_overall_full_automation_claim",
+        "levels"
+      ],
+      "properties": {
+        "profile_id": {
+          "$ref": "#/$defs/nonempty"
+        },
+        "overall_claim": {
+          "enum": ["PER_LAYER_GRADED_ONLY"]
+        },
+        "end_to_end_unattended_verified": {
+          "const": false
+        },
+        "full_autonomy_claimed": {
+          "const": false
+        },
+        "no_overall_full_automation_claim": {
+          "const": true
+        },
+        "levels": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["G1", "G2", "G3", "G4", "+1"],
+          "properties": {
+            "G1": {
+              "$ref": "#/$defs/automation_level_entry"
+            },
+            "G2": {
+              "$ref": "#/$defs/automation_level_entry"
+            },
+            "G3": {
+              "$ref": "#/$defs/automation_level_entry"
+            },
+            "G4": {
+              "$ref": "#/$defs/automation_level_entry"
+            },
+            "+1": {
+              "$ref": "#/$defs/automation_level_entry"
+            }
+          }
+        }
+      }
+    },
+    "automation_level_entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["level", "auto_scope", "checker_scope"],
+      "properties": {
+        "level": {
+          "enum": [
+            "DETERMINISTIC_AUTO_WITH_CHECKER_AUDIT",
+            "SEMI_AUTOMATIC_STRUCTURAL_WITH_HETEROGENEOUS_JUDGE",
+            "SEARCH_AND_ALIGNMENT_AUTO_JUDGMENT_SEMI_AUTO",
+            "EXPERIMENT_AUTO_INDEPENDENT_ACCEPTANCE"
+          ]
+        },
+        "auto_scope": {
+          "$ref": "#/$defs/nonempty"
+        },
+        "checker_scope": {
+          "$ref": "#/$defs/nonempty"
+        }
+      }
+    },
+    "dev_holdout": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "dev_set",
+        "known_bad_set",
+        "holdout_set",
+        "gate_version_under_test",
+        "version_qualification"
+      ],
+      "properties": {
+        "dev_set": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["set_id", "version", "case_ids", "digest", "allowed_for_tuning"],
+          "properties": {
+            "set_id": {
+              "$ref": "#/$defs/nonempty"
+            },
+            "version": {
+              "$ref": "#/$defs/nonempty"
+            },
+            "case_ids": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "$ref": "#/$defs/nonempty"
+              }
+            },
+            "digest": {
+              "$ref": "#/$defs/sha256"
+            },
+            "allowed_for_tuning": {
+              "type": "boolean"
+            }
+          }
+        },
+        "known_bad_set": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "set_id",
+            "version",
+            "case_ids",
+            "total_count",
+            "missed_case_ids",
+            "full_rerun_on_gate_version",
+            "digest"
+          ],
+          "properties": {
+            "set_id": {
+              "$ref": "#/$defs/nonempty"
+            },
+            "version": {
+              "$ref": "#/$defs/nonempty"
+            },
+            "case_ids": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "$ref": "#/$defs/nonempty"
+              }
+            },
+            "total_count": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "missed_case_ids": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "$ref": "#/$defs/nonempty"
+              }
+            },
+            "full_rerun_on_gate_version": {
+              "type": "boolean"
+            },
+            "digest": {
+              "$ref": "#/$defs/sha256"
+            }
+          }
+        },
+        "holdout_set": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "set_id",
+            "version",
+            "case_ids",
+            "total_count",
+            "missed_case_ids",
+            "used_for_tuning",
+            "only_for_gate_version_validation",
+            "full_rerun_on_gate_version",
+            "digest"
+          ],
+          "properties": {
+            "set_id": {
+              "$ref": "#/$defs/nonempty"
+            },
+            "version": {
+              "$ref": "#/$defs/nonempty"
+            },
+            "case_ids": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "$ref": "#/$defs/nonempty"
+              }
+            },
+            "total_count": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "missed_case_ids": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "$ref": "#/$defs/nonempty"
+              }
+            },
+            "used_for_tuning": {
+              "type": "boolean"
+            },
+            "only_for_gate_version_validation": {
+              "type": "boolean"
+            },
+            "full_rerun_on_gate_version": {
+              "type": "boolean"
+            },
+            "digest": {
+              "$ref": "#/$defs/sha256"
+            }
+          }
+        },
+        "gate_version_under_test": {
+          "$ref": "#/$defs/nonempty"
+        },
+        "version_qualification": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["qualified", "qualification_ref"],
+          "properties": {
+            "qualified": {
+              "type": "boolean"
+            },
+            "qualification_ref": {
+              "type": ["string", "null"]
+            }
+          }
+        }
+      }
+    },
+    "calibration": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "calibration_id",
+        "method",
+        "ground_truth_source",
+        "as_of",
+        "audited_n",
+        "false_release_count",
+        "false_release_rate",
+        "false_release_ci_method",
+        "false_release_ci_upper",
+        "false_reject_count",
+        "false_reject_rate",
+        "agreement_rate",
+        "target_false_release_max",
+        "pre_registered_sample_floor",
+        "sample_floor_met",
+        "ci_upper_within_release_line",
+        "calibrated",
+        "calibrated_layers",
+        "valid_until",
+        "limitations"
+      ],
+      "properties": {
+        "calibration_id": {
+          "$ref": "#/$defs/nonempty"
+        },
+        "method": {
+          "$ref": "#/$defs/nonempty"
+        },
+        "ground_truth_source": {
+          "$ref": "#/$defs/nonempty"
+        },
+        "as_of": {
+          "$ref": "#/$defs/iso_datetime"
+        },
+        "audited_n": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "false_release_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "false_release_rate": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "false_release_ci_method": {
+          "$ref": "#/$defs/nonempty"
+        },
+        "false_release_ci_upper": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "false_reject_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "false_reject_rate": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "agreement_rate": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "target_false_release_max": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "pre_registered_sample_floor": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "sample_floor_met": {
+          "type": "boolean"
+        },
+        "ci_upper_within_release_line": {
+          "type": "boolean"
+        },
+        "calibrated": {
+          "type": "boolean"
+        },
+        "calibrated_layers": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": ["G1", "G2", "G3", "G4", "+1"]
+          }
+        },
+        "valid_until": {
+          "$ref": "#/$defs/iso_datetime"
+        },
+        "limitations": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/nonempty"
+          }
+        }
+      }
+    },
+    "cost_funnel": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "unit",
+        "track_2_quota_units",
+        "total_cost_units",
+        "within_track_2_quota",
+        "over_limit_action",
+        "downgrade_triggered",
+        "downgrade_applied",
+        "layer_breakdown",
+        "anomaly_review_required",
+        "anomaly_review_ref"
+      ],
+      "properties": {
+        "unit": {
+          "$ref": "#/$defs/nonempty"
+        },
+        "track_2_quota_units": {
+          "type": "number",
+          "minimum": 1
+        },
+        "total_cost_units": {
+          "type": "number",
+          "minimum": 0
+        },
+        "within_track_2_quota": {
+          "type": "boolean"
+        },
+        "over_limit_action": {
+          "enum": ["NONE", "DOWNGRADE_TO_CORE_BOOKS_FIRST_LONG_TAIL_QUEUE"]
+        },
+        "downgrade_triggered": {
+          "type": "boolean"
+        },
+        "downgrade_applied": {
+          "type": "boolean"
+        },
+        "layer_breakdown": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["G1", "G2", "G3", "G4", "+1"],
+          "properties": {
+            "G1": {
+              "$ref": "#/$defs/cost_layer"
+            },
+            "G2": {
+              "$ref": "#/$defs/cost_layer"
+            },
+            "G3": {
+              "$ref": "#/$defs/cost_layer"
+            },
+            "G4": {
+              "$ref": "#/$defs/cost_layer"
+            },
+            "+1": {
+              "$ref": "#/$defs/cost_layer"
+            }
+          }
+        },
+        "anomaly_review_required": {
+          "type": "boolean"
+        },
+        "anomaly_review_ref": {
+          "type": ["string", "null"]
+        }
+      }
+    },
+    "cost_layer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["in", "killed", "cost_units", "kill_rate"],
+      "properties": {
+        "in": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "killed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "cost_units": {
+          "type": "number",
+          "minimum": 0
+        },
+        "kill_rate": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    "g1_layer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "automation_level",
+        "decision_mode",
+        "checks",
+        "coverage",
+        "checker",
+        "evidence_refs",
+        "reason_codes"
+      ],
+      "properties": {
+        "status": {
+          "$ref": "#/$defs/layer_status"
+        },
+        "automation_level": {
+          "const": "DETERMINISTIC_AUTO_WITH_CHECKER_AUDIT"
+        },
+        "decision_mode": {
+          "const": "DETERMINISTIC_PLUS_CHECKER_AUDIT"
+        },
+        "checks": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "all_units_registered",
+            "no_orphan_claims",
+            "no_internal_conflicts",
+            "closed_loop_complete",
+            "evidence_complete",
+            "emptiness_check_passed",
+            "known_bad_regression_passed"
+          ],
+          "properties": {
+            "all_units_registered": {
+              "type": "boolean"
+            },
+            "no_orphan_claims": {
+              "type": "boolean"
+            },
+            "no_internal_conflicts": {
+              "type": "boolean"
+            },
+            "closed_loop_complete": {
+              "type": "boolean"
+            },
+            "evidence_complete": {
+              "type": "boolean"
+            },
+            "emptiness_check_passed": {
+              "type": "boolean"
+            },
+            "known_bad_regression_passed": {
+              "type": "boolean"
+            }
+          }
+        },
+        "coverage": {
+          "$ref": "#/$defs/coverage"
+        },
+        "checker": {
+          "$ref": "#/$defs/layer_checker"
+        },
+        "evidence_refs": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/nonempty"
+          }
+        },
+        "reason_codes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/code_string"
+          }
+        }
+      }
+    },
+    "g2_layer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "automation_level",
+        "decision_mode",
+        "checks",
+        "coverage",
+        "checker",
+        "evidence_refs",
+        "reason_codes"
+      ],
+      "properties": {
+        "status": {
+          "$ref": "#/$defs/layer_status"
+        },
+        "automation_level": {
+          "const": "DETERMINISTIC_AUTO_WITH_CHECKER_AUDIT"
+        },
+        "decision_mode": {
+          "const": "DETERMINISTIC_PLUS_CHECKER_AUDIT"
+        },
+        "checks": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "all_cross_refs_resolved",
+            "unique_terminology",
+            "duplicate_definitions_deconflicted",
+            "conflicts_resolved",
+            "alias_references_blocked",
+            "regression_conflict_pairs_passed",
+            "coverage_complete",
+            "bad_example_regression_passed"
+          ],
+          "properties": {
+            "all_cross_refs_resolved": {
+              "type": "boolean"
+            },
+            "unique_terminology": {
+              "type": "boolean"
+            },
+            "duplicate_definitions_deconflicted": {
+              "type": "boolean"
+            },
+            "conflicts_resolved": {
+              "type": "boolean"
+            },
+            "alias_references_blocked": {
+              "type": "boolean"
+            },
+            "regression_conflict_pairs_passed": {
+              "type": "boolean"
+            },
+            "coverage_complete": {
+              "type": "boolean"
+            },
+            "bad_example_regression_passed": {
+              "type": "boolean"
+            }
+          }
+        },
+        "coverage": {
+          "$ref": "#/$defs/coverage"
+        },
+        "checker": {
+          "$ref": "#/$defs/layer_checker"
+        },
+        "evidence_refs": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/nonempty"
+          }
+        },
+        "reason_codes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/code_string"
+          }
+        }
+      }
+    },
+    "g3_layer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "automation_level",
+        "decision_mode",
+        "checks",
+        "coverage",
+        "overlay_map_ref",
+        "hmgf_source_digest",
+        "checker",
+        "evidence_refs",
+        "reason_codes"
+      ],
+      "properties": {
+        "status": {
+          "$ref": "#/$defs/layer_status"
+        },
+        "automation_level": {
+          "const": "SEMI_AUTOMATIC_STRUCTURAL_WITH_HETEROGENEOUS_JUDGE"
+        },
+        "decision_mode": {
+          "const": "SEMI_AUTOMATIC_STRUCTURAL_PLUS_HETEROGENEOUS_JUDGE"
+        },
+        "checks": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "hmgf_contract_mapped",
+            "delegation_decay_aligned",
+            "permit_interception_aligned",
+            "effect_reconciliation_aligned",
+            "evolution_eligibility_aligned",
+            "semantic_drift_zero",
+            "hmgf_conflicts_zero",
+            "no_second_authority_root",
+            "no_bypass_path",
+            "unmapped_obligations_zero",
+            "unsupported_claims_zero",
+            "bad_example_regression_passed"
+          ],
+          "properties": {
+            "hmgf_contract_mapped": {
+              "type": "boolean"
+            },
+            "delegation_decay_aligned": {
+              "type": "boolean"
+            },
+            "permit_interception_aligned": {
+              "type": "boolean"
+            },
+            "effect_reconciliation_aligned": {
+              "type": "boolean"
+            },
+            "evolution_eligibility_aligned": {
+              "type": "boolean"
+            },
+            "semantic_drift_zero": {
+              "type": "boolean"
+            },
+            "hmgf_conflicts_zero": {
+              "type": "boolean"
+            },
+            "no_second_authority_root": {
+              "type": "boolean"
+            },
+            "no_bypass_path": {
+              "type": "boolean"
+            },
+            "unmapped_obligations_zero": {
+              "type": "boolean"
+            },
+            "unsupported_claims_zero": {
+              "type": "boolean"
+            },
+            "bad_example_regression_passed": {
+              "type": "boolean"
+            }
+          }
+        },
+        "coverage": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["mechanisms_total", "mechanisms_mapped"],
+          "properties": {
+            "mechanisms_total": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "mechanisms_mapped": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        "overlay_map_ref": {
+          "$ref": "#/$defs/nonempty"
+        },
+        "hmgf_source_digest": {
+          "$ref": "#/$defs/sha256"
+        },
+        "checker": {
+          "$ref": "#/$defs/layer_checker"
+        },
+        "evidence_refs": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/nonempty"
+          }
+        },
+        "reason_codes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/code_string"
+          }
+        }
+      }
+    },
+    "g4_layer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "automation_level",
+        "decision_mode",
+        "search_scope",
+        "search_registration",
+        "search_receipts",
+        "mechanisms",
+        "sources",
+        "philosophy_religion_register",
+        "checks",
+        "coverage",
+        "checker",
+        "evidence_refs",
+        "reason_codes",
+        "search_cost_units"
+      ],
+      "properties": {
+        "status": {
+          "$ref": "#/$defs/layer_status"
+        },
+        "automation_level": {
+          "const": "SEARCH_AND_ALIGNMENT_AUTO_JUDGMENT_SEMI_AUTO"
+        },
+        "decision_mode": {
+          "const": "SEARCH_AUTO_PLUS_SEMI_AUTO_JUDGMENT"
+        },
+        "search_scope": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["window_start", "window_end", "domains", "source_classes"],
+          "properties": {
+            "window_start": {
+              "$ref": "#/$defs/utc_date"
+            },
+            "window_end": {
+              "$ref": "#/$defs/utc_date"
+            },
+            "domains": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "enum": ["AI", "QUANTUM_PHYSICS", "MATHEMATICS", "FUNCTIONS", "ENGINEERING"]
+              }
+            },
+            "source_classes": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "enum": [
+                  "ARXIV",
+                  "GITHUB",
+                  "FORUM",
+                  "TEACHING",
+                  "COLUMN",
+                  "BLOG",
+                  "PROFESSIONAL_RESEARCH"
+                ]
+              }
+            }
+          }
+        },
+        "search_registration": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["registered_before_search", "registration_ref", "window_frozen", "queries"],
+          "properties": {
+            "registered_before_search": {
+              "type": "boolean"
+            },
+            "registration_ref": {
+              "$ref": "#/$defs/nonempty"
+            },
+            "window_frozen": {
+              "type": "boolean"
+            },
+            "queries": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["query_id", "query_text", "purpose"],
+                "properties": {
+                  "query_id": {
+                    "$ref": "#/$defs/nonempty"
+                  },
+                  "query_text": {
+                    "$ref": "#/$defs/nonempty"
+                  },
+                  "purpose": {
+                    "enum": ["SUPPORT", "CHALLENGE", "COUNTER_EVIDENCE"]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "search_receipts": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "receipt_id",
+              "query_id",
+              "executed",
+              "executed_at",
+              "result_count",
+              "receipt_ref"
+            ],
+            "properties": {
+              "receipt_id": {
+                "$ref": "#/$defs/nonempty"
+              },
+              "query_id": {
+                "$ref": "#/$defs/nonempty"
+              },
+              "executed": {
+                "type": "boolean"
+              },
+              "executed_at": {
+                "$ref": "#/$defs/iso_datetime"
+              },
+              "result_count": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "receipt_ref": {
+                "$ref": "#/$defs/nonempty"
+              }
+            }
+          }
+        },
+        "mechanisms": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "mechanism_id",
+              "claim_ref",
+              "anchor_status",
+              "support_source_ids",
+              "counter_source_ids",
+              "counter_disposition",
+              "downgrade"
+            ],
+            "properties": {
+              "mechanism_id": {
+                "$ref": "#/$defs/nonempty"
+              },
+              "claim_ref": {
+                "$ref": "#/$defs/nonempty"
+              },
+              "anchor_status": {
+                "enum": ["ANCHORED", "NO_EXTERNAL_ANCHOR"]
+              },
+              "support_source_ids": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": {
+                  "$ref": "#/$defs/nonempty"
+                }
+              },
+              "counter_source_ids": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": {
+                  "$ref": "#/$defs/nonempty"
+                }
+              },
+              "counter_disposition": {
+                "enum": [
+                  "NONE",
+                  "NO_COUNTEREVIDENCE_FOUND",
+                  "DISPOSED",
+                  "DOWNGRADED_CLAIM",
+                  "REPAIRED"
+                ]
+              },
+              "downgrade": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["required", "applied", "steps"],
+                "properties": {
+                  "required": {
+                    "type": "boolean"
+                  },
+                  "applied": {
+                    "type": "boolean"
+                  },
+                  "steps": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                }
+              }
+            }
+          }
+        },
+        "sources": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "source_id",
+              "title",
+              "url",
+              "published_at",
+              "source_type",
+              "source_grade",
+              "discipline",
+              "domain",
+              "research_class",
+              "independent",
+              "vendor_self_report"
+            ],
+            "properties": {
+              "source_id": {
+                "$ref": "#/$defs/nonempty"
+              },
+              "title": {
+                "$ref": "#/$defs/nonempty"
+              },
+              "url": {
+                "type": "string",
+                "pattern": "^https?://"
+              },
+              "published_at": {
+                "$ref": "#/$defs/utc_date"
+              },
+              "source_type": {
+                "enum": [
+                  "ARXIV",
+                  "GITHUB",
+                  "FORUM",
+                  "TEACHING",
+                  "COLUMN",
+                  "BLOG",
+                  "PROFESSIONAL_RESEARCH"
+                ]
+              },
+              "source_grade": {
+                "enum": [
+                  "INDEPENDENT_MEASUREMENT_OR_PEER_REVIEW",
+                  "OFFICIAL_DOCUMENTATION",
+                  "VENDOR_SELF_REPORT",
+                  "COMMUNITY_POST"
+                ]
+              },
+              "discipline": {
+                "enum": ["ENGINEERING", "QUANTUM_PHYSICS"]
+              },
+              "domain": {
+                "enum": ["AI", "QUANTUM_PHYSICS", "MATHEMATICS", "FUNCTIONS", "ENGINEERING"]
+              },
+              "research_class": {
+                "enum": ["ENGINEERING", "QUANTUM_PHYSICS"]
+              },
+              "independent": {
+                "type": "boolean"
+              },
+              "vendor_self_report": {
+                "type": "boolean"
+              }
+            }
+          }
+        },
+        "philosophy_religion_register": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "source_id",
+              "title",
+              "discipline",
+              "usage",
+              "engineering_weight",
+              "engineering_support",
+              "engineering_counterevidence",
+              "provenance_note",
+              "provenance_ref"
+            ],
+            "properties": {
+              "source_id": {
+                "$ref": "#/$defs/nonempty"
+              },
+              "title": {
+                "$ref": "#/$defs/nonempty"
+              },
+              "discipline": {
+                "enum": ["PHILOSOPHY", "RELIGION"]
+              },
+              "usage": {
+                "$ref": "#/$defs/nonempty"
+              },
+              "engineering_weight": {
+                "type": "number"
+              },
+              "engineering_support": {
+                "type": "boolean"
+              },
+              "engineering_counterevidence": {
+                "type": "boolean"
+              },
+              "provenance_note": {
+                "$ref": "#/$defs/nonempty"
+              },
+              "provenance_ref": {
+                "$ref": "#/$defs/nonempty"
+              }
+            }
+          }
+        },
+        "checks": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "window_enforced",
+            "queries_preregistered",
+            "challenge_search_complete",
+            "counter_search_complete",
+            "all_mechanisms_accounted",
+            "source_grades_valid",
+            "no_vendor_only_support",
+            "no_philosophy_as_engineering_evidence",
+            "no_anchor_downgrades_complete",
+            "cherry_pick_guard_passed",
+            "bad_example_regression_passed"
+          ],
+          "properties": {
+            "window_enforced": {
+              "type": "boolean"
+            },
+            "queries_preregistered": {
+              "type": "boolean"
+            },
+            "challenge_search_complete": {
+              "type": "boolean"
+            },
+            "counter_search_complete": {
+              "type": "boolean"
+            },
+            "all_mechanisms_accounted": {
+              "type": "boolean"
+            },
+            "source_grades_valid": {
+              "type": "boolean"
+            },
+            "no_vendor_only_support": {
+              "type": "boolean"
+            },
+            "no_philosophy_as_engineering_evidence": {
+              "type": "boolean"
+            },
+            "no_anchor_downgrades_complete": {
+              "type": "boolean"
+            },
+            "cherry_pick_guard_passed": {
+              "type": "boolean"
+            },
+            "bad_example_regression_passed": {
+              "type": "boolean"
+            }
+          }
+        },
+        "coverage": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "mechanisms_total",
+            "mechanisms_anchored_or_declared",
+            "counter_queries_required",
+            "counter_receipts_present"
+          ],
+          "properties": {
+            "mechanisms_total": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "mechanisms_anchored_or_declared": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "counter_queries_required": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "counter_receipts_present": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        "checker": {
+          "$ref": "#/$defs/layer_checker"
+        },
+        "evidence_refs": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/nonempty"
+          }
+        },
+        "reason_codes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/code_string"
+          }
+        },
+        "search_cost_units": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "layer_status": {
+      "enum": ["PASS", "FAIL", "UNKNOWN"]
+    },
+    "plus1": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "eligibility", "experiment", "independent_acceptance", "rca"],
+      "properties": {
+        "status": {
+          "enum": ["PASS", "FAIL", "NOT_RUN", "BLOCKED_BY_FOUR_GATES", "UNKNOWN"]
+        },
+        "eligibility": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["G1", "G2", "G3", "G4", "four_gates_all_pass", "eligible"],
+          "properties": {
+            "G1": {
+              "$ref": "#/$defs/layer_status"
+            },
+            "G2": {
+              "$ref": "#/$defs/layer_status"
+            },
+            "G3": {
+              "$ref": "#/$defs/layer_status"
+            },
+            "G4": {
+              "$ref": "#/$defs/layer_status"
+            },
+            "four_gates_all_pass": {
+              "type": "boolean"
+            },
+            "eligible": {
+              "type": "boolean"
+            }
+          }
+        },
+        "experiment": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "run_id",
+            "executed",
+            "field",
+            "experiment_plan_ref",
+            "automation_level",
+            "observation_ref",
+            "oracle_ref",
+            "falsification_condition_met",
+            "result",
+            "cost_units",
+            "limitations"
+          ],
+          "properties": {
+            "run_id": {
+              "type": ["string", "null"]
+            },
+            "executed": {
+              "type": "boolean"
+            },
+            "field": {
+              "const": "A_EXPERIMENT_FIELD"
+            },
+            "experiment_plan_ref": {
+              "$ref": "#/$defs/nonempty"
+            },
+            "automation_level": {
+              "const": "EXPERIMENT_AUTO_INDEPENDENT_ACCEPTANCE"
+            },
+            "observation_ref": {
+              "type": ["string", "null"]
+            },
+            "oracle_ref": {
+              "type": ["string", "null"]
+            },
+            "falsification_condition_met": {
+              "type": "boolean"
+            },
+            "result": {
+              "enum": ["PASS", "FAIL", "NOT_RUN"]
+            },
+            "cost_units": {
+              "type": "number",
+              "minimum": 0
+            },
+            "limitations": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/nonempty"
+              }
+            }
+          }
+        },
+        "independent_acceptance": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "acceptance_id",
+            "acceptor_id",
+            "acceptor_role",
+            "acceptor_model_family",
+            "independent_from_maker",
+            "independent_from_checker",
+            "fresh_context",
+            "different_model_family",
+            "calibrated",
+            "calibration_id",
+            "sample_n",
+            "decision",
+            "acceptance_ref",
+            "signed_at"
+          ],
+          "properties": {
+            "acceptance_id": {
+              "$ref": "#/$defs/nonempty"
+            },
+            "acceptor_id": {
+              "$ref": "#/$defs/nonempty"
+            },
+            "acceptor_role": {
+              "const": "INDEPENDENT_ACCEPTOR"
+            },
+            "acceptor_model_family": {
+              "$ref": "#/$defs/nonempty"
+            },
+            "independent_from_maker": {
+              "type": "boolean"
+            },
+            "independent_from_checker": {
+              "type": "boolean"
+            },
+            "fresh_context": {
+              "type": "boolean"
+            },
+            "different_model_family": {
+              "type": "boolean"
+            },
+            "calibrated": {
+              "type": "boolean"
+            },
+            "calibration_id": {
+              "$ref": "#/$defs/nonempty"
+            },
+            "sample_n": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "decision": {
+              "enum": ["PASS", "FAIL", "PENDING"]
+            },
+            "acceptance_ref": {
+              "type": ["string", "null"]
+            },
+            "signed_at": {
+              "type": ["string", "null"]
+            }
+          }
+        },
+        "rca": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "required",
+            "performed",
+            "failure_attribution",
+            "root_cause",
+            "repair_plan_ref",
+            "calibration_feedback_ref",
+            "known_bad_entry_ref",
+            "full_rerun_required",
+            "reentry_version"
+          ],
+          "properties": {
+            "required": {
+              "type": "boolean"
+            },
+            "performed": {
+              "type": "boolean"
+            },
+            "failure_attribution": {
+              "enum": [
+                "DECODING_BASIS",
+                "IMPLEMENTATION",
+                "EXTERNAL_ANCHOR_FAILURE",
+                null
+              ]
+            },
+            "root_cause": {
+              "type": ["string", "null"]
+            },
+            "repair_plan_ref": {
+              "type": ["string", "null"]
+            },
+            "calibration_feedback_ref": {
+              "type": ["string", "null"]
+            },
+            "known_bad_entry_ref": {
+              "type": ["string", "null"]
+            },
+            "full_rerun_required": {
+              "type": "boolean"
+            },
+            "reentry_version": {
+              "type": ["string", "null"]
+            }
+          }
+        }
+      }
+    },
+    "verdict": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "decision",
+        "is_final",
+        "four_gates_all_pass",
+        "plus1_executed",
+        "plus1_accepted",
+        "claim_ceiling",
+        "reason_codes"
+      ],
+      "properties": {
+        "decision": {
+          "enum": ["FINAL_PASS", "FINAL_FAIL", "NOT_FINAL", "UNKNOWN"]
+        },
+        "is_final": {
+          "type": "boolean"
+        },
+        "four_gates_all_pass": {
+          "type": "boolean"
+        },
+        "plus1_executed": {
+          "type": "boolean"
+        },
+        "plus1_accepted": {
+          "type": "boolean"
+        },
+        "claim_ceiling": {
+          "enum": [
+            "DESIGN_ONLY",
+            "A_EXPERIMENT_ELIGIBLE_NOT_FINAL_PASS",
+            "A_EXPERIMENT_VERIFIED_SYNTHETIC",
+            "UNKNOWN"
+          ]
+        },
+        "reason_codes": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/code_string"
+          }
+        }
+      }
+    },
+    "receipt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "receipt_id",
+        "issued_at",
+        "command_or_action",
+        "input_digest",
+        "output_digest",
+        "exit_code",
+        "judge",
+        "gate_policy_version",
+        "synthetic_only",
+        "limitations"
+      ],
+      "properties": {
+        "receipt_id": {
+          "$ref": "#/$defs/nonempty"
+        },
+        "issued_at": {
+          "$ref": "#/$defs/iso_datetime"
+        },
+        "command_or_action": {
+          "$ref": "#/$defs/nonempty"
+        },
+        "input_digest": {
+          "$ref": "#/$defs/sha256"
+        },
+        "output_digest": {
+          "$ref": "#/$defs/sha256"
+        },
+        "exit_code": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "judge": {
+          "$ref": "#/$defs/nonempty"
+        },
+        "gate_policy_version": {
+          "$ref": "#/$defs/nonempty"
+        },
+        "synthetic_only": {
+          "const": true
+        },
+        "limitations": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/nonempty"
+          }
+        }
+      }
+    },
+    "reason": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["code", "layer", "severity", "message", "ref"],
+      "properties": {
+        "code": {
+          "$ref": "#/$defs/code_string"
+        },
+        "layer": {
+          "enum": [
+            "CANDIDATE",
+            "G1",
+            "G2",
+            "G3",
+            "G4",
+            "+1",
+            "GATE",
+            "CALIBRATION",
+            "HOLDOUT",
+            "COST",
+            "VERDICT"
+          ]
+        },
+        "severity": {
+          "enum": ["INFO", "WARN", "FAIL", "BLOCK"]
+        },
+        "message": {
+          "$ref": "#/$defs/nonempty"
+        },
+        "ref": {
+          "$ref": "#/$defs/nonempty"
+        }
+      }
+    }
+  }
+}

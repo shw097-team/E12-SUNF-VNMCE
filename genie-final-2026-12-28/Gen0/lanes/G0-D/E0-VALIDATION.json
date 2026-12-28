@@ -1,0 +1,584 @@
+{
+  "schema": "aes.gen0.e0.validation.v1",
+  "version": "1.0.0",
+  "created_at": "2026-12-28T17:27:30+08:00",
+  "mode": "validate_only_no_rescan",
+  "lane": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\research\\2026-12-27_五SESSION_SUNF-VNMCE整合研究包\\28_最終研究AES-CKRS_GENIE五件全域整合\\Gen0\\lanes\\G0-D",
+  "overall_status": "PASS",
+  "checks_total": 28,
+  "checks_passed": 28,
+  "checks_failed": 0,
+  "failed_check_ids": [],
+  "checks": [
+    {
+      "id": "V001",
+      "name": "required_deliverables_present_nonempty",
+      "requirement": "All required E0 deliverables (except the validation file itself) exist and are non-empty.",
+      "pass": true,
+      "expected": [],
+      "actual": [],
+      "detail": "Excludes E0-VALIDATION.json (self); includes scan_e0.py and GAPS.md."
+    },
+    {
+      "id": "V002",
+      "name": "primary_outputs_parseable",
+      "requirement": "L0-INVENTORY.tsv, L0-MANIFEST.json, and L1-SCOPE.tsv parse as UTF-8 TSV / JSON.",
+      "pass": true,
+      "expected": "parse_ok",
+      "actual": "parse_ok",
+      "detail": ""
+    },
+    {
+      "id": "V003",
+      "name": "l0_header_exact",
+      "requirement": "L0-INVENTORY.tsv has the documented header.",
+      "pass": true,
+      "expected": [
+        "item_id",
+        "path",
+        "top",
+        "kind",
+        "bytes",
+        "mtime_ns",
+        "sha256",
+        "extension",
+        "status",
+        "error_code"
+      ],
+      "actual": [
+        "item_id",
+        "path",
+        "top",
+        "kind",
+        "bytes",
+        "mtime_ns",
+        "sha256",
+        "extension",
+        "status",
+        "error_code"
+      ],
+      "detail": ""
+    },
+    {
+      "id": "V004",
+      "name": "l0_tsv_well_formed",
+      "requirement": "Every L0 data row has exactly the header's column count; UTF-8 with LF and no raw CR.",
+      "pass": true,
+      "expected": {
+        "bad_column_rows": 0,
+        "has_cr": false,
+        "trailing_lf": true
+      },
+      "actual": {
+        "bad_column_rows": 0,
+        "has_cr": false,
+        "trailing_lf": true
+      },
+      "detail": ""
+    },
+    {
+      "id": "V005",
+      "name": "l0_row_count_eq_manifest_total",
+      "requirement": "L0 data row count equals manifest totals.items.",
+      "pass": true,
+      "expected": 7190,
+      "actual": 7190,
+      "detail": ""
+    },
+    {
+      "id": "V006",
+      "name": "l0_typed_fields_parse",
+      "requirement": "L0 bytes/mtime_ns are integer or blank; all rows reconstruct.",
+      "pass": true,
+      "expected": {
+        "parse_errors": 0,
+        "records": 7190
+      },
+      "actual": {
+        "parse_errors": 0,
+        "records": 7190
+      },
+      "detail": ""
+    },
+    {
+      "id": "V007",
+      "name": "l0_kind_counts_match_manifest",
+      "requirement": "L0 file/dir counts equal manifest totals.files and totals.dirs.",
+      "pass": true,
+      "expected": {
+        "files": 6227,
+        "dirs": 963,
+        "files_plus_dirs": 7190
+      },
+      "actual": {
+        "items": 7190,
+        "files": 6227,
+        "dirs": 963
+      },
+      "detail": ""
+    },
+    {
+      "id": "V008",
+      "name": "l0_bytes_sum_eq_manifest_bytes",
+      "requirement": "Sum of L0 file bytes equals manifest totals.bytes.",
+      "pass": true,
+      "expected": 761815691,
+      "actual": 761815691,
+      "detail": ""
+    },
+    {
+      "id": "V009",
+      "name": "l0_unique_item_ids_and_paths",
+      "requirement": "L0 item_ids are unique/contiguous and paths are unique and in sorted raw path order.",
+      "pass": true,
+      "expected": {
+        "unique_ids": 7190,
+        "unique_paths": 7190,
+        "sorted": true
+      },
+      "actual": {
+        "unique_ids": 7190,
+        "unique_paths": 7190,
+        "sorted": true,
+        "contiguous_ids": true
+      },
+      "detail": ""
+    },
+    {
+      "id": "V010",
+      "name": "no_errors_l0_or_manifest",
+      "requirement": "Every L0 row has status OK, no error_code, and manifest error_count is 0 with empty errors list.",
+      "pass": true,
+      "expected": {
+        "error_rows": 0,
+        "manifest_error_count": 0,
+        "manifest_errors": []
+      },
+      "actual": {
+        "error_rows": 0,
+        "manifest_error_count": 0,
+        "manifest_errors_len": 0
+      },
+      "detail": ""
+    },
+    {
+      "id": "V011",
+      "name": "l0_sha256_format_and_blank_rules",
+      "requirement": "OK files have 64-char lowercase SHA-256; dirs have blank bytes/sha/extension; file extension/top fields match path.",
+      "pass": true,
+      "expected": {
+        "bad_hash": 0,
+        "bad_blank_rules": 0,
+        "bad_top_ext": 0
+      },
+      "actual": {
+        "bad_hash": 0,
+        "bad_blank_rules": 0,
+        "bad_top_ext": 0
+      },
+      "detail": ""
+    },
+    {
+      "id": "V012",
+      "name": "l0_long_path_stats_match_manifest",
+      "requirement": "Long-path statistics recomputed from L0 paths match manifest.",
+      "pass": true,
+      "expected": {
+        "max_relative_path_chars": 367,
+        "items_gt_240_chars": 278,
+        "items_gt_260_chars": 89,
+        "items_gt_300_chars": 9,
+        "items_gt_320_chars": 6,
+        "paths_with_tab_cr_lf_or_control_chars": 0
+      },
+      "actual": {
+        "max_relative_path_chars": 367,
+        "items_gt_240_chars": 278,
+        "items_gt_260_chars": 89,
+        "items_gt_300_chars": 9,
+        "items_gt_320_chars": 6,
+        "paths_with_tab_cr_lf_or_control_chars": 0
+      },
+      "detail": ""
+    },
+    {
+      "id": "V013",
+      "name": "baseline_counts_recorded_and_zero_delta",
+      "requirement": "Observed counts equal the Owner baseline 7,190 items / 6,227 files / 963 dirs and delta is recorded as zero.",
+      "pass": true,
+      "expected": {
+        "baseline": {
+          "items": 7190,
+          "files": 6227,
+          "dirs": 963
+        },
+        "delta": {
+          "items": 0,
+          "files": 0,
+          "dirs": 0
+        },
+        "matches_baseline": true
+      },
+      "actual": {
+        "observed": {
+          "items": 7190,
+          "files": 6227,
+          "dirs": 963
+        },
+        "delta": {
+          "items": 0,
+          "files": 0,
+          "dirs": 0
+        },
+        "matches_baseline": true
+      },
+      "detail": ""
+    },
+    {
+      "id": "V014",
+      "name": "l1_header_exact",
+      "requirement": "L1-SCOPE.tsv has the required columns item_id/path/kind/scope_decision/reason_code/subreason/notes.",
+      "pass": true,
+      "expected": [
+        "item_id",
+        "path",
+        "kind",
+        "scope_decision",
+        "reason_code",
+        "subreason",
+        "notes"
+      ],
+      "actual": [
+        "item_id",
+        "path",
+        "kind",
+        "scope_decision",
+        "reason_code",
+        "subreason",
+        "notes"
+      ],
+      "detail": ""
+    },
+    {
+      "id": "V015",
+      "name": "l1_tsv_well_formed",
+      "requirement": "Every L1 data row has exactly the header's column count; UTF-8 LF with no raw CR.",
+      "pass": true,
+      "expected": {
+        "bad_column_rows": 0,
+        "has_cr": false,
+        "trailing_lf": true
+      },
+      "actual": {
+        "bad_column_rows": 0,
+        "has_cr": false,
+        "trailing_lf": true
+      },
+      "detail": ""
+    },
+    {
+      "id": "V016",
+      "name": "l1_row_count_eq_l0_items",
+      "requirement": "L1-SCOPE.tsv data row count equals L0 item count.",
+      "pass": true,
+      "expected": 7190,
+      "actual": 7190,
+      "detail": ""
+    },
+    {
+      "id": "V017",
+      "name": "l1_item_ids_match_l0",
+      "requirement": "L1 item_ids equal L0 item_ids in the same order.",
+      "pass": true,
+      "expected": "same_ids_same_order",
+      "actual": "same_ids_same_order",
+      "detail": ""
+    },
+    {
+      "id": "V018",
+      "name": "l1_path_kind_match_l0",
+      "requirement": "For every row, L1 item_id/path/kind equal the corresponding L0 row.",
+      "pass": true,
+      "expected": 0,
+      "actual": 0,
+      "detail": ""
+    },
+    {
+      "id": "V019",
+      "name": "l1_every_item_has_decision_and_reason",
+      "requirement": "Every L1 row has non-empty scope_decision and reason_code and only allowed decision values.",
+      "pass": true,
+      "expected": {
+        "empty_or_missing": 0,
+        "invalid_decisions": []
+      },
+      "actual": {
+        "empty_or_missing": 0,
+        "invalid_decisions": []
+      },
+      "detail": ""
+    },
+    {
+      "id": "V020",
+      "name": "l1_rows_match_deterministic_rules",
+      "requirement": "Every L1 row's decision/reason/subreason/notes matches the documented path-only first-match rules.",
+      "pass": true,
+      "expected": 0,
+      "actual": 0,
+      "detail": ""
+    },
+    {
+      "id": "V021",
+      "name": "l1_summary_matches_manifest",
+      "requirement": "Decision and reason-code totals recomputed from L0+L1 equal manifest l1_scope_summary.",
+      "pass": true,
+      "expected": "summary_equal",
+      "actual": "summary_equal",
+      "detail": ""
+    },
+    {
+      "id": "V022",
+      "name": "designated_roots_classified",
+      "requirement": "SWNF資料庫=CONTAINER; SWNF subtree=IN_SCOPE/SWNF; SWOF subtree=IN_SCOPE/SWOF; AI教程_1208 subtree=OUT_OF_SCOPE/tutorial.",
+      "pass": true,
+      "expected": {
+        "SWNF資料庫": {
+          "scope_decision": "CONTAINER",
+          "reason_code": "L1_CONTAINER_DB_PARTITION_ALL_CHILDREN_IN_SCOPE"
+        },
+        "SWNF資料庫/SWNF": {
+          "scope_decision": "IN_SCOPE",
+          "reason_code": "L1_IN_PROJECT_HISTORY_TREE_SWNF"
+        },
+        "SWNF資料庫/SWOF": {
+          "scope_decision": "IN_SCOPE",
+          "reason_code": "L1_IN_PROJECT_HISTORY_TREE_SWOF"
+        },
+        "AI教程_1208": {
+          "scope_decision": "OUT_OF_SCOPE",
+          "reason_code": "L1_OUT_TUTORIAL_TRAINING_NOT_PROJECT_CORPUS"
+        }
+      },
+      "actual": {
+        "SWNF資料庫": {
+          "scope_decision": "CONTAINER",
+          "reason_code": "L1_CONTAINER_DB_PARTITION_ALL_CHILDREN_IN_SCOPE"
+        },
+        "SWNF資料庫/SWNF": {
+          "scope_decision": "IN_SCOPE",
+          "reason_code": "L1_IN_PROJECT_HISTORY_TREE_SWNF"
+        },
+        "SWNF資料庫/SWOF": {
+          "scope_decision": "IN_SCOPE",
+          "reason_code": "L1_IN_PROJECT_HISTORY_TREE_SWOF"
+        },
+        "AI教程_1208": {
+          "scope_decision": "OUT_OF_SCOPE",
+          "reason_code": "L1_OUT_TUTORIAL_TRAINING_NOT_PROJECT_CORPUS"
+        }
+      },
+      "detail": ""
+    },
+    {
+      "id": "V023",
+      "name": "l1_100pct_disposition_and_not_claimed_accepted",
+      "requirement": "100% items disposition (no fallback); decision totals sum to items; Owner acceptance remains explicitly pending/false.",
+      "pass": true,
+      "expected": {
+        "fallback_items": 0,
+        "decision_items_sum": 7190,
+        "items_with_decision": 7190,
+        "items_with_reason_code": 7190,
+        "owner_acceptance": "PENDING_OWNER_ACCEPTANCE",
+        "owner_accepted": false
+      },
+      "actual": {
+        "fallback_items": 0,
+        "decision_items_sum": 7190,
+        "items_with_decision": 7190,
+        "items_with_reason_code": 7190,
+        "owner_acceptance": "PENDING_OWNER_ACCEPTANCE",
+        "owner_accepted": false
+      },
+      "detail": ""
+    },
+    {
+      "id": "V024",
+      "name": "companion_roots_counts_and_hashes",
+      "requirement": "Companion roots parse; source has 66 files and GENIE MAKER_Workspace has 28 files; all file SHA-256 are valid; no errors; not counted in L0.",
+      "pass": true,
+      "expected": {
+        "source_files": 66,
+        "GENIE_MAKER_Workspace_files": 28,
+        "all_hashes_valid": true,
+        "errors": 0,
+        "counted_in_l0_denominator": false
+      },
+      "actual": {
+        "parse_error": null,
+        "roots": {
+          "source": {
+            "files": 66,
+            "dirs": 11,
+            "bytes": 43448566,
+            "expected_files": 66,
+            "delta_files": 0,
+            "hash_format_and_fileset_digest_valid": true,
+            "counts_consistent": true,
+            "expectation_and_errors_ok": true
+          },
+          "GENIE MAKER_Workspace": {
+            "files": 28,
+            "dirs": 5,
+            "bytes": 2283239,
+            "expected_files": 28,
+            "delta_files": 0,
+            "hash_format_and_fileset_digest_valid": true,
+            "counts_consistent": true,
+            "expectation_and_errors_ok": true
+          }
+        },
+        "errors": 0,
+        "counted_in_l0_denominator": false,
+        "summary_expectations_matched": true
+      },
+      "detail": ""
+    },
+    {
+      "id": "V025",
+      "name": "enumeration_method_declares_readonly_longpath_no_exec",
+      "requirement": "Manifest records os.scandir with \\\\?\\ long-path prefix, no symlink following, 0 DB programs/imports/semantic reads/original modifications.",
+      "pass": true,
+      "expected": {
+        "api": "os.scandir",
+        "long_path_prefix": "\\\\?\\",
+        "follow_symlinks": false,
+        "db_programs_executed": 0,
+        "db_modules_imported": 0,
+        "files_opened_for_semantics": 0,
+        "originals_modified": 0
+      },
+      "actual": {
+        "api": "os.scandir",
+        "long_path_prefix": "\\\\?\\",
+        "follow_symlinks": false,
+        "db_programs_executed": 0,
+        "db_modules_imported": 0,
+        "files_opened_for_semantics": 0,
+        "originals_modified": 0
+      },
+      "detail": ""
+    },
+    {
+      "id": "V026",
+      "name": "freeze_and_gaps_state_pending_and_e1_out",
+      "requirement": "L1-SCOPE-FREEZE.md explicitly marks proposed/candidate/pending and E1+/L2 excluded; GAPS.md records pending status and limitations.",
+      "pass": true,
+      "expected": {
+        "freeze_tokens_present": true,
+        "gaps_tokens_present": true
+      },
+      "actual": {
+        "freeze_tokens_present": true,
+        "gaps_tokens_present": true
+      },
+      "detail": ""
+    },
+    {
+      "id": "V027",
+      "name": "manifest_required_fields_present",
+      "requirement": "L0-MANIFEST.json has schema, version, created_at, root path, totals, top-level/partition counts, extensions top, errors, expectation, scope summary, enumeration method, TSV format, long-path stats.",
+      "pass": true,
+      "expected": [],
+      "actual": [],
+      "detail": ""
+    },
+    {
+      "id": "V028",
+      "name": "manifest_summary_buckets_sum_to_l0",
+      "requirement": "Top-level counts, partition counts, and extension file counts sum consistently to L0 totals; schema/version correct.",
+      "pass": true,
+      "expected": {
+        "top_level_items_sum": 7190,
+        "partition_items_sum": 7190,
+        "extension_files_sum": 6227,
+        "schema": "aes.gen0.e0.l0-manifest.v1",
+        "version": "1.0.0"
+      },
+      "actual": {
+        "top_level_items_sum": 7190,
+        "partition_items_sum": 7190,
+        "extension_files_sum": 6227,
+        "schema": "aes.gen0.e0.l0-manifest.v1",
+        "version": "1.0.0"
+      },
+      "detail": ""
+    }
+  ],
+  "deliverables": {
+    "L0-INVENTORY.tsv": {
+      "present": true,
+      "bytes": 2345254,
+      "sha256": "43593e181b660fcf8935d9e3eaa719bcca04f72e2276593c9f90ef4625115ec9"
+    },
+    "L0-MANIFEST.json": {
+      "present": true,
+      "bytes": 22724,
+      "sha256": "027d43c7879cbe6ce3f1b64d697fea5804ff85bd55f0be6080eff529c54954f0"
+    },
+    "L1-SCOPE.tsv": {
+      "present": true,
+      "bytes": 2116346,
+      "sha256": "10014e64ae10f02a41f214003464a3d274d15f2920b3a377237ce015bc6d4ead"
+    },
+    "L1-SCOPE-FREEZE.md": {
+      "present": true,
+      "bytes": 7848,
+      "sha256": "fbef17e6ab6aafccccd0bb9af1c12b0f4a7006d03d0289ead922f526b8b522d9"
+    },
+    "COMPANION-ROOTS.json": {
+      "present": true,
+      "bytes": 44736,
+      "sha256": "844088fc7811b1bb9695064233df6d44d1821627fb6d8d4c1d686c16b0c3aa0a"
+    },
+    "GAPS.md": {
+      "present": true,
+      "bytes": 4941,
+      "sha256": "27b438f6697528ecd44701d04f00154c97672f11de56402906912f0f1573aef2"
+    },
+    "scan_e0.py": {
+      "present": true,
+      "bytes": 100337,
+      "sha256": "f7f826cef3c0dc90d0a69f6c85a2b008172a0f1037184025047cbfd8c7d476d4"
+    }
+  },
+  "primary_output_digests": {
+    "L0-INVENTORY.tsv": {
+      "bytes": 2345254,
+      "sha256": "43593e181b660fcf8935d9e3eaa719bcca04f72e2276593c9f90ef4625115ec9",
+      "data_rows": 7190,
+      "total_lines_including_header": 7191
+    },
+    "L1-SCOPE.tsv": {
+      "bytes": 2116346,
+      "sha256": "10014e64ae10f02a41f214003464a3d274d15f2920b3a377237ce015bc6d4ead",
+      "data_rows": 7190,
+      "total_lines_including_header": 7191
+    }
+  },
+  "self_exclusion": {
+    "path": "E0-VALIDATION.json",
+    "reason": "A file cannot contain its own final SHA-256 while being written. All other required deliverables are digested above."
+  },
+  "rerun": {
+    "scan_and_validate": "python -B scan_e0.py",
+    "validate_only": "python -B scan_e0.py --validate-only",
+    "cwd": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\research\\2026-12-27_五SESSION_SUNF-VNMCE整合研究包\\28_最終研究AES-CKRS_GENIE五件全域整合\\Gen0\\lanes\\G0-D",
+    "note": "--validate-only re-reads written deliverables only; it does not re-hash source DB/companion files."
+  },
+  "limitations": [
+    "Self-validation by the G0-D scanner; not an independent checker sign-off.",
+    "L1 scope is a proposal (PROPOSED_GEN0_PAPER / SCOPE_FREEZE_CANDIDATE) pending Owner acceptance.",
+    "E1/E2/E3/E4 and L2 semantic work are out of scope for E0."
+  ]
+}

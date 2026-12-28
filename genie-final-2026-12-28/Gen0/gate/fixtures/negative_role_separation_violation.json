@@ -1,0 +1,747 @@
+{
+  "schema_version": "4plus1-gate/0.1.0",
+  "paper_status": "PROPOSED_GEN0_PAPER",
+  "case_id": "GATE-CASE-NEG-ROLE-SEP",
+  "synthetic_only": true,
+  "candidate": {
+    "candidate_id": "CAND-SYN-E12-001",
+    "title": "Synthetic paper candidate for 4+1 gate executable schema validation",
+    "book_ids": [
+      "BOOK-E12-03",
+      "BOOK-E12-07"
+    ],
+    "source": {
+      "source_file": "synthetic/E12-BOOK-03.md",
+      "sha256": "b2281b6811040438a5fa79418401c62ee3f1c58a1d027fe935c7cdcbc4c62cb2",
+      "locator": {
+        "start_line": 12,
+        "end_line": 19,
+        "anchor_text": "SYNTHETIC_ANCHOR_CLAIM_001"
+      }
+    },
+    "four_layer_evidence": {
+      "claim": {
+        "evidence_ref": "EVID-CLAIM-001",
+        "digest": "a392d8e2e7aa8ea759aca444fd5ca17c302c560a1cc0544fb23ce474a2b714cc",
+        "locator": "L12-L13",
+        "summary": "Synthetic mechanism claim cell."
+      },
+      "contract": {
+        "evidence_ref": "EVID-CONTRACT-001",
+        "digest": "50f6a014988300f811b5e7d5ee00d25869d5aeae3dad62d88c0313a3c19eec2b",
+        "locator": "L14-L15",
+        "summary": "Synthetic type/state/invariant contract cell."
+      },
+      "check": {
+        "evidence_ref": "EVID-CHECK-001",
+        "digest": "38f02cd78b89d2f44bddf534587a2b4295cf03711a12b47ef6135871f88766c2",
+        "locator": "L16-L17",
+        "summary": "Synthetic oracle and negative-case check cell."
+      },
+      "measurement": {
+        "evidence_ref": "EVID-MEASURE-001",
+        "digest": "45651eb7752dcda87750744c9dcdb9a9638a8bc4f264f777e7bdfc99d902794b",
+        "locator": "L18-L19",
+        "summary": "Synthetic N/D/J/S/T/F measurement cell."
+      }
+    },
+    "promotion": {
+      "promotion_ref": "PROMO-SYN-001",
+      "promotion_claim_ceiling": "DESIGN_ONLY",
+      "basis_evidence_refs": [
+        "EVID-CLAIM-001",
+        "EVID-CONTRACT-001",
+        "EVID-CHECK-001",
+        "EVID-MEASURE-001"
+      ]
+    },
+    "plus1_purpose": {
+      "purpose_type": "A_EXPERIMENT_CANDIDATE",
+      "purpose_ref": "PURPOSE-AEXP-001",
+      "experiment_plan_ref": "AEXP-PLAN-001",
+      "expected_effect": "Synthetic expected observable change in the A experiment field.",
+      "falsification_condition": "Synthetic oracle threshold is not met or effect is absent."
+    },
+    "checker_signature": {
+      "author_id": "AUTHOR-ALPHA-01",
+      "author_model_family": "family-alpha",
+      "checker_id": "AUTHOR-ALPHA-01",
+      "checker_model_family": "family-alpha",
+      "role": "INDEPENDENT_CHECKER",
+      "signature_ref": "SIG-CAND-SYN-001",
+      "signed_at": "2026-12-28T10:05:00Z",
+      "independent_from_author": false,
+      "fresh_context": true,
+      "different_model_family": false,
+      "calibrated": true,
+      "calibration_id": "CAL-2026-12-28-01"
+    },
+    "version_chain": {
+      "version": "1.0.0",
+      "supersedes": [],
+      "superseded_by": null,
+      "source_hash_immutable": true,
+      "reentry_count": 0,
+      "prior_failure_codes": [],
+      "rca_ref": null
+    },
+    "conflicts": [],
+    "known_no_anchor_declaration": {
+      "present": false,
+      "declarations": []
+    },
+    "declared_claim_ceiling": "DESIGN_ONLY"
+  },
+  "pre_registration": {
+    "policy_id": "GATE-POLICY-4PLUS1-0.1",
+    "policy_version": "gate-v1",
+    "paper_status": "PROPOSED_GEN0_PAPER",
+    "verdict_policy": "FOUR_OF_FOUR_IS_ELIGIBILITY_ONLY_PLUS1_IS_FINAL",
+    "registered_at": "2026-12-28T08:00:00Z",
+    "candidate_entry_at": "2026-12-28T09:00:00Z",
+    "frozen_before_candidate_evaluation": true,
+    "post_hoc_modifications": [],
+    "registration_digest": "c80ab8813d6118886d99de51242f7f9d90cac872fc35884867ae358609fef60e",
+    "frozen_criteria_refs": {
+      "G1": "4PLUS1_GATE_SPEC.md#g1",
+      "G2": "4PLUS1_GATE_SPEC.md#g2",
+      "G3": "4PLUS1_GATE_SPEC.md#g3",
+      "G4": "4PLUS1_GATE_SPEC.md#g4",
+      "+1": "4PLUS1_GATE_SPEC.md#plus1"
+    },
+    "sample_floors": {
+      "checker_audit_n": 20,
+      "calibration_n": 200,
+      "known_bad_n": 10,
+      "holdout_n": 10,
+      "cost_kill_anomaly_min_n": 20,
+      "plus1_acceptance_n": 1
+    },
+    "release_lines": {
+      "checker_false_release_max": 0.05,
+      "known_bad_missed_max": 0,
+      "holdout_missed_max": 0,
+      "unregistered_entry_max": 0,
+      "g4_counter_receipt_rate_min": 1.0,
+      "g4_no_anchor_downgrade_rate_min": 1.0
+    }
+  },
+  "automation_profile": {
+    "profile_id": "AUTO-PROFILE-PAPER-0.1",
+    "overall_claim": "PER_LAYER_GRADED_ONLY",
+    "end_to_end_unattended_verified": false,
+    "full_autonomy_claimed": false,
+    "no_overall_full_automation_claim": true,
+    "levels": {
+      "G1": {
+        "level": "DETERMINISTIC_AUTO_WITH_CHECKER_AUDIT",
+        "auto_scope": "Registry, orphan, conflict, closure, evidence coverage checks and full known-bad rerun.",
+        "checker_scope": "Independent sampled checker audit and signature."
+      },
+      "G2": {
+        "level": "DETERMINISTIC_AUTO_WITH_CHECKER_AUDIT",
+        "auto_scope": "Cross-book reference resolution, alias blocking, duplicate-conflict and coverage checks.",
+        "checker_scope": "Independent sampled checker audit and signature."
+      },
+      "G3": {
+        "level": "SEMI_AUTOMATIC_STRUCTURAL_WITH_HETEROGENEOUS_JUDGE",
+        "auto_scope": "HMGF overlay field mapping and structural comparison.",
+        "checker_scope": "Heterogeneous judge checks semantic drift, conflicts, obligations, authority and bypass."
+      },
+      "G4": {
+        "level": "SEARCH_AND_ALIGNMENT_AUTO_JUDGMENT_SEMI_AUTO",
+        "auto_scope": "Search execution, date/domain/source-grade normalization, and mechanism alignment.",
+        "checker_scope": "Semi-automatic support/counter judgment, disposition, and no-anchor downgrade check."
+      },
+      "+1": {
+        "level": "EXPERIMENT_AUTO_INDEPENDENT_ACCEPTANCE",
+        "auto_scope": "A experiment execution, oracle evaluation and receipt capture.",
+        "checker_scope": "Independent acceptor verifies experiment and issues final acceptance."
+      }
+    }
+  },
+  "dev_holdout": {
+    "dev_set": {
+      "set_id": "DEV-KB-001",
+      "version": "1",
+      "case_ids": [
+        "DEV-001",
+        "DEV-002",
+        "DEV-003",
+        "DEV-004",
+        "DEV-005",
+        "DEV-006",
+        "DEV-007",
+        "DEV-008",
+        "DEV-009",
+        "DEV-010"
+      ],
+      "digest": "a4df5491bdc0098b25b0dc25ab10afbfabf9ac10e948c20393c4919d02dbfd82",
+      "allowed_for_tuning": true
+    },
+    "known_bad_set": {
+      "set_id": "KNOWN-BAD-001",
+      "version": "1",
+      "case_ids": [
+        "KB-001",
+        "KB-002",
+        "KB-003",
+        "KB-004",
+        "KB-005",
+        "KB-006",
+        "KB-007",
+        "KB-008",
+        "KB-009",
+        "KB-010"
+      ],
+      "total_count": 10,
+      "missed_case_ids": [],
+      "full_rerun_on_gate_version": true,
+      "digest": "252bd5f152265988b08e0649e289636b00416e495d7500768bd2fd1cea13ede7"
+    },
+    "holdout_set": {
+      "set_id": "HOLDOUT-001",
+      "version": "1",
+      "case_ids": [
+        "HB-001",
+        "HB-002",
+        "HB-003",
+        "HB-004",
+        "HB-005",
+        "HB-006",
+        "HB-007",
+        "HB-008",
+        "HB-009",
+        "HB-010"
+      ],
+      "total_count": 10,
+      "missed_case_ids": [],
+      "used_for_tuning": false,
+      "only_for_gate_version_validation": true,
+      "full_rerun_on_gate_version": true,
+      "digest": "5443c084b9258148b48445fff5c956c0202c58a8618e115bbde2dae8d748db5b"
+    },
+    "gate_version_under_test": "gate-v1",
+    "version_qualification": {
+      "qualified": true,
+      "qualification_ref": "QUAL-GATE-V1-001"
+    }
+  },
+  "calibration": {
+    "calibration_id": "CAL-2026-12-28-01",
+    "method": "CHECKER_AUDIT_VS_PLUS1_GROUND_TRUTH",
+    "ground_truth_source": "PLUS1_INDEPENDENT_ACCEPTANCE",
+    "as_of": "2026-12-27T23:30:00Z",
+    "audited_n": 200,
+    "false_release_count": 2,
+    "false_release_rate": 0.01,
+    "false_release_ci_method": "WILSON_SCORE_95",
+    "false_release_ci_upper": 0.035722,
+    "false_reject_count": 3,
+    "false_reject_rate": 0.015,
+    "agreement_rate": 0.975,
+    "target_false_release_max": 0.05,
+    "pre_registered_sample_floor": 200,
+    "sample_floor_met": true,
+    "ci_upper_within_release_line": true,
+    "calibrated": true,
+    "calibrated_layers": [
+      "G1",
+      "G2",
+      "G3",
+      "G4",
+      "+1"
+    ],
+    "valid_until": "2027-06-30T00:00:00Z",
+    "limitations": [
+      "Synthetic calibration counts for PAPER schema validation; not measured runtime data."
+    ]
+  },
+  "cost_funnel": {
+    "unit": "SYNTHETIC_COST_UNITS",
+    "track_2_quota_units": 100,
+    "total_cost_units": 60,
+    "within_track_2_quota": true,
+    "over_limit_action": "NONE",
+    "downgrade_triggered": false,
+    "downgrade_applied": false,
+    "layer_breakdown": {
+      "G1": {
+        "in": 40,
+        "killed": 8,
+        "cost_units": 5,
+        "kill_rate": 0.2
+      },
+      "G2": {
+        "in": 32,
+        "killed": 6,
+        "cost_units": 5,
+        "kill_rate": 0.1875
+      },
+      "G3": {
+        "in": 26,
+        "killed": 4,
+        "cost_units": 10,
+        "kill_rate": 0.153846
+      },
+      "G4": {
+        "in": 22,
+        "killed": 3,
+        "cost_units": 15,
+        "kill_rate": 0.136364
+      },
+      "+1": {
+        "in": 19,
+        "killed": 2,
+        "cost_units": 25,
+        "kill_rate": 0.105263
+      }
+    },
+    "anomaly_review_required": false,
+    "anomaly_review_ref": null
+  },
+  "layers": {
+    "G1": {
+      "status": "PASS",
+      "automation_level": "DETERMINISTIC_AUTO_WITH_CHECKER_AUDIT",
+      "decision_mode": "DETERMINISTIC_PLUS_CHECKER_AUDIT",
+      "checks": {
+        "all_units_registered": true,
+        "no_orphan_claims": true,
+        "no_internal_conflicts": true,
+        "closed_loop_complete": true,
+        "evidence_complete": true,
+        "emptiness_check_passed": true,
+        "known_bad_regression_passed": true
+      },
+      "coverage": {
+        "denominator": 120,
+        "processed": 120,
+        "unresolved": 0,
+        "coverage_rate": 1.0
+      },
+      "checker": {
+        "checker_id": "CHECKER-G1-BETA",
+        "role": "INDEPENDENT_CHECKER",
+        "model_family": "family-beta",
+        "independent_from_author": true,
+        "fresh_context": true,
+        "different_model_family": true,
+        "calibrated": true,
+        "calibration_id": "CAL-2026-12-28-01",
+        "audit_sample": {
+          "n": 20,
+          "population_n": 40,
+          "seed": "sha256:5f4dcc3b5aa765d61d8327deb882cf99",
+          "selection_method": "DETERMINISTIC_HASH_SAMPLE"
+        }
+      },
+      "evidence_refs": [
+        "EVID-G1-001",
+        "EVID-G1-002"
+      ],
+      "reason_codes": [
+        "G1_PASS"
+      ]
+    },
+    "G2": {
+      "status": "PASS",
+      "automation_level": "DETERMINISTIC_AUTO_WITH_CHECKER_AUDIT",
+      "decision_mode": "DETERMINISTIC_PLUS_CHECKER_AUDIT",
+      "checks": {
+        "all_cross_refs_resolved": true,
+        "unique_terminology": true,
+        "duplicate_definitions_deconflicted": true,
+        "conflicts_resolved": true,
+        "alias_references_blocked": true,
+        "regression_conflict_pairs_passed": true,
+        "coverage_complete": true,
+        "bad_example_regression_passed": true
+      },
+      "coverage": {
+        "denominator": 64,
+        "processed": 64,
+        "unresolved": 0,
+        "coverage_rate": 1.0
+      },
+      "checker": {
+        "checker_id": "CHECKER-G2-BETA",
+        "role": "INDEPENDENT_CHECKER",
+        "model_family": "family-beta",
+        "independent_from_author": true,
+        "fresh_context": true,
+        "different_model_family": true,
+        "calibrated": true,
+        "calibration_id": "CAL-2026-12-28-01",
+        "audit_sample": {
+          "n": 20,
+          "population_n": 32,
+          "seed": "sha256:5f4dcc3b5aa765d61d8327deb882cf99",
+          "selection_method": "DETERMINISTIC_HASH_SAMPLE"
+        }
+      },
+      "evidence_refs": [
+        "EVID-G2-001",
+        "EVID-G2-002"
+      ],
+      "reason_codes": [
+        "G2_PASS"
+      ]
+    },
+    "G3": {
+      "status": "PASS",
+      "automation_level": "SEMI_AUTOMATIC_STRUCTURAL_WITH_HETEROGENEOUS_JUDGE",
+      "decision_mode": "SEMI_AUTOMATIC_STRUCTURAL_PLUS_HETEROGENEOUS_JUDGE",
+      "checks": {
+        "hmgf_contract_mapped": true,
+        "delegation_decay_aligned": true,
+        "permit_interception_aligned": true,
+        "effect_reconciliation_aligned": true,
+        "evolution_eligibility_aligned": true,
+        "semantic_drift_zero": true,
+        "hmgf_conflicts_zero": true,
+        "no_second_authority_root": true,
+        "no_bypass_path": true,
+        "unmapped_obligations_zero": true,
+        "unsupported_claims_zero": true,
+        "bad_example_regression_passed": true
+      },
+      "coverage": {
+        "mechanisms_total": 4,
+        "mechanisms_mapped": 4
+      },
+      "overlay_map_ref": "HMGF-OVERLAY-MAP-001",
+      "hmgf_source_digest": "96410d30c18a9f8593fb5a943913b67ccae0d28f46872b77773b4279d92f6123",
+      "checker": {
+        "checker_id": "CHECKER-G3-GAMMA",
+        "role": "INDEPENDENT_CHECKER",
+        "model_family": "family-gamma",
+        "independent_from_author": true,
+        "fresh_context": true,
+        "different_model_family": true,
+        "calibrated": true,
+        "calibration_id": "CAL-2026-12-28-01",
+        "audit_sample": {
+          "n": 20,
+          "population_n": 26,
+          "seed": "sha256:5f4dcc3b5aa765d61d8327deb882cf99",
+          "selection_method": "DETERMINISTIC_HASH_SAMPLE"
+        }
+      },
+      "evidence_refs": [
+        "EVID-G3-001",
+        "EVID-G3-002"
+      ],
+      "reason_codes": [
+        "G3_PASS"
+      ]
+    },
+    "G4": {
+      "status": "PASS",
+      "automation_level": "SEARCH_AND_ALIGNMENT_AUTO_JUDGMENT_SEMI_AUTO",
+      "decision_mode": "SEARCH_AUTO_PLUS_SEMI_AUTO_JUDGMENT",
+      "search_scope": {
+        "window_start": "2026-11-01",
+        "window_end": "2026-12-28",
+        "domains": [
+          "AI",
+          "QUANTUM_PHYSICS",
+          "MATHEMATICS",
+          "FUNCTIONS",
+          "ENGINEERING"
+        ],
+        "source_classes": [
+          "ARXIV",
+          "GITHUB",
+          "FORUM",
+          "TEACHING",
+          "COLUMN",
+          "BLOG",
+          "PROFESSIONAL_RESEARCH"
+        ]
+      },
+      "search_registration": {
+        "registered_before_search": true,
+        "registration_ref": "G4-SEARCH-REG-001",
+        "window_frozen": true,
+        "queries": [
+          {
+            "query_id": "Q-SUP-001",
+            "query_text": "layered verification gate deterministic funnel 2026",
+            "purpose": "SUPPORT"
+          },
+          {
+            "query_id": "Q-CHAL-001",
+            "query_text": "verification gate false release counterexample 2026",
+            "purpose": "CHALLENGE"
+          },
+          {
+            "query_id": "Q-COUNTER-001",
+            "query_text": "post hoc threshold tuning gate failure 2026",
+            "purpose": "COUNTER_EVIDENCE"
+          }
+        ]
+      },
+      "search_receipts": [
+        {
+          "receipt_id": "SR-001",
+          "query_id": "Q-SUP-001",
+          "executed": true,
+          "executed_at": "2026-12-28T09:10:00Z",
+          "result_count": 3,
+          "receipt_ref": "SYN-SEARCH-RECEIPT-001"
+        },
+        {
+          "receipt_id": "SR-002",
+          "query_id": "Q-CHAL-001",
+          "executed": true,
+          "executed_at": "2026-12-28T09:11:00Z",
+          "result_count": 2,
+          "receipt_ref": "SYN-SEARCH-RECEIPT-002"
+        },
+        {
+          "receipt_id": "SR-003",
+          "query_id": "Q-COUNTER-001",
+          "executed": true,
+          "executed_at": "2026-12-28T09:12:00Z",
+          "result_count": 1,
+          "receipt_ref": "SYN-SEARCH-RECEIPT-003"
+        }
+      ],
+      "mechanisms": [
+        {
+          "mechanism_id": "MECH-SYN-001",
+          "claim_ref": "CAND-SYN-E12-001#claim-1",
+          "anchor_status": "ANCHORED",
+          "support_source_ids": [
+            "SRC-SYN-001"
+          ],
+          "counter_source_ids": [
+            "SRC-SYN-003"
+          ],
+          "counter_disposition": "DISPOSED",
+          "downgrade": {
+            "required": false,
+            "applied": false,
+            "steps": 0
+          }
+        },
+        {
+          "mechanism_id": "MECH-SYN-002",
+          "claim_ref": "CAND-SYN-E12-001#claim-2",
+          "anchor_status": "ANCHORED",
+          "support_source_ids": [
+            "SRC-SYN-001",
+            "SRC-SYN-002"
+          ],
+          "counter_source_ids": [],
+          "counter_disposition": "NO_COUNTEREVIDENCE_FOUND",
+          "downgrade": {
+            "required": false,
+            "applied": false,
+            "steps": 0
+          }
+        },
+        {
+          "mechanism_id": "MECH-SYN-003",
+          "claim_ref": "CAND-SYN-E12-001#claim-3",
+          "anchor_status": "ANCHORED",
+          "support_source_ids": [
+            "SRC-SYN-002"
+          ],
+          "counter_source_ids": [],
+          "counter_disposition": "NO_COUNTEREVIDENCE_FOUND",
+          "downgrade": {
+            "required": false,
+            "applied": false,
+            "steps": 0
+          }
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "SRC-SYN-001",
+          "title": "Synthetic peer-reviewed paper on layered verification gates",
+          "url": "https://arxiv.org/abs/2612.00001",
+          "published_at": "2026-11-18",
+          "source_type": "ARXIV",
+          "source_grade": "INDEPENDENT_MEASUREMENT_OR_PEER_REVIEW",
+          "discipline": "ENGINEERING",
+          "domain": "AI",
+          "research_class": "ENGINEERING",
+          "independent": true,
+          "vendor_self_report": false
+        },
+        {
+          "source_id": "SRC-SYN-002",
+          "title": "Synthetic official specification on stage-gated verification",
+          "url": "https://example.invalid/official/stage-gate-spec",
+          "published_at": "2026-12-02",
+          "source_type": "PROFESSIONAL_RESEARCH",
+          "source_grade": "OFFICIAL_DOCUMENTATION",
+          "discipline": "ENGINEERING",
+          "domain": "FUNCTIONS",
+          "research_class": "ENGINEERING",
+          "independent": true,
+          "vendor_self_report": false
+        },
+        {
+          "source_id": "SRC-SYN-003",
+          "title": "Synthetic contradictory benchmark evidence for counter-disposition",
+          "url": "https://example.invalid/research/counter-evidence",
+          "published_at": "2026-12-10",
+          "source_type": "ARXIV",
+          "source_grade": "INDEPENDENT_MEASUREMENT_OR_PEER_REVIEW",
+          "discipline": "QUANTUM_PHYSICS",
+          "domain": "QUANTUM_PHYSICS",
+          "research_class": "QUANTUM_PHYSICS",
+          "independent": true,
+          "vendor_self_report": false
+        }
+      ],
+      "philosophy_religion_register": [
+        {
+          "source_id": "PHIL-SYN-001",
+          "title": "Synthetic philosophy note on teleology",
+          "discipline": "PHILOSOPHY",
+          "usage": "SEMANTIC_PROVENANCE_ONLY",
+          "engineering_weight": 0,
+          "engineering_support": false,
+          "engineering_counterevidence": false,
+          "provenance_note": "Semantic provenance for terminology only; excluded from engineering weights.",
+          "provenance_ref": "PHIL-REF-SYN-001"
+        }
+      ],
+      "checks": {
+        "window_enforced": true,
+        "queries_preregistered": true,
+        "challenge_search_complete": true,
+        "counter_search_complete": true,
+        "all_mechanisms_accounted": true,
+        "source_grades_valid": true,
+        "no_vendor_only_support": true,
+        "no_philosophy_as_engineering_evidence": true,
+        "no_anchor_downgrades_complete": true,
+        "cherry_pick_guard_passed": true,
+        "bad_example_regression_passed": true
+      },
+      "coverage": {
+        "mechanisms_total": 3,
+        "mechanisms_anchored_or_declared": 3,
+        "counter_queries_required": 1,
+        "counter_receipts_present": 1
+      },
+      "checker": {
+        "checker_id": "CHECKER-G4-DELTA",
+        "role": "INDEPENDENT_CHECKER",
+        "model_family": "family-delta",
+        "independent_from_author": true,
+        "fresh_context": true,
+        "different_model_family": true,
+        "calibrated": true,
+        "calibration_id": "CAL-2026-12-28-01",
+        "audit_sample": {
+          "n": 20,
+          "population_n": 22,
+          "seed": "sha256:5f4dcc3b5aa765d61d8327deb882cf99",
+          "selection_method": "DETERMINISTIC_HASH_SAMPLE"
+        }
+      },
+      "evidence_refs": [
+        "EVID-G4-001",
+        "EVID-G4-002"
+      ],
+      "reason_codes": [
+        "G4_PASS"
+      ],
+      "search_cost_units": 12
+    }
+  },
+  "plus1": {
+    "status": "PASS",
+    "eligibility": {
+      "G1": "PASS",
+      "G2": "PASS",
+      "G3": "PASS",
+      "G4": "PASS",
+      "four_gates_all_pass": true,
+      "eligible": true
+    },
+    "experiment": {
+      "run_id": "AEXP-SYN-001",
+      "executed": true,
+      "field": "A_EXPERIMENT_FIELD",
+      "experiment_plan_ref": "AEXP-PLAN-001",
+      "automation_level": "EXPERIMENT_AUTO_INDEPENDENT_ACCEPTANCE",
+      "observation_ref": "OBS-A-SYN-001",
+      "oracle_ref": "ORACLE-A-SYN-001",
+      "falsification_condition_met": false,
+      "result": "PASS",
+      "cost_units": 25,
+      "limitations": [
+        "Synthetic A experiment record; no real field run and no external effect."
+      ]
+    },
+    "independent_acceptance": {
+      "acceptance_id": "ACCEPT-SYN-001",
+      "acceptor_id": "ACCEPTOR-EPSILON-01",
+      "acceptor_role": "INDEPENDENT_ACCEPTOR",
+      "acceptor_model_family": "family-epsilon",
+      "independent_from_maker": true,
+      "independent_from_checker": true,
+      "fresh_context": true,
+      "different_model_family": true,
+      "calibrated": true,
+      "calibration_id": "CAL-2026-12-28-01",
+      "sample_n": 1,
+      "decision": "PASS",
+      "acceptance_ref": "ACC-REPORT-SYN-001",
+      "signed_at": "2026-12-28T11:30:00Z"
+    },
+    "rca": {
+      "required": false,
+      "performed": false,
+      "failure_attribution": null,
+      "root_cause": null,
+      "repair_plan_ref": null,
+      "calibration_feedback_ref": null,
+      "known_bad_entry_ref": null,
+      "full_rerun_required": false,
+      "reentry_version": null
+    }
+  },
+  "verdict": {
+    "decision": "FINAL_PASS",
+    "is_final": true,
+    "four_gates_all_pass": true,
+    "plus1_executed": true,
+    "plus1_accepted": true,
+    "claim_ceiling": "A_EXPERIMENT_VERIFIED_SYNTHETIC",
+    "reason_codes": [
+      "FOUR_PLUS_ONE_FINAL_PASS"
+    ]
+  },
+  "receipt": {
+    "receipt_id": "RCPT-GATE-CASE-NEG-ROLE-SEP",
+    "issued_at": "2026-12-28T12:00:00Z",
+    "command_or_action": "validate_gate.py synthetic fixture audit for GATE-CASE-NEG-ROLE-SEP",
+    "input_digest": "00b059a77cc6dd5794a24b54f134e562fd9b77a57e22b300b5077e2a05e672d3",
+    "output_digest": "4d9135b8db202a6175411f7f6378aece9aa477cefdb69f9252166cf803d9110f",
+    "exit_code": 0,
+    "judge": "ACCEPTOR-EPSILON-01",
+    "gate_policy_version": "gate-v1",
+    "synthetic_only": true,
+    "limitations": [
+      "PAPER_ONLY synthetic receipt; no formal ledger effect and no real experiment."
+    ]
+  },
+  "reasons": [
+    {
+      "code": "ROLE_SEPARATION_VIOLATION",
+      "layer": "CANDIDATE",
+      "severity": "FAIL",
+      "message": "Checker is the author/same model family.",
+      "ref": "SIG-CAND-SYN-001"
+    }
+  ]
+}

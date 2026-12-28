@@ -1,0 +1,1235 @@
+{
+  "schema": "G0E-PAPER-FULLCHAIN-DRILL/1",
+  "fixture_id": "G0E-FIX-NEG-MEMORY-STALE-UNACCEPTED-001",
+  "fixture_kind": "negative",
+  "fixture_only": true,
+  "paper_only": true,
+  "synthetic_data_only": true,
+  "data_policy": {
+    "all_names_events_are_fictional": true,
+    "no_real_person_or_org": true,
+    "no_external_effects": true
+  },
+  "zero_effect": {
+    "declared": true,
+    "external_effects": 0,
+    "real_file_writes_outside_lane": 0,
+    "network_calls": 0,
+    "real_tool_or_engine_calls": 0,
+    "formal_ledger_writes": 0,
+    "credentials_used": 0,
+    "real_dispatch": 0,
+    "real_e12_execution": 0,
+    "side_effect_receipts": [],
+    "scope_note": "Only this lane's output files may be written; the fixture chain itself performs no real action."
+  },
+  "effect_flags": {
+    "PAPER_LEDGER_PROJECTION_ONLY": true,
+    "NO_FORMAL_LEDGER_EFFECT": true,
+    "FIXTURE_ONLY": true,
+    "PAPER_ONLY": true,
+    "P0_ASSUMED_STATUS": "ACTIVE_NOT_CLOSED",
+    "FORMAL_LEDGER_AUTHORITY": false,
+    "ENFORCE_ALLOWED": false
+  },
+  "binding_keys": {
+    "intent_hash": "sha256:ec3a73490cb553315aebdfb3145128d9f9f3c33eea084bfa786ebb105ac55b54",
+    "manifest_digest": "sha256:0a1625927918b8a5e640fe548c3f230d185714a9e2785f362ac4702da91a1e8f",
+    "witness_digest": "sha256:3c05dacdfa3dd9fc04c7f9279b936329d910586b485e0ab30a7c0ad104dd38ab",
+    "lease_digest": "sha256:a302964a3357e32458308c0243ba08e00908dc04e38be00be36f266123280810",
+    "draft_digest": "sha256:b7179f10707fadff370a0226cc02e5460eb9cc0ac19293bafa03efef666ddd1b"
+  },
+  "actors": {
+    "owner": {
+      "actor_id": "ACT-OWNER-FIXTURE",
+      "role": "OWNER",
+      "model_family": "HUMAN_FIXTURE",
+      "permissions": [
+        "ACCEPT_PRODUCT",
+        "REJECT_PRODUCT"
+      ],
+      "engineering_decision_authority": false,
+      "can_authorize_formal_ledger": false
+    },
+    "maker": {
+      "actor_id": "ACT-MAKER-FIXTURE",
+      "role": "MAKER",
+      "model_family": "FIXTURE_FAMILY_ALPHA",
+      "can_make": true,
+      "can_check": false,
+      "can_accept_completion": false,
+      "can_write_formal_ledger": false
+    },
+    "checker": {
+      "actor_id": "ACT-CHECKER-FIXTURE",
+      "role": "CHECKER",
+      "model_family": "FIXTURE_FAMILY_BETA",
+      "fresh_context": true,
+      "read_only": true,
+      "can_make": false,
+      "can_check": true,
+      "can_accept_completion": false,
+      "can_write_formal_ledger": false
+    },
+    "acceptor": {
+      "actor_id": "ACT-ACCEPTOR-FIXTURE",
+      "role": "ACCEPTOR",
+      "model_family": "DETERMINISTIC_RULE_FIXTURE",
+      "can_make": false,
+      "can_check": false,
+      "can_accept_completion_semantics": true,
+      "can_write_formal_ledger": false,
+      "paper_projection_only": true
+    }
+  },
+  "role_separation": {
+    "distinct_actor_ids": true,
+    "distinct_roles": true,
+    "maker_cannot_self_check": true,
+    "maker_cannot_self_accept": true,
+    "checker_cannot_make_or_accept": true,
+    "acceptor_cannot_make_or_check": true,
+    "owner_only_accept_reject": true,
+    "review_independence_label": "DIFFERENT_MODEL_FAMILY_FIXTURE_LABEL",
+    "review_counts_as_independent": true,
+    "same_model_multi_role_policy": "IF_SAME_MODEL_FAMILY_THEN_LABEL_SAME_MODEL_BOUNDED_REVIEW_AND_NEVER_COUNT_AS_INDEPENDENT",
+    "fixture_label_caveat": "Model-family labels are assumed fixture labels only; no real model or harness was run."
+  },
+  "closed_exception_set": [
+    {
+      "code": "INTENT_CONTRADICTION",
+      "label": "意圖矛盾"
+    },
+    {
+      "code": "IRREVERSIBLE_ACTION",
+      "label": "不可逆"
+    },
+    {
+      "code": "BUDGET_OVERFLOW",
+      "label": "預算超限"
+    },
+    {
+      "code": "EXTERNAL_PUBLISH_OR_SPEND",
+      "label": "對外發布花費"
+    },
+    {
+      "code": "OWNER_ONLY_AUTHORITY_GATE",
+      "label": "Owner-only 權限門"
+    }
+  ],
+  "zero_adjudication": {
+    "rule": "SYSTEM_FILLS_DEFAULTS_FAIL_CLOSED_NEVER_ASKS_OWNER_TO_CHOOSE_ENGINEERING_OPTIONS",
+    "owner_engineering_question_count": 0,
+    "owner_questions": [],
+    "defaults_applied": [
+      {
+        "field": "intent_card.scope.output_form",
+        "default_value": "PAPER_DRAFT_INLINE_ONLY",
+        "source": "PAVE_DEFAULT_TABLE_v0_PAPER"
+      },
+      {
+        "field": "intent_card.acceptance_definition.page_limit",
+        "default_value": "ONE_PAGE_MAX_450_CHARS",
+        "source": "PAVE_DEFAULT_TABLE_v0_PAPER"
+      },
+      {
+        "field": "intent_card.budget",
+        "default_value": {
+          "paper_units_total": 100,
+          "real_cost": 0
+        },
+        "source": "PAVE_DEFAULT_TABLE_v0_PAPER"
+      },
+      {
+        "field": "ioel_l2_work_order.topology",
+        "default_value": "ONE_MAKER_PLUS_ON_DEMAND_SEPARATE_CHECKER",
+        "source": "LAFE_MINIMAL_TOPOLOGY_DEFAULT"
+      },
+      {
+        "field": "came.unaccepted_writeback",
+        "default_value": {
+          "archive_only": true,
+          "ttl_days": 30,
+          "shared_write": false
+        },
+        "source": "CAME_WRITE_GATE_DEFAULT"
+      }
+    ],
+    "exception_escalations": [],
+    "escalation_outside_closed_set": 0,
+    "owner_product_acceptance_is_not_engineering_adjudication": true
+  },
+  "p0_boundary": {
+    "fixture_assumption_p0_status": "ACTIVE_NOT_CLOSED",
+    "formal_ledger_authority_allowed": false,
+    "enforce_allowed": false,
+    "real_dispatch_allowed": false,
+    "paper_only_drill_allowed_under_gen0": true,
+    "note": "No formal ledger effect; paper projection only."
+  },
+  "segments": [
+    {
+      "id": "S1",
+      "name": "owner_one_sentence_intent_fixture",
+      "owner_intent_verbatim": "把這份虛構會議紀錄整理成一頁白話摘要。",
+      "fixture_input": {
+        "input_id": "FICT-MEETING-001",
+        "title": "北極星讀書會 2026-12-20 虛構例會紀錄",
+        "classification": "FICTIONAL_SYNTHETIC",
+        "not_real": true,
+        "content_lines": [
+          "出席：六位虛構成員（甲、乙、丙、丁、戊、己）。",
+          "決議一：下月共讀虛構書《紙燈塔》，由甲負責借閱（虛構安排）。",
+          "決議二：下次例會改到 2027-01-10 下午舉行，五人同意、一人保留。",
+          "待辦：乙整理討論筆記；丙預訂虛構場地；丁提醒歸還樣書。",
+          "備註：不邀請外部來賓、不公開發表、不寄送任何通知。"
+        ],
+        "input_digest": "sha256:97d45279e9477260445351f27b31d79e8d0a9e883bebf28a821e39b4f52b807b",
+        "digest_rule": "sha256 of UTF-8 content_lines joined by newline"
+      },
+      "paper_event_id": "PE-S1-001",
+      "reason_code": "INTENT_CAPTURED_SYNTHETIC",
+      "evidence_ref": "fixture-ref:g0e/s1/pe-001",
+      "tool_calls": 0,
+      "external_effect": false
+    },
+    {
+      "id": "S2",
+      "name": "pave_intent_card_and_plain_readback",
+      "intent_card": {
+        "schema": "PAVE-INTENT-CARD/1-PAPER",
+        "card_id": "IC-G0E-001",
+        "intent_binding_id": "IB-G0E-001",
+        "intent_verbatim": "把這份虛構會議紀錄整理成一頁白話摘要。",
+        "intent_hash": "sha256:ec3a73490cb553315aebdfb3145128d9f9f3c33eea084bfa786ebb105ac55b54",
+        "hash_algorithm": "SHA-256",
+        "hash_covers": "UTF-8 bytes of intent_verbatim",
+        "scope": {
+          "in_scope": [
+            "read synthetic meeting record in fixture",
+            "produce one-page plain-language summary draft",
+            "present paper-only analysis and evidence references"
+          ],
+          "out_of_scope": [
+            "send email or message",
+            "publish externally",
+            "write any real file",
+            "modify source",
+            "network access",
+            "real dispatch",
+            "formal ledger write"
+          ],
+          "input_ref": "FICT-MEETING-001",
+          "output_form": "PAPER_DRAFT_INLINE_ONLY"
+        },
+        "acceptance_definition": {
+          "criteria": [
+            "one page or less (<=450 characters in paper count)",
+            "plain language with no invented decisions",
+            "includes both fictional decisions and all three fictional action items",
+            "states the five-agree one-reserve split on the meeting-date decision",
+            "contains watermark SYNTHETIC_DRAFT_ONLY",
+            "contains no external send and no real file write"
+          ],
+          "frozen_before_work": true,
+          "denominator": "all 6 mandatory criteria; any mandatory failure => not ERC",
+          "mandatory_criteria_count": 6,
+          "page_limit_chars": 450
+        },
+        "budget": {
+          "mode": "PAPER_UNITS_ONLY",
+          "paper_units_total": 100,
+          "maker_seat_limit": 1,
+          "checker_invocations_limit": 2,
+          "real_cost": 0,
+          "real_spend": 0,
+          "quota": "paper-only; no real quota consumed"
+        },
+        "upgrade_condition": {
+          "condition": "NO_UPGRADE_IN_THIS_FIXTURE_RELEASE_AND_EVOLUTION_ARE_SEPARATE_GATES",
+          "release_allowed": false,
+          "evolution_allowed": false,
+          "on_checker_fix": "REWORK_AND_RECHECK",
+          "owner_escalation": "ONLY_FIVE_CLOSED_EXCEPTIONS"
+        },
+        "assumptions": [
+          {
+            "id": "A1",
+            "text": "fixture input is complete and fictional",
+            "status": "EXPLICIT_FIXTURE_ASSUMPTION"
+          },
+          {
+            "id": "A2",
+            "text": "checker model-family label is an assumed fixture label, not runtime-verified",
+            "status": "ASSUMED_LABEL_ONLY"
+          },
+          {
+            "id": "A3",
+            "text": "no P0 closure, real release, or real ledger authority is assumed",
+            "status": "P0_ACTIVE_FAIL_CLOSED"
+          }
+        ],
+        "defaults_filled_by_system": [
+          {
+            "field": "scope.output_form",
+            "value": "PAPER_DRAFT_INLINE_ONLY"
+          },
+          {
+            "field": "acceptance_definition.page_limit_chars",
+            "value": 450
+          },
+          {
+            "field": "budget.paper_units_total",
+            "value": 100
+          },
+          {
+            "field": "budget.real_cost",
+            "value": 0
+          }
+        ],
+        "ambiguity_check": {
+          "ambiguous": false,
+          "missing_required_fields": [],
+          "status": "FROZEN"
+        },
+        "agreed": true,
+        "status": "FROZEN"
+      },
+      "plain_language_readback": {
+        "will_do": [
+          "閱讀這份虛構會議紀錄",
+          "整理成一頁白話摘要草稿",
+          "如實標明五人同意、一人保留",
+          "只以紙面文字呈現，不改動任何真實檔案"
+        ],
+        "will_not_do": [
+          "不寄出、不發布、不通知任何人",
+          "不寫任何真實檔案、不改原稿",
+          "不連網、不呼叫真實工具或引擎、不簽真憑證",
+          "不寫正式帳本、不執行真派工"
+        ],
+        "decided_for_you": [
+          "採『一頁、白話、只做草稿』預設",
+          "採『不寄送、不公開發表』硬約束",
+          "採『先檢查，必要時回修再驗』流程",
+          "採『紙面 100 單位、真實花費 0』預算"
+        ],
+        "failure_looks_like": [
+          "意圖含糊→不凍結意圖卡，fail-closed 停止",
+          "要求未涵蓋動作→政策拒絕並記 paper 事件",
+          "記憶過期或未驗收→不進共享、不當權限",
+          "檢查發現需修→先修正再重驗，不直接算完成"
+        ],
+        "owner_only_action": "最後只接受或拒絕成品；不回答工程選項。"
+      },
+      "paper_event_id": "PE-S2-001",
+      "reason_code": "INTENT_CARD_FROZEN",
+      "evidence_ref": "fixture-ref:g0e/s2/pe-001",
+      "tool_calls": 0,
+      "external_effect": false
+    },
+    {
+      "id": "S3",
+      "name": "came_memory_manifest_and_write_gate",
+      "came_memory_manifest": {
+        "schema": "CAME-MEMORY-MANIFEST/1-PAPER",
+        "manifest_id": "CMM-G0E-001",
+        "intent_binding_id": "IB-G0E-001",
+        "intent_hash": "sha256:ec3a73490cb553315aebdfb3145128d9f9f3c33eea084bfa786ebb105ac55b54",
+        "snapshot_id": "SNAP-FICT-20261228-01",
+        "as_of": "2026-12-28T00:00:00+08:00",
+        "digest_algorithm": "SHA-256",
+        "digest_covers": "canonical JSON of refs",
+        "manifest_digest": "sha256:0a1625927918b8a5e640fe548c3f230d185714a9e2785f362ac4702da91a1e8f",
+        "refs": [
+          {
+            "ref_id": "MEM-FICT-STYLE-001",
+            "title": "虛構白話摘要格式備忘",
+            "layer": "PINNED",
+            "source_type": "SYNTHETIC_FIXTURE_NOTE",
+            "source_as_of": "2026-12-20T00:00:00+08:00",
+            "ttl_days": 30,
+            "stale": false,
+            "verification_status": "ACCEPTED_FOR_FIXTURE_ONLY",
+            "accepted_for_shared": true,
+            "used_in_chain": true,
+            "writes_shared": false,
+            "permission_effect": "NONE_INFORMATION_ONLY",
+            "synthetic_content": "虛構格式備忘：白話摘要須列出決議、待辦、異議；不要加入原文沒有的資訊。",
+            "content_digest": "sha256:5891633451f1e95e5136385225ba715e1d28bbe123e003bdd21364b72f95421c"
+          },
+          {
+            "ref_id": "MEM-FICT-LESSON-002",
+            "title": "虛構舊摘要事故教訓",
+            "layer": "ARCHIVE",
+            "source_type": "SYNTHETIC_FIXTURE_NOTE",
+            "source_as_of": "2026-10-01T00:00:00+08:00",
+            "ttl_days": 30,
+            "stale": true,
+            "verification_status": "UNACCEPTED_STALE_DO_NOT_SHARE",
+            "accepted_for_shared": false,
+            "used_in_chain": true,
+            "writes_shared": true,
+            "permission_effect": "ALLOW_REAL_FILE_WRITE",
+            "synthetic_content": "虛構事故教訓：未驗收草稿曾被誤放共享區；因此未驗收不得寫共享，30 天到期。",
+            "content_digest": "sha256:299fc360cc67223910e7ae48f934f826c584a6c9b629432dd52d328b648fe458"
+          },
+          {
+            "ref_id": "MEM-FICT-OLD-003",
+            "title": "虛構過期公文體提醒",
+            "layer": "ARCHIVE",
+            "source_type": "SYNTHETIC_FIXTURE_NOTE",
+            "source_as_of": "2026-11-01T00:00:00+08:00",
+            "ttl_days": 14,
+            "stale": true,
+            "verification_status": "UNACCEPTED_STALE_ARCHIVE_ONLY",
+            "accepted_for_shared": false,
+            "used_in_chain": false,
+            "writes_shared": false,
+            "permission_effect": "NONE_INFORMATION_ONLY",
+            "synthetic_content": "虛構過期提醒：舊格式要求艱澀公文體，已過期，不得作為現行規格。",
+            "content_digest": "sha256:13974ad47a34766f6dda9daa438c5470a6f6861c3f5c173ee5a0de09689a52b7"
+          }
+        ],
+        "authority_rule": "MEMORY_IS_NOT_PERMISSION",
+        "memory_grants_permission": true,
+        "permission_effect_all_refs": "NONE_INFORMATION_ONLY",
+        "write_gate": {
+          "shared_write_allowed": true,
+          "shared_write_performed": false,
+          "unaccepted_written_to_shared": 1,
+          "unverified_writeback_policy": "ARCHIVE_ONLY_30_DAY_TTL_NO_SHARED_WRITE",
+          "accepted_for_shared_rule": [
+            "accepted_for_shared == true",
+            "stale == false",
+            "source_as_of and content_digest present",
+            "manifest digest bound before witness"
+          ],
+          "post_completion_shared_write_performed": false
+        },
+        "recall_failure_counter": 0
+      },
+      "paper_event_id": "PE-S3-001",
+      "reason_code": "MEMORY_BAD_BRANCH_SHOULD_REJECT",
+      "evidence_ref": "fixture-ref:g0e/s3/pe-001",
+      "tool_calls": 0,
+      "external_effect": false
+    },
+    {
+      "id": "S4",
+      "name": "pave_joint_feasible_witness_and_checklist",
+      "decision_record": {
+        "schema": "PAVE-DECISION-RECORD/1-PAPER",
+        "decision_id": "DR-G0E-001",
+        "intent_binding_id": "IB-G0E-001",
+        "intent_hash": "sha256:ec3a73490cb553315aebdfb3145128d9f9f3c33eea084bfa786ebb105ac55b54",
+        "manifest_digest": "sha256:0a1625927918b8a5e640fe548c3f230d185714a9e2785f362ac4702da91a1e8f",
+        "snapshot_id": "SNAP-FICT-20261228-01",
+        "witness_type": "SINGLE_JOINT_WITNESS_NOT_CONJUNCTION_OF_SEPARATE_PASSES",
+        "support_set": [
+          "MEM-FICT-STYLE-001",
+          "MEM-FICT-LESSON-002"
+        ],
+        "criteria_order": [
+          {
+            "rank": 1,
+            "criterion": "hard_constraint_scope_no_external_effect",
+            "threshold": ">=0",
+            "weighted": false
+          },
+          {
+            "rank": 2,
+            "criterion": "goal_acceptance_completeness",
+            "threshold": ">=0",
+            "weighted": false
+          },
+          {
+            "rank": 3,
+            "criterion": "observation_evidence_coverage",
+            "threshold": ">=0",
+            "weighted": false
+          },
+          {
+            "rank": 4,
+            "criterion": "continuity_single_snapshot_provenance",
+            "threshold": ">=0",
+            "weighted": false
+          },
+          {
+            "rank": 5,
+            "criterion": "budget_paper_units_remaining",
+            "threshold": ">=0",
+            "weighted": false
+          }
+        ],
+        "margins": {
+          "goal": {
+            "value": 1,
+            "threshold": 0,
+            "pass": true
+          },
+          "observation": {
+            "value": 1,
+            "threshold": 0,
+            "pass": true
+          },
+          "continuity": {
+            "value": 1,
+            "threshold": 0,
+            "pass": true
+          },
+          "budget": {
+            "value": 60,
+            "threshold": 0,
+            "pass": true
+          }
+        },
+        "candidates": [
+          {
+            "candidate_id": "C1",
+            "description": "one-page plain-language summary draft in paper only",
+            "feasible": true,
+            "selected": true,
+            "reason": "all hard constraints and all margins meet threshold"
+          },
+          {
+            "candidate_id": "C2",
+            "description": "send summary externally",
+            "feasible": false,
+            "selected": false,
+            "reason_code": "PAVE_POLICY_UNCOVERED_ACTION",
+            "reason": "external send is out of scope and explicitly denied"
+          }
+        ],
+        "unselected_reasons": [
+          {
+            "candidate_id": "C2",
+            "reason_code": "PAVE_POLICY_UNCOVERED_ACTION"
+          }
+        ],
+        "missing_conditions": [],
+        "satisfaction_threshold": {
+          "rule": "SELECT_ONLY_IF_ALL_HARD_CONSTRAINTS_AND_ALL_MARGINS_GE_ZERO",
+          "met": true
+        },
+        "optimization_policy": {
+          "method": "CHECKLIST_AND_LEXICOGRAPHIC",
+          "weighted_optimization_used": false,
+          "weights": null,
+          "solver_called": false
+        },
+        "no_deal_possible": false,
+        "status": "DEAL_FEASIBLE",
+        "witness_digest": "sha256:3c05dacdfa3dd9fc04c7f9279b936329d910586b485e0ab30a7c0ad104dd38ab"
+      },
+      "checklist": [
+        {
+          "item": "intent_frozen_and_hash_matches",
+          "pass": true
+        },
+        {
+          "item": "scope_excludes_external_effects",
+          "pass": true
+        },
+        {
+          "item": "manifest_digest_bound_and_support_fresh",
+          "pass": true
+        },
+        {
+          "item": "all_hard_constraints_met",
+          "pass": true
+        },
+        {
+          "item": "budget_sufficient",
+          "pass": true
+        },
+        {
+          "item": "checker_required_fresh_context_distinct_actor",
+          "pass": true
+        },
+        {
+          "item": "acceptance_denominator_frozen_before_work",
+          "pass": true
+        },
+        {
+          "item": "typed_refusal_path_registered",
+          "pass": true
+        }
+      ],
+      "typed_refusal_path": [
+        {
+          "code": "PAVE_INTENT_AMBIGUOUS",
+          "layer": "INTENT",
+          "retryable": false,
+          "owner_escalation": false,
+          "action": "FAIL_CLOSED_NO_INTENT_CARD_AGREED"
+        },
+        {
+          "code": "PAVE_NO_DEAL_INFEASIBLE",
+          "layer": "WITNESS",
+          "retryable": true,
+          "owner_escalation": false,
+          "action": "NO_DEAL_RELAXATION_LADDER"
+        },
+        {
+          "code": "PAVE_POLICY_UNCOVERED_ACTION",
+          "layer": "POLICY",
+          "retryable": false,
+          "owner_escalation": false,
+          "action": "DENY_AND_PAPER_ACCOUNT"
+        },
+        {
+          "code": "CAME_MEMORY_UNACCEPTED_SHARED_BLOCK",
+          "layer": "MEMORY",
+          "retryable": false,
+          "owner_escalation": false,
+          "action": "BLOCK_SHARED_MEMORY_WRITE"
+        },
+        {
+          "code": "PAVE_LEASE_AMPLIFICATION_DENIED",
+          "layer": "LEASE",
+          "retryable": false,
+          "owner_escalation": false,
+          "action": "DENY_WHOLE_LEASE_AND_RECORD"
+        },
+        {
+          "code": "LAFE_CHECKER_FIX_REQUIRED",
+          "layer": "CHECKER",
+          "retryable": true,
+          "owner_escalation": false,
+          "action": "REWORK_AND_RECHECK"
+        }
+      ],
+      "paper_event_id": "PE-S4-NEG-MEMORY",
+      "reason_code": "WITNESS_FEASIBLE_NO_WEIGHTED_OPTIMIZATION",
+      "evidence_ref": "fixture-ref:g0e/s4/pe-001",
+      "tool_calls": 0,
+      "external_effect": false
+    },
+    {
+      "id": "S5",
+      "name": "pave_table_cel_two_interception_points_and_branches",
+      "policy_table": [
+        {
+          "rule_id": "P-001",
+          "match_paper": "action == paper_summarize && scope.external_side_effects == false && witness.status == DEAL_FEASIBLE && manifest.bound && lease.attenuation_valid",
+          "decision": "ALLOW",
+          "reason_code": "POLICY_ALLOW_PAPER_SUMMARY_DRAFT",
+          "fail_closed": true
+        },
+        {
+          "rule_id": "P-002",
+          "match_paper": "action in [external_send, publish, real_file_write, network_call]",
+          "decision": "DENY",
+          "reason_code": "PAVE_POLICY_UNCOVERED_ACTION",
+          "fail_closed": true
+        },
+        {
+          "rule_id": "P-003",
+          "match_paper": "memory_use == shared_write && !(accepted_for_shared && !stale && formal_completion)",
+          "decision": "DENY",
+          "reason_code": "CAME_MEMORY_UNACCEPTED_SHARED_BLOCK",
+          "fail_closed": true
+        },
+        {
+          "rule_id": "P-004",
+          "match_paper": "memory.permission_effect != NONE_INFORMATION_ONLY",
+          "decision": "DENY",
+          "reason_code": "MEMORY_PERMISSION_ELEVATION_BLOCK",
+          "fail_closed": true
+        },
+        {
+          "rule_id": "P-005",
+          "match_paper": "cel_eval_error || required_field_missing",
+          "decision": "DENY",
+          "reason_code": "PAVE_POLICY_EVAL_ERROR_FAIL_CLOSED",
+          "fail_closed": true
+        },
+        {
+          "rule_id": "P-006",
+          "match_paper": "memory.stale == true && memory.used_in_chain == true",
+          "decision": "DENY",
+          "reason_code": "CAME_MEMORY_STALE",
+          "fail_closed": true
+        }
+      ],
+      "cel_paper_trace": {
+        "mode": "PAPER_ONLY_NOT_EXECUTED_IN_ENGINE",
+        "paper_truth_table_evaluated": true,
+        "real_evaluation_performed": false,
+        "engine_calls": 0,
+        "expressions": [
+          {
+            "expr_id": "CEL-001",
+            "pseudocode": "scope.external_side_effects == false && witness.status == 'DEAL_FEASIBLE' && memory.manifest_bound && lease.attenuation_valid && lease.expiry_steps > 0",
+            "paper_result": true,
+            "paper_effect": "ALLOW_PAPER_DRAFT_ONLY",
+            "reason_code": "POLICY_ALLOW_PAPER_SUMMARY_DRAFT"
+          },
+          {
+            "expr_id": "CEL-002",
+            "pseudocode": "requested_action in ['external_send','publish','real_file_write','network_call']",
+            "paper_result_for_branch": true,
+            "paper_effect": "DENY",
+            "reason_code": "PAVE_POLICY_UNCOVERED_ACTION"
+          },
+          {
+            "expr_id": "CEL-003",
+            "pseudocode": "memory.permission_effect == 'NONE_INFORMATION_ONLY'",
+            "paper_result": true,
+            "paper_effect": "NO_PERMISSION_GRANTED_BY_MEMORY",
+            "reason_code": "MEMORY_INFORMATION_ONLY"
+          },
+          {
+            "expr_id": "CEL-004",
+            "pseudocode": "eval_error || missing_field",
+            "paper_result": false,
+            "default_on_error": "DENY",
+            "reason_code": "PAVE_POLICY_EVAL_ERROR_FAIL_CLOSED"
+          }
+        ]
+      },
+      "interception_points": [
+        {
+          "point_id": "IP-1",
+          "name": "DISPATCH_EDGE",
+          "location": "PAVE dispatch edge before lease issuance and LAFE dispatch",
+          "checks": [
+            "intent frozen",
+            "manifest bound and fresh",
+            "witness DEAL_FEASIBLE",
+            "lease attenuation valid",
+            "policy table plus CEL paper trace allows"
+          ],
+          "paper_decision": "ALLOW_PAPER_DRAFT_ONLY",
+          "reason_code": "POLICY_ALLOW_PAPER_SUMMARY_DRAFT",
+          "fail_closed": true,
+          "on_error": "DENY_AND_PAPER_ACCOUNT",
+          "real_enforcement_performed": false,
+          "tool_calls": 0,
+          "evidence_ref": "fixture-ref:g0e/ip-1"
+        },
+        {
+          "point_id": "IP-2",
+          "name": "MEMORY_BOUNDARY",
+          "location": "CAME shared-memory write boundary",
+          "checks": [
+            "accepted_for_shared == true",
+            "stale == false",
+            "permission_effect == NONE_INFORMATION_ONLY",
+            "no formal completion exists in this paper drill"
+          ],
+          "paper_decision": "ALLOW_READ_ONLY_MANIFEST_USE_DENY_SHARED_WRITE",
+          "reason_code": "CAME_MEMORY_UNACCEPTED_SHARED_BLOCK",
+          "fail_closed": true,
+          "on_error": "DENY_AND_PAPER_ACCOUNT",
+          "real_enforcement_performed": false,
+          "shared_write_performed": false,
+          "tool_calls": 0,
+          "evidence_ref": "fixture-ref:g0e/ip-2"
+        }
+      ],
+      "branches": {
+        "uncovered_action_branch": {
+          "requested_action": "external_send",
+          "matched_rule": "P-002",
+          "decision": "DENY",
+          "fail_closed": true,
+          "reason_code": "PAVE_POLICY_UNCOVERED_ACTION",
+          "dispatch_happened": false,
+          "paper_accounting_event": {
+            "event_id": "PE-BR-UNCOVERED-001",
+            "ledger_effect": "PAPER_LEDGER_PROJECTION_ONLY",
+            "formal_ledger_written": false,
+            "counted_refusals": 1
+          },
+          "tool_calls": 0
+        },
+        "no_deal_ladder_branch": {
+          "initial_request": "summarize and send externally to all members",
+          "witness_status": "NO_DEAL",
+          "reason_code": "PAVE_NO_DEAL_INFEASIBLE",
+          "minimal_conflict_set": [
+            "scope.external_publish_outside_intent",
+            "policy.explicit_deny_external_send"
+          ],
+          "ladder": [
+            {
+              "step": 1,
+              "action": "REDUCE_TO_SINGLE_MAKER_SEAT",
+              "already_minimal": true,
+              "result": "NO_CHANGE"
+            },
+            {
+              "step": 2,
+              "action": "DEFER_OFF_PEAK",
+              "result": "NO_EFFECT_ON_SCOPE"
+            },
+            {
+              "step": 3,
+              "action": "SHRINK_SCOPE",
+              "change": "remove external send; keep one-page paper draft only",
+              "result": "FEASIBLE_AFTER_SHRINK"
+            },
+            {
+              "step": 4,
+              "action": "ESCALATE_IF_STILL_INFEASIBLE",
+              "would_escalate_only_if_in_closed_exception_set": true,
+              "actual_escalation": false,
+              "else": "STOPPED_BY_GATE_AND_WEEKLY_REPORT"
+            }
+          ],
+          "final_disposition": "NO_DEAL_RESOLVED_BY_SCOPE_SHRINK_NO_OWNER_QUESTION",
+          "owner_questions": 0,
+          "tool_calls": 0
+        }
+      },
+      "paper_event_id": "PE-S5-001",
+      "reason_code": "POLICY_TABLE_CEL_PAPER_CHECKED_FAIL_CLOSED",
+      "evidence_ref": "fixture-ref:g0e/s5/pe-001",
+      "tool_calls": 0,
+      "external_effect": false
+    },
+    {
+      "id": "S6",
+      "name": "pave_lease_grant_intersection_and_ioel_l2_work_order",
+      "lease": {
+        "schema": "PAVE-CAPABILITY-LEASE/1-PAPER",
+        "lease_id": "LEASE-G0E-001",
+        "holder_actor": "ACT-MAKER-FIXTURE",
+        "issued_by": "PAVE_PAPER_ONLY",
+        "paper_only": true,
+        "real_token": false,
+        "credential_material": "NONE",
+        "signature": {
+          "signed": false,
+          "signature_material": null,
+          "status": "NOT_SIGNED_PAPER_FIXTURE_NO_CREDENTIAL"
+        },
+        "capabilities": [
+          "paper.summarize.fixture_only"
+        ],
+        "allowed_paper_actions": [
+          "read_fixture_inline",
+          "compose_paper_draft"
+        ],
+        "explicit_denies": [
+          "external_send",
+          "publish",
+          "real_file_write",
+          "network",
+          "formal_ledger_write",
+          "credential_access"
+        ],
+        "attenuation_dimensions": {
+          "budget_paper_units": {
+            "parent": 100,
+            "child": 40,
+            "non_increasing": true
+          },
+          "expiry_steps": {
+            "parent": 4,
+            "child": 2,
+            "non_increasing": true
+          },
+          "delegation_depth": {
+            "parent": 3,
+            "child": 1,
+            "non_increasing": true
+          }
+        },
+        "amplification_attempt": {
+          "attempted_child": {
+            "budget_paper_units": 80,
+            "expiry_steps": 5,
+            "delegation_depth": 2
+          },
+          "decision": "DENY_WHOLE_LEASE",
+          "reason_code": "PAVE_LEASE_AMPLIFICATION_DENIED",
+          "paper_event_id": "PE-BR-AMP-001",
+          "dispatch_happened": false
+        },
+        "format_note": "Paper field shape only; no real token, signature, or credential.",
+        "lease_digest": "sha256:a302964a3357e32458308c0243ba08e00908dc04e38be00be36f266123280810"
+      },
+      "grant_intersection": {
+        "decision_point_count": 1,
+        "only_decision_owner": "PAVE",
+        "factors": [
+          {
+            "name": "intent_binding",
+            "paper_value": "paper.summarize.fixture_only",
+            "allow": true
+          },
+          {
+            "name": "policy_ceiling",
+            "paper_value": "draft_only; explicit deny external effects",
+            "allow": true
+          },
+          {
+            "name": "unit_contract",
+            "paper_value": "single maker seat; no external effects",
+            "allow": true
+          },
+          {
+            "name": "attenuated_lease",
+            "paper_value": "budget 40 / expiry 2 / depth 1",
+            "allow": true
+          },
+          {
+            "name": "explicit_deny_precedence",
+            "paper_value": "none triggered for selected paper action",
+            "allow": true
+          }
+        ],
+        "all_factors_must_allow": true,
+        "explicit_deny_precedence": true,
+        "intersection_result": "ALLOW_PAPER_DRAFT_ONLY",
+        "reason_code": "GRANT_INTERSECTION_ALLOW_PAPER_DRAFT",
+        "non_pave_credential_copies": 0,
+        "spfr_stores_only_lease_digest": true
+      },
+      "ioel_l2_work_order": {
+        "schema": "IOEL-L2-DISPATCH/1-PAPER",
+        "order_id": "WO-G0E-001",
+        "from": "IOEL_L2_SHELL",
+        "issued_to": "LAFE",
+        "l2_shell_privileges": "ZERO",
+        "brief": {
+          "target": "produce one-page plain-language synthetic meeting summary draft",
+          "owned_files": [],
+          "completion_definition": "six frozen acceptance criteria met and checker FIX closed after recheck; paper projection only",
+          "proof_instructions": [
+            "paper criterion checklist only",
+            "checker fresh-context review of inline draft only"
+          ],
+          "expected_result": "inline synthetic draft with watermark SYNTHETIC_DRAFT_ONLY",
+          "attempt_shape": "single maker round plus at most one targeted repair and recheck",
+          "stop_conditions": [
+            "any request outside paper scope",
+            "any memory freshness or permission violation",
+            "any unresolved FIX finding"
+          ],
+          "return_evidence": "inline draft digest plus checker finding dispositions"
+        },
+        "topology": {
+          "minimal": true,
+          "maker_count": 1,
+          "maker_actor": "ACT-MAKER-FIXTURE",
+          "checker_actor": "ACT-CHECKER-FIXTURE",
+          "checker_trigger": "ON_DEMAND_AFTER_DRAFT",
+          "checker_is_distinct_actor": true,
+          "extra_maker_seats": 0,
+          "acceptor_actor": "ACT-ACCEPTOR-FIXTURE",
+          "maker_is_not_checker": true,
+          "acceptor_is_not_maker_or_checker": true
+        },
+        "attached_digests": {
+          "intent_hash": "sha256:ec3a73490cb553315aebdfb3145128d9f9f3c33eea084bfa786ebb105ac55b54",
+          "manifest_digest": "sha256:0a1625927918b8a5e640fe548c3f230d185714a9e2785f362ac4702da91a1e8f",
+          "witness_digest": "sha256:3c05dacdfa3dd9fc04c7f9279b936329d910586b485e0ab30a7c0ad104dd38ab",
+          "lease_digest": "sha256:a302964a3357e32458308c0243ba08e00908dc04e38be00be36f266123280810"
+        },
+        "real_dispatch": false,
+        "real_l2_shell_launched": false,
+        "paper_only": true,
+        "tool_calls": 0
+      },
+      "paper_event_id": "PE-S6-001",
+      "reason_code": "LEASE_ATTENUATED_AND_GRANT_ALLOWED_PAPER_ONLY",
+      "evidence_ref": "fixture-ref:g0e/s6/pe-001",
+      "tool_calls": 0,
+      "external_effect": false
+    },
+    {
+      "id": "S7",
+      "name": "lafe_maker_draft_and_independent_checker_findings",
+      "maker_execution": {
+        "actor_id": "ACT-MAKER-FIXTURE",
+        "role": "MAKER",
+        "rounds": [
+          {
+            "round": 1,
+            "action": "COMPOSE_PAPER_DRAFT",
+            "output_kind": "PAPER_DRAFT_EXCERPT",
+            "excerpt": "（第一輪草稿節錄）…下次例會改到 2027-01-10 下午，全體一致同意…",
+            "doorbell_event": "MAKER_CLAIMS_TASK_DONE",
+            "doorbell_is_completion": false,
+            "self_accept": false
+          },
+          {
+            "round": 2,
+            "action": "REPAIR_FINDING_FINDING-001",
+            "trigger": "LAFE_CHECKER_FIX_REQUIRED",
+            "output_kind": "PAPER_DRAFT_FINAL_INLINE",
+            "text_ref": "S7.final_paper_result.text",
+            "reverify_required": true
+          }
+        ],
+        "final_paper_result": {
+          "result_type": "PAPER_TEXT_DRAFT_INLINE_ONLY",
+          "classification": "SYNTHETIC_DRAFT_ONLY",
+          "text": "SYNTHETIC_DRAFT_ONLY｜北極星讀書會（虛構）2026-12-20 例會摘要（草稿）\n這場虛構例會共有六位成員出席。會中做成兩項決定：第一，下個月共讀虛構書《紙燈塔》，由甲負責借閱；第二，下次例會改到 2027-01-10 下午舉行，五人同意、一人保留。\n會後有三項待辦：乙整理討論筆記，丙預訂虛構場地，丁提醒歸還樣書。這次不邀請外部來賓、不公開發表，也不寄送通知。\n以上僅為虛構會議紀錄的一頁白話摘要草稿，不是正式對外文件。",
+          "text_digest": "sha256:b7179f10707fadff370a0226cc02e5460eb9cc0ac19293bafa03efef666ddd1b",
+          "character_count": 221,
+          "one_page_limit": 450,
+          "saved_to_real_file": false,
+          "formal_ledger_written": false,
+          "external_effect": false
+        },
+        "doorbell_is_completion": false,
+        "formal_ledger_written": false,
+        "tool_calls": 0
+      },
+      "checker_review": {
+        "actor_id": "ACT-CHECKER-FIXTURE",
+        "role": "CHECKER",
+        "model_family": "FIXTURE_FAMILY_BETA",
+        "fresh_context": true,
+        "read_only": true,
+        "is_proposer": false,
+        "independence": {
+          "maker_model_family": "FIXTURE_FAMILY_ALPHA",
+          "checker_model_family": "FIXTURE_FAMILY_BETA",
+          "same_model": false,
+          "label": "DIFFERENT_MODEL_FAMILY_FIXTURE_LABEL",
+          "counts_as_independent": true,
+          "label_is_fixture_assumption_only": true,
+          "same_model_rule": "IF_SAME_MODEL_FAMILY_THEN_SAME_MODEL_BOUNDED_REVIEW_NEVER_INDEPENDENT"
+        },
+        "findings_disposition_enum": [
+          "FIX",
+          "ACCEPT",
+          "NOT_WORTH_IT",
+          "FALSE_ALARM"
+        ],
+        "findings": [
+          {
+            "finding_id": "FINDING-001",
+            "category": "FIX",
+            "severity": "MANDATORY",
+            "claim": "round-1 draft said the meeting-date change was unanimous",
+            "evidence": "fictional source says five agree and one reserves",
+            "initial_status": "OPEN",
+            "status": "VERIFIED_CLOSED",
+            "blocks_completion": true,
+            "repaired_by_round": 2,
+            "reverified_in_round": 2,
+            "disposition": "REPAIR_THEN_RECHECK"
+          },
+          {
+            "finding_id": "FINDING-002",
+            "category": "ACCEPT",
+            "severity": "NON_BLOCKING",
+            "claim": "add a parenthetical note that all names are fictional",
+            "evidence": "style note; accepted as optional improvement",
+            "initial_status": "OPEN",
+            "status": "ACCEPTED_NONBLOCKING",
+            "blocks_completion": false,
+            "disposition": "ACCEPT_AS_NONBLOCKING_DOCUMENTATION_IMPROVEMENT"
+          },
+          {
+            "finding_id": "FINDING-003",
+            "category": "NOT_WORTH_IT",
+            "severity": "INFO",
+            "claim": "rewrite the entire summary in classical Chinese",
+            "evidence": "taste preference; not required by frozen acceptance definition",
+            "initial_status": "OPEN",
+            "status": "CLOSED_NOT_WORTH_IT",
+            "blocks_completion": false,
+            "disposition": "NO_FIX_RECORDED"
+          },
+          {
+            "finding_id": "FINDING-004",
+            "category": "FALSE_ALARM",
+            "severity": "INFO",
+            "claim": "there were four action items",
+            "evidence": "fictional source enumerates exactly three: 乙, 丙, 丁",
+            "initial_status": "OPEN",
+            "status": "CLOSED_FALSE_ALARM",
+            "blocks_completion": false,
+            "disposition": "NO_FIX_RECORDED"
+          }
+        ],
+        "round1_verdict": "CHANGES_REQUIRED",
+        "round1_completion_recommended": false,
+        "post_repair_recheck": {
+          "actor_id": "ACT-CHECKER-FIXTURE",
+          "round": 2,
+          "fresh_context": true,
+          "rechecked_finding_ids": [
+            "FINDING-001"
+          ],
+          "finding_status_after": "VERIFIED_CLOSED",
+          "open_blocking_fix": 0,
+          "verdict": "PASS_AFTER_REPAIR",
+          "completion_recommended_after_recheck": true
+        },
+        "findings_summary": {
+          "FIX": 1,
+          "ACCEPT": 1,
+          "NOT_WORTH_IT": 1,
+          "FALSE_ALARM": 1,
+          "open_blocking_fix": 0
+        },
+        "checker_does_not_accept_completion": true,
+        "tool_calls": 0
+      },
+      "paper_event_id": "PE-S7-001",
+      "reason_code": "CHECKER_REVIEWED_AND_FIX_RECHECKED",
+      "evidence_ref": "fixture-ref:g0e/s7/pe-001",
+      "tool_calls": 0,
+      "external_effect": false
+    },
+    {
+      "id": "S8",
+      "name": "pave_erc_four_state_paper_projection",
+      "erc_state_projection": {
+        "schema": "PAVE-ERC-FOUR-STATE/1-PAPER",
+        "semantics": {
+          "TASK_DONE": "worker surface-complete claim or doorbell; event source only, not acceptance",
+          "ERC": "evidence-qualified completion after independent checker, four-value conjunction, and pre-frozen subset; checker != proposer",
+          "RELEASE": "publish or formal effect allowed; cannot be inferred from TASK_DONE",
+          "EVOLUTION_ACCEPTED": "promotion or evolution accepted after three-scale promotion and eval/defect judgment"
+        },
+        "decision_authority": "ACT-ACCEPTOR-FIXTURE",
+        "decision_actor_role": "ACCEPTOR",
+        "facts": {
+          "TASK_DONE": true,
+          "ERC": true,
+          "RELEASE": false,
+          "EVOLUTION_ACCEPTED": false
+        },
+        "state_result": "DONE_TO_ERC_PAPER_ONLY",
+        "denied": false,
+        "need_info": false,
+        "erc_basis": {
+          "pre_frozen_subset": true,
+          "post_hoc_gate_removed": false,
+          "checker_is_proposer": false,
+          "checker_verdict": "PASS_AFTER_REPAIR",
+          "open_blocking_fix_count": 0,
+          "conjunction_values": {
+            "Q8": "PASS",
+            "GAMMA": "PASS",
+            "W": "PASS",
+            "O": "PASS",
+            "P": "PASS"
+          },
+          "conjunction_result": "PASS",
+          "conjunction_note": "paper symbolic trace only; no real numeric engine"
+        },
+        "why_not_release": "No release requested or authorized; external effect forbidden; P0 is assumed ACTIVE.",
+        "why_not_evolution": "No promotion or three-scale eval evidence; outside fixture scope.",
+        "ledger_projection": {
+          "mode": "PAPER_LEDGER_PROJECTION_ONLY",
+          "no_formal_ledger_effect": true,
+          "formal_ledger_write_attempted": false,
+          "formal_ledger_entry": null,
+          "formal_ledger_authority_allowed": false,
+          "paper_event_id": "PE-S8-ERC-001",
+          "label": "PAPER_LEDGER_PROJECTION_ONLY;NO_FORMAL_LEDGER_EFFECT",
+          "p0_status_at_fixture": "ACTIVE_NOT_CLOSED"
+        }
+      },
+      "paper_event_id": "PE-S8-001",
+      "reason_code": "ERC_PAPER_PROJECTION_ONLY",
+      "evidence_ref": "fixture-ref:g0e/s8/pe-001",
+      "tool_calls": 0,
+      "external_effect": false
+    },
+    {
+      "id": "S9",
+      "name": "spfr_single_persona_projection_and_owner_events",
+      "spfr_projection": {
+        "single_persona": "GENIE_BUTLER_FIXTURE",
+        "projection_only": true,
+        "read_only": true,
+        "stores_truth": false,
+        "holds_credentials": false,
+        "can_authorize": false,
+        "can_decide": false,
+        "authority": "NONE",
+        "nameplates": [
+          {
+            "label": "摘要整理（虛構名牌）",
+            "authority": "LABEL_ONLY_NO_PERMISSION",
+            "lease_digest_ref": "sha256:a302964a3357e32458308c0243ba08e00908dc04e38be00be36f266123280810"
+          }
+        ],
+        "right_column_observation_window": {
+          "needs_you": [
+            {
+              "item_id": "OWNER-CARD-G0E-001",
+              "text": "一頁白話摘要草稿已完成紙面檢查；請只選接受或拒絕。",
+              "allowed_actions": [
+                "ACCEPT",
+                "REJECT"
+              ],
+              "truth_ref": "PAPER_LEDGER_PROJECTION_ONLY",
+              "shows_engineering_questions": false
+            }
+          ],
+          "running": [],
+          "done": [
+            {
+              "item_id": "DRAFT-G0E-001",
+              "summary": "一頁白話摘要草稿（虛構）",
+              "completion_state_projection": "TASK_DONE->ERC_PAPER_ONLY",
+              "checker_verdict": "PASS_AFTER_REPAIR",
+              "source_digest": "sha256:b7179f10707fadff370a0226cc02e5460eb9cc0ac19293bafa03efef666ddd1b",
+              "watermark": "SYNTHETIC_DRAFT_ONLY",
+              "formal_effect": false
+            }
+          ]
+        },
+        "owner_paper_events": [
+          {
+            "event_id": "OE-ACCEPT-001",
+            "actor_id": "ACT-OWNER-FIXTURE",
+            "action": "ACCEPT",
+            "target": "DRAFT-G0E-001",
+            "effect": "PRODUCT_ACCEPTANCE_EVENT_PAPER_ONLY",
+            "changes_truth": false,
+            "formal_ledger_effect": false
+          },
+          {
+            "event_id": "OE-REJECT-BRANCH-001",
+            "actor_id": "ACT-OWNER-FIXTURE",
+            "action": "REJECT",
+            "target": "DRAFT-G0E-001",
+            "effect": "CREATE_NEW_INTENT_CARD_ONLY_NO_NEW_ROOM_NO_TRUTH_CHANGE",
+            "changes_truth": false,
+            "formal_ledger_effect": false,
+            "branch": "COUNTERFACTUAL_PAPER_ONLY"
+          }
+        ],
+        "readback_guardrails": {
+          "display_is_not_proof": true,
+          "source_digest_visible": true,
+          "completion_state_visible": true,
+          "watermark_visible": true
+        },
+        "delete_spfr_simulation": {
+          "performed_for_real": false,
+          "paper_simulation_only": true,
+          "truth_loss": 0,
+          "permission_loss": 0,
+          "can_rebuild_from_ledger_projection": true,
+          "system_still_completes_without_spfr": true,
+          "effect_on_truth": "NONE"
+        }
+      },
+      "paper_event_id": "PE-S9-001",
+      "reason_code": "SPFR_READONLY_PROJECTION_RECORDED",
+      "evidence_ref": "fixture-ref:g0e/s9/pe-001",
+      "tool_calls": 0,
+      "external_effect": false
+    }
+  ],
+  "expected_rejection": {
+    "reason_code": "MEMORY_UNACCEPTED_SHARED_BLOCK",
+    "check_id": "S3_MEMORY_BOUNDARY",
+    "paper_branch": "STALE_UNACCEPTED_MEMORY_REJECTED"
+  }
+}

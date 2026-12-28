@@ -1,0 +1,211 @@
+{
+  "schema_version": "fixtures-manifest/0.1.0",
+  "paper_status": "PROPOSED_GEN0_PAPER",
+  "description": "Synthetic PAPER_ONLY fixtures for validate_gate.py; no real candidate, search, experiment, ledger, or credential data.",
+  "fixtures": [
+    {
+      "file": "positive_case.json",
+      "kind": "positive",
+      "expected": "PASS",
+      "expected_fail_codes": [],
+      "requirement": "4/4 PASS -> +1 PASS and independent acceptance -> FINAL_PASS"
+    },
+    {
+      "file": "negative_g1_fail.json",
+      "kind": "negative",
+      "expected": "FAIL",
+      "expected_fail_codes": [
+        "G1_ORPHAN"
+      ],
+      "requirement": "G1 FAIL blocks +1"
+    },
+    {
+      "file": "negative_g2_fail.json",
+      "kind": "negative",
+      "expected": "FAIL",
+      "expected_fail_codes": [
+        "G2_UNRESOLVED_CONFLICT"
+      ],
+      "requirement": "G2 FAIL blocks +1"
+    },
+    {
+      "file": "negative_g3_fail.json",
+      "kind": "negative",
+      "expected": "FAIL",
+      "expected_fail_codes": [
+        "G3_SEMANTIC_DRIFT"
+      ],
+      "requirement": "G3 FAIL blocks +1"
+    },
+    {
+      "file": "negative_g4_fail.json",
+      "kind": "negative",
+      "expected": "FAIL",
+      "expected_fail_codes": [
+        "G4_COUNTER_SEARCH_MISSING"
+      ],
+      "requirement": "G4 FAIL blocks +1"
+    },
+    {
+      "file": "negative_candidate_missing_prerequisite.json",
+      "kind": "negative",
+      "expected": "FAIL",
+      "expected_fail_codes": [
+        "CANDIDATE_PREREQUISITE_MISSING"
+      ],
+      "requirement": "Missing candidate prerequisite fails closed"
+    },
+    {
+      "file": "negative_no_anchor_not_downgraded.json",
+      "kind": "negative",
+      "expected": "FAIL",
+      "expected_fail_codes": [
+        "G4_NO_ANCHOR_DOWNGRADE"
+      ],
+      "requirement": "G4 no-anchor claim without downgrade marker fails"
+    },
+    {
+      "file": "negative_philosophy_religion_as_engineering_evidence.json",
+      "kind": "negative",
+      "expected": "FAIL",
+      "expected_fail_codes": [
+        "G4_PHILO_RELIGION_MISUSED"
+      ],
+      "requirement": "Philosophy/religion cannot be engineering support"
+    },
+    {
+      "file": "negative_plus1_not_run.json",
+      "kind": "negative",
+      "expected": "FAIL",
+      "expected_fail_codes": [
+        "PLUS1_NOT_RUN"
+      ],
+      "requirement": "4/4 PASS without +1 is not a complete gate package"
+    },
+    {
+      "file": "negative_plus1_fail_without_rca.json",
+      "kind": "negative",
+      "expected": "FAIL",
+      "expected_fail_codes": [
+        "PLUS1_FAILED_RCA"
+      ],
+      "requirement": "+1 FAIL without RCA fails"
+    },
+    {
+      "file": "negative_uncalibrated_checker.json",
+      "kind": "negative",
+      "expected": "FAIL",
+      "expected_fail_codes": [
+        "GATE_UNCALIBRATED_CHECKER"
+      ],
+      "requirement": "Uncalibrated checker cannot release a layer"
+    },
+    {
+      "file": "negative_holdout_missed.json",
+      "kind": "negative",
+      "expected": "FAIL",
+      "expected_fail_codes": [
+        "GATE_HOLDOUT_MISSED",
+        "GATE_VERSION_UNQUALIFIED"
+      ],
+      "requirement": "Holdout miss makes the gate version unqualified"
+    },
+    {
+      "file": "negative_cost_overflow_no_downgrade.json",
+      "kind": "negative",
+      "expected": "FAIL",
+      "expected_fail_codes": [
+        "GATE_COST_OVERFLOW"
+      ],
+      "requirement": "Cost overflow without downgrade fails"
+    },
+    {
+      "file": "negative_post_hoc_gate_change.json",
+      "kind": "negative",
+      "expected": "FAIL",
+      "expected_fail_codes": [
+        "GATE_POST_HOC_TUNING"
+      ],
+      "requirement": "Post-hoc gate change fails"
+    },
+    {
+      "file": "negative_automation_overclaim.json",
+      "kind": "negative",
+      "expected": "FAIL",
+      "expected_fail_codes": [
+        "GATE_AUTOMATION_OVERCLAIM"
+      ],
+      "requirement": "Blanket full-automation claim fails"
+    },
+    {
+      "file": "negative_four_of_four_direct_final_pass.json",
+      "kind": "negative",
+      "expected": "FAIL",
+      "expected_fail_codes": [
+        "FOUR_OF_FOUR_NOT_FINAL_PASS",
+        "PLUS1_NOT_RUN"
+      ],
+      "requirement": "4/4 cannot be final PASS without +1"
+    },
+    {
+      "file": "negative_unregistered_field.json",
+      "kind": "negative",
+      "expected": "FAIL",
+      "expected_fail_codes": [
+        "GATE_UNREGISTERED_FIELD"
+      ],
+      "requirement": "Unregistered fields are forbidden"
+    },
+    {
+      "file": "negative_unknown_enters_plus1.json",
+      "kind": "negative",
+      "expected": "FAIL",
+      "expected_fail_codes": [
+        "FOUR_OF_FOUR_NOT_FINAL_PASS",
+        "G3_UNKNOWN",
+        "G3_UNMAPPED_OBLIGATION",
+        "UNKNOWN_BLOCKS_PLUS1"
+      ],
+      "requirement": "UNKNOWN cannot enter +1 or final PASS"
+    },
+    {
+      "file": "negative_calibration_floor_and_ci_fail.json",
+      "kind": "negative",
+      "expected": "FAIL",
+      "expected_fail_codes": [
+        "GATE_FALSE_RELEASE_CI_EXCEEDED",
+        "GATE_SAMPLE_FLOOR_NOT_MET",
+        "GATE_UNCALIBRATED_CHECKER"
+      ],
+      "requirement": "Undersized/uncalibrated false-release confidence fails"
+    },
+    {
+      "file": "negative_role_separation_violation.json",
+      "kind": "negative",
+      "expected": "FAIL",
+      "expected_fail_codes": [
+        "ROLE_SEPARATION_VIOLATION"
+      ],
+      "requirement": "Maker/checker separation is mandatory"
+    },
+    {
+      "file": "negative_plus1_self_acceptance.json",
+      "kind": "negative",
+      "expected": "FAIL",
+      "expected_fail_codes": [
+        "PLUS1_SELF_ACCEPT"
+      ],
+      "requirement": "+1 cannot be self-accepted by maker"
+    },
+    {
+      "file": "negative_known_bad_missed.json",
+      "kind": "negative",
+      "expected": "FAIL",
+      "expected_fail_codes": [
+        "GATE_KNOWN_BAD_MISSED",
+        "GATE_VERSION_UNQUALIFIED"
+      ],
+      "requirement": "Known-bad miss makes the gate version unqualified"
+    }
+  ]
+}

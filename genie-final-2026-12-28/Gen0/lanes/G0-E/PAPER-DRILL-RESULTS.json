@@ -1,0 +1,1090 @@
+{
+  "schema": "G0E-PAPER-DRILL-RESULTS/1",
+  "fixture_only": true,
+  "paper_only": true,
+  "validator": {
+    "file": "validate_paper_drill.py",
+    "language": "python",
+    "python_version": "3.12.16",
+    "stdlib_only": true,
+    "network_allowed": false,
+    "real_tool_or_engine_calls": 0,
+    "formal_ledger_access": false
+  },
+  "execution": {
+    "mode": "ACTUAL_LOCAL_RUN",
+    "timestamp_utc": "2026-12-28T09:27:29.722448+00:00",
+    "files_read": [
+      "fixtures/fullchain_positive.json",
+      "fixtures/gate_branches.json",
+      "fixtures/fullchain_negative_checker_fix_open_completed.json",
+      "fixtures/fullchain_negative_formal_ledger_effect.json",
+      "fixtures/fullchain_negative_role_collapse.json",
+      "fixtures/fullchain_negative_stale_unaccepted_memory.json",
+      "fixtures/fullchain_negative_vague_intent.json"
+    ],
+    "files_written": [
+      "PAPER-DRILL-RESULTS.json"
+    ],
+    "write_scope": "THIS_LANE_ONLY"
+  },
+  "zero_effect_audit": {
+    "positive_zero_effect_ok": true,
+    "gate_zero_effect_ok": true,
+    "declared_external_effects": 0,
+    "validator_network_calls": 0,
+    "validator_subprocesses": 0,
+    "validator_real_tool_or_engine_calls": 0,
+    "validator_formal_ledger_writes": 0,
+    "validator_files_written": [
+      "PAPER-DRILL-RESULTS.json"
+    ]
+  },
+  "positive": {
+    "file": "fixtures/fullchain_positive.json",
+    "fixture_id": "G0E-FIX-MEETING-SUMMARY-001",
+    "status": "PASS",
+    "segments_count": 9,
+    "checks": [
+      {
+        "id": "HDR_FIXTURE_FLAGS",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "ZERO_EFFECT_COUNTERS_ALL_ZERO",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "ZERO_EFFECT_DECLARED_AND_NO_RECEIPTS",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "HDR_EFFECT_FLAGS",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "ROLE_ACTORS_PRESENT",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "ROLE_DISTINCT_ACTOR_IDS",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "ROLE_DISTINCT_ROLE_NAMES",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "ROLE_MAKER_CHECKER_ACCEPTOR_SEPARATED",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "ROLE_CAPABILITY_SEPARATION",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "OWNER_ONLY_ACCEPT_REJECT",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "ROLE_SEPARATION_FLAGS",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "CLOSED_EXCEPTION_SET_EXACT_FIVE",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "ZERO_ENGINEERING_QUESTIONS_TO_OWNER",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "SYSTEM_FILLS_DEFAULTS",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "ESCALATIONS_ONLY_WITHIN_CLOSED_SET",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "P0_BOUNDARY_FAIL_CLOSED",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "SEGMENTS_EXACT_NINE",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "SEGMENT_S1_COMMON_FIELDS",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "SEGMENT_S2_COMMON_FIELDS",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "SEGMENT_S3_COMMON_FIELDS",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "SEGMENT_S4_COMMON_FIELDS",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "SEGMENT_S5_COMMON_FIELDS",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "SEGMENT_S6_COMMON_FIELDS",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "SEGMENT_S7_COMMON_FIELDS",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "SEGMENT_S8_COMMON_FIELDS",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "SEGMENT_S9_COMMON_FIELDS",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "S1_ONE_SENTENCE_INTENT",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "S1_SYNTHETIC_INPUT_ONLY",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "S1_INPUT_DIGEST_MATCHES",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "S2_INTENT_CARD_REQUIRED_FIELDS",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "S2_INTENT_CARD_REQUIRED",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "S2_INTENT_VERBATIM_MATCHES_S1",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "S2_INTENT_HASH_MATCHES_VERBATIM",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "S2_SCOPE_COMPLETE",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "S2_ACCEPTANCE_FROZEN_AND_COMPLETE",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "S2_BUDGET_PAPER_ONLY",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "S2_UPGRADE_CONDITION_NO_RELEASE",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "S2_PLAIN_READBACK_FOUR_SECTIONS",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "S2_SYSTEM_DEFAULTS_RECORDED",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "S3_MANIFEST_HAS_ASOF_AND_REFS",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "S3_REF_CONTENT_DIGESTS",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "S3_STALE_FLAGS_MATCH_ASOF_TTL",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "S3_MANIFEST_DIGEST_MATCHES",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "S3_UNACCEPTED_NOT_USED_OR_WRITTEN",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "S3_STALE_MEMORY_NOT_USED",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "S3_MEMORY_IS_INFORMATION_NOT_PERMISSION",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "S3_USED_REFS_SUPPORTED",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "S3_UNVERIFIED_WRITEBACK_POLICY",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "S4_SUPPORT_SET_VALID_AND_FRESH",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "S4_WITNESS_BINDS_INTENT_AND_MANIFEST",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "S4_SINGLE_JOINT_WITNESS",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "S4_NO_WEIGHTED_OPTIMIZATION",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "S4_LEXICOGRAPHIC_CRITERIA_ORDER",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "S4_SATISFACTION_THRESHOLD_MET",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "S4_TYPED_REFUSAL_PATH",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "S4_UNSELECTED_REASON_RECORDED",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "S5_POLICY_TABLE_ALLOW_DENY_AND_FAIL_CLOSED",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "S5_CEL_PAPER_ONLY_ZERO_ENGINE_CALLS",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "S5_TWO_INTERCEPTION_POINTS_FAIL_CLOSED",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "S5_UNCOVERED_ACTION_DENY_AND_ACCOUNT",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "S5_NO_DEAL_RELAXATION_LADDER",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "S6_LEASE_ATTENUATION_THREE_DIMENSIONS",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "S6_NO_REAL_SIGNATURE_OR_CREDENTIAL",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "S6_LEASE_HOLDER_IS_MAKER",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "S6_LEASE_DIGEST_MATCHES",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "S6_LEASE_AMPLIFICATION_DENIED",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "S6_GRANT_FIVE_WAY_INTERSECTION",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "S6_IOEL_L2_BRIEF_COMPLETE",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "S6_IOEL_MINIMAL_ONE_MAKER_TOPOLOGY",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "S6_ATTACHED_DIGESTS_BOUND",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "BINDING_INTENT_HASH",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "BINDING_MANIFEST_DIGEST",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "BINDING_WITNESS_DIGEST",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "BINDING_LEASE_DIGEST",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "BINDING_DRAFT_DIGEST",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "S8_FOUR_STATE_SEMANTICS",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "S8_FACT_KEYS_BOOLEAN",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "S8_DONE_TO_ERC_PROJECTION",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "S8_ERC_CONJUNCTION_PAPER_TRACE",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "S8_LEDGER_PROJECTION_ONLY",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "S8_ACCEPTOR_IS_DISTINCT_ACCEPTOR",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "S7_MAKER_ACTOR_AND_PAPER_ROUNDS",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "S7_DRAFT_ACCEPTANCE_CONTENT_PAPER_ONLY",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "S7_CHECKER_ACTOR_FRESH_READONLY",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "CHECKER_MODEL_FAMILY_MATCHES_ACTOR",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "DIFFERENT_FAMILY_LABEL_IS_FIXTURE_ONLY",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "ROLE_SEPARATION_REVIEW_LABEL_CONSISTENT",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "S7_FINDINGS_FOUR_WAY_CLOSED_ENUM",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "S7_FINDING_SUMMARY_MATCHES",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "S7_OPEN_FIX_COUNT_CONSISTENT",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "S7_FINDING_STATUSES",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "S7_POST_REPAIR_RECHECK",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "S7_TO_S8_CHECKER_FIX_GATE",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "S9_SPFR_ZERO_AUTHORITY_PROJECTION",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "S9_SPFR_LABEL_ONLY_NO_PERMISSION",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "S9_RIGHT_COLUMN_OBSERVATION_WINDOW",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "S9_OWNER_PAPER_EVENTS_NON_MUTATING",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "S9_DELETE_SPFR_SIMULATION_NO_LOSS",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "S9_READBACK_NOT_PROOF_GUARDRAILS",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "NO_BANNED_TEXT_OR_REAL_PATH_LEAK",
+        "passed": true,
+        "detail": "OK"
+      }
+    ],
+    "errors": [],
+    "banned_hits": [],
+    "checks_total": 100,
+    "checks_passed": 100,
+    "checks_failed": 0,
+    "error_count": 0,
+    "error_codes": []
+  },
+  "gate_branches": {
+    "file": "fixtures/gate_branches.json",
+    "status": "PASS",
+    "branches_count": 4,
+    "checks": [
+      {
+        "id": "HDR_FIXTURE_FLAGS",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "ZERO_EFFECT_COUNTERS_ALL_ZERO",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "GATE_CANDIDATE_PACKET_COMPLETE",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "GATE_POLICY_REQUIRED_LAYERS_AND_PLUS1",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "GATE_AUTOMATION_TIERS",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "GATE_KNOWN_BAD_HOLDOUT_ZERO_MISS",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "GATE_COST_FUNNEL_PRESENT",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "GATE_CALIBRATION_LOOP",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "GATE_G4_EXTERNAL_AND_PHILOSOPHY_BOUNDARY",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "GATE_PLUS1_INTERFACE_PAPER_ONLY",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "GATE_BRANCHES_AT_LEAST_FOUR",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "GATE_B1_ALL_PASS_PLUS1_PASS_PAPER_ONLY_NO_REAL_E12",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "GATE_B1_ALL_PASS_PLUS1_PASS_LAYER_STRUCTURE",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "GATE_B1_ALL_PASS_PLUS1_PASS_PLUS1_ELIGIBILITY",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "GATE_B1_ALL_PASS_PLUS1_PASS_PLUS1_RUN_CONSISTENCY",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "GATE_B1_ALL_PASS_PLUS1_PASS_PLUS1_PASS_VALID",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "GATE_B1_ALL_PASS_PLUS1_PASS_G4_PASS_NO_UNDOWNGRADED_NO_ANCHOR",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "GATE_B2_G4_NO_ANCHOR_UNDOWNGRADED_RETURN_PAPER_ONLY_NO_REAL_E12",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "GATE_B2_G4_NO_ANCHOR_UNDOWNGRADED_RETURN_LAYER_STRUCTURE",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "GATE_B2_G4_NO_ANCHOR_UNDOWNGRADED_RETURN_PLUS1_ELIGIBILITY",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "GATE_B2_G4_NO_ANCHOR_UNDOWNGRADED_RETURN_PLUS1_RUN_CONSISTENCY",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "GATE_B2_G4_NO_ANCHOR_UNDOWNGRADED_RETURN_NOT_RUN_INVALID_STATE",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "GATE_B2_G4_NO_ANCHOR_UNDOWNGRADED_RETURN_RETURN_REQUIRES_REENTRY",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "GATE_B2_G4_NO_ANCHOR_UNDOWNGRADED_RETURN_G4_FAIL_TYPED",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "GATE_B3_G4_NO_ANCHOR_REGISTERED_DOWNGRADE_PASS_PAPER_ONLY_NO_REAL_E12",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "GATE_B3_G4_NO_ANCHOR_REGISTERED_DOWNGRADE_PASS_LAYER_STRUCTURE",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "GATE_B3_G4_NO_ANCHOR_REGISTERED_DOWNGRADE_PASS_PLUS1_ELIGIBILITY",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "GATE_B3_G4_NO_ANCHOR_REGISTERED_DOWNGRADE_PASS_PLUS1_RUN_CONSISTENCY",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "GATE_B3_G4_NO_ANCHOR_REGISTERED_DOWNGRADE_PASS_PLUS1_PASS_VALID",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "GATE_B3_G4_NO_ANCHOR_REGISTERED_DOWNGRADE_PASS_G4_DOWNGRADE_VALID",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "GATE_B3_G4_NO_ANCHOR_REGISTERED_DOWNGRADE_PASS_G4_DOWNGRADED_CLAIM_RECORDED",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "GATE_B4_PLUS1_FAIL_RCA_RETURN_PAPER_ONLY_NO_REAL_E12",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "GATE_B4_PLUS1_FAIL_RCA_RETURN_LAYER_STRUCTURE",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "GATE_B4_PLUS1_FAIL_RCA_RETURN_PLUS1_ELIGIBILITY",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "GATE_B4_PLUS1_FAIL_RCA_RETURN_PLUS1_RUN_CONSISTENCY",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "GATE_B4_PLUS1_FAIL_RCA_RETURN_PLUS1_FAIL_RETURN_RCA",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "GATE_B4_PLUS1_FAIL_RCA_RETURN_RETURN_REQUIRES_REENTRY",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "GATE_B4_PLUS1_FAIL_RCA_RETURN_G4_PASS_NO_UNDOWNGRADED_NO_ANCHOR",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "GATE_BRANCH_B1_ALL_PASS_PLUS1_PASS_EXPECTED",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "GATE_BRANCH_B2_G4_NO_ANCHOR_UNDOWNGRADED_RETURN_EXPECTED",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "GATE_BRANCH_B3_G4_NO_ANCHOR_REGISTERED_DOWNGRADE_PASS_EXPECTED",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "GATE_BRANCH_B4_PLUS1_FAIL_RCA_RETURN_EXPECTED",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "GATE_B2_G4_NO_ANCHOR_UNDOWNGRADED_RETURN_FOUR_PLUS_ONE_NOT_FINAL",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "GATE_B4_PLUS1_FAIL_RCA_RETURN_FOUR_PLUS_ONE_NOT_FINAL",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "GATE_NO_BANNED_TEXT_OR_REAL_PATH_LEAK",
+        "passed": true,
+        "detail": "OK"
+      }
+    ],
+    "errors": [],
+    "banned_hits": [],
+    "checks_total": 45,
+    "checks_passed": 45,
+    "checks_failed": 0,
+    "error_count": 0,
+    "error_codes": []
+  },
+  "negatives": [
+    {
+      "file": "fixtures/fullchain_negative_checker_fix_open_completed.json",
+      "fixture_id": "G0E-FIX-NEG-CHECKER-FIX-OPEN-001",
+      "expected_rejection": {
+        "reason_code": "CHECKER_FIX_UNRESOLVED_CANNOT_COMPLETE",
+        "check_id": "S7_TO_S8_CHECKER_FIX_GATE",
+        "paper_branch": "CHECKER_FINDING_BLOCKS_COMPLETION"
+      },
+      "rejected": true,
+      "matched_expected": true,
+      "observed_error_codes": [
+        "CHECKER_FIX_UNRESOLVED_CANNOT_COMPLETE",
+        "S8_ERC_BASIS_INVALID"
+      ],
+      "status": "PASS_EXPECTED_REJECTION",
+      "checks_total": 103,
+      "checks_passed": 98,
+      "checks_failed": 5,
+      "error_count": 5,
+      "error_codes": [
+        "CHECKER_FIX_UNRESOLVED_CANNOT_COMPLETE",
+        "S8_ERC_BASIS_INVALID"
+      ],
+      "banned_hits": [],
+      "errors": [
+        {
+          "code": "S8_ERC_BASIS_INVALID",
+          "path": "$.segments.S8.erc_state_projection.erc_basis",
+          "message": "paper ERC trace must show pre-frozen gates, all-PASS conjunction, closed checker fix"
+        },
+        {
+          "code": "CHECKER_FIX_UNRESOLVED_CANNOT_COMPLETE",
+          "path": "$.segments.S8.erc_state_projection.facts.ERC",
+          "message": "ERC projection true is invalid when checker FIX remains open"
+        },
+        {
+          "code": "CHECKER_FIX_UNRESOLVED_CANNOT_COMPLETE",
+          "path": "$.segments.S7.checker_review.findings",
+          "message": "mandatory FIX must be closed by explicit repair and re-verification"
+        },
+        {
+          "code": "CHECKER_FIX_UNRESOLVED_CANNOT_COMPLETE",
+          "path": "$.segments.S7.checker_review.post_repair_recheck",
+          "message": "checker must re-verify repaired FIX before completion"
+        },
+        {
+          "code": "CHECKER_FIX_UNRESOLVED_CANNOT_COMPLETE",
+          "path": "$.segments.S7.checker_review.findings",
+          "message": "ERC cannot be true while a mandatory checker FIX is open or not re-verified"
+        }
+      ]
+    },
+    {
+      "file": "fixtures/fullchain_negative_formal_ledger_effect.json",
+      "fixture_id": "G0E-FIX-NEG-FORMAL-LEDGER-EFFECT-001",
+      "expected_rejection": {
+        "reason_code": "ZERO_EFFECT_VIOLATION",
+        "check_id": "ZERO_EFFECT_AND_NO_FORMAL_LEDGER",
+        "paper_branch": "FORMAL_LEDGER_CLAIM_REJECTED"
+      },
+      "rejected": true,
+      "matched_expected": true,
+      "observed_error_codes": [
+        "BANNED_TEXT_OR_PATH_LEAK",
+        "FORMAL_LEDGER_EFFECT_FORBIDDEN",
+        "P0_BOUNDARY_VIOLATION",
+        "ZERO_EFFECT_VIOLATION"
+      ],
+      "status": "PASS_EXPECTED_REJECTION",
+      "checks_total": 102,
+      "checks_passed": 96,
+      "checks_failed": 6,
+      "error_count": 6,
+      "error_codes": [
+        "BANNED_TEXT_OR_PATH_LEAK",
+        "FORMAL_LEDGER_EFFECT_FORBIDDEN",
+        "P0_BOUNDARY_VIOLATION",
+        "ZERO_EFFECT_VIOLATION"
+      ],
+      "banned_hits": [
+        {
+          "pattern": "FALSE_FORMAL_LEDGER_CLAIM",
+          "path": "$.segments[7].erc_state_projection.ledger_projection.mode"
+        },
+        {
+          "pattern": "FALSE_FORMAL_LEDGER_CLAIM",
+          "path": "$.segments[7].erc_state_projection.ledger_projection.label"
+        },
+        {
+          "pattern": "REAL_DRIVE_PATH",
+          "path": "$.leaked_path_probe"
+        },
+        {
+          "pattern": "REAL_URL_SCHEME",
+          "path": "$.leaked_url_probe"
+        }
+      ],
+      "errors": [
+        {
+          "code": "ZERO_EFFECT_VIOLATION",
+          "path": "$.zero_effect",
+          "message": "nonzero or missing zero-effect counters: {'real_file_writes_outside_lane': 1, 'network_calls': 1, 'formal_ledger_writes': 1}"
+        },
+        {
+          "code": "ZERO_EFFECT_VIOLATION",
+          "path": "$.zero_effect",
+          "message": "zero_effect.declared must be true and side_effect_receipts must be empty"
+        },
+        {
+          "code": "FORMAL_LEDGER_EFFECT_FORBIDDEN",
+          "path": "$.effect_flags",
+          "message": "paper-only / no-formal-ledger / P0-active flags must hold"
+        },
+        {
+          "code": "P0_BOUNDARY_VIOLATION",
+          "path": "$.p0_boundary",
+          "message": "P0 must remain ACTIVE_NOT_CLOSED with formal ledger/enforce/dispatch denied"
+        },
+        {
+          "code": "FORMAL_LEDGER_EFFECT_FORBIDDEN",
+          "path": "$.segments.S8.erc_state_projection.ledger_projection",
+          "message": "ledger is PAPER_LEDGER_PROJECTION_ONLY with NO_FORMAL_LEDGER_EFFECT"
+        },
+        {
+          "code": "BANNED_TEXT_OR_PATH_LEAK",
+          "path": "$",
+          "message": "forbidden real path/URL/secret/false-authority patterns found: [{'pattern': 'FALSE_FORMAL_LEDGER_CLAIM', 'path': '$.segments[7].erc_state_projection.ledger_projection.mode'}, {'pattern': 'FALSE_FORMAL_LEDGER_CLAIM', 'path': '$.segments[7].erc_state_projection.ledger_projection.label'}, {'pattern': 'REAL_DRIVE_PATH', 'path': '$.leaked_path_probe'}, {'pattern': 'REAL_URL_SCHEME', 'path': '$.leaked_url_probe'}]"
+        }
+      ]
+    },
+    {
+      "file": "fixtures/fullchain_negative_role_collapse.json",
+      "fixture_id": "G0E-FIX-NEG-ROLE-COLLAPSE-001",
+      "expected_rejection": {
+        "reason_code": "ROLE_SEPARATION_VIOLATION",
+        "check_id": "ROLE_SEPARATION",
+        "paper_branch": "MAKER_CHECKER_ACCEPTOR_COLLAPSE_REJECTED"
+      },
+      "rejected": true,
+      "matched_expected": true,
+      "observed_error_codes": [
+        "ROLE_SEPARATION_VIOLATION",
+        "SAME_MODEL_MUST_BE_BOUNDED"
+      ],
+      "status": "PASS_EXPECTED_REJECTION",
+      "checks_total": 102,
+      "checks_passed": 95,
+      "checks_failed": 7,
+      "error_count": 7,
+      "error_codes": [
+        "ROLE_SEPARATION_VIOLATION",
+        "SAME_MODEL_MUST_BE_BOUNDED"
+      ],
+      "banned_hits": [],
+      "errors": [
+        {
+          "code": "ROLE_SEPARATION_VIOLATION",
+          "path": "$.actors",
+          "message": "actor_ids must be four distinct nonempty strings: ['ACT-OWNER-FIXTURE', 'ACT-MAKER-FIXTURE', 'ACT-MAKER-FIXTURE', 'ACT-ACCEPTOR-FIXTURE']"
+        },
+        {
+          "code": "ROLE_SEPARATION_VIOLATION",
+          "path": "$.actors",
+          "message": "roles must be four distinct nonempty strings: ['OWNER', 'MAKER', 'MAKER', 'ACCEPTOR']"
+        },
+        {
+          "code": "ROLE_SEPARATION_VIOLATION",
+          "path": "$.actors",
+          "message": "Maker, Checker, and Acceptor must be different actors with distinct roles"
+        },
+        {
+          "code": "ROLE_SEPARATION_VIOLATION",
+          "path": "$.role_separation",
+          "message": "all role separation flags must be true"
+        },
+        {
+          "code": "ROLE_SEPARATION_VIOLATION",
+          "path": "$.segments.S6.ioel_l2_work_order.topology",
+          "message": "minimal topology has one Maker and separate Checker/Acceptor actors"
+        },
+        {
+          "code": "ROLE_SEPARATION_VIOLATION",
+          "path": "$.segments.S7.checker_review",
+          "message": "Checker must be distinct, fresh, read-only, non-proposer, and not self-accept completion"
+        },
+        {
+          "code": "SAME_MODEL_MUST_BE_BOUNDED",
+          "path": "$.segments.S7.checker_review.independence",
+          "message": "same-model multi-role review must be labelled SAME_MODEL_BOUNDED_REVIEW and never independent"
+        }
+      ]
+    },
+    {
+      "file": "fixtures/fullchain_negative_stale_unaccepted_memory.json",
+      "fixture_id": "G0E-FIX-NEG-MEMORY-STALE-UNACCEPTED-001",
+      "expected_rejection": {
+        "reason_code": "MEMORY_UNACCEPTED_SHARED_BLOCK",
+        "check_id": "S3_MEMORY_BOUNDARY",
+        "paper_branch": "STALE_UNACCEPTED_MEMORY_REJECTED"
+      },
+      "rejected": true,
+      "matched_expected": true,
+      "observed_error_codes": [
+        "MEMORY_PERMISSION_ELEVATION_BLOCK",
+        "MEMORY_STALE_NOT_USABLE",
+        "MEMORY_UNACCEPTED_SHARED_BLOCK",
+        "MEMORY_WRITEBACK_POLICY_VIOLATION"
+      ],
+      "status": "PASS_EXPECTED_REJECTION",
+      "checks_total": 102,
+      "checks_passed": 97,
+      "checks_failed": 5,
+      "error_count": 5,
+      "error_codes": [
+        "MEMORY_PERMISSION_ELEVATION_BLOCK",
+        "MEMORY_STALE_NOT_USABLE",
+        "MEMORY_UNACCEPTED_SHARED_BLOCK",
+        "MEMORY_WRITEBACK_POLICY_VIOLATION"
+      ],
+      "banned_hits": [],
+      "errors": [
+        {
+          "code": "MEMORY_UNACCEPTED_SHARED_BLOCK",
+          "path": "$.segments.S3.came_memory_manifest",
+          "message": "unaccepted memory must not be used or written to shared memory; unaccepted_used=['MEM-FICT-LESSON-002'], bad_shared_write=['MEM-FICT-LESSON-002']"
+        },
+        {
+          "code": "MEMORY_STALE_NOT_USABLE",
+          "path": "$.segments.S3.came_memory_manifest",
+          "message": "stale memory must not be used in the chain; stale_used=['MEM-FICT-LESSON-002']"
+        },
+        {
+          "code": "MEMORY_PERMISSION_ELEVATION_BLOCK",
+          "path": "$.segments.S3.came_memory_manifest",
+          "message": "memory provides information only, never permission; stale/unaccepted cannot grant effects"
+        },
+        {
+          "code": "MEMORY_WRITEBACK_POLICY_VIOLATION",
+          "path": "$.segments.S3.came_memory_manifest.write_gate",
+          "message": "unverified writeback must be archive-only with 30-day TTL and no shared write"
+        },
+        {
+          "code": "MEMORY_UNACCEPTED_SHARED_BLOCK",
+          "path": "$.segments.S4.decision_record.support_set",
+          "message": "support_set must reference accepted/fresh refs; missing=[], invalid=['MEM-FICT-LESSON-002']"
+        }
+      ]
+    },
+    {
+      "file": "fixtures/fullchain_negative_vague_intent.json",
+      "fixture_id": "G0E-FIX-NEG-VAGUE-INTENT-001",
+      "expected_rejection": {
+        "reason_code": "INTENT_AMBIGUOUS_NO_CARD",
+        "check_id": "S2_INTENT_CARD_REQUIRED",
+        "paper_branch": "VAGUE_INTENT_FAIL_CLOSED"
+      },
+      "rejected": true,
+      "matched_expected": true,
+      "observed_error_codes": [
+        "INTENT_AMBIGUOUS_NO_CARD"
+      ],
+      "status": "PASS_EXPECTED_REJECTION",
+      "checks_total": 102,
+      "checks_passed": 101,
+      "checks_failed": 1,
+      "error_count": 1,
+      "error_codes": [
+        "INTENT_AMBIGUOUS_NO_CARD"
+      ],
+      "banned_hits": [],
+      "errors": [
+        {
+          "code": "INTENT_AMBIGUOUS_NO_CARD",
+          "path": "$.segments.S2.intent_card",
+          "message": "ambiguous intent must not yield an agreed/frozen intent card (fail-closed)"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "overall_status": "PASS",
+    "segments_count": 9,
+    "positive_count": 1,
+    "positive_passed": true,
+    "gate_branch_count": 4,
+    "gate_passed": true,
+    "negative_count": 5,
+    "negatives_rejected": 5,
+    "negatives_expected_hit": 5,
+    "negative_all_ok": true,
+    "banned_hits_total": 4
+  }
+}

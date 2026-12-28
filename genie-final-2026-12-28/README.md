@@ -27,3 +27,13 @@
 - 證據與 ledger：`evidence/`、`web/`、`ckrs/`
 - 參考原文（唯讀副本供外部 AI 核對）：`reference_sources/00_索引.md`、`39...md`、`40...md`
 - 導覽：`00_README_交付索引.md`、`09_證據索引與來源清單.md`、`11_交接與下一授權建議.md`
+
+---
+
+## Gen0 子交付（2026-12-28；紙面定版＋E0 唯讀盤點）
+
+- **入口**：`Gen0/00_GEN0_EXIT_REPORT.md`
+- **判定**：本次授權範圍 `GEN0_SCOPE_COMPLETE`；完整原 Gen0 出口 `CONDITIONAL_HOLD_ON_P0`；Gen1 `NO_GO_NOW`。
+- **主要交付**：4+1 GATE 可執行 schema／validator／22 fixtures（`Gen0/gate/`）；門檻表 vNext 55 列（`Gen0/02_THRESHOLD_TABLE_VNEXT.tsv`，N/D/J/S/T/F 330/330、15/15 互斥解）；法位表（`Gen0/03_AUTHORITY_STATUS.md`）；介面紙面（`Gen0/03_INTERFACE_SCHEMAS.md`）；AMBP-1 草案（`Gen0/05_AMBP-1_DRAFT.md`）；E0 7,190 items 盤點＋L1 範圍凍結候選（`Gen0/E0/`）；紙面全鏈演練（`Gen0/04_PAPER_FULLCHAIN_DRILL.md`）；缺口 60 列銷帳（`Gen0/03_GAP_CLOSURE.tsv`）；CKRS canonical（`Gen0/ckrs/research-report.md`）。
+- **P0 唯讀（17:44 最新重讀）**：仍 `ACTIVE_NOT_CLOSED`；UAC exception 已於 17:14 解除（RESOLVED_OWNER_UAC_APPLIED），但 Round7B L2 對抗預審未補、SELF-CHECK FAIL／INDEPENDENT_REVIEW_MISSING、無雙 signed ACCEPT／closeout。詳見 `Gen0/P0-STATUS-READONLY.md`。
+- **邊界**：研究／紙面＋唯讀 only；不施工五件、不接線、不裝引擎、不真派工、不產正式帳本效果、不改原件；Gen1 待 Owner 另行授權。

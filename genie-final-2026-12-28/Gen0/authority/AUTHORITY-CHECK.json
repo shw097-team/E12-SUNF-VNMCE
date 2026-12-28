@@ -1,0 +1,551 @@
+{
+  "schema": "GEN0-G0C-AUTHORITY-CHECK/1",
+  "checked_at_local": "2026-12-28T17:21:55+08:00",
+  "lane": "G0-C",
+  "paper_only": true,
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "result": "PASS",
+  "checks_total": 46,
+  "checks_passed": 46,
+  "checks_failed": 0,
+  "failed_check_ids": [],
+  "checks": [
+    {
+      "id": "AUTHORITY_STATUS_JSON_PARSES",
+      "pass": true,
+      "detail": "AUTHORITY-STATUS.json parsed as JSON object"
+    },
+    {
+      "id": "FINAL_40_BYTES",
+      "pass": true,
+      "observed": 57812,
+      "expected": 57812
+    },
+    {
+      "id": "FINAL_40_SHA256",
+      "pass": true,
+      "observed": "0766d4d6790fa5e42639879f1e2a833cd3c7c99d92406ea7133e65e5c1ac7487",
+      "expected": "0766d4d6790fa5e42639879f1e2a833cd3c7c99d92406ea7133e65e5c1ac7487"
+    },
+    {
+      "id": "FINAL_40_MTIME_15_00_26",
+      "pass": true,
+      "observed": "2026-12-28T15:00:26.726169+08:00",
+      "expected": "2026-12-28T15:00:26.726169+08:00",
+      "detail": "NTFS tick 639340380267261697 = 2026-12-28T07:00:26.7261697Z; displayed at microsecond precision .726169"
+    },
+    {
+      "id": "FINAL_40_LINE_COUNT",
+      "pass": true,
+      "observed": 318,
+      "expected": 318
+    },
+    {
+      "id": "FINAL_40_L318_OWNER_1413",
+      "pass": true,
+      "observed": "**Owner 接受紀錄**：2026-12-28 14:13 Owner 接受本升級新版總規劃為現行口徑。接受不授權施工；施工逐代授權，GENIE-FINAL 仍欠異源複現與第 0／1 代工單包把關，AES P0 結案為正式帳本權威前置門。",
+      "expected": "contains Owner 接受紀錄 + 14:13"
+    },
+    {
+      "id": "FINAL_40_KEY_NUMBERS_AND_TIMELINE",
+      "pass": true,
+      "observed": {
+        "missing": []
+      },
+      "expected": "all present"
+    },
+    {
+      "id": "CANONICAL_ROOT_BYTES_HASH",
+      "pass": true,
+      "observed": {
+        "bytes": 57812,
+        "sha256": "0766d4d6790fa5e42639879f1e2a833cd3c7c99d92406ea7133e65e5c1ac7487"
+      },
+      "expected": {
+        "bytes": 57812,
+        "sha256": "0766d4d6790fa5e42639879f1e2a833cd3c7c99d92406ea7133e65e5c1ac7487"
+      }
+    },
+    {
+      "id": "CANONICAL_ROOT_SINGLE_AUTHORITY",
+      "pass": true,
+      "observed": {
+        "id": "SRC-05",
+        "status": "AUTHORITATIVE_CURRENT"
+      },
+      "expected": {
+        "id": "SRC-05",
+        "status": "AUTHORITATIVE_CURRENT"
+      }
+    },
+    {
+      "id": "PRIOR_39_FILE_FACTS",
+      "pass": true,
+      "observed": {
+        "bytes": 16960,
+        "lines": 111,
+        "sha256": "2ddc5eae4759f2c795cb52f845737d4104aba778eca6c6ed6271632c639eb70b"
+      },
+      "expected": {
+        "bytes": 16960,
+        "lines": 111,
+        "sha256": "2ddc5eae4759f2c795cb52f845737d4104aba778eca6c6ed6271632c639eb70b"
+      }
+    },
+    {
+      "id": "PRIOR_39_PENDING_LINES_PRESENT",
+      "pass": true,
+      "observed": {
+        "L6": "> 法位：本版為收斂後唯一口徑，取代原方案包裝歸屬與八期串聯。語意核不動。研究 only，數字為草案，待 Owner 整表接受／拒絕一次，不授權施工。",
+        "L111": "待 Owner 整表接受／拒絕：①接受本收斂修訂版為唯一口徑（原方案降歷史文件）；②維持原方案；③擱置等 GENIE-FINAL-CKRS-2026-12-28-01 對帳（本版供其攻擊與對照面）。研"
+      },
+      "expected": "L6 and L111 contain 待 Owner"
+    },
+    {
+      "id": "PRIOR_39_ACTUAL3_PRESENT",
+      "pass": true,
+      "observed": "contains 一期實際 3"
+    },
+    {
+      "id": "INDEX_00_FILE_FACTS",
+      "pass": true,
+      "observed": {
+        "bytes": 58703,
+        "lines": 338,
+        "sha256": "ee2bf484eda121efe95016fce39aea15f54743bfb5757515f34e298786058d26"
+      },
+      "expected": {
+        "bytes": 58703,
+        "lines": 338,
+        "sha256": "ee2bf484eda121efe95016fce39aea15f54743bfb5757515f34e298786058d26"
+      }
+    },
+    {
+      "id": "INDEX_00_HAS_28_SECTION_AND_VERDICTS",
+      "pass": true,
+      "observed": "required markers present"
+    },
+    {
+      "id": "PACK28_DUAL_VERDICT_FILES",
+      "pass": true,
+      "observed": "28/01 has A=CONDITIONAL_ACCEPT and B=NO-GO; 28/03 has counterevidence count"
+    },
+    {
+      "id": "PACK28_LEDGER_PRESENT",
+      "pass": true,
+      "observed": 27581,
+      "expected": 27581
+    },
+    {
+      "id": "OWNER_DB_7190_FIXED_NOT_DEFECT",
+      "pass": true,
+      "observed": "DB supplement has 7,190/6,227/963/history 9,621 and do-not-defect instruction"
+    },
+    {
+      "id": "OWNER_4PLUS1_FINAL_CURRENT40",
+      "pass": true,
+      "observed": {
+        "current_40": {
+          "path": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\research\\2026-12-27_五SESSION_SUNF-VNMCE整合研究包\\40_升級新版總規劃CKRS\\CKRS_E12-SUNF-VNMCE_SWNF-GENIE-MAKER_升級新版總規劃_2026-12-28.md",
+          "sha256": "0766d4d6790fa5e42639879f1e2a833cd3c7c99d92406ea7133e65e5c1ac7487",
+          "bytes": 57812,
+          "mtime_local": "2026-12-28T15:00:26.726170"
+        }
+      },
+      "expected": {
+        "bytes": 57812,
+        "sha256": "0766d4d6790fa5e42639879f1e2a833cd3c7c99d92406ea7133e65e5c1ac7487"
+      }
+    },
+    {
+      "id": "OWNER_SUPPLEMENT_SOURCE66_AND_DB7190",
+      "pass": true,
+      "observed": "four-gate counts supplement has source 66 and 7,190"
+    },
+    {
+      "id": "OWNER_MAKER_PATH_28_FILES",
+      "pass": true,
+      "observed": {
+        "new_path_exists": true,
+        "new_file_count": 28,
+        "old_path_exists": false,
+        "hash_matches_original_snapshot": true
+      }
+    },
+    {
+      "id": "OWNER_TRIPLE_GATE_SUPPLEMENT",
+      "pass": true,
+      "observed": "triple gate supplement present"
+    },
+    {
+      "id": "P0_ACTIVE_NOT_CLOSED_AT_1744_UAC_RESOLVED",
+      "pass": true,
+      "observed": {
+        "status": "ACTIVE_NOT_CLOSED",
+        "closeout_exists": false,
+        "self_check": "FAIL",
+        "review_gate": null,
+        "round7_findings_summary": "PREREVIEW-ROUND7.md documented 5 blockers F1-F5; PREREVIEW-ROUND7B.md records L0/L1 done, L2 pending; UAC resolved 17:14; not an outer signed verdict.",
+        "exception": "RESOLVED_OWNER_UAC_APPLIED",
+        "captured_at_utc": "2026-12-28T09:44:49Z"
+      }
+    },
+    {
+      "id": "P0_CAPTURE_TIME_AND_NO_CLOSEOUT",
+      "pass": true,
+      "observed": {
+        "captured_at_utc": "2026-12-28T09:44:49Z"
+      }
+    },
+    {
+      "id": "P0_MD_SHOWS_ACTIVE_NOT_CLOSED_UAC_RESOLVED_NO_PASS",
+      "pass": true,
+      "observed": {
+        "missing": []
+      },
+      "expected": "all markers present (ACTIVE_NOT_CLOSED, UAC RESOLVED, self-check FAIL, closeout_exists=false)"
+    },
+    {
+      "id": "CONFLICT_COUNT_11",
+      "pass": true,
+      "observed": 11,
+      "expected": 11
+    },
+    {
+      "id": "CONFLICT_IDS_EXACT_UNIQUE",
+      "pass": true,
+      "observed": [
+        "C-01",
+        "C-02",
+        "C-03",
+        "C-04",
+        "C-05",
+        "C-06",
+        "C-07",
+        "C-08",
+        "C-09",
+        "C-10",
+        "C-11"
+      ],
+      "expected": [
+        "C-01",
+        "C-02",
+        "C-03",
+        "C-04",
+        "C-05",
+        "C-06",
+        "C-07",
+        "C-08",
+        "C-09",
+        "C-10",
+        "C-11"
+      ]
+    },
+    {
+      "id": "ALL_CONFLICTS_HAVE_REQUIRED_FIELDS_NONEMPTY",
+      "pass": true,
+      "observed": [],
+      "expected": []
+    },
+    {
+      "id": "EACH_CONFLICT_ONE_NONEMPTY_DISPOSITION_CODE",
+      "pass": true,
+      "observed": {
+        "count": 11,
+        "unique": 11,
+        "codes": [
+          "D-C01-ROOT40-SUB39",
+          "D-C02-SECTION14-CONTROLS",
+          "D-C03-COMPOSITE-SEVEN-SUBRULES",
+          "D-C04-THIN-MAKER-DEFAULT",
+          "D-C05-FOUR-NEW-PLUS-EXISTING-LAFE",
+          "D-C06-FAILCLOSED-P0-PRE-PAPER-ONLY",
+          "D-C07-PREFIXED-TAXONOMY",
+          "D-C08-SIX-FIELD-THRESHOLD-VNEXT",
+          "D-C09-GATE-DIRECTION-FIXED-SCHEMA-PARTIAL",
+          "D-C10-RESEARCH-VERDICT-NOT-CONSTRUCTION-PERMIT",
+          "D-C11-P0-ACTIVE-EXTERNAL-BLOCKED"
+        ]
+      },
+      "expected": "11 non-empty unique disposition codes"
+    },
+    {
+      "id": "ALL_CONFLICT_STATUSES_IN_ALLOWED_ENUM",
+      "pass": true,
+      "observed": [
+        "EXTERNAL_BLOCKED",
+        "OUT_OF_SCOPE",
+        "OWNER_FIXED",
+        "PROPOSED_GEN0_PAPER",
+        "SUPERSEDED"
+      ],
+      "expected": [
+        "AUTHORITATIVE_CURRENT",
+        "EXTERNAL_BLOCKED",
+        "OUT_OF_SCOPE",
+        "OWNER_FIXED",
+        "PROPOSED_GEN0_PAPER",
+        "SUPERSEDED"
+      ]
+    },
+    {
+      "id": "CONFLICT_STATUS_COUNTS_CONSISTENT",
+      "pass": true,
+      "observed": {
+        "OWNER_FIXED": 1,
+        "SUPERSEDED": 1,
+        "PROPOSED_GEN0_PAPER": 7,
+        "OUT_OF_SCOPE": 1,
+        "EXTERNAL_BLOCKED": 1
+      },
+      "expected": {
+        "SUPERSEDED": 1,
+        "OWNER_FIXED": 1,
+        "PROPOSED_GEN0_PAPER": 7,
+        "EXTERNAL_BLOCKED": 1,
+        "OUT_OF_SCOPE": 1
+      }
+    },
+    {
+      "id": "NO_CONFLICT_ROW_AUTHORITATIVE_CURRENT",
+      "pass": true,
+      "observed": 0,
+      "expected": 0
+    },
+    {
+      "id": "SUMMARY_OPEN_AND_UNRESOLVED_COUNTS",
+      "pass": true,
+      "observed": {
+        "conflict_groups_total": 11,
+        "conflicts_with_single_disposition": 11,
+        "unresolved_without_disposition": 0,
+        "status_counts_on_conflicts": {
+          "AUTHORITATIVE_CURRENT": 0,
+          "SUPERSEDED": 1,
+          "OWNER_FIXED": 1,
+          "PROPOSED_GEN0_PAPER": 7,
+          "EXTERNAL_BLOCKED": 1,
+          "OUT_OF_SCOPE": 1
+        },
+        "open_conflicts_awaiting_owner_or_p0": 8,
+        "proposed_defaults_pending_owner_once_acceptance": 7,
+        "external_blocked": 1,
+        "out_of_scope": 1,
+        "resolved_or_historical": 2,
+        "source_registry_count": 14,
+        "authoritative_current_count_global": 1,
+        "authoritative_current_ids_global": [
+          "SRC-05"
+        ],
+        "subconflicts_total": 7
+      },
+      "expected": {
+        "unresolved_without_disposition": 0,
+        "open_awaiting_owner_or_p0": 8,
+        "proposed": 7,
+        "external": 1,
+        "out_of_scope": 1,
+        "resolved_or_historical": 2
+      }
+    },
+    {
+      "id": "C03_SUBCONFLICTS_7_UNIQUE_WITH_DISPOSITION",
+      "pass": true,
+      "observed": {
+        "sub_ids": [
+          "C-03.1",
+          "C-03.2",
+          "C-03.3",
+          "C-03.4",
+          "C-03.5",
+          "C-03.6",
+          "C-03.7"
+        ],
+        "bad": []
+      },
+      "expected": [
+        "C-03.1",
+        "C-03.2",
+        "C-03.3",
+        "C-03.4",
+        "C-03.5",
+        "C-03.6",
+        "C-03.7"
+      ]
+    },
+    {
+      "id": "SUMMARY_SUBCONFLICT_COUNT",
+      "pass": true,
+      "observed": 7,
+      "expected": 7
+    },
+    {
+      "id": "SOURCE_REGISTRY_COUNT_14",
+      "pass": true,
+      "observed": 14,
+      "expected": 14
+    },
+    {
+      "id": "NO_DOUBLE_AUTHORITATIVE_CURRENT_GLOBAL",
+      "pass": true,
+      "observed": [
+        "SRC-05"
+      ],
+      "expected": [
+        "SRC-05"
+      ]
+    },
+    {
+      "id": "ALL_SOURCE_STATUSES_IN_ALLOWED_ENUM",
+      "pass": true,
+      "observed": [
+        "AUTHORITATIVE_CURRENT",
+        "EXTERNAL_BLOCKED",
+        "OUT_OF_SCOPE",
+        "OWNER_FIXED",
+        "PROPOSED_GEN0_PAPER",
+        "SUPERSEDED"
+      ],
+      "expected": [
+        "AUTHORITATIVE_CURRENT",
+        "EXTERNAL_BLOCKED",
+        "OUT_OF_SCOPE",
+        "OWNER_FIXED",
+        "PROPOSED_GEN0_PAPER",
+        "SUPERSEDED"
+      ]
+    },
+    {
+      "id": "SOURCE_IDS_UNIQUE",
+      "pass": true,
+      "observed": 14,
+      "expected": 14
+    },
+    {
+      "id": "KEY_SOURCE_STATUS_ASSIGNMENTS",
+      "pass": true,
+      "observed": {
+        "SRC-05": "AUTHORITATIVE_CURRENT",
+        "SRC-08": "SUPERSEDED",
+        "SRC-10": "OUT_OF_SCOPE",
+        "SRC-13": "EXTERNAL_BLOCKED"
+      }
+    },
+    {
+      "id": "GEN0_FULL_EXIT_CONDITIONAL_HOLD_ON_P0",
+      "pass": true,
+      "observed": "CONDITIONAL_HOLD_ON_P0",
+      "expected": "CONDITIONAL_HOLD_ON_P0"
+    },
+    {
+      "id": "GEN1_NO_GO_NOW",
+      "pass": true,
+      "observed": "NO_GO_NOW",
+      "expected": "NO_GO_NOW"
+    },
+    {
+      "id": "NO_CONSTRUCTION_OR_FORMAL_LEDGER_AUTHORIZED",
+      "pass": true,
+      "observed": {
+        "construction_authorized": false,
+        "formal_ledger_effect": false,
+        "claim_ceiling": "TEST_ENV_ONLY"
+      }
+    },
+    {
+      "id": "MD_CONTAINS_REQUIRED_FACTS_AND_STATUSES",
+      "pass": true,
+      "observed": {
+        "missing": []
+      },
+      "expected": "all present"
+    },
+    {
+      "id": "GAPS_LISTS_OPEN_OWNER_AND_P0_ITEMS_HONESTLY",
+      "pass": true,
+      "observed": {
+        "missing": []
+      },
+      "expected": "all present"
+    },
+    {
+      "id": "INPUTS_MATCH_PRE_GEN0_SNAPSHOT_UNCHANGED",
+      "pass": true,
+      "observed": {
+        "00": {
+          "exists_in_snapshot": true,
+          "snapshot_sha_match": true,
+          "snapshot_bytes_match": true
+        },
+        "39": {
+          "exists_in_snapshot": true,
+          "snapshot_sha_match": true,
+          "snapshot_bytes_match": true
+        },
+        "40": {
+          "exists_in_snapshot": true,
+          "snapshot_sha_match": true,
+          "snapshot_bytes_match": true
+        }
+      }
+    },
+    {
+      "id": "STATUS_JSON_SCOPE_AND_FLAGS",
+      "pass": true,
+      "observed": {
+        "scope": "RESEARCH_PAPER_ONLY; READ_ONLY_INPUTS; NO_CONSTRUCTION",
+        "claim_ceiling": "TEST_ENV_ONLY"
+      }
+    }
+  ],
+  "critical_values": {
+    "final_40_bytes": 57812,
+    "final_40_sha256": "0766d4d6790fa5e42639879f1e2a833cd3c7c99d92406ea7133e65e5c1ac7487",
+    "final_40_mtime_local": "2026-12-28T15:00:26.726169+08:00",
+    "final_40_lines": 318,
+    "db_items": 7190,
+    "db_files": 6227,
+    "db_dirs": 963,
+    "source_files": 66,
+    "prior_acceptance_39": "2026-12-28 12:45",
+    "prior_acceptance_40": "2026-12-28 14:13",
+    "gate_timeline": [
+      "14:52",
+      "14:55",
+      "14:59",
+      "15:00"
+    ],
+    "p0_status": "ACTIVE_NOT_CLOSED",
+    "p0_dual_accept": false,
+    "p0_closeout_exists": false,
+    "conflict_groups_total": 11,
+    "conflicts_with_single_disposition": 11,
+    "unresolved_without_disposition": 0,
+    "open_conflicts_awaiting_owner_or_p0": 8,
+    "global_authoritative_current_ids": [
+      "SRC-05"
+    ],
+    "p0_uac_exception_status": "RESOLVED_OWNER_UAC_APPLIED",
+    "p0_self_check": "FAIL / INDEPENDENT_REVIEW_MISSING / review_gate=null"
+  },
+  "limitations": [
+    "This is a paper/read-only authority check; it does not validate construction, runtime, formal ledger effects, or P0 closure.",
+    "Acceptance records at 12:45/14:13/15:00 are documentary/Owner-supplied; no independent signed receipt located (tracked in GAPS O-05).",
+    "P0 status is a 17:44:49+08 latest time slice (initial 17:09-17:11); UAC exception is RESOLVED_OWNER_UAC_APPLIED; re-read before any later decision."
+  ],
+  "post_edit_recheck": {
+    "pass": true,
+    "checks": {
+      "final_40_exact_bytes_hash_lines_l318": true,
+      "conflict_11_unique_ids_and_codes": true,
+      "status_counts": true,
+      "single_global_authoritative_current": true,
+      "subconflicts_7": true,
+      "owner_and_gaps_honest": true,
+      "p0_active_not_closed": true,
+      "existing_46_checks_still_pass": true
+    }
+  },
+  "amended_at_local": "2026-12-28T17:44:49+08:00",
+  "amendment_note": "P0 read-only recheck updated: UAC exception resolved at 17:14; P0 still ACTIVE_NOT_CLOSED; lowercase 'round7b_l0' etc names unaffected."
+}

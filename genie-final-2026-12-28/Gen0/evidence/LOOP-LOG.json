@@ -1,0 +1,133 @@
+{
+  "schema": "GEN0-LOOP-LOG/1",
+  "generated_at_utc": "2026-12-28T09:49:38.797891+00:00",
+  "policy": "No fixed LOOP limit; failures returning non-pass are RCA-fixed and rerun until convergence or explicit external block. External P0 block is not an internal loop failure.",
+  "loops": [
+    {
+      "loop_id": "L-001",
+      "lane": "G0-B / Main",
+      "trigger": "canonical threshold-check first run failed",
+      "symptom": "Script assumed relative path via parents[2] for original 04_門檻總表.tsv; not found after Main copied lane output to canonical thresholds/ directory.",
+      "root_cause": "Path resolution tied to subagent lane depth, not canonical run dir.",
+      "fix": "Added candidate-path fallback for original threshold table; synced canonical threshold-check.py back to lane G0-B.",
+      "recheck": "python -B threshold-check.py -> RESULT=PASS rows=55 six_empty=0 duplicate_id=0 original37=37/37 conflicts=15/15 gate_topics=16/16; exit 0",
+      "evidence": [
+        "thresholds/threshold-validation.json",
+        "evidence/CANONICAL-RUN-THRESHOLDS.log"
+      ],
+      "status": "CLOSED"
+    },
+    {
+      "loop_id": "L-002",
+      "lane": "G0-A / Main",
+      "trigger": "cross-output consistency check found calibration floor conflict",
+      "symptom": "GATE validator/spec used calibration_n=200 while vNext GATE-CHK requires 0-false-release Wilson 95% upper<=5% minimum n>=74.",
+      "root_cause": "G0-A and G0-B ran in parallel; defaults diverged (200 vs 74).",
+      "fix": "Set validator sample_floors.calibration_n=74; aligned 4PLUS1_GATE_SPEC.md 7.2/13.3 and GAPS docs to floor 74; retained n=200,k=2 only as a passing example; synced canonical to lane G0-A.",
+      "recheck": "python -B validate_gate.py -> suite_result=PASS exit=0 total=22 positive_pass=1/1 negative_fail=21/21 matched=22 unexpected=0",
+      "evidence": [
+        "gate/validate_gate.py",
+        "gate/4PLUS1_GATE_SPEC.md",
+        "gate/VALIDATION-RESULTS.json",
+        "evidence/CANONICAL-RUN-4PLUS1.log"
+      ],
+      "status": "CLOSED"
+    },
+    {
+      "loop_id": "L-003",
+      "lane": "Main",
+      "trigger": "document residue scan after L-002",
+      "symptom": "GAPS-AND-CLOSURE.md still said calibration_n=200 and lane G0-A copy still had n<200, contradicting canonical spec/validator.",
+      "root_cause": "Numeric fix was applied to validator/spec but not all derived docs and lane copy.",
+      "fix": "Patched canonical GAPS text to 74 and synced canonical spec/GAPS/validator to lane G0-A; verified no stale 200-floor patterns.",
+      "recheck": "grep scan for calibration_n=200 / n<200 / 200/20/10/10/20 returned zero hits; gate validator rerun PASS",
+      "evidence": [
+        "gate/GAPS-AND-CLOSURE.md",
+        "lanes/G0-A/GAPS-AND-CLOSURE.md",
+        "lanes/G0-A/4PLUS1_GATE_SPEC.md"
+      ],
+      "status": "CLOSED"
+    },
+    {
+      "loop_id": "L-004",
+      "lane": "Main",
+      "trigger": "immutability checker first run overall FAIL",
+      "symptom": "research_pack_pass=false because SOURCE-SNAPSHOT-BEFORE (137 files) predates pack 28; all pack 28 files were classified as unexpected new files.",
+      "root_cause": "Baseline snapshot scope was pack 01-40 before pack 28 was created; comparing all new files against it wrongly flags the authorized pack 28 deliverable.",
+      "fix": "Treat pack 28 as authorized addition (its pre-Gen0 files separately verified against GEN0-SNAPSHOT-BEFORE 109 files); still forbid any new/changed file outside pack 28 or unauthorized changes inside it.",
+      "recheck": "python -B tools/gen0_immutability.py -> overall_status=PASS; research_pack_pass=true; pack28_pass=true; source_pass=true; maker_pass=true; db_pass=true; db_v2_extra=8 (.pyc delta); 0 unauthorized changes",
+      "evidence": [
+        "evidence/GEN0-IMMUTABILITY.json",
+        "tools/gen0_immutability.py"
+      ],
+      "status": "CLOSED"
+    },
+    {
+      "loop_id": "L-005",
+      "lane": "Main",
+      "trigger": "gen0_sanity first run failed 1/17 checks",
+      "symptom": "SECRET_SCAN_ZERO_HITS failed on tools/gen0_sanity.py itself because the scanner contained a literal credential filename pattern.",
+      "root_cause": "Scanner pattern list accidentally included the credential source filename literal; self-match.",
+      "fix": "Removed that literal pattern from the scanner; kept generic token/private-key/bearer/credential patterns; rescanned.",
+      "recheck": "python -B tools/gen0_sanity.py -> overall_status=PASS checks=17 passed=17 failed=0; GEN0-SECRET-SCAN hits=[]",
+      "evidence": [
+        "evidence/GEN0-SANITY.json",
+        "evidence/GEN0-SECRET-SCAN.json",
+        "tools/gen0_sanity.py"
+      ],
+      "status": "CLOSED"
+    },
+    {
+      "loop_id": "L-006",
+      "lane": "Main",
+      "trigger": "CKRS report-audit first run exit 1",
+      "symptom": "4 INVALID_FILE_LOCATOR errors for 00_GEN0_EXIT_REPORT.md, ckrs/report-audit.json, evidence/GEN0-SANITY.json, evidence/GEN0-SECRET-SCAN.json because report referenced outputs not yet generated at audit time.",
+      "root_cause": "Report was written before all referenced deliverables were materialized; audit correctly failed explicit locator existence check.",
+      "fix": "Generated exit report, sanity/secret scan outputs, and reran report-audit.",
+      "recheck": "ckrs report-audit --strict-coverage exit 0: ok=true errors=[]; 14/14 dimensions; 146 locators; 108/108 explicit file locators valid; source coverage 0.4264 (168/394)",
+      "evidence": [
+        "ckrs/report-audit.json",
+        "ckrs/report-audit-receipt.json",
+        "ckrs/research-report.md"
+      ],
+      "status": "CLOSED"
+    },
+    {
+      "loop_id": "L-007",
+      "lane": "Main",
+      "trigger": "P0 final read-only recheck before delivery",
+      "symptom": "Earlier 17:11 P0 snapshot said UAC pending; latest P0 files at 17:14-17:42 showed UAC exception RESOLVED_OWNER_UAC_APPLIED and PREREVIEW-ROUND7B with L2 still pending.",
+      "root_cause": "P0 lane is dynamic; initial Gen0 snapshot time-sliced at 17:09-17:11.",
+      "fix": "Updated P0-STATUS-READONLY.json/.md, authority docs, gap closure, index, README, AMBP draft, and research report to latest 17:44:49 read-only state; P0 still ACTIVE_NOT_CLOSED (not closure).",
+      "recheck": "sanitized search: no stale 'UAC pending' current-state claim in Gen0 current docs; P0-STATUS-READONLY captured 2026-12-28T09:44:49Z; status ACTIVE_NOT_CLOSED",
+      "evidence": [
+        "P0-STATUS-READONLY.json",
+        "P0-STATUS-READONLY.md",
+        "03_AUTHORITY_STATUS.md",
+        "03_GAP_CLOSURE.tsv",
+        "00_GEN0_EXIT_REPORT.md"
+      ],
+      "status": "CLOSED"
+    }
+  ],
+  "summary": {
+    "loops_recorded": 7,
+    "closed": 7,
+    "open": 0,
+    "external_blocks": [
+      {
+        "id": "P0",
+        "status": "BLOCKED_EXTERNAL_P0",
+        "note": "P0 still ACTIVE_NOT_CLOSED at 17:44:49+08 read-only recheck; UAC resolved 17:14; L2 pre-review/signed verdict/closeout pending; not an internal fixable loop in Gen0 authorization."
+      }
+    ],
+    "final_sanity": "17/17 PASS; CKRS JIT COMPLETE; report-audit ok=true errors=0; immutability PASS; secret scan 0 hits"
+  },
+  "evidence": [
+    "evidence/GEN0-SANITY.json",
+    "evidence/GEN0-IMMUTABILITY.json",
+    "evidence/GEN0-SECRET-SCAN.json",
+    "ckrs/jit-state.json",
+    "ckrs/report-audit.json"
+  ]
+}

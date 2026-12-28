@@ -87,3 +87,24 @@
 - 外部研究只作形狀與反證；有 10×202、3×403、1×404 及 Bing 多離題；不把取不到當不存在。
 - 本包不授權施工。下一步待 Owner 明確授權。
 
+---
+
+## Gen0 子交付（2026-12-28 後續；紙面定版＋E0 唯讀盤點）
+
+> **狀態：本次授權範圍已完成；完整原 Gen0 出口仍 `CONDITIONAL_HOLD_ON_P0`；Gen1 `NO_GO_NOW`。**  
+> 授權邊界：只做紙面＋唯讀 E0；不施工五件、不接線、不安裝引擎、不跑真實派工、不產生正式帳本效果、不改原件；P0 只唯讀核實。
+
+- **入口**：`Gen0/00_GEN0_EXIT_REPORT.md`
+- **缺口銷帳**：`Gen0/03_GAP_CLOSURE.md`（60 列，逐項 disposition）
+- **4+1 GATE**：`Gen0/01_4PLUS1_GATE_SPEC.md`、`Gen0/gate/`（schema＋validator＋22 fixtures＋VALIDATION-RESULTS）
+- **門檻表 vNext**：`Gen0/02_THRESHOLD_TABLE_VNEXT.tsv`（55 列、N/D/J/S/T/F 330/330 非空、15/15 互斥解；全部 `PROPOSED_GEN0_PAPER` 待 Owner 一次接受）
+- **法位／狀態單一表**：`Gen0/03_AUTHORITY_STATUS.md`（11 組衝突全唯一 disposition；唯一現行根＝40 最終版 57,812B）
+- **介面／ownership**：`Gen0/03_INTERFACE_SCHEMAS.md`（G0-03 紙面定版）
+- **紙面全鏈演練**：`Gen0/04_PAPER_FULLCHAIN_DRILL.md`（9 段、正例 100/100、4+1 分支 45/45、5/5 負例；FIXTURE_ONLY、0 效果）
+- **AMBP-1 草案**：`Gen0/05_AMBP-1_DRAFT.md`（紙面 trace；`PENDING_P0_AND_OWNER`，非正式 AMBP-1）
+- **E0 盤點**：`Gen0/E0/L0-INVENTORY.tsv`、`L0-MANIFEST.json`、`L1-SCOPE.tsv`、`L1-SCOPE-FREEZE.md`（7,190 items＝6,227 files＋963 dirs；errors 0；L1：IN_SCOPE 6,918／OUT 271／CONTAINER 1，待 Owner 接受）
+- **P0 唯讀核實**：`Gen0/P0-STATUS-READONLY.md`（17:44 最新重讀仍 ACTIVE_NOT_CLOSED；UAC 已於 17:14 由 Owner 同意解除 RESOLVED_OWNER_UAC_APPLIED；R7 5 blockers 修復入源碼、Round7B L0/L1 完成、L2 待補、SELF-CHECK FAIL／INDEPENDENT_REVIEW_MISSING；無 closeout／雙 ACCEPT）
+- **CKRS 與收據**：`Gen0/ckrs/research-report.md`、`Gen0/ckrs/jit-state.json`（O0–O8 COMPLETE）、`Gen0/ckrs/report-audit.json`、`Gen0/DELIVERY-MANIFEST-GEN0.json`、`Gen0/evidence/GEN0-SANITY.json`、`GEN0-IMMUTABILITY.json`、`GEN0-SECRET-SCAN.json`、`LOOP-LOG.json`、`GEN0-GITHUB-READBACK.json`
+- **不列缺口（Owner 定案）**：DB 現測 7,190 為正確分母（9,621 僅歷史）；source 66 檔；GENIE MAKER 新路徑 28 檔。
+- **停點**：Gen0 完成即停；Gen1 待 P0 結案＋Owner 一次接受 Gen0 紙面＋Gen0 完整出口＋Owner 另行四段式授權。
+

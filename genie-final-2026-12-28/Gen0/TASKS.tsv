@@ -1,0 +1,18 @@
+id	phase	task	owner	status	depends_on	acceptance	output
+G0-00	P0	建立 Gen0 GOAL/PLAN/TASKS/TASK-LIST 與目錄	Main	DONE	-	四件存在且內容一致	GOAL.md;PLAN.md;TASKS.tsv;TASK-LIST.md
+G0-01	P0	Gen0 起始快照（28/Gen0/PC 狀態）	Main	DONE	G0-00	無損快照與變更邊界	evidence/GEN0-SNAPSHOT-BEFORE.json
+G0-02	P0	CKRS brief/jit-init（Gen0 run）	Main	DONE	G0-00	ResearchBrief READY、DAG 建立	ckrs/brief.json;ckrs/jit-state.json
+G0-03	P1	P0 結案狀態唯讀核實（不施工 P0）	Main	DONE	G0-01	讀回 ACTIVE/CLOSED、證據、對 Gen0 出口影響；DONE 僅表核實完成，P0 仍 ACTIVE_NOT_CLOSED	P0-STATUS-READONLY.json;P0-STATUS-READONLY.md
+G0-04	P1	4+1 GATE 可執行 schema＋validator＋正負例	Subagent A / Main	DONE	G0-02	schema 可解析、正例 PASS、每層/每升級負例 FAIL、收據	gate/4PLUS1_GATE_SPEC.md;gate/four_plus_one_gate.schema.json;gate/validate_gate.py;gate/fixtures/*;gate/VALIDATION-RESULTS.json
+G0-05	P1	門檻表 vNext（全列 N/D/J/S/T/F＋解互斥）	Subagent B / Main	DONE	G0-02	每列六欄非空；衝突表有唯一解；machine check 0 error	thresholds/THRESHOLD-TABLE-VNEXT.tsv;thresholds/THRESHOLD-TABLE-VNEXT.md;thresholds/threshold-validation.json
+G0-06	P1	法位／狀態單一表	Subagent C / Main	DONE	G0-02	列完所有現行/待接受/被 supersede/衝突、單一裁決	authority/AUTHORITY-STATUS.md;authority/AUTHORITY-STATUS.json;authority/AUTHORITY-CHECK.json
+G0-07	P1	E0 唯讀盤點（L0 7,190）＋L1 範圍凍結	Subagent D / Main	DONE	G0-02	7,190/7,190 全量、路徑/hash/理由碼、0 error、無內容執行	E0/L0-INVENTORY.tsv;E0/L0-MANIFEST.json;E0/L1-SCOPE.tsv;E0/L1-SCOPE-FREEZE.md;E0/E0-VALIDATION.json
+G0-08	P1	紙面全鏈演練（FIXTURE_ONLY、0 effect）	Subagent E / Main	DONE	G0-02	9 分鏈欄位齊、三角色分離、負例必紅、0 外部效果	paper-drill/PAPER-FULLCHAIN-DRILL.md;paper-drill/PAPER-DRILL-RESULTS.json;paper-drill/fixtures/*
+G0-09	P2	缺口逐項對帳銷帳	Main	DONE	G0-04..G0-08	所有缺口有狀態與證據；無漏帳	03_GAP_CLOSURE.tsv;03_GAP_CLOSURE.md
+G0-10	P2	LOOP／自我 RCA 檢查與修正	Main	DONE	G0-04..G0-09	任何未收斂／驗證錯先 RCA 修再跑；記錄 loop log	evidence/LOOP-LOG.json
+G0-11	P3	Gen0 出口報告與驗證	Main	DONE	G0-03..G0-10	出口判定、覆蓋、限制、下一授權	00_GEN0_EXIT_REPORT.md;evidence/GEN0-SANITY.json;evidence/GEN0-IMMUTABILITY.json;evidence/GEN0-SECRET-SCAN.json
+G0-12	P3	CKRS audit／JIT COMPLETE／manifest verify	Main	DONE	G0-11	audit errors=0、JIT COMPLETE、manifest verify ok	ckrs/research-report.md;ckrs/report-audit.json;ckrs/jit-state.json;DELIVERY-MANIFEST-GEN0.json
+G0-13	P3	更新 00 索引並追加 Gen0；更新 28 README	Main	DONE	G0-11	索引可讀、指向 Gen0	../../00_索引.md;../00_README_交付索引.md
+G0-14	P3	GitHub push＋readback＋原件不變核對	Main	DONE	G0-12,G0-13	remote HEAD/content match、originals unchanged、停點	GEN0-GITHUB-READBACK.json;evidence/GEN0-IMMUTABILITY.json
+G0-15	P2	原工單 G0-03：介面/schema/ownership/常駐白名單/名詞表紙面定版	Main	DONE	G0-08	每個 schema 有欄位、型別、必填、拒絕碼、唯一 writer、consumer；四/五件映射寫死	03_INTERFACE_SCHEMAS.md
+G0-16	P2	原工單 G0-08：AMBP-1 紙面草案（不施工）	Main	DONE	G0-09,G0-15	條款逐條 trace 到 G0 產出與門檻；未解項 typed 且不擋紙面；P0/OWNER 前置明列	05_AMBP-1_DRAFT.md
