@@ -1,0 +1,76 @@
+{
+  "schema": "SWNF-GEN1-BASELINE-REGISTRY-SCHEMA/1",
+  "record_id": "BASELINE-REGISTRY-ROW/1",
+  "unique_writer": "swngenie.extraction.build_baseline",
+  "source_of_truth": "Read-only E0 L0/L1 inventory; never modified",
+  "fields": [
+    {
+      "name": "baseline_version",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "item_id",
+      "type": "string",
+      "required": true,
+      "unique": true
+    },
+    {
+      "name": "path",
+      "type": "string",
+      "required": true,
+      "unique": true
+    },
+    {
+      "name": "kind",
+      "type": "enum:file|dir",
+      "required": true
+    },
+    {
+      "name": "bytes",
+      "type": "integer",
+      "required": false
+    },
+    {
+      "name": "extension",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "source_sha256",
+      "type": "sha256_hex_or_empty",
+      "required": true
+    },
+    {
+      "name": "scope_decision",
+      "type": "enum:IN_SCOPE",
+      "required": true
+    },
+    {
+      "name": "reason_code",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "source_category",
+      "type": "enum:SWOF|SWNF",
+      "required": true
+    },
+    {
+      "name": "disposition",
+      "type": "enum:CONTAINER_INDEX|TEXT_SPEC_CANDIDATE|CODE_CANDIDATE|STRUCTURED_DATA_CANDIDATE|MEDIA_ARCHIVE|OTHER_REVIEWED",
+      "required": true
+    },
+    {
+      "name": "extract_eligible",
+      "type": "boolean",
+      "required": true
+    },
+    {
+      "name": "registry_digest",
+      "type": "sha256_digest",
+      "required": true
+    }
+  ],
+  "claim_ceiling": "TEST_ENV_ONLY"
+}

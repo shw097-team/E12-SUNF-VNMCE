@@ -1,0 +1,62 @@
+{
+  "schema": "SWNF-GEN1-WO-DELIVERABLE/1",
+  "workorder_id": "WO-GEN1-REAL-001",
+  "generated_at_utc": "2026-12-28T13:33:29.291395Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "label": "GEN1_PRIVATE_STANDARD_THIN_WORKORDER_DELIVERABLE",
+  "builder_actor": "LAFE-SEAT-1",
+  "intent_hash": "sha256:4f5e10b321117109655383dd0226961f5d221e918253f68d4d14df907b24cbd9",
+  "baseline": {
+    "l0_items": 7190,
+    "in_scope_items": 6918,
+    "registry_rows": 6918,
+    "registry_digest": "sha256:fb29fd4ec8c5ed8757b43f653453eae7499c9091ce7e6e8108c5c06b826acb1c",
+    "registry_tsv_sha256": "b195609af2cc3a01741c87ddd8d588268e82fde2b45c3b7c7fd43585ce969967",
+    "disposition_counts": {
+      "CONTAINER_INDEX": 933,
+      "TEXT_SPEC_CANDIDATE": 5187,
+      "STRUCTURED_DATA_CANDIDATE": 511,
+      "MEDIA_ARCHIVE": 14,
+      "OTHER_REVIEWED": 116,
+      "CODE_CANDIDATE": 157
+    },
+    "trial_pool_n": 12
+  },
+  "gate": {
+    "known_bad_count": 21,
+    "known_bad_missed": 0,
+    "holdout_count": 10,
+    "holdout_missed": 0,
+    "calibration_n": 80,
+    "calibration_false_release": 0,
+    "calibration_wilson_upper": 0.0458181295355271,
+    "g4_raw_verified": "11/11",
+    "g4_mechanisms": 4,
+    "g4_no_anchor_downgraded": 4
+  },
+  "host_gate": {
+    "passed": "3/3",
+    "status": "PASS",
+    "scope": "TEST_ENV_ONLY_PRIVATE_ENOUGH_S"
+  },
+  "assertions": {
+    "baseline_in_scope_6918": true,
+    "baseline_registry_tsv_matches_recorded": true,
+    "known_bad_full_rerun_zero_missed": true,
+    "holdout_full_rerun_zero_missed": true,
+    "known_bad_holdout_intersection_zero": true,
+    "calibration_floor_74_met": true,
+    "calibration_zero_false_release": true,
+    "g4_raw_hash_verified_11_of_11": true,
+    "host_gate_3_of_3": true,
+    "gate_real_final_pass": true
+  },
+  "effects": {
+    "external_publish": false,
+    "real_spend": 0,
+    "source_original_mutated": false,
+    "aes_workspace_mutated_by_this_workorder": false,
+    "formal_enterprise_claim": false
+  },
+  "deliverable_body_sha256": "sha256:4addfeaee05be652134325433421ed7d73998e719e60b6251a3a60e52333639f"
+}

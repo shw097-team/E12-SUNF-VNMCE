@@ -1,0 +1,16 @@
+id	phase	task	owner	status	depends_on	acceptance	output
+GEN1-00	P0	開工核實：P0封存、Owner接受、AES指紋、P1起始指紋、Gen0四收據	Main	DONE	-	所有收據重跑全綠且原件hash不變	evidence/preflight.json;evidence/gen0-rerun.json;evidence/owner-acceptance-map.json
+GEN1-01	P1	AMBP-1正式化與分母凍結	C16_AMBP	DONE	GEN1-00	C01-C16全trace、U-01/U-02關閉、U-03-U-06映射任務	AMBP-1.md;evidence/ambp1-trace.json;evidence/denominator-freeze.json
+GEN1-02	P1	宿主門M22三硬測與收據	Main	DONE	GEN1-00	headless/no-UAC/Orca-off 3/3可重播或RCA記錄	evidence/host-gate.json;artifacts/host-gate/
+GEN1-03	P1	MAKER薄四件＋10件pilot＋SBB複用	MAKER	DONE	GEN1-00	四件可跑、10件量測點估與Wilson CI、不冒稱認證	../../GENIE MAKER_Workspace/gen1/
+GEN1-04	P1	PAVE薄核＋15反例＋表格CEL兩攔截點	PAVE	DONE	GEN1-00	正例PASS、≥15反例先紅後綠、typed refusal、lease/Grant/ERC全綠	src/swngenie/pave.py;tests/test_pave.py
+GEN1-05	P1	IOEL薄核journal/retry/resume/HANDOFF/冷啟	IOEL_CAME	DONE	GEN1-00	重播不重複扣費、冷啟恢復、HANDOFF digest、無完成判定	src/swngenie/ioel.py;tests/test_ioel.py
+GEN1-06	P1	CAME薄核manifest/寫入閘/as-of/TTL/FTS5	IOEL_CAME	DONE	GEN1-00	未驗收/過期拒共享、FTS5召回、記憶不派生權限	src/swngenie/came.py;tests/test_came.py
+GEN1-07	P1	SPFR唯讀投影/名牌零權限/刪層零真相損失	SPFR_LAFE	DONE	GEN1-00	刪投影重建hash不變、名牌無憑證/權限、Owner事件呈現	src/swngenie/spfr.py;tests/test_spfr.py
+GEN1-08	P1	LAFE第一席/四數/typed429/週池四分/常駐預算	SPFR_LAFE	DONE	GEN1-00	配額54/20/15/10不可侵reserve、四數入帳、常駐≤4	LAFE.md;src/swngenie/lafe.py;tests/test_lafe.py
+GEN1-09	P1	4+1 GATE真實驗：校準74/known-bad/holdout/G4/+1	Gate	DONE	GEN1-00	checker校準達標、集合版本化零漏擋、G4真收據、+1獨立驗收	src/swngenie/gate.py;tests/test_gate.py;evidence/gate-real/
+GEN1-10	P1	軌二E12解碼供件30%：ACC-0登記+4+1送驗	E12_EXT	DONE	GEN1-00, GEN1-09	候選逐件4+1、四契約齊、ACC-0收據100%、無ACC-1	src/swngenie/e12.py;evidence/e12/
+GEN1-11	P1	軌三提取基線20%：6,918 IN_SCOPE登記/處置/完整性/基線v1候選	E12_EXT	DONE	GEN1-00	6,918全覆蓋、schema/處置/門、原礦hash不變	src/swngenie/extraction.py;baseline-v1/
+GEN1-12	P1	真實工單生產線全鏈＋假完成注入≥10	Main	DONE	GEN1-04,GEN1-05,GEN1-06,GEN1-07,GEN1-08,GEN1-09	全鏈走通、四數/碰觸入帳、10/10攔截漏1硬停	src/swngenie/workorder.py;evidence/workorder/
+GEN1-13	P1	殘餘帳/LOOP-RCA/成本帳/checker獨立報告	Main	DONE	GEN1-01..GEN1-10	residual四欄位、loop log、cost、fresh checker報告	evidence/residual-ledger.json;evidence/loop-log.json;evidence/cost-ledger.json
+GEN1-14	P2	出口對帳：55列/60列/五條件/封存推送讀回還原/P1 delta	Main	DONE	GEN1-01..GEN1-13	55列判定、60列銷帳、seal+readback+restore、P1 delta、最終報告	EXIT-REPORT.md;evidence/threshold-adjudication.tsv;evidence/gap-closure-gen1.tsv;evidence/seal/

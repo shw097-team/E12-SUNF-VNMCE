@@ -1,0 +1,32 @@
+{
+  "schema": "SWNF-GEN1-FIVE-CONDITIONS/1",
+  "generated_at_utc": "2026-12-28T13:41:37.419547Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "condition_1_not_fake_completion": {
+    "status": "PASS_WITH_RESIDUAL",
+    "evidence": "fake injections 12/12 intercepted, missed=0; PAVE 66 tests incl 55 negatives; owner split preserved",
+    "residual": [
+      "R-GEN1-07",
+      "R-09 (P0 carryover)"
+    ]
+  },
+  "condition_2_functional_tests_green": {
+    "status": "PASS",
+    "evidence": "35/35 machine checks; pytest SWNF GENIE 145 passed; MAKER 40 passed; real workorder technical_pass=True; gate/e12 PASS"
+  },
+  "condition_3_traceable_rollback": {
+    "status": "PASS",
+    "evidence": "seal commit d82b45c6d3e10f336cb593805bd3eef41a1536cf / tag gen1-private-20261228; backread ok=True; restore ok=True; backup drill ok=PASS"
+  },
+  "condition_4_residuals_honest": {
+    "status": "PASS",
+    "evidence": "23 ledger entries (P0 carryover 14, Gen1 new 9) all with four columns + event reopen"
+  },
+  "condition_5_claims_not_exceeded": {
+    "status": "PASS",
+    "evidence": "TEST_ENV_ONLY; host_authenticity_verified=false; no external publish/spend/credentials; ACC-1/ACC-2 not opened; owner acceptance not signed"
+  },
+  "overall": "PASS_PRIVATE_STANDARD_CONVERGENCE_DELIVERY",
+  "owner_acceptance": "PENDING_OWNER",
+  "technical_pass": true
+}

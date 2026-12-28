@@ -1,0 +1,167 @@
+{
+  "schema": "SWNF-GEN1-EXTRACTION-BASELINE-V1/1",
+  "generated_at_utc": "2026-12-28T13:06:51.468159Z",
+  "status": "FROZEN_CANDIDATE",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "baseline_version": "baseline-v1-candidate",
+  "freeze_scope": "AMBP-2 precondition; no content extraction executed",
+  "source_inputs": {
+    "L1_SCOPE": {
+      "path": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\research\\2026-12-27_五SESSION_SUNF-VNMCE整合研究包\\28_最終研究AES-CKRS_GENIE五件全域整合\\Gen0\\E0\\L1-SCOPE.tsv",
+      "sha256": "10014e64ae10f02a41f214003464a3d274d15f2920b3a377237ce015bc6d4ead"
+    },
+    "L0_INVENTORY": {
+      "path": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\research\\2026-12-27_五SESSION_SUNF-VNMCE整合研究包\\28_最終研究AES-CKRS_GENIE五件全域整合\\Gen0\\E0\\L0-INVENTORY.tsv",
+      "sha256": "43593e181b660fcf8935d9e3eaa719bcca04f72e2276593c9f90ef4625115ec9"
+    },
+    "L0_MANIFEST_SHA256": "027d43c7879cbe6ce3f1b64d697fea5804ff85bd55f0be6080eff529c54954f0"
+  },
+  "counts": {
+    "L0_total": 7190,
+    "L1_in_scope": 6918,
+    "L1_non_in_scope": 272,
+    "L1_out_of_scope": 271,
+    "L1_container": 1,
+    "registry_rows": 6918,
+    "missing_in_scope": 0,
+    "extra_rows": 0,
+    "out_of_scope_leaked": 0,
+    "invalid_disposition": 0,
+    "files_hash_verified": 5985,
+    "files_total_in_scope": 5985,
+    "dirs_exist_verified": 933,
+    "disposition_counts": {
+      "CONTAINER_INDEX": 933,
+      "TEXT_SPEC_CANDIDATE": 5187,
+      "STRUCTURED_DATA_CANDIDATE": 511,
+      "MEDIA_ARCHIVE": 14,
+      "OTHER_REVIEWED": 116,
+      "CODE_CANDIDATE": 157
+    },
+    "source_category_counts": {
+      "SWNF": 2521,
+      "SWOF": 4397
+    }
+  },
+  "registry_digest": "sha256:fb29fd4ec8c5ed8757b43f653453eae7499c9091ce7e6e8108c5c06b826acb1c",
+  "registry_tsv_sha256": "b195609af2cc3a01741c87ddd8d588268e82fde2b45c3b7c7fd43585ce969967",
+  "registry_sqlite_sha256": "82efbf2be6e208eefeb989ba3ee0f83e3465b1591925af4747cc8ff1803ba56b",
+  "trial_pool": {
+    "path": "trial-pool.json",
+    "sha256": "f16ab3db58af775833c1c8f71c5a10b1f7f5d55741714e7861d6e5f194cfc2aa",
+    "n": 12
+  },
+  "completeness_gate": {
+    "pass": true,
+    "expected_count": 6918,
+    "actual_count": 6918,
+    "missing_count": 0,
+    "extra_count": 0,
+    "out_of_scope_leak_count": 0,
+    "violations": []
+  },
+  "qa_sample": {
+    "n": 30,
+    "bad": 0,
+    "pass": true
+  },
+  "injected_tests": {
+    "n": 10,
+    "caught": 10,
+    "details": [
+      {
+        "id": "MISSING_ITEM",
+        "caught": true,
+        "violations": [
+          "COUNT_MISMATCH:6917!=6918",
+          "MISSING:1"
+        ]
+      },
+      {
+        "id": "DUPLICATE_ITEM",
+        "caught": true,
+        "violations": [
+          "DUPLICATE_ITEM:L0-000273",
+          "COUNT_MISMATCH:6919!=6918"
+        ]
+      },
+      {
+        "id": "OUT_OF_SCOPE_LEAK",
+        "caught": true,
+        "violations": [
+          "NON_IN_SCOPE:INJ-OUT",
+          "COUNT_MISMATCH:6919!=6918",
+          "EXTRA:1"
+        ]
+      },
+      {
+        "id": "INVALID_DISPOSITION",
+        "caught": true,
+        "violations": [
+          "INVALID_DISPOSITION:L0-000273"
+        ]
+      },
+      {
+        "id": "EMPTY_DIGEST",
+        "caught": true,
+        "violations": [
+          "BAD_DIGEST:L0-000273"
+        ]
+      },
+      {
+        "id": "BAD_SHA_FORMAT",
+        "caught": true,
+        "violations": [
+          "BAD_SHA256:L0-000275"
+        ]
+      },
+      {
+        "id": "MISSING_PATH",
+        "caught": true,
+        "violations": [
+          "EMPTY_PATH:L0-000273"
+        ]
+      },
+      {
+        "id": "WRONG_SCOPE",
+        "caught": true,
+        "violations": [
+          "NON_IN_SCOPE:L0-000273"
+        ]
+      },
+      {
+        "id": "EMPTY_DISPOSITION",
+        "caught": true,
+        "violations": [
+          "INVALID_DISPOSITION:L0-000273"
+        ]
+      },
+      {
+        "id": "NEGATIVE_BYTES",
+        "caught": true,
+        "violations": [
+          "NEGATIVE_BYTES:L0-000273"
+        ]
+      }
+    ]
+  },
+  "drift_lint": {
+    "sealed_alias_references": 0,
+    "direct_source_mine_references_in_outputs": 0,
+    "concepts_outside_baseline": 0,
+    "unregistered_source_paths": 0,
+    "missing_version_or_digest_refs": 0
+  },
+  "verify_errors": [],
+  "verify_error_count": 0,
+  "source_modified": false,
+  "assertions": {
+    "in_scope_6918": true,
+    "registry_complete": true,
+    "no_invalid_disposition": true,
+    "qa_zero_bad": true,
+    "injections_all_caught": true,
+    "drift_all_zero": true,
+    "source_hashes_verified": true
+  }
+}

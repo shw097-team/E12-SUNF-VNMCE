@@ -1,0 +1,152 @@
+{
+  "schema": "SWNF-GEN1-HOST-GATE-M22/1",
+  "started_at_utc": "2026-12-28T13:02:43.935822Z",
+  "finished_at_utc": "2026-12-28T13:02:45.000729Z",
+  "started_at_local": "2026-12-28T21:02:43+08:00",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "host_authenticity_verified": false,
+  "scope": "TEST_ENV_ONLY_PRIVATE_ENOUGH_S",
+  "tests": [
+    {
+      "id": "M22-1-UNATTENDED-HEADLESS",
+      "description": "No window, no stdin, no human input; detached background workflow completes and writes a replayable receipt",
+      "command": [
+        "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1221-1159-0_26.1221.1159.0_x64__3k8sg7r9htsxt\\dependencies\\python\\python.exe",
+        "-B",
+        "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\SWNF GENIE_Workspace\\gen1\\artifacts\\host-gate\\headless_worker.py",
+        "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\SWNF GENIE_Workspace\\gen1\\artifacts\\host-gate\\headless-receipt.json",
+        "da72ae05fc6fefb31e12caec9c36e7de9d571d89b5b1d73805d570c404a03b19"
+      ],
+      "creationflags": 134218240,
+      "stdin": "DEVNULL",
+      "environment_keys": [
+        "COMSPEC",
+        "HOMEDRIVE",
+        "HOMEPATH",
+        "ORCA_DISABLED",
+        "ORCA_TELEMETRY_OPTOUT",
+        "PATH",
+        "PATHEXT",
+        "PYTHONDONTWRITEBYTECODE",
+        "PYTHONUTF8",
+        "SYSTEMROOT",
+        "TEMP",
+        "TMP",
+        "USERPROFILE",
+        "WINDIR"
+      ],
+      "environment_sha256": "0d2828ce08e8137b85e48236b4320d0fa9cc943f3f26ecc3f94fed0f764d96fa",
+      "worker_sha256": "6230673a748efe5844f5ea760bc0fb53a25eef2f8d9c250b4ddc717ff21a23aa",
+      "receipt_sha256": "0aa58762e3ba5a174f548242fb3a44431ca93a72de08d1bb32d603c1bf1a8a63",
+      "receipt": {
+        "schema": "SWNF-GEN1-HOST-HEADLESS-WORKER/1",
+        "nonce": "da72ae05fc6fefb31e12caec9c36e7de9d571d89b5b1d73805d570c404a03b19",
+        "pid": 37484,
+        "ppid": 39904,
+        "started_utc": "2026-12-28T13:02:44.086265+00:00",
+        "finished_utc": "2026-12-28T13:02:44.328785+00:00",
+        "heartbeats": [
+          {
+            "i": 0,
+            "monotonic_ms": 186217156.0,
+            "utc": "2026-12-28T13:02:44.086265+00:00"
+          },
+          {
+            "i": 1,
+            "monotonic_ms": 186217234.0,
+            "utc": "2026-12-28T13:02:44.167522+00:00"
+          },
+          {
+            "i": 2,
+            "monotonic_ms": 186217328.0,
+            "utc": "2026-12-28T13:02:44.247999+00:00"
+          }
+        ],
+        "heartbeat_count": 3,
+        "stdin_attached": true,
+        "stdout_isatty": false,
+        "stderr_isatty": false,
+        "user_input_requests": 0,
+        "window_created": false,
+        "network_used": false,
+        "claim_ceiling": "TEST_ENV_ONLY",
+        "receipt_sha256": "a0783a79c937fd02434e04ff9786a006d889e0b4cb83d68fe197578740acb082"
+      },
+      "exit_code": 0,
+      "stdout_bytes": 0,
+      "stderr_bytes": 0,
+      "elapsed_ms": 322.215,
+      "heartbeat_monotonic_increasing": true,
+      "nonce_match": true,
+      "zero_user_input_requests": true,
+      "passed": true,
+      "scope_note": "headless autonomous run; literal Windows logoff screen not triggered (Owner-only session action)."
+    },
+    {
+      "id": "M22-2-ZERO-UAC",
+      "description": "Parent and nested child run at medium integrity; no elevation API in executed chain; no consent prompt process",
+      "receipt_sha256": "99f4d86ce962cb442ae9353cb4b358ac8ad18ce8708e17380047866ce91af373",
+      "probe_sha256": "f545f7356e0c5732f5aca6064826064a595a44da64e5e9f4ac84f9a31c2dfcb4",
+      "exit_code": 0,
+      "nonce_match": true,
+      "current_process_integrity": {
+        "observed": [
+          "MEDIUM"
+        ],
+        "medium_only": true,
+        "high_or_system_present": false
+      },
+      "child_process_integrity": {
+        "observed": [
+          "MEDIUM"
+        ],
+        "medium_only": true,
+        "high_or_system_present": false
+      },
+      "consent_process_before": [],
+      "consent_process_after": [],
+      "elevation_scan": {
+        "passed": true,
+        "hits": [],
+        "generated_scripts": {
+          "passed": true,
+          "hits": []
+        },
+        "host_gate_ast": {
+          "passed": true,
+          "hits": []
+        }
+      },
+      "uac_elevations_requested": 0,
+      "passed": true
+    },
+    {
+      "id": "M22-3-ORCA-CLOSED",
+      "description": "Orca app/runtime not running before or after; worker completes with Orca autostart/telemetry disabled",
+      "orca_processes_before": [],
+      "orca_processes_after": [],
+      "orca_running_before_count": 0,
+      "orca_running_after_count": 0,
+      "reference_observed_orca_status_path": "C:\\Projects\\Agent_Workspace\\AES_Workspace\\fleet\\seat2-claude-code\\evidence\\sources\\observed-orca-status.json",
+      "reference_observed_orca_status_sha256": "97c84c5f934667b85283a3f8051bca7836c191e44f75efb1430d8e1b4dd95d65",
+      "reference_app_running": false,
+      "env_flags": {
+        "ORCA_DISABLED": "1",
+        "ORCA_TELEMETRY_OPTOUT": "1"
+      },
+      "worker_exit_code": 0,
+      "worker_receipt_sha256": "f7680f1e001ca1996f59680457475697139a178e08453eb9d61701668a95c0e6",
+      "worker_nonce_match": true,
+      "passed": true
+    }
+  ],
+  "passed_count": 3,
+  "total": 3,
+  "status": "PASS",
+  "rca_required": false,
+  "honest_limitations": [
+    "M22-1 proves headless autonomous execution with no window/stdin/user input; a literal Windows logoff/logon-screen test was not triggered because it is an Owner-only session action and would break the zero-UAC/no-session-disruption boundary.",
+    "UAC test proves medium-integrity parent+nested child, no consent.exe before/after, and static absence of elevation calls in the executed chain; it does not claim kernel-level ETW audit.",
+    "Orca test proves no Orca process before/after and worker success with Orca autostart/telemetry disabled; it relies on P1's read-only observed status receipt for app.running=false."
+  ]
+}

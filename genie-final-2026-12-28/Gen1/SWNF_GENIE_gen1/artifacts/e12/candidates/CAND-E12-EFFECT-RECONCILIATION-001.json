@@ -1,0 +1,176 @@
+{
+  "schema": "SWNF-GEN1-E12-CANDIDATE-ARTIFACT/1",
+  "generated_at_utc": "2026-12-28T13:32:16.131909Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "candidate_id": "CAND-E12-EFFECT-RECONCILIATION-001",
+  "title": "E12 效果對帳：未知效果進入 UNKNOWN_EFFECT 先對帳，不得假定失敗自動重試",
+  "mechanism": "effect_reconciliation",
+  "unit_contract": {
+    "candidate_id": "CAND-E12-EFFECT-RECONCILIATION-001",
+    "intent": {
+      "statement": "對未知是否生效的效果先對帳並停止重試，不把未確認效果當作失敗自動重做。",
+      "quote": "UNKNOWN_EFFECT",
+      "locator": "source/12-EDD × HY-LTK × SUNF-VNMCE/12-EDD × HY-LTK × SUNF-VNMCE_全域工程整合藍圖.md:L1242-L1244",
+      "excerpt_sha256": "974243efe0fca8063530b639c841c6b607fb34352e097661f3a49baaf9e8e091",
+      "source_ref": {
+        "source_file": "source/12-EDD × HY-LTK × SUNF-VNMCE/12-EDD × HY-LTK × SUNF-VNMCE_全域工程整合藍圖.md",
+        "sha256": "3a6beee1fe3c5d0f3ee166a0761265355aae6497a4eb7ff2688a6f2fddc92b25",
+        "start_line": 1242,
+        "end_line": 1244,
+        "anchor_text": "UNKNOWN_EFFECT"
+      }
+    },
+    "scope": {
+      "statement": "涵蓋執行後未收到成功回報、重複副作用風險與共享資源全域對帳；只產生候選契約與測試，不新設 Runtime。",
+      "quote": "未對帳時停止相關重試",
+      "locator": "source/12-EDD × HY-LTK × SUNF-VNMCE/12-EDD × HY-LTK × SUNF-VNMCE_全域工程整合藍圖.md:L1275-L1283",
+      "excerpt_sha256": "10c9df370bfd054ad38501a3bbd5ce645b70752e7522891da9e278301c628b1f",
+      "source_ref": {
+        "source_file": "source/12-EDD × HY-LTK × SUNF-VNMCE/12-EDD × HY-LTK × SUNF-VNMCE_全域工程整合藍圖.md",
+        "sha256": "3a6beee1fe3c5d0f3ee166a0761265355aae6497a4eb7ff2688a6f2fddc92b25",
+        "start_line": 1275,
+        "end_line": 1283,
+        "anchor_text": "未對帳時停止相關重試"
+      }
+    },
+    "acceptance": {
+      "statement": "驗收需 Target Readback、Effect Receipt 與獨立驗收，且每次作用核對 grant/scope/fence。",
+      "quote": "Effect Receipt",
+      "locator": "source/12-EDD × HY-LTK × SUNF-VNMCE/12-EDD × HY-LTK × SUNF-VNMCE_全域工程整合藍圖.md:L1268-L1270",
+      "excerpt_sha256": "9eaeca9cbd57813e1320cccd2d6a7dd454a5f1e73355f65a3cfa21dd69217187",
+      "source_ref": {
+        "source_file": "source/12-EDD × HY-LTK × SUNF-VNMCE/12-EDD × HY-LTK × SUNF-VNMCE_全域工程整合藍圖.md",
+        "sha256": "3a6beee1fe3c5d0f3ee166a0761265355aae6497a4eb7ff2688a6f2fddc92b25",
+        "start_line": 1268,
+        "end_line": 1270,
+        "anchor_text": "Effect Receipt"
+      }
+    },
+    "budget": {
+      "statement": "不明效果僅允許 reconcile 與受限重試；研究成本超預算時停止並保留部分結果，不猜結論。",
+      "quote": "研究成本超過預算",
+      "locator": "source/12-EDD × HY-LTK × SUNF-VNMCE/12-EDD × HY-LTK × SUNF-VNMCE_全域工程整合藍圖.md:L340-L347",
+      "excerpt_sha256": "d404d4a6d23868c822564a7bf0b48f85164e1692fcd2c69daacb8b138743bc26",
+      "source_ref": {
+        "source_file": "source/12-EDD × HY-LTK × SUNF-VNMCE/12-EDD × HY-LTK × SUNF-VNMCE_全域工程整合藍圖.md",
+        "sha256": "3a6beee1fe3c5d0f3ee166a0761265355aae6497a4eb7ff2688a6f2fddc92b25",
+        "start_line": 340,
+        "end_line": 347,
+        "anchor_text": "研究成本超過預算"
+      }
+    }
+  },
+  "contract_validation": {
+    "ok": true,
+    "contract_four_complete": true,
+    "pieces_verified": 4,
+    "verified": {
+      "intent": {
+        "source_file": "source/12-EDD × HY-LTK × SUNF-VNMCE/12-EDD × HY-LTK × SUNF-VNMCE_全域工程整合藍圖.md",
+        "sha256": "3a6beee1fe3c5d0f3ee166a0761265355aae6497a4eb7ff2688a6f2fddc92b25",
+        "start_line": 1242,
+        "end_line": 1244,
+        "anchor_verified": true,
+        "excerpt_sha256": "974243efe0fca8063530b639c841c6b607fb34352e097661f3a49baaf9e8e091"
+      },
+      "scope": {
+        "source_file": "source/12-EDD × HY-LTK × SUNF-VNMCE/12-EDD × HY-LTK × SUNF-VNMCE_全域工程整合藍圖.md",
+        "sha256": "3a6beee1fe3c5d0f3ee166a0761265355aae6497a4eb7ff2688a6f2fddc92b25",
+        "start_line": 1275,
+        "end_line": 1283,
+        "anchor_verified": true,
+        "excerpt_sha256": "10c9df370bfd054ad38501a3bbd5ce645b70752e7522891da9e278301c628b1f"
+      },
+      "acceptance": {
+        "source_file": "source/12-EDD × HY-LTK × SUNF-VNMCE/12-EDD × HY-LTK × SUNF-VNMCE_全域工程整合藍圖.md",
+        "sha256": "3a6beee1fe3c5d0f3ee166a0761265355aae6497a4eb7ff2688a6f2fddc92b25",
+        "start_line": 1268,
+        "end_line": 1270,
+        "anchor_verified": true,
+        "excerpt_sha256": "9eaeca9cbd57813e1320cccd2d6a7dd454a5f1e73355f65a3cfa21dd69217187"
+      },
+      "budget": {
+        "source_file": "source/12-EDD × HY-LTK × SUNF-VNMCE/12-EDD × HY-LTK × SUNF-VNMCE_全域工程整合藍圖.md",
+        "sha256": "3a6beee1fe3c5d0f3ee166a0761265355aae6497a4eb7ff2688a6f2fddc92b25",
+        "start_line": 340,
+        "end_line": 347,
+        "anchor_verified": true,
+        "excerpt_sha256": "d404d4a6d23868c822564a7bf0b48f85164e1692fcd2c69daacb8b138743bc26"
+      }
+    },
+    "contract_digest": "sha256:475b31d08103598ba8c5179908e72c21ee3f4243fec143865df93f74506b3f53"
+  },
+  "primary_source": {
+    "source_file": "source/12-EDD × HY-LTK × SUNF-VNMCE/12-EDD × HY-LTK × SUNF-VNMCE_全域工程整合藍圖.md",
+    "sha256": "3a6beee1fe3c5d0f3ee166a0761265355aae6497a4eb7ff2688a6f2fddc92b25",
+    "locator": {
+      "start_line": 1242,
+      "end_line": 1244,
+      "anchor_text": "UNKNOWN_EFFECT"
+    }
+  },
+  "four_layer_evidence": {
+    "claim": {
+      "evidence_ref": "EVID-E12-EFFECT_RECONCILIATION-CLAIM",
+      "digest": "974243efe0fca8063530b639c841c6b607fb34352e097661f3a49baaf9e8e091",
+      "locator": "12-EDD × HY-LTK × SUNF-VNMCE_全域工程整合藍圖.md:L1242-L1244",
+      "summary": "未通過准入的作用不得進入正式執行；運行中不明效果進入 UNKNOWN_EFFECT 對帳，而不是假定失敗自動重做。"
+    },
+    "contract": {
+      "evidence_ref": "EVID-E12-EFFECT_RECONCILIATION-CONTRACT",
+      "digest": "a098acc200a1538cda137b8734bf35a77b6cd386a7b60a69b0ef68c306d17629",
+      "locator": "12-EDD × HY-LTK × SUNF-VNMCE_全域工程整合藍圖.md:L1230-L1241",
+      "summary": "Admit(a, X_t) 條件：Authorized ∧ Ready ∧ ResourceSafe ∧ PolicyValid ∧ Fresh ∧ Bounded。"
+    },
+    "check": {
+      "evidence_ref": "EVID-E12-EFFECT_RECONCILIATION-CHECK",
+      "digest": "10c9df370bfd054ad38501a3bbd5ce645b70752e7522891da9e278301c628b1f",
+      "locator": "12-EDD × HY-LTK × SUNF-VNMCE_全域工程整合藍圖.md:L1275-L1283",
+      "summary": "三個反例：未收成功回報先記錄意圖、idempotency key、重啟後核對效果，未對帳停止重試；RSI 提升分數但削弱安全須拒絕升格。"
+    },
+    "measurement": {
+      "evidence_ref": "EVID-E12-EFFECT_RECONCILIATION-MEASUREMENT",
+      "digest": "9eaeca9cbd57813e1320cccd2d6a7dd454a5f1e73355f65a3cfa21dd69217187",
+      "locator": "12-EDD × HY-LTK × SUNF-VNMCE_全域工程整合藍圖.md:L1268-L1270",
+      "summary": "LY-11 驗收缺口需 Target Readback、Effect Receipt、獨立驗收；LY-12 每次作用核對 grant/scope/fence；LY-13 Deadline/Budget/Stop。"
+    }
+  },
+  "plus1_purpose": {
+    "purpose_type": "A_EXPERIMENT_CANDIDATE",
+    "purpose_ref": "E12-PURPOSE-EFFECT-RECONCILIATION-001",
+    "experiment_plan_ref": "AEXP-PLAN-E12-EFFECT-RECONCILIATION-001",
+    "expected_effect": "Deterministic contract/locator/downgrade checks confirm the effect-reconciliation claim is source-grounded and internally consistent in TEST_ENV_ONLY.",
+    "falsification_condition": "Any source hash, locator range, excerpt digest, contract piece, G4 raw hash receipt, no-anchor downgrade, or philosophy isolation check fails."
+  },
+  "gate_by_layer": {
+    "G1": "PASS",
+    "G2": "PASS",
+    "G3": "PASS",
+    "G4": "PASS"
+  },
+  "plus1_status": "PASS",
+  "final_verdict": "FINAL_PASS",
+  "gate_case_path": "artifacts/e12/gate-cases/CAND-E12-EFFECT-RECONCILIATION-001.json",
+  "gate_case_sha256": "8cc2a95ecfe122abacb11a0854e3cd05f2ae3c002282c86fcda8398a821faec1",
+  "attempts": [
+    {
+      "version": "1.0.0",
+      "stage": "PRE_PLUS1",
+      "audit_status": "FAIL",
+      "fail_codes": [
+        "PLUS1_NOT_RUN"
+      ],
+      "schema_error_count": 0,
+      "four_gates_ok": true
+    },
+    {
+      "version": "1.0.0",
+      "stage": "PLUS1",
+      "plus1_gate_status": "PASS",
+      "plus1_experiment_result": "PASS",
+      "final_audit_status": "PASS",
+      "final_audit_fail_codes": [],
+      "final_verdict": "FINAL_PASS"
+    }
+  ]
+}

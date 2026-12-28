@@ -1,0 +1,167 @@
+{
+  "schema": "SWNF-GEN1-E12-A-EXPERIMENT-RECEIPT/1",
+  "candidate_id": "CAND-E12-SWNF-REUSE-ENTRY-001",
+  "mechanism_id": "swndf_reuse_entry",
+  "experiment_plan_ref": "AEXP-PLAN-E12-SWNF-REUSE-ENTRY-001",
+  "executed": true,
+  "result": "PASS",
+  "falsification_condition_met": false,
+  "checks": [
+    {
+      "name": "primary_source_hash_and_locator",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "source_file": "E12-CRE_Workspace/HY-LTK_Workspace/docs/final-v1.1.2-r3/SWNF_REUSE_ENTRY_v1.1.2-r3.md",
+        "resolved_path": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\E12-CRE_Workspace\\HY-LTK_Workspace\\docs\\final-v1.1.2-r3\\SWNF_REUSE_ENTRY_v1.1.2-r3.md",
+        "actual_sha256": "11424e958526c56c51ecd39b678b9f54e4b29d4baf4cb71a06f29cb6bba5838a",
+        "line_count": 81,
+        "start_line": 3,
+        "end_line": 4,
+        "anchor_verified": true,
+        "excerpt_sha256": "0cd228171b26a51c7df884e4210e7c3628f3bae5fc478baafe10a75d81e50c5d"
+      }
+    },
+    {
+      "name": "four_layer_evidence_digests_match_source",
+      "ok": true,
+      "detail": {
+        "claim": {
+          "digest_matches": true,
+          "bounds_ok": true,
+          "locator": "SWNF_REUSE_ENTRY_v1.1.2-r3.md:L3-L4"
+        },
+        "contract": {
+          "digest_matches": true,
+          "bounds_ok": true,
+          "locator": "SWNF_REUSE_ENTRY_v1.1.2-r3.md:L8-L14"
+        },
+        "check": {
+          "digest_matches": true,
+          "bounds_ok": true,
+          "locator": "SWNF_REUSE_ENTRY_v1.1.2-r3.md:L51-L53"
+        },
+        "measurement": {
+          "digest_matches": true,
+          "bounds_ok": true,
+          "locator": "SWNF_REUSE_ENTRY_v1.1.2-r3.md:L35-L40"
+        }
+      }
+    },
+    {
+      "name": "unit_contract_four_complete",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "contract_four_complete": true,
+        "pieces_verified": 4,
+        "verified": {
+          "intent": {
+            "source_file": "E12-CRE_Workspace/HY-LTK_Workspace/docs/final-v1.1.2-r3/SWNF_REUSE_ENTRY_v1.1.2-r3.md",
+            "sha256": "11424e958526c56c51ecd39b678b9f54e4b29d4baf4cb71a06f29cb6bba5838a",
+            "start_line": 3,
+            "end_line": 4,
+            "anchor_verified": true,
+            "excerpt_sha256": "0cd228171b26a51c7df884e4210e7c3628f3bae5fc478baafe10a75d81e50c5d"
+          },
+          "scope": {
+            "source_file": "E12-CRE_Workspace/HY-LTK_Workspace/docs/final-v1.1.2-r3/SWNF_REUSE_ENTRY_v1.1.2-r3.md",
+            "sha256": "11424e958526c56c51ecd39b678b9f54e4b29d4baf4cb71a06f29cb6bba5838a",
+            "start_line": 8,
+            "end_line": 14,
+            "anchor_verified": true,
+            "excerpt_sha256": "243dc4e702fe0f37e29e6d4d229c0ad8ca274343803177cb15193b957ec73e5e"
+          },
+          "acceptance": {
+            "source_file": "E12-CRE_Workspace/HY-LTK_Workspace/docs/final-v1.1.2-r3/SWNF_REUSE_ENTRY_v1.1.2-r3.md",
+            "sha256": "11424e958526c56c51ecd39b678b9f54e4b29d4baf4cb71a06f29cb6bba5838a",
+            "start_line": 51,
+            "end_line": 53,
+            "anchor_verified": true,
+            "excerpt_sha256": "7f37619655a553e1dd833efd2d91fe1eea2b58496e29634e62e96ffe6efad3cd"
+          },
+          "budget": {
+            "source_file": "E12-CRE_Workspace/HY-LTK_Workspace/docs/final-v1.1.2-r3/SWNF_REUSE_ENTRY_v1.1.2-r3.md",
+            "sha256": "11424e958526c56c51ecd39b678b9f54e4b29d4baf4cb71a06f29cb6bba5838a",
+            "start_line": 75,
+            "end_line": 81,
+            "anchor_verified": true,
+            "excerpt_sha256": "913bc6e33c29a425b3dd6e0c72df3f9d88472a5a2053f0f281563323e791fdcc"
+          }
+        },
+        "contract_digest": "sha256:93894630e82c51832e3344ae279f4f140d683bf6ce87358394fac9c7e1be12f6"
+      }
+    },
+    {
+      "name": "no_anchor_declared_and_downgraded",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "no_anchor_downgraded": true,
+        "mechanisms_checked": 1
+      }
+    },
+    {
+      "name": "philosophy_religion_not_engineering_evidence",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "philosophy_isolated": true,
+        "register_count": 1,
+        "engineering_weight_sum": 0.0
+      }
+    },
+    {
+      "name": "g4_raw_hash_receipts_verified",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "receipts_path": "evidence/gate-real/g4/receipts.json",
+        "receipts_sha256": "7f96d1c610a6b26bb39d165852954561252f7d59488ec7cabd353437f8cf3735",
+        "raw_verified": 11,
+        "raw_total": 11,
+        "raw_checked_on_disk": 11,
+        "raw_missing": [],
+        "raw_mismatches": [],
+        "mechanisms": [
+          "delegation_decay",
+          "permit_interception",
+          "effect_reconciliation",
+          "evolution_eligibility"
+        ],
+        "preregistration_sha256": "c48eda29c8b0de826c3c102ad7f78ee51e29e70e2aee9758e0a1c4b772dbe733",
+        "offline_replay_of_real_fetched_bytes": true,
+        "live_network_used": false
+      }
+    },
+    {
+      "name": "four_gates_all_pass_preaudit",
+      "ok": true,
+      "detail": {
+        "pre_audit_status": "FAIL",
+        "pre_audit_fail_codes": [
+          "PLUS1_NOT_RUN"
+        ],
+        "pre_audit_schema_error_count": 0
+      }
+    },
+    {
+      "name": "claim_ceiling_and_purpose_consistent",
+      "ok": true,
+      "detail": {
+        "ceilings": {
+          "promotion": "DESIGN_ONLY",
+          "declared": "DESIGN_ONLY",
+          "g4_downgrade_after": "DESIGN_ONLY"
+        },
+        "purpose_type": "A_EXPERIMENT_CANDIDATE"
+      }
+    }
+  ],
+  "failed_checks": [],
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "token_meter": "UNKNOWN",
+  "receipt_digest": "sha256:b041b1dab4c1e05d8b95f24f3492f1f0f45d09e3fc9037490121b0d6416a615c",
+  "receipt_id": "EXP-RCPT-E12-SWNDF_REUSE_ENTRY-001",
+  "generated_at_utc": "2026-12-28T13:32:15.976483Z"
+}

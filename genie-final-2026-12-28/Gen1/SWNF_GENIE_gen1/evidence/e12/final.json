@@ -1,0 +1,214 @@
+{
+  "schema": "SWNF-GEN1-E12-FINAL/1",
+  "generated_at_utc": "2026-12-28T13:32:19.039442Z",
+  "status": "PASS",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "test_env_only": true,
+  "token_meter": "UNKNOWN",
+  "token_meter_note": "No token metering instrumented; UNKNOWN rather than fabricated token counts.",
+  "candidate_count": 5,
+  "four_plus_one_pass_count": 5,
+  "plus1_pass_count": 5,
+  "final_pass_count": 5,
+  "acc0_count": 5,
+  "receipt_completeness": 1.0,
+  "contract_four_complete": true,
+  "interception": "off",
+  "acc1_started": false,
+  "acc2_started": false,
+  "blocked_acc1": true,
+  "acc1_start_attempt_refused_code": "E12_ACC1_START_FORBIDDEN",
+  "cost_funnel": {
+    "path": "evidence/e12/cost-funnel.json",
+    "sha256": "b4e0da697de23c6093f1d9803fab09f033919afe63130310cfe4860a5f968173",
+    "total_cost_units": 80,
+    "quota_units": 500,
+    "within_track_2_quota": true
+  },
+  "pytest": {
+    "exit_code": 0,
+    "status": "PASS",
+    "summary": "21 passed in 1.95s",
+    "output_path": "evidence/e12/pytest-output.txt",
+    "output_sha256": "11add36aedb0ae4b3c2b3a701e4130db1a7a6ff0b1bbe83a0768b8f175b0ef1d",
+    "command": "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1221-1159-0_26.1221.1159.0_x64__3k8sg7r9htsxt\\dependencies\\python\\python.exe -B -m pytest -q -p no:cacheprovider --basetemp C:\\Users\\user\\AppData\\Local\\Temp\\e12_pytest_pjdc429m C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\SWNF GENIE_Workspace\\gen1\\tests\\test_e12.py"
+  },
+  "selfcheck": {
+    "path": "evidence/e12/selfcheck.json",
+    "sha256": "1f5cd3824fa22bdc0769057f1f81358623034239bcc5bed1c5a74d8264f7bd98",
+    "status": "PASS"
+  },
+  "candidates": [
+    {
+      "candidate_id": "CAND-E12-DELEGATION-DECAY-001",
+      "mechanism": "delegation_decay",
+      "gate_by_layer": {
+        "G1": "PASS",
+        "G2": "PASS",
+        "G3": "PASS",
+        "G4": "PASS"
+      },
+      "plus1_status": "PASS",
+      "final_verdict": "FINAL_PASS",
+      "contract_four_complete": true,
+      "gate_case": "artifacts/e12/gate-cases/CAND-E12-DELEGATION-DECAY-001.json",
+      "gate_case_sha256": "90128a0f7a46f83b22184bb7c87f2cc7462c703277e9edd83a7b4f3afc938808",
+      "final_audit_status": "PASS",
+      "final_audit_fail_codes": []
+    },
+    {
+      "candidate_id": "CAND-E12-PERMIT-INTERCEPTION-001",
+      "mechanism": "permit_interception",
+      "gate_by_layer": {
+        "G1": "PASS",
+        "G2": "PASS",
+        "G3": "PASS",
+        "G4": "PASS"
+      },
+      "plus1_status": "PASS",
+      "final_verdict": "FINAL_PASS",
+      "contract_four_complete": true,
+      "gate_case": "artifacts/e12/gate-cases/CAND-E12-PERMIT-INTERCEPTION-001.json",
+      "gate_case_sha256": "f15ecfd967734a2ac03890121d79930e0382a98b04420bddb86db35df5ddfbb0",
+      "final_audit_status": "PASS",
+      "final_audit_fail_codes": []
+    },
+    {
+      "candidate_id": "CAND-E12-EFFECT-RECONCILIATION-001",
+      "mechanism": "effect_reconciliation",
+      "gate_by_layer": {
+        "G1": "PASS",
+        "G2": "PASS",
+        "G3": "PASS",
+        "G4": "PASS"
+      },
+      "plus1_status": "PASS",
+      "final_verdict": "FINAL_PASS",
+      "contract_four_complete": true,
+      "gate_case": "artifacts/e12/gate-cases/CAND-E12-EFFECT-RECONCILIATION-001.json",
+      "gate_case_sha256": "8cc2a95ecfe122abacb11a0854e3cd05f2ae3c002282c86fcda8398a821faec1",
+      "final_audit_status": "PASS",
+      "final_audit_fail_codes": []
+    },
+    {
+      "candidate_id": "CAND-E12-EVOLUTION-ELIGIBILITY-001",
+      "mechanism": "evolution_eligibility",
+      "gate_by_layer": {
+        "G1": "PASS",
+        "G2": "PASS",
+        "G3": "PASS",
+        "G4": "PASS"
+      },
+      "plus1_status": "PASS",
+      "final_verdict": "FINAL_PASS",
+      "contract_four_complete": true,
+      "gate_case": "artifacts/e12/gate-cases/CAND-E12-EVOLUTION-ELIGIBILITY-001.json",
+      "gate_case_sha256": "8ca86bfe6b5da34aed77d3a725c7f18198d260026eb1bd4cd5dbece17d897f5c",
+      "final_audit_status": "PASS",
+      "final_audit_fail_codes": []
+    },
+    {
+      "candidate_id": "CAND-E12-SWNF-REUSE-ENTRY-001",
+      "mechanism": "swndf_reuse_entry",
+      "gate_by_layer": {
+        "G1": "PASS",
+        "G2": "PASS",
+        "G3": "PASS",
+        "G4": "PASS"
+      },
+      "plus1_status": "PASS",
+      "final_verdict": "FINAL_PASS",
+      "contract_four_complete": true,
+      "gate_case": "artifacts/e12/gate-cases/CAND-E12-SWNF-REUSE-ENTRY-001.json",
+      "gate_case_sha256": "6ddc85b81d270402600f3f0547a2482794a87dccfbaa136afda06124b43a6e39",
+      "final_audit_status": "PASS",
+      "final_audit_fail_codes": []
+    }
+  ],
+  "sha256_manifest": {
+    "source_originals": {
+      "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\E12-CRE_Workspace\\HY-LTK_Workspace\\docs\\final-v1.1.2-r3\\SWNF_REUSE_ENTRY_v1.1.2-r3.md": "11424e958526c56c51ecd39b678b9f54e4b29d4baf4cb71a06f29cb6bba5838a",
+      "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\source\\12-EDD × HY-LTK × SUNF-VNMCE\\12-EDD × HY-LTK × SUNF-VNMCE_全域工程整合藍圖.md": "3a6beee1fe3c5d0f3ee166a0761265355aae6497a4eb7ff2688a6f2fddc92b25",
+      "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\source\\E12-CRE V2.0 x E12-KAF_討論.md": "662811742d284df722da18aa919f01e50f48cc410b18467031a6891ba4c60f42",
+      "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\source\\SUNF-VNMCE V2.0-HMGF_討論.md": "bc726a01830c97e4fbff6182c762f8c8c9148b3326f3e9a5fb0d20ed87aa994a"
+    },
+    "gate_real_inputs": {
+      "evidence/gate-real/final.json": "6d3ec22311a69cb8b6e766369a37fd9e2335a91c967c7a81abb30c940ac0206d",
+      "evidence/gate-real/roster.json": "7ecce2c95b75fd49dafe49054b154e8c144228f4ffda03119417b40bd3e74272",
+      "evidence/gate-real/calibration/calibration.json": "eae8c44feb00b51d33f6bd2dfd966c79987ba440e443e6719fb1f3d99f525646",
+      "evidence/gate-real/sets/sets-manifest.json": "2209fd15e3ae4242d142af72a3fce7b041d38565e5c592352db9e684c2e3c50a",
+      "evidence/gate-real/g4/receipts.json": "7f96d1c610a6b26bb39d165852954561252f7d59488ec7cabd353437f8cf3735",
+      "evidence/gate-real/g4/preregistration.json": "c48eda29c8b0de826c3c102ad7f78ee51e29e70e2aee9758e0a1c4b772dbe733",
+      "evidence/gate-real/g4/phi-religion-appendix.json": "fbb248dd457b25d5e5a5313918df006575dced4ff3ac1013bf5f38a999723621"
+    },
+    "g4_raw_files": {
+      "0e23ab355a3a.bin": "94fbffe3c3325481cbaeee366cd65ac3faf10926eeefbe8c38f4d03219273648",
+      "4347cf091114.bin": "046bcb6c15018328bda262aa978f3a342a2446339ceb133a01cc2275c69f9380",
+      "4a9122b6e956.bin": "0e51a726727b23d20003f73c3c70221fffd74f52b4c20670d57b17cb20478ba0",
+      "543d57b57845.bin": "05c98e0aecd59943040d8f2ad4c0668323563ffa791d3988be48a38a38700c3c",
+      "5491465f7c20.bin": "cdcb56ef2809e61b5e266d7a45ef58fb47e9b021719daa16accdf94ff4bb4aab",
+      "862881109e72.bin": "793749e6c7b8e18086a9c03fcf11d0381304dcb0253bc43ea349e9a6ecee400f",
+      "98e523cdc142.bin": "60de4f339ea2558a2c44d20082b02e3287f5d40abb1e9a7e62d1602c7d04f1e3",
+      "a9afe6644e89.bin": "43aebfdea3b382c54d300304aa31844a14a14cf596e59be655371587df9c39a1",
+      "b011fad58cae.bin": "dbcb3551dde644b9e73ea45498bcbd58fe9001fefea3c0fe39cfb7dd3df6c0bd",
+      "c7622be53cca.pdf": "b81581c6da36ea1ad4ee02ba9cd82e28d35372a95f6b5e1ff53a5e9635f362af",
+      "d295a2f0e7c1.bin": "45da408955b443e57d91241db80041f5e1dc16c5a24bd1d5dbb9f99205649626"
+    },
+    "code": {
+      "src/swngenie/e12.py": "0ba36101dcba9783cb42fe64d8851079dc1a027fb9dd7bbdb14734742cae9e53",
+      "scripts/run_e12_acc0.py": "c09ef3a75ebe11a34fb37e377f0a4fb5dbdefc3de40f613a322c23f3d59d64ce",
+      "tests/test_e12.py": "282da50b68759429c7dd2f48fe19cf577e249bd56d05ee7ecc4c30fb5353e852"
+    },
+    "artifacts_e12": {
+      "artifacts/e12/acc0-register.json": "dc48b0cfef3c4be45e333a31335de45cba8411f893b864efa5d733a0c9a4ea94",
+      "artifacts/e12/acc1-start-attempt.json": "d30dab2113684ab60607b6ead79af5d4727dfb02faa95d831201194b5e715289",
+      "artifacts/e12/audits/CAND-E12-DELEGATION-DECAY-001-final.json": "a9e97b648c1f6855632d70d8cda50796128508d28e7cfeebadf083e4e366c4ae",
+      "artifacts/e12/audits/CAND-E12-DELEGATION-DECAY-001-pre.json": "a0a505c3a8482496b68a947b1d5a15621f2adea189ced6a40e751dcd922b8f8b",
+      "artifacts/e12/audits/CAND-E12-EFFECT-RECONCILIATION-001-final.json": "de1243ac9113b870cf8a1aef87fd95baa5748af234de60c1a3b225f57075e3d5",
+      "artifacts/e12/audits/CAND-E12-EFFECT-RECONCILIATION-001-pre.json": "9a34fea9ddd7e0063bde3ba13fdbcda2e09036b2958d4acf913162e22210f7bc",
+      "artifacts/e12/audits/CAND-E12-EVOLUTION-ELIGIBILITY-001-final.json": "265d39672ea69de6062ed2d00ce958dbd12cc12c9027f5c8338579f1ca64227b",
+      "artifacts/e12/audits/CAND-E12-EVOLUTION-ELIGIBILITY-001-pre.json": "375218253c9eac39f994d449b606b513d260d92037e107f3d8ed5ad9a0acf8a4",
+      "artifacts/e12/audits/CAND-E12-PERMIT-INTERCEPTION-001-final.json": "1bdde8341775910894570af1389e98ff37498b1ea746d443bb7b5b73750b53c4",
+      "artifacts/e12/audits/CAND-E12-PERMIT-INTERCEPTION-001-pre.json": "e9800f74c88b995ae4fa1708ae197b4067ab6442abe1fd66f8a57c41e5b4456f",
+      "artifacts/e12/audits/CAND-E12-SWNF-REUSE-ENTRY-001-final.json": "b6363451e4006c00568a519bcc28220d2dcde68784995676afe9f3c0ba6e0e4a",
+      "artifacts/e12/audits/CAND-E12-SWNF-REUSE-ENTRY-001-pre.json": "35cb2b699def83a5c660d51e7baa802105aae23b979fecdd8ef23a016a3d2de5",
+      "artifacts/e12/candidates/CAND-E12-DELEGATION-DECAY-001.json": "2b751e22d550808aa880ecdf9217542bbcca734a777ccb006dc0fc4278183c6f",
+      "artifacts/e12/candidates/CAND-E12-EFFECT-RECONCILIATION-001.json": "df5a83e4d5d68bd883832e07d317bbeb0051fbbd20120f2ef1f727c67af6705b",
+      "artifacts/e12/candidates/CAND-E12-EVOLUTION-ELIGIBILITY-001.json": "a6f68998777365f9c64490546104a5e4cf75a2784270bd091cfdcaaf2c92bdd6",
+      "artifacts/e12/candidates/CAND-E12-PERMIT-INTERCEPTION-001.json": "3e7904c962e10b43994adb741fbd5dc2f7435b8182cb45c4d830fb3244548f6f",
+      "artifacts/e12/candidates/CAND-E12-SWNF-REUSE-ENTRY-001.json": "bf48f139010d6d207a49c1b548c9bc8168b086f56fc494109a7823852d993919",
+      "artifacts/e12/cost-funnel.json": "b4e0da697de23c6093f1d9803fab09f033919afe63130310cfe4860a5f968173",
+      "artifacts/e12/experiments/CAND-E12-DELEGATION-DECAY-001.json": "b1b20a5a01083948c786390dbb2e093fc92562b8a828b368ac41abd5e6b8b137",
+      "artifacts/e12/experiments/CAND-E12-EFFECT-RECONCILIATION-001.json": "81cb2c7f9f7107341e3f138aaa544dea85112fa406997b14476f80f8ea4aa13b",
+      "artifacts/e12/experiments/CAND-E12-EVOLUTION-ELIGIBILITY-001.json": "478c9407d8b59dd949ae188995d8980ef1b0603e4d8daed4e7fccf7a476d1e9c",
+      "artifacts/e12/experiments/CAND-E12-PERMIT-INTERCEPTION-001.json": "3d83b2a71366e703c6ceabbd1e19c36e139faea8c9b392f8f595273219e7613c",
+      "artifacts/e12/experiments/CAND-E12-SWNF-REUSE-ENTRY-001.json": "45776be8160a6b73aed582951a4681faf98051a2d2cbbba0642920fff567136e",
+      "artifacts/e12/g4-receipts.json": "16f7d4eb8ac165d52a466dffc76af0551a254f3bb1d8f7d4227e365e07d94557",
+      "artifacts/e12/gate-cases/CAND-E12-DELEGATION-DECAY-001.json": "90128a0f7a46f83b22184bb7c87f2cc7462c703277e9edd83a7b4f3afc938808",
+      "artifacts/e12/gate-cases/CAND-E12-EFFECT-RECONCILIATION-001.json": "8cc2a95ecfe122abacb11a0854e3cd05f2ae3c002282c86fcda8398a821faec1",
+      "artifacts/e12/gate-cases/CAND-E12-EVOLUTION-ELIGIBILITY-001.json": "8ca86bfe6b5da34aed77d3a725c7f18198d260026eb1bd4cd5dbece17d897f5c",
+      "artifacts/e12/gate-cases/CAND-E12-PERMIT-INTERCEPTION-001.json": "f15ecfd967734a2ac03890121d79930e0382a98b04420bddb86db35df5ddfbb0",
+      "artifacts/e12/gate-cases/CAND-E12-SWNF-REUSE-ENTRY-001.json": "6ddc85b81d270402600f3f0547a2482794a87dccfbaa136afda06124b43a6e39",
+      "artifacts/e12/plus1/CAND-E12-DELEGATION-DECAY-001.json": "10d6db85998532a39ec33997551693567e7032b13a8b6352ba5160c7e6109404",
+      "artifacts/e12/plus1/CAND-E12-EFFECT-RECONCILIATION-001.json": "87f9b44ca70c03bc83e009dded06090de2ffc8db6e2b9bc495b73c297a4b8ca9",
+      "artifacts/e12/plus1/CAND-E12-EVOLUTION-ELIGIBILITY-001.json": "63037e1ee76b9946672318e2b8dea2e203a687a617503efed035019a0902f393",
+      "artifacts/e12/plus1/CAND-E12-PERMIT-INTERCEPTION-001.json": "a38eb90f5eb8393a429d8482643f8fdf99fd75921aced9a2016b46f24f3730b5",
+      "artifacts/e12/plus1/CAND-E12-SWNF-REUSE-ENTRY-001.json": "8fb10c685b2a50da58f9f1fc5a738250f5a5b331eacdf5af83de9b3ac6b3b2c5"
+    },
+    "evidence_e12": {
+      "evidence/e12/acc0.json": "dc48b0cfef3c4be45e333a31335de45cba8411f893b864efa5d733a0c9a4ea94",
+      "evidence/e12/cost-funnel.json": "b4e0da697de23c6093f1d9803fab09f033919afe63130310cfe4860a5f968173",
+      "evidence/e12/pytest-output.txt": "11add36aedb0ae4b3c2b3a701e4130db1a7a6ff0b1bbe83a0768b8f175b0ef1d",
+      "evidence/e12/pytest.json": "9832002ff49fa4029f3f36864f77a9ce53f9a59b9d643f435958ae14e054dce9",
+      "evidence/e12/selfcheck.json": "1f5cd3824fa22bdc0769057f1f81358623034239bcc5bed1c5a74d8264f7bd98"
+    }
+  },
+  "limitations": [
+    "All results are TEST_ENV_ONLY deterministic local replay; no live network, no UAC, no external effects.",
+    "G4 uses evidence/gate-real/g4/receipts.json offline raw-byte hash verification; weak T3/T4 supports are not admissible strong anchors under the Gen0 G4 schema and are downgraded as NO_EXTERNAL_ANCHOR to DESIGN_ONLY.",
+    "Independent acceptance is by ACC-GEN1-RULE-001 (GATE_RULE_NOT_OWNER), not Owner; Owner acceptance remains NOT_SIGNED_PENDING_OWNER.",
+    "Native subagent checker CHK-NATIVE-SUBAGENT-001 is SAME_MODEL_BOUNDED_UNCALIBRATED_ADVISORY_ONLY and is not used for sole release.",
+    "Token metering is UNKNOWN; the cost funnel records work units only.",
+    "ACC-0 is register-only (interception=off); ACC-1 and ACC-2 are not started."
+  ]
+}

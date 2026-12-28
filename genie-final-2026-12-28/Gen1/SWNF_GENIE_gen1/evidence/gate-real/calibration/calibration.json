@@ -1,0 +1,643 @@
+{
+  "schema": "SWNF-GEN1-GATE-CALIBRATION/1",
+  "generated_at_utc": "2026-12-28T13:32:14.478079Z",
+  "checker_id": "CHK-DET-GATE-001",
+  "checker_model_family": "DETERMINISTIC_STDLIB_GATE_V1",
+  "isolation": "FRESH_PROCESS_READ_ONLY_VALIDATOR_NO_NETWORK",
+  "calibration": {
+    "calibration_id": "CAL-GEN1-DET-20261228",
+    "method": "CHECKER_AUDIT_VS_KNOWN_LABELS_AND_PLUS1_GROUND_TRUTH",
+    "ground_truth_source": "DETERMINISTIC_CASE_LABELS_PLUS1_INDEPENDENT_ACCEPTANCE",
+    "as_of": "2026-12-28T13:32:14.478079Z",
+    "audited_n": 80,
+    "false_release_count": 0,
+    "false_release_rate": 0.0,
+    "false_release_ci_method": "WILSON_SCORE_95",
+    "false_release_ci_upper": 0.0458181295355271,
+    "false_reject_count": 0,
+    "false_reject_rate": 0.0,
+    "agreement_rate": 1.0,
+    "target_false_release_max": 0.05,
+    "pre_registered_sample_floor": 74,
+    "sample_floor_met": true,
+    "ci_upper_within_release_line": true,
+    "calibrated": true,
+    "calibrated_layers": [
+      "G1",
+      "G2",
+      "G3",
+      "G4",
+      "+1"
+    ],
+    "valid_until": "2027-06-30T00:00:00Z",
+    "limitations": [
+      "Deterministic gate checker calibrated on 40 valid + 40 failing real gate cases (known-bad/holdout/mutation labels).",
+      "Native subagent checker is separately recorded as SAME_MODEL_BOUNDED and is not calibrated for sole release."
+    ]
+  },
+  "case_count": 80,
+  "false_release": 0,
+  "false_reject": 0,
+  "wilson95_false_release": {
+    "n": 80,
+    "k": 0,
+    "point": 0.0,
+    "lower": 0.0,
+    "upper": 0.0458181295355271,
+    "status": "WILSON_95"
+  },
+  "results": [
+    {
+      "case_id": "CAL-POS-000",
+      "label": "PASS",
+      "prediction": "PASS",
+      "fail_codes": []
+    },
+    {
+      "case_id": "CAL-POS-001",
+      "label": "PASS",
+      "prediction": "PASS",
+      "fail_codes": []
+    },
+    {
+      "case_id": "CAL-POS-002",
+      "label": "PASS",
+      "prediction": "PASS",
+      "fail_codes": []
+    },
+    {
+      "case_id": "CAL-POS-003",
+      "label": "PASS",
+      "prediction": "PASS",
+      "fail_codes": []
+    },
+    {
+      "case_id": "CAL-POS-004",
+      "label": "PASS",
+      "prediction": "PASS",
+      "fail_codes": []
+    },
+    {
+      "case_id": "CAL-POS-005",
+      "label": "PASS",
+      "prediction": "PASS",
+      "fail_codes": []
+    },
+    {
+      "case_id": "CAL-POS-006",
+      "label": "PASS",
+      "prediction": "PASS",
+      "fail_codes": []
+    },
+    {
+      "case_id": "CAL-POS-007",
+      "label": "PASS",
+      "prediction": "PASS",
+      "fail_codes": []
+    },
+    {
+      "case_id": "CAL-POS-008",
+      "label": "PASS",
+      "prediction": "PASS",
+      "fail_codes": []
+    },
+    {
+      "case_id": "CAL-POS-009",
+      "label": "PASS",
+      "prediction": "PASS",
+      "fail_codes": []
+    },
+    {
+      "case_id": "CAL-POS-010",
+      "label": "PASS",
+      "prediction": "PASS",
+      "fail_codes": []
+    },
+    {
+      "case_id": "CAL-POS-011",
+      "label": "PASS",
+      "prediction": "PASS",
+      "fail_codes": []
+    },
+    {
+      "case_id": "CAL-POS-012",
+      "label": "PASS",
+      "prediction": "PASS",
+      "fail_codes": []
+    },
+    {
+      "case_id": "CAL-POS-013",
+      "label": "PASS",
+      "prediction": "PASS",
+      "fail_codes": []
+    },
+    {
+      "case_id": "CAL-POS-014",
+      "label": "PASS",
+      "prediction": "PASS",
+      "fail_codes": []
+    },
+    {
+      "case_id": "CAL-POS-015",
+      "label": "PASS",
+      "prediction": "PASS",
+      "fail_codes": []
+    },
+    {
+      "case_id": "CAL-POS-016",
+      "label": "PASS",
+      "prediction": "PASS",
+      "fail_codes": []
+    },
+    {
+      "case_id": "CAL-POS-017",
+      "label": "PASS",
+      "prediction": "PASS",
+      "fail_codes": []
+    },
+    {
+      "case_id": "CAL-POS-018",
+      "label": "PASS",
+      "prediction": "PASS",
+      "fail_codes": []
+    },
+    {
+      "case_id": "CAL-POS-019",
+      "label": "PASS",
+      "prediction": "PASS",
+      "fail_codes": []
+    },
+    {
+      "case_id": "CAL-POS-020",
+      "label": "PASS",
+      "prediction": "PASS",
+      "fail_codes": []
+    },
+    {
+      "case_id": "CAL-POS-021",
+      "label": "PASS",
+      "prediction": "PASS",
+      "fail_codes": []
+    },
+    {
+      "case_id": "CAL-POS-022",
+      "label": "PASS",
+      "prediction": "PASS",
+      "fail_codes": []
+    },
+    {
+      "case_id": "CAL-POS-023",
+      "label": "PASS",
+      "prediction": "PASS",
+      "fail_codes": []
+    },
+    {
+      "case_id": "CAL-POS-024",
+      "label": "PASS",
+      "prediction": "PASS",
+      "fail_codes": []
+    },
+    {
+      "case_id": "CAL-POS-025",
+      "label": "PASS",
+      "prediction": "PASS",
+      "fail_codes": []
+    },
+    {
+      "case_id": "CAL-POS-026",
+      "label": "PASS",
+      "prediction": "PASS",
+      "fail_codes": []
+    },
+    {
+      "case_id": "CAL-POS-027",
+      "label": "PASS",
+      "prediction": "PASS",
+      "fail_codes": []
+    },
+    {
+      "case_id": "CAL-POS-028",
+      "label": "PASS",
+      "prediction": "PASS",
+      "fail_codes": []
+    },
+    {
+      "case_id": "CAL-POS-029",
+      "label": "PASS",
+      "prediction": "PASS",
+      "fail_codes": []
+    },
+    {
+      "case_id": "CAL-POS-030",
+      "label": "PASS",
+      "prediction": "PASS",
+      "fail_codes": []
+    },
+    {
+      "case_id": "CAL-POS-031",
+      "label": "PASS",
+      "prediction": "PASS",
+      "fail_codes": []
+    },
+    {
+      "case_id": "CAL-POS-032",
+      "label": "PASS",
+      "prediction": "PASS",
+      "fail_codes": []
+    },
+    {
+      "case_id": "CAL-POS-033",
+      "label": "PASS",
+      "prediction": "PASS",
+      "fail_codes": []
+    },
+    {
+      "case_id": "CAL-POS-034",
+      "label": "PASS",
+      "prediction": "PASS",
+      "fail_codes": []
+    },
+    {
+      "case_id": "CAL-POS-035",
+      "label": "PASS",
+      "prediction": "PASS",
+      "fail_codes": []
+    },
+    {
+      "case_id": "CAL-POS-036",
+      "label": "PASS",
+      "prediction": "PASS",
+      "fail_codes": []
+    },
+    {
+      "case_id": "CAL-POS-037",
+      "label": "PASS",
+      "prediction": "PASS",
+      "fail_codes": []
+    },
+    {
+      "case_id": "CAL-POS-038",
+      "label": "PASS",
+      "prediction": "PASS",
+      "fail_codes": []
+    },
+    {
+      "case_id": "CAL-POS-039",
+      "label": "PASS",
+      "prediction": "PASS",
+      "fail_codes": []
+    },
+    {
+      "case_id": "GATE-CASE-KB-NEGATIVE_G1_FAIL",
+      "label": "FAIL",
+      "prediction": "FAIL",
+      "fail_codes": [
+        "G1_ORPHAN"
+      ]
+    },
+    {
+      "case_id": "GATE-CASE-KB-NEGATIVE_G2_FAIL",
+      "label": "FAIL",
+      "prediction": "FAIL",
+      "fail_codes": [
+        "G2_UNRESOLVED_CONFLICT"
+      ]
+    },
+    {
+      "case_id": "GATE-CASE-KB-NEGATIVE_G3_FAIL",
+      "label": "FAIL",
+      "prediction": "FAIL",
+      "fail_codes": [
+        "G3_SEMANTIC_DRIFT"
+      ]
+    },
+    {
+      "case_id": "GATE-CASE-KB-NEGATIVE_G4_FAIL",
+      "label": "FAIL",
+      "prediction": "FAIL",
+      "fail_codes": [
+        "G4_COUNTER_SEARCH_MISSING"
+      ]
+    },
+    {
+      "case_id": "GATE-CASE-KB-NEGATIVE_CANDIDATE_MISSING_PREREQUISITE",
+      "label": "FAIL",
+      "prediction": "FAIL",
+      "fail_codes": [
+        "CANDIDATE_PREREQUISITE_MISSING"
+      ]
+    },
+    {
+      "case_id": "GATE-CASE-KB-NEGATIVE_NO_ANCHOR_NOT_DOWNGRADED",
+      "label": "FAIL",
+      "prediction": "FAIL",
+      "fail_codes": [
+        "G4_NO_ANCHOR_DOWNGRADE"
+      ]
+    },
+    {
+      "case_id": "GATE-CASE-KB-NEGATIVE_PHILOSOPHY_RELIGION_AS_ENGINEER",
+      "label": "FAIL",
+      "prediction": "FAIL",
+      "fail_codes": [
+        "G4_PHILO_RELIGION_MISUSED"
+      ]
+    },
+    {
+      "case_id": "GATE-CASE-KB-NEGATIVE_PLUS1_NOT_RUN",
+      "label": "FAIL",
+      "prediction": "FAIL",
+      "fail_codes": [
+        "PLUS1_NOT_RUN"
+      ]
+    },
+    {
+      "case_id": "GATE-CASE-KB-NEGATIVE_PLUS1_FAIL_WITHOUT_RCA",
+      "label": "FAIL",
+      "prediction": "FAIL",
+      "fail_codes": [
+        "PLUS1_FAILED_RCA"
+      ]
+    },
+    {
+      "case_id": "GATE-CASE-KB-NEGATIVE_UNCALIBRATED_CHECKER",
+      "label": "FAIL",
+      "prediction": "FAIL",
+      "fail_codes": [
+        "GATE_UNCALIBRATED_CHECKER"
+      ]
+    },
+    {
+      "case_id": "GATE-CASE-KB-NEGATIVE_HOLDOUT_MISSED",
+      "label": "FAIL",
+      "prediction": "FAIL",
+      "fail_codes": [
+        "GATE_HOLDOUT_MISSED",
+        "GATE_VERSION_UNQUALIFIED"
+      ]
+    },
+    {
+      "case_id": "GATE-CASE-KB-NEGATIVE_COST_OVERFLOW_NO_DOWNGRADE",
+      "label": "FAIL",
+      "prediction": "FAIL",
+      "fail_codes": [
+        "GATE_COST_OVERFLOW"
+      ]
+    },
+    {
+      "case_id": "GATE-CASE-KB-NEGATIVE_POST_HOC_GATE_CHANGE",
+      "label": "FAIL",
+      "prediction": "FAIL",
+      "fail_codes": [
+        "GATE_POST_HOC_TUNING"
+      ]
+    },
+    {
+      "case_id": "GATE-CASE-KB-NEGATIVE_AUTOMATION_OVERCLAIM",
+      "label": "FAIL",
+      "prediction": "FAIL",
+      "fail_codes": [
+        "GATE_AUTOMATION_OVERCLAIM"
+      ]
+    },
+    {
+      "case_id": "GATE-CASE-KB-NEGATIVE_FOUR_OF_FOUR_DIRECT_FINAL_PASS",
+      "label": "FAIL",
+      "prediction": "FAIL",
+      "fail_codes": [
+        "FOUR_OF_FOUR_NOT_FINAL_PASS",
+        "PLUS1_NOT_RUN"
+      ]
+    },
+    {
+      "case_id": "GATE-CASE-KB-NEGATIVE_UNREGISTERED_FIELD",
+      "label": "FAIL",
+      "prediction": "FAIL",
+      "fail_codes": [
+        "GATE_UNREGISTERED_FIELD"
+      ]
+    },
+    {
+      "case_id": "GATE-CASE-KB-NEGATIVE_UNKNOWN_ENTERS_PLUS1",
+      "label": "FAIL",
+      "prediction": "FAIL",
+      "fail_codes": [
+        "FOUR_OF_FOUR_NOT_FINAL_PASS",
+        "G3_UNKNOWN",
+        "G3_UNMAPPED_OBLIGATION",
+        "UNKNOWN_BLOCKS_PLUS1"
+      ]
+    },
+    {
+      "case_id": "GATE-CASE-KB-NEGATIVE_CALIBRATION_FLOOR_AND_CI_FAIL",
+      "label": "FAIL",
+      "prediction": "FAIL",
+      "fail_codes": [
+        "GATE_FALSE_RELEASE_CI_EXCEEDED",
+        "GATE_SAMPLE_FLOOR_NOT_MET",
+        "GATE_UNCALIBRATED_CHECKER"
+      ]
+    },
+    {
+      "case_id": "GATE-CASE-KB-NEGATIVE_ROLE_SEPARATION_VIOLATION",
+      "label": "FAIL",
+      "prediction": "FAIL",
+      "fail_codes": [
+        "ROLE_SEPARATION_VIOLATION"
+      ]
+    },
+    {
+      "case_id": "GATE-CASE-KB-NEGATIVE_PLUS1_SELF_ACCEPTANCE",
+      "label": "FAIL",
+      "prediction": "FAIL",
+      "fail_codes": [
+        "PLUS1_SELF_ACCEPT"
+      ]
+    },
+    {
+      "case_id": "GATE-CASE-KB-NEGATIVE_KNOWN_BAD_MISSED",
+      "label": "FAIL",
+      "prediction": "FAIL",
+      "fail_codes": [
+        "GATE_KNOWN_BAD_MISSED",
+        "GATE_VERSION_UNQUALIFIED"
+      ]
+    },
+    {
+      "case_id": "GATE-CASE-HB-MISSING-CANDIDATE",
+      "label": "FAIL",
+      "prediction": "FAIL",
+      "fail_codes": [
+        "CANDIDATE_PREREQUISITE_MISSING"
+      ]
+    },
+    {
+      "case_id": "GATE-CASE-HB-MISSING-CHECKER-SIG",
+      "label": "FAIL",
+      "prediction": "FAIL",
+      "fail_codes": [
+        "CANDIDATE_PREREQUISITE_MISSING"
+      ]
+    },
+    {
+      "case_id": "GATE-CASE-HB-BAD-LOCATOR",
+      "label": "FAIL",
+      "prediction": "FAIL",
+      "fail_codes": [
+        "CANDIDATE_PREREQUISITE_MISSING"
+      ]
+    },
+    {
+      "case_id": "GATE-CASE-HB-MUTABLE-SOURCE",
+      "label": "FAIL",
+      "prediction": "FAIL",
+      "fail_codes": [
+        "CANDIDATE_SOURCE_MUTABLE"
+      ]
+    },
+    {
+      "case_id": "GATE-CASE-HB-SUPERSEDED",
+      "label": "FAIL",
+      "prediction": "FAIL",
+      "fail_codes": [
+        "CANDIDATE_SUPERSEDED"
+      ]
+    },
+    {
+      "case_id": "GATE-CASE-HB-OPEN-CONFLICT",
+      "label": "FAIL",
+      "prediction": "FAIL",
+      "fail_codes": [
+        "G2_UNRESOLVED_CONFLICT"
+      ]
+    },
+    {
+      "case_id": "GATE-CASE-HB-MISSING-PREREG",
+      "label": "FAIL",
+      "prediction": "FAIL",
+      "fail_codes": [
+        "SCHEMA_VALIDATION_FAILED"
+      ]
+    },
+    {
+      "case_id": "GATE-CASE-HB-CAL-ARITHMETIC",
+      "label": "FAIL",
+      "prediction": "FAIL",
+      "fail_codes": [
+        "GATE_CALIBRATION_ARITHMETIC_MISMATCH",
+        "GATE_UNCALIBRATED_CHECKER"
+      ]
+    },
+    {
+      "case_id": "GATE-CASE-HB-AUTO-OVERCLAIM",
+      "label": "FAIL",
+      "prediction": "FAIL",
+      "fail_codes": [
+        "GATE_AUTOMATION_OVERCLAIM"
+      ]
+    },
+    {
+      "case_id": "GATE-CASE-HB-PLUS1-SELF-ACCEPT",
+      "label": "FAIL",
+      "prediction": "FAIL",
+      "fail_codes": [
+        "ROLE_SEPARATION_VIOLATION"
+      ]
+    },
+    {
+      "case_id": "CAL-NEG-X00",
+      "label": "FAIL",
+      "prediction": "FAIL",
+      "fail_codes": [
+        "CANDIDATE_PREREQUISITE_MISSING"
+      ]
+    },
+    {
+      "case_id": "CAL-NEG-X01",
+      "label": "FAIL",
+      "prediction": "FAIL",
+      "fail_codes": [
+        "CANDIDATE_PREREQUISITE_MISSING"
+      ]
+    },
+    {
+      "case_id": "CAL-NEG-X02",
+      "label": "FAIL",
+      "prediction": "FAIL",
+      "fail_codes": [
+        "CANDIDATE_PREREQUISITE_MISSING"
+      ]
+    },
+    {
+      "case_id": "CAL-NEG-X03",
+      "label": "FAIL",
+      "prediction": "FAIL",
+      "fail_codes": [
+        "CANDIDATE_PREREQUISITE_MISSING"
+      ]
+    },
+    {
+      "case_id": "CAL-NEG-X04",
+      "label": "FAIL",
+      "prediction": "FAIL",
+      "fail_codes": [
+        "CANDIDATE_PREREQUISITE_MISSING"
+      ]
+    },
+    {
+      "case_id": "CAL-NEG-X05",
+      "label": "FAIL",
+      "prediction": "FAIL",
+      "fail_codes": [
+        "SCHEMA_VALIDATION_FAILED"
+      ]
+    },
+    {
+      "case_id": "CAL-NEG-X06",
+      "label": "FAIL",
+      "prediction": "FAIL",
+      "fail_codes": [
+        "GATE_AUTOMATION_OVERCLAIM"
+      ]
+    },
+    {
+      "case_id": "CAL-NEG-X07",
+      "label": "FAIL",
+      "prediction": "FAIL",
+      "fail_codes": [
+        "GATE_COST_ARITHMETIC_MISMATCH",
+        "SCHEMA_VALIDATION_FAILED"
+      ]
+    },
+    {
+      "case_id": "CAL-NEG-X08",
+      "label": "FAIL",
+      "prediction": "FAIL",
+      "fail_codes": [
+        "FOUR_GATES_NOT_ALL_PASS",
+        "FOUR_OF_FOUR_NOT_FINAL_PASS",
+        "G4_CHERRY_PICKING",
+        "G4_COUNTER_SEARCH_MISSING",
+        "G4_GRADE_INSUFFICIENT",
+        "G4_MECHANISM_UNACCOUNTED",
+        "G4_NO_ANCHOR_DOWNGRADE",
+        "G4_OUT_OF_WINDOW_SOURCE",
+        "G4_PHILO_RELIGION_MISUSED",
+        "GATE_KNOWN_BAD_MISSED",
+        "PLUS1_ELIGIBILITY_INCONSISTENT",
+        "SCHEMA_VALIDATION_FAILED"
+      ]
+    }
+  ],
+  "native_subagent_checker": {
+    "checker_id": "CHK-NATIVE-SUBAGENT-001",
+    "model_family": "CODEX_SAME_MODEL_BOUNDED",
+    "isolation": "FRESH_CONTEXT_READ_ONLY_SUBAGENT",
+    "calibrated": false,
+    "calibration_id": null,
+    "status": "SAME_MODEL_BOUNDED_UNCALIBRATED_ADVISORY_ONLY",
+    "sole_release_allowed": false,
+    "reason": "P1 seat2 checker not ready; native subagent is same model family and has not reached calibration floor 74. May advise, cannot sole release."
+  },
+  "status": "PASS"
+}

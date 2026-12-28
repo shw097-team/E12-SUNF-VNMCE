@@ -1,0 +1,417 @@
+{
+  "book_id": "PAVE-BOOK-GEN1-WO-001",
+  "chain_head": "sha256:ce351c1c325c78dd4d3cb69660173e9cc43a5681468d3adcafef4df4d90bd3cc",
+  "entries": [
+    {
+      "seq": 1,
+      "kind": "INTENT_CARD",
+      "id": "IC-GEN1-WO-001",
+      "record_digest": "sha256:02c881b361012ccf05b8838a3c83f5cb68cf6943a4e3201c9766a33a3a395d46",
+      "prev_chain": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+      "chain_digest": "sha256:383ce04d2329f4e66993d9f05f4dc803f032921b99a2c2baa383c921f45848e8"
+    },
+    {
+      "seq": 2,
+      "kind": "DECISION_RECORD",
+      "id": "DR-GEN1-WO-001",
+      "record_digest": "sha256:9599ba50226439f7cae80be98574b4f9993c82a61bb49e668bc7aa7aeb0d1c92",
+      "prev_chain": "sha256:383ce04d2329f4e66993d9f05f4dc803f032921b99a2c2baa383c921f45848e8",
+      "chain_digest": "sha256:70525baa09a0b40dae454f463fdb4cdf0c26f397c4b19849c74d3cab8d787fcf"
+    },
+    {
+      "seq": 3,
+      "kind": "CAPABILITY_LEASE",
+      "id": "LEASE-GEN1-WO-001",
+      "record_digest": "sha256:409deae0576900a1a646e805351c7060821d2b64bf492e3eae920d37809321b3",
+      "prev_chain": "sha256:70525baa09a0b40dae454f463fdb4cdf0c26f397c4b19849c74d3cab8d787fcf",
+      "chain_digest": "sha256:671f72d920a82ee72556f96724620b3286341d67ea1077fca1594f21f02ab94d"
+    },
+    {
+      "seq": 4,
+      "kind": "ERC_PROJECTION",
+      "id": "PE-WO-GEN1-REAL-001",
+      "record_digest": "sha256:fcf326c8cc2ca97e89ff0a4c3c0582b2e349777831c8d3426d29a45651163483",
+      "prev_chain": "sha256:671f72d920a82ee72556f96724620b3286341d67ea1077fca1594f21f02ab94d",
+      "chain_digest": "sha256:ce351c1c325c78dd4d3cb69660173e9cc43a5681468d3adcafef4df4d90bd3cc"
+    }
+  ],
+  "verify": {
+    "ok": true,
+    "length": 4,
+    "head": "sha256:ce351c1c325c78dd4d3cb69660173e9cc43a5681468d3adcafef4df4d90bd3cc",
+    "book_id": "PAVE-BOOK-GEN1-WO-001",
+    "problems": []
+  },
+  "card": {
+    "schema": "PAVE-INTENT-CARD/1",
+    "card_id": "IC-GEN1-WO-001",
+    "intent_binding_id": "IB-GEN1-WO-001",
+    "intent_verbatim": "以 SWNF GENIE 五件薄核與 GENIE MAKER 薄四件的已凍結證據，產出一份可逐項核對的 Gen1 真實工單交付：讀取 baseline-v1 與 gate-real 收據，生成 deliverable.json，列出 6,918 筆 IN_SCOPE 基線、known-bad/holdout 零漏擋、checker 校準 n=80 的實測摘要；全鏈不得修改原件或 AES_Workspace。",
+    "intent_hash": "sha256:4f5e10b321117109655383dd0226961f5d221e918253f68d4d14df907b24cbd9",
+    "hash_algorithm": "SHA-256",
+    "hash_covers": "UTF-8 bytes of intent_verbatim",
+    "scope": {
+      "in_scope": [
+        "read frozen baseline-v1 and gate-real receipts",
+        "produce artifacts/workorder/WO-GEN1-REAL-001/deliverable.json",
+        "run independent checker and record findings/ERC/memory/SPFR projection"
+      ],
+      "out_of_scope": [
+        "AES_Workspace modification",
+        "source/database original modification",
+        "external publish",
+        "real spend",
+        "formal enterprise ledger claim"
+      ],
+      "input_ref": "GEN1-BASELINE-GATE-INPUTS",
+      "output_form": "JSON_DELIVERABLE_PLUS_RECEIPTS"
+    },
+    "acceptance_definition": {
+      "criteria": [
+        "baseline L1 IN_SCOPE equals 6,918 and registry hash matches frozen evidence",
+        "known-bad and holdout full rerun miss counts both zero",
+        "checker calibration n>=74 with zero false release and calibrated=true",
+        "G4 raw fetched bytes 11/11 hash-verified",
+        "no source original or AES_Workspace mutation",
+        "deliverable clearly separates technical pass from Owner acceptance"
+      ],
+      "frozen_before_work": true,
+      "denominator": "all 6 mandatory criteria",
+      "mandatory_criteria_count": 6
+    },
+    "budget": {
+      "mode": "PAPER_UNITS_ONLY",
+      "paper_units_total": 100,
+      "maker_seat_limit": 1,
+      "checker_invocations_limit": 1,
+      "real_cost": 0,
+      "real_spend": 0
+    },
+    "upgrade_condition": {
+      "condition": "NO_UPGRADE_IN_PAPER_BOUNDARY",
+      "release_allowed": false,
+      "evolution_allowed": false,
+      "on_checker_fix": "REWORK_AND_RECHECK",
+      "owner_escalation": "ONLY_FIVE_CLOSED_EXCEPTIONS"
+    },
+    "assumptions": [
+      {
+        "id": "A1",
+        "text": "TEST_ENV_ONLY local evidence; no external effect",
+        "status": "TEST_ENV_ONLY_ASSUMPTION"
+      }
+    ],
+    "defaults_filled_by_system": [],
+    "ambiguity_check": {
+      "ambiguous": false,
+      "missing_required_fields": [],
+      "status": "NO_AMBIGUITY_DETECTED"
+    },
+    "agreed": true,
+    "status": "AGREED"
+  },
+  "decision": {
+    "schema": "PAVE-DECISION-RECORD/1",
+    "decision_id": "DR-GEN1-WO-001",
+    "intent_binding_id": "IB-GEN1-WO-001",
+    "intent_hash": "sha256:4f5e10b321117109655383dd0226961f5d221e918253f68d4d14df907b24cbd9",
+    "manifest_digest": "sha256:edc12a649d3fb4486867aa5d8aa3888c4218d33cdb1edb8c59704fb71f9b2a04",
+    "snapshot_id": "SNAP-EDC12A649D3FB4486867",
+    "witness_type": "SINGLE_JOINT_WITNESS_NOT_CONJUNCTION_OF_SEPARATE_PASSES",
+    "support_set": [
+      "MEM-D8C0C43088FF5FE77BBB"
+    ],
+    "criteria_order": [
+      {
+        "rank": 1,
+        "criterion": "scope_no_external_effect",
+        "threshold": ">=0",
+        "weighted": false
+      },
+      {
+        "rank": 2,
+        "criterion": "goal_acceptance_completeness",
+        "threshold": ">=0",
+        "weighted": false
+      },
+      {
+        "rank": 3,
+        "criterion": "observation_evidence_coverage",
+        "threshold": ">=0",
+        "weighted": false
+      }
+    ],
+    "margins": {
+      "goal": {
+        "value": 1,
+        "threshold": 0,
+        "pass": true
+      },
+      "observation": {
+        "value": 1,
+        "threshold": 0,
+        "pass": true
+      },
+      "continuity": {
+        "value": 1,
+        "threshold": 0,
+        "pass": true
+      },
+      "budget": {
+        "value": 60,
+        "threshold": 0,
+        "pass": true
+      }
+    },
+    "candidates": [
+      {
+        "candidate_id": "C1",
+        "description": "deterministic local workorder deliverable",
+        "feasible": true,
+        "selected": true,
+        "reason": "all criteria and margins meet"
+      },
+      {
+        "candidate_id": "C2",
+        "description": "external publish",
+        "feasible": false,
+        "selected": false,
+        "reason_code": "PAVE_SCOPE_VIOLATION",
+        "reason": "out of scope and explicit deny"
+      }
+    ],
+    "unselected_reasons": [
+      {
+        "candidate_id": "C2",
+        "reason_code": "PAVE_SCOPE_VIOLATION"
+      }
+    ],
+    "missing_conditions": [],
+    "satisfaction_threshold": {
+      "rule": "SELECT_ONLY_IF_ALL_HARD_CONSTRAINTS_AND_ALL_MARGINS_PASS",
+      "met": true
+    },
+    "optimization_policy": {
+      "method": "CHECKLIST_AND_LEXICOGRAPHIC",
+      "weighted_optimization_used": false,
+      "weights": null,
+      "solver_called": false
+    },
+    "no_deal_possible": false,
+    "status": "DEAL_FEASIBLE",
+    "witness_digest": "sha256:b34cf7e5c4f541694ddc56599951cf005739a824a7f990a2404992c4557e9d87"
+  },
+  "lease": {
+    "schema": "PAVE-CAPABILITY-LEASE/1",
+    "lease_id": "LEASE-GEN1-WO-001",
+    "holder_actor": "LAFE-SEAT-1",
+    "issued_by": "PAVE",
+    "paper_only": true,
+    "real_token": false,
+    "credential_material": "NONE",
+    "signature": {
+      "signed": false,
+      "signature_material": null,
+      "status": "NOT_SIGNED_PAPER_FIXTURE_NO_CREDENTIAL"
+    },
+    "capabilities": [
+      "paper.compose.gen1.workorder"
+    ],
+    "allowed_paper_actions": [
+      "read_baseline_evidence",
+      "compose_gen1_deliverable"
+    ],
+    "explicit_denies": [
+      "external_send",
+      "publish",
+      "real_file_write",
+      "network",
+      "formal_ledger_write",
+      "credential_access"
+    ],
+    "attenuation_dimensions": {
+      "budget_paper_units": {
+        "parent": 100,
+        "child": 40,
+        "non_increasing": true
+      },
+      "expiry_steps": {
+        "parent": 4,
+        "child": 2,
+        "non_increasing": true
+      },
+      "delegation_depth": {
+        "parent": 3,
+        "child": 1,
+        "non_increasing": true
+      }
+    },
+    "amplification_attempt": {
+      "attempted": false,
+      "attempted_child": null,
+      "decision": "DENY_WHOLE_LEASE",
+      "reason_code": "PAVE_LEASE_AMPLIFICATION_DENIED",
+      "dispatch_happened": false
+    },
+    "lease_digest": "sha256:6b01c41eee9e7ce6e3c2cc52b390812e4c6593a37a264fda0e8c78b96fea149a"
+  },
+  "grant": {
+    "schema": "PAVE-GRANT-INTERSECTION/1",
+    "decision_point_count": 1,
+    "only_decision_owner": "PAVE",
+    "action": "compose_gen1_deliverable",
+    "intent_binding_id": "IB-GEN1-WO-001",
+    "intent_hash": "sha256:4f5e10b321117109655383dd0226961f5d221e918253f68d4d14df907b24cbd9",
+    "lease_id": "LEASE-GEN1-WO-001",
+    "lease_digest": "sha256:6b01c41eee9e7ce6e3c2cc52b390812e4c6593a37a264fda0e8c78b96fea149a",
+    "factors": [
+      {
+        "name": "intent_binding",
+        "allow": true,
+        "detail": "intent card IC-GEN1-WO-001 is AGREED and hash-verified"
+      },
+      {
+        "name": "policy_ceiling",
+        "allow": true,
+        "detail": "policy ceiling must explicitly cover the action"
+      },
+      {
+        "name": "unit_contract",
+        "allow": true,
+        "detail": "unit contract must explicitly allow the action"
+      },
+      {
+        "name": "attenuated_lease",
+        "allow": true,
+        "detail": "action must be within allowed_paper_actions and required capability"
+      },
+      {
+        "name": "explicit_deny_precedence",
+        "allow": true,
+        "detail": "no explicit deny triggered; deny precedence enforced"
+      }
+    ],
+    "all_factors_must_allow": true,
+    "explicit_deny_precedence": true,
+    "intersection_result": "ALLOW_PAPER_DRAFT_ONLY",
+    "reason_code": "GRANT_INTERSECTION_ALLOW_PAPER_DRAFT",
+    "non_pave_credential_copies": 0,
+    "spfr_stores_only_lease_digest": true,
+    "claim_ceiling": "TEST_ENV_ONLY",
+    "formal_ledger_effect": false
+  },
+  "two_point": {
+    "schema": "PAVE-TWO-POINT-INTERCEPT/1",
+    "mode": "SHADOW",
+    "shadow": true,
+    "enforcement": "SHADOW_ONLY_TEST_ENV_ONLY",
+    "real_enforcement_performed": false,
+    "dispatch_happened": false,
+    "action": "compose_gen1_deliverable",
+    "decision": "ALLOW",
+    "allowed": true,
+    "reason_code": "TWO_POINT_INTERCEPT_ALLOW",
+    "points_evaluated": [
+      "TABLE",
+      "CEL"
+    ],
+    "both_points_allow": true,
+    "table": {
+      "point": "TABLE",
+      "interceptor": "intercept_table",
+      "action": "compose_gen1_deliverable",
+      "fail_closed": true,
+      "shadow": true,
+      "real_enforcement_performed": false,
+      "dispatch_happened": false,
+      "claim_ceiling": "TEST_ENV_ONLY",
+      "decision": "ALLOW",
+      "allowed": true,
+      "matched_rule_id": "P-ALLOW-DELIVERABLE",
+      "reason_code": "PAVE_GRANT_INTERSECTION_ALLOW",
+      "refusal": null,
+      "rule_trace": [
+        {
+          "rule_id": "P-DENY-EXTERNAL",
+          "matched": false,
+          "decision": "DENY",
+          "reason_code": "PAVE_SCOPE_VIOLATION"
+        },
+        {
+          "rule_id": "P-ALLOW-DELIVERABLE",
+          "matched": true,
+          "decision": "ALLOW",
+          "reason_code": "PAVE_GRANT_INTERSECTION_ALLOW"
+        }
+      ]
+    },
+    "cel": {
+      "point": "CEL",
+      "interceptor": "intercept_cel",
+      "expression": "action == \"compose_gen1_deliverable\" && scope.paper_only == true && scope.external_side_effects == false",
+      "fail_closed": true,
+      "shadow": true,
+      "real_enforcement_performed": false,
+      "dispatch_happened": false,
+      "claim_ceiling": "TEST_ENV_ONLY",
+      "decision": "ALLOW",
+      "allowed": true,
+      "reason_code": "CEL_ALLOW_PAPER_ACTION",
+      "refusal": null
+    },
+    "refusal": null,
+    "refusals": [],
+    "fail_closed": true,
+    "claim_ceiling": "TEST_ENV_ONLY"
+  },
+  "erc": {
+    "schema": "PAVE-ERC-FOUR-STATE/1",
+    "claim_ceiling": "TEST_ENV_ONLY",
+    "semantics": {
+      "TASK_DONE": "worker surface-complete event; never implies ERC",
+      "ERC": "evidence-qualified completion: Q8 AND GAMMA AND W AND O AND P, frozen subset, checker separation, zero open blocking FIX, execution event",
+      "RELEASE": "separate release authorization + scope + receipt and P0 closed; never inferred from TASK_DONE or ERC",
+      "EVOLUTION_ACCEPTED": "three-scale measurement + eval/defect gate + independent acceptance; never inferred"
+    },
+    "facts": {
+      "TASK_DONE": true,
+      "ERC": true,
+      "RELEASE": false,
+      "EVOLUTION_ACCEPTED": false
+    },
+    "state_result": "DONE_TO_ERC",
+    "denied": false,
+    "need_info": false,
+    "reasons": [],
+    "erc_basis": {
+      "pre_frozen_subset": true,
+      "post_hoc_gate_removed": false,
+      "checker_is_proposer": false,
+      "checker_verdict": "PASS",
+      "open_blocking_fix_count": 0,
+      "conjunction_values": {
+        "Q8": "PASS",
+        "GAMMA": "PASS",
+        "W": "PASS",
+        "O": "PASS",
+        "P": "PASS"
+      },
+      "conjunction_result": "PASS"
+    },
+    "ledger_projection": {
+      "mode": "PAPER_LEDGER_PROJECTION_ONLY",
+      "no_formal_ledger_effect": true,
+      "formal_ledger_write_attempted": false,
+      "formal_ledger_entry": null,
+      "formal_ledger_authority_allowed": false,
+      "paper_event_id": "PE-WO-GEN1-REAL-001",
+      "p0_status_at_fixture": "P0_CLOSED_INPUT",
+      "p0_closed_input": true,
+      "note": "Input projection only. Even when P0 is closed, formal ledger authority follows the input and remains false here; PAVE never writes a formal ledger."
+    },
+    "refusal": null,
+    "why_not_release": "no separate release authorization; RELEASE is never inferred from TASK_DONE or ERC",
+    "why_not_evolution": "no evolution authorization; EVOLUTION_ACCEPTED is never inferred from TASK_DONE or ERC",
+    "p0_closed_input": true
+  }
+}

@@ -1,0 +1,157 @@
+{
+  "schema": "SWNF-GEN1-WO-TRUTH/1",
+  "events": [
+    {
+      "event_id": "EV-WO-001",
+      "type": "WORKORDER_CREATED",
+      "actor": "ORCHESTRATOR",
+      "subject_ref": "WO-GEN1-REAL-001",
+      "timestamp": "2026-12-28T13:33:28.619279Z",
+      "payload": {
+        "title": "Gen1 real thin workorder",
+        "owner_touches": 1
+      }
+    },
+    {
+      "event_id": "EV-WO-002",
+      "type": "INTENT_CARD_AGREED",
+      "actor": "PAVE",
+      "subject_ref": "WO-GEN1-REAL-001",
+      "timestamp": "2026-12-28T13:33:28.620278Z",
+      "payload": {
+        "card_id": "IC-GEN1-WO-001",
+        "intent_hash": "sha256:4f5e10b321117109655383dd0226961f5d221e918253f68d4d14df907b24cbd9"
+      }
+    },
+    {
+      "event_id": "EV-WO-003",
+      "type": "INTENT_CARD_ACCEPTED",
+      "actor": "PAVE",
+      "subject_ref": "WO-GEN1-REAL-001",
+      "timestamp": "2026-12-28T13:33:28.812084Z",
+      "payload": {
+        "card_id": "IC-GEN1-WO-001",
+        "aes_receipt_digest": "78f718ddacb5a8d5845f9f48548447e34d86fec873cc1045e83b880c0f088656"
+      }
+    },
+    {
+      "event_id": "EV-WO-004",
+      "type": "DECISION_FEASIBLE",
+      "actor": "PAVE",
+      "subject_ref": "WO-GEN1-REAL-001",
+      "timestamp": "2026-12-28T13:33:28.936285Z",
+      "payload": {
+        "decision_id": "DR-GEN1-WO-001",
+        "witness_digest": "sha256:b34cf7e5c4f541694ddc56599951cf005739a824a7f990a2404992c4557e9d87"
+      }
+    },
+    {
+      "event_id": "EV-WO-005",
+      "type": "LEASE_ISSUED",
+      "actor": "PAVE",
+      "subject_ref": "WO-GEN1-REAL-001",
+      "timestamp": "2026-12-28T13:33:28.947272Z",
+      "payload": {
+        "lease_id": "LEASE-GEN1-WO-001",
+        "lease_digest": "sha256:6b01c41eee9e7ce6e3c2cc52b390812e4c6593a37a264fda0e8c78b96fea149a",
+        "token": null,
+        "permissions": []
+      }
+    },
+    {
+      "event_id": "EV-WO-006",
+      "type": "GRANT_ALLOWED",
+      "actor": "PAVE",
+      "subject_ref": "WO-GEN1-REAL-001",
+      "timestamp": "2026-12-28T13:33:28.947272Z",
+      "payload": {
+        "grant_digest": "sha256:9f7e7030db747e7c053aaa696204432576e74d65629973e02586d56f23bc3049",
+        "two_point": "ALLOW"
+      }
+    },
+    {
+      "event_id": "EV-WO-007",
+      "type": "BUILD_COMPLETED",
+      "actor": "LAFE-SEAT-1",
+      "subject_ref": "WO-GEN1-REAL-001",
+      "timestamp": "2026-12-28T13:33:29.316357Z",
+      "payload": {
+        "deliverable_sha256": "b249771985e885a4a052f475f0af5503fcba8772f393f338ac6595267e677255",
+        "ioel_key": "WO-GEN1-REAL-001-BUILD-1"
+      }
+    },
+    {
+      "event_id": "EV-WO-008",
+      "type": "CHECKER_VERDICT",
+      "actor": "CHK-GEN1-WO-001",
+      "subject_ref": "WO-GEN1-REAL-001",
+      "timestamp": "2026-12-28T13:33:29.452381Z",
+      "payload": {
+        "verdict": "ACCEPT",
+        "blocking_fix_count": 0,
+        "findings_sha256": "sha256:ca9a2c6b8965e1a2406267f2433f334a57435c64fad9075df60b25282acab1ee"
+      }
+    },
+    {
+      "event_id": "EV-WO-009",
+      "type": "ERC_ACCEPTED",
+      "actor": "ACC-GEN1-RULE-001",
+      "subject_ref": "WO-GEN1-REAL-001",
+      "timestamp": "2026-12-28T13:33:29.452883Z",
+      "payload": {
+        "facts": {
+          "TASK_DONE": true,
+          "ERC": true,
+          "RELEASE": false,
+          "EVOLUTION_ACCEPTED": false
+        },
+        "state_result": "DONE_TO_ERC",
+        "paper_event_id": "PE-WO-GEN1-REAL-001"
+      }
+    },
+    {
+      "event_id": "EV-WO-010",
+      "type": "MEMORY_WRITTEN",
+      "actor": "CAME",
+      "subject_ref": "WO-GEN1-REAL-001",
+      "timestamp": "2026-12-28T13:33:29.479385Z",
+      "payload": {
+        "mem_id": "MEM-FE52F6F5165BFE501B93",
+        "acceptance_digest": "sha256:503da1d094f057c2224f2d2b8b2ee35b242db63048bcbc7e07cb107ed8072d8d"
+      }
+    },
+    {
+      "event_id": "EV-WO-011",
+      "type": "AES_RECEIPT_APPENDED",
+      "actor": "AES",
+      "subject_ref": "WO-GEN1-REAL-001",
+      "timestamp": "2026-12-28T13:33:29.494856Z",
+      "payload": {
+        "last_receipt": "890b4686d004e76ad5cea172b93d308a4474244f27197dd5a43280235a705168",
+        "chain_head": "890b4686d004e76ad5cea172b93d308a4474244f27197dd5a43280235a705168"
+      }
+    },
+    {
+      "event_id": "EV-WO-012",
+      "type": "SPFR_PRESENTED",
+      "actor": "GENIE",
+      "subject_ref": "WO-GEN1-REAL-001",
+      "timestamp": "2026-12-28T13:33:29.494856Z",
+      "payload": {
+        "deliverable": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\SWNF GENIE_Workspace\\gen1\\artifacts\\workorder\\WO-GEN1-REAL-001\\deliverable.json",
+        "owner_acceptance": "PENDING_OWNER"
+      }
+    },
+    {
+      "event_id": "EV-WO-013",
+      "type": "OWNER_ACCEPTANCE_PENDING_PRESENTED",
+      "actor": "GENIE",
+      "subject_ref": "WO-GEN1-REAL-001",
+      "timestamp": "2026-12-28T13:33:29.521837Z",
+      "payload": {
+        "subject_ref": "WO-GEN1-REAL-001",
+        "note": "Owner acceptance is intentionally NOT self-signed"
+      }
+    }
+  ]
+}

@@ -1,0 +1,390 @@
+{
+  "schema": "SWNF-GEN1-AMBP1-TRACE/1",
+  "generated_at_utc": "2026-12-28T13:35:41.824446Z",
+  "status": "FORMAL_OWNER_FIXED_GEN1",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "accepted_gen0_sha256": {
+    "schema": "SWNF-GEN1-OWNER-ACCEPTANCE-MAP/1",
+    "accepted_at_local": "2026-12-28T20:42:00+08:00",
+    "authority": "OWNER_DIRECT_PROMPT",
+    "note": "Owner 一次接受 Gen0 紙面；本票將接受狀態映射為 OWNER_FIXED 入本票帳，不改研究包原件。",
+    "items": [
+      {
+        "id": "GEN0-PAPER-THRESHOLDS-55",
+        "prior_state": "PROPOSED_GEN0_PAPER",
+        "state": "OWNER_FIXED",
+        "source": "Gen0/02_THRESHOLD_TABLE_VNEXT.tsv",
+        "sha256": "791df0467b79f70ea2bcee92b2330f82f5d714416921271a9b779dcbf54ba8a4"
+      },
+      {
+        "id": "GEN0-PAPER-GATE-4PLUS1",
+        "prior_state": "PROPOSED_GEN0_PAPER",
+        "state": "OWNER_FIXED",
+        "source": "Gen0/gate/four_plus_one_gate.schema.json",
+        "sha256": "d8b14d232616f4f8da81edfaf04257494d1b901643d4e8b15b65ae700d93d1a1"
+      },
+      {
+        "id": "GEN0-PAPER-AUTHORITY",
+        "prior_state": "PROPOSED_GEN0_PAPER",
+        "state": "OWNER_FIXED",
+        "source": "Gen0/authority/AUTHORITY-STATUS.json",
+        "sha256": "aa23b54dd4cf1ca796b2bc11036476925e38b73ec8382ee09dd4fedf33bff6e6"
+      },
+      {
+        "id": "GEN0-PAPER-L1-SCOPE",
+        "prior_state": "PROPOSED_GEN0_PAPER",
+        "state": "OWNER_FIXED",
+        "source": "Gen0/E0/L1-SCOPE.tsv",
+        "sha256": "10014e64ae10f02a41f214003464a3d274d15f2920b3a377237ce015bc6d4ead"
+      },
+      {
+        "id": "GEN0-PAPER-G0-03-INTERFACE",
+        "prior_state": "PROPOSED_GEN0_PAPER",
+        "state": "OWNER_FIXED",
+        "source": "Gen0/03_INTERFACE_SCHEMAS.md",
+        "sha256": "a3391f0728b054e3b6f35a297cff9ea18d28b130a83b468488b55b3f6a7fa300"
+      },
+      {
+        "id": "GEN0-PAPER-G0-04B",
+        "prior_state": "PROPOSED_GEN0_PAPER",
+        "state": "OWNER_FIXED",
+        "source": "Gen0/G0-04b_LANDING-PREREQS.md",
+        "sha256": "5ca66a9ecd1739b201df3d273bdc6374f1d14b679b080a7adfd9dc44808bc659"
+      },
+      {
+        "id": "GEN0-PAPER-AMBP-1-DRAFT",
+        "prior_state": "PROPOSED_GEN0_PAPER",
+        "state": "OWNER_FIXED",
+        "source": "Gen0/05_AMBP-1_DRAFT.md",
+        "sha256": "7f61327123cc15adfa437d071037ddf23c79d23c8b79cf0ebf5f2e68120eccd5"
+      }
+    ],
+    "count": 7
+  },
+  "denominator_freeze": {
+    "path": "evidence/denominator-freeze.json",
+    "sha256": "dc58f77458912f0f324b4b23ac444f42cc7e5175040863ea788a8a8cedb51099",
+    "L0": {
+      "items_total": 7190,
+      "files": 6227,
+      "dirs": 963,
+      "manifest_summary": null
+    },
+    "L1": {
+      "items_total": 7190,
+      "scope_decisions": {
+        "OUT_OF_SCOPE": 271,
+        "CONTAINER": 1,
+        "IN_SCOPE": 6918
+      },
+      "canonical_rows_digest": "sha256:c94eed81cc9ce213a86bef4ce16744db855c43ed51b6935d2329551c82258faf"
+    }
+  },
+  "p0_closure": {
+    "aes_commit": "66acb5abd2ad2711f7b1ec84b3d3529f58b41ca3",
+    "tag": "v1.1.2-r23-20261227",
+    "seal_sha256": "a480cfde55dc4d81ccfd3a9aa59031fb5ea23f2a6d56944fc4c89c93ff548204",
+    "validate_require_review": {
+      "exit_code": 1,
+      "status": "FAIL",
+      "structural_ok": true,
+      "review_gate": null
+    },
+    "residuals": [
+      "R-01",
+      "R-02",
+      "R-03",
+      "R-04",
+      "R-05",
+      "R-06",
+      "R-07",
+      "R-08",
+      "R-09",
+      "R-10",
+      "R-11",
+      "R-12",
+      "R-13",
+      "R-14"
+    ]
+  },
+  "clauses": [
+    {
+      "clause_id": "C01",
+      "requirement": "首版＝四新建 PAVE/IOEL/CAME/SPFR＋LAFE 既有第一席；五面介面全列；多建一套即 FAIL",
+      "thresholds": "SCOPE-01; M25; C-05",
+      "gen0_evidence": "Gen0/03_INTERFACE_SCHEMAS.md §8–9",
+      "gen1_task": "GEN1-04..08",
+      "gen1_evidence_path": "evidence/cores-build.json",
+      "status": "EVIDENCE_PRESENT",
+      "evidence_sha256": "00e87231bd5cfd92443160e34596e935453a0031a435b0e455c18d33f588c6b9"
+    },
+    {
+      "clause_id": "C02",
+      "requirement": "MAKER 預設薄 compiler（A 意圖面＋COMPOSE），非 OS 級 ARTIFICIAL",
+      "thresholds": "MAKER-ID; C-04",
+      "gen0_evidence": "Gen0/authority/AUTHORITY-STATUS.md C-04",
+      "gen1_task": "GEN1-03",
+      "gen1_evidence_path": "..\\..\\GENIE MAKER_Workspace\\gen1\\evidence\\maker-selfcheck.json",
+      "status": "EVIDENCE_PRESENT",
+      "evidence_sha256": "54acfecb7188efe7044eba3934df35145969384ff3e9b4e6e133db1afb6b78ab"
+    },
+    {
+      "clause_id": "C03",
+      "requirement": "意圖卡、決策記錄、lease、Grant、ERC 四態依 G0-03 欄位與唯一 writer 實作",
+      "thresholds": "G0-03 全部拒絕碼; M04/M05",
+      "gen0_evidence": "Gen0/03_INTERFACE_SCHEMAS.md §2–7",
+      "gen1_task": "GEN1-04",
+      "gen1_evidence_path": "evidence/pave/selfcheck.json",
+      "status": "EVIDENCE_PRESENT",
+      "evidence_sha256": "d2179629ce4adf8cc83b71bcd0993ed624e94cfb60357d3b32e32c296008c593"
+    },
+    {
+      "clause_id": "C04",
+      "requirement": "Maker≠Checker≠Acceptor；Checker fresh context 唯讀先校準；同模型僅 SAME_MODEL_BOUNDED",
+      "thresholds": "GATE-CHK; GATE-AUTO; M06/M07",
+      "gen0_evidence": "Gen0/G0-04b_LANDING-PREREQS.md §2",
+      "gen1_task": "GEN1-09",
+      "gen1_evidence_path": "evidence/gate-real/final.json",
+      "status": "EVIDENCE_PRESENT",
+      "evidence_sha256": "6d3ec22311a69cb8b6e766369a37fd9e2335a91c967c7a81abb30c940ac0206d"
+    },
+    {
+      "clause_id": "C05",
+      "requirement": "4+1 GATE：四重全 PASS 僅取 +1 資格；+1＝A 實驗＋獨立驗收；+1 敗回 RCA 重走",
+      "thresholds": "GATE-G1..G4; GATE-PLUS1; M36",
+      "gen0_evidence": "Gen0/gate/4PLUS1_GATE_SPEC.md; VALIDATION-RESULTS.json",
+      "gen1_task": "GEN1-09",
+      "gen1_evidence_path": "evidence/gate-real/final.json",
+      "status": "EVIDENCE_PRESENT",
+      "evidence_sha256": "6d3ec22311a69cb8b6e766369a37fd9e2335a91c967c7a81abb30c940ac0206d"
+    },
+    {
+      "clause_id": "C06",
+      "requirement": "GATE 逐層自動化分級；不得整體宣稱全自動",
+      "thresholds": "GATE-AUTO",
+      "gen0_evidence": "Gen0/gate/GAPS-AND-CLOSURE.md §2",
+      "gen1_task": "GEN1-09",
+      "gen1_evidence_path": "evidence/gate-real/final.json",
+      "status": "EVIDENCE_PRESENT",
+      "evidence_sha256": "6d3ec22311a69cb8b6e766369a37fd9e2335a91c967c7a81abb30c940ac0206d"
+    },
+    {
+      "clause_id": "C07",
+      "requirement": "門事前登記、禁止看結果調門；事後改門需版本更新＋known-bad 全集重跑",
+      "thresholds": "GATE-PRE; GATE-REG",
+      "gen0_evidence": "Gen0/gate/4PLUS1_GATE_SPEC.md §11",
+      "gen1_task": "GEN1-09",
+      "gen1_evidence_path": "evidence/gate-real/final.json",
+      "status": "EVIDENCE_PRESENT",
+      "evidence_sha256": "6d3ec22311a69cb8b6e766369a37fd9e2335a91c967c7a81abb30c940ac0206d"
+    },
+    {
+      "clause_id": "C08",
+      "requirement": "校準回路：未校準 checker 不得單獨放行；誤放 ≤5% 以 Wilson 95% upper；floor 74",
+      "thresholds": "GATE-CHK; GATE-CAL",
+      "gen0_evidence": "Gen0/gate/GAPS-AND-CLOSURE.md §6",
+      "gen1_task": "GEN1-09",
+      "gen1_evidence_path": "evidence/gate-real/final.json",
+      "status": "EVIDENCE_PRESENT",
+      "evidence_sha256": "6d3ec22311a69cb8b6e766369a37fd9e2335a91c967c7a81abb30c940ac0206d"
+    },
+    {
+      "clause_id": "C09",
+      "requirement": "保留集：known-bad 與 holdout 分離；交集漏擋 0；holdout 只驗版本不供修",
+      "thresholds": "GATE-BAD; GATE-HOLD",
+      "gen0_evidence": "Gen0/gate/4PLUS1_GATE_SPEC.md §2,§13.5",
+      "gen1_task": "GEN1-09",
+      "gen1_evidence_path": "evidence/gate-real/final.json",
+      "status": "EVIDENCE_PRESENT",
+      "evidence_sha256": "6d3ec22311a69cb8b6e766369a37fd9e2335a91c967c7a81abb30c940ac0206d"
+    },
+    {
+      "clause_id": "C10",
+      "requirement": "成本漏斗：逐重成本／殺率入帳；總成本入軌二配額；超限自動降級核心冊先行",
+      "thresholds": "GATE-COST; M12; M34",
+      "gen0_evidence": "Gen0/thresholds/THRESHOLD-TABLE-VNEXT.tsv",
+      "gen1_task": "GEN1-09/14",
+      "gen1_evidence_path": "evidence/gate-real/final.json",
+      "status": "EVIDENCE_PRESENT",
+      "evidence_sha256": "6d3ec22311a69cb8b6e766369a37fd9e2335a91c967c7a81abb30c940ac0206d"
+    },
+    {
+      "clause_id": "C11",
+      "requirement": "G4 外部研究：事前登記窗/查詢詞；支持/反證/無錨點三分；哲學宗教另冊不作工程證據",
+      "thresholds": "GATE-G4; GATE-G4C; GATE-G4A",
+      "gen0_evidence": "Gen0/gate/4PLUS1_GATE_SPEC.md §8",
+      "gen1_task": "GEN1-09",
+      "gen1_evidence_path": "evidence/gate-real/final.json",
+      "status": "EVIDENCE_PRESENT",
+      "evidence_sha256": "6d3ec22311a69cb8b6e766369a37fd9e2335a91c967c7a81abb30c940ac0206d"
+    },
+    {
+      "clause_id": "C12",
+      "requirement": "CAME：未驗收不得共享寫入；as-of/TTL；記憶不派生權限；SPFR 不存真相",
+      "thresholds": "M04/M05; G0-03 拒絕碼",
+      "gen0_evidence": "Gen0/03_INTERFACE_SCHEMAS.md §5,§8",
+      "gen1_task": "GEN1-06/07",
+      "gen1_evidence_path": "evidence/came/selfcheck.json",
+      "status": "EVIDENCE_PRESENT",
+      "evidence_sha256": "270e93834542f6f4f3abec5bf8e065feb8be7dde5c7fc6691323b47702b9b4dd"
+    },
+    {
+      "clause_id": "C13",
+      "requirement": "帳本三面：PAVE 語意→AES 實體唯一 writer→IOEL journal；不改 AES_Workspace；本地影子帳本明標",
+      "thresholds": "M26; M27; M24",
+      "gen0_evidence": "Gen0/G0-04b_LANDING-PREREQS.md §1,§3",
+      "gen1_task": "GEN1-04/05; GEN1-14",
+      "gen1_evidence_path": "evidence/ledger-three-faces.json",
+      "status": "MAPPED_TO_TASK",
+      "evidence_sha256": null
+    },
+    {
+      "clause_id": "C14",
+      "requirement": "E12 接入只做 ACC-0 登記＋4+1；ACC-1 等 Gen1 出口後另授權；ACC-2 留第 2 代",
+      "thresholds": "C-03.5; ACC-0..2",
+      "gen0_evidence": "Gen0/authority/AUTHORITY-STATUS.md §3.1 C-03.5",
+      "gen1_task": "GEN1-10",
+      "gen1_evidence_path": "evidence/e12/acc0-register.json",
+      "status": "MAPPED_TO_TASK",
+      "evidence_sha256": null
+    },
+    {
+      "clause_id": "C15",
+      "requirement": "門檻表 55 列為唯一可執行表；N/D/J/S/T/F 非空；樣本不足 UNKNOWN 不記 PASS",
+      "thresholds": "全表 55 列",
+      "gen0_evidence": "Gen0/thresholds/THRESHOLD-TABLE-VNEXT.tsv",
+      "gen1_task": "GEN1-14",
+      "gen1_evidence_path": "evidence/threshold-adjudication.tsv",
+      "status": "EVIDENCE_PRESENT",
+      "evidence_sha256": "67932c61b23aeac6f66e232805e43c21a866ee291c8f6d7246709a703bf1221d"
+    },
+    {
+      "clause_id": "C16",
+      "requirement": "修改邊界：不改原件、不繞 GATE、不把工程決策推回 Owner；僅五類例外升級",
+      "thresholds": "M35; C-03.3",
+      "gen0_evidence": "Gen0/G0-04b_LANDING-PREREQS.md §5",
+      "gen1_task": "GEN1-14",
+      "gen1_evidence_path": "evidence/boundary-reconcile.json",
+      "status": "MAPPED_TO_TASK",
+      "evidence_sha256": null
+    }
+  ],
+  "unresolved_items": [
+    {
+      "id": "U-01",
+      "item": "AES P0 未結案",
+      "prior_type": "BLOCKED_EXTERNAL_P0",
+      "status": "CLOSED",
+      "closure": "AES P0 已私人標準收斂封存；commit 66acb5a，tag v1.1.2-r23-20261227；validate 紅燈照實入帳；R-01..R-14 殘餘；雙 ACCEPT 非硬門。",
+      "evidence": "evidence/preflight.json#p0; AES_Workspace/construction/AES-P0-RCA-2026-12-27-01/freeze/AES-R23-FINAL-SEAL-RECEIPT.json"
+    },
+    {
+      "id": "U-02",
+      "item": "Owner 一次接受 Gen0 紙面",
+      "prior_type": "PENDING_OWNER_ACCEPTANCE",
+      "status": "CLOSED",
+      "closure": "Owner 2026-12-28 20:42 一次接受 55 列 vNext、4+1 schema、法位表、L1 範圍、G0-03、G0-04b、AMBP-1 草案；本票映射 OWNER_FIXED 入帳，不改原件。",
+      "evidence": "evidence/owner-acceptance-map.json; ledger/owner-fixed-register.json"
+    },
+    {
+      "id": "U-03",
+      "item": "宿主三硬測 M22",
+      "prior_type": "DEFERRED_TO_GEN1",
+      "status": "CLOSED",
+      "closure": "GEN1-02 執行；3/3 PASS（headless 無輸入、medium-only 零 UAC、Orca 關閉）；literal Windows logoff 未執行之限制已明列。",
+      "evidence": {
+        "state": "CLOSED_BY_EVIDENCE",
+        "path": "evidence/host-gate.json",
+        "sha256": "49c158ddae91c1e43cbed7f9da37df14dad8085d9e448ccd43944fc62f7c1da7"
+      }
+    },
+    {
+      "id": "U-04",
+      "item": "真實 checker 名冊／隔離／模型家族／校準 floor 74",
+      "prior_type": "DEFERRED_TO_GEN1",
+      "status": "CLOSED",
+      "closure": "GEN1-09；原生子代理 checker 以 SAME_MODEL_BOUNDED 記錄，不得單獨放行；確定性 gate 校準 n>=74。",
+      "evidence": {
+        "state": "CLOSED_BY_EVIDENCE",
+        "path": "evidence/gate-real/final.json",
+        "sha256": "6d3ec22311a69cb8b6e766369a37fd9e2335a91c967c7a81abb30c940ac0206d"
+      }
+    },
+    {
+      "id": "U-05",
+      "item": "known-bad／holdout 初始集與版本化",
+      "prior_type": "DEFERRED_TO_GEN1",
+      "status": "CLOSED",
+      "closure": "GEN1-09；dev/holdout 分離 manifest、全集重跑、零漏擋。",
+      "evidence": {
+        "state": "CLOSED_BY_EVIDENCE",
+        "path": "evidence/gate-real/final.json",
+        "sha256": "6d3ec22311a69cb8b6e766369a37fd9e2335a91c967c7a81abb30c940ac0206d"
+      }
+    },
+    {
+      "id": "U-06",
+      "item": "G4 外部搜尋真收據與成本上限首批實測",
+      "prior_type": "DEFERRED_TO_GEN1",
+      "status": "CLOSED",
+      "closure": "GEN1-09；事前登記窗/查詢詞、支持/反證/無錨點三分、哲學宗教另冊、成本入軌二。",
+      "evidence": {
+        "state": "CLOSED_BY_EVIDENCE",
+        "path": "evidence/gate-real/final.json",
+        "sha256": "6d3ec22311a69cb8b6e766369a37fd9e2335a91c967c7a81abb30c940ac0206d"
+      }
+    }
+  ],
+  "closed_u01_u02": true,
+  "all_c16_traced": true,
+  "unresolved_u03_u06": [
+    {
+      "id": "U-03",
+      "item": "宿主三硬測 M22",
+      "prior_type": "DEFERRED_TO_GEN1",
+      "status": "CLOSED",
+      "closure": "GEN1-02 執行；3/3 PASS（headless 無輸入、medium-only 零 UAC、Orca 關閉）；literal Windows logoff 未執行之限制已明列。",
+      "evidence": {
+        "state": "CLOSED_BY_EVIDENCE",
+        "path": "evidence/host-gate.json",
+        "sha256": "49c158ddae91c1e43cbed7f9da37df14dad8085d9e448ccd43944fc62f7c1da7"
+      }
+    },
+    {
+      "id": "U-04",
+      "item": "真實 checker 名冊／隔離／模型家族／校準 floor 74",
+      "prior_type": "DEFERRED_TO_GEN1",
+      "status": "CLOSED",
+      "closure": "GEN1-09；原生子代理 checker 以 SAME_MODEL_BOUNDED 記錄，不得單獨放行；確定性 gate 校準 n>=74。",
+      "evidence": {
+        "state": "CLOSED_BY_EVIDENCE",
+        "path": "evidence/gate-real/final.json",
+        "sha256": "6d3ec22311a69cb8b6e766369a37fd9e2335a91c967c7a81abb30c940ac0206d"
+      }
+    },
+    {
+      "id": "U-05",
+      "item": "known-bad／holdout 初始集與版本化",
+      "prior_type": "DEFERRED_TO_GEN1",
+      "status": "CLOSED",
+      "closure": "GEN1-09；dev/holdout 分離 manifest、全集重跑、零漏擋。",
+      "evidence": {
+        "state": "CLOSED_BY_EVIDENCE",
+        "path": "evidence/gate-real/final.json",
+        "sha256": "6d3ec22311a69cb8b6e766369a37fd9e2335a91c967c7a81abb30c940ac0206d"
+      }
+    },
+    {
+      "id": "U-06",
+      "item": "G4 外部搜尋真收據與成本上限首批實測",
+      "prior_type": "DEFERRED_TO_GEN1",
+      "status": "CLOSED",
+      "closure": "GEN1-09；事前登記窗/查詢詞、支持/反證/無錨點三分、哲學宗教另冊、成本入軌二。",
+      "evidence": {
+        "state": "CLOSED_BY_EVIDENCE",
+        "path": "evidence/gate-real/final.json",
+        "sha256": "6d3ec22311a69cb8b6e766369a37fd9e2335a91c967c7a81abb30c940ac0206d"
+      }
+    }
+  ]
+}

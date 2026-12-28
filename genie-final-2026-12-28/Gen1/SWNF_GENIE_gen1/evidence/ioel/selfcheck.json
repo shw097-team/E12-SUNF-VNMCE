@@ -1,0 +1,255 @@
+{
+  "schema": "SWNF-GEN1-SELFCHECK/1",
+  "module": "IOEL",
+  "evidence_label": "TEST_ENV_ONLY",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "host_authenticity_verified": false,
+  "generated_at_utc": "2026-12-28T13:12:03.763136Z",
+  "python_version": "3.12.16",
+  "python_executable": "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1221-1159-0_26.1221.1159.0_x64__3k8sg7r9htsxt\\dependencies\\python\\python.exe",
+  "sqlite_version": "3.55.0",
+  "pytest_command": "python -B -m pytest -p no:cacheprovider -o addopts= -v tests/test_ioel.py",
+  "test_file": "tests/test_ioel.py",
+  "module_file": "src/swngenie/ioel.py",
+  "artifact_hashes": {
+    "module_sha256": "cd24218578dde4665ed494ddde3f67b65d7376e43ca59d04a702880cc0074d75",
+    "test_file_sha256": "f14a64f1afd0efc7aa7ccf4310ad6fc024e21ef2f710910da2803fd22c42dc9b"
+  },
+  "summary": {
+    "total": 19,
+    "passed": 19,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "exit_code": 0,
+    "duration_seconds": 3.833,
+    "all_passed": true
+  },
+  "negative_coverage": {
+    "same_idempotency_key_replay_no_double_charge": [
+      {
+        "test": "test_same_idempotency_key_replay_never_double_charges",
+        "status": "PASSED"
+      }
+    ],
+    "unknown_must_reconcile_before_retry_refused": [
+      {
+        "test": "test_unknown_requires_reconcile_before_retry",
+        "status": "PASSED"
+      }
+    ],
+    "not_applied_can_retry": [
+      {
+        "test": "test_not_applied_may_retry_and_generated_key_is_unique",
+        "status": "PASSED"
+      }
+    ],
+    "append_only_event_update_delete_refused": [
+      {
+        "test": "test_append_only_events_update_delete_denied_by_trigger",
+        "status": "PASSED"
+      }
+    ],
+    "cold_start_recover_and_resume": [
+      {
+        "test": "test_cold_start_new_instance_recovers_and_resumes",
+        "status": "PASSED"
+      }
+    ],
+    "handoff_digest_verify_and_tamper": [
+      {
+        "test": "test_handoff_canonical_digest_verify_and_tamper",
+        "status": "PASSED"
+      }
+    ],
+    "execution_state_only_no_erc_completion_verdict": [
+      {
+        "test": "test_begin_complete_is_execution_state_only",
+        "status": "PASSED"
+      },
+      {
+        "test": "test_completion_or_erc_verdict_outcome_is_forbidden",
+        "status": "PASSED"
+      },
+      {
+        "test": "test_completion_or_erc_verdict_outcome_is_forbidden",
+        "status": "PASSED"
+      },
+      {
+        "test": "test_completion_or_erc_verdict_outcome_is_forbidden",
+        "status": "PASSED"
+      },
+      {
+        "test": "test_completion_or_erc_verdict_outcome_is_forbidden",
+        "status": "PASSED"
+      },
+      {
+        "test": "test_completion_or_erc_verdict_outcome_is_forbidden",
+        "status": "PASSED"
+      },
+      {
+        "test": "test_completion_or_erc_verdict_outcome_is_forbidden",
+        "status": "PASSED"
+      },
+      {
+        "test": "test_completion_or_erc_verdict_outcome_is_forbidden",
+        "status": "PASSED"
+      },
+      {
+        "test": "test_completion_or_erc_verdict_outcome_is_forbidden",
+        "status": "PASSED"
+      },
+      {
+        "test": "test_payload_cannot_carry_erc_or_completion_verdict",
+        "status": "PASSED"
+      }
+    ],
+    "invalid_outcome_reconcile_transition_and_args_refused": [
+      {
+        "test": "test_invalid_outcome_and_reconcile_status_refused",
+        "status": "PASSED"
+      },
+      {
+        "test": "test_invalid_cost_and_missing_args_refused",
+        "status": "PASSED"
+      },
+      {
+        "test": "test_invalid_state_transitions_refused",
+        "status": "PASSED"
+      }
+    ]
+  },
+  "tests": [
+    {
+      "name": "test_begin_complete_is_execution_state_only",
+      "classname": "tests.test_ioel",
+      "status": "PASSED",
+      "time_seconds": 0.121
+    },
+    {
+      "name": "test_same_idempotency_key_replay_never_double_charges",
+      "classname": "tests.test_ioel",
+      "status": "PASSED",
+      "time_seconds": 0.118
+    },
+    {
+      "name": "test_unknown_requires_reconcile_before_retry",
+      "classname": "tests.test_ioel",
+      "status": "PASSED",
+      "time_seconds": 0.134
+    },
+    {
+      "name": "test_not_applied_may_retry_and_generated_key_is_unique",
+      "classname": "tests.test_ioel",
+      "status": "PASSED",
+      "time_seconds": 0.16
+    },
+    {
+      "name": "test_completion_or_erc_verdict_outcome_is_forbidden[ERC]",
+      "classname": "tests.test_ioel",
+      "status": "PASSED",
+      "time_seconds": 0.241
+    },
+    {
+      "name": "test_completion_or_erc_verdict_outcome_is_forbidden[TASK_DONE]",
+      "classname": "tests.test_ioel",
+      "status": "PASSED",
+      "time_seconds": 0.255
+    },
+    {
+      "name": "test_completion_or_erc_verdict_outcome_is_forbidden[RELEASE]",
+      "classname": "tests.test_ioel",
+      "status": "PASSED",
+      "time_seconds": 0.272
+    },
+    {
+      "name": "test_completion_or_erc_verdict_outcome_is_forbidden[EVOLUTION_ACCEPTED]",
+      "classname": "tests.test_ioel",
+      "status": "PASSED",
+      "time_seconds": 0.255
+    },
+    {
+      "name": "test_completion_or_erc_verdict_outcome_is_forbidden[COMPLETED]",
+      "classname": "tests.test_ioel",
+      "status": "PASSED",
+      "time_seconds": 0.291
+    },
+    {
+      "name": "test_completion_or_erc_verdict_outcome_is_forbidden[SUCCESS]",
+      "classname": "tests.test_ioel",
+      "status": "PASSED",
+      "time_seconds": 0.267
+    },
+    {
+      "name": "test_completion_or_erc_verdict_outcome_is_forbidden[DONE]",
+      "classname": "tests.test_ioel",
+      "status": "PASSED",
+      "time_seconds": 0.244
+    },
+    {
+      "name": "test_completion_or_erc_verdict_outcome_is_forbidden[PASS]",
+      "classname": "tests.test_ioel",
+      "status": "PASSED",
+      "time_seconds": 0.257
+    },
+    {
+      "name": "test_invalid_outcome_and_reconcile_status_refused",
+      "classname": "tests.test_ioel",
+      "status": "PASSED",
+      "time_seconds": 0.301
+    },
+    {
+      "name": "test_payload_cannot_carry_erc_or_completion_verdict",
+      "classname": "tests.test_ioel",
+      "status": "PASSED",
+      "time_seconds": 0.154
+    },
+    {
+      "name": "test_invalid_cost_and_missing_args_refused",
+      "classname": "tests.test_ioel",
+      "status": "PASSED",
+      "time_seconds": 0.141
+    },
+    {
+      "name": "test_invalid_state_transitions_refused",
+      "classname": "tests.test_ioel",
+      "status": "PASSED",
+      "time_seconds": 0.154
+    },
+    {
+      "name": "test_append_only_events_update_delete_denied_by_trigger",
+      "classname": "tests.test_ioel",
+      "status": "PASSED",
+      "time_seconds": 0.13
+    },
+    {
+      "name": "test_cold_start_new_instance_recovers_and_resumes",
+      "classname": "tests.test_ioel",
+      "status": "PASSED",
+      "time_seconds": 0.186
+    },
+    {
+      "name": "test_handoff_canonical_digest_verify_and_tamper",
+      "classname": "tests.test_ioel",
+      "status": "PASSED",
+      "time_seconds": 0.152
+    }
+  ],
+  "boundaries": {
+    "network_used": false,
+    "uac_used": false,
+    "aes_workspace_modified": false,
+    "research_pack_modified": false,
+    "raw_pytest_output_file": "C:/Projects/Agent_Workspace/E12 & SUNF-VNMCE_Workspace/SWNF_Workspace/SWNF GENIE_Workspace/gen1/evidence/ioel/pytest-output.txt"
+  },
+  "limitations": [
+    "TEST_ENV_ONLY: local synthetic unit tests only; no real dispatch, no network, no UAC.",
+    "host_authenticity_verified=false; no claim about real host isolation.",
+    "Canonical digests are unkeyed SHA-256 (stdlib only); they detect tampering/malformed receipts but are not a secret-key signature or PKI.",
+    "Only the module/test/evidence paths assigned to subagent B were written; AES_Workspace and research-pack originals were read-only.",
+    "IOEL retry of NOT_APPLIED creates a new attempt key charged once under that new key; same-key replay/resume/retry-child never double-charges.",
+    "Cold-start resume is explicit: recover(mission_id) moves stale STARTED attempts to INTERRUPTED and returns resumable records; begin_attempt with the same key resumes without recharging.",
+    "verify_handoff is tamper-evident via canonical digest + derived handoff_id + stored append-only journal record; it is not a secret-key signature."
+  ],
+  "selfcheck_status": "PASS"
+}

@@ -1,0 +1,131 @@
+{
+  "authoritative": false,
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "events": [
+    {
+      "actor": "ORCHESTRATOR",
+      "event_id": "EV-WO-001",
+      "index": 0,
+      "subject_ref": "WO-GEN1-REAL-001",
+      "timestamp": "2026-12-28T13:33:28.619279Z",
+      "type": "WORKORDER_CREATED"
+    },
+    {
+      "actor": "PAVE",
+      "event_id": "EV-WO-002",
+      "index": 1,
+      "subject_ref": "WO-GEN1-REAL-001",
+      "timestamp": "2026-12-28T13:33:28.620278Z",
+      "type": "INTENT_CARD_AGREED"
+    },
+    {
+      "actor": "PAVE",
+      "event_id": "EV-WO-003",
+      "index": 2,
+      "subject_ref": "WO-GEN1-REAL-001",
+      "timestamp": "2026-12-28T13:33:28.812084Z",
+      "type": "INTENT_CARD_ACCEPTED"
+    },
+    {
+      "actor": "PAVE",
+      "event_id": "EV-WO-004",
+      "index": 3,
+      "subject_ref": "WO-GEN1-REAL-001",
+      "timestamp": "2026-12-28T13:33:28.936285Z",
+      "type": "DECISION_FEASIBLE"
+    },
+    {
+      "actor": "PAVE",
+      "event_id": "EV-WO-005",
+      "index": 4,
+      "subject_ref": "WO-GEN1-REAL-001",
+      "timestamp": "2026-12-28T13:33:28.947272Z",
+      "type": "LEASE_ISSUED"
+    },
+    {
+      "actor": "PAVE",
+      "event_id": "EV-WO-006",
+      "index": 5,
+      "subject_ref": "WO-GEN1-REAL-001",
+      "timestamp": "2026-12-28T13:33:28.947272Z",
+      "type": "GRANT_ALLOWED"
+    },
+    {
+      "actor": "LAFE-SEAT-1",
+      "event_id": "EV-WO-007",
+      "index": 6,
+      "subject_ref": "WO-GEN1-REAL-001",
+      "timestamp": "2026-12-28T13:33:29.316357Z",
+      "type": "BUILD_COMPLETED"
+    },
+    {
+      "actor": "CHK-GEN1-WO-001",
+      "event_id": "EV-WO-008",
+      "index": 7,
+      "subject_ref": "WO-GEN1-REAL-001",
+      "timestamp": "2026-12-28T13:33:29.452381Z",
+      "type": "CHECKER_VERDICT"
+    },
+    {
+      "actor": "ACC-GEN1-RULE-001",
+      "event_id": "EV-WO-009",
+      "index": 8,
+      "subject_ref": "WO-GEN1-REAL-001",
+      "timestamp": "2026-12-28T13:33:29.452883Z",
+      "type": "ERC_ACCEPTED"
+    },
+    {
+      "actor": "CAME",
+      "event_id": "EV-WO-010",
+      "index": 9,
+      "subject_ref": "WO-GEN1-REAL-001",
+      "timestamp": "2026-12-28T13:33:29.479385Z",
+      "type": "MEMORY_WRITTEN"
+    },
+    {
+      "actor": "AES",
+      "event_id": "EV-WO-011",
+      "index": 10,
+      "subject_ref": "WO-GEN1-REAL-001",
+      "timestamp": "2026-12-28T13:33:29.494856Z",
+      "type": "AES_RECEIPT_APPENDED"
+    },
+    {
+      "actor": "GENIE",
+      "event_id": "EV-WO-012",
+      "index": 11,
+      "subject_ref": "WO-GEN1-REAL-001",
+      "timestamp": "2026-12-28T13:33:29.494856Z",
+      "type": "SPFR_PRESENTED"
+    },
+    {
+      "actor": "GENIE",
+      "event_id": "EV-WO-013",
+      "index": 12,
+      "subject_ref": "WO-GEN1-REAL-001",
+      "timestamp": "2026-12-28T13:33:29.521837Z",
+      "type": "OWNER_ACCEPTANCE_PENDING_PRESENTED"
+    }
+  ],
+  "module": "SPFR",
+  "nameplates": [],
+  "non_authoritative_claims": [
+    {
+      "actor": "GENIE",
+      "event_id": "EV-WO-013",
+      "projected": false,
+      "reason": "ACTOR_NOT_OWNER",
+      "type": "OWNER_ACCEPTANCE_PENDING_PRESENTED"
+    }
+  ],
+  "owner_acceptance_authority": "TRUTH_LEDGER_ONLY",
+  "owner_decision_by_subject": {},
+  "owner_decisions": [],
+  "projection_digest": "sha256:3f86e16212c70a3311ddb92f6208df3b43fad6f1f12e1c47e4fe01b8456048d2",
+  "read_only": true,
+  "schema": "SPFR-PROJECTION/1",
+  "spfr_can_mutate_state": false,
+  "spfr_can_write_truth": false,
+  "truth_digest": "sha256:34267ae73b32e231063adac8a6d6860e250907c432b2a02ace977421ff561adc",
+  "truth_event_count": 13
+}

@@ -1,0 +1,23 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.16, pytest-9.1.1, pluggy-1.7.0 -- C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1221-1159-0_26.1221.1159.0_x64__3k8sg7r9htsxt\dependencies\python\python.exe
+rootdir: C:\Projects\Agent_Workspace\E12 & SUNF-VNMCE_Workspace\SWNF_Workspace\SWNF GENIE_Workspace\gen1
+collecting ... collected 15 items
+
+tests/test_came.py::test_unaccepted_write_only_quarantine_30_days_shared_false PASSED [  6%]
+tests/test_came.py::test_shared_request_without_acceptance_is_refused PASSED [ 13%]
+tests/test_came.py::test_shared_write_requires_valid_accepted_erc_receipt PASSED [ 20%]
+tests/test_came.py::test_provenance_and_source_are_mandatory PASSED      [ 26%]
+tests/test_came.py::test_ttl_expiry_and_expire_marks_rows PASSED         [ 33%]
+tests/test_came.py::test_invalid_shared_ttl_refused PASSED               [ 40%]
+tests/test_came.py::test_as_of_past_and_future_temporal_filtering PASSED [ 46%]
+tests/test_came.py::test_superseded_memory_is_not_recalled PASSED        [ 53%]
+tests/test_came.py::test_prompt_injection_rejected_shared_or_isolated PASSED [ 60%]
+tests/test_came.py::test_fts5_real_recall_limit_and_chinese PASSED       [ 66%]
+tests/test_came.py::test_manifest_digest_verify_and_tamper PASSED        [ 73%]
+tests/test_came.py::test_memory_never_derives_permission PASSED          [ 80%]
+tests/test_came.py::test_invalid_proposals_and_duplicate_refusals PASSED [ 86%]
+tests/test_came.py::test_quarantine_ttl_is_always_30_days PASSED         [ 93%]
+tests/test_came.py::test_manifest_is_json_roundtrippable_and_verifies PASSED [100%]
+
+- generated xml file: C:\Users\user\AppData\Local\Temp\came_ioel_evidence_came_kvdzgtbk\junit.xml -
+============================= 15 passed in 2.27s ==============================

@@ -1,0 +1,167 @@
+{
+  "schema": "SWNF-GEN1-E12-A-EXPERIMENT-RECEIPT/1",
+  "candidate_id": "CAND-E12-DELEGATION-DECAY-001",
+  "mechanism_id": "delegation_decay",
+  "experiment_plan_ref": "AEXP-PLAN-E12-DELEGATION-DECAY-001",
+  "executed": true,
+  "result": "PASS",
+  "falsification_condition_met": false,
+  "checks": [
+    {
+      "name": "primary_source_hash_and_locator",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "source_file": "source/SUNF-VNMCE V2.0-HMGF_討論.md",
+        "resolved_path": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\source\\SUNF-VNMCE V2.0-HMGF_討論.md",
+        "actual_sha256": "bc726a01830c97e4fbff6182c762f8c8c9148b3326f3e9a5fb0d20ed87aa994a",
+        "line_count": 15118,
+        "start_line": 12590,
+        "end_line": 12608,
+        "anchor_verified": true,
+        "excerpt_sha256": "f9d195448dd62af10cfdf0172a88b0114e8d19ffde9380148f42bc127095e1fb"
+      }
+    },
+    {
+      "name": "four_layer_evidence_digests_match_source",
+      "ok": true,
+      "detail": {
+        "claim": {
+          "digest_matches": true,
+          "bounds_ok": true,
+          "locator": "SUNF-VNMCE V2.0-HMGF_討論.md:L12590-L12600"
+        },
+        "contract": {
+          "digest_matches": true,
+          "bounds_ok": true,
+          "locator": "SUNF-VNMCE V2.0-HMGF_討論.md:L12576-L12588"
+        },
+        "check": {
+          "digest_matches": true,
+          "bounds_ok": true,
+          "locator": "SUNF-VNMCE V2.0-HMGF_討論.md:L13715-L13726"
+        },
+        "measurement": {
+          "digest_matches": true,
+          "bounds_ok": true,
+          "locator": "SUNF-VNMCE V2.0-HMGF_討論.md:L2593-L2604"
+        }
+      }
+    },
+    {
+      "name": "unit_contract_four_complete",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "contract_four_complete": true,
+        "pieces_verified": 4,
+        "verified": {
+          "intent": {
+            "source_file": "source/SUNF-VNMCE V2.0-HMGF_討論.md",
+            "sha256": "bc726a01830c97e4fbff6182c762f8c8c9148b3326f3e9a5fb0d20ed87aa994a",
+            "start_line": 12590,
+            "end_line": 12600,
+            "anchor_verified": true,
+            "excerpt_sha256": "13f96924bf563f7d59d5f7c0bc952e5ab39017f4b4629366f130c07ca5bad1bf"
+          },
+          "scope": {
+            "source_file": "source/SUNF-VNMCE V2.0-HMGF_討論.md",
+            "sha256": "bc726a01830c97e4fbff6182c762f8c8c9148b3326f3e9a5fb0d20ed87aa994a",
+            "start_line": 13715,
+            "end_line": 13726,
+            "anchor_verified": true,
+            "excerpt_sha256": "4329dadcf560cc89ad98637e563b14ba95cfd41d5360ebc58543f7e3b00f8ed4"
+          },
+          "acceptance": {
+            "source_file": "source/SUNF-VNMCE V2.0-HMGF_討論.md",
+            "sha256": "bc726a01830c97e4fbff6182c762f8c8c9148b3326f3e9a5fb0d20ed87aa994a",
+            "start_line": 2593,
+            "end_line": 2604,
+            "anchor_verified": true,
+            "excerpt_sha256": "d9c0bbca67c93a47e4a0837dd11e0e19c99287deec0997a9a3c92eb3d1780180"
+          },
+          "budget": {
+            "source_file": "source/SUNF-VNMCE V2.0-HMGF_討論.md",
+            "sha256": "bc726a01830c97e4fbff6182c762f8c8c9148b3326f3e9a5fb0d20ed87aa994a",
+            "start_line": 2460,
+            "end_line": 2471,
+            "anchor_verified": true,
+            "excerpt_sha256": "60290eae6241d3bf920dbd55a45a808a5b36613230478c561c69b1281fb210d7"
+          }
+        },
+        "contract_digest": "sha256:cec2eee534496f4d1c408c534e238c2746c556c1e3305e42e0bf7706c131e590"
+      }
+    },
+    {
+      "name": "no_anchor_declared_and_downgraded",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "no_anchor_downgraded": true,
+        "mechanisms_checked": 1
+      }
+    },
+    {
+      "name": "philosophy_religion_not_engineering_evidence",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "philosophy_isolated": true,
+        "register_count": 1,
+        "engineering_weight_sum": 0.0
+      }
+    },
+    {
+      "name": "g4_raw_hash_receipts_verified",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "receipts_path": "evidence/gate-real/g4/receipts.json",
+        "receipts_sha256": "7f96d1c610a6b26bb39d165852954561252f7d59488ec7cabd353437f8cf3735",
+        "raw_verified": 11,
+        "raw_total": 11,
+        "raw_checked_on_disk": 11,
+        "raw_missing": [],
+        "raw_mismatches": [],
+        "mechanisms": [
+          "delegation_decay",
+          "permit_interception",
+          "effect_reconciliation",
+          "evolution_eligibility"
+        ],
+        "preregistration_sha256": "c48eda29c8b0de826c3c102ad7f78ee51e29e70e2aee9758e0a1c4b772dbe733",
+        "offline_replay_of_real_fetched_bytes": true,
+        "live_network_used": false
+      }
+    },
+    {
+      "name": "four_gates_all_pass_preaudit",
+      "ok": true,
+      "detail": {
+        "pre_audit_status": "FAIL",
+        "pre_audit_fail_codes": [
+          "PLUS1_NOT_RUN"
+        ],
+        "pre_audit_schema_error_count": 0
+      }
+    },
+    {
+      "name": "claim_ceiling_and_purpose_consistent",
+      "ok": true,
+      "detail": {
+        "ceilings": {
+          "promotion": "DESIGN_ONLY",
+          "declared": "DESIGN_ONLY",
+          "g4_downgrade_after": "DESIGN_ONLY"
+        },
+        "purpose_type": "A_EXPERIMENT_CANDIDATE"
+      }
+    }
+  ],
+  "failed_checks": [],
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "token_meter": "UNKNOWN",
+  "receipt_digest": "sha256:c368f5e97aced27277e7314bf5a533e758d3c083c4594cf981baad4f60d7e50b",
+  "receipt_id": "EXP-RCPT-E12-DELEGATION_DECAY-001",
+  "generated_at_utc": "2026-12-28T13:32:15.154662Z"
+}

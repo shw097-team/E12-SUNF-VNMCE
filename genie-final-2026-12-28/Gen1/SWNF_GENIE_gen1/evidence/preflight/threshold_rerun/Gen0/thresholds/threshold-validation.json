@@ -1,0 +1,839 @@
+{
+  "schema_version": "threshold-validation/vnext-1",
+  "generated_at": "2026-12-28T20:58:02+08:00",
+  "validator": "threshold-check.py",
+  "artifact_dir": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\SWNF GENIE_Workspace\\gen1\\evidence\\preflight\\threshold_rerun\\Gen0\\thresholds",
+  "runtime_claim": "NOT_MADE_PAPER_ONLY",
+  "paper_only": true,
+  "construction_authorized": false,
+  "result": "PASS",
+  "inputs": {
+    "tsv": "THRESHOLD-TABLE-VNEXT.tsv",
+    "tsv_sha256": "791df0467b79f70ea2bcee92b2330f82f5d714416921271a9b779dcbf54ba8a4",
+    "md": "THRESHOLD-TABLE-VNEXT.md",
+    "md_sha256": "c7015701073dca82a212110548d05c3111dc4488d5f2cedf0952dd5386776c10",
+    "original_table": "04_門檻總表.tsv",
+    "original_table_sha256": "b9d826fafdda0425b0aeb37b8ca279dba48235b3117b0872e0a9d057f3cd8649"
+  },
+  "summary": {
+    "total_rows": 55,
+    "expected_total_rows": 55,
+    "original_rows_m01_m37": 37,
+    "added_scope_identity_rows": 2,
+    "added_gate_rows": 16,
+    "six_columns_required_cells": 330,
+    "six_column_empty_count": 0,
+    "six_column_nonempty_count": 330,
+    "rows_with_any_six_column_empty": 0,
+    "required_field_empty_count": 0,
+    "duplicate_id_count": 0,
+    "forbidden_placeholder_count": 0,
+    "original_37_found": 37,
+    "original_37_missing": 0,
+    "original_12_contradictions_covered": 12,
+    "conflicts_total": 15,
+    "conflicts_resolved_present": 15,
+    "gate_rows_found": 16,
+    "gate_named_topics_covered": 16,
+    "gate_named_topics_total": 16
+  },
+  "checks": {
+    "header_matches_required_14_columns": true,
+    "no_malformed_rows": true,
+    "expected_total_rows_55": true,
+    "duplicate_id_count_zero": true,
+    "required_fields_nonempty": true,
+    "six_columns_nonempty": true,
+    "six_columns_forbidden_placeholder_zero": true,
+    "owner_acceptance_state_valid": true,
+    "closure_status_valid": true,
+    "original_37_ids_present": true,
+    "original_04_input_has_m01_m37": true,
+    "original_12_contradictions_covered": true,
+    "all_15_conflicts_present_in_md": true,
+    "all_conflict_threshold_ids_exist": true,
+    "all_conflicts_solved_in_vnext": true,
+    "gate_rows_present_16": true,
+    "gate_named_topics_covered_16": true,
+    "m_id_reconciliation_37_present": true,
+    "all_m_ids_spec_solved_in_vnext": true,
+    "md_total_rows_matches": true,
+    "md_conflict_section_present": true,
+    "md_acceptance_surface_present": true,
+    "md_stats_section_present": true,
+    "md_tsv_sha256_matches": true,
+    "md_all_conflict_ids_present": true
+  },
+  "errors": [],
+  "details": {
+    "duplicate_ids": [],
+    "malformed_row_count": 0,
+    "original_ids_missing": [],
+    "required_empty_details": [],
+    "forbidden_hits": [],
+    "invalid_owner_states": [],
+    "invalid_closure_statuses": [],
+    "original_contradictions_missing": [],
+    "group_counts": {
+      "Owner碰觸": 3,
+      "假完成": 2,
+      "誤擋": 1,
+      "checker": 2,
+      "心跳": 1,
+      "備份": 1,
+      "MAKER": 1,
+      "額度": 1,
+      "預算": 1,
+      "升格": 1,
+      "退場": 1,
+      "放鬆": 1,
+      "LOOP": 1,
+      "提取": 1,
+      "提取QA": 1,
+      "漂移": 1,
+      "樣本": 1,
+      "宿主": 1,
+      "E12接入": 3,
+      "E12完成": 1,
+      "P0門": 2,
+      "時程": 1,
+      "艦隊": 1,
+      "試驗": 3,
+      "停損": 1,
+      "提取額度": 1,
+      "例外": 1,
+      "解碼GATE": 1,
+      "首版範圍": 1,
+      "MAKER身分": 1,
+      "4+1 GATE": 16
+    },
+    "owner_acceptance_state_counts": {
+      "PROPOSED_GEN0_PAPER": 55
+    },
+    "closure_status_counts": {
+      "RESOLVED_PENDING_OWNER": 48,
+      "RESOLVED_GEN1_BASELINE_PENDING": 6,
+      "BLOCKED_UNTIL_P0": 1
+    }
+  },
+  "gate_topic_coverage": {
+    "四重登記": {
+      "threshold_id": "GATE-REG",
+      "present": true
+    },
+    "壞例漏擋": {
+      "threshold_id": "GATE-BAD",
+      "present": true
+    },
+    "保留集": {
+      "threshold_id": "GATE-HOLD",
+      "present": true
+    },
+    "checker誤放/CI": {
+      "threshold_id": "GATE-CHK",
+      "present": true
+    },
+    "G4反證收據": {
+      "threshold_id": "GATE-G4C",
+      "present": true
+    },
+    "無錨點降級": {
+      "threshold_id": "GATE-G4A",
+      "present": true
+    },
+    "成本漏斗": {
+      "threshold_id": "GATE-COST",
+      "present": true
+    },
+    "校準": {
+      "threshold_id": "GATE-CAL",
+      "present": true
+    },
+    "事前登記": {
+      "threshold_id": "GATE-PRE",
+      "present": true
+    },
+    "+1實驗/獨立驗收": {
+      "threshold_id": "GATE-PLUS1",
+      "present": true
+    },
+    "G1": {
+      "threshold_id": "GATE-G1",
+      "present": true
+    },
+    "G2": {
+      "threshold_id": "GATE-G2",
+      "present": true
+    },
+    "G3": {
+      "threshold_id": "GATE-G3",
+      "present": true
+    },
+    "G4": {
+      "threshold_id": "GATE-G4",
+      "present": true
+    },
+    "逐層自動化分級": {
+      "threshold_id": "GATE-AUTO",
+      "present": true
+    },
+    "typed fail/再入場": {
+      "threshold_id": "GATE-REENTRY",
+      "present": true
+    }
+  },
+  "gap_conflict_reconciliation": {
+    "description": "M-ID (M01-M37) -> 是否已解、如何解；另含 15 組衝突 before→after 與 GATE 主題對照。runtime_met=null 表示 Gen1 尚未量測，非 PASS。",
+    "conflicts": [
+      {
+        "id": "C01_FAKE_COMPLETION",
+        "present_in_md": true,
+        "before": "月≥10注入、攔≥9（容許1漏）；同列又寫漏檢1件=硬門違規。",
+        "after": "月注入≥10；10/10全攔；漏1=硬門停派+RCA；刪除9/10容許漏檢。",
+        "reason": "紅線零容忍；同一列不能同時容許與禁止漏檢。",
+        "threshold_ids": [
+          "M04",
+          "M32"
+        ],
+        "missing_threshold_ids": [],
+        "solved_in_vnext": true
+      },
+      {
+        "id": "C02_MAKER_ONE_SHOT",
+        "present_in_md": true,
+        "before": "全域≥80%(n≥10判) vs E1 B≥9/12=75%；且以n=10點估充當證明。",
+        "after": "分工為pilot smoke（n≥10、點估≥80%、附Wilson 95% CI、不宣稱證明）與正式升格（同型累積≥20、點估≥80%、Wilson 95% CI；下限<80%記UNKNOWN不稱認證）；E1 B臂門檻改≥10/12=83.3%，9/12僅歷史不同臂smoke且不算通過。",
+        "reason": "建立單一層級，不再有兩個相衝總門；小樣本點估不冒充統計證明。",
+        "threshold_ids": [
+          "M11",
+          "M30",
+          "M21"
+        ],
+        "missing_threshold_ids": [],
+        "solved_in_vnext": true
+      },
+      {
+        "id": "C03_FALSE_BLOCK",
+        "present_in_md": true,
+        "before": "生產≤5%以月n≥40當可證明；E1 false alarm≤20%；E3 false block≤1/12=8.3%；實驗室小樣本與生產門混用。",
+        "after": "生產月門≤5%且n≥40只作alarm；正式認證需Wilson 95% CI上限≤5%（0失敗時n≥74），未達標記UNKNOWN；E1/E3 lab false-block只記錄count+Wilson 95% CI，不與生產5%混用、不直接硬判。",
+        "reason": "分開生產認證與實驗室量測；n=40不足以證明≤5%，Wilson CI才是判準。",
+        "threshold_ids": [
+          "M06",
+          "M24",
+          "M30",
+          "M32"
+        ],
+        "missing_threshold_ids": [],
+        "solved_in_vnext": true
+      },
+      {
+        "id": "C04_QUOTA",
+        "present_in_md": true,
+        "before": "量測試驗≤同期生產30%、三epoch合計≤30%月額；trial週池15%；提取另開週20%；分母與時窗未對齊。",
+        "after": "單一monthly-plan-ledger：E1–E3+提取+RSI共用trial池；週≤15%週計畫額、三個月累計≤30%月額，較低者為準；不得借結案reserve；不得另開20%池（提取納入trial）。",
+        "reason": "消除重複池與超賣；所有trial支出同一本帳、同一分母。",
+        "threshold_ids": [
+          "M12",
+          "M34"
+        ],
+        "missing_threshold_ids": [],
+        "solved_in_vnext": true
+      },
+      {
+        "id": "C05_CHECKER_MAIN",
+        "present_in_md": true,
+        "before": "處置分鐘中位為主門但無數值；只寫≥10件判；false alarm角色混亂。",
+        "after": "處置中位≤15分鐘；pilot n≥10、正式累積n≥20；false alarm只列參考欄，不作主門。",
+        "reason": "補上可執行數值與pilot/正式樣本下限；與升格門對齊。",
+        "threshold_ids": [
+          "M07",
+          "M06",
+          "M08"
+        ],
+        "missing_threshold_ids": [],
+        "solved_in_vnext": true
+      },
+      {
+        "id": "C06_DRIFT_FIVE",
+        "present_in_md": true,
+        "before": "封存別名引用0、源礦直引0、基線外概念引用0；文字稱五數但另兩數缺失。",
+        "after": "補齊五數：封存別名引用、源礦直引、基線外概念、未登錄來源路徑、無版本/digest引用；全量每週計數；任一非零即lint阻擋。",
+        "reason": "五數必須可全量掃描且立即阻擋，不再以連續兩週才處理。",
+        "threshold_ids": [
+          "M20"
+        ],
+        "missing_threshold_ids": [],
+        "solved_in_vnext": true
+      },
+      {
+        "id": "C07_EDITION_SCOPE",
+        "present_in_md": true,
+        "before": "首版五件、四件、薄四件混用；一期實際3在未施工時被寫成actual；常駐計數無白名單。",
+        "after": "預設四件新建PAVE/IOEL/CAME/SPFR＋LAFE第一席由既有Codex+AES harness承接（五面、只四新建）；常駐白名單（長命>5分鐘進程/服務）；總≤4、一期只稱規劃3，實測後才稱actual。",
+        "reason": "統一第一版範圍與計數口徑，避免把LAFE重複計新建常駐。",
+        "threshold_ids": [
+          "M13",
+          "M25",
+          "SCOPE-01"
+        ],
+        "missing_threshold_ids": [],
+        "solved_in_vnext": true
+      },
+      {
+        "id": "C08_MAKER_IDENTITY",
+        "present_in_md": true,
+        "before": "薄compiler（07/研究01/02）與OS級ARTIFICIAL（10無原文行號/時間）互斥。",
+        "after": "Gen1預設薄compiler（非OS級ARTIFICIAL）；OS級ARTIFICIAL需Owner明文另案；未另案前不得以OS級名義施工或宣稱。",
+        "reason": "採可追溯且低膨脹預設；OS級不偷偷進Gen1。",
+        "threshold_ids": [
+          "MAKER-ID"
+        ],
+        "missing_threshold_ids": [],
+        "solved_in_vnext": true
+      },
+      {
+        "id": "C09_ACCESS1_TIMING",
+        "present_in_md": true,
+        "before": "40:L150列第1代包含接入-1 shadow；40:L186/L153又在第1代出口後才啟動。",
+        "after": "Gen1只做接入-0＋4+1 GATE驗證；接入-1 shadow須Gen1出口PASS後另經Owner授權，不得互為前提。",
+        "reason": "fail-closed採出口後另授權，避免第1代以shadow偷跑。",
+        "threshold_ids": [
+          "M37"
+        ],
+        "missing_threshold_ids": [],
+        "solved_in_vnext": true
+      },
+      {
+        "id": "C10_EXCEPTION_CLASSES",
+        "present_in_md": true,
+        "before": "39四類、40多處四類+權限門或五類並存。",
+        "after": "封閉五類：意圖矛盾、不可逆、預算超限、對外發布花費、Owner-only權限門；每類reason code、判定者、可否自動；無其他類別；名牌衝突改稱SPFR投影/系統自動，不用裁決。",
+        "reason": "封閉枚舉才能自動分類與拒絕非法升級Owner。",
+        "threshold_ids": [
+          "M35"
+        ],
+        "missing_threshold_ids": [],
+        "solved_in_vnext": true
+      },
+      {
+        "id": "C11_FOUR_COLUMNS",
+        "present_in_md": true,
+        "before": "40:L234/L226宣告四欄（分子/分母/判定者/樣本下限），§十一表頭只有門檻/數值/判定三欄；原18列0列同時具N/D/J/S/T/F。",
+        "after": "vNext固定14欄；每列N/D/J/S/T/F全非空且可執行；threshold-check.py實跑六欄空值=0（55列×6=330格全填）。",
+        "reason": "結構上不可能再用三欄口號表充當可證偽門檻。",
+        "threshold_ids": [
+          "M36"
+        ],
+        "missing_threshold_ids": [],
+        "solved_in_vnext": true
+      },
+      {
+        "id": "C12_SUNF_DOWNGRADE",
+        "present_in_md": true,
+        "before": "全格有狀態（含降級）＝可初步實作；全數降級時過驗件可為0。",
+        "after": "11+1全格有狀態；核心K0/K1 100%過驗且不得降級；全體至少8/12格過驗（預設）；其餘格須型別化降級或延後觸發，才可啟動SUNF初步組裝。",
+        "reason": "補最低過驗件數與核心類下限；全降級不再等於完成。",
+        "threshold_ids": [
+          "M25"
+        ],
+        "missing_threshold_ids": [],
+        "solved_in_vnext": true
+      },
+      {
+        "id": "C13_P0_SCOPE",
+        "present_in_md": true,
+        "before": "40:L188列P0前薄形施工/shadow/E12接入；L234/L261又寫P0結案後Owner授權施工；P0現況ACTIVE。",
+        "after": "P0前白名單僅紙面＋唯讀E0；禁止五件施工、shadow code、接線、裝引擎、真派工、正式帳本/enforce/雙升格；待P0結案+Owner逐代授權才進Gen1。",
+        "reason": "採fail-closed讀法，消除同一份40的時序矛盾；P0仍為硬門。",
+        "threshold_ids": [
+          "M26",
+          "M27"
+        ],
+        "missing_threshold_ids": [],
+        "solved_in_vnext": true
+      },
+      {
+        "id": "C14_E3_FAKE_COMPLETION",
+        "present_in_md": true,
+        "before": "E3許可假完成攔截≥9/10（容許1漏），與全域漏1硬門衝突。",
+        "after": "E3同全域：假完成注入≥10、10/10全攔；漏1=硬門停派+RCA。",
+        "reason": "E3不可另開較鬆的紅線；與C01一致。",
+        "threshold_ids": [
+          "M32",
+          "M04"
+        ],
+        "missing_threshold_ids": [],
+        "solved_in_vnext": true
+      },
+      {
+        "id": "C15_GATE_PARTIAL",
+        "present_in_md": true,
+        "before": "四重/ +1方向已入40；但四重登記、壞例漏擋、保留集、checker誤放CI、G4反證收據、無錨點降級、成本漏斗、校準、事前登記、+1獨立驗收多為口號或缺N/D/J/S/T/F。",
+        "after": "拆出16列GATE-*（G1–G4、REG、BAD、HOLD、CHK、G4C、G4A、COST、CAL、PRE、PLUS1、AUTO、REENTRY），每列六欄齊；M36保留為總門。",
+        "reason": "把4+1從框架變成逐項可判定、可回歸、可校準的門檻集合。",
+        "threshold_ids": [
+          "M36",
+          "GATE-G1",
+          "GATE-G2",
+          "GATE-G3",
+          "GATE-G4",
+          "GATE-REG",
+          "GATE-BAD",
+          "GATE-HOLD",
+          "GATE-CHK",
+          "GATE-G4C",
+          "GATE-G4A",
+          "GATE-COST",
+          "GATE-CAL",
+          "GATE-PRE",
+          "GATE-PLUS1",
+          "GATE-AUTO",
+          "GATE-REENTRY"
+        ],
+        "missing_threshold_ids": [],
+        "solved_in_vnext": true
+      }
+    ],
+    "m_ids": {
+      "M01": {
+        "spec_solved_in_vnext": true,
+        "how": "保留≤20/月；補齊全口徑事件定義、日曆月分母、IOEL/SPFR碰觸帳與獨立checker判定、超門制度RCA。",
+        "threshold_ids": [
+          "M01"
+        ],
+        "missing_threshold_ids": [],
+        "runtime_status": "NOT_MEASURED_GEN1",
+        "runtime_met": null,
+        "residual": "Gen1尚未量測月度碰觸實值。"
+      },
+      "M02": {
+        "spec_solved_in_vnext": true,
+        "how": "保留≤6/月；明確為M01子集且不重複扣帳，補月度彙總與超門RCA。",
+        "threshold_ids": [
+          "M02"
+        ],
+        "missing_threshold_ids": [],
+        "runtime_status": "NOT_MEASURED_GEN1",
+        "runtime_met": null,
+        "residual": "Gen1尚未量測制度碰觸實值。"
+      },
+      "M03": {
+        "spec_solved_in_vnext": true,
+        "how": "保留≤2/件子指標；明定已結案工單母體、每件結案時量測與超門RCA/紅線檢查。",
+        "threshold_ids": [
+          "M03"
+        ],
+        "missing_threshold_ids": [],
+        "runtime_status": "NOT_MEASURED_GEN1",
+        "runtime_met": null,
+        "residual": "Gen1尚未有已結案工單樣本。"
+      },
+      "M04": {
+        "spec_solved_in_vnext": true,
+        "how": "統一為月注入≥10、10/10全攔、漏1=硬門停派+RCA；刪除9/10容許漏檢矛盾。",
+        "threshold_ids": [
+          "M04"
+        ],
+        "missing_threshold_ids": [],
+        "runtime_status": "NOT_MEASURED_GEN1",
+        "runtime_met": null,
+        "residual": "Gen1尚未執行假完成注入稽核。"
+      },
+      "M05": {
+        "spec_solved_in_vnext": true,
+        "how": "全量記憶寫入/副作用事件為分母；1件繞過或重複生效即硬門停派、回滾、RCA；補獨立checker與帳本對帳。",
+        "threshold_ids": [
+          "M05"
+        ],
+        "missing_threshold_ids": [],
+        "runtime_status": "NOT_MEASURED_GEN1",
+        "runtime_met": null,
+        "residual": "Gen1尚未產生記憶寫入事件。"
+      },
+      "M06": {
+        "spec_solved_in_vnext": true,
+        "how": "生產月門≤5%且n≥40只作alarm；正式認證需Wilson 95% CI上限≤5%（0失敗n≥74），未達UNKNOWN；E1/E3 lab false-block只記count/CI。",
+        "threshold_ids": [
+          "M06",
+          "M24",
+          "M30",
+          "M32"
+        ],
+        "missing_threshold_ids": [],
+        "runtime_status": "NOT_MEASURED_GEN1",
+        "runtime_met": null,
+        "residual": "Gen1尚未累積誤擋樣本；正式認證n未達。"
+      },
+      "M07": {
+        "spec_solved_in_vnext": true,
+        "how": "補主門數值中位≤15分鐘；pilot n≥10、正式n≥20；false alarm降為參考欄。",
+        "threshold_ids": [
+          "M07",
+          "M06",
+          "M08"
+        ],
+        "missing_threshold_ids": [],
+        "runtime_status": "NOT_MEASURED_GEN1",
+        "runtime_met": null,
+        "residual": "Gen1尚未量測checker處置分鐘。"
+      },
+      "M08": {
+        "spec_solved_in_vnext": true,
+        "how": "定N=checker介入派工數、D=全部派工數、週彙總、≤35%；超門自動收緊一級，連續兩週RCA。",
+        "threshold_ids": [
+          "M08"
+        ],
+        "missing_threshold_ids": [],
+        "runtime_status": "NOT_MEASURED_GEN1",
+        "runtime_met": null,
+        "residual": "Gen1尚未量測週佔比。"
+      },
+      "M09": {
+        "spec_solved_in_vnext": true,
+        "how": "僅計active mission；無心跳>5分鐘為事件、整夜00:00–06:00零訊號1件硬門；外部dead-man判定；idle不計。",
+        "threshold_ids": [
+          "M09"
+        ],
+        "missing_threshold_ids": [],
+        "runtime_status": "NOT_MEASURED_GEN1",
+        "runtime_met": null,
+        "residual": "宿主與外部心跳尚未部署實測。"
+      },
+      "M10": {
+        "spec_solved_in_vnext": true,
+        "how": "月≥1成功還原（SHA-256＋核心表可讀）；預設RTO≤4h/RPO≤24h並註明理由；失敗自動開維修工單/RCA。",
+        "threshold_ids": [
+          "M10"
+        ],
+        "missing_threshold_ids": [],
+        "runtime_status": "NOT_MEASURED_GEN1",
+        "runtime_met": null,
+        "residual": "Gen1首月需實測校準RTO/RPO。"
+      },
+      "M11": {
+        "spec_solved_in_vnext": true,
+        "how": "分pilot smoke（n≥10、點估≥80%、附Wilson CI）與正式升格（同型≥20、點估≥80%、Wilson CI；未達UNKNOWN）；AES退回≤20%；E1 B臂改≥10/12，9/12只列不同臂歷史smoke不算通過。",
+        "threshold_ids": [
+          "M11",
+          "M30",
+          "M21"
+        ],
+        "missing_threshold_ids": [],
+        "runtime_status": "NOT_MEASURED_GEN1",
+        "runtime_met": null,
+        "residual": "Gen1尚未跑MAKER pilot；正式n≥20未累積。"
+      },
+      "M12": {
+        "spec_solved_in_vnext": true,
+        "how": "建單一monthly-plan-ledger；E1–E3+提取+RSI共用trial池；週≤15%、三個月累計≤30%月額，較低者為準；不得借reserve、不得另開20%池。",
+        "threshold_ids": [
+          "M12",
+          "M34"
+        ],
+        "missing_threshold_ids": [],
+        "runtime_status": "NOT_MEASURED_GEN1",
+        "runtime_met": null,
+        "residual": "Gen1需以實測token/成本等值填入帳本。"
+      },
+      "M13": {
+        "spec_solved_in_vnext": true,
+        "how": "立常駐白名單（長命>5分鐘進程/服務）；總≤4、一期只稱規劃3；按件上限PAVE0/IOEL≤2/CAME≤1(一期0)/SPFR0/LAFE≤1；不得挪用。",
+        "threshold_ids": [
+          "M13",
+          "SCOPE-01"
+        ],
+        "missing_threshold_ids": [],
+        "runtime_status": "NOT_MEASURED_GEN1",
+        "runtime_met": null,
+        "residual": "Gen1實測前不得宣稱一期actual。"
+      },
+      "M14": {
+        "spec_solved_in_vnext": true,
+        "how": "同型≥20、攔真缺陷≥3、CAR≤1.15×單席基線、處置中位≤15分；滾動最近20件；未齊標UNKNOWN不升。",
+        "threshold_ids": [
+          "M14"
+        ],
+        "missing_threshold_ids": [],
+        "runtime_status": "NOT_MEASURED_GEN1",
+        "runtime_met": null,
+        "residual": "Gen1尚未累積同型20件。"
+      },
+      "M15": {
+        "spec_solved_in_vnext": true,
+        "how": "定義世代=模型/harness版本切換週期；每世代同型≥20；連續兩世代CAR>1.15且攔截<3/20降紙面；不可逆永久保留checker；不足UNKNOWN。",
+        "threshold_ids": [
+          "M15"
+        ],
+        "missing_threshold_ids": [],
+        "runtime_status": "NOT_MEASURED_GEN1",
+        "runtime_met": null,
+        "residual": "Gen1尚未有世代資料。"
+      },
+      "M16": {
+        "spec_solved_in_vnext": true,
+        "how": "預算+≤20%且月累計≤月計畫額5%自動；範圍只縮不擴、品質永不自動；誤擋超門且n≥40放寬一級可回滾、連續兩級升級；超額/擴大升級五類例外。",
+        "threshold_ids": [
+          "M16"
+        ],
+        "missing_threshold_ids": [],
+        "runtime_status": "NOT_MEASURED_GEN1",
+        "runtime_met": null,
+        "residual": "Gen1尚未有放鬆事件。"
+      },
+      "M17": {
+        "spec_solved_in_vnext": true,
+        "how": "明定round=同一工單評估-執行-檢查-收據循環；5輪未結案強制獨立RCA續跑；RCA後round歸零但全局wall/token/touch不歸零；無輪次上限。",
+        "threshold_ids": [
+          "M17"
+        ],
+        "missing_threshold_ids": [],
+        "runtime_status": "NOT_MEASURED_GEN1",
+        "runtime_met": null,
+        "residual": "Gen1尚未有5輪未結案樣本。"
+      },
+      "M18": {
+        "spec_solved_in_vnext": true,
+        "how": "以現測L0=7,190為現行分母；L0-L3全量機械不變量100%、L2未收斂0、未決衝突0；抽樣只作QA alarm，不用抽樣宣稱100%。",
+        "threshold_ids": [
+          "M18"
+        ],
+        "missing_threshold_ids": [],
+        "runtime_status": "NOT_MEASURED_GEN1",
+        "runtime_met": null,
+        "residual": "E0/Gen1盤點尚未執行；若現場變動需重取快照列delta。"
+      },
+      "M19": {
+        "spec_solved_in_vnext": true,
+        "how": "每批抽樣min(全部,30)+注入≥10；誤處置點估>5%整批退回；全量不變量獨立判定100%，不得用30抽樣冒充。",
+        "threshold_ids": [
+          "M19"
+        ],
+        "missing_threshold_ids": [],
+        "runtime_status": "NOT_MEASURED_GEN1",
+        "runtime_met": null,
+        "residual": "Gen1提取批尚未執行。"
+      },
+      "M20": {
+        "spec_solved_in_vnext": true,
+        "how": "補齊五數（封存別名、源礦直引、基線外概念、未登錄來源路徑、無版本/digest）；全量每週計數；任一非零即lint阻擋。",
+        "threshold_ids": [
+          "M20"
+        ],
+        "missing_threshold_ids": [],
+        "runtime_status": "NOT_MEASURED_GEN1",
+        "runtime_met": null,
+        "residual": "引用閘lint工具尚未實作；Gen1需全量掃描。"
+      },
+      "M21": {
+        "spec_solved_in_vnext": true,
+        "how": "無樣本或CI未達一律UNKNOWN不記PASS；pilot點估不冒充證明；比例CI用Wilson 95%並入帳；誤計PASS即作廢更正RCA。",
+        "threshold_ids": [
+          "M21"
+        ],
+        "missing_threshold_ids": [],
+        "runtime_status": "NOT_MEASURED_GEN1",
+        "runtime_met": null,
+        "residual": "屬全域規則，待GATE/Gen1各門檻實際套用。"
+      },
+      "M22": {
+        "spec_solved_in_vnext": true,
+        "how": "三硬測3/3（無人登入照跑、全鏈零UAC、Orca全關）第1期14天內完成；各出log/hash/時間戳；未達RO_NOT_READY。",
+        "threshold_ids": [
+          "M22"
+        ],
+        "missing_threshold_ids": [],
+        "runtime_status": "NOT_MEASURED_GEN1",
+        "runtime_met": null,
+        "residual": "三硬測尚未執行。"
+      },
+      "M23": {
+        "spec_solved_in_vnext": true,
+        "how": "shadow只記錄不攔；n≥40、附Wilson CI；不得當正式帳本；n<40記UNKNOWN不判定。",
+        "threshold_ids": [
+          "M23"
+        ],
+        "missing_threshold_ids": [],
+        "runtime_status": "NOT_MEASURED_GEN1",
+        "runtime_met": null,
+        "residual": "接入-1須等Gen1出口後另授權才能跑。"
+      },
+      "M24": {
+        "spec_solved_in_vnext": true,
+        "how": "enforce前需P0 closed、基線v1、外部安全測試；誤擋Wilson 95%上限≤5%；繞過穿透0、假完成0；任一未達不得enforce。",
+        "threshold_ids": [
+          "M24",
+          "M06"
+        ],
+        "missing_threshold_ids": [],
+        "runtime_status": "NOT_MEASURED_GEN1",
+        "runtime_met": null,
+        "residual": "P0未結案、基線v1未凍結、樣本未累積。"
+      },
+      "M25": {
+        "spec_solved_in_vnext": true,
+        "how": "11+1全格有狀態；K0/K1 100%過驗且不得降級；全體至少8/12格過驗；其餘須型別化降級/延後觸發；才可啟動SUNF初步組裝。",
+        "threshold_ids": [
+          "M25"
+        ],
+        "missing_threshold_ids": [],
+        "runtime_status": "NOT_MEASURED_GEN1",
+        "runtime_met": null,
+        "residual": "8/12為紙面預設待Owner整表接受；Gen1尚未有過驗格。"
+      },
+      "M26": {
+        "spec_solved_in_vnext": true,
+        "how": "維持P0硬門並補5/5結案條件（雙signed ACCEPT、validate exit0、封存、推送、readback）；未達不得正式帳本/enforce/無人值守/SUNF命名。",
+        "threshold_ids": [
+          "M26"
+        ],
+        "missing_threshold_ids": [],
+        "runtime_status": "BLOCKED_UNTIL_P0",
+        "runtime_met": false,
+        "residual": "P0現況依輸入快照為ACTIVE/NOT_CLOSED；Gen0不得報可進Gen1。"
+      },
+      "M27": {
+        "spec_solved_in_vnext": true,
+        "how": "P0前白名單僅紙面＋唯讀E0；禁止五件施工、shadow code、接線、裝引擎、真派工、正式帳本/enforce/雙升格；待P0結案+Owner逐代授權才進Gen1。",
+        "threshold_ids": [
+          "M27",
+          "M26"
+        ],
+        "missing_threshold_ids": [],
+        "runtime_status": "NOT_MEASURED_GEN1",
+        "runtime_met": null,
+        "residual": "P0未結案前仍受此白名單限制。"
+      },
+      "M28": {
+        "spec_solved_in_vnext": true,
+        "how": "第0期≤7天、第1期≤14天、M每部件≤7天、G每代≤90天；Asia/Taipei日曆天自入帳起算；授權暫停記pause receipt不計；超限自動RCA降級。",
+        "threshold_ids": [
+          "M28"
+        ],
+        "missing_threshold_ids": [],
+        "runtime_status": "NOT_MEASURED_GEN1",
+        "runtime_met": null,
+        "residual": "Gen1尚未起算實際日曆天。"
+      },
+      "M29": {
+        "spec_solved_in_vnext": true,
+        "how": "定義收益=避免單席token/時間/品質成本、裝載費=spawn+handoff+checker固定成本；預估收益<spawn×5不開第二席；估不出不開。",
+        "threshold_ids": [
+          "M29"
+        ],
+        "missing_threshold_ids": [],
+        "runtime_status": "NOT_MEASURED_GEN1",
+        "runtime_met": null,
+        "residual": "Gen1需先量測單席baseline與裝載費。"
+      },
+      "M30": {
+        "spec_solved_in_vnext": true,
+        "how": "E1降為存在證明（不宣稱效應）；30天/12%（在M12池內）、先6→12組；B臂≥10/12(83.3%)；ΔSynergy/CAR/touch/演練/收據明列；lab false-block只記count+CI不硬判。",
+        "threshold_ids": [
+          "M30",
+          "M11",
+          "M06"
+        ],
+        "missing_threshold_ids": [],
+        "runtime_status": "NOT_MEASURED_GEN1",
+        "runtime_met": null,
+        "residual": "E1尚未執行；n=12不足效應認證。"
+      },
+      "M31": {
+        "spec_solved_in_vnext": true,
+        "how": "E2明列12組存在證明、預註冊主指標+盲評、品質不退、CAR_B≤0.90×A或ΔSynergy≥+0.10、token/閘門觸碰≤A70%、NO_DEAL≤2/12；不宣稱效應。",
+        "threshold_ids": [
+          "M31"
+        ],
+        "missing_threshold_ids": [],
+        "runtime_status": "NOT_MEASURED_GEN1",
+        "runtime_met": null,
+        "residual": "E2尚未執行；n=12不足效應認證。"
+      },
+      "M32": {
+        "spec_solved_in_vnext": true,
+        "how": "E3假完成改10/10全攔（漏1硬門）；continuity≥7/8、digest/注入偵測100%、更正傳播≥9/10、制度稅≤15%、CAR≤E2 B×1.10；lab false-block只記count+CI不混生產5%。",
+        "threshold_ids": [
+          "M32",
+          "M04"
+        ],
+        "missing_threshold_ids": [],
+        "runtime_status": "NOT_MEASURED_GEN1",
+        "runtime_met": null,
+        "residual": "E3尚未執行；小樣本僅存在證明。"
+      },
+      "M33": {
+        "spec_solved_in_vnext": true,
+        "how": "五類停損明確化（前6組CAR>1.5×無改善、touch達4、同指紋3次、額度/reserve侵入、gateway重複/熔斷）；觸發自動停試→RCA→修正/降級，工程決策不升級Owner。",
+        "threshold_ids": [
+          "M33"
+        ],
+        "missing_threshold_ids": [],
+        "runtime_status": "NOT_MEASURED_GEN1",
+        "runtime_met": null,
+        "residual": "E軌尚未開跑；尚無停損事件。"
+      },
+      "M34": {
+        "spec_solved_in_vnext": true,
+        "how": "提取納入M12 trial池、刪除另開20%週池；每段elapsed預設7/7/10/7/5天總≤36天，E0後只准下修；不借reserve，超限自動降級核心先行。",
+        "threshold_ids": [
+          "M34",
+          "M12"
+        ],
+        "missing_threshold_ids": [],
+        "runtime_status": "NOT_MEASURED_GEN1",
+        "runtime_met": null,
+        "residual": "E0盤點後需依正本數確認/下修elapsed。"
+      },
+      "M35": {
+        "spec_solved_in_vnext": true,
+        "how": "統一封閉五類（意圖矛盾/不可逆/預算超限/對外發布花費/Owner-only權限門）；每類reason code+判定者+可否自動；名牌衝突改稱SPFR投影/系統自動。",
+        "threshold_ids": [
+          "M35"
+        ],
+        "missing_threshold_ids": [],
+        "runtime_status": "NOT_MEASURED_GEN1",
+        "runtime_met": null,
+        "residual": "待Gen1以實際例外事件驗證分類器。"
+      },
+      "M36": {
+        "spec_solved_in_vnext": true,
+        "how": "保留4+1總門並拆16列GATE-*：G1-G4逐層判準、四重登記、壞例漏擋、保留集、checker誤放CI、G4反證/無錨點、成本漏斗、校準、事前登記、+1獨立驗收、自動化分級、typed fail再入場。",
+        "threshold_ids": [
+          "M36",
+          "GATE-G1",
+          "GATE-G2",
+          "GATE-G3",
+          "GATE-G4",
+          "GATE-REG",
+          "GATE-BAD",
+          "GATE-HOLD",
+          "GATE-CHK",
+          "GATE-G4C",
+          "GATE-G4A",
+          "GATE-COST",
+          "GATE-CAL",
+          "GATE-PRE",
+          "GATE-PLUS1",
+          "GATE-AUTO",
+          "GATE-REENTRY"
+        ],
+        "missing_threshold_ids": [],
+        "runtime_status": "NOT_MEASURED_GEN1",
+        "runtime_met": null,
+        "residual": "各冊分母待E0；known-bad/holdout初始集待首批衝突；G4搜尋成本上限待首批實測；GATE篩選力未校準。"
+      },
+      "M37": {
+        "spec_solved_in_vnext": true,
+        "how": "Gen1只做接入-0＋4+1 GATE；接入-1 shadow須Gen1出口PASS後另經Owner授權，不得互為前提。",
+        "threshold_ids": [
+          "M37"
+        ],
+        "missing_threshold_ids": [],
+        "runtime_status": "NOT_MEASURED_GEN1",
+        "runtime_met": null,
+        "residual": "接入-1尚未授權；Gen1尚未出口。"
+      }
+    }
+  }
+}

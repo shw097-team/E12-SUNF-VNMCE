@@ -1,0 +1,176 @@
+{
+  "schema": "SWNF-GEN1-E12-CANDIDATE-ARTIFACT/1",
+  "generated_at_utc": "2026-12-28T13:32:16.088425Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "candidate_id": "CAND-E12-PERMIT-INTERCEPTION-001",
+  "title": "E12 執行准入攔截：無合法 ExecutionGrant 不得執行受管制效果",
+  "mechanism": "permit_interception",
+  "unit_contract": {
+    "candidate_id": "CAND-E12-PERMIT-INTERCEPTION-001",
+    "intent": {
+      "statement": "任何受管制效果在執行前必須有合法 ExecutionGrant；缺失或失效即拒絕。",
+      "quote": "沒有合法 ExecutionGrant 不得執行受管制效果",
+      "locator": "source/E12-CRE V2.0 x E12-KAF_討論.md:L1148-L1149",
+      "excerpt_sha256": "05a26dfaa7a368092a7522b2b28052a584c9a9c9f6f63000c731ea592c2768b6",
+      "source_ref": {
+        "source_file": "source/E12-CRE V2.0 x E12-KAF_討論.md",
+        "sha256": "662811742d284df722da18aa919f01e50f48cc410b18467031a6891ba4c60f42",
+        "start_line": 1148,
+        "end_line": 1149,
+        "anchor_text": "沒有合法 ExecutionGrant 不得執行受管制效果"
+      }
+    },
+    "scope": {
+      "statement": "涵蓋工程控制 Grant 與 SUNF ONE ECP/Native PEP 執行准入映射；不將工具資格或 LaneLease 當成產品執行授權。",
+      "quote": "ONE ECP／Native PEP 執行准入",
+      "locator": "source/E12-CRE V2.0 x E12-KAF_討論.md:L1364-L1378",
+      "excerpt_sha256": "4a280eea7eacc9294b1a1a79f5431dad461eb075b950ea626877df08f2abb344",
+      "source_ref": {
+        "source_file": "source/E12-CRE V2.0 x E12-KAF_討論.md",
+        "sha256": "662811742d284df722da18aa919f01e50f48cc410b18467031a6891ba4c60f42",
+        "start_line": 1364,
+        "end_line": 1378,
+        "anchor_text": "ONE ECP／Native PEP 執行准入"
+      }
+    },
+    "acceptance": {
+      "statement": "負向驗收：過期 Grant 或 Scope 不一致必須 DENY；Runtime 未授權時禁止產品作用；ONE TQAEP 拒絕不可 ACTIVE。",
+      "quote": "Grant 過期或 Scope 不一致",
+      "locator": "source/E12-CRE V2.0 x E12-KAF_討論.md:L1638-L1647",
+      "excerpt_sha256": "e140147719f204d374c2853f3928616e0aec84e8e166ddd3bd74c0644004402b",
+      "source_ref": {
+        "source_file": "source/E12-CRE V2.0 x E12-KAF_討論.md",
+        "sha256": "662811742d284df722da18aa919f01e50f48cc410b18467031a6891ba4c60f42",
+        "start_line": 1638,
+        "end_line": 1647,
+        "anchor_text": "Grant 過期或 Scope 不一致"
+      }
+    },
+    "budget": {
+      "statement": "預授權必須有 Scope、期限、資源限制、允許效果及停止條件；擴張預算保留 Owner 裁決，本候選僅本地測試。",
+      "quote": "預授權必須具有 Scope、期限、資源限制、允許效果及停止條件",
+      "locator": "source/E12-CRE V2.0 x E12-KAF_討論.md:L2575-L2587",
+      "excerpt_sha256": "bf4a3d32a2bfeb24552b0a94037f6840e330c15ec40e62be0d31f184ff687116",
+      "source_ref": {
+        "source_file": "source/E12-CRE V2.0 x E12-KAF_討論.md",
+        "sha256": "662811742d284df722da18aa919f01e50f48cc410b18467031a6891ba4c60f42",
+        "start_line": 2575,
+        "end_line": 2587,
+        "anchor_text": "預授權必須具有 Scope、期限、資源限制、允許效果及停止條件"
+      }
+    }
+  },
+  "contract_validation": {
+    "ok": true,
+    "contract_four_complete": true,
+    "pieces_verified": 4,
+    "verified": {
+      "intent": {
+        "source_file": "source/E12-CRE V2.0 x E12-KAF_討論.md",
+        "sha256": "662811742d284df722da18aa919f01e50f48cc410b18467031a6891ba4c60f42",
+        "start_line": 1148,
+        "end_line": 1149,
+        "anchor_verified": true,
+        "excerpt_sha256": "05a26dfaa7a368092a7522b2b28052a584c9a9c9f6f63000c731ea592c2768b6"
+      },
+      "scope": {
+        "source_file": "source/E12-CRE V2.0 x E12-KAF_討論.md",
+        "sha256": "662811742d284df722da18aa919f01e50f48cc410b18467031a6891ba4c60f42",
+        "start_line": 1364,
+        "end_line": 1378,
+        "anchor_verified": true,
+        "excerpt_sha256": "4a280eea7eacc9294b1a1a79f5431dad461eb075b950ea626877df08f2abb344"
+      },
+      "acceptance": {
+        "source_file": "source/E12-CRE V2.0 x E12-KAF_討論.md",
+        "sha256": "662811742d284df722da18aa919f01e50f48cc410b18467031a6891ba4c60f42",
+        "start_line": 1638,
+        "end_line": 1647,
+        "anchor_verified": true,
+        "excerpt_sha256": "e140147719f204d374c2853f3928616e0aec84e8e166ddd3bd74c0644004402b"
+      },
+      "budget": {
+        "source_file": "source/E12-CRE V2.0 x E12-KAF_討論.md",
+        "sha256": "662811742d284df722da18aa919f01e50f48cc410b18467031a6891ba4c60f42",
+        "start_line": 2575,
+        "end_line": 2587,
+        "anchor_verified": true,
+        "excerpt_sha256": "bf4a3d32a2bfeb24552b0a94037f6840e330c15ec40e62be0d31f184ff687116"
+      }
+    },
+    "contract_digest": "sha256:4fdf2264070072fe275532ecbe96897b782a0b29801d9b84fe36e499c0f66bde"
+  },
+  "primary_source": {
+    "source_file": "source/E12-CRE V2.0 x E12-KAF_討論.md",
+    "sha256": "662811742d284df722da18aa919f01e50f48cc410b18467031a6891ba4c60f42",
+    "locator": {
+      "start_line": 1148,
+      "end_line": 1150,
+      "anchor_text": "沒有合法 ExecutionGrant 不得執行受管制效果"
+    }
+  },
+  "four_layer_evidence": {
+    "claim": {
+      "evidence_ref": "EVID-E12-PERMIT_INTERCEPTION-CLAIM",
+      "digest": "05a26dfaa7a368092a7522b2b28052a584c9a9c9f6f63000c731ea592c2768b6",
+      "locator": "E12-CRE V2.0 x E12-KAF_討論.md:L1148-L1149",
+      "summary": "不明確外部效果先對帳；沒有合法 ExecutionGrant 不得執行受管制效果。"
+    },
+    "contract": {
+      "evidence_ref": "EVID-E12-PERMIT_INTERCEPTION-CONTRACT",
+      "digest": "4a280eea7eacc9294b1a1a79f5431dad461eb075b950ea626877df08f2abb344",
+      "locator": "E12-CRE V2.0 x E12-KAF_討論.md:L1364-L1378",
+      "summary": "AES 工程控制與 SUNF 產品運算責任隔離表：ExecutionGrant ↔ ONE ECP/Native PEP 執行准入；不得由 LaneLease 推導 Receiver Lease。"
+    },
+    "check": {
+      "evidence_ref": "EVID-E12-PERMIT_INTERCEPTION-CHECK",
+      "digest": "63b1783a027bb9a0b34073d80947dca4429c70f16ed3663ffe6aefbdaae1feb0",
+      "locator": "E12-CRE V2.0 x E12-KAF_討論.md:L1632-L1647",
+      "summary": "負向案例：Grant 過期或 Scope 不一致 DENY；工具資格通過但 Runtime 未授權禁止作用；TQAEP 拒絕不可 ACTIVE。"
+    },
+    "measurement": {
+      "evidence_ref": "EVID-E12-PERMIT_INTERCEPTION-MEASUREMENT",
+      "digest": "e624ba14746cbf2fe119da9a34f5c12f68ecd1ccbbaa5132883013368b250d3b",
+      "locator": "E12-CRE V2.0 x E12-KAF_討論.md:L2778-L2791",
+      "summary": "量測指標：Source Coverage、Claim Evidence Closure、Counterexample Detection、Native Acceptance Rate 等。"
+    }
+  },
+  "plus1_purpose": {
+    "purpose_type": "A_EXPERIMENT_CANDIDATE",
+    "purpose_ref": "E12-PURPOSE-PERMIT-INTERCEPTION-001",
+    "experiment_plan_ref": "AEXP-PLAN-E12-PERMIT-INTERCEPTION-001",
+    "expected_effect": "Deterministic contract/locator/downgrade checks confirm the permit-interception claim is source-grounded and internally consistent in TEST_ENV_ONLY.",
+    "falsification_condition": "Any source hash, locator range, excerpt digest, contract piece, G4 raw hash receipt, no-anchor downgrade, or philosophy isolation check fails."
+  },
+  "gate_by_layer": {
+    "G1": "PASS",
+    "G2": "PASS",
+    "G3": "PASS",
+    "G4": "PASS"
+  },
+  "plus1_status": "PASS",
+  "final_verdict": "FINAL_PASS",
+  "gate_case_path": "artifacts/e12/gate-cases/CAND-E12-PERMIT-INTERCEPTION-001.json",
+  "gate_case_sha256": "f15ecfd967734a2ac03890121d79930e0382a98b04420bddb86db35df5ddfbb0",
+  "attempts": [
+    {
+      "version": "1.0.0",
+      "stage": "PRE_PLUS1",
+      "audit_status": "FAIL",
+      "fail_codes": [
+        "PLUS1_NOT_RUN"
+      ],
+      "schema_error_count": 0,
+      "four_gates_ok": true
+    },
+    {
+      "version": "1.0.0",
+      "stage": "PLUS1",
+      "plus1_gate_status": "PASS",
+      "plus1_experiment_result": "PASS",
+      "final_audit_status": "PASS",
+      "final_audit_fail_codes": [],
+      "final_verdict": "FINAL_PASS"
+    }
+  ]
+}

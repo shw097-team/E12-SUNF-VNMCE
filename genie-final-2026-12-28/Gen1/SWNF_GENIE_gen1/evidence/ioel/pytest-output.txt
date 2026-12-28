@@ -1,0 +1,27 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.16, pytest-9.1.1, pluggy-1.7.0 -- C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1221-1159-0_26.1221.1159.0_x64__3k8sg7r9htsxt\dependencies\python\python.exe
+rootdir: C:\Projects\Agent_Workspace\E12 & SUNF-VNMCE_Workspace\SWNF_Workspace\SWNF GENIE_Workspace\gen1
+collecting ... collected 19 items
+
+tests/test_ioel.py::test_begin_complete_is_execution_state_only PASSED   [  5%]
+tests/test_ioel.py::test_same_idempotency_key_replay_never_double_charges PASSED [ 10%]
+tests/test_ioel.py::test_unknown_requires_reconcile_before_retry PASSED  [ 15%]
+tests/test_ioel.py::test_not_applied_may_retry_and_generated_key_is_unique PASSED [ 21%]
+tests/test_ioel.py::test_completion_or_erc_verdict_outcome_is_forbidden[ERC] PASSED [ 26%]
+tests/test_ioel.py::test_completion_or_erc_verdict_outcome_is_forbidden[TASK_DONE] PASSED [ 31%]
+tests/test_ioel.py::test_completion_or_erc_verdict_outcome_is_forbidden[RELEASE] PASSED [ 36%]
+tests/test_ioel.py::test_completion_or_erc_verdict_outcome_is_forbidden[EVOLUTION_ACCEPTED] PASSED [ 42%]
+tests/test_ioel.py::test_completion_or_erc_verdict_outcome_is_forbidden[COMPLETED] PASSED [ 47%]
+tests/test_ioel.py::test_completion_or_erc_verdict_outcome_is_forbidden[SUCCESS] PASSED [ 52%]
+tests/test_ioel.py::test_completion_or_erc_verdict_outcome_is_forbidden[DONE] PASSED [ 57%]
+tests/test_ioel.py::test_completion_or_erc_verdict_outcome_is_forbidden[PASS] PASSED [ 63%]
+tests/test_ioel.py::test_invalid_outcome_and_reconcile_status_refused PASSED [ 68%]
+tests/test_ioel.py::test_payload_cannot_carry_erc_or_completion_verdict PASSED [ 73%]
+tests/test_ioel.py::test_invalid_cost_and_missing_args_refused PASSED    [ 78%]
+tests/test_ioel.py::test_invalid_state_transitions_refused PASSED        [ 84%]
+tests/test_ioel.py::test_append_only_events_update_delete_denied_by_trigger PASSED [ 89%]
+tests/test_ioel.py::test_cold_start_new_instance_recovers_and_resumes PASSED [ 94%]
+tests/test_ioel.py::test_handoff_canonical_digest_verify_and_tamper PASSED [100%]
+
+- generated xml file: C:\Users\user\AppData\Local\Temp\came_ioel_evidence_ioel_ty5uhr26\junit.xml -
+============================= 19 passed in 4.56s ==============================

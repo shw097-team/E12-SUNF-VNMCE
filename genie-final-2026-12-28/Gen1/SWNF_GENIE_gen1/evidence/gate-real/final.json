@@ -1,0 +1,40 @@
+{
+  "schema": "SWNF-GEN1-GATE-REAL-FINAL/1",
+  "generated_at_utc": "2026-12-28T13:32:14.542525Z",
+  "status": "PASS",
+  "rosters": {
+    "path": "roster.json",
+    "sha256": "7ecce2c95b75fd49dafe49054b154e8c144228f4ffda03119417b40bd3e74272"
+  },
+  "sets": {
+    "path": "sets/sets-manifest.json",
+    "sha256": "2209fd15e3ae4242d142af72a3fce7b041d38565e5c592352db9e684c2e3c50a",
+    "known_bad_count": 21,
+    "known_bad_missed": 0,
+    "holdout_count": 10,
+    "holdout_missed": 0,
+    "intersection": 0
+  },
+  "calibration": {
+    "path": "calibration/calibration.json",
+    "sha256": "eae8c44feb00b51d33f6bd2dfd966c79987ba440e443e6719fb1f3d99f525646",
+    "checker_id": "CHK-DET-GATE-001",
+    "audited_n": 80,
+    "false_release": 0,
+    "false_reject": 0,
+    "wilson_upper": 0.0458181295355271,
+    "calibrated": true,
+    "native_bounded_uncalibrated": true
+  },
+  "g4": {
+    "path": "g4/receipts.json",
+    "sha256": "7f96d1c610a6b26bb39d165852954561252f7d59488ec7cabd353437f8cf3735",
+    "raw_verified": "11/11",
+    "mechanisms": 4,
+    "no_anchor_downgraded": 4,
+    "phi_religion_misuse": 0,
+    "offline_replay_of_real_fetched_bytes": true,
+    "live_network_used": false
+  },
+  "claim_ceiling": "TEST_ENV_ONLY"
+}

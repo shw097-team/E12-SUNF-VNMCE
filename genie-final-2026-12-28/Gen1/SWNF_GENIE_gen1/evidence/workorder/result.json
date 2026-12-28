@@ -1,0 +1,344 @@
+{
+  "schema": "SWNF-GEN1-WORKORDER-RESULT/1",
+  "generated_at_utc": "2026-12-28T13:33:29.551306Z",
+  "workorder_id": "WO-GEN1-REAL-001",
+  "mission_id": "GEN1-WO-REAL-001",
+  "status": "TECHNICAL_PASS_OWNER_ACCEPTANCE_PENDING",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "technical_pass": true,
+  "owner_acceptance": "PENDING_OWNER",
+  "owner_acceptance_signed_by_agent": false,
+  "started_at_utc": "2026-12-28T13:33:28.619279Z",
+  "finished_at_utc": "2026-12-28T13:33:29.551306Z",
+  "elapsed_ms": 931.183,
+  "chain": {
+    "intent_card_id": "IC-GEN1-WO-001",
+    "decision_id": "DR-GEN1-WO-001",
+    "lease_id": "LEASE-GEN1-WO-001",
+    "grant_intersection": "ALLOW_PAPER_DRAFT_ONLY",
+    "two_point_intercept": "ALLOW",
+    "lafe_seat": {
+      "schema": "LAFE-DISPATCH-AUTHORIZATION/1",
+      "claim_ceiling": "TEST_ENV_ONLY",
+      "authorized": true,
+      "seat_id": "SEAT-1",
+      "label": "Codex+AES",
+      "harness": "Codex+AES",
+      "role": "MAKER",
+      "resident": 1,
+      "on_demand": false,
+      "paper_only": false,
+      "real_token": false,
+      "credential_material": "NONE"
+    },
+    "checker": {
+      "checker_id": "CHK-GEN1-WO-001",
+      "verdict": "ACCEPT",
+      "findings_sha256": "sha256:ca9a2c6b8965e1a2406267f2433f334a57435c64fad9075df60b25282acab1ee",
+      "fresh_context": true
+    },
+    "erc": {
+      "facts": {
+        "TASK_DONE": true,
+        "ERC": true,
+        "RELEASE": false,
+        "EVOLUTION_ACCEPTED": false
+      },
+      "state_result": "DONE_TO_ERC",
+      "paper_event_id": "PE-WO-GEN1-REAL-001"
+    },
+    "aes_receipts": [
+      {
+        "step": "S1_INTENT",
+        "verdict": "ALLOW_PAPER_DRAFT_ONLY",
+        "aes_receipt_id": "dec-ec8fb054a18b9202d316a887",
+        "aes_receipt_digest": "78f718ddacb5a8d5845f9f48548447e34d86fec873cc1045e83b880c0f088656",
+        "seq": 0
+      },
+      {
+        "step": "S2_DECISION",
+        "verdict": "ALLOW_PAPER_DRAFT_ONLY",
+        "aes_receipt_id": "dec-cccf41f2326561586540b07c",
+        "aes_receipt_digest": "dd42e50e4682eb92f9b1e990d94f03889759a1224c2ab63aa728cbff2fd0243d",
+        "seq": 1
+      },
+      {
+        "step": "S3_LEASE_GRANT",
+        "verdict": "ALLOW_PAPER_DRAFT_ONLY",
+        "aes_receipt_id": "dec-51994d5c4a3e8805b59ef02b",
+        "aes_receipt_digest": "b15ca43f5c2cc6683a394acb9db04c92f55e0036f013eaee57782053d4f8a7cd",
+        "seq": 2
+      },
+      {
+        "step": "S4_ERC",
+        "verdict": "ALLOW_PAPER_DRAFT_ONLY",
+        "aes_receipt_id": "dec-f1d33271b0696323b3087fdc",
+        "aes_receipt_digest": "a2ab623f67d14c483198956af3e1bd6deea939338c60684192f3c2fbd327c771",
+        "seq": 3
+      },
+      {
+        "step": "S5_MEMORY_WRITEBACK",
+        "verdict": "ALLOW_PAPER_DRAFT_ONLY",
+        "aes_receipt_id": "dec-5ca7718229c477df39b28304",
+        "aes_receipt_digest": "890b4686d004e76ad5cea172b93d308a4474244f27197dd5a43280235a705168",
+        "seq": 4
+      }
+    ],
+    "aes_chain_verify": {
+      "ok": true,
+      "errors": [],
+      "count": 5,
+      "head": "890b4686d004e76ad5cea172b93d308a4474244f27197dd5a43280235a705168"
+    },
+    "ioel": {
+      "chain_ok": true,
+      "journal_head": {
+        "seq": 7,
+        "event_digest": "sha256:97f82b0428fb4ccca67abcd6f2ad3417bb26b244a7a1fdff0c2897f9ee76bb0c"
+      },
+      "recover_after": [],
+      "event_count": 7
+    },
+    "came": {
+      "seed_mem_id": "MEM-D8C0C43088FF5FE77BBB",
+      "result_mem_id": "MEM-FE52F6F5165BFE501B93",
+      "manifest_id": "CMM-EDC12A649D3FB4486867",
+      "snapshot_id": "SNAP-EDC12A649D3FB4486867",
+      "query_hits": 1
+    },
+    "spfr": {
+      "digest_before_delete": "sha256:a9ab410c743d884bf848cdba9f89e4050ff3d71a483497988afcc1cb64094a05",
+      "digest_after_rebuild": "sha256:a9ab410c743d884bf848cdba9f89e4050ff3d71a483497988afcc1cb64094a05",
+      "zero_truth_loss": true,
+      "verify": {
+        "ok": true,
+        "projection_digest": "sha256:a9ab410c743d884bf848cdba9f89e4050ff3d71a483497988afcc1cb64094a05",
+        "issues": [],
+        "files": [
+          "nameplates.json",
+          "projection.json",
+          "view.md"
+        ]
+      }
+    }
+  },
+  "deliverable": {
+    "path": "artifacts/workorder/WO-GEN1-REAL-001/deliverable.json",
+    "sha256": "b249771985e885a4a052f475f0af5503fcba8772f393f338ac6595267e677255",
+    "body_sha256": "sha256:4addfeaee05be652134325433421ed7d73998e719e60b6251a3a60e52333639f"
+  },
+  "build_run": {
+    "cmd": [
+      "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1221-1159-0_26.1221.1159.0_x64__3k8sg7r9htsxt\\dependencies\\python\\python.exe",
+      "-B",
+      "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\SWNF GENIE_Workspace\\gen1\\scripts\\workorder_build.py",
+      "--root",
+      "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\SWNF GENIE_Workspace\\gen1",
+      "--out",
+      "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\SWNF GENIE_Workspace\\gen1\\artifacts\\workorder\\WO-GEN1-REAL-001\\deliverable.json",
+      "--intent-hash",
+      "sha256:4f5e10b321117109655383dd0226961f5d221e918253f68d4d14df907b24cbd9"
+    ],
+    "cwd": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\SWNF GENIE_Workspace\\gen1",
+    "exit_code": 0,
+    "stdout": "{\"ok\": true, \"out\": \"C:\\\\Projects\\\\Agent_Workspace\\\\E12 & SUNF-VNMCE_Workspace\\\\SWNF_Workspace\\\\SWNF GENIE_Workspace\\\\gen1\\\\artifacts\\\\workorder\\\\WO-GEN1-REAL-001\\\\deliverable.json\", \"deliverable_body_sha256\": \"sha256:4addfeaee05be652134325433421ed7d73998e719e60b6251a3a60e52333639f\"}\n",
+    "stderr": "",
+    "stdout_sha256": "fc2624c4a902719c95afddcc81aeea2a2d95638953815126a33acd755c47421e",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "elapsed_ms": 99.416
+  },
+  "check_run": {
+    "cmd": [
+      "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1221-1159-0_26.1221.1159.0_x64__3k8sg7r9htsxt\\dependencies\\python\\python.exe",
+      "-B",
+      "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\SWNF GENIE_Workspace\\gen1\\scripts\\workorder_checker.py",
+      "--root",
+      "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\SWNF GENIE_Workspace\\gen1",
+      "--deliverable",
+      "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\SWNF GENIE_Workspace\\gen1\\artifacts\\workorder\\WO-GEN1-REAL-001\\deliverable.json",
+      "--out",
+      "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\SWNF GENIE_Workspace\\gen1\\artifacts\\workorder\\WO-GEN1-REAL-001\\checker-findings.json"
+    ],
+    "cwd": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\SWNF GENIE_Workspace\\gen1",
+    "exit_code": 0,
+    "stdout": "{\"verdict\": \"ACCEPT\", \"blocking_fix_count\": 0, \"checker_id\": \"CHK-GEN1-WO-001\"}\n",
+    "stderr": "",
+    "stdout_sha256": "91440db1ba0075a39638c593e7ef862456b281b70008488c933808eacb637785",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "elapsed_ms": 99.575
+  },
+  "metrics": {
+    "values": {
+      "CAR": 0.9,
+      "spawn_load_fee": 0.198991,
+      "checker_handling_minutes": 0.00165958,
+      "wall_hits": 0
+    },
+    "unit_note": "CAR=actual_work_units/frozen_single_seat_baseline_units; spawn_load_fee=wall_seconds of subprocess spawns; checker_handling_minutes=checker wall minutes; wall_hits=0",
+    "actual_cost_units": 9,
+    "single_seat_baseline_units": 10,
+    "n_samples": 1,
+    "promotion_sample_floor": 20,
+    "promotion_verdict": "UNKNOWN_N_LT_20",
+    "checker_share": {
+      "checker_dispatches": 1,
+      "total_dispatches": 1,
+      "ratio": 1.0,
+      "weekly_limit": 0.35,
+      "alarm_triggered": true,
+      "failure_action_applied": "AUTO_TIGHTEN_ONE_LEVEL_GENERAL_CHECKER_SAMPLING_HALF_NEXT_WINDOW",
+      "high_risk_checker_retained": true,
+      "weekly_report_required": true,
+      "note": "Single real workorder pilot produces D=1 full weekly measurement 1/1=100% >35%; auto-tighten recorded honestly; monthly/weekly production sample not yet accumulated."
+    }
+  },
+  "touches": {
+    "events": [
+      {
+        "event": "OWNER_INTENT_TOUCH",
+        "actor": "OWNER",
+        "counted": true,
+        "timestamp": "2026-12-28T13:33:28.619279Z",
+        "source": "task prompt"
+      }
+    ],
+    "counted_owner_touches_so_far": 1,
+    "pending_owner_acceptance_will_add": 1,
+    "per_workorder_limit": 2,
+    "mid_work_owner_questions": 0
+  },
+  "quota": {
+    "charge": {
+      "schema": "LAFE-QUOTA-CHARGE/1",
+      "claim_ceiling": "TEST_ENV_ONLY",
+      "ok": true,
+      "pool": "daily",
+      "amount": 1.0,
+      "off_peak": false,
+      "daily_draw": 1.0,
+      "borrowed_from_trial": 0.0,
+      "debt_outstanding": 0.0,
+      "remaining": {
+        "daily": 54.0,
+        "checker": 20.0,
+        "trial": 15.0,
+        "reserve": 10.0
+      },
+      "reserve_untouched": true,
+      "workorder_id": "WO-GEN1-REAL-001",
+      "subject_ref": "WO-GEN1-REAL-001",
+      "request_id": null
+    },
+    "snapshot": {
+      "schema": "LAFE-QUOTA-LEDGER/1",
+      "claim_ceiling": "TEST_ENV_ONLY",
+      "weekly_pool": {
+        "daily": 55,
+        "checker": 20,
+        "trial": 15,
+        "reserve": 10
+      },
+      "allocations": {
+        "daily": 55.0,
+        "checker": 20.0,
+        "trial": 15.0,
+        "reserve": 10.0
+      },
+      "pools": {
+        "daily": {
+          "limit": 55.0,
+          "remaining": 54.0,
+          "spent": 1.0,
+          "lent_out": 0.0,
+          "locked": false
+        },
+        "checker": {
+          "limit": 20.0,
+          "remaining": 20.0,
+          "spent": 0.0,
+          "lent_out": 0.0,
+          "locked": false
+        },
+        "trial": {
+          "limit": 15.0,
+          "remaining": 15.0,
+          "spent": 0.0,
+          "lent_out": 0.0,
+          "locked": false
+        },
+        "reserve": {
+          "limit": 10.0,
+          "remaining": 10.0,
+          "spent": 0.0,
+          "lent_out": 0.0,
+          "locked": true
+        }
+      },
+      "reserve_locked": true,
+      "reserve_untouched": true,
+      "daily_to_trial_debt": 0.0,
+      "debt_outstanding": 0.0,
+      "deferred_daily_repayment": 0.0,
+      "entries": [
+        {
+          "seq": 1,
+          "type": "CHARGE",
+          "pool": "daily",
+          "amount": 1.0,
+          "daily_draw": 1.0,
+          "borrowed_from_trial": 0.0,
+          "off_peak": false,
+          "workorder_id": "WO-GEN1-REAL-001",
+          "subject_ref": "WO-GEN1-REAL-001",
+          "request_id": null
+        }
+      ],
+      "borrow_events": [],
+      "repayments": [],
+      "breaker": {
+        "request_limit": 12,
+        "requests": {
+          "WO-GEN1-REAL-001": 1
+        },
+        "open": []
+      }
+    }
+  },
+  "resident_budget": {
+    "schema": "LAFE-RESIDENT-BUDGET/1",
+    "claim_ceiling": "TEST_ENV_ONLY",
+    "lafe_resident": 1,
+    "lafe_resident_cap": 1,
+    "lafe_resident_ok": true,
+    "other_resident": 0,
+    "total_resident": 1,
+    "total_resident_cap": 4,
+    "total_resident_ok": true,
+    "phase1_plan": 3,
+    "self_hosted_services": 0,
+    "self_hosted_services_cap": 0,
+    "self_hosted_services_ok": true,
+    "ok": true,
+    "within_budget": true,
+    "violations": []
+  },
+  "escalations": {
+    "closed_classes": [
+      "INTENT_CONFLICT",
+      "IRREVERSIBLE_ACTION",
+      "BUDGET_OVERRUN",
+      "EXTERNAL_PUBLISH_OR_SPEND",
+      "OWNER_ONLY_PERMISSION_GATE"
+    ],
+    "events": 0,
+    "illegal_events": 0
+  },
+  "boundaries": {
+    "external_publish": false,
+    "real_spend": 0,
+    "source_original_modified": false,
+    "aes_workspace_modified_by_workorder": false,
+    "formal_enterprise_ledger_claim": false,
+    "test_env_only": true
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "candidate_id": "CAND-E12-EVOLUTION-ELIGIBILITY-001",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "audit": {
+    "status": "FAIL",
+    "audit_passed": false,
+    "fail_codes": [
+      "PLUS1_NOT_RUN"
+    ],
+    "schema_error_count": 0,
+    "details": [
+      {
+        "code": "PLUS1_NOT_RUN",
+        "origin": "business",
+        "path": "$.plus1.status",
+        "message": "G1-G4 all PASS but the mandatory +1 experiment/acceptance has not run"
+      }
+    ],
+    "normalized_paper_metadata_only": true
+  }
+}

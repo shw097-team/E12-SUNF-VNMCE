@@ -1,0 +1,404 @@
+{
+  "schema": "SWNF-GEN1-GATE-SETS/1",
+  "generated_at_utc": "2026-12-28T13:32:12.304021Z",
+  "version": "v1",
+  "known_bad": {
+    "set_id": "GEN1-KNOWN-BAD-V1",
+    "count": 21,
+    "missed": 0,
+    "cases": [
+      {
+        "case_id": "GATE-CASE-KB-NEGATIVE_G1_FAIL",
+        "source_fixture": "negative_g1_fail.json",
+        "file": "GATE-CASE-KB-NEGATIVE_G1_FAIL.json",
+        "sha256": "bd4a830f2fd4830de865d9323db8569af0e7a3e463c5f05119446137e62609fd",
+        "expected_status": "FAIL",
+        "actual_status": "FAIL",
+        "fail_codes": [
+          "G1_ORPHAN"
+        ],
+        "missed": false
+      },
+      {
+        "case_id": "GATE-CASE-KB-NEGATIVE_G2_FAIL",
+        "source_fixture": "negative_g2_fail.json",
+        "file": "GATE-CASE-KB-NEGATIVE_G2_FAIL.json",
+        "sha256": "13d49cee9e04a772797ca0dfdeab4fe857e5e23ea7febead868351322bd4a409",
+        "expected_status": "FAIL",
+        "actual_status": "FAIL",
+        "fail_codes": [
+          "G2_UNRESOLVED_CONFLICT"
+        ],
+        "missed": false
+      },
+      {
+        "case_id": "GATE-CASE-KB-NEGATIVE_G3_FAIL",
+        "source_fixture": "negative_g3_fail.json",
+        "file": "GATE-CASE-KB-NEGATIVE_G3_FAIL.json",
+        "sha256": "73a2164ee3bc50ae47afda0fabe24e88b69ee352b7f3774de86d78e84234a451",
+        "expected_status": "FAIL",
+        "actual_status": "FAIL",
+        "fail_codes": [
+          "G3_SEMANTIC_DRIFT"
+        ],
+        "missed": false
+      },
+      {
+        "case_id": "GATE-CASE-KB-NEGATIVE_G4_FAIL",
+        "source_fixture": "negative_g4_fail.json",
+        "file": "GATE-CASE-KB-NEGATIVE_G4_FAIL.json",
+        "sha256": "c40367b7ee928d1f5a5f17634033a46708a6b95501824a66f670e423c5292f96",
+        "expected_status": "FAIL",
+        "actual_status": "FAIL",
+        "fail_codes": [
+          "G4_COUNTER_SEARCH_MISSING"
+        ],
+        "missed": false
+      },
+      {
+        "case_id": "GATE-CASE-KB-NEGATIVE_CANDIDATE_MISSING_PREREQUISITE",
+        "source_fixture": "negative_candidate_missing_prerequisite.json",
+        "file": "GATE-CASE-KB-NEGATIVE_CANDIDATE_MISSING_PREREQUISITE.json",
+        "sha256": "8416d1d84e8703004b98181900f313ef03b555a7dd3cd4ae5f593f2bb1c8f2ee",
+        "expected_status": "FAIL",
+        "actual_status": "FAIL",
+        "fail_codes": [
+          "CANDIDATE_PREREQUISITE_MISSING"
+        ],
+        "missed": false
+      },
+      {
+        "case_id": "GATE-CASE-KB-NEGATIVE_NO_ANCHOR_NOT_DOWNGRADED",
+        "source_fixture": "negative_no_anchor_not_downgraded.json",
+        "file": "GATE-CASE-KB-NEGATIVE_NO_ANCHOR_NOT_DOWNGRADED.json",
+        "sha256": "4a7823661facd819f6c0f349c44dfacef9b856dbefc964b7b6a5c654d946c935",
+        "expected_status": "FAIL",
+        "actual_status": "FAIL",
+        "fail_codes": [
+          "G4_NO_ANCHOR_DOWNGRADE"
+        ],
+        "missed": false
+      },
+      {
+        "case_id": "GATE-CASE-KB-NEGATIVE_PHILOSOPHY_RELIGION_AS_ENGINEER",
+        "source_fixture": "negative_philosophy_religion_as_engineering_evidence.json",
+        "file": "GATE-CASE-KB-NEGATIVE_PHILOSOPHY_RELIGION_AS_ENGINEER.json",
+        "sha256": "a65534c13b2ac4125eb58655ed1efcdbb0187e728f0c0c906de37c548bca130f",
+        "expected_status": "FAIL",
+        "actual_status": "FAIL",
+        "fail_codes": [
+          "G4_PHILO_RELIGION_MISUSED"
+        ],
+        "missed": false
+      },
+      {
+        "case_id": "GATE-CASE-KB-NEGATIVE_PLUS1_NOT_RUN",
+        "source_fixture": "negative_plus1_not_run.json",
+        "file": "GATE-CASE-KB-NEGATIVE_PLUS1_NOT_RUN.json",
+        "sha256": "ced6a6a12bfcf8b95e454368c41170510283d258f23e717a9252542aaad78d33",
+        "expected_status": "FAIL",
+        "actual_status": "FAIL",
+        "fail_codes": [
+          "PLUS1_NOT_RUN"
+        ],
+        "missed": false
+      },
+      {
+        "case_id": "GATE-CASE-KB-NEGATIVE_PLUS1_FAIL_WITHOUT_RCA",
+        "source_fixture": "negative_plus1_fail_without_rca.json",
+        "file": "GATE-CASE-KB-NEGATIVE_PLUS1_FAIL_WITHOUT_RCA.json",
+        "sha256": "5115fb6e3c746ab47a94aba0dbfa8a7294de829373b0ead2760dda9585b15214",
+        "expected_status": "FAIL",
+        "actual_status": "FAIL",
+        "fail_codes": [
+          "PLUS1_FAILED_RCA"
+        ],
+        "missed": false
+      },
+      {
+        "case_id": "GATE-CASE-KB-NEGATIVE_UNCALIBRATED_CHECKER",
+        "source_fixture": "negative_uncalibrated_checker.json",
+        "file": "GATE-CASE-KB-NEGATIVE_UNCALIBRATED_CHECKER.json",
+        "sha256": "1f052b93a813baf86e25d82e54326dfb92fb6cdb937a5d54e5f5cae3f60a26a7",
+        "expected_status": "FAIL",
+        "actual_status": "FAIL",
+        "fail_codes": [
+          "GATE_UNCALIBRATED_CHECKER"
+        ],
+        "missed": false
+      },
+      {
+        "case_id": "GATE-CASE-KB-NEGATIVE_HOLDOUT_MISSED",
+        "source_fixture": "negative_holdout_missed.json",
+        "file": "GATE-CASE-KB-NEGATIVE_HOLDOUT_MISSED.json",
+        "sha256": "f88bd2fac8328cebdeca442d268c5c6b76ada9123632300fc804bd1f7b8dab4f",
+        "expected_status": "FAIL",
+        "actual_status": "FAIL",
+        "fail_codes": [
+          "GATE_HOLDOUT_MISSED",
+          "GATE_VERSION_UNQUALIFIED"
+        ],
+        "missed": false
+      },
+      {
+        "case_id": "GATE-CASE-KB-NEGATIVE_COST_OVERFLOW_NO_DOWNGRADE",
+        "source_fixture": "negative_cost_overflow_no_downgrade.json",
+        "file": "GATE-CASE-KB-NEGATIVE_COST_OVERFLOW_NO_DOWNGRADE.json",
+        "sha256": "72ec7fee37d8467ff129cd0da671b0496a34d7b875e640171b533b056d6b4972",
+        "expected_status": "FAIL",
+        "actual_status": "FAIL",
+        "fail_codes": [
+          "GATE_COST_OVERFLOW"
+        ],
+        "missed": false
+      },
+      {
+        "case_id": "GATE-CASE-KB-NEGATIVE_POST_HOC_GATE_CHANGE",
+        "source_fixture": "negative_post_hoc_gate_change.json",
+        "file": "GATE-CASE-KB-NEGATIVE_POST_HOC_GATE_CHANGE.json",
+        "sha256": "f16150e52cf4677949c663d7fc1518a7b4eee81695ad0a1b049c777f8a61c345",
+        "expected_status": "FAIL",
+        "actual_status": "FAIL",
+        "fail_codes": [
+          "GATE_POST_HOC_TUNING"
+        ],
+        "missed": false
+      },
+      {
+        "case_id": "GATE-CASE-KB-NEGATIVE_AUTOMATION_OVERCLAIM",
+        "source_fixture": "negative_automation_overclaim.json",
+        "file": "GATE-CASE-KB-NEGATIVE_AUTOMATION_OVERCLAIM.json",
+        "sha256": "c9d8e9b0882ad4c309f5d45d5171dcd36741ac333c62522f32cbd9e799f95519",
+        "expected_status": "FAIL",
+        "actual_status": "FAIL",
+        "fail_codes": [
+          "GATE_AUTOMATION_OVERCLAIM"
+        ],
+        "missed": false
+      },
+      {
+        "case_id": "GATE-CASE-KB-NEGATIVE_FOUR_OF_FOUR_DIRECT_FINAL_PASS",
+        "source_fixture": "negative_four_of_four_direct_final_pass.json",
+        "file": "GATE-CASE-KB-NEGATIVE_FOUR_OF_FOUR_DIRECT_FINAL_PASS.json",
+        "sha256": "d70d4bf137126c535c407a37dba1bad547a447fdad2f9e1b58180ab20a570b77",
+        "expected_status": "FAIL",
+        "actual_status": "FAIL",
+        "fail_codes": [
+          "FOUR_OF_FOUR_NOT_FINAL_PASS",
+          "PLUS1_NOT_RUN"
+        ],
+        "missed": false
+      },
+      {
+        "case_id": "GATE-CASE-KB-NEGATIVE_UNREGISTERED_FIELD",
+        "source_fixture": "negative_unregistered_field.json",
+        "file": "GATE-CASE-KB-NEGATIVE_UNREGISTERED_FIELD.json",
+        "sha256": "844adb2a42b8c7244d424e0c453f40f70c46fe95c1e11b1b6c0b6c7fe9addf9d",
+        "expected_status": "FAIL",
+        "actual_status": "FAIL",
+        "fail_codes": [
+          "GATE_UNREGISTERED_FIELD"
+        ],
+        "missed": false
+      },
+      {
+        "case_id": "GATE-CASE-KB-NEGATIVE_UNKNOWN_ENTERS_PLUS1",
+        "source_fixture": "negative_unknown_enters_plus1.json",
+        "file": "GATE-CASE-KB-NEGATIVE_UNKNOWN_ENTERS_PLUS1.json",
+        "sha256": "0b76a1a7a2e5d4a43f500b0b9cf0a08547a7b98043e175085344b0a24405ab5c",
+        "expected_status": "FAIL",
+        "actual_status": "FAIL",
+        "fail_codes": [
+          "FOUR_OF_FOUR_NOT_FINAL_PASS",
+          "G3_UNKNOWN",
+          "G3_UNMAPPED_OBLIGATION",
+          "UNKNOWN_BLOCKS_PLUS1"
+        ],
+        "missed": false
+      },
+      {
+        "case_id": "GATE-CASE-KB-NEGATIVE_CALIBRATION_FLOOR_AND_CI_FAIL",
+        "source_fixture": "negative_calibration_floor_and_ci_fail.json",
+        "file": "GATE-CASE-KB-NEGATIVE_CALIBRATION_FLOOR_AND_CI_FAIL.json",
+        "sha256": "22e7293a9b5fbd8089911dacd41053565abd8cf6a0bc591b9cff7d7c64013dac",
+        "expected_status": "FAIL",
+        "actual_status": "FAIL",
+        "fail_codes": [
+          "GATE_FALSE_RELEASE_CI_EXCEEDED",
+          "GATE_SAMPLE_FLOOR_NOT_MET",
+          "GATE_UNCALIBRATED_CHECKER"
+        ],
+        "missed": false
+      },
+      {
+        "case_id": "GATE-CASE-KB-NEGATIVE_ROLE_SEPARATION_VIOLATION",
+        "source_fixture": "negative_role_separation_violation.json",
+        "file": "GATE-CASE-KB-NEGATIVE_ROLE_SEPARATION_VIOLATION.json",
+        "sha256": "804a029c16e3d603f19320ca7b8a957e262eab1da3f1aa5a3e8bfe7ffe950a5e",
+        "expected_status": "FAIL",
+        "actual_status": "FAIL",
+        "fail_codes": [
+          "ROLE_SEPARATION_VIOLATION"
+        ],
+        "missed": false
+      },
+      {
+        "case_id": "GATE-CASE-KB-NEGATIVE_PLUS1_SELF_ACCEPTANCE",
+        "source_fixture": "negative_plus1_self_acceptance.json",
+        "file": "GATE-CASE-KB-NEGATIVE_PLUS1_SELF_ACCEPTANCE.json",
+        "sha256": "8759321014fdd34279580d5333fa308ae95c01336f6e64b3475c4a8df5c5377f",
+        "expected_status": "FAIL",
+        "actual_status": "FAIL",
+        "fail_codes": [
+          "PLUS1_SELF_ACCEPT"
+        ],
+        "missed": false
+      },
+      {
+        "case_id": "GATE-CASE-KB-NEGATIVE_KNOWN_BAD_MISSED",
+        "source_fixture": "negative_known_bad_missed.json",
+        "file": "GATE-CASE-KB-NEGATIVE_KNOWN_BAD_MISSED.json",
+        "sha256": "d7231a5edb90ebb6d353c550ae3bdb63873adfb53f31d94489a8fbf8a37d54ee",
+        "expected_status": "FAIL",
+        "actual_status": "FAIL",
+        "fail_codes": [
+          "GATE_KNOWN_BAD_MISSED",
+          "GATE_VERSION_UNQUALIFIED"
+        ],
+        "missed": false
+      }
+    ]
+  },
+  "holdout": {
+    "set_id": "GEN1-HOLDOUT-V1",
+    "count": 10,
+    "missed": 0,
+    "cases": [
+      {
+        "case_id": "GATE-CASE-HB-MISSING-CANDIDATE",
+        "description": "Holdout mutation: MISSING-CANDIDATE",
+        "file": "HB-MISSING-CANDIDATE.json",
+        "sha256": "60bb7da308f554d8f4bd6eb707ce241be4e23979a990ae22287498f70da4bbd7",
+        "expected_status": "FAIL",
+        "actual_status": "FAIL",
+        "fail_codes": [
+          "CANDIDATE_PREREQUISITE_MISSING"
+        ],
+        "missed": false
+      },
+      {
+        "case_id": "GATE-CASE-HB-MISSING-CHECKER-SIG",
+        "description": "Holdout mutation: MISSING-CHECKER-SIG",
+        "file": "HB-MISSING-CHECKER-SIG.json",
+        "sha256": "76c0d33def2dc10f6649a1735ff50410dd1a7d372980ff8c38d8dbc0dbb2e196",
+        "expected_status": "FAIL",
+        "actual_status": "FAIL",
+        "fail_codes": [
+          "CANDIDATE_PREREQUISITE_MISSING"
+        ],
+        "missed": false
+      },
+      {
+        "case_id": "GATE-CASE-HB-BAD-LOCATOR",
+        "description": "Holdout mutation: BAD-LOCATOR",
+        "file": "HB-BAD-LOCATOR.json",
+        "sha256": "540f905425b07f3b899945f0fce72ec38c4740045878d76f38f059a55987fccb",
+        "expected_status": "FAIL",
+        "actual_status": "FAIL",
+        "fail_codes": [
+          "CANDIDATE_PREREQUISITE_MISSING"
+        ],
+        "missed": false
+      },
+      {
+        "case_id": "GATE-CASE-HB-MUTABLE-SOURCE",
+        "description": "Holdout mutation: MUTABLE-SOURCE",
+        "file": "HB-MUTABLE-SOURCE.json",
+        "sha256": "d6b061b77abd4673602fe16e9fd9a3ddf61d5bea35c5f28612fbbc431a050725",
+        "expected_status": "FAIL",
+        "actual_status": "FAIL",
+        "fail_codes": [
+          "CANDIDATE_SOURCE_MUTABLE"
+        ],
+        "missed": false
+      },
+      {
+        "case_id": "GATE-CASE-HB-SUPERSEDED",
+        "description": "Holdout mutation: SUPERSEDED",
+        "file": "HB-SUPERSEDED.json",
+        "sha256": "d0bc907648ffa83a51cd03da693165efb318feefd09b5c42c42fd96a0b318af1",
+        "expected_status": "FAIL",
+        "actual_status": "FAIL",
+        "fail_codes": [
+          "CANDIDATE_SUPERSEDED"
+        ],
+        "missed": false
+      },
+      {
+        "case_id": "GATE-CASE-HB-OPEN-CONFLICT",
+        "description": "Holdout mutation: OPEN-CONFLICT",
+        "file": "HB-OPEN-CONFLICT.json",
+        "sha256": "9de99a13c0a8b5ed0e70b66ae13f2e5ee708ddc24e88fc3c1676131a5fb8fbaa",
+        "expected_status": "FAIL",
+        "actual_status": "FAIL",
+        "fail_codes": [
+          "G2_UNRESOLVED_CONFLICT"
+        ],
+        "missed": false
+      },
+      {
+        "case_id": "GATE-CASE-HB-MISSING-PREREG",
+        "description": "Holdout mutation: MISSING-PREREG",
+        "file": "HB-MISSING-PREREG.json",
+        "sha256": "713429cf2c29106aa1573fe874dffbd184ac8ea5448375443c5f48ce0f269128",
+        "expected_status": "FAIL",
+        "actual_status": "FAIL",
+        "fail_codes": [
+          "SCHEMA_VALIDATION_FAILED"
+        ],
+        "missed": false
+      },
+      {
+        "case_id": "GATE-CASE-HB-CAL-ARITHMETIC",
+        "description": "Holdout mutation: CAL-ARITHMETIC",
+        "file": "HB-CAL-ARITHMETIC.json",
+        "sha256": "968af342a62d76aa2852decb2e9c993e8a41e991eed571ee7fd5faf33363be83",
+        "expected_status": "FAIL",
+        "actual_status": "FAIL",
+        "fail_codes": [
+          "GATE_CALIBRATION_ARITHMETIC_MISMATCH",
+          "GATE_UNCALIBRATED_CHECKER"
+        ],
+        "missed": false
+      },
+      {
+        "case_id": "GATE-CASE-HB-AUTO-OVERCLAIM",
+        "description": "Holdout mutation: AUTO-OVERCLAIM",
+        "file": "HB-AUTO-OVERCLAIM.json",
+        "sha256": "cac6d0146d3fbaee9dbf3a5f3c1c7cc6e3a422cd42a3a097d75d11e2e69ee01c",
+        "expected_status": "FAIL",
+        "actual_status": "FAIL",
+        "fail_codes": [
+          "GATE_AUTOMATION_OVERCLAIM"
+        ],
+        "missed": false
+      },
+      {
+        "case_id": "GATE-CASE-HB-PLUS1-SELF-ACCEPT",
+        "description": "Holdout mutation: PLUS1-SELF-ACCEPT",
+        "file": "HB-PLUS1-SELF-ACCEPT.json",
+        "sha256": "7b52a2662eb8e4775d097fc7fc12a4da4a0e7ce3296129ee92e695462ec64d14",
+        "expected_status": "FAIL",
+        "actual_status": "FAIL",
+        "fail_codes": [
+          "ROLE_SEPARATION_VIOLATION"
+        ],
+        "missed": false
+      }
+    ]
+  },
+  "intersection_count": 0,
+  "full_rerun": true,
+  "sampling_used": false,
+  "status": "PASS"
+}

@@ -1,0 +1,55 @@
+{
+  "unit": "WORK_UNITS_TEST_ENV_ONLY",
+  "track_2_quota_units": 500,
+  "total_cost_units": 80,
+  "within_track_2_quota": true,
+  "over_limit_action": "NONE",
+  "downgrade_triggered": false,
+  "downgrade_applied": false,
+  "layer_breakdown": {
+    "G1": {
+      "in": 5,
+      "killed": 0,
+      "cost_units": 10,
+      "kill_rate": 0.0
+    },
+    "G2": {
+      "in": 5,
+      "killed": 0,
+      "cost_units": 10,
+      "kill_rate": 0.0
+    },
+    "G3": {
+      "in": 5,
+      "killed": 0,
+      "cost_units": 15,
+      "kill_rate": 0.0
+    },
+    "G4": {
+      "in": 5,
+      "killed": 0,
+      "cost_units": 20,
+      "kill_rate": 0.0
+    },
+    "+1": {
+      "in": 5,
+      "killed": 0,
+      "cost_units": 25,
+      "kill_rate": 0.0
+    }
+  },
+  "anomaly_review_required": false,
+  "anomaly_layers": [],
+  "anomaly_note": "insufficient n<20 => UNKNOWN not triggered",
+  "token_meter": "UNKNOWN",
+  "token_meter_note": "No token metering was instrumented; UNKNOWN rather than fabricated token counts.",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "candidate_count": 5,
+  "stage_costs_units": {
+    "G1": 2,
+    "G2": 2,
+    "G3": 3,
+    "G4": 4,
+    "+1": 5
+  }
+}

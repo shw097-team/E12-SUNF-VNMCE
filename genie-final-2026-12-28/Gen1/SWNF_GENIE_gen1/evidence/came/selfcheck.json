@@ -1,0 +1,224 @@
+{
+  "schema": "SWNF-GEN1-SELFCHECK/1",
+  "module": "CAME",
+  "evidence_label": "TEST_ENV_ONLY",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "host_authenticity_verified": false,
+  "generated_at_utc": "2026-12-28T13:12:06.907824Z",
+  "python_version": "3.12.16",
+  "python_executable": "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1221-1159-0_26.1221.1159.0_x64__3k8sg7r9htsxt\\dependencies\\python\\python.exe",
+  "sqlite_version": "3.55.0",
+  "pytest_command": "python -B -m pytest -p no:cacheprovider -o addopts= -v tests/test_came.py",
+  "test_file": "tests/test_came.py",
+  "module_file": "src/swngenie/came.py",
+  "artifact_hashes": {
+    "module_sha256": "0ced80335b53d6d9a18f37f2681caa95da30e31070df16d448caff3fcc6c532d",
+    "test_file_sha256": "19cefc11fed13c090c0303ef220330d16024916c43c09c222fccffbc0a3ede79"
+  },
+  "summary": {
+    "total": 15,
+    "passed": 15,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "exit_code": 0,
+    "duration_seconds": 1.951,
+    "all_passed": true
+  },
+  "negative_coverage": {
+    "unaccepted_write_quarantine_only_shared_false_30d": [
+      {
+        "test": "test_unaccepted_write_only_quarantine_30_days_shared_false",
+        "status": "PASSED"
+      },
+      {
+        "test": "test_quarantine_ttl_is_always_30_days",
+        "status": "PASSED"
+      }
+    ],
+    "unaccepted_shared_request_refused": [
+      {
+        "test": "test_shared_request_without_acceptance_is_refused",
+        "status": "PASSED"
+      }
+    ],
+    "shared_requires_valid_accepted_erc_receipt_missing_or_forged_refused": [
+      {
+        "test": "test_shared_write_requires_valid_accepted_erc_receipt",
+        "status": "PASSED"
+      }
+    ],
+    "provenance_and_source_mandatory": [
+      {
+        "test": "test_provenance_and_source_are_mandatory",
+        "status": "PASSED"
+      }
+    ],
+    "ttl_expiry_and_expire_correct": [
+      {
+        "test": "test_ttl_expiry_and_expire_marks_rows",
+        "status": "PASSED"
+      },
+      {
+        "test": "test_invalid_shared_ttl_refused",
+        "status": "PASSED"
+      }
+    ],
+    "as_of_past_and_future_correct": [
+      {
+        "test": "test_as_of_past_and_future_temporal_filtering",
+        "status": "PASSED"
+      }
+    ],
+    "superseded_not_recalled": [
+      {
+        "test": "test_superseded_memory_is_not_recalled",
+        "status": "PASSED"
+      }
+    ],
+    "prompt_injection_shared_refused_or_quarantined": [
+      {
+        "test": "test_prompt_injection_rejected_shared_or_isolated",
+        "status": "PASSED"
+      }
+    ],
+    "fts5_match_real_recall": [
+      {
+        "test": "test_fts5_real_recall_limit_and_chinese",
+        "status": "PASSED"
+      }
+    ],
+    "manifest_tamper_detected": [
+      {
+        "test": "test_manifest_digest_verify_and_tamper",
+        "status": "PASSED"
+      },
+      {
+        "test": "test_manifest_is_json_roundtrippable_and_verifies",
+        "status": "PASSED"
+      }
+    ],
+    "memory_never_derives_permission_typed_refusal": [
+      {
+        "test": "test_memory_never_derives_permission",
+        "status": "PASSED"
+      }
+    ],
+    "invalid_proposals_and_duplicate_refusals": [
+      {
+        "test": "test_invalid_proposals_and_duplicate_refusals",
+        "status": "PASSED"
+      }
+    ]
+  },
+  "tests": [
+    {
+      "name": "test_unaccepted_write_only_quarantine_30_days_shared_false",
+      "classname": "tests.test_came",
+      "status": "PASSED",
+      "time_seconds": 0.079
+    },
+    {
+      "name": "test_shared_request_without_acceptance_is_refused",
+      "classname": "tests.test_came",
+      "status": "PASSED",
+      "time_seconds": 0.053
+    },
+    {
+      "name": "test_shared_write_requires_valid_accepted_erc_receipt",
+      "classname": "tests.test_came",
+      "status": "PASSED",
+      "time_seconds": 0.149
+    },
+    {
+      "name": "test_provenance_and_source_are_mandatory",
+      "classname": "tests.test_came",
+      "status": "PASSED",
+      "time_seconds": 0.11
+    },
+    {
+      "name": "test_ttl_expiry_and_expire_marks_rows",
+      "classname": "tests.test_came",
+      "status": "PASSED",
+      "time_seconds": 0.147
+    },
+    {
+      "name": "test_invalid_shared_ttl_refused",
+      "classname": "tests.test_came",
+      "status": "PASSED",
+      "time_seconds": 0.103
+    },
+    {
+      "name": "test_as_of_past_and_future_temporal_filtering",
+      "classname": "tests.test_came",
+      "status": "PASSED",
+      "time_seconds": 0.136
+    },
+    {
+      "name": "test_superseded_memory_is_not_recalled",
+      "classname": "tests.test_came",
+      "status": "PASSED",
+      "time_seconds": 0.144
+    },
+    {
+      "name": "test_prompt_injection_rejected_shared_or_isolated",
+      "classname": "tests.test_came",
+      "status": "PASSED",
+      "time_seconds": 0.138
+    },
+    {
+      "name": "test_fts5_real_recall_limit_and_chinese",
+      "classname": "tests.test_came",
+      "status": "PASSED",
+      "time_seconds": 0.157
+    },
+    {
+      "name": "test_manifest_digest_verify_and_tamper",
+      "classname": "tests.test_came",
+      "status": "PASSED",
+      "time_seconds": 0.184
+    },
+    {
+      "name": "test_memory_never_derives_permission",
+      "classname": "tests.test_came",
+      "status": "PASSED",
+      "time_seconds": 0.139
+    },
+    {
+      "name": "test_invalid_proposals_and_duplicate_refusals",
+      "classname": "tests.test_came",
+      "status": "PASSED",
+      "time_seconds": 0.167
+    },
+    {
+      "name": "test_quarantine_ttl_is_always_30_days",
+      "classname": "tests.test_came",
+      "status": "PASSED",
+      "time_seconds": 0.113
+    },
+    {
+      "name": "test_manifest_is_json_roundtrippable_and_verifies",
+      "classname": "tests.test_came",
+      "status": "PASSED",
+      "time_seconds": 0.132
+    }
+  ],
+  "boundaries": {
+    "network_used": false,
+    "uac_used": false,
+    "aes_workspace_modified": false,
+    "research_pack_modified": false,
+    "raw_pytest_output_file": "C:/Projects/Agent_Workspace/E12 & SUNF-VNMCE_Workspace/SWNF_Workspace/SWNF GENIE_Workspace/gen1/evidence/came/pytest-output.txt"
+  },
+  "limitations": [
+    "TEST_ENV_ONLY: local synthetic unit tests only; no real dispatch, no network, no UAC.",
+    "host_authenticity_verified=false; no claim about real host isolation.",
+    "Canonical digests are unkeyed SHA-256 (stdlib only); they detect tampering/malformed receipts but are not a secret-key signature or PKI.",
+    "Only the module/test/evidence paths assigned to subagent B were written; AES_Workspace and research-pack originals were read-only.",
+    "Accepted ERC receipt contract used by CAME: schema PAVE-ERC-FOUR-STATE/* (or CAME-ACCEPTANCE/1), accepted/erc/facts.ERC true, non-MAKER/CHECKER acceptor, content_digest/subject_digest bound to content, and receipt_digest/acceptance_digest = canonical digest of the other fields.",
+    "Shared-memory freshness TTL is measured from source_as_of; quarantine retention is fixed at 30 days from write time. as_of queries enforce source_as_of <= as_of < expires_at and recorded_at <= as_of.",
+    "Prompt-injection detection is a conservative pattern filter (English/Chinese), not a complete classifier; shared-write attempts are refused and unaccepted injection content is isolated in quarantine.",
+    "authorize_from_memory always returns CAME_MEMORY_IS_NOT_PERMISSION; memory records carry permission_effect=NONE_INFORMATION_ONLY."
+  ],
+  "selfcheck_status": "PASS"
+}

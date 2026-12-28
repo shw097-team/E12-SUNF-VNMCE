@@ -1,0 +1,176 @@
+{
+  "schema": "SWNF-GEN1-E12-CANDIDATE-ARTIFACT/1",
+  "generated_at_utc": "2026-12-28T13:32:16.052455Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "candidate_id": "CAND-E12-DELEGATION-DECAY-001",
+  "title": "E12 授權衰減契約：子胞腔權限不得超過母胞腔與作用域交集，委派鏈需防循環",
+  "mechanism": "delegation_decay",
+  "unit_contract": {
+    "candidate_id": "CAND-E12-DELEGATION-DECAY-001",
+    "intent": {
+      "statement": "子胞腔能力與授權必須受限於母胞腔授權與作用域交集，不得自動繼承或經組合間接擴權。",
+      "quote": "母 Holon 的能力、資料及授權不能自動完整複製到子胞腔。",
+      "locator": "source/SUNF-VNMCE V2.0-HMGF_討論.md:L12590-L12600",
+      "excerpt_sha256": "13f96924bf563f7d59d5f7c0bc952e5ab39017f4b4629366f130c07ca5bad1bf",
+      "source_ref": {
+        "source_file": "source/SUNF-VNMCE V2.0-HMGF_討論.md",
+        "sha256": "bc726a01830c97e4fbff6182c762f8c8c9148b3326f3e9a5fb0d20ed87aa994a",
+        "start_line": 12590,
+        "end_line": 12600,
+        "anchor_text": "母 Holon 的能力、資料及授權不能自動完整複製到子胞腔。"
+      }
+    },
+    "scope": {
+      "statement": "涵蓋 Agent/Sub-Agent/Swarm 委派鏈與 Holarchy 關係中的權限衰減與循環防護；不建立新 Runtime 或第二授權根。",
+      "quote": "委派權限衰減及循環防護",
+      "locator": "source/SUNF-VNMCE V2.0-HMGF_討論.md:L13715-L13726",
+      "excerpt_sha256": "4329dadcf560cc89ad98637e563b14ba95cfd41d5360ebc58543f7e3b00f8ed4",
+      "source_ref": {
+        "source_file": "source/SUNF-VNMCE V2.0-HMGF_討論.md",
+        "sha256": "bc726a01830c97e4fbff6182c762f8c8c9148b3326f3e9a5fb0d20ed87aa994a",
+        "start_line": 13715,
+        "end_line": 13726,
+        "anchor_text": "委派權限衰減及循環防護"
+      }
+    },
+    "acceptance": {
+      "statement": "可驗收條件：每個委派作用皆核對 grant/scope/fence，且 Binding 與 Grant 分離；任何能力提升不得自動成為權限。",
+      "quote": "Binding 與 Grant 分離",
+      "locator": "source/SUNF-VNMCE V2.0-HMGF_討論.md:L2593-L2604",
+      "excerpt_sha256": "d9c0bbca67c93a47e4a0837dd11e0e19c99287deec0997a9a3c92eb3d1780180",
+      "source_ref": {
+        "source_file": "source/SUNF-VNMCE V2.0-HMGF_討論.md",
+        "sha256": "bc726a01830c97e4fbff6182c762f8c8c9148b3326f3e9a5fb0d20ed87aa994a",
+        "start_line": 2593,
+        "end_line": 2604,
+        "anchor_text": "Binding 與 Grant 分離"
+      }
+    },
+    "budget": {
+      "statement": "本候選只做本地確定性契約與測試；超過資源或時間預算即 STOPPED，不進行網路、UAC 或外部效果。",
+      "quote": "超過資源或時間預算",
+      "locator": "source/SUNF-VNMCE V2.0-HMGF_討論.md:L2460-L2471",
+      "excerpt_sha256": "60290eae6241d3bf920dbd55a45a808a5b36613230478c561c69b1281fb210d7",
+      "source_ref": {
+        "source_file": "source/SUNF-VNMCE V2.0-HMGF_討論.md",
+        "sha256": "bc726a01830c97e4fbff6182c762f8c8c9148b3326f3e9a5fb0d20ed87aa994a",
+        "start_line": 2460,
+        "end_line": 2471,
+        "anchor_text": "超過資源或時間預算"
+      }
+    }
+  },
+  "contract_validation": {
+    "ok": true,
+    "contract_four_complete": true,
+    "pieces_verified": 4,
+    "verified": {
+      "intent": {
+        "source_file": "source/SUNF-VNMCE V2.0-HMGF_討論.md",
+        "sha256": "bc726a01830c97e4fbff6182c762f8c8c9148b3326f3e9a5fb0d20ed87aa994a",
+        "start_line": 12590,
+        "end_line": 12600,
+        "anchor_verified": true,
+        "excerpt_sha256": "13f96924bf563f7d59d5f7c0bc952e5ab39017f4b4629366f130c07ca5bad1bf"
+      },
+      "scope": {
+        "source_file": "source/SUNF-VNMCE V2.0-HMGF_討論.md",
+        "sha256": "bc726a01830c97e4fbff6182c762f8c8c9148b3326f3e9a5fb0d20ed87aa994a",
+        "start_line": 13715,
+        "end_line": 13726,
+        "anchor_verified": true,
+        "excerpt_sha256": "4329dadcf560cc89ad98637e563b14ba95cfd41d5360ebc58543f7e3b00f8ed4"
+      },
+      "acceptance": {
+        "source_file": "source/SUNF-VNMCE V2.0-HMGF_討論.md",
+        "sha256": "bc726a01830c97e4fbff6182c762f8c8c9148b3326f3e9a5fb0d20ed87aa994a",
+        "start_line": 2593,
+        "end_line": 2604,
+        "anchor_verified": true,
+        "excerpt_sha256": "d9c0bbca67c93a47e4a0837dd11e0e19c99287deec0997a9a3c92eb3d1780180"
+      },
+      "budget": {
+        "source_file": "source/SUNF-VNMCE V2.0-HMGF_討論.md",
+        "sha256": "bc726a01830c97e4fbff6182c762f8c8c9148b3326f3e9a5fb0d20ed87aa994a",
+        "start_line": 2460,
+        "end_line": 2471,
+        "anchor_verified": true,
+        "excerpt_sha256": "60290eae6241d3bf920dbd55a45a808a5b36613230478c561c69b1281fb210d7"
+      }
+    },
+    "contract_digest": "sha256:cec2eee534496f4d1c408c534e238c2746c556c1e3305e42e0bf7706c131e590"
+  },
+  "primary_source": {
+    "source_file": "source/SUNF-VNMCE V2.0-HMGF_討論.md",
+    "sha256": "bc726a01830c97e4fbff6182c762f8c8c9148b3326f3e9a5fb0d20ed87aa994a",
+    "locator": {
+      "start_line": 12590,
+      "end_line": 12608,
+      "anchor_text": "跨胞腔授權衰減"
+    }
+  },
+  "four_layer_evidence": {
+    "claim": {
+      "evidence_ref": "EVID-E12-DELEGATION_DECAY-CLAIM",
+      "digest": "13f96924bf563f7d59d5f7c0bc952e5ab39017f4b4629366f130c07ca5bad1bf",
+      "locator": "SUNF-VNMCE V2.0-HMGF_討論.md:L12590-L12600",
+      "summary": "A_child ⊆ A_parent ∩ A_scope；母 Holon 能力不能自動完整複製；多 Cell 組合不得間接取得授權。"
+    },
+    "contract": {
+      "evidence_ref": "EVID-E12-DELEGATION_DECAY-CONTRACT",
+      "digest": "70248e88874ad22cddf5eafef8622f8961f255f7baeb637b3437c33c79526c23",
+      "locator": "SUNF-VNMCE V2.0-HMGF_討論.md:L12576-L12588",
+      "summary": "Permit(a) 合取契約：IdentityValid ∧ GrantValid ∧ ScopeValid ∧ LocalAdmission ∧ ResourceAvailable ∧ InvariantValid。"
+    },
+    "check": {
+      "evidence_ref": "EVID-E12-DELEGATION_DECAY-CHECK",
+      "digest": "4329dadcf560cc89ad98637e563b14ba95cfd41d5360ebc58543f7e3b00f8ed4",
+      "locator": "SUNF-VNMCE V2.0-HMGF_討論.md:L13715-L13726",
+      "summary": "delegates 關係需委派權限衰減及循環防護；Holarchy 不得讓授權譜系形成非法循環。"
+    },
+    "measurement": {
+      "evidence_ref": "EVID-E12-DELEGATION_DECAY-MEASUREMENT",
+      "digest": "d9c0bbca67c93a47e4a0837dd11e0e19c99287deec0997a9a3c92eb3d1780180",
+      "locator": "SUNF-VNMCE V2.0-HMGF_討論.md:L2593-L2604",
+      "summary": "反例表：無權限不得 RSI 自行擴權；能力提升未批准不得自動變權限；Binding 與 Grant 分離。"
+    }
+  },
+  "plus1_purpose": {
+    "purpose_type": "A_EXPERIMENT_CANDIDATE",
+    "purpose_ref": "E12-PURPOSE-DELEGATION-DECAY-001",
+    "experiment_plan_ref": "AEXP-PLAN-E12-DELEGATION-DECAY-001",
+    "expected_effect": "Deterministic contract/locator/downgrade checks confirm the delegation-decay claim is source-grounded and internally consistent in TEST_ENV_ONLY.",
+    "falsification_condition": "Any source hash, locator range, excerpt digest, contract piece, G4 raw hash receipt, no-anchor downgrade, or philosophy isolation check fails."
+  },
+  "gate_by_layer": {
+    "G1": "PASS",
+    "G2": "PASS",
+    "G3": "PASS",
+    "G4": "PASS"
+  },
+  "plus1_status": "PASS",
+  "final_verdict": "FINAL_PASS",
+  "gate_case_path": "artifacts/e12/gate-cases/CAND-E12-DELEGATION-DECAY-001.json",
+  "gate_case_sha256": "90128a0f7a46f83b22184bb7c87f2cc7462c703277e9edd83a7b4f3afc938808",
+  "attempts": [
+    {
+      "version": "1.0.0",
+      "stage": "PRE_PLUS1",
+      "audit_status": "FAIL",
+      "fail_codes": [
+        "PLUS1_NOT_RUN"
+      ],
+      "schema_error_count": 0,
+      "four_gates_ok": true
+    },
+    {
+      "version": "1.0.0",
+      "stage": "PLUS1",
+      "plus1_gate_status": "PASS",
+      "plus1_experiment_result": "PASS",
+      "final_audit_status": "PASS",
+      "final_audit_fail_codes": [],
+      "final_verdict": "FINAL_PASS"
+    }
+  ]
+}

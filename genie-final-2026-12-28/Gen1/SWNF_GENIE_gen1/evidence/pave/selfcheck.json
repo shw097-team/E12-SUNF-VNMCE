@@ -1,0 +1,272 @@
+{
+  "schema": "SWNF-GEN1-PAVE-SELFCHECK/1",
+  "task_id": "GEN1-04",
+  "module": "PAVE thin core",
+  "TEST_ENV_ONLY": true,
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "host_authenticity_verified": false,
+  "generated_at_utc": "2026-12-28T13:13:40Z",
+  "pytest": {
+    "command": "python -B -m pytest -p no:cacheprovider -v --junitxml=evidence/pave/pytest-junit.xml tests/test_pave.py",
+    "exit_code": 0,
+    "total": 66,
+    "passed": 66,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "result": "PASS"
+  },
+  "negative_tests": {
+    "case_count": 55,
+    "case_passed": 55,
+    "function_count": 31,
+    "functions": [
+      "test_negative_acceptance_not_frozen",
+      "test_negative_budget_exceeded",
+      "test_negative_cel_error_in_interceptor_fails_closed",
+      "test_negative_cel_syntax_and_type_errors_fail_closed",
+      "test_negative_credential_copy_forbidden",
+      "test_negative_decision_binding_mismatch",
+      "test_negative_duplicate_card_id",
+      "test_negative_duplicate_decision_id_in_book",
+      "test_negative_explicit_deny_precedence",
+      "test_negative_formal_ledger_effect_forbidden",
+      "test_negative_grant_missing_any_factor",
+      "test_negative_intent_hash_forgery",
+      "test_negative_lease_amplification_tampered_validate",
+      "test_negative_lease_amplification_whole_lease_denied",
+      "test_negative_lease_digest_forgery",
+      "test_negative_lease_expired",
+      "test_negative_nondeal_and_status_contradictions",
+      "test_negative_path_traversal_in_input_ref",
+      "test_negative_post_hoc_gate_change_and_failing_checker_refused",
+      "test_negative_role_overlap_in_erc",
+      "test_negative_satisfaction_threshold_not_met",
+      "test_negative_scope_violation_empty_or_missing",
+      "test_negative_task_done_is_not_erc_bypass",
+      "test_negative_two_point_any_deny_blocks",
+      "test_negative_unaccepted_or_stale_memory_refused",
+      "test_negative_unknown_refusal_code_is_unclassified",
+      "test_negative_unregistered_default_field",
+      "test_negative_upgrade_not_authorized",
+      "test_negative_weighted_optimization_forbidden",
+      "test_negative_witness_digest_forgery",
+      "test_negative_witness_incomplete"
+    ],
+    "required_categories": {
+      "bypass_task_done_not_erc": {
+        "functions": [
+          "test_negative_task_done_is_not_erc_bypass"
+        ],
+        "cases": 1,
+        "all_passed": true
+      },
+      "intent_hash_forgery": {
+        "functions": [
+          "test_negative_intent_hash_forgery"
+        ],
+        "cases": 1,
+        "all_passed": true
+      },
+      "scope_violation": {
+        "functions": [
+          "test_negative_scope_violation_empty_or_missing"
+        ],
+        "cases": 1,
+        "all_passed": true
+      },
+      "duplicate_card_id": {
+        "functions": [
+          "test_negative_duplicate_card_id"
+        ],
+        "cases": 1,
+        "all_passed": true
+      },
+      "path_traversal_in_input_ref": {
+        "functions": [
+          "test_negative_path_traversal_in_input_ref"
+        ],
+        "cases": 9,
+        "all_passed": true
+      },
+      "acceptance_not_frozen": {
+        "functions": [
+          "test_negative_acceptance_not_frozen"
+        ],
+        "cases": 1,
+        "all_passed": true
+      },
+      "budget_exceeded": {
+        "functions": [
+          "test_negative_budget_exceeded"
+        ],
+        "cases": 1,
+        "all_passed": true
+      },
+      "upgrade_not_authorized": {
+        "functions": [
+          "test_negative_upgrade_not_authorized"
+        ],
+        "cases": 1,
+        "all_passed": true
+      },
+      "weighted_optimization_forbidden": {
+        "functions": [
+          "test_negative_weighted_optimization_forbidden"
+        ],
+        "cases": 1,
+        "all_passed": true
+      },
+      "witness_incomplete": {
+        "functions": [
+          "test_negative_witness_incomplete"
+        ],
+        "cases": 1,
+        "all_passed": true
+      },
+      "satisfaction_threshold_not_met": {
+        "functions": [
+          "test_negative_satisfaction_threshold_not_met"
+        ],
+        "cases": 1,
+        "all_passed": true
+      },
+      "lease_three_dim_amplification": {
+        "functions": [
+          "test_negative_lease_amplification_whole_lease_denied",
+          "test_negative_lease_amplification_tampered_validate"
+        ],
+        "cases": 4,
+        "all_passed": true
+      },
+      "lease_expired": {
+        "functions": [
+          "test_negative_lease_expired"
+        ],
+        "cases": 1,
+        "all_passed": true
+      },
+      "credential_copy_forbidden": {
+        "functions": [
+          "test_negative_credential_copy_forbidden"
+        ],
+        "cases": 1,
+        "all_passed": true
+      },
+      "grant_missing_factor": {
+        "functions": [
+          "test_negative_grant_missing_any_factor"
+        ],
+        "cases": 1,
+        "all_passed": true
+      },
+      "explicit_deny_precedence": {
+        "functions": [
+          "test_negative_explicit_deny_precedence"
+        ],
+        "cases": 1,
+        "all_passed": true
+      },
+      "cel_syntax_error_fail_closed": {
+        "functions": [
+          "test_negative_cel_syntax_and_type_errors_fail_closed",
+          "test_negative_cel_error_in_interceptor_fails_closed"
+        ],
+        "cases": 16,
+        "all_passed": true
+      },
+      "two_point_any_deny_blocks": {
+        "functions": [
+          "test_negative_two_point_any_deny_blocks"
+        ],
+        "cases": 1,
+        "all_passed": true
+      },
+      "role_overlap": {
+        "functions": [
+          "test_negative_role_overlap_in_erc"
+        ],
+        "cases": 1,
+        "all_passed": true
+      }
+    },
+    "all_required_categories_covered": true
+  },
+  "positive_tests": {
+    "case_count": 11,
+    "case_passed": 11,
+    "function_count": 11,
+    "functions": [
+      "test_positive_cel_safe_subset",
+      "test_positive_compile_and_validate_intent_card",
+      "test_positive_decision_record_joint_witness",
+      "test_positive_erc_four_state_all_pass",
+      "test_positive_erc_p0_closed_still_input_projected_ledger",
+      "test_positive_erc_release_and_evolution_require_explicit_authorization",
+      "test_positive_intercept_table_cel_two_point_shadow",
+      "test_positive_lease_chain_attenuation_and_dict_factors",
+      "test_positive_lease_issue_validate_and_grant",
+      "test_positive_no_builtin_eval_used_in_source",
+      "test_positive_pavebook_append_only_and_hash_chain"
+    ]
+  },
+  "files": {
+    "src/swngenie/pave.py": {
+      "bytes": 111770,
+      "sha256": "94ea05a0d5c01d568d7408eee421586f59203d98799f2e494d810a41175229ab"
+    },
+    "tests/test_pave.py": {
+      "bytes": 46433,
+      "sha256": "39bb9978325985d7608ead0a79dcf444640b9c3df116f53d5ab9afb98f24497d"
+    },
+    "evidence/pave/pytest-junit.xml": {
+      "sha256": "2c38ead37d39cf39c0b12bfa5654ebf21c350b36ca0bf59f7fd4124112e11c90"
+    },
+    "evidence/pave/pytest-run.log": {
+      "sha256": "a030004ba8e0ba36394c18d1ba18e0ff2f3336fde7690cd1f8c8525d051f4cc7"
+    }
+  },
+  "key_receipts": {
+    "schemas": {
+      "intent_card": "PAVE-INTENT-CARD/1",
+      "decision_record": "PAVE-DECISION-RECORD/1",
+      "erc": "PAVE-ERC-FOUR-STATE/1",
+      "lease": "PAVE-CAPABILITY-LEASE/1",
+      "grant": "PAVE-GRANT-INTERSECTION/1",
+      "two_point": "PAVE-TWO-POINT-INTERCEPT/1"
+    },
+    "known_refusal_code_count": 35,
+    "intent_hash": "sha256:ec3a73490cb553315aebdfb3145128d9f9f3c33eea084bfa786ebb105ac55b54",
+    "expected_intent_hash": "sha256:ec3a73490cb553315aebdfb3145128d9f9f3c33eea084bfa786ebb105ac55b54",
+    "witness_digest": "sha256:87542a918b67ae474d19c5a27a3805d5e1e6e898f93d9150d46d028e060bf591",
+    "lease_digest": "sha256:5fde51120c93951d92dc1555064f941e8007526d139486de2fdfc6b83c68a578",
+    "grant_intersection_result": "ALLOW_PAPER_DRAFT_ONLY",
+    "erc_facts": {
+      "TASK_DONE": true,
+      "ERC": true,
+      "RELEASE": false,
+      "EVOLUTION_ACCEPTED": false
+    },
+    "erc_state_result": "DONE_TO_ERC",
+    "erc_ledger_formal_ledger_authority_allowed": false,
+    "two_point_decision": "ALLOW",
+    "two_point_shadow": true,
+    "two_point_real_enforcement_performed": false,
+    "cel_error_typed_code": "PAVE_POLICY_EVAL_ERROR_FAIL_CLOSED",
+    "pavebook_chain": {
+      "ok": true,
+      "length": 4,
+      "head": "sha256:8ee99eb0e9b7c6c8129aa527a780eeb5d98d4a11b9e1fee218aa901128968bb6",
+      "book_id": "PAVE-BOOK-SELFCHECK",
+      "problems": []
+    }
+  },
+  "known_limits": [
+    "In-memory only: PaveBook is process-local and is not a durable or formal ledger.",
+    "Shadow only: intercept_table/intercept_cel/two_point_intercept never enforce or dispatch (real_enforcement_performed=false, dispatch_happened=false).",
+    "No credentials, signatures, network, UAC or filesystem writes are performed or accepted by this module.",
+    "Memory manifest acceptance is verified from the manifest fields supplied by the caller; CAME owns manifest creation and is outside this module.",
+    "G0 paper schema aliases ending in -PAPER are accepted on input for fixture compatibility; canonical output uses the unsuffixed G0-03 titles.",
+    "All claims are TEST_ENV_ONLY; host_authenticity_verified=false."
+  ]
+}

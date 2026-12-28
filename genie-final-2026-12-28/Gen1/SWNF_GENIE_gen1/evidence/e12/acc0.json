@@ -1,0 +1,348 @@
+{
+  "schema": "SWNF-GEN1-E12-ACC0/1",
+  "generated_at_utc": "2026-12-28T13:32:16.372756Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "registration_mode": "REGISTER_ONLY",
+  "interception": "off",
+  "interception_enabled": false,
+  "blocks_candidate_flow": false,
+  "acc1_started": false,
+  "acc2_started": false,
+  "blocked_acc1": true,
+  "blocked_acc2": true,
+  "entry_count": 5,
+  "receipt_completeness": 1.0,
+  "receipt_completeness_by_candidate": {
+    "CAND-E12-DELEGATION-DECAY-001": 1.0,
+    "CAND-E12-PERMIT-INTERCEPTION-001": 1.0,
+    "CAND-E12-EFFECT-RECONCILIATION-001": 1.0,
+    "CAND-E12-EVOLUTION-ELIGIBILITY-001": 1.0,
+    "CAND-E12-SWNF-REUSE-ENTRY-001": 1.0
+  },
+  "contract_four_complete": true,
+  "contract_four_complete_by_candidate": {
+    "CAND-E12-DELEGATION-DECAY-001": true,
+    "CAND-E12-PERMIT-INTERCEPTION-001": true,
+    "CAND-E12-EFFECT-RECONCILIATION-001": true,
+    "CAND-E12-EVOLUTION-ELIGIBILITY-001": true,
+    "CAND-E12-SWNF-REUSE-ENTRY-001": true
+  },
+  "gate_by_layer": {
+    "CAND-E12-DELEGATION-DECAY-001": {
+      "G1": "PASS",
+      "G2": "PASS",
+      "G3": "PASS",
+      "G4": "PASS"
+    },
+    "CAND-E12-PERMIT-INTERCEPTION-001": {
+      "G1": "PASS",
+      "G2": "PASS",
+      "G3": "PASS",
+      "G4": "PASS"
+    },
+    "CAND-E12-EFFECT-RECONCILIATION-001": {
+      "G1": "PASS",
+      "G2": "PASS",
+      "G3": "PASS",
+      "G4": "PASS"
+    },
+    "CAND-E12-EVOLUTION-ELIGIBILITY-001": {
+      "G1": "PASS",
+      "G2": "PASS",
+      "G3": "PASS",
+      "G4": "PASS"
+    },
+    "CAND-E12-SWNF-REUSE-ENTRY-001": {
+      "G1": "PASS",
+      "G2": "PASS",
+      "G3": "PASS",
+      "G4": "PASS"
+    }
+  },
+  "plus1": {
+    "CAND-E12-DELEGATION-DECAY-001": {
+      "status": "PASS",
+      "experiment_executed": true,
+      "experiment_result": "PASS",
+      "independent_acceptance_decision": "PASS",
+      "acceptor_id": "ACC-GEN1-RULE-001",
+      "authority_basis": "GATE_RULE",
+      "authority_basis_detail": "GATE_RULE_NOT_OWNER",
+      "is_owner": false,
+      "owner_acceptance": "NOT_SIGNED_PENDING_OWNER"
+    },
+    "CAND-E12-PERMIT-INTERCEPTION-001": {
+      "status": "PASS",
+      "experiment_executed": true,
+      "experiment_result": "PASS",
+      "independent_acceptance_decision": "PASS",
+      "acceptor_id": "ACC-GEN1-RULE-001",
+      "authority_basis": "GATE_RULE",
+      "authority_basis_detail": "GATE_RULE_NOT_OWNER",
+      "is_owner": false,
+      "owner_acceptance": "NOT_SIGNED_PENDING_OWNER"
+    },
+    "CAND-E12-EFFECT-RECONCILIATION-001": {
+      "status": "PASS",
+      "experiment_executed": true,
+      "experiment_result": "PASS",
+      "independent_acceptance_decision": "PASS",
+      "acceptor_id": "ACC-GEN1-RULE-001",
+      "authority_basis": "GATE_RULE",
+      "authority_basis_detail": "GATE_RULE_NOT_OWNER",
+      "is_owner": false,
+      "owner_acceptance": "NOT_SIGNED_PENDING_OWNER"
+    },
+    "CAND-E12-EVOLUTION-ELIGIBILITY-001": {
+      "status": "PASS",
+      "experiment_executed": true,
+      "experiment_result": "PASS",
+      "independent_acceptance_decision": "PASS",
+      "acceptor_id": "ACC-GEN1-RULE-001",
+      "authority_basis": "GATE_RULE",
+      "authority_basis_detail": "GATE_RULE_NOT_OWNER",
+      "is_owner": false,
+      "owner_acceptance": "NOT_SIGNED_PENDING_OWNER"
+    },
+    "CAND-E12-SWNF-REUSE-ENTRY-001": {
+      "status": "PASS",
+      "experiment_executed": true,
+      "experiment_result": "PASS",
+      "independent_acceptance_decision": "PASS",
+      "acceptor_id": "ACC-GEN1-RULE-001",
+      "authority_basis": "GATE_RULE",
+      "authority_basis_detail": "GATE_RULE_NOT_OWNER",
+      "is_owner": false,
+      "owner_acceptance": "NOT_SIGNED_PENDING_OWNER"
+    }
+  },
+  "final_verdict": {
+    "CAND-E12-DELEGATION-DECAY-001": "FINAL_PASS",
+    "CAND-E12-PERMIT-INTERCEPTION-001": "FINAL_PASS",
+    "CAND-E12-EFFECT-RECONCILIATION-001": "FINAL_PASS",
+    "CAND-E12-EVOLUTION-ELIGIBILITY-001": "FINAL_PASS",
+    "CAND-E12-SWNF-REUSE-ENTRY-001": "FINAL_PASS"
+  },
+  "entries": [
+    {
+      "candidate_id": "CAND-E12-DELEGATION-DECAY-001",
+      "mechanism": "delegation_decay",
+      "contract_four_complete": true,
+      "contract_digest": "sha256:cec2eee534496f4d1c408c534e238c2746c556c1e3305e42e0bf7706c131e590",
+      "gate_case_sha256": "90128a0f7a46f83b22184bb7c87f2cc7462c703277e9edd83a7b4f3afc938808",
+      "gate_receipt_id": "RCPT-E12-DELEGATION_DECAY-V1_0_0",
+      "gate_receipt_input_digest": "a48f6cdc2a9c409ffeb7a5b24286f319ee158fe5eef483313cd7b822591e372d",
+      "gate_receipt_output_digest": "662445ca51a326962e6fe31fa2fb8403ab1699141b519b12e617b9f1f5619090",
+      "gate_receipt_judge": "ACC-GEN1-RULE-001",
+      "receipt_completeness": 1.0,
+      "receipt_completeness_detail": {
+        "components": {
+          "contract_four_complete": true,
+          "four_layer_evidence_complete": true,
+          "gate_layers_present": true,
+          "plus1_receipt_present": true,
+          "final_receipt_present": true
+        },
+        "present": 5,
+        "expected": 5,
+        "receipt_completeness": 1.0
+      },
+      "gate_by_layer": {
+        "G1": "PASS",
+        "G2": "PASS",
+        "G3": "PASS",
+        "G4": "PASS"
+      },
+      "plus1": {
+        "status": "PASS",
+        "experiment_executed": true,
+        "experiment_result": "PASS",
+        "independent_acceptance_decision": "PASS",
+        "acceptor_id": "ACC-GEN1-RULE-001",
+        "authority_basis": "GATE_RULE",
+        "authority_basis_detail": "GATE_RULE_NOT_OWNER",
+        "is_owner": false,
+        "owner_acceptance": "NOT_SIGNED_PENDING_OWNER"
+      },
+      "final_verdict": "FINAL_PASS",
+      "claim_ceiling": "TEST_ENV_ONLY"
+    },
+    {
+      "candidate_id": "CAND-E12-PERMIT-INTERCEPTION-001",
+      "mechanism": "permit_interception",
+      "contract_four_complete": true,
+      "contract_digest": "sha256:4fdf2264070072fe275532ecbe96897b782a0b29801d9b84fe36e499c0f66bde",
+      "gate_case_sha256": "f15ecfd967734a2ac03890121d79930e0382a98b04420bddb86db35df5ddfbb0",
+      "gate_receipt_id": "RCPT-E12-PERMIT_INTERCEPTION-V1_0_0",
+      "gate_receipt_input_digest": "d491e15f507aa9f39e6172cd6036c7a4a5432b9411f6c1ad9429b7140a84f46b",
+      "gate_receipt_output_digest": "662445ca51a326962e6fe31fa2fb8403ab1699141b519b12e617b9f1f5619090",
+      "gate_receipt_judge": "ACC-GEN1-RULE-001",
+      "receipt_completeness": 1.0,
+      "receipt_completeness_detail": {
+        "components": {
+          "contract_four_complete": true,
+          "four_layer_evidence_complete": true,
+          "gate_layers_present": true,
+          "plus1_receipt_present": true,
+          "final_receipt_present": true
+        },
+        "present": 5,
+        "expected": 5,
+        "receipt_completeness": 1.0
+      },
+      "gate_by_layer": {
+        "G1": "PASS",
+        "G2": "PASS",
+        "G3": "PASS",
+        "G4": "PASS"
+      },
+      "plus1": {
+        "status": "PASS",
+        "experiment_executed": true,
+        "experiment_result": "PASS",
+        "independent_acceptance_decision": "PASS",
+        "acceptor_id": "ACC-GEN1-RULE-001",
+        "authority_basis": "GATE_RULE",
+        "authority_basis_detail": "GATE_RULE_NOT_OWNER",
+        "is_owner": false,
+        "owner_acceptance": "NOT_SIGNED_PENDING_OWNER"
+      },
+      "final_verdict": "FINAL_PASS",
+      "claim_ceiling": "TEST_ENV_ONLY"
+    },
+    {
+      "candidate_id": "CAND-E12-EFFECT-RECONCILIATION-001",
+      "mechanism": "effect_reconciliation",
+      "contract_four_complete": true,
+      "contract_digest": "sha256:475b31d08103598ba8c5179908e72c21ee3f4243fec143865df93f74506b3f53",
+      "gate_case_sha256": "8cc2a95ecfe122abacb11a0854e3cd05f2ae3c002282c86fcda8398a821faec1",
+      "gate_receipt_id": "RCPT-E12-EFFECT_RECONCILIATION-V1_0_0",
+      "gate_receipt_input_digest": "107e71a7ec4ba8543ae4520fe0d926637ce41e27a99653eb241ab557d87b9a5f",
+      "gate_receipt_output_digest": "662445ca51a326962e6fe31fa2fb8403ab1699141b519b12e617b9f1f5619090",
+      "gate_receipt_judge": "ACC-GEN1-RULE-001",
+      "receipt_completeness": 1.0,
+      "receipt_completeness_detail": {
+        "components": {
+          "contract_four_complete": true,
+          "four_layer_evidence_complete": true,
+          "gate_layers_present": true,
+          "plus1_receipt_present": true,
+          "final_receipt_present": true
+        },
+        "present": 5,
+        "expected": 5,
+        "receipt_completeness": 1.0
+      },
+      "gate_by_layer": {
+        "G1": "PASS",
+        "G2": "PASS",
+        "G3": "PASS",
+        "G4": "PASS"
+      },
+      "plus1": {
+        "status": "PASS",
+        "experiment_executed": true,
+        "experiment_result": "PASS",
+        "independent_acceptance_decision": "PASS",
+        "acceptor_id": "ACC-GEN1-RULE-001",
+        "authority_basis": "GATE_RULE",
+        "authority_basis_detail": "GATE_RULE_NOT_OWNER",
+        "is_owner": false,
+        "owner_acceptance": "NOT_SIGNED_PENDING_OWNER"
+      },
+      "final_verdict": "FINAL_PASS",
+      "claim_ceiling": "TEST_ENV_ONLY"
+    },
+    {
+      "candidate_id": "CAND-E12-EVOLUTION-ELIGIBILITY-001",
+      "mechanism": "evolution_eligibility",
+      "contract_four_complete": true,
+      "contract_digest": "sha256:31b255ffe5d5a8e6cd55f59b8e107a0bb0d46dcaa1b98c610170859c0e64e048",
+      "gate_case_sha256": "8ca86bfe6b5da34aed77d3a725c7f18198d260026eb1bd4cd5dbece17d897f5c",
+      "gate_receipt_id": "RCPT-E12-EVOLUTION_ELIGIBILITY-V1_0_0",
+      "gate_receipt_input_digest": "5c654ff8c09f02770548fbc95176c3ac2ed547a732a95f3396881da4be075f3f",
+      "gate_receipt_output_digest": "662445ca51a326962e6fe31fa2fb8403ab1699141b519b12e617b9f1f5619090",
+      "gate_receipt_judge": "ACC-GEN1-RULE-001",
+      "receipt_completeness": 1.0,
+      "receipt_completeness_detail": {
+        "components": {
+          "contract_four_complete": true,
+          "four_layer_evidence_complete": true,
+          "gate_layers_present": true,
+          "plus1_receipt_present": true,
+          "final_receipt_present": true
+        },
+        "present": 5,
+        "expected": 5,
+        "receipt_completeness": 1.0
+      },
+      "gate_by_layer": {
+        "G1": "PASS",
+        "G2": "PASS",
+        "G3": "PASS",
+        "G4": "PASS"
+      },
+      "plus1": {
+        "status": "PASS",
+        "experiment_executed": true,
+        "experiment_result": "PASS",
+        "independent_acceptance_decision": "PASS",
+        "acceptor_id": "ACC-GEN1-RULE-001",
+        "authority_basis": "GATE_RULE",
+        "authority_basis_detail": "GATE_RULE_NOT_OWNER",
+        "is_owner": false,
+        "owner_acceptance": "NOT_SIGNED_PENDING_OWNER"
+      },
+      "final_verdict": "FINAL_PASS",
+      "claim_ceiling": "TEST_ENV_ONLY"
+    },
+    {
+      "candidate_id": "CAND-E12-SWNF-REUSE-ENTRY-001",
+      "mechanism": "swndf_reuse_entry",
+      "contract_four_complete": true,
+      "contract_digest": "sha256:93894630e82c51832e3344ae279f4f140d683bf6ce87358394fac9c7e1be12f6",
+      "gate_case_sha256": "6ddc85b81d270402600f3f0547a2482794a87dccfbaa136afda06124b43a6e39",
+      "gate_receipt_id": "RCPT-E12-SWNDF_REUSE_ENTRY-V1_0_0",
+      "gate_receipt_input_digest": "0ff2adedc4ee589c87536f7f1208f26069de7b31c849718c027c77630526b315",
+      "gate_receipt_output_digest": "662445ca51a326962e6fe31fa2fb8403ab1699141b519b12e617b9f1f5619090",
+      "gate_receipt_judge": "ACC-GEN1-RULE-001",
+      "receipt_completeness": 1.0,
+      "receipt_completeness_detail": {
+        "components": {
+          "contract_four_complete": true,
+          "four_layer_evidence_complete": true,
+          "gate_layers_present": true,
+          "plus1_receipt_present": true,
+          "final_receipt_present": true
+        },
+        "present": 5,
+        "expected": 5,
+        "receipt_completeness": 1.0
+      },
+      "gate_by_layer": {
+        "G1": "PASS",
+        "G2": "PASS",
+        "G3": "PASS",
+        "G4": "PASS"
+      },
+      "plus1": {
+        "status": "PASS",
+        "experiment_executed": true,
+        "experiment_result": "PASS",
+        "independent_acceptance_decision": "PASS",
+        "acceptor_id": "ACC-GEN1-RULE-001",
+        "authority_basis": "GATE_RULE",
+        "authority_basis_detail": "GATE_RULE_NOT_OWNER",
+        "is_owner": false,
+        "owner_acceptance": "NOT_SIGNED_PENDING_OWNER"
+      },
+      "final_verdict": "FINAL_PASS",
+      "claim_ceiling": "TEST_ENV_ONLY"
+    }
+  ],
+  "limitations": [
+    "ACC-0 is register-only and never intercepts candidate flow (interception=off).",
+    "ACC-1/ACC-2 are not started in Gen1 and any start attempt is hard-refused.",
+    "Owner acceptance remains NOT_SIGNED_PENDING_OWNER."
+  ]
+}

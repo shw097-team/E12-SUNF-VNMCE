@@ -1,0 +1,83 @@
+{
+  "schema": "SWNF-GEN1-GEN0-RERUN/1",
+  "at_utc": "2026-12-28T12:58:02.655435Z",
+  "gate_22": {
+    "exit_code": 0,
+    "stdout": "suite_result=PASS exit=0 total=22 positive_pass=1/1 negative_fail=21/21 matched=22\nPASS fixtures/positive_case.json codes=- matched=True\nFAIL fixtures/negative_g1_fail.json codes=G1_ORPHAN matched=True\nFAIL fixtures/negative_g2_fail.json codes=G2_UNRESOLVED_CONFLICT matched=True\nFAIL fixtures/negative_g3_fail.json codes=G3_SEMANTIC_DRIFT matched=True\nFAIL fixtures/negative_g4_fail.json codes=G4_COUNTER_SEARCH_MISSING matched=True\nFAIL fixtures/negative_candidate_missing_prerequisite.json codes=CANDIDATE_PREREQUISITE_MISSING matched=True\nFAIL fixtures/negative_no_anchor_not_downgraded.json codes=G4_NO_ANCHOR_DOWNGRADE matched=True\nFAIL fixtures/negative_philosophy_religion_as_engineering_evidence.json codes=G4_PHILO_RELIGION_MISUSED matched=True\nFAIL fixtures/negative_plus1_not_run.json codes=PLUS1_NOT_RUN matched=True\nFAIL fixtures/negative_plus1_fail_without_rca.json codes=PLUS1_FAILED_RCA matched=True\nFAIL fixtures/negative_uncalibrated_checker.json codes=GATE_UNCALIBRATED_CHECKER matched=True\nFAIL fixtures/negative_holdout_missed.json codes=GATE_HOLDOUT_MISSED,GATE_VERSION_UNQUALIFIED matched=True\nFAIL fixtures/negative_cost_overflow_no_downgrade.json codes=GATE_COST_OVERFLOW matched=True\nFAIL fixtures/negative_post_hoc_gate_change.json codes=GATE_POST_HOC_TUNING matched=True\nFAIL fixtures/negative_automation_overclaim.json codes=GATE_AUTOMATION_OVERCLAIM matched=True\nFAIL fixtures/negative_four_of_four_direct_final_pass.json codes=FOUR_OF_FOUR_NOT_FINAL_PASS,PLUS1_NOT_RUN matched=True\nFAIL fixtures/negative_unregistered_field.json codes=GATE_UNREGISTERED_FIELD matched=True\nFAIL fixtures/negative_unknown_enters_plus1.json codes=FOUR_OF_FOUR_NOT_FINAL_PASS,G3_UNKNOWN,G3_UNMAPPED_OBLIGATION,UNKNOWN_BLOCKS_PLUS1 matched=True\nFAIL fixtures/negative_calibration_floor_and_ci_fail.json codes=GATE_FALSE_RELEASE_CI_EXCEEDED,GATE_SAMPLE_FLOOR_NOT_MET,GATE_UNCALIBRATED_CHECKER matched=True\nFAIL fixtures/negative_role_separation_violation.json codes=ROLE_SEPARATION_VIOLATION matched=True\nFAIL fixtures/negative_plus1_self_acceptance.json codes=PLUS1_SELF_ACCEPT matched=True\nFAIL fixtures/negative_known_bad_missed.json codes=GATE_KNOWN_BAD_MISSED,GATE_VERSION_UNQUALIFIED matched=True\nwrote=C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\SWNF GENIE_Workspace\\gen1\\evidence\\preflight\\gate-validation-rerun.json\n",
+    "stderr": "",
+    "summary": {
+      "total_fixtures": 22,
+      "positive_total": 1,
+      "positive_actual_pass": 1,
+      "negative_total": 21,
+      "negative_actual_fail": 21,
+      "expectations_matched": 22,
+      "unexpected": 0,
+      "positive_passed": true,
+      "all_negative_failed": true,
+      "all_fail_codes_matched": true,
+      "suite_result": "PASS",
+      "suite_exit_code": 0
+    },
+    "result_sha256": "8e4acc817ce1a5257071c47f8b1fa5ca93046033f04acf19b811d4c860405a95",
+    "pass": true
+  },
+  "threshold": {
+    "exit_code": 0,
+    "stdout": "RESULT=PASS rows=55 six_empty=0 duplicate_id=0 original37=37/37 conflicts=15/15 gate_topics=16/16\n",
+    "stderr": "",
+    "result": "PASS",
+    "summary": {
+      "total_rows": 55,
+      "expected_total_rows": 55,
+      "original_rows_m01_m37": 37,
+      "added_scope_identity_rows": 2,
+      "added_gate_rows": 16,
+      "six_columns_required_cells": 330,
+      "six_column_empty_count": 0,
+      "six_column_nonempty_count": 330,
+      "rows_with_any_six_column_empty": 0,
+      "required_field_empty_count": 0,
+      "duplicate_id_count": 0,
+      "forbidden_placeholder_count": 0,
+      "original_37_found": 37,
+      "original_37_missing": 0,
+      "original_12_contradictions_covered": 12,
+      "conflicts_total": 15,
+      "conflicts_resolved_present": 15,
+      "gate_rows_found": 16,
+      "gate_named_topics_covered": 16,
+      "gate_named_topics_total": 16
+    },
+    "result_sha256": "f1e4e63746e6a7b8a1d80ea08cbbbdec6e88f3b1fe712d439553a67af92e2cda",
+    "pass": true
+  },
+  "authority": {
+    "receipt": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\research\\2026-12-27_五SESSION_SUNF-VNMCE整合研究包\\28_最終研究AES-CKRS_GENIE五件全域整合\\Gen0\\authority\\AUTHORITY-CHECK.json",
+    "receipt_sha256": "3fe7d577a91359fd6b76ecab5298530cf3f65a62222f869451fd4da8a6fcae31",
+    "recorded_result": "PASS",
+    "recorded_checks": "46/46",
+    "inputs_unchanged_40_39_00": true,
+    "index_00_snapshot_sha256": "ee2bf484eda121efe95016fce39aea15f54743bfb5757515f34e298786058d26",
+    "index_00_current_sha256": "3170bbb9712ed964d83c756216a8da576b07d28270809aaa494d24c09025796d",
+    "index_00_current_bytes": 63766,
+    "index_00_note": "post-snapshot append at 17:46 (Gen0 section); secondary index only, authoritative root 40 unchanged",
+    "conflicts": 11,
+    "unique_dispositions": 11,
+    "subconflicts": 7,
+    "scope": "frozen Gen0 paper snapshot; live P0 closure verified separately in preflight.p0",
+    "pass": true
+  },
+  "e0": {
+    "exit_code": 0,
+    "stdout": "E0 validation-only: status=PASS checks=28 passed=28 failed=0\n",
+    "stderr": "",
+    "overall_status": "PASS",
+    "checks_passed": 28,
+    "checks_total": 28,
+    "result_sha256": "1363eea773ae1d536aa1ff81de6e113f10208e0a5ceb106f1d888f4532b2f84e",
+    "pass": true
+  },
+  "all_pass": true,
+  "originals_modified_by_this_script": false
+}

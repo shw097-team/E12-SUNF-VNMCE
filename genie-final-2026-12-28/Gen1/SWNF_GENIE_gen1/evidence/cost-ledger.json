@@ -1,0 +1,54 @@
+{
+  "schema": "SWNF-GEN1-COST-LEDGER/1",
+  "generated_at_utc": "2026-12-28T13:54:37.358878Z",
+  "generated_at_local": "2026-12-28T21:54:37+08:00",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "session_wall_clock": {
+    "started_local": "2026-12-28T20:58:01+08:00",
+    "finished_local": "2026-12-28T21:54:37+08:00",
+    "wall_seconds": 3396,
+    "wall_hours": 0.9433
+  },
+  "goal_telemetry": {
+    "source": "native Codex Goal tool goals_get_goal",
+    "tokens_used": 1983584,
+    "time_used_seconds": 3040,
+    "time_used_minutes": 50.67,
+    "note": "Thread-level goal telemetry includes tool outputs and construction turns; not a per-module token meter."
+  },
+  "work_unit_ledgers": {
+    "unit": "work_unit_TEST_ENV_ONLY_NOT_MONETARY",
+    "track2_e12": {
+      "used": 80,
+      "quota": 500,
+      "within_quota": true,
+      "token_meter": "UNKNOWN",
+      "path": "evidence/e12/cost-funnel.json"
+    },
+    "real_workorder": {
+      "used": 9,
+      "baseline_units": 10,
+      "CAR": 0.9,
+      "path": "evidence/workorder/result.json"
+    },
+    "track3_extraction_trial_pool": {
+      "selected_items": 12,
+      "off_peak": true,
+      "content_extracted": false,
+      "path": "evidence/extraction/baseline-v1.json"
+    }
+  },
+  "quota_policy": {
+    "weekly_split": {
+      "daily": 55,
+      "checker": 20,
+      "trial": 15,
+      "reserve": 10
+    },
+    "reserve_untouched": true,
+    "real_spend": 0,
+    "external_publish": false,
+    "token_meter_status": "GOAL_TELEMETRY_AVAILABLE_WORK_UNIT_LEDGERS_AVAILABLE"
+  },
+  "claim": "Costs reported from native goal telemetry and deterministic work-unit ledgers; no monetary spend incurred."
+}

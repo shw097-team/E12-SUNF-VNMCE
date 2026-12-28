@@ -1,0 +1,128 @@
+{
+  "boundaries": {
+    "aes_workspace_modified": false,
+    "network_used": false,
+    "research_originals_modified": false,
+    "stdlib_only": true,
+    "uac_used": false,
+    "writes_only_allowed_paths": true
+  },
+  "checks": {
+    "lafe_resident_cap_1": true,
+    "measure_four_extra_refused": true,
+    "phase1_plan_3": true,
+    "promotion_pass_only_when_all_met": true,
+    "promotion_unmet_unknown_not_pass": true,
+    "request_breaker_typed_429": true,
+    "reserve_10_untouchable": true,
+    "retirement_insufficient_sample_unknown_no_downgrade": true,
+    "retirement_two_bad_gens_downgrade_irreversible_checker_retained": true,
+    "seat1_codex_aes_resident_1": true,
+    "seat2_on_demand_resident_0": true,
+    "seat2_role_overreach_refused": true,
+    "seat2_roles_checker_rca_takeover_only": true,
+    "seat3_paper_only_resident_0": true,
+    "self_hosted_services_zero": true,
+    "total_resident_cap_4": true,
+    "trial_off_peak_only": true,
+    "typed_429_not_silent": true,
+    "weekly_pool_55_20_15_10": true
+  },
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "evidence_label": "TEST_ENV_ONLY",
+  "file_sha256": {
+    "LAFE.md": "8107a85d9151e2d4c0a839d83f8adb1f2782d221b3adeb4c6f2f708c2de0e360",
+    "evidence/lafe/pytest.txt": "58e446daeb7b9389341ea352312db35454f6a25945230f40a8831df71d3fda79",
+    "src/swngenie/lafe.py": "d9526e68063775c5f8c54300760cd4009bedb2d2e4451ce2e9ec9d01b3678cbd",
+    "tests/test_lafe.py": "7e9d79da34fcad90de5d9c2407500d525242108cca93ab7e84926cf7b34a386b"
+  },
+  "generated_at_local": "2026-12-28T21:16:29+08:00",
+  "module": "swngenie.lafe",
+  "pytest": {
+    "exit_code": 0,
+    "failed": 0,
+    "file": "tests/test_lafe.py",
+    "log": "evidence/lafe/pytest.txt",
+    "passed": 11,
+    "summary": "============================= 11 passed in 0.18s =============================="
+  },
+  "python_version": "3.12.16",
+  "sample": {
+    "promotion": {
+      "pass_status": "PASS",
+      "unknown_status": "UNKNOWN"
+    },
+    "resident_budget": {
+      "claim_ceiling": "TEST_ENV_ONLY",
+      "lafe_resident": 1,
+      "lafe_resident_cap": 1,
+      "lafe_resident_ok": true,
+      "ok": true,
+      "other_resident": 0,
+      "phase1_plan": 3,
+      "schema": "LAFE-RESIDENT-BUDGET/1",
+      "self_hosted_services": 0,
+      "self_hosted_services_cap": 0,
+      "self_hosted_services_ok": true,
+      "total_resident": 1,
+      "total_resident_cap": 4,
+      "total_resident_ok": true,
+      "violations": [],
+      "within_budget": true
+    },
+    "retirement": {
+      "checker_retained": true,
+      "insufficient_sample_status": "UNKNOWN",
+      "irreversible": true,
+      "second_seat_mode_after": "PAPER_ONLY",
+      "two_bad_generations_status": "DOWNGRADE"
+    },
+    "sample_refusal_codes": [
+      "LAFE_BREAKER_OPEN_429",
+      "LAFE_MEASURE_FOUR_EXTRA_FIELD",
+      "LAFE_QUOTA_EXCEEDED_429",
+      "LAFE_RESERVE_UNTOUCHABLE",
+      "LAFE_SEAT_PAPER_ONLY",
+      "LAFE_SEAT_ROLE_FORBIDDEN",
+      "LAFE_SELF_HOSTED_FORBIDDEN",
+      "LAFE_TRIAL_OFF_PEAK_ONLY"
+    ],
+    "sample_refusal_envelopes": {
+      "quota_429": {
+        "code": "LAFE_QUOTA_EXCEEDED_429",
+        "evidence_ref": "",
+        "phase": "QUOTA",
+        "reason": "weekly pool 'checker' cannot cover requested 10.0 (available 5.0); typed 429 stops dispatch until reset",
+        "retryable": false,
+        "subject_ref": "checker"
+      },
+      "reserve": {
+        "code": "LAFE_RESERVE_UNTOUCHABLE",
+        "evidence_ref": "",
+        "phase": "QUOTA",
+        "reason": "closing reserve (10) is hard-reserved; it cannot be spent or borrowed",
+        "retryable": false,
+        "subject_ref": "reserve"
+      },
+      "seat2_role": {
+        "code": "LAFE_SEAT_ROLE_FORBIDDEN",
+        "evidence_ref": "",
+        "phase": "DISPATCH",
+        "reason": "seat SEAT-2 (ON_DEMAND) is not authorized for role MAKER; allowed=['CHECKER', 'RCA', 'TAKEOVER']",
+        "retryable": false,
+        "subject_ref": "SEAT-2"
+      }
+    },
+    "typed_429_http_status": {
+      "breaker": 429,
+      "quota": 429
+    },
+    "weekly_pool": {
+      "checker": 20,
+      "daily": 55,
+      "reserve": 10,
+      "trial": 15
+    }
+  },
+  "schema": "LAFE-SELFCHECK/1"
+}

@@ -1,0 +1,246 @@
+{
+  "schema": "MAKER-SELFCHECK-EVIDENCE/1",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "status": "TEST_ENV_ONLY_SELFCHECK_RECORDED_NOT_ACCEPTANCE",
+  "generated_at": "2026-12-28T13:14:24.807875Z",
+  "work_root": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\GENIE MAKER_Workspace\\gen1",
+  "host_authenticity_verified": false,
+  "os_level_artificial_claim": false,
+  "maker_is_checker": false,
+  "maker_is_acceptor": false,
+  "not_an_acceptance_or_independent_assurance": true,
+  "scope": "TEST_ENV_ONLY_IMPLEMENTATION_SMOKE_AND_PILOT_EVIDENCE",
+  "implemented_components": [
+    {
+      "name": "A_INTENT_COMPILER",
+      "file": "maker/intent.py",
+      "output_statuses": [
+        "CANDIDATE_ONLY"
+      ]
+    },
+    {
+      "name": "ADMITTED_SOURCE_REGISTRY",
+      "file": "maker/registry.py",
+      "output_statuses": [
+        "TYPED_REFUSAL_OR_ADMITTED_READ_ONLY"
+      ]
+    },
+    {
+      "name": "SBB_CANDIDATE_ENVELOPE",
+      "file": "maker/sbb.py",
+      "output_statuses": [
+        "CANDIDATE_ONLY"
+      ]
+    },
+    {
+      "name": "A_TO_B_HANDOFF",
+      "file": "maker/handoff.py",
+      "output_statuses": [
+        "HANDED_OFF",
+        "NACK"
+      ]
+    },
+    {
+      "name": "COMPOSE_ORCHESTRATOR",
+      "file": "maker/compose.py",
+      "output_statuses": [
+        "CANDIDATE_ONLY",
+        "HANDED_OFF"
+      ]
+    }
+  ],
+  "observed_status_contract": {
+    "intent_card": "CANDIDATE_ONLY",
+    "sbb_envelope": "CANDIDATE_ONLY",
+    "compose_candidate": "CANDIDATE_ONLY",
+    "handoff_success_terminal": "HANDED_OFF",
+    "artifact_level": "APPLICATION_LEVEL_ARTIFICIAL_NOT_OS_LEVEL",
+    "os_level_artificial_claim": false
+  },
+  "pilot_summary": {
+    "results_schema": "MAKER-PILOT-RESULTS/1",
+    "results_status": "PILOT_ONLY_NOT_CERTIFIED",
+    "results_path": "pilot/results.json",
+    "results_sha256": "sha256:e475636535fb5f3a8c7687f02ee10fa09d599b1f5deb13870a5d72e0a43d34c6",
+    "results_digest_obj": "sha256:a41d3fdb4b8c0cf3d1f2820fed33f49cf002f01d2ddfac316a9b09ef0130b9a1",
+    "sample_size": 10,
+    "first_attempt_grouping_success": {
+      "n": 10,
+      "successes": 10,
+      "failures": 0,
+      "point_estimate": 1.0,
+      "wilson_95_ci": {
+        "lower": 0.7224672001371106,
+        "upper": 0.9999999999999999,
+        "z": 1.959963984540054,
+        "method": "WILSON_SCORE_INTERVAL"
+      },
+      "interval_status": "ESTIMATE_ONLY_NOT_CERTIFICATION",
+      "label": "PILOT_ONLY_NOT_CERTIFIED"
+    },
+    "owner_touches": {
+      "total": 10,
+      "per_case_mean": 1.0,
+      "per_case_median": 1.0,
+      "per_case_min": 1,
+      "per_case_max": 1,
+      "per_case_values": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "follow_up_touches": 0,
+      "accounting": "PILOT_FIXTURE_COUNTS_INPUT_ONCE_NO_FOLLOW_UP"
+    },
+    "aes_return_rate": {
+      "n": 10,
+      "returned": 0,
+      "not_returned": 10,
+      "point_estimate": 0.0,
+      "wilson_95_ci": {
+        "lower": 0.0,
+        "upper": 0.2775327998628892,
+        "z": 1.959963984540054,
+        "method": "WILSON_SCORE_INTERVAL"
+      },
+      "interval_status": "ESTIMATE_ONLY_NOT_CERTIFICATION",
+      "measurement_scope": "PILOT_FIXTURE_AES_SURFACE_PRECHECK_ONLY__NO_FORMAL_AES_SUBMISSION",
+      "label": "PILOT_ONLY_NOT_CERTIFIED"
+    },
+    "formal_assessment": {
+      "n": 10,
+      "minimum_formal_sample_size": 20,
+      "n_lt_20": true,
+      "formal_promotion": "NOT_ELIGIBLE_N_LT_20",
+      "formal_certification": "NOT_CERTIFIED",
+      "formal_acceptance_rate": "UNKNOWN",
+      "formal_acceptance_ge_80_percent": "UNKNOWN",
+      "formal_80_percent_criterion": "UNKNOWN",
+      "reason": "Pilot n=10 is below the formal minimum n=20; no promotion or certification is allowed, and the formal >=80% acceptance criterion is recorded as UNKNOWN."
+    }
+  },
+  "artifact_hashes": [
+    {
+      "path": "maker/__init__.py",
+      "sha256": "sha256:49a06284ab5a6f4fd28663ad7786b4339f9731cf544a0afd99e679c3972e3a97",
+      "size": 968
+    },
+    {
+      "path": "maker/primitives.py",
+      "sha256": "sha256:ffcf7452c9418acbbb1a4ea11ad65f2b915e5809eb6bd70c7c07e99e94aa4277",
+      "size": 8562
+    },
+    {
+      "path": "maker/intent.py",
+      "sha256": "sha256:6a7b431fcdc795a6a426eb874331dc7219e8e18627cc2d4c57368ffe620e64c0",
+      "size": 31286
+    },
+    {
+      "path": "maker/registry.py",
+      "sha256": "sha256:2ca71b1bf73a2a0a3d7c43f862505ad471f9fc53680c694d5aa9a8bbf13feec2",
+      "size": 18524
+    },
+    {
+      "path": "maker/sbb.py",
+      "sha256": "sha256:ea5cf9ca8c27674299d2c0f400199eb9287479800fd0a70b48900e50f2fa1c14",
+      "size": 25775
+    },
+    {
+      "path": "maker/handoff.py",
+      "sha256": "sha256:001b573d32dfad30eb09fb59d7f4b893609c92c9f688f77ef80c5ffa74a8d3ac",
+      "size": 25955
+    },
+    {
+      "path": "maker/compose.py",
+      "sha256": "sha256:9b6a0eab8b3787bcdf3d4e3874fcdc126fd62d665590a237283e73007dcf3b78",
+      "size": 7938
+    },
+    {
+      "path": "pilot/__init__.py",
+      "sha256": "sha256:2a4a64250642f0bf7f866a1d3c5475793b67c727882f84de33f037bbfe91456c",
+      "size": 50
+    },
+    {
+      "path": "pilot/intents.py",
+      "sha256": "sha256:dd6ef51d3bb4010a401f53a236bf4f281d49ca3b6e16416d1cd63a509c4e645b",
+      "size": 29291
+    },
+    {
+      "path": "pilot/run_pilot.py",
+      "sha256": "sha256:541966018a1c82930003c2f20ed94e94d3cc0026f08506042ae027f6c3941fa5",
+      "size": 23843
+    },
+    {
+      "path": "tests/conftest.py",
+      "sha256": "sha256:9fbffc857fcd16bb4b86134e7d4def649e256d52604eacd37db7b145467aed99",
+      "size": 932
+    },
+    {
+      "path": "tests/test_handoff_compose.py",
+      "sha256": "sha256:e35bc9c5cc41092eae103ef65bec4fbd6b6e177631f001a7db59a17c2d7392ae",
+      "size": 7307
+    },
+    {
+      "path": "tests/test_intent_compiler.py",
+      "sha256": "sha256:63c7900e51ece497387ec7e66fcebbe9fbc0d90229d35b7eb0b06f5b3fe9c17b",
+      "size": 6366
+    },
+    {
+      "path": "tests/test_pilot.py",
+      "sha256": "sha256:d0e509a4522ea215bbf695e6f8bedccc0311f44bcff6c975716b52918061d627",
+      "size": 5743
+    },
+    {
+      "path": "tests/test_sbb_reuse.py",
+      "sha256": "sha256:458081063d471aa6b12c15ceac4cbfebcd9c41fe72774faf99f1a227d4519597",
+      "size": 6193
+    },
+    {
+      "path": "tests/test_source_registry.py",
+      "sha256": "sha256:d18d2713c7c28ed0cd2dd431c5ccaf6b95bbc9aede52f4a3956226b54a66d30e",
+      "size": 6824
+    }
+  ],
+  "pytest_evidence": {
+    "status": "ATTACHED_FROM_ACTUAL_RUN",
+    "path": "evidence/pytest-output.txt",
+    "sha256": "sha256:c101a29af7092af1aa219b09d5432ae33dd89366d03496d95c139e44cb6a12be",
+    "exit_code": 0,
+    "counts": {
+      "passed": 40
+    },
+    "summary_line": "============================= 40 passed in 0.87s ==============================",
+    "note": "Pytest evidence is local TEST_ENV_ONLY evidence, not independent acceptance."
+  },
+  "boundary_checks": {
+    "claim_ceiling_is_TEST_ENV_ONLY": true,
+    "no_os_level_artificial_claim": true,
+    "no_maker_self_acceptance": true,
+    "no_second_authority_root_observed": true,
+    "all_candidate_statuses_candidate_only": true,
+    "all_handoff_statuses_handed_off": true,
+    "compose_wrote_code": false
+  },
+  "limitations": [
+    "PILOT_ONLY_NOT_CERTIFIED: n=10 is below n=20, so no formal promotion, certification, or >=80% claim is made.",
+    "The formal >=80% acceptance criterion is recorded as UNKNOWN, not PASS.",
+    "Owner touches = 1 per case is a pilot fixture accounting rule counting only the initial input; no interactive rework or follow-up was measured.",
+    "AES return rate is a local pilot-fixture surface precheck only; no formal AES submission or AES verdict was executed, so the official AES verdict remains UNKNOWN.",
+    "COMPOSE emits only an Artifact Candidate envelope plus handoff; it does not generate the actual document artifact or write code.",
+    "SBB reuse receipts prove actual local file reads and SHA-256 matches at run time; they are not an external legal license audit.",
+    "No OS-level ARTIFICIAL runtime was built or claimed; all evidence is TEST_ENV_ONLY and host_authenticity_verified=false."
+  ],
+  "non_claims": [
+    "This file is not an independent check and not an acceptance signature.",
+    "This file does not certify a formal rate; formal >=80% is UNKNOWN for n=10.",
+    "This file does not claim host authenticity or OS-level ARTIFICIAL."
+  ],
+  "selfcheck_digest": "sha256:2dc71e84463b1af505d1613592171f543db0211f5aea1dd0e7bf0f90b11f35e4"
+}

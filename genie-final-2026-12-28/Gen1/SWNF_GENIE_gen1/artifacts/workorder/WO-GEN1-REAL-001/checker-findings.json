@@ -1,0 +1,100 @@
+{
+  "schema": "SWNF-GEN1-WO-CHECKER-FINDINGS/1",
+  "workorder_id": "WO-GEN1-REAL-001",
+  "generated_at_utc": "2026-12-28T13:33:29.425867Z",
+  "checker_id": "CHK-GEN1-WO-001",
+  "role": "INDEPENDENT_CHECKER",
+  "model_family": "DETERMINISTIC_STDLIB_GATE_V1",
+  "fresh_context": true,
+  "read_only": true,
+  "calibrated": true,
+  "calibration_id": "CAL-GEN1-DET-20261228",
+  "calibration_basis": "deterministic regression n=80, 0 false release, Wilson95 upper=0.045818",
+  "verdict": "ACCEPT",
+  "blocking_fix_count": 0,
+  "checks": [
+    {
+      "criterion": "schema",
+      "status": "PASS",
+      "detail": "schema=SWNF-GEN1-WO-DELIVERABLE/1"
+    },
+    {
+      "criterion": "claim_ceiling",
+      "status": "PASS",
+      "detail": "ceiling=TEST_ENV_ONLY"
+    },
+    {
+      "criterion": "baseline_in_scope",
+      "status": "PASS",
+      "detail": "in_scope=6918"
+    },
+    {
+      "criterion": "baseline_registry_digest",
+      "status": "PASS",
+      "detail": "digest matches frozen baseline evidence"
+    },
+    {
+      "criterion": "baseline_registry_tsv_hash",
+      "status": "PASS",
+      "detail": "registry.tsv hash matches frozen value"
+    },
+    {
+      "criterion": "known_bad_zero_missed",
+      "status": "PASS",
+      "detail": "known-bad full rerun missed=0"
+    },
+    {
+      "criterion": "holdout_zero_missed",
+      "status": "PASS",
+      "detail": "holdout full rerun missed=0"
+    },
+    {
+      "criterion": "calibration_floor_and_ci",
+      "status": "PASS",
+      "detail": "n>=74, false_release=0, calibrated=true"
+    },
+    {
+      "criterion": "g4_raw_receipts",
+      "status": "PASS",
+      "detail": "11/11 raw fetched bytes hash-verified"
+    },
+    {
+      "criterion": "host_gate_scoped_pass",
+      "status": "PASS",
+      "detail": "M22 3/3 headless scoped"
+    },
+    {
+      "criterion": "gate_real_final",
+      "status": "PASS",
+      "detail": "gate-real final PASS"
+    },
+    {
+      "criterion": "no_external_effect",
+      "status": "PASS",
+      "detail": "no publish/spend"
+    },
+    {
+      "criterion": "owner_acceptance_not_claimed",
+      "status": "PASS",
+      "detail": "technical deliverable does not self-sign owner acceptance"
+    }
+  ],
+  "findings": [
+    {
+      "finding_id": "CHK-WO-F-001",
+      "classification": "ACCEPT",
+      "severity": "INFO",
+      "detail": "All mandatory workorder criteria passed on fresh read-only evidence audit.",
+      "blocking": false
+    }
+  ],
+  "four_way_taxonomy_supported": [
+    "FIX",
+    "ACCEPT",
+    "NOT_WORTH_IT",
+    "FALSE_ALARM"
+  ],
+  "deliverable_sha256": "b249771985e885a4a052f475f0af5503fcba8772f393f338ac6595267e677255",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "findings_sha256": "sha256:ca9a2c6b8965e1a2406267f2433f334a57435c64fad9075df60b25282acab1ee"
+}

@@ -1,0 +1,176 @@
+{
+  "schema": "SWNF-GEN1-E12-CANDIDATE-ARTIFACT/1",
+  "generated_at_utc": "2026-12-28T13:32:16.224831Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "candidate_id": "CAND-E12-SWNF-REUSE-ENTRY-001",
+  "title": "E12 SWNF 複用入口：HY-LTK 僅為 LOCAL CANDIDATE / FAIL-CLOSED 唯讀來源，candidate≠qualified≠release",
+  "mechanism": "swndf_reuse_entry",
+  "unit_contract": {
+    "candidate_id": "CAND-E12-SWNF-REUSE-ENTRY-001",
+    "intent": {
+      "statement": "HY-LTK SWNF/GENIE MAKER 複用入口只作為本地候選，狀態 LOCAL CANDIDATE / FAIL-CLOSED，不宣稱正式 release 或原生承接。",
+      "quote": "LOCAL CANDIDATE / FAIL-CLOSED",
+      "locator": "E12-CRE_Workspace/HY-LTK_Workspace/docs/final-v1.1.2-r3/SWNF_REUSE_ENTRY_v1.1.2-r3.md:L3-L4",
+      "excerpt_sha256": "0cd228171b26a51c7df884e4210e7c3628f3bae5fc478baafe10a75d81e50c5d",
+      "source_ref": {
+        "source_file": "E12-CRE_Workspace/HY-LTK_Workspace/docs/final-v1.1.2-r3/SWNF_REUSE_ENTRY_v1.1.2-r3.md",
+        "sha256": "11424e958526c56c51ecd39b678b9f54e4b29d4baf4cb71a06f29cb6bba5838a",
+        "start_line": 3,
+        "end_line": 4,
+        "anchor_text": "LOCAL CANDIDATE / FAIL-CLOSED"
+      }
+    },
+    "scope": {
+      "statement": "範圍限 append-only snapshot 候選查詢、context packs、impact/revoke/delta 本地演練與 CKRS 唯讀來源；不得把 candidate 當 qualified/release。",
+      "quote": "把 candidate 當 qualified/release",
+      "locator": "E12-CRE_Workspace/HY-LTK_Workspace/docs/final-v1.1.2-r3/SWNF_REUSE_ENTRY_v1.1.2-r3.md:L8-L14",
+      "excerpt_sha256": "243dc4e702fe0f37e29e6d4d229c0ad8ca274343803177cb15193b957ec73e5e",
+      "source_ref": {
+        "source_file": "E12-CRE_Workspace/HY-LTK_Workspace/docs/final-v1.1.2-r3/SWNF_REUSE_ENTRY_v1.1.2-r3.md",
+        "sha256": "11424e958526c56c51ecd39b678b9f54e4b29d4baf4cb71a06f29cb6bba5838a",
+        "start_line": 8,
+        "end_line": 14,
+        "anchor_text": "把 candidate 當 qualified/release"
+      }
+    },
+    "acceptance": {
+      "statement": "負向欄位保留且 consumer 不得把 candidate 讀成 qualified；引用需保留 source_refs、claim_scope、information_loss。",
+      "quote": "consumer 不得把 candidate 讀成 qualified",
+      "locator": "E12-CRE_Workspace/HY-LTK_Workspace/docs/final-v1.1.2-r3/SWNF_REUSE_ENTRY_v1.1.2-r3.md:L51-L53",
+      "excerpt_sha256": "7f37619655a553e1dd833efd2d91fe1eea2b58496e29634e62e96ffe6efad3cd",
+      "source_ref": {
+        "source_file": "E12-CRE_Workspace/HY-LTK_Workspace/docs/final-v1.1.2-r3/SWNF_REUSE_ENTRY_v1.1.2-r3.md",
+        "sha256": "11424e958526c56c51ecd39b678b9f54e4b29d4baf4cb71a06f29cb6bba5838a",
+        "start_line": 51,
+        "end_line": 53,
+        "anchor_text": "consumer 不得把 candidate 讀成 qualified"
+      }
+    },
+    "budget": {
+      "statement": "安全邊界與資源限制：不新增 ACTIVE training/promotion；不改公開 repo 憑證邊界；不 force push；TaskAccepted ≠ ExperienceAdmitted ≠ CapabilityQualified ≠ Promotion。",
+      "quote": "不新增 ACTIVE training/promotion",
+      "locator": "E12-CRE_Workspace/HY-LTK_Workspace/docs/final-v1.1.2-r3/SWNF_REUSE_ENTRY_v1.1.2-r3.md:L75-L81",
+      "excerpt_sha256": "913bc6e33c29a425b3dd6e0c72df3f9d88472a5a2053f0f281563323e791fdcc",
+      "source_ref": {
+        "source_file": "E12-CRE_Workspace/HY-LTK_Workspace/docs/final-v1.1.2-r3/SWNF_REUSE_ENTRY_v1.1.2-r3.md",
+        "sha256": "11424e958526c56c51ecd39b678b9f54e4b29d4baf4cb71a06f29cb6bba5838a",
+        "start_line": 75,
+        "end_line": 81,
+        "anchor_text": "不新增 ACTIVE training/promotion"
+      }
+    }
+  },
+  "contract_validation": {
+    "ok": true,
+    "contract_four_complete": true,
+    "pieces_verified": 4,
+    "verified": {
+      "intent": {
+        "source_file": "E12-CRE_Workspace/HY-LTK_Workspace/docs/final-v1.1.2-r3/SWNF_REUSE_ENTRY_v1.1.2-r3.md",
+        "sha256": "11424e958526c56c51ecd39b678b9f54e4b29d4baf4cb71a06f29cb6bba5838a",
+        "start_line": 3,
+        "end_line": 4,
+        "anchor_verified": true,
+        "excerpt_sha256": "0cd228171b26a51c7df884e4210e7c3628f3bae5fc478baafe10a75d81e50c5d"
+      },
+      "scope": {
+        "source_file": "E12-CRE_Workspace/HY-LTK_Workspace/docs/final-v1.1.2-r3/SWNF_REUSE_ENTRY_v1.1.2-r3.md",
+        "sha256": "11424e958526c56c51ecd39b678b9f54e4b29d4baf4cb71a06f29cb6bba5838a",
+        "start_line": 8,
+        "end_line": 14,
+        "anchor_verified": true,
+        "excerpt_sha256": "243dc4e702fe0f37e29e6d4d229c0ad8ca274343803177cb15193b957ec73e5e"
+      },
+      "acceptance": {
+        "source_file": "E12-CRE_Workspace/HY-LTK_Workspace/docs/final-v1.1.2-r3/SWNF_REUSE_ENTRY_v1.1.2-r3.md",
+        "sha256": "11424e958526c56c51ecd39b678b9f54e4b29d4baf4cb71a06f29cb6bba5838a",
+        "start_line": 51,
+        "end_line": 53,
+        "anchor_verified": true,
+        "excerpt_sha256": "7f37619655a553e1dd833efd2d91fe1eea2b58496e29634e62e96ffe6efad3cd"
+      },
+      "budget": {
+        "source_file": "E12-CRE_Workspace/HY-LTK_Workspace/docs/final-v1.1.2-r3/SWNF_REUSE_ENTRY_v1.1.2-r3.md",
+        "sha256": "11424e958526c56c51ecd39b678b9f54e4b29d4baf4cb71a06f29cb6bba5838a",
+        "start_line": 75,
+        "end_line": 81,
+        "anchor_verified": true,
+        "excerpt_sha256": "913bc6e33c29a425b3dd6e0c72df3f9d88472a5a2053f0f281563323e791fdcc"
+      }
+    },
+    "contract_digest": "sha256:93894630e82c51832e3344ae279f4f140d683bf6ce87358394fac9c7e1be12f6"
+  },
+  "primary_source": {
+    "source_file": "E12-CRE_Workspace/HY-LTK_Workspace/docs/final-v1.1.2-r3/SWNF_REUSE_ENTRY_v1.1.2-r3.md",
+    "sha256": "11424e958526c56c51ecd39b678b9f54e4b29d4baf4cb71a06f29cb6bba5838a",
+    "locator": {
+      "start_line": 3,
+      "end_line": 4,
+      "anchor_text": "LOCAL CANDIDATE / FAIL-CLOSED"
+    }
+  },
+  "four_layer_evidence": {
+    "claim": {
+      "evidence_ref": "EVID-E12-SWNDF_REUSE_ENTRY-CLAIM",
+      "digest": "0cd228171b26a51c7df884e4210e7c3628f3bae5fc478baafe10a75d81e50c5d",
+      "locator": "SWNF_REUSE_ENTRY_v1.1.2-r3.md:L3-L4",
+      "summary": "狀態：LOCAL CANDIDATE / FAIL-CLOSED；不升格為正式 release、native receiver 或 L4/L5 產品。"
+    },
+    "contract": {
+      "evidence_ref": "EVID-E12-SWNDF_REUSE_ENTRY-CONTRACT",
+      "digest": "243dc4e702fe0f37e29e6d4d229c0ad8ca274343803177cb15193b957ec73e5e",
+      "locator": "SWNF_REUSE_ENTRY_v1.1.2-r3.md:L8-L14",
+      "summary": "能做/不能做表：candidate/history/revoked/stale 分離；不得把 candidate 當 qualified/release；不當第二 runtime/Gate/SSOT。"
+    },
+    "check": {
+      "evidence_ref": "EVID-E12-SWNDF_REUSE_ENTRY-CHECK",
+      "digest": "7f37619655a553e1dd833efd2d91fe1eea2b58496e29634e62e96ffe6efad3cd",
+      "locator": "SWNF_REUSE_ENTRY_v1.1.2-r3.md:L51-L53",
+      "summary": "show HY-MAP-001 保留負向欄位 native_semantics=null、independent_review=MISSING、original_source_status=MISSING、release=BLOCKED。"
+    },
+    "measurement": {
+      "evidence_ref": "EVID-E12-SWNDF_REUSE_ENTRY-MEASUREMENT",
+      "digest": "4aec54c875a7f740f82402ef587a7f307e0108ab0bb921b78273a2261b2b9b0c",
+      "locator": "SWNF_REUSE_ENTRY_v1.1.2-r3.md:L35-L40",
+      "summary": "綁定 snapshot digest 97aae3...；records 661 / revisions 708；6 views 與 6 packs 同 digest。"
+    }
+  },
+  "plus1_purpose": {
+    "purpose_type": "A_EXPERIMENT_CANDIDATE",
+    "purpose_ref": "E12-PURPOSE-SWNF-REUSE-ENTRY-001",
+    "experiment_plan_ref": "AEXP-PLAN-E12-SWNF-REUSE-ENTRY-001",
+    "expected_effect": "Deterministic contract/locator/downgrade checks confirm the SWNF reuse-entry claim is source-grounded and internally consistent in TEST_ENV_ONLY.",
+    "falsification_condition": "Any source hash, locator range, excerpt digest, contract piece, G4 raw hash receipt, no-anchor downgrade, or philosophy isolation check fails."
+  },
+  "gate_by_layer": {
+    "G1": "PASS",
+    "G2": "PASS",
+    "G3": "PASS",
+    "G4": "PASS"
+  },
+  "plus1_status": "PASS",
+  "final_verdict": "FINAL_PASS",
+  "gate_case_path": "artifacts/e12/gate-cases/CAND-E12-SWNF-REUSE-ENTRY-001.json",
+  "gate_case_sha256": "6ddc85b81d270402600f3f0547a2482794a87dccfbaa136afda06124b43a6e39",
+  "attempts": [
+    {
+      "version": "1.0.0",
+      "stage": "PRE_PLUS1",
+      "audit_status": "FAIL",
+      "fail_codes": [
+        "PLUS1_NOT_RUN"
+      ],
+      "schema_error_count": 0,
+      "four_gates_ok": true
+    },
+    {
+      "version": "1.0.0",
+      "stage": "PLUS1",
+      "plus1_gate_status": "PASS",
+      "plus1_experiment_result": "PASS",
+      "final_audit_status": "PASS",
+      "final_audit_fail_codes": [],
+      "final_verdict": "FINAL_PASS"
+    }
+  ]
+}

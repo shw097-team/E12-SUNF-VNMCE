@@ -1,0 +1,43 @@
+{
+  "schema": "SWNF-GEN1-CHECKER-ROSTER/1",
+  "generated_at_utc": "2026-12-28T13:32:14.541528Z",
+  "roster": [
+    {
+      "checker_id": "CHK-DET-GATE-001",
+      "role": "INDEPENDENT_CHECKER",
+      "model_family": "DETERMINISTIC_STDLIB_GATE_V1",
+      "isolation": "fresh_process_read_only_validator_no_network",
+      "calibration_id": "CAL-GEN1-DET-20261228",
+      "calibrated": true,
+      "sole_release_allowed": true,
+      "audited_n": 80,
+      "false_release_count": 0,
+      "false_release_ci_upper": 0.0458181295355271
+    },
+    {
+      "checker_id": "CHK-NATIVE-SUBAGENT-001",
+      "role": "SAME_MODEL_BOUNDED_CHECKER",
+      "model_family": "CODEX_SAME_MODEL_BOUNDED",
+      "isolation": "fresh_context_read_only_native_subagent",
+      "calibrated": false,
+      "calibration_id": null,
+      "sole_release_allowed": false,
+      "bounded_reason": "P1 second-seat checker not ready; native subagent shares model family and is below n>=74 calibration floor."
+    },
+    {
+      "acceptor_id": "ACC-GEN1-RULE-001",
+      "role": "ACCEPTOR",
+      "model_family": "DETERMINISTIC_ACCEPTOR_SEPARATE_ACTOR",
+      "authority_basis": "GATE_RULE_NOT_OWNER",
+      "independent_of_maker": true,
+      "independent_of_checker": true,
+      "owner_acceptance": "NOT_SIGNED_PENDING_OWNER"
+    }
+  ],
+  "role_separation": {
+    "maker_not_checker": true,
+    "maker_not_acceptor": true,
+    "checker_not_acceptor": true,
+    "acceptor_is_not_owner": true
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "boundaries": {
+    "aes_workspace_modified": false,
+    "network_used": false,
+    "research_originals_modified": false,
+    "stdlib_only": true,
+    "uac_used": false,
+    "writes_only_allowed_paths": true
+  },
+  "checks": {
+    "delete_removed_projection_dir": true,
+    "forged_owner_claim_not_projected": true,
+    "injected_token_absent": true,
+    "nameplate_authoritative_false": true,
+    "nameplate_keys_exact": true,
+    "nameplate_permissions_empty": true,
+    "nameplate_token_null": true,
+    "projection_has_three_files": true,
+    "rebuild_digest_equal": true,
+    "truth_events_unchanged": true,
+    "truth_file_survived_delete": true,
+    "truth_file_unchanged_after_rebuild": true,
+    "truth_only_owner_acceptance": true,
+    "verify_ok_after_rebuild": true
+  },
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "evidence_label": "TEST_ENV_ONLY",
+  "file_sha256": {
+    "evidence/spfr/pytest.txt": "e28d4379b4d3d332566e56a862e5ceaa508e80ff63bfc03d0ae03cecba8d9818",
+    "src/swngenie/spfr.py": "a3e298801489e17caa4edb447ffe6e9326918bfed8e975709b39b61c7b5154fc",
+    "tests/test_spfr.py": "270e8dfedcb92700eb4c9d7eae630c3b53b3b31aa0da532ce8495a34bda6e2a2"
+  },
+  "generated_at_local": "2026-12-28T21:16:29+08:00",
+  "module": "swngenie.spfr",
+  "pytest": {
+    "exit_code": 0,
+    "failed": 0,
+    "file": "tests/test_spfr.py",
+    "log": "evidence/spfr/pytest.txt",
+    "passed": 8,
+    "summary": "============================== 8 passed in 0.40s =============================="
+  },
+  "python_version": "3.12.16",
+  "sample": {
+    "digests_equal": true,
+    "method": "project -> projection_digest -> delete entire SPFR projection dir -> truth still present -> rebuild -> projection_digest",
+    "projected_nameplates": [
+      {
+        "authoritative": false,
+        "label": "AES工程師",
+        "lease_digest": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "permissions": [],
+        "role": "CHECKER",
+        "token": null
+      }
+    ],
+    "projected_owner_decision_by_subject": {
+      "WO-SELF-1": "ACCEPTED"
+    },
+    "projection_digest_after_rebuild": "sha256:9cc85446c1a24ef4dd5675530c3b1954d770cf4857d39f0896c021b22bf2d762",
+    "projection_digest_before_delete": "sha256:9cc85446c1a24ef4dd5675530c3b1954d770cf4857d39f0896c021b22bf2d762",
+    "truth_events_count": 4,
+    "truth_file_sha256_after_delete": "c34ed76f01ddf945e27b3746bef0f4100b07fcde07623faf037943df7fe060fc",
+    "truth_file_sha256_after_rebuild": "c34ed76f01ddf945e27b3746bef0f4100b07fcde07623faf037943df7fe060fc",
+    "truth_file_sha256_before": "c34ed76f01ddf945e27b3746bef0f4100b07fcde07623faf037943df7fe060fc",
+    "truth_file_survived": true
+  },
+  "schema": "SPFR-SELFCHECK/1"
+}

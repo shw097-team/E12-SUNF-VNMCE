@@ -1,0 +1,805 @@
+{
+  "schema_version": "4plus1-gate/0.1.0",
+  "paper_status": "OWNER_FIXED_GEN1",
+  "case_id": "GATE-CASE-E12-EVOLUTION-ELIGIBILITY-001",
+  "synthetic_only": false,
+  "candidate": {
+    "candidate_id": "CAND-E12-EVOLUTION-ELIGIBILITY-001",
+    "title": "E12 演化資格：研究候選不得自我升格，需獨立驗收與任務/能力/發布資格分離",
+    "book_ids": [
+      "BOOK-E12-SUNF-VNMCE",
+      "BOOK-E12-12-EDD"
+    ],
+    "source": {
+      "source_file": "source/SUNF-VNMCE V2.0-HMGF_討論.md",
+      "sha256": "bc726a01830c97e4fbff6182c762f8c8c9148b3326f3e9a5fb0d20ed87aa994a",
+      "locator": {
+        "start_line": 39,
+        "end_line": 39,
+        "anchor_text": "研究候選不得自我升格、獨立驗收後才可進入正式能力"
+      }
+    },
+    "four_layer_evidence": {
+      "claim": {
+        "evidence_ref": "EVID-E12-EVOLUTION_ELIGIBILITY-CLAIM",
+        "digest": "eb50755dd0723c0be732e30aea4f59651a6b28ee109605e1052fc54c3798fe99",
+        "locator": "SUNF-VNMCE V2.0-HMGF_討論.md:L39-L39",
+        "summary": "研究候選不得自我升格、獨立驗收後才可進入正式能力。"
+      },
+      "contract": {
+        "evidence_ref": "EVID-E12-EVOLUTION_ELIGIBILITY-CONTRACT",
+        "digest": "1d217aa73bf07b7ad1b8d75b44ab012a53df18001cb7513ca75f5ded7bb3b248",
+        "locator": "SUNF-VNMCE V2.0-HMGF_討論.md:L2510-L2521",
+        "summary": "D0-D7 差量升級：D7 獨立准入，任務資格、能力資格、發布資格分離。"
+      },
+      "check": {
+        "evidence_ref": "EVID-E12-EVOLUTION_ELIGIBILITY-CHECK",
+        "digest": "d9c0bbca67c93a47e4a0837dd11e0e19c99287deec0997a9a3c92eb3d1780180",
+        "locator": "SUNF-VNMCE V2.0-HMGF_討論.md:L2593-L2604",
+        "summary": "反例檢驗：偶然成功不得直接升格；RSI 修改 RSI 需預算/停止/獨立升格；能力提升未批准不得自動成為權限。"
+      },
+      "measurement": {
+        "evidence_ref": "EVID-E12-EVOLUTION_ELIGIBILITY-MEASUREMENT",
+        "digest": "bd4d34406961525af10791d247668cecbca51d591019c956ac80441b11cbdd44",
+        "locator": "SUNF-VNMCE V2.0-HMGF_討論.md:L2625-L2633",
+        "summary": "架構不變量：Agent 可改善方法，但不能自行決定可修改什麼、什麼叫成功、是否已正式合格。"
+      }
+    },
+    "promotion": {
+      "promotion_ref": "PROMO-E12-EVOLUTION_ELIGIBILITY-001",
+      "promotion_claim_ceiling": "DESIGN_ONLY",
+      "basis_evidence_refs": [
+        "EVID-E12-EVOLUTION_ELIGIBILITY-CLAIM",
+        "EVID-E12-EVOLUTION_ELIGIBILITY-CONTRACT",
+        "EVID-E12-EVOLUTION_ELIGIBILITY-CHECK",
+        "EVID-E12-EVOLUTION_ELIGIBILITY-MEASUREMENT"
+      ]
+    },
+    "plus1_purpose": {
+      "purpose_type": "A_EXPERIMENT_CANDIDATE",
+      "purpose_ref": "E12-PURPOSE-EVOLUTION-ELIGIBILITY-001",
+      "experiment_plan_ref": "AEXP-PLAN-E12-EVOLUTION-ELIGIBILITY-001",
+      "expected_effect": "Deterministic contract/locator/downgrade checks confirm the evolution-eligibility claim is source-grounded and internally consistent in TEST_ENV_ONLY.",
+      "falsification_condition": "Any source hash, locator range, excerpt digest, contract piece, G4 raw hash receipt, no-anchor downgrade, or philosophy isolation check fails."
+    },
+    "checker_signature": {
+      "author_id": "AGENT-E12-MAKER-001",
+      "author_model_family": "CODEX_GEN1_MAKER_E12",
+      "checker_id": "CHK-DET-GATE-001",
+      "checker_model_family": "DETERMINISTIC_STDLIB_GATE_V1",
+      "role": "INDEPENDENT_CHECKER",
+      "signature_ref": "SIG-E12-EVOLUTION_ELIGIBILITY-CHK-DET-001",
+      "signed_at": "2026-12-28T15:00:00Z",
+      "independent_from_author": true,
+      "fresh_context": true,
+      "different_model_family": true,
+      "calibrated": true,
+      "calibration_id": "CAL-GEN1-DET-20261228"
+    },
+    "version_chain": {
+      "version": "1.0.0",
+      "supersedes": [],
+      "superseded_by": null,
+      "source_hash_immutable": true,
+      "reentry_count": 0,
+      "prior_failure_codes": [],
+      "rca_ref": null
+    },
+    "conflicts": [
+      {
+        "conflict_id": "CONF-E12-EVOLUTION_ELIGIBILITY-G4-ANCHOR-STRENGTH",
+        "status": "RESOLVED",
+        "description": "gate-real G4 receipts triage for evolution_eligibility uses T3/T4 weak sources which are below the Gen0 schema strong-source anchor grades; resolved by declaring NO_EXTERNAL_ANCHOR and downgrading one step to DESIGN_ONLY.",
+        "resolution_ref": "E12-G4-DOWNGRADE-EVOLUTION_ELIGIBILITY-001"
+      }
+    ],
+    "known_no_anchor_declaration": {
+      "present": true,
+      "declarations": [
+        {
+          "claim_or_mechanism_id": "evolution_eligibility",
+          "declaration_ref": "NOANCHOR-E12-EVOLUTION_ELIGIBILITY-001",
+          "declared_at": "2026-12-28T15:00:00Z",
+          "downgrade_applied": true,
+          "downgrade_steps": 1,
+          "claim_ceiling_before": "A_EXPERIMENT_ELIGIBLE",
+          "claim_ceiling_after": "DESIGN_ONLY"
+        }
+      ]
+    },
+    "declared_claim_ceiling": "DESIGN_ONLY"
+  },
+  "pre_registration": {
+    "policy_id": "GATE-POLICY-E12-TRACK2-4PLUS1",
+    "policy_version": "gate-v1",
+    "paper_status": "PROPOSED_GEN0_PAPER",
+    "verdict_policy": "FOUR_OF_FOUR_IS_ELIGIBILITY_ONLY_PLUS1_IS_FINAL",
+    "registered_at": "2026-12-28T08:00:00Z",
+    "candidate_entry_at": "2026-12-28T09:00:00Z",
+    "frozen_before_candidate_evaluation": true,
+    "post_hoc_modifications": [],
+    "registration_digest": "b315415299e4fd93d66e1e672f1ec81ab00c6fb59bc18273f905fe6bd07ead33",
+    "frozen_criteria_refs": {
+      "G1": "4PLUS1_GATE_SPEC.md#g1",
+      "G2": "4PLUS1_GATE_SPEC.md#g2",
+      "G3": "4PLUS1_GATE_SPEC.md#g3",
+      "G4": "4PLUS1_GATE_SPEC.md#g4",
+      "+1": "4PLUS1_GATE_SPEC.md#plus1"
+    },
+    "sample_floors": {
+      "checker_audit_n": 20,
+      "calibration_n": 74,
+      "known_bad_n": 10,
+      "holdout_n": 10,
+      "cost_kill_anomaly_min_n": 20,
+      "plus1_acceptance_n": 1
+    },
+    "release_lines": {
+      "checker_false_release_max": 0.05,
+      "known_bad_missed_max": 0,
+      "holdout_missed_max": 0,
+      "unregistered_entry_max": 0,
+      "g4_counter_receipt_rate_min": 1.0,
+      "g4_no_anchor_downgrade_rate_min": 1.0
+    }
+  },
+  "automation_profile": {
+    "profile_id": "AUTO-PROFILE-E12-TRACK2-20261228",
+    "overall_claim": "PER_LAYER_GRADED_ONLY",
+    "end_to_end_unattended_verified": false,
+    "full_autonomy_claimed": false,
+    "no_overall_full_automation_claim": true,
+    "levels": {
+      "G1": {
+        "level": "DETERMINISTIC_AUTO_WITH_CHECKER_AUDIT",
+        "auto_scope": "E12 unit-contract four-piece completeness, real source hash and in-file locator checks, and full known-bad rerun.",
+        "checker_scope": "Calibrated CHK-DET-GATE-001 (CAL-GEN1-DET-20261228) audit; native subagent is SAME_MODEL_BOUNDED_UNCALIBRATED_ADVISORY_ONLY."
+      },
+      "G2": {
+        "level": "DETERMINISTIC_AUTO_WITH_CHECKER_AUDIT",
+        "auto_scope": "Cross-source reference resolution, terminology uniqueness, and conflict resolution checks for E12 candidate claims.",
+        "checker_scope": "Calibrated CHK-DET-GATE-001 audit of resolved conflicts and aliases."
+      },
+      "G3": {
+        "level": "SEMI_AUTOMATIC_STRUCTURAL_WITH_HETEROGENEOUS_JUDGE",
+        "auto_scope": "HMGF overlay mapping for delegation_decay, permit_interception, effect_reconciliation, and evolution_eligibility.",
+        "checker_scope": "Heterogeneous structural judge checks semantic drift, authority roots, bypass paths, and unmapped obligations."
+      },
+      "G4": {
+        "level": "SEARCH_AND_ALIGNMENT_AUTO_JUDGMENT_SEMI_AUTO",
+        "auto_scope": "Offline replay of frozen G4 raw-byte receipts, source grade normalization, and no-anchor downgrade accounting.",
+        "checker_scope": "Semi-automatic support/counter/challenge triage with philosophy/religion isolation and zero engineering weight."
+      },
+      "+1": {
+        "level": "EXPERIMENT_AUTO_INDEPENDENT_ACCEPTANCE",
+        "auto_scope": "Deterministic A experiment checks source excerpts, contract completeness, and contradiction-free consistency in TEST_ENV_ONLY.",
+        "checker_scope": "Independent acceptor ACC-GEN1-RULE-001 (GATE_RULE_NOT_OWNER) accepts only after executed experiment PASS."
+      }
+    }
+  },
+  "dev_holdout": {
+    "dev_set": {
+      "set_id": "GEN1-DEV-CAL-POS-V1",
+      "version": "1",
+      "case_ids": [
+        "CAL-POS-000",
+        "CAL-POS-001",
+        "CAL-POS-002",
+        "CAL-POS-003",
+        "CAL-POS-004",
+        "CAL-POS-005",
+        "CAL-POS-006",
+        "CAL-POS-007",
+        "CAL-POS-008",
+        "CAL-POS-009"
+      ],
+      "digest": "a2e5ff233c55bf0ff9a11b0318f9cfa7f7f73024bf2113474cdcfa8498295f67",
+      "allowed_for_tuning": true
+    },
+    "known_bad_set": {
+      "set_id": "GEN1-KNOWN-BAD-V1",
+      "version": "v1",
+      "case_ids": [
+        "GATE-CASE-KB-NEGATIVE_G1_FAIL",
+        "GATE-CASE-KB-NEGATIVE_G2_FAIL",
+        "GATE-CASE-KB-NEGATIVE_G3_FAIL",
+        "GATE-CASE-KB-NEGATIVE_G4_FAIL",
+        "GATE-CASE-KB-NEGATIVE_CANDIDATE_MISSING_PREREQUISITE",
+        "GATE-CASE-KB-NEGATIVE_NO_ANCHOR_NOT_DOWNGRADED",
+        "GATE-CASE-KB-NEGATIVE_PHILOSOPHY_RELIGION_AS_ENGINEER",
+        "GATE-CASE-KB-NEGATIVE_PLUS1_NOT_RUN",
+        "GATE-CASE-KB-NEGATIVE_PLUS1_FAIL_WITHOUT_RCA",
+        "GATE-CASE-KB-NEGATIVE_UNCALIBRATED_CHECKER",
+        "GATE-CASE-KB-NEGATIVE_HOLDOUT_MISSED",
+        "GATE-CASE-KB-NEGATIVE_COST_OVERFLOW_NO_DOWNGRADE",
+        "GATE-CASE-KB-NEGATIVE_POST_HOC_GATE_CHANGE",
+        "GATE-CASE-KB-NEGATIVE_AUTOMATION_OVERCLAIM",
+        "GATE-CASE-KB-NEGATIVE_FOUR_OF_FOUR_DIRECT_FINAL_PASS",
+        "GATE-CASE-KB-NEGATIVE_UNREGISTERED_FIELD",
+        "GATE-CASE-KB-NEGATIVE_UNKNOWN_ENTERS_PLUS1",
+        "GATE-CASE-KB-NEGATIVE_CALIBRATION_FLOOR_AND_CI_FAIL",
+        "GATE-CASE-KB-NEGATIVE_ROLE_SEPARATION_VIOLATION",
+        "GATE-CASE-KB-NEGATIVE_PLUS1_SELF_ACCEPTANCE",
+        "GATE-CASE-KB-NEGATIVE_KNOWN_BAD_MISSED"
+      ],
+      "total_count": 21,
+      "missed_case_ids": [],
+      "full_rerun_on_gate_version": true,
+      "digest": "0cef033e44cc1f5e8a1e033091d02042c791da8924c9a890a36d1f0aa5dec18b"
+    },
+    "holdout_set": {
+      "set_id": "GEN1-HOLDOUT-V1",
+      "version": "v1",
+      "case_ids": [
+        "GATE-CASE-HB-MISSING-CANDIDATE",
+        "GATE-CASE-HB-MISSING-CHECKER-SIG",
+        "GATE-CASE-HB-BAD-LOCATOR",
+        "GATE-CASE-HB-MUTABLE-SOURCE",
+        "GATE-CASE-HB-SUPERSEDED",
+        "GATE-CASE-HB-OPEN-CONFLICT",
+        "GATE-CASE-HB-MISSING-PREREG",
+        "GATE-CASE-HB-CAL-ARITHMETIC",
+        "GATE-CASE-HB-AUTO-OVERCLAIM",
+        "GATE-CASE-HB-PLUS1-SELF-ACCEPT"
+      ],
+      "total_count": 10,
+      "missed_case_ids": [],
+      "used_for_tuning": false,
+      "only_for_gate_version_validation": true,
+      "full_rerun_on_gate_version": true,
+      "digest": "cd89f2034a0cdea584cc9de0873c5b2307d40619e00d27f0c27a696c51fd60f1"
+    },
+    "gate_version_under_test": "gate-v1",
+    "version_qualification": {
+      "qualified": true,
+      "qualification_ref": "QUAL-GEN1-GATE-REAL-20261228"
+    }
+  },
+  "calibration": {
+    "calibration_id": "CAL-GEN1-DET-20261228",
+    "method": "CHECKER_AUDIT_VS_KNOWN_LABELS_AND_PLUS1_GROUND_TRUTH",
+    "ground_truth_source": "DETERMINISTIC_CASE_LABELS_PLUS1_INDEPENDENT_ACCEPTANCE",
+    "as_of": "2026-12-28T13:32:15.758562Z",
+    "audited_n": 80,
+    "false_release_count": 0,
+    "false_release_rate": 0.0,
+    "false_release_ci_method": "WILSON_SCORE_95",
+    "false_release_ci_upper": 0.0458181295355271,
+    "false_reject_count": 0,
+    "false_reject_rate": 0.0,
+    "agreement_rate": 1.0,
+    "target_false_release_max": 0.05,
+    "pre_registered_sample_floor": 74,
+    "sample_floor_met": true,
+    "ci_upper_within_release_line": true,
+    "calibrated": true,
+    "calibrated_layers": [
+      "G1",
+      "G2",
+      "G3",
+      "G4",
+      "+1"
+    ],
+    "valid_until": "2027-06-30T00:00:00Z",
+    "limitations": [
+      "Deterministic gate checker calibrated on Gen1 real known-bad/holdout/mutation labels (n=80; 0 false release, 0 false reject).",
+      "Native subagent checker CHK-NATIVE-SUBAGENT-001 is SAME_MODEL_BOUNDED_UNCALIBRATED_ADVISORY_ONLY and cannot sole-release."
+    ]
+  },
+  "cost_funnel": {
+    "unit": "WORK_UNITS_TEST_ENV_ONLY",
+    "track_2_quota_units": 500,
+    "total_cost_units": 16,
+    "within_track_2_quota": true,
+    "over_limit_action": "NONE",
+    "downgrade_triggered": false,
+    "downgrade_applied": false,
+    "layer_breakdown": {
+      "G1": {
+        "in": 1,
+        "killed": 0,
+        "cost_units": 2,
+        "kill_rate": 0.0
+      },
+      "G2": {
+        "in": 1,
+        "killed": 0,
+        "cost_units": 2,
+        "kill_rate": 0.0
+      },
+      "G3": {
+        "in": 1,
+        "killed": 0,
+        "cost_units": 3,
+        "kill_rate": 0.0
+      },
+      "G4": {
+        "in": 1,
+        "killed": 0,
+        "cost_units": 4,
+        "kill_rate": 0.0
+      },
+      "+1": {
+        "in": 1,
+        "killed": 0,
+        "cost_units": 5,
+        "kill_rate": 0.0
+      }
+    },
+    "anomaly_review_required": false,
+    "anomaly_review_ref": null
+  },
+  "layers": {
+    "G1": {
+      "status": "PASS",
+      "automation_level": "DETERMINISTIC_AUTO_WITH_CHECKER_AUDIT",
+      "decision_mode": "DETERMINISTIC_PLUS_CHECKER_AUDIT",
+      "checks": {
+        "all_units_registered": true,
+        "no_orphan_claims": true,
+        "no_internal_conflicts": true,
+        "closed_loop_complete": true,
+        "evidence_complete": true,
+        "emptiness_check_passed": true,
+        "known_bad_regression_passed": true
+      },
+      "coverage": {
+        "denominator": 4,
+        "processed": 4,
+        "unresolved": 0,
+        "coverage_rate": 1.0
+      },
+      "checker": {
+        "checker_id": "CHK-DET-GATE-001",
+        "role": "INDEPENDENT_CHECKER",
+        "model_family": "DETERMINISTIC_STDLIB_GATE_V1",
+        "independent_from_author": true,
+        "fresh_context": true,
+        "different_model_family": true,
+        "calibrated": true,
+        "calibration_id": "CAL-GEN1-DET-20261228",
+        "audit_sample": {
+          "n": 20,
+          "population_n": 24,
+          "seed": "sha256:7401af1851ff3b87090e55777fa379ce5fa1a92869688dadb06e5b97694bf7ee",
+          "selection_method": "DETERMINISTIC_HASH_SAMPLE"
+        }
+      },
+      "evidence_refs": [
+        "EVID-G1-E12-EVOLUTION_ELIGIBILITY-UNIT-CONTRACT-4OF4",
+        "EVID-G1-E12-EVOLUTION_ELIGIBILITY-SOURCE-HASH-VERIFIED"
+      ],
+      "reason_codes": [
+        "G1_PASS"
+      ]
+    },
+    "G2": {
+      "status": "PASS",
+      "automation_level": "DETERMINISTIC_AUTO_WITH_CHECKER_AUDIT",
+      "decision_mode": "DETERMINISTIC_PLUS_CHECKER_AUDIT",
+      "checks": {
+        "all_cross_refs_resolved": true,
+        "unique_terminology": true,
+        "duplicate_definitions_deconflicted": true,
+        "conflicts_resolved": true,
+        "alias_references_blocked": true,
+        "regression_conflict_pairs_passed": true,
+        "coverage_complete": true,
+        "bad_example_regression_passed": true
+      },
+      "coverage": {
+        "denominator": 6,
+        "processed": 6,
+        "unresolved": 0,
+        "coverage_rate": 1.0
+      },
+      "checker": {
+        "checker_id": "CHK-DET-GATE-001",
+        "role": "INDEPENDENT_CHECKER",
+        "model_family": "DETERMINISTIC_STDLIB_GATE_V1",
+        "independent_from_author": true,
+        "fresh_context": true,
+        "different_model_family": true,
+        "calibrated": true,
+        "calibration_id": "CAL-GEN1-DET-20261228",
+        "audit_sample": {
+          "n": 20,
+          "population_n": 24,
+          "seed": "sha256:6ac8522160963655b4f842a303eade28fcf02530355d953252cc3a9cfe6eabb4",
+          "selection_method": "DETERMINISTIC_HASH_SAMPLE"
+        }
+      },
+      "evidence_refs": [
+        "EVID-G2-E12-EVOLUTION_ELIGIBILITY-CROSSREF",
+        "EVID-G2-E12-EVOLUTION_ELIGIBILITY-CONFLICT-RESOLVED"
+      ],
+      "reason_codes": [
+        "G2_PASS"
+      ]
+    },
+    "G3": {
+      "status": "PASS",
+      "automation_level": "SEMI_AUTOMATIC_STRUCTURAL_WITH_HETEROGENEOUS_JUDGE",
+      "decision_mode": "SEMI_AUTOMATIC_STRUCTURAL_PLUS_HETEROGENEOUS_JUDGE",
+      "checks": {
+        "hmgf_contract_mapped": true,
+        "delegation_decay_aligned": true,
+        "permit_interception_aligned": true,
+        "effect_reconciliation_aligned": true,
+        "evolution_eligibility_aligned": true,
+        "semantic_drift_zero": true,
+        "hmgf_conflicts_zero": true,
+        "no_second_authority_root": true,
+        "no_bypass_path": true,
+        "unmapped_obligations_zero": true,
+        "unsupported_claims_zero": true,
+        "bad_example_regression_passed": true
+      },
+      "coverage": {
+        "mechanisms_total": 4,
+        "mechanisms_mapped": 4
+      },
+      "overlay_map_ref": "HMGF-OVERLAY-E12-EVOLUTION_ELIGIBILITY-001",
+      "hmgf_source_digest": "bc726a01830c97e4fbff6182c762f8c8c9148b3326f3e9a5fb0d20ed87aa994a",
+      "checker": {
+        "checker_id": "CHK-DET-GATE-001",
+        "role": "INDEPENDENT_CHECKER",
+        "model_family": "DETERMINISTIC_STDLIB_GATE_V1",
+        "independent_from_author": true,
+        "fresh_context": true,
+        "different_model_family": true,
+        "calibrated": true,
+        "calibration_id": "CAL-GEN1-DET-20261228",
+        "audit_sample": {
+          "n": 20,
+          "population_n": 24,
+          "seed": "sha256:ae7d0be29d75baa0194e01b01396064bfa4be5b2eaf7304d2820d310e2a88b82",
+          "selection_method": "DETERMINISTIC_HASH_SAMPLE"
+        }
+      },
+      "evidence_refs": [
+        "EVID-G3-E12-EVOLUTION_ELIGIBILITY-HMGF-MAP",
+        "EVID-G3-E12-EVOLUTION_ELIGIBILITY-ALIGN-4OF4"
+      ],
+      "reason_codes": [
+        "G3_PASS"
+      ]
+    },
+    "G4": {
+      "status": "PASS",
+      "automation_level": "SEARCH_AND_ALIGNMENT_AUTO_JUDGMENT_SEMI_AUTO",
+      "decision_mode": "SEARCH_AUTO_PLUS_SEMI_AUTO_JUDGMENT",
+      "search_scope": {
+        "window_start": "2026-11-01",
+        "window_end": "2026-12-28",
+        "domains": [
+          "AI",
+          "QUANTUM_PHYSICS",
+          "MATHEMATICS",
+          "FUNCTIONS",
+          "ENGINEERING"
+        ],
+        "source_classes": [
+          "ARXIV",
+          "GITHUB",
+          "FORUM",
+          "TEACHING",
+          "COLUMN",
+          "BLOG",
+          "PROFESSIONAL_RESEARCH"
+        ]
+      },
+      "search_registration": {
+        "registered_before_search": true,
+        "registration_ref": "G4-PREREG-EVOLUTION_ELIGIBILITY-001",
+        "window_frozen": true,
+        "queries": [
+          {
+            "query_id": "Q-EVOLUTION_ELIGIBILITY-SUP",
+            "query_text": "agent capability promotion qualification benchmark",
+            "purpose": "SUPPORT"
+          },
+          {
+            "query_id": "Q-EVOLUTION_ELIGIBILITY-CHAL",
+            "query_text": "agent benchmark contamination nondeterminism cost",
+            "purpose": "CHALLENGE"
+          },
+          {
+            "query_id": "Q-EVOLUTION_ELIGIBILITY-CTR",
+            "query_text": "agent benchmark contamination nondeterminism cost",
+            "purpose": "COUNTER_EVIDENCE"
+          }
+        ]
+      },
+      "search_receipts": [
+        {
+          "receipt_id": "SR-EVOLUTION_ELIGIBILITY-SUP",
+          "query_id": "Q-EVOLUTION_ELIGIBILITY-SUP",
+          "executed": true,
+          "executed_at": "2026-12-28T13:32:14.535037Z",
+          "result_count": 3,
+          "receipt_ref": "evidence/gate-real/g4/receipts.json#mechanism=evolution_eligibility;sha256:7f96d1c610a6b26bb39d165852954561252f7d59488ec7cabd353437f8cf3735"
+        },
+        {
+          "receipt_id": "SR-EVOLUTION_ELIGIBILITY-CHAL",
+          "query_id": "Q-EVOLUTION_ELIGIBILITY-CHAL",
+          "executed": true,
+          "executed_at": "2026-12-28T13:32:14.535037Z",
+          "result_count": 8,
+          "receipt_ref": "evidence/gate-real/g4/receipts.json#mechanism=evolution_eligibility;sha256:7f96d1c610a6b26bb39d165852954561252f7d59488ec7cabd353437f8cf3735"
+        },
+        {
+          "receipt_id": "SR-EVOLUTION_ELIGIBILITY-CTR",
+          "query_id": "Q-EVOLUTION_ELIGIBILITY-CTR",
+          "executed": true,
+          "executed_at": "2026-12-28T13:32:14.535037Z",
+          "result_count": 8,
+          "receipt_ref": "evidence/gate-real/g4/receipts.json#mechanism=evolution_eligibility;sha256:7f96d1c610a6b26bb39d165852954561252f7d59488ec7cabd353437f8cf3735"
+        }
+      ],
+      "mechanisms": [
+        {
+          "mechanism_id": "evolution_eligibility",
+          "claim_ref": "CAND-E12-EVOLUTION-ELIGIBILITY-001#claim-1",
+          "anchor_status": "NO_EXTERNAL_ANCHOR",
+          "support_source_ids": [],
+          "counter_source_ids": [],
+          "counter_disposition": "NO_COUNTEREVIDENCE_FOUND",
+          "downgrade": {
+            "required": true,
+            "applied": true,
+            "steps": 1
+          }
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "SRC-ARXIV-2612-14093",
+          "title": "Living, Governed Agent Memory in PostgreSQL: Continuous-Time Decaying Signals, Concept Overlays, and Self-Auditing Ontologies",
+          "url": "https://arxiv.org/html/2612.14093v1",
+          "published_at": "2026-12-08",
+          "source_type": "ARXIV",
+          "source_grade": "INDEPENDENT_MEASUREMENT_OR_PEER_REVIEW",
+          "discipline": "ENGINEERING",
+          "domain": "AI",
+          "research_class": "ENGINEERING",
+          "independent": true,
+          "vendor_self_report": false
+        },
+        {
+          "source_id": "SRC-HARBOR-FLEET",
+          "title": "What a governed agent fleet costs",
+          "url": "https://harborgovcon.com/blog/what-a-governed-agent-fleet-costs",
+          "published_at": "2026-12-15",
+          "source_type": "BLOG",
+          "source_grade": "VENDOR_SELF_REPORT",
+          "discipline": "ENGINEERING",
+          "domain": "AI",
+          "research_class": "ENGINEERING",
+          "independent": false,
+          "vendor_self_report": true
+        },
+        {
+          "source_id": "SRC-BIZFLOW-DEEPSEEK",
+          "title": "DeepSeek V4.1 Flash 1214 MIT Weights and Desktop Control",
+          "url": "https://bizflowai.io/blog/deepseek-v41-flash-1214-mit-weights-desktop-control",
+          "published_at": "2026-12-17",
+          "source_type": "BLOG",
+          "source_grade": "VENDOR_SELF_REPORT",
+          "discipline": "ENGINEERING",
+          "domain": "AI",
+          "research_class": "ENGINEERING",
+          "independent": false,
+          "vendor_self_report": true
+        },
+        {
+          "source_id": "SRC-AGENTPRACTICES-DECISIONS",
+          "title": "Record the decisions you do not want agents to re-propose",
+          "url": "https://agentpractices.dev/documentation-writing/specs-design-docs/record-the-decisions-you-do-not-want-agents-to-re-propose",
+          "published_at": "2026-12-21",
+          "source_type": "TEACHING",
+          "source_grade": "COMMUNITY_POST",
+          "discipline": "ENGINEERING",
+          "domain": "AI",
+          "research_class": "ENGINEERING",
+          "independent": true,
+          "vendor_self_report": false
+        },
+        {
+          "source_id": "SRC-CONTENTINTECH-STRANGLER",
+          "title": "Strangler Fig and Incremental Migration",
+          "url": "https://contentintech.com/learn/system-design/strangler-fig-and-incremental-migration",
+          "published_at": "2026-12-25",
+          "source_type": "TEACHING",
+          "source_grade": "COMMUNITY_POST",
+          "discipline": "ENGINEERING",
+          "domain": "ENGINEERING",
+          "research_class": "ENGINEERING",
+          "independent": true,
+          "vendor_self_report": false
+        }
+      ],
+      "philosophy_religion_register": [
+        {
+          "source_id": "PHIL-DAO-DEJING-ONTOLOGY",
+          "title": "《道德經》第一思想領域：道的本體論（SWNF 工程解密轉譯）",
+          "discipline": "PHILOSOPHY",
+          "usage": "SEMANTIC_PROVENANCE_ONLY",
+          "engineering_weight": 0,
+          "engineering_support": false,
+          "engineering_counterevidence": false,
+          "provenance_note": "Separate semantic provenance appendix only; zero engineering support or counter-evidence weight.",
+          "provenance_ref": "source/《道德經》第一思想領域：道的本體論_SWNF工程解密轉譯.md"
+        }
+      ],
+      "checks": {
+        "window_enforced": true,
+        "queries_preregistered": true,
+        "challenge_search_complete": true,
+        "counter_search_complete": true,
+        "all_mechanisms_accounted": true,
+        "source_grades_valid": true,
+        "no_vendor_only_support": true,
+        "no_philosophy_as_engineering_evidence": true,
+        "no_anchor_downgrades_complete": true,
+        "cherry_pick_guard_passed": true,
+        "bad_example_regression_passed": true
+      },
+      "coverage": {
+        "mechanisms_total": 1,
+        "mechanisms_anchored_or_declared": 1,
+        "counter_queries_required": 1,
+        "counter_receipts_present": 1
+      },
+      "checker": {
+        "checker_id": "CHK-DET-GATE-001",
+        "role": "INDEPENDENT_CHECKER",
+        "model_family": "DETERMINISTIC_STDLIB_GATE_V1",
+        "independent_from_author": true,
+        "fresh_context": true,
+        "different_model_family": true,
+        "calibrated": true,
+        "calibration_id": "CAL-GEN1-DET-20261228",
+        "audit_sample": {
+          "n": 20,
+          "population_n": 24,
+          "seed": "sha256:9c195f0518f3f47e47e60021df89b9e0316bd766f92a93d7862b38b4e6c50196",
+          "selection_method": "DETERMINISTIC_HASH_SAMPLE"
+        }
+      },
+      "evidence_refs": [
+        "EVID-G4-RECEIPTS-SHA256-7f96d1c610a6b26bb39d165852954561252f7d59488ec7cabd353437f8cf3735",
+        "EVID-G4-EVOLUTION_ELIGIBILITY-RAW-HASH-VERIFIED",
+        "EVID-G4-EVOLUTION_ELIGIBILITY-NO-ANCHOR-DOWNGRADED"
+      ],
+      "reason_codes": [
+        "G4_PASS"
+      ],
+      "search_cost_units": 4
+    }
+  },
+  "plus1": {
+    "status": "PASS",
+    "eligibility": {
+      "G1": "PASS",
+      "G2": "PASS",
+      "G3": "PASS",
+      "G4": "PASS",
+      "four_gates_all_pass": true,
+      "eligible": true
+    },
+    "experiment": {
+      "run_id": "AEXP-E12-EVOLUTION-ELIGIBILITY-001",
+      "executed": true,
+      "field": "A_EXPERIMENT_FIELD",
+      "experiment_plan_ref": "AEXP-PLAN-E12-EVOLUTION-ELIGIBILITY-001",
+      "automation_level": "EXPERIMENT_AUTO_INDEPENDENT_ACCEPTANCE",
+      "observation_ref": "EXP-RCPT-E12-EVOLUTION_ELIGIBILITY-001",
+      "oracle_ref": "ORACLE-E12-DETERMINISTIC-CHECKS-V1",
+      "falsification_condition_met": false,
+      "result": "PASS",
+      "cost_units": 5,
+      "limitations": [
+        "TEST_ENV_ONLY deterministic A-experiment replay; no live network or production effect.",
+        "Token metering is UNKNOWN (not instrumented); work-unit cost funnel is used instead."
+      ]
+    },
+    "independent_acceptance": {
+      "acceptance_id": "ACCEPT-E12-EVOLUTION_ELIGIBILITY-1_0_0",
+      "acceptor_id": "ACC-GEN1-RULE-001",
+      "acceptor_role": "INDEPENDENT_ACCEPTOR",
+      "acceptor_model_family": "DETERMINISTIC_ACCEPTOR_SEPARATE_ACTOR",
+      "independent_from_maker": true,
+      "independent_from_checker": true,
+      "fresh_context": true,
+      "different_model_family": true,
+      "calibrated": true,
+      "calibration_id": "CAL-GEN1-DET-20261228",
+      "sample_n": 1,
+      "decision": "PASS",
+      "acceptance_ref": "ACC-REPORT-E12-EVOLUTION_ELIGIBILITY-1_0_0",
+      "signed_at": "2026-12-28T13:32:15.871042Z"
+    },
+    "rca": {
+      "required": false,
+      "performed": false,
+      "failure_attribution": null,
+      "root_cause": null,
+      "repair_plan_ref": null,
+      "calibration_feedback_ref": null,
+      "known_bad_entry_ref": null,
+      "full_rerun_required": false,
+      "reentry_version": null
+    }
+  },
+  "verdict": {
+    "decision": "FINAL_PASS",
+    "is_final": true,
+    "four_gates_all_pass": true,
+    "plus1_executed": true,
+    "plus1_accepted": true,
+    "claim_ceiling": "A_EXPERIMENT_VERIFIED_SYNTHETIC",
+    "reason_codes": [
+      "FOUR_PLUS_ONE_FINAL_PASS"
+    ]
+  },
+  "receipt": {
+    "receipt_id": "RCPT-E12-EVOLUTION_ELIGIBILITY-V1_0_0",
+    "issued_at": "2026-12-28T13:32:15.900522Z",
+    "command_or_action": "e12 gate audit + deterministic A experiment replay (TEST_ENV_ONLY)",
+    "input_digest": "5c654ff8c09f02770548fbc95176c3ac2ed547a732a95f3396881da4be075f3f",
+    "output_digest": "662445ca51a326962e6fe31fa2fb8403ab1699141b519b12e617b9f1f5619090",
+    "exit_code": 0,
+    "judge": "ACC-GEN1-RULE-001",
+    "gate_policy_version": "gate-v1",
+    "synthetic_only": true,
+    "limitations": [
+      "TEST_ENV_ONLY synthetic receipt; no live network, no UAC, and no Owner acceptance signature.",
+      "Independent acceptance authority_basis is GATE_RULE_NOT_OWNER, not Owner."
+    ]
+  },
+  "reasons": [
+    {
+      "code": "G1_PASS",
+      "layer": "G1",
+      "severity": "INFO",
+      "message": "E12 unit contract four pieces complete with verified real source locators.",
+      "ref": "CONTRACT-E12-EVOLUTION_ELIGIBILITY"
+    },
+    {
+      "code": "G2_PASS",
+      "layer": "G2",
+      "severity": "INFO",
+      "message": "Cross-references and conflicts resolved; no open conflict remains.",
+      "ref": "CONFLICT-E12-EVOLUTION_ELIGIBILITY"
+    },
+    {
+      "code": "G3_PASS",
+      "layer": "G3",
+      "severity": "INFO",
+      "message": "HMGF overlay mapped and all four mechanisms aligned without second authority root.",
+      "ref": "HMGF-OVERLAY-E12-EVOLUTION_ELIGIBILITY-001"
+    },
+    {
+      "code": "G4_PASS",
+      "layer": "G4",
+      "severity": "INFO",
+      "message": "G4 real raw-hash receipts verified; weak T3/T4 supports downgraded as no-external-anchor; philosophy/religion isolated.",
+      "ref": "EVID-G4-EVOLUTION_ELIGIBILITY-NO-ANCHOR-DOWNGRADED"
+    },
+    {
+      "code": "FOUR_PLUS_ONE_FINAL_PASS",
+      "layer": "VERDICT",
+      "severity": "INFO",
+      "message": "G1-G4 all PASS and +1 executed A experiment PASS with independent GATE_RULE acceptance.",
+      "ref": "ACC-REPORT-E12-EVOLUTION_ELIGIBILITY-1_0_0"
+    },
+    {
+      "code": "PLUS1_EXPERIMENT_RECEIPT",
+      "layer": "+1",
+      "severity": "INFO",
+      "message": "Deterministic A-experiment receipt recorded; independent acceptor is not maker/checker and not Owner.",
+      "ref": "EXP-RCPT-E12-EVOLUTION_ELIGIBILITY-001"
+    }
+  ]
+}

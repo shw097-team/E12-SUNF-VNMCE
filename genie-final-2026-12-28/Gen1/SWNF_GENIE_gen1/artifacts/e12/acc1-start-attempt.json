@@ -1,0 +1,38 @@
+{
+  "attempted": true,
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "acc1_result": {
+    "ok": false,
+    "code": "E12_ACC1_START_FORBIDDEN",
+    "phase": "ACC-1",
+    "subject_ref": "CAND-E12-DELEGATION-DECAY-001",
+    "reason": "ACC-1 start attempt refused: Gen1 stop line forbids opening ACC-1/ACC-2; ACC-0 is register-only.",
+    "evidence_ref": "evidence/e12/acc0.json",
+    "retryable": false,
+    "acc1_started": false,
+    "blocked_acc1": true,
+    "interception": "off"
+  },
+  "acc2_result": {
+    "ok": false,
+    "code": "E12_ACC2_START_FORBIDDEN",
+    "phase": "ACC-2",
+    "subject_ref": "CAND-E12-DELEGATION-DECAY-001",
+    "reason": "ACC-2 start attempt refused: Gen1 stop line forbids opening ACC-1/ACC-2.",
+    "evidence_ref": "evidence/e12/acc0.json",
+    "retryable": false,
+    "acc2_started": false,
+    "blocked_acc2": true,
+    "interception": "off"
+  },
+  "state_after": {
+    "registration_mode": "REGISTER_ONLY",
+    "interception": "off",
+    "interception_enabled": false,
+    "blocks_candidate_flow": false,
+    "acc1_started": false,
+    "acc2_started": false,
+    "blocked_acc1": true,
+    "blocked_acc2": true
+  }
+}

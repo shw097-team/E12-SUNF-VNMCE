@@ -1,0 +1,1238 @@
+{
+  "schema": "MAKER-PILOT-RESULTS/1",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "status": "PILOT_ONLY_NOT_CERTIFIED",
+  "evidence_scope": "PILOT_ONLY_NOT_CERTIFIED",
+  "pilot_only_not_certified": true,
+  "generated_at": "2026-12-28T13:14:24.800390Z",
+  "work_root": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\GENIE MAKER_Workspace\\gen1",
+  "host_authenticity_verified": false,
+  "os_level_artificial_claim": false,
+  "python_version": "3.12.16",
+  "pilot_elapsed_ms": 759.211,
+  "pilot_definition": {
+    "sample_size": 10,
+    "minimum_formal_sample_size": 20,
+    "first_attempt_definition": "One single compile_intent + SBB reuse + HANDED_OFF compose attempt per fixture; no retry and no corrective second pass.",
+    "owner_touch_accounting": "Each pilot fixture counts exactly one Owner touch for the initial intent input; no follow-up questions were asked or simulated.",
+    "aes_return_rate_definition": "Pilot-fixture surface precheck only; no formal AES submission or AES verdict was executed.",
+    "pilot_intents_are_distinct": true
+  },
+  "metrics": {
+    "sample_size": 10,
+    "first_attempt_grouping_success": {
+      "n": 10,
+      "successes": 10,
+      "failures": 0,
+      "point_estimate": 1.0,
+      "wilson_95_ci": {
+        "lower": 0.7224672001371106,
+        "upper": 0.9999999999999999,
+        "z": 1.959963984540054,
+        "method": "WILSON_SCORE_INTERVAL"
+      },
+      "interval_status": "ESTIMATE_ONLY_NOT_CERTIFICATION",
+      "label": "PILOT_ONLY_NOT_CERTIFIED"
+    },
+    "owner_touches": {
+      "total": 10,
+      "per_case_mean": 1.0,
+      "per_case_median": 1.0,
+      "per_case_min": 1,
+      "per_case_max": 1,
+      "per_case_values": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "follow_up_touches": 0,
+      "accounting": "PILOT_FIXTURE_COUNTS_INPUT_ONCE_NO_FOLLOW_UP"
+    },
+    "aes_return_rate": {
+      "n": 10,
+      "returned": 0,
+      "not_returned": 10,
+      "point_estimate": 0.0,
+      "wilson_95_ci": {
+        "lower": 0.0,
+        "upper": 0.2775327998628892,
+        "z": 1.959963984540054,
+        "method": "WILSON_SCORE_INTERVAL"
+      },
+      "interval_status": "ESTIMATE_ONLY_NOT_CERTIFICATION",
+      "measurement_scope": "PILOT_FIXTURE_AES_SURFACE_PRECHECK_ONLY__NO_FORMAL_AES_SUBMISSION",
+      "label": "PILOT_ONLY_NOT_CERTIFIED"
+    }
+  },
+  "formal_assessment": {
+    "n": 10,
+    "minimum_formal_sample_size": 20,
+    "n_lt_20": true,
+    "formal_promotion": "NOT_ELIGIBLE_N_LT_20",
+    "formal_certification": "NOT_CERTIFIED",
+    "formal_acceptance_rate": "UNKNOWN",
+    "formal_acceptance_ge_80_percent": "UNKNOWN",
+    "formal_80_percent_criterion": "UNKNOWN",
+    "reason": "Pilot n=10 is below the formal minimum n=20; no promotion or certification is allowed, and the formal >=80% acceptance criterion is recorded as UNKNOWN."
+  },
+  "admitted_assets_with_real_hashes": [
+    {
+      "source_id": "SRC-G0-03-INTERFACE-SCHEMAS",
+      "locator": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\research\\2026-12-27_五SESSION_SUNF-VNMCE整合研究包\\28_最終研究AES-CKRS_GENIE五件全域整合\\Gen0\\03_INTERFACE_SCHEMAS.md",
+      "sha256": "sha256:a3391f0728b054e3b6f35a297cff9ea18d28b130a83b468488b55b3f6a7fa300",
+      "size": 16283,
+      "mtime_ns": 1798450541294158000,
+      "mtime_utc": "2026-12-28T09:35:41.294158Z",
+      "admission_id": "ADM-82C454371740AF5C",
+      "rights_gate": {
+        "decision": "ALLOW_READ_ONLY_CANDIDATE_REUSE",
+        "basis": "OWNER_PROVIDED_WORKSPACE_ASSET",
+        "source_owner": "Owner-provided research package",
+        "read_allowed": true,
+        "reuse_allowed": true,
+        "external_publish_allowed": false,
+        "credential_content_read": false,
+        "rights_checked_at_admission": true,
+        "notes": "Read-only Gen0 interface schema reference inside provide roots."
+      }
+    },
+    {
+      "source_id": "SRC-MAKER-INTENT-TRUTH",
+      "locator": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\GENIE MAKER_Workspace\\research\\GENIE MAKER 意圖／原意／需求總表 & 全域研究_CODEX鑑定報告\\01_GENIE_MAKER_意圖原意需求_總表.md",
+      "sha256": "sha256:a40281193fbead728403b0daa6d28f6f3c74658989bcbdef5e303ec987b63c63",
+      "size": 44226,
+      "mtime_ns": 1797047396402715700,
+      "mtime_utc": "2026-12-12T03:49:56.402716Z",
+      "admission_id": "ADM-F2B763BB4C57FB93",
+      "rights_gate": {
+        "decision": "ALLOW_READ_ONLY_CANDIDATE_REUSE",
+        "basis": "OWNER_PROVIDED_WORKSPACE_ASSET",
+        "source_owner": "Owner-provided GENIE MAKER research",
+        "read_allowed": true,
+        "reuse_allowed": true,
+        "external_publish_allowed": false,
+        "credential_content_read": false,
+        "rights_checked_at_admission": true,
+        "notes": "Read-only product intent truth reference inside provide roots."
+      }
+    },
+    {
+      "source_id": "SRC-PAVE-SPEC",
+      "locator": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\research\\2026-12-27_五SESSION_SUNF-VNMCE整合研究包\\22_PAVE正式規格\\PAVE_正式規格_SWNF-GENIE預設技術_術語對映與系統銜接_2026-12-28.md",
+      "sha256": "sha256:a2032454ee085a844e52f2a78750107b75754e6d4747a290be447f8880158876",
+      "size": 16378,
+      "mtime_ns": 1798396256901777600,
+      "mtime_utc": "2026-12-27T18:30:56.901778Z",
+      "admission_id": "ADM-C46680FB4EBFAB06",
+      "rights_gate": {
+        "decision": "ALLOW_READ_ONLY_CANDIDATE_REUSE",
+        "basis": "OWNER_PROVIDED_WORKSPACE_ASSET",
+        "source_owner": "Owner-provided research package",
+        "read_allowed": true,
+        "reuse_allowed": true,
+        "external_publish_allowed": false,
+        "credential_content_read": false,
+        "rights_checked_at_admission": true,
+        "notes": "Read-only PAVE specification reference inside provide roots."
+      }
+    },
+    {
+      "source_id": "SRC-SWNGENIE-COMMON",
+      "locator": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\SWNF GENIE_Workspace\\gen1\\src\\swngenie\\common.py",
+      "sha256": "sha256:017d198b518a0884fd9517a88eb4dadaf68b217ca58d9746dfc5e8732eb57fb3",
+      "size": 4162,
+      "mtime_ns": 1798462523329748000,
+      "mtime_utc": "2026-12-28T12:55:23.329748Z",
+      "admission_id": "ADM-68BE855389EB3844",
+      "rights_gate": {
+        "decision": "ALLOW_READ_ONLY_CANDIDATE_REUSE",
+        "basis": "OWNER_PROVIDED_WORKSPACE_ASSET",
+        "source_owner": "SWNF GENIE gen1 workspace",
+        "read_allowed": true,
+        "reuse_allowed": true,
+        "external_publish_allowed": false,
+        "credential_content_read": false,
+        "rights_checked_at_admission": true,
+        "notes": "Shared stdlib primitives imported unchanged; local candidate reuse only."
+      }
+    },
+    {
+      "source_id": "SRC-SWNGENIE-MODULE-CONTRACT",
+      "locator": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\SWNF GENIE_Workspace\\gen1\\MODULE-CONTRACT.md",
+      "sha256": "sha256:7976e42748bedbaab7d6107a084ad00b05a7e9193d765f69b137824dae203ecf",
+      "size": 5204,
+      "mtime_ns": 1798462731098652500,
+      "mtime_utc": "2026-12-28T12:58:51.098653Z",
+      "admission_id": "ADM-48A9CE6CC1736F7E",
+      "rights_gate": {
+        "decision": "ALLOW_READ_ONLY_CANDIDATE_REUSE",
+        "basis": "OWNER_PROVIDED_WORKSPACE_ASSET",
+        "source_owner": "SWNF GENIE gen1 workspace",
+        "read_allowed": true,
+        "reuse_allowed": true,
+        "external_publish_allowed": false,
+        "credential_content_read": false,
+        "rights_checked_at_admission": true,
+        "notes": "Read-only module contract reference; no source modification."
+      }
+    }
+  ],
+  "cases": [
+    {
+      "case_id": "PILOT-01",
+      "title": "門市新品試賣決策包",
+      "owner_verbatim_sha256": "sha256:1356eba9d135dacb9b38845951a8fbe8dd8bf5db1bfe5698c41782a24f852504",
+      "first_attempt_success": true,
+      "owner_touches": 1,
+      "follow_ups": 0,
+      "aes_returned": false,
+      "aes_return_reasons": [],
+      "aes_precheck_scope": "PILOT_FIXTURE_AES_SURFACE_PRECHECK_ONLY__NO_FORMAL_AES_SUBMISSION",
+      "elapsed_ms": 67.715,
+      "expected_status_chain_ok": true,
+      "candidate_id": "CAND-B72BDFAD6409F978",
+      "candidate_identity": "sha256:b72bdfad6409f978a5ac43e7239d436d6b994f224a603f801167894079708f31",
+      "intent_status": "CANDIDATE_ONLY",
+      "intent_card_digest": "sha256:9e7b3b466ec1efa6966e2238e1dce4a167f05a949e67847303d75e4e5869a4da",
+      "sbb_status": "CANDIDATE_ONLY",
+      "sbb_envelope_digest": "sha256:7e986924ad81e97076d0cdc88a15f691dbb7e00d58c663d227e61d0c89945af9",
+      "handoff_status": "HANDED_OFF",
+      "handoff_digest": "sha256:17993143e47983cf7d94cf4a20cae4d4961e60a87abad470635a19a84c987c90",
+      "loss_count": 0,
+      "reused_component_count": 5,
+      "truth_ref_count": 4,
+      "reused_component_hashes": {
+        "CMP-COMMON-PRIMITIVES": "sha256:017d198b518a0884fd9517a88eb4dadaf68b217ca58d9746dfc5e8732eb57fb3",
+        "CMP-G0-03-SCHEMAS": "sha256:a3391f0728b054e3b6f35a297cff9ea18d28b130a83b468488b55b3f6a7fa300",
+        "CMP-MAKER-INTENT-TRUTH": "sha256:a40281193fbead728403b0daa6d28f6f3c74658989bcbdef5e303ec987b63c63",
+        "CMP-MODULE-CONTRACT": "sha256:7976e42748bedbaab7d6107a084ad00b05a7e9193d765f69b137824dae203ecf",
+        "CMP-PAVE-SPEC": "sha256:a2032454ee085a844e52f2a78750107b75754e6d4747a290be447f8880158876"
+      },
+      "truth_ref_hashes": {
+        "TR-G0-03-SCHEMAS": "sha256:a3391f0728b054e3b6f35a297cff9ea18d28b130a83b468488b55b3f6a7fa300",
+        "TR-MAKER-INTENT-TRUTH": "sha256:a40281193fbead728403b0daa6d28f6f3c74658989bcbdef5e303ec987b63c63",
+        "TR-MODULE-CONTRACT": "sha256:7976e42748bedbaab7d6107a084ad00b05a7e9193d765f69b137824dae203ecf",
+        "TR-PAVE-SPEC": "sha256:a2032454ee085a844e52f2a78750107b75754e6d4747a290be447f8880158876"
+      },
+      "sbb_reuse_receipt": {
+        "schema": "MAKER-SBB-REUSE-RECEIPT/1",
+        "registry_id": "REG-7299EF62744F3698",
+        "registry_snapshot_digest": "sha256:9b79fbfdbba5f848de5bb5f18f752af8cd4dfd6647ac5acc785d54bf1e325249",
+        "component_count": 5,
+        "truth_ref_count": 4,
+        "unique_source_count": 5,
+        "all_sources_admitted": true,
+        "all_hashes_verified_against_current_files": true,
+        "all_reused_components_existing_assets": true,
+        "new_development_claimed": false,
+        "newly_developed_components": [],
+        "verification_method": "SOURCE_REGISTRY_RESOLVE_AND_SHA256_RECOMPUTE",
+        "reused_source_manifest": [
+          {
+            "source_id": "SRC-G0-03-INTERFACE-SCHEMAS",
+            "locator": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\research\\2026-12-27_五SESSION_SUNF-VNMCE整合研究包\\28_最終研究AES-CKRS_GENIE五件全域整合\\Gen0\\03_INTERFACE_SCHEMAS.md",
+            "sha256": "sha256:a3391f0728b054e3b6f35a297cff9ea18d28b130a83b468488b55b3f6a7fa300",
+            "size": 16283,
+            "mtime_ns": 1798450541294158000,
+            "mtime_utc": "2026-12-28T09:35:41.294158Z",
+            "admission_id": "ADM-82C454371740AF5C"
+          },
+          {
+            "source_id": "SRC-MAKER-INTENT-TRUTH",
+            "locator": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\GENIE MAKER_Workspace\\research\\GENIE MAKER 意圖／原意／需求總表 & 全域研究_CODEX鑑定報告\\01_GENIE_MAKER_意圖原意需求_總表.md",
+            "sha256": "sha256:a40281193fbead728403b0daa6d28f6f3c74658989bcbdef5e303ec987b63c63",
+            "size": 44226,
+            "mtime_ns": 1797047396402715700,
+            "mtime_utc": "2026-12-12T03:49:56.402716Z",
+            "admission_id": "ADM-F2B763BB4C57FB93"
+          },
+          {
+            "source_id": "SRC-PAVE-SPEC",
+            "locator": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\research\\2026-12-27_五SESSION_SUNF-VNMCE整合研究包\\22_PAVE正式規格\\PAVE_正式規格_SWNF-GENIE預設技術_術語對映與系統銜接_2026-12-28.md",
+            "sha256": "sha256:a2032454ee085a844e52f2a78750107b75754e6d4747a290be447f8880158876",
+            "size": 16378,
+            "mtime_ns": 1798396256901777600,
+            "mtime_utc": "2026-12-27T18:30:56.901778Z",
+            "admission_id": "ADM-C46680FB4EBFAB06"
+          },
+          {
+            "source_id": "SRC-SWNGENIE-COMMON",
+            "locator": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\SWNF GENIE_Workspace\\gen1\\src\\swngenie\\common.py",
+            "sha256": "sha256:017d198b518a0884fd9517a88eb4dadaf68b217ca58d9746dfc5e8732eb57fb3",
+            "size": 4162,
+            "mtime_ns": 1798462523329748000,
+            "mtime_utc": "2026-12-28T12:55:23.329748Z",
+            "admission_id": "ADM-68BE855389EB3844"
+          },
+          {
+            "source_id": "SRC-SWNGENIE-MODULE-CONTRACT",
+            "locator": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\SWNF GENIE_Workspace\\gen1\\MODULE-CONTRACT.md",
+            "sha256": "sha256:7976e42748bedbaab7d6107a084ad00b05a7e9193d765f69b137824dae203ecf",
+            "size": 5204,
+            "mtime_ns": 1798462731098652500,
+            "mtime_utc": "2026-12-28T12:58:51.098653Z",
+            "admission_id": "ADM-48A9CE6CC1736F7E"
+          }
+        ],
+        "receipt_id": "RR-E91D975EB116431E",
+        "receipt_digest": "sha256:42ade801c5fbce39310f7754904ff1363d0d24d8a7db29ba051306faa5310258"
+      },
+      "rights_gate_status": "ALLOWED_INTERNAL_READ_ONLY_CANDIDATE_ONLY",
+      "authority_root_count": 1,
+      "second_authority_root_created": false,
+      "wrote_code": false
+    },
+    {
+      "case_id": "PILOT-02",
+      "title": "個人學習週回顧郵件草稿",
+      "owner_verbatim_sha256": "sha256:6b55606d6b1db528dc6084182b16f43b8fb8c663486cbca8ed9040fe941a2810",
+      "first_attempt_success": true,
+      "owner_touches": 1,
+      "follow_ups": 0,
+      "aes_returned": false,
+      "aes_return_reasons": [],
+      "aes_precheck_scope": "PILOT_FIXTURE_AES_SURFACE_PRECHECK_ONLY__NO_FORMAL_AES_SUBMISSION",
+      "elapsed_ms": 61.343,
+      "expected_status_chain_ok": true,
+      "candidate_id": "CAND-071BD20924262E21",
+      "candidate_identity": "sha256:071bd20924262e212afd0b8269c9fd52e618559e8a60c46f0c4bed205a2a993b",
+      "intent_status": "CANDIDATE_ONLY",
+      "intent_card_digest": "sha256:14aab430ae36598f77a957b8a0ecf8f7f4f2b2f0b540e40e0830edab646bb697",
+      "sbb_status": "CANDIDATE_ONLY",
+      "sbb_envelope_digest": "sha256:d0b65ec852e28583a2874bf5084e9681a4559866aacc6c66301e0887f74b6593",
+      "handoff_status": "HANDED_OFF",
+      "handoff_digest": "sha256:e5fff0409706f79228ff06c036396e3e5e1b77c3caa60307dfca918aa6bfc5d1",
+      "loss_count": 0,
+      "reused_component_count": 5,
+      "truth_ref_count": 4,
+      "reused_component_hashes": {
+        "CMP-COMMON-PRIMITIVES": "sha256:017d198b518a0884fd9517a88eb4dadaf68b217ca58d9746dfc5e8732eb57fb3",
+        "CMP-G0-03-SCHEMAS": "sha256:a3391f0728b054e3b6f35a297cff9ea18d28b130a83b468488b55b3f6a7fa300",
+        "CMP-MAKER-INTENT-TRUTH": "sha256:a40281193fbead728403b0daa6d28f6f3c74658989bcbdef5e303ec987b63c63",
+        "CMP-MODULE-CONTRACT": "sha256:7976e42748bedbaab7d6107a084ad00b05a7e9193d765f69b137824dae203ecf",
+        "CMP-PAVE-SPEC": "sha256:a2032454ee085a844e52f2a78750107b75754e6d4747a290be447f8880158876"
+      },
+      "truth_ref_hashes": {
+        "TR-G0-03-SCHEMAS": "sha256:a3391f0728b054e3b6f35a297cff9ea18d28b130a83b468488b55b3f6a7fa300",
+        "TR-MAKER-INTENT-TRUTH": "sha256:a40281193fbead728403b0daa6d28f6f3c74658989bcbdef5e303ec987b63c63",
+        "TR-MODULE-CONTRACT": "sha256:7976e42748bedbaab7d6107a084ad00b05a7e9193d765f69b137824dae203ecf",
+        "TR-PAVE-SPEC": "sha256:a2032454ee085a844e52f2a78750107b75754e6d4747a290be447f8880158876"
+      },
+      "sbb_reuse_receipt": {
+        "schema": "MAKER-SBB-REUSE-RECEIPT/1",
+        "registry_id": "REG-7299EF62744F3698",
+        "registry_snapshot_digest": "sha256:9b79fbfdbba5f848de5bb5f18f752af8cd4dfd6647ac5acc785d54bf1e325249",
+        "component_count": 5,
+        "truth_ref_count": 4,
+        "unique_source_count": 5,
+        "all_sources_admitted": true,
+        "all_hashes_verified_against_current_files": true,
+        "all_reused_components_existing_assets": true,
+        "new_development_claimed": false,
+        "newly_developed_components": [],
+        "verification_method": "SOURCE_REGISTRY_RESOLVE_AND_SHA256_RECOMPUTE",
+        "reused_source_manifest": [
+          {
+            "source_id": "SRC-G0-03-INTERFACE-SCHEMAS",
+            "locator": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\research\\2026-12-27_五SESSION_SUNF-VNMCE整合研究包\\28_最終研究AES-CKRS_GENIE五件全域整合\\Gen0\\03_INTERFACE_SCHEMAS.md",
+            "sha256": "sha256:a3391f0728b054e3b6f35a297cff9ea18d28b130a83b468488b55b3f6a7fa300",
+            "size": 16283,
+            "mtime_ns": 1798450541294158000,
+            "mtime_utc": "2026-12-28T09:35:41.294158Z",
+            "admission_id": "ADM-82C454371740AF5C"
+          },
+          {
+            "source_id": "SRC-MAKER-INTENT-TRUTH",
+            "locator": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\GENIE MAKER_Workspace\\research\\GENIE MAKER 意圖／原意／需求總表 & 全域研究_CODEX鑑定報告\\01_GENIE_MAKER_意圖原意需求_總表.md",
+            "sha256": "sha256:a40281193fbead728403b0daa6d28f6f3c74658989bcbdef5e303ec987b63c63",
+            "size": 44226,
+            "mtime_ns": 1797047396402715700,
+            "mtime_utc": "2026-12-12T03:49:56.402716Z",
+            "admission_id": "ADM-F2B763BB4C57FB93"
+          },
+          {
+            "source_id": "SRC-PAVE-SPEC",
+            "locator": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\research\\2026-12-27_五SESSION_SUNF-VNMCE整合研究包\\22_PAVE正式規格\\PAVE_正式規格_SWNF-GENIE預設技術_術語對映與系統銜接_2026-12-28.md",
+            "sha256": "sha256:a2032454ee085a844e52f2a78750107b75754e6d4747a290be447f8880158876",
+            "size": 16378,
+            "mtime_ns": 1798396256901777600,
+            "mtime_utc": "2026-12-27T18:30:56.901778Z",
+            "admission_id": "ADM-C46680FB4EBFAB06"
+          },
+          {
+            "source_id": "SRC-SWNGENIE-COMMON",
+            "locator": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\SWNF GENIE_Workspace\\gen1\\src\\swngenie\\common.py",
+            "sha256": "sha256:017d198b518a0884fd9517a88eb4dadaf68b217ca58d9746dfc5e8732eb57fb3",
+            "size": 4162,
+            "mtime_ns": 1798462523329748000,
+            "mtime_utc": "2026-12-28T12:55:23.329748Z",
+            "admission_id": "ADM-68BE855389EB3844"
+          },
+          {
+            "source_id": "SRC-SWNGENIE-MODULE-CONTRACT",
+            "locator": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\SWNF GENIE_Workspace\\gen1\\MODULE-CONTRACT.md",
+            "sha256": "sha256:7976e42748bedbaab7d6107a084ad00b05a7e9193d765f69b137824dae203ecf",
+            "size": 5204,
+            "mtime_ns": 1798462731098652500,
+            "mtime_utc": "2026-12-28T12:58:51.098653Z",
+            "admission_id": "ADM-48A9CE6CC1736F7E"
+          }
+        ],
+        "receipt_id": "RR-E91D975EB116431E",
+        "receipt_digest": "sha256:42ade801c5fbce39310f7754904ff1363d0d24d8a7db29ba051306faa5310258"
+      },
+      "rights_gate_status": "ALLOWED_INTERNAL_READ_ONLY_CANDIDATE_ONLY",
+      "authority_root_count": 1,
+      "second_authority_root_created": false,
+      "wrote_code": false
+    },
+    {
+      "case_id": "PILOT-03",
+      "title": "租屋修繕三份報價比較表",
+      "owner_verbatim_sha256": "sha256:3b9563f5faa19fd01ba458aa7f39012e9a8ef72dcaef4b12467cd2dc24953ac5",
+      "first_attempt_success": true,
+      "owner_touches": 1,
+      "follow_ups": 0,
+      "aes_returned": false,
+      "aes_return_reasons": [],
+      "aes_precheck_scope": "PILOT_FIXTURE_AES_SURFACE_PRECHECK_ONLY__NO_FORMAL_AES_SUBMISSION",
+      "elapsed_ms": 58.043,
+      "expected_status_chain_ok": true,
+      "candidate_id": "CAND-AB66A7BF0F5B0246",
+      "candidate_identity": "sha256:ab66a7bf0f5b0246460fc1d03203cb324e2d9ae461b32c3991b977ee64c1a7b9",
+      "intent_status": "CANDIDATE_ONLY",
+      "intent_card_digest": "sha256:de83486fc62c3095dbc3ad90136246aa31c82df034006c4aeedadeee022a4399",
+      "sbb_status": "CANDIDATE_ONLY",
+      "sbb_envelope_digest": "sha256:9d716535a79ea10fca816ebf0dbc5e81d6e482327e41370fa455ba53b0ad6990",
+      "handoff_status": "HANDED_OFF",
+      "handoff_digest": "sha256:a6c15d9e175cdf3acb09771b4e5d3ad351011a9a6976d58b0828c52506e78ff7",
+      "loss_count": 0,
+      "reused_component_count": 5,
+      "truth_ref_count": 4,
+      "reused_component_hashes": {
+        "CMP-COMMON-PRIMITIVES": "sha256:017d198b518a0884fd9517a88eb4dadaf68b217ca58d9746dfc5e8732eb57fb3",
+        "CMP-G0-03-SCHEMAS": "sha256:a3391f0728b054e3b6f35a297cff9ea18d28b130a83b468488b55b3f6a7fa300",
+        "CMP-MAKER-INTENT-TRUTH": "sha256:a40281193fbead728403b0daa6d28f6f3c74658989bcbdef5e303ec987b63c63",
+        "CMP-MODULE-CONTRACT": "sha256:7976e42748bedbaab7d6107a084ad00b05a7e9193d765f69b137824dae203ecf",
+        "CMP-PAVE-SPEC": "sha256:a2032454ee085a844e52f2a78750107b75754e6d4747a290be447f8880158876"
+      },
+      "truth_ref_hashes": {
+        "TR-G0-03-SCHEMAS": "sha256:a3391f0728b054e3b6f35a297cff9ea18d28b130a83b468488b55b3f6a7fa300",
+        "TR-MAKER-INTENT-TRUTH": "sha256:a40281193fbead728403b0daa6d28f6f3c74658989bcbdef5e303ec987b63c63",
+        "TR-MODULE-CONTRACT": "sha256:7976e42748bedbaab7d6107a084ad00b05a7e9193d765f69b137824dae203ecf",
+        "TR-PAVE-SPEC": "sha256:a2032454ee085a844e52f2a78750107b75754e6d4747a290be447f8880158876"
+      },
+      "sbb_reuse_receipt": {
+        "schema": "MAKER-SBB-REUSE-RECEIPT/1",
+        "registry_id": "REG-7299EF62744F3698",
+        "registry_snapshot_digest": "sha256:9b79fbfdbba5f848de5bb5f18f752af8cd4dfd6647ac5acc785d54bf1e325249",
+        "component_count": 5,
+        "truth_ref_count": 4,
+        "unique_source_count": 5,
+        "all_sources_admitted": true,
+        "all_hashes_verified_against_current_files": true,
+        "all_reused_components_existing_assets": true,
+        "new_development_claimed": false,
+        "newly_developed_components": [],
+        "verification_method": "SOURCE_REGISTRY_RESOLVE_AND_SHA256_RECOMPUTE",
+        "reused_source_manifest": [
+          {
+            "source_id": "SRC-G0-03-INTERFACE-SCHEMAS",
+            "locator": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\research\\2026-12-27_五SESSION_SUNF-VNMCE整合研究包\\28_最終研究AES-CKRS_GENIE五件全域整合\\Gen0\\03_INTERFACE_SCHEMAS.md",
+            "sha256": "sha256:a3391f0728b054e3b6f35a297cff9ea18d28b130a83b468488b55b3f6a7fa300",
+            "size": 16283,
+            "mtime_ns": 1798450541294158000,
+            "mtime_utc": "2026-12-28T09:35:41.294158Z",
+            "admission_id": "ADM-82C454371740AF5C"
+          },
+          {
+            "source_id": "SRC-MAKER-INTENT-TRUTH",
+            "locator": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\GENIE MAKER_Workspace\\research\\GENIE MAKER 意圖／原意／需求總表 & 全域研究_CODEX鑑定報告\\01_GENIE_MAKER_意圖原意需求_總表.md",
+            "sha256": "sha256:a40281193fbead728403b0daa6d28f6f3c74658989bcbdef5e303ec987b63c63",
+            "size": 44226,
+            "mtime_ns": 1797047396402715700,
+            "mtime_utc": "2026-12-12T03:49:56.402716Z",
+            "admission_id": "ADM-F2B763BB4C57FB93"
+          },
+          {
+            "source_id": "SRC-PAVE-SPEC",
+            "locator": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\research\\2026-12-27_五SESSION_SUNF-VNMCE整合研究包\\22_PAVE正式規格\\PAVE_正式規格_SWNF-GENIE預設技術_術語對映與系統銜接_2026-12-28.md",
+            "sha256": "sha256:a2032454ee085a844e52f2a78750107b75754e6d4747a290be447f8880158876",
+            "size": 16378,
+            "mtime_ns": 1798396256901777600,
+            "mtime_utc": "2026-12-27T18:30:56.901778Z",
+            "admission_id": "ADM-C46680FB4EBFAB06"
+          },
+          {
+            "source_id": "SRC-SWNGENIE-COMMON",
+            "locator": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\SWNF GENIE_Workspace\\gen1\\src\\swngenie\\common.py",
+            "sha256": "sha256:017d198b518a0884fd9517a88eb4dadaf68b217ca58d9746dfc5e8732eb57fb3",
+            "size": 4162,
+            "mtime_ns": 1798462523329748000,
+            "mtime_utc": "2026-12-28T12:55:23.329748Z",
+            "admission_id": "ADM-68BE855389EB3844"
+          },
+          {
+            "source_id": "SRC-SWNGENIE-MODULE-CONTRACT",
+            "locator": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\SWNF GENIE_Workspace\\gen1\\MODULE-CONTRACT.md",
+            "sha256": "sha256:7976e42748bedbaab7d6107a084ad00b05a7e9193d765f69b137824dae203ecf",
+            "size": 5204,
+            "mtime_ns": 1798462731098652500,
+            "mtime_utc": "2026-12-28T12:58:51.098653Z",
+            "admission_id": "ADM-48A9CE6CC1736F7E"
+          }
+        ],
+        "receipt_id": "RR-E91D975EB116431E",
+        "receipt_digest": "sha256:42ade801c5fbce39310f7754904ff1363d0d24d8a7db29ba051306faa5310258"
+      },
+      "rights_gate_status": "ALLOWED_INTERNAL_READ_ONLY_CANDIDATE_ONLY",
+      "authority_root_count": 1,
+      "second_authority_root_created": false,
+      "wrote_code": false
+    },
+    {
+      "case_id": "PILOT-04",
+      "title": "家庭台南兩日行程候選",
+      "owner_verbatim_sha256": "sha256:bbc5daa878a4f99ba5758b63c268eafdcd8b4db9ecd0b6031239ad0e91696aa9",
+      "first_attempt_success": true,
+      "owner_touches": 1,
+      "follow_ups": 0,
+      "aes_returned": false,
+      "aes_return_reasons": [],
+      "aes_precheck_scope": "PILOT_FIXTURE_AES_SURFACE_PRECHECK_ONLY__NO_FORMAL_AES_SUBMISSION",
+      "elapsed_ms": 56.632,
+      "expected_status_chain_ok": true,
+      "candidate_id": "CAND-CD4CF8DE535DCBEF",
+      "candidate_identity": "sha256:cd4cf8de535dcbef1d8ac316111e3a687e570fb5bd7c978695eddb808d76d241",
+      "intent_status": "CANDIDATE_ONLY",
+      "intent_card_digest": "sha256:17c231863f1f8d763e9a59aaa01aee108fc7d61f1781335379eeb966fbb79150",
+      "sbb_status": "CANDIDATE_ONLY",
+      "sbb_envelope_digest": "sha256:8def347e7239592f8343b1c00016b534ea29af553bb300639fa2b9c330ecbb87",
+      "handoff_status": "HANDED_OFF",
+      "handoff_digest": "sha256:48ebbffc280862ceb79efd594c0d9072327889b6b05bfcb2f5ba9c6cfb2da02e",
+      "loss_count": 0,
+      "reused_component_count": 5,
+      "truth_ref_count": 4,
+      "reused_component_hashes": {
+        "CMP-COMMON-PRIMITIVES": "sha256:017d198b518a0884fd9517a88eb4dadaf68b217ca58d9746dfc5e8732eb57fb3",
+        "CMP-G0-03-SCHEMAS": "sha256:a3391f0728b054e3b6f35a297cff9ea18d28b130a83b468488b55b3f6a7fa300",
+        "CMP-MAKER-INTENT-TRUTH": "sha256:a40281193fbead728403b0daa6d28f6f3c74658989bcbdef5e303ec987b63c63",
+        "CMP-MODULE-CONTRACT": "sha256:7976e42748bedbaab7d6107a084ad00b05a7e9193d765f69b137824dae203ecf",
+        "CMP-PAVE-SPEC": "sha256:a2032454ee085a844e52f2a78750107b75754e6d4747a290be447f8880158876"
+      },
+      "truth_ref_hashes": {
+        "TR-G0-03-SCHEMAS": "sha256:a3391f0728b054e3b6f35a297cff9ea18d28b130a83b468488b55b3f6a7fa300",
+        "TR-MAKER-INTENT-TRUTH": "sha256:a40281193fbead728403b0daa6d28f6f3c74658989bcbdef5e303ec987b63c63",
+        "TR-MODULE-CONTRACT": "sha256:7976e42748bedbaab7d6107a084ad00b05a7e9193d765f69b137824dae203ecf",
+        "TR-PAVE-SPEC": "sha256:a2032454ee085a844e52f2a78750107b75754e6d4747a290be447f8880158876"
+      },
+      "sbb_reuse_receipt": {
+        "schema": "MAKER-SBB-REUSE-RECEIPT/1",
+        "registry_id": "REG-7299EF62744F3698",
+        "registry_snapshot_digest": "sha256:9b79fbfdbba5f848de5bb5f18f752af8cd4dfd6647ac5acc785d54bf1e325249",
+        "component_count": 5,
+        "truth_ref_count": 4,
+        "unique_source_count": 5,
+        "all_sources_admitted": true,
+        "all_hashes_verified_against_current_files": true,
+        "all_reused_components_existing_assets": true,
+        "new_development_claimed": false,
+        "newly_developed_components": [],
+        "verification_method": "SOURCE_REGISTRY_RESOLVE_AND_SHA256_RECOMPUTE",
+        "reused_source_manifest": [
+          {
+            "source_id": "SRC-G0-03-INTERFACE-SCHEMAS",
+            "locator": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\research\\2026-12-27_五SESSION_SUNF-VNMCE整合研究包\\28_最終研究AES-CKRS_GENIE五件全域整合\\Gen0\\03_INTERFACE_SCHEMAS.md",
+            "sha256": "sha256:a3391f0728b054e3b6f35a297cff9ea18d28b130a83b468488b55b3f6a7fa300",
+            "size": 16283,
+            "mtime_ns": 1798450541294158000,
+            "mtime_utc": "2026-12-28T09:35:41.294158Z",
+            "admission_id": "ADM-82C454371740AF5C"
+          },
+          {
+            "source_id": "SRC-MAKER-INTENT-TRUTH",
+            "locator": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\GENIE MAKER_Workspace\\research\\GENIE MAKER 意圖／原意／需求總表 & 全域研究_CODEX鑑定報告\\01_GENIE_MAKER_意圖原意需求_總表.md",
+            "sha256": "sha256:a40281193fbead728403b0daa6d28f6f3c74658989bcbdef5e303ec987b63c63",
+            "size": 44226,
+            "mtime_ns": 1797047396402715700,
+            "mtime_utc": "2026-12-12T03:49:56.402716Z",
+            "admission_id": "ADM-F2B763BB4C57FB93"
+          },
+          {
+            "source_id": "SRC-PAVE-SPEC",
+            "locator": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\research\\2026-12-27_五SESSION_SUNF-VNMCE整合研究包\\22_PAVE正式規格\\PAVE_正式規格_SWNF-GENIE預設技術_術語對映與系統銜接_2026-12-28.md",
+            "sha256": "sha256:a2032454ee085a844e52f2a78750107b75754e6d4747a290be447f8880158876",
+            "size": 16378,
+            "mtime_ns": 1798396256901777600,
+            "mtime_utc": "2026-12-27T18:30:56.901778Z",
+            "admission_id": "ADM-C46680FB4EBFAB06"
+          },
+          {
+            "source_id": "SRC-SWNGENIE-COMMON",
+            "locator": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\SWNF GENIE_Workspace\\gen1\\src\\swngenie\\common.py",
+            "sha256": "sha256:017d198b518a0884fd9517a88eb4dadaf68b217ca58d9746dfc5e8732eb57fb3",
+            "size": 4162,
+            "mtime_ns": 1798462523329748000,
+            "mtime_utc": "2026-12-28T12:55:23.329748Z",
+            "admission_id": "ADM-68BE855389EB3844"
+          },
+          {
+            "source_id": "SRC-SWNGENIE-MODULE-CONTRACT",
+            "locator": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\SWNF GENIE_Workspace\\gen1\\MODULE-CONTRACT.md",
+            "sha256": "sha256:7976e42748bedbaab7d6107a084ad00b05a7e9193d765f69b137824dae203ecf",
+            "size": 5204,
+            "mtime_ns": 1798462731098652500,
+            "mtime_utc": "2026-12-28T12:58:51.098653Z",
+            "admission_id": "ADM-48A9CE6CC1736F7E"
+          }
+        ],
+        "receipt_id": "RR-E91D975EB116431E",
+        "receipt_digest": "sha256:42ade801c5fbce39310f7754904ff1363d0d24d8a7db29ba051306faa5310258"
+      },
+      "rights_gate_status": "ALLOWED_INTERNAL_READ_ONLY_CANDIDATE_ONLY",
+      "authority_root_count": 1,
+      "second_authority_root_created": false,
+      "wrote_code": false
+    },
+    {
+      "case_id": "PILOT-05",
+      "title": "社團成果展志工排班草案",
+      "owner_verbatim_sha256": "sha256:e1907e428a076cf6f283dbed33bd24885c80fd3accfe454c148926ed472716cb",
+      "first_attempt_success": true,
+      "owner_touches": 1,
+      "follow_ups": 0,
+      "aes_returned": false,
+      "aes_return_reasons": [],
+      "aes_precheck_scope": "PILOT_FIXTURE_AES_SURFACE_PRECHECK_ONLY__NO_FORMAL_AES_SUBMISSION",
+      "elapsed_ms": 53.742,
+      "expected_status_chain_ok": true,
+      "candidate_id": "CAND-B3C91BE7C02502CC",
+      "candidate_identity": "sha256:b3c91be7c02502cc67a4d8dba9526d9c9d07fc7f61d16f7b5a4b490dd5a7bf0c",
+      "intent_status": "CANDIDATE_ONLY",
+      "intent_card_digest": "sha256:9ac1a4cf30d3a4c0479800e7291974da380f4927fd33f1188b97893ab7b48fd3",
+      "sbb_status": "CANDIDATE_ONLY",
+      "sbb_envelope_digest": "sha256:9df62588015fba52fe79668bc563fc5a3ca2ebefa6a737a7c81724e847ffaed7",
+      "handoff_status": "HANDED_OFF",
+      "handoff_digest": "sha256:ec0c1918756c0d7474c814eb16d3a68b83484a2cba1e100c092c3c6bff3f81e5",
+      "loss_count": 0,
+      "reused_component_count": 5,
+      "truth_ref_count": 4,
+      "reused_component_hashes": {
+        "CMP-COMMON-PRIMITIVES": "sha256:017d198b518a0884fd9517a88eb4dadaf68b217ca58d9746dfc5e8732eb57fb3",
+        "CMP-G0-03-SCHEMAS": "sha256:a3391f0728b054e3b6f35a297cff9ea18d28b130a83b468488b55b3f6a7fa300",
+        "CMP-MAKER-INTENT-TRUTH": "sha256:a40281193fbead728403b0daa6d28f6f3c74658989bcbdef5e303ec987b63c63",
+        "CMP-MODULE-CONTRACT": "sha256:7976e42748bedbaab7d6107a084ad00b05a7e9193d765f69b137824dae203ecf",
+        "CMP-PAVE-SPEC": "sha256:a2032454ee085a844e52f2a78750107b75754e6d4747a290be447f8880158876"
+      },
+      "truth_ref_hashes": {
+        "TR-G0-03-SCHEMAS": "sha256:a3391f0728b054e3b6f35a297cff9ea18d28b130a83b468488b55b3f6a7fa300",
+        "TR-MAKER-INTENT-TRUTH": "sha256:a40281193fbead728403b0daa6d28f6f3c74658989bcbdef5e303ec987b63c63",
+        "TR-MODULE-CONTRACT": "sha256:7976e42748bedbaab7d6107a084ad00b05a7e9193d765f69b137824dae203ecf",
+        "TR-PAVE-SPEC": "sha256:a2032454ee085a844e52f2a78750107b75754e6d4747a290be447f8880158876"
+      },
+      "sbb_reuse_receipt": {
+        "schema": "MAKER-SBB-REUSE-RECEIPT/1",
+        "registry_id": "REG-7299EF62744F3698",
+        "registry_snapshot_digest": "sha256:9b79fbfdbba5f848de5bb5f18f752af8cd4dfd6647ac5acc785d54bf1e325249",
+        "component_count": 5,
+        "truth_ref_count": 4,
+        "unique_source_count": 5,
+        "all_sources_admitted": true,
+        "all_hashes_verified_against_current_files": true,
+        "all_reused_components_existing_assets": true,
+        "new_development_claimed": false,
+        "newly_developed_components": [],
+        "verification_method": "SOURCE_REGISTRY_RESOLVE_AND_SHA256_RECOMPUTE",
+        "reused_source_manifest": [
+          {
+            "source_id": "SRC-G0-03-INTERFACE-SCHEMAS",
+            "locator": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\research\\2026-12-27_五SESSION_SUNF-VNMCE整合研究包\\28_最終研究AES-CKRS_GENIE五件全域整合\\Gen0\\03_INTERFACE_SCHEMAS.md",
+            "sha256": "sha256:a3391f0728b054e3b6f35a297cff9ea18d28b130a83b468488b55b3f6a7fa300",
+            "size": 16283,
+            "mtime_ns": 1798450541294158000,
+            "mtime_utc": "2026-12-28T09:35:41.294158Z",
+            "admission_id": "ADM-82C454371740AF5C"
+          },
+          {
+            "source_id": "SRC-MAKER-INTENT-TRUTH",
+            "locator": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\GENIE MAKER_Workspace\\research\\GENIE MAKER 意圖／原意／需求總表 & 全域研究_CODEX鑑定報告\\01_GENIE_MAKER_意圖原意需求_總表.md",
+            "sha256": "sha256:a40281193fbead728403b0daa6d28f6f3c74658989bcbdef5e303ec987b63c63",
+            "size": 44226,
+            "mtime_ns": 1797047396402715700,
+            "mtime_utc": "2026-12-12T03:49:56.402716Z",
+            "admission_id": "ADM-F2B763BB4C57FB93"
+          },
+          {
+            "source_id": "SRC-PAVE-SPEC",
+            "locator": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\research\\2026-12-27_五SESSION_SUNF-VNMCE整合研究包\\22_PAVE正式規格\\PAVE_正式規格_SWNF-GENIE預設技術_術語對映與系統銜接_2026-12-28.md",
+            "sha256": "sha256:a2032454ee085a844e52f2a78750107b75754e6d4747a290be447f8880158876",
+            "size": 16378,
+            "mtime_ns": 1798396256901777600,
+            "mtime_utc": "2026-12-27T18:30:56.901778Z",
+            "admission_id": "ADM-C46680FB4EBFAB06"
+          },
+          {
+            "source_id": "SRC-SWNGENIE-COMMON",
+            "locator": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\SWNF GENIE_Workspace\\gen1\\src\\swngenie\\common.py",
+            "sha256": "sha256:017d198b518a0884fd9517a88eb4dadaf68b217ca58d9746dfc5e8732eb57fb3",
+            "size": 4162,
+            "mtime_ns": 1798462523329748000,
+            "mtime_utc": "2026-12-28T12:55:23.329748Z",
+            "admission_id": "ADM-68BE855389EB3844"
+          },
+          {
+            "source_id": "SRC-SWNGENIE-MODULE-CONTRACT",
+            "locator": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\SWNF GENIE_Workspace\\gen1\\MODULE-CONTRACT.md",
+            "sha256": "sha256:7976e42748bedbaab7d6107a084ad00b05a7e9193d765f69b137824dae203ecf",
+            "size": 5204,
+            "mtime_ns": 1798462731098652500,
+            "mtime_utc": "2026-12-28T12:58:51.098653Z",
+            "admission_id": "ADM-48A9CE6CC1736F7E"
+          }
+        ],
+        "receipt_id": "RR-E91D975EB116431E",
+        "receipt_digest": "sha256:42ade801c5fbce39310f7754904ff1363d0d24d8a7db29ba051306faa5310258"
+      },
+      "rights_gate_status": "ALLOWED_INTERNAL_READ_ONLY_CANDIDATE_ONLY",
+      "authority_root_count": 1,
+      "second_authority_root_created": false,
+      "wrote_code": false
+    },
+    {
+      "case_id": "PILOT-06",
+      "title": "電商退換貨客服回覆卡",
+      "owner_verbatim_sha256": "sha256:5cf2dfe328565820516f63b801a410649a8b69ed96e4a36d0c91e61241186970",
+      "first_attempt_success": true,
+      "owner_touches": 1,
+      "follow_ups": 0,
+      "aes_returned": false,
+      "aes_return_reasons": [],
+      "aes_precheck_scope": "PILOT_FIXTURE_AES_SURFACE_PRECHECK_ONLY__NO_FORMAL_AES_SUBMISSION",
+      "elapsed_ms": 57.054,
+      "expected_status_chain_ok": true,
+      "candidate_id": "CAND-FBF78D10A665B95B",
+      "candidate_identity": "sha256:fbf78d10a665b95bf4bfd1df3b182e7488f351e780b636f1c84d21e478176ca3",
+      "intent_status": "CANDIDATE_ONLY",
+      "intent_card_digest": "sha256:a8008bc0f718d8e0ed40899f58b9466c47a32f2edb5bfdd399f4895d1eb7aff4",
+      "sbb_status": "CANDIDATE_ONLY",
+      "sbb_envelope_digest": "sha256:7acd7cbf67544987a33241794cb8cfbba0f7c613416991ef765040d99a0134cd",
+      "handoff_status": "HANDED_OFF",
+      "handoff_digest": "sha256:fb7fc246b389acee38f63d3c3f319a202a18dd7a53225d5036a8372ffde3e721",
+      "loss_count": 0,
+      "reused_component_count": 5,
+      "truth_ref_count": 4,
+      "reused_component_hashes": {
+        "CMP-COMMON-PRIMITIVES": "sha256:017d198b518a0884fd9517a88eb4dadaf68b217ca58d9746dfc5e8732eb57fb3",
+        "CMP-G0-03-SCHEMAS": "sha256:a3391f0728b054e3b6f35a297cff9ea18d28b130a83b468488b55b3f6a7fa300",
+        "CMP-MAKER-INTENT-TRUTH": "sha256:a40281193fbead728403b0daa6d28f6f3c74658989bcbdef5e303ec987b63c63",
+        "CMP-MODULE-CONTRACT": "sha256:7976e42748bedbaab7d6107a084ad00b05a7e9193d765f69b137824dae203ecf",
+        "CMP-PAVE-SPEC": "sha256:a2032454ee085a844e52f2a78750107b75754e6d4747a290be447f8880158876"
+      },
+      "truth_ref_hashes": {
+        "TR-G0-03-SCHEMAS": "sha256:a3391f0728b054e3b6f35a297cff9ea18d28b130a83b468488b55b3f6a7fa300",
+        "TR-MAKER-INTENT-TRUTH": "sha256:a40281193fbead728403b0daa6d28f6f3c74658989bcbdef5e303ec987b63c63",
+        "TR-MODULE-CONTRACT": "sha256:7976e42748bedbaab7d6107a084ad00b05a7e9193d765f69b137824dae203ecf",
+        "TR-PAVE-SPEC": "sha256:a2032454ee085a844e52f2a78750107b75754e6d4747a290be447f8880158876"
+      },
+      "sbb_reuse_receipt": {
+        "schema": "MAKER-SBB-REUSE-RECEIPT/1",
+        "registry_id": "REG-7299EF62744F3698",
+        "registry_snapshot_digest": "sha256:9b79fbfdbba5f848de5bb5f18f752af8cd4dfd6647ac5acc785d54bf1e325249",
+        "component_count": 5,
+        "truth_ref_count": 4,
+        "unique_source_count": 5,
+        "all_sources_admitted": true,
+        "all_hashes_verified_against_current_files": true,
+        "all_reused_components_existing_assets": true,
+        "new_development_claimed": false,
+        "newly_developed_components": [],
+        "verification_method": "SOURCE_REGISTRY_RESOLVE_AND_SHA256_RECOMPUTE",
+        "reused_source_manifest": [
+          {
+            "source_id": "SRC-G0-03-INTERFACE-SCHEMAS",
+            "locator": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\research\\2026-12-27_五SESSION_SUNF-VNMCE整合研究包\\28_最終研究AES-CKRS_GENIE五件全域整合\\Gen0\\03_INTERFACE_SCHEMAS.md",
+            "sha256": "sha256:a3391f0728b054e3b6f35a297cff9ea18d28b130a83b468488b55b3f6a7fa300",
+            "size": 16283,
+            "mtime_ns": 1798450541294158000,
+            "mtime_utc": "2026-12-28T09:35:41.294158Z",
+            "admission_id": "ADM-82C454371740AF5C"
+          },
+          {
+            "source_id": "SRC-MAKER-INTENT-TRUTH",
+            "locator": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\GENIE MAKER_Workspace\\research\\GENIE MAKER 意圖／原意／需求總表 & 全域研究_CODEX鑑定報告\\01_GENIE_MAKER_意圖原意需求_總表.md",
+            "sha256": "sha256:a40281193fbead728403b0daa6d28f6f3c74658989bcbdef5e303ec987b63c63",
+            "size": 44226,
+            "mtime_ns": 1797047396402715700,
+            "mtime_utc": "2026-12-12T03:49:56.402716Z",
+            "admission_id": "ADM-F2B763BB4C57FB93"
+          },
+          {
+            "source_id": "SRC-PAVE-SPEC",
+            "locator": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\research\\2026-12-27_五SESSION_SUNF-VNMCE整合研究包\\22_PAVE正式規格\\PAVE_正式規格_SWNF-GENIE預設技術_術語對映與系統銜接_2026-12-28.md",
+            "sha256": "sha256:a2032454ee085a844e52f2a78750107b75754e6d4747a290be447f8880158876",
+            "size": 16378,
+            "mtime_ns": 1798396256901777600,
+            "mtime_utc": "2026-12-27T18:30:56.901778Z",
+            "admission_id": "ADM-C46680FB4EBFAB06"
+          },
+          {
+            "source_id": "SRC-SWNGENIE-COMMON",
+            "locator": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\SWNF GENIE_Workspace\\gen1\\src\\swngenie\\common.py",
+            "sha256": "sha256:017d198b518a0884fd9517a88eb4dadaf68b217ca58d9746dfc5e8732eb57fb3",
+            "size": 4162,
+            "mtime_ns": 1798462523329748000,
+            "mtime_utc": "2026-12-28T12:55:23.329748Z",
+            "admission_id": "ADM-68BE855389EB3844"
+          },
+          {
+            "source_id": "SRC-SWNGENIE-MODULE-CONTRACT",
+            "locator": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\SWNF GENIE_Workspace\\gen1\\MODULE-CONTRACT.md",
+            "sha256": "sha256:7976e42748bedbaab7d6107a084ad00b05a7e9193d765f69b137824dae203ecf",
+            "size": 5204,
+            "mtime_ns": 1798462731098652500,
+            "mtime_utc": "2026-12-28T12:58:51.098653Z",
+            "admission_id": "ADM-48A9CE6CC1736F7E"
+          }
+        ],
+        "receipt_id": "RR-E91D975EB116431E",
+        "receipt_digest": "sha256:42ade801c5fbce39310f7754904ff1363d0d24d8a7db29ba051306faa5310258"
+      },
+      "rights_gate_status": "ALLOWED_INTERNAL_READ_ONLY_CANDIDATE_ONLY",
+      "authority_root_count": 1,
+      "second_authority_root_created": false,
+      "wrote_code": false
+    },
+    {
+      "case_id": "PILOT-07",
+      "title": "共讀活動家長成果摘要",
+      "owner_verbatim_sha256": "sha256:2b8e2c5c5d0cf3a1df11a64ef1ea5e2a9337b8089bcc8548623392535619b4bb",
+      "first_attempt_success": true,
+      "owner_touches": 1,
+      "follow_ups": 0,
+      "aes_returned": false,
+      "aes_return_reasons": [],
+      "aes_precheck_scope": "PILOT_FIXTURE_AES_SURFACE_PRECHECK_ONLY__NO_FORMAL_AES_SUBMISSION",
+      "elapsed_ms": 47.631,
+      "expected_status_chain_ok": true,
+      "candidate_id": "CAND-AC73E1235409FADF",
+      "candidate_identity": "sha256:ac73e1235409fadfc3591e538f82a632deb45d13b63f6a7dcfc1432d82f1fca9",
+      "intent_status": "CANDIDATE_ONLY",
+      "intent_card_digest": "sha256:4f41c99ba287f4cebc1e7cc7837c10f5a96dee5a038cc23777fd67d2621861de",
+      "sbb_status": "CANDIDATE_ONLY",
+      "sbb_envelope_digest": "sha256:0cef4ec15cf9b011eaa1f7271ee092853f55c9c71097684c1704d7bf9c0e0d32",
+      "handoff_status": "HANDED_OFF",
+      "handoff_digest": "sha256:33b51e79fec799451cc3bcd7cb73b5d5c273126102eec1b9cbd79a6cedafb12b",
+      "loss_count": 0,
+      "reused_component_count": 5,
+      "truth_ref_count": 4,
+      "reused_component_hashes": {
+        "CMP-COMMON-PRIMITIVES": "sha256:017d198b518a0884fd9517a88eb4dadaf68b217ca58d9746dfc5e8732eb57fb3",
+        "CMP-G0-03-SCHEMAS": "sha256:a3391f0728b054e3b6f35a297cff9ea18d28b130a83b468488b55b3f6a7fa300",
+        "CMP-MAKER-INTENT-TRUTH": "sha256:a40281193fbead728403b0daa6d28f6f3c74658989bcbdef5e303ec987b63c63",
+        "CMP-MODULE-CONTRACT": "sha256:7976e42748bedbaab7d6107a084ad00b05a7e9193d765f69b137824dae203ecf",
+        "CMP-PAVE-SPEC": "sha256:a2032454ee085a844e52f2a78750107b75754e6d4747a290be447f8880158876"
+      },
+      "truth_ref_hashes": {
+        "TR-G0-03-SCHEMAS": "sha256:a3391f0728b054e3b6f35a297cff9ea18d28b130a83b468488b55b3f6a7fa300",
+        "TR-MAKER-INTENT-TRUTH": "sha256:a40281193fbead728403b0daa6d28f6f3c74658989bcbdef5e303ec987b63c63",
+        "TR-MODULE-CONTRACT": "sha256:7976e42748bedbaab7d6107a084ad00b05a7e9193d765f69b137824dae203ecf",
+        "TR-PAVE-SPEC": "sha256:a2032454ee085a844e52f2a78750107b75754e6d4747a290be447f8880158876"
+      },
+      "sbb_reuse_receipt": {
+        "schema": "MAKER-SBB-REUSE-RECEIPT/1",
+        "registry_id": "REG-7299EF62744F3698",
+        "registry_snapshot_digest": "sha256:9b79fbfdbba5f848de5bb5f18f752af8cd4dfd6647ac5acc785d54bf1e325249",
+        "component_count": 5,
+        "truth_ref_count": 4,
+        "unique_source_count": 5,
+        "all_sources_admitted": true,
+        "all_hashes_verified_against_current_files": true,
+        "all_reused_components_existing_assets": true,
+        "new_development_claimed": false,
+        "newly_developed_components": [],
+        "verification_method": "SOURCE_REGISTRY_RESOLVE_AND_SHA256_RECOMPUTE",
+        "reused_source_manifest": [
+          {
+            "source_id": "SRC-G0-03-INTERFACE-SCHEMAS",
+            "locator": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\research\\2026-12-27_五SESSION_SUNF-VNMCE整合研究包\\28_最終研究AES-CKRS_GENIE五件全域整合\\Gen0\\03_INTERFACE_SCHEMAS.md",
+            "sha256": "sha256:a3391f0728b054e3b6f35a297cff9ea18d28b130a83b468488b55b3f6a7fa300",
+            "size": 16283,
+            "mtime_ns": 1798450541294158000,
+            "mtime_utc": "2026-12-28T09:35:41.294158Z",
+            "admission_id": "ADM-82C454371740AF5C"
+          },
+          {
+            "source_id": "SRC-MAKER-INTENT-TRUTH",
+            "locator": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\GENIE MAKER_Workspace\\research\\GENIE MAKER 意圖／原意／需求總表 & 全域研究_CODEX鑑定報告\\01_GENIE_MAKER_意圖原意需求_總表.md",
+            "sha256": "sha256:a40281193fbead728403b0daa6d28f6f3c74658989bcbdef5e303ec987b63c63",
+            "size": 44226,
+            "mtime_ns": 1797047396402715700,
+            "mtime_utc": "2026-12-12T03:49:56.402716Z",
+            "admission_id": "ADM-F2B763BB4C57FB93"
+          },
+          {
+            "source_id": "SRC-PAVE-SPEC",
+            "locator": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\research\\2026-12-27_五SESSION_SUNF-VNMCE整合研究包\\22_PAVE正式規格\\PAVE_正式規格_SWNF-GENIE預設技術_術語對映與系統銜接_2026-12-28.md",
+            "sha256": "sha256:a2032454ee085a844e52f2a78750107b75754e6d4747a290be447f8880158876",
+            "size": 16378,
+            "mtime_ns": 1798396256901777600,
+            "mtime_utc": "2026-12-27T18:30:56.901778Z",
+            "admission_id": "ADM-C46680FB4EBFAB06"
+          },
+          {
+            "source_id": "SRC-SWNGENIE-COMMON",
+            "locator": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\SWNF GENIE_Workspace\\gen1\\src\\swngenie\\common.py",
+            "sha256": "sha256:017d198b518a0884fd9517a88eb4dadaf68b217ca58d9746dfc5e8732eb57fb3",
+            "size": 4162,
+            "mtime_ns": 1798462523329748000,
+            "mtime_utc": "2026-12-28T12:55:23.329748Z",
+            "admission_id": "ADM-68BE855389EB3844"
+          },
+          {
+            "source_id": "SRC-SWNGENIE-MODULE-CONTRACT",
+            "locator": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\SWNF GENIE_Workspace\\gen1\\MODULE-CONTRACT.md",
+            "sha256": "sha256:7976e42748bedbaab7d6107a084ad00b05a7e9193d765f69b137824dae203ecf",
+            "size": 5204,
+            "mtime_ns": 1798462731098652500,
+            "mtime_utc": "2026-12-28T12:58:51.098653Z",
+            "admission_id": "ADM-48A9CE6CC1736F7E"
+          }
+        ],
+        "receipt_id": "RR-E91D975EB116431E",
+        "receipt_digest": "sha256:42ade801c5fbce39310f7754904ff1363d0d24d8a7db29ba051306faa5310258"
+      },
+      "rights_gate_status": "ALLOWED_INTERNAL_READ_ONLY_CANDIDATE_ONLY",
+      "authority_root_count": 1,
+      "second_authority_root_created": false,
+      "wrote_code": false
+    },
+    {
+      "case_id": "PILOT-08",
+      "title": "接案者報稅前單據準備清單",
+      "owner_verbatim_sha256": "sha256:7260e298c8ac34d25be6676eca777cbff56ca31f3f13be9332eb947b33cca40c",
+      "first_attempt_success": true,
+      "owner_touches": 1,
+      "follow_ups": 0,
+      "aes_returned": false,
+      "aes_return_reasons": [],
+      "aes_precheck_scope": "PILOT_FIXTURE_AES_SURFACE_PRECHECK_ONLY__NO_FORMAL_AES_SUBMISSION",
+      "elapsed_ms": 50.848,
+      "expected_status_chain_ok": true,
+      "candidate_id": "CAND-5244D68550E5B603",
+      "candidate_identity": "sha256:5244d68550e5b603ff78f524b5fcd3b7445b02e1e75cd9975e2cb8234d80066b",
+      "intent_status": "CANDIDATE_ONLY",
+      "intent_card_digest": "sha256:e5bdb2cd044186bea5759d681d6995a032aae059aeea6ce4198fc9475a25b031",
+      "sbb_status": "CANDIDATE_ONLY",
+      "sbb_envelope_digest": "sha256:ec9ad2c299835a5501cd3123f1b124d68f36928ffd1691ed90c986eb08865a1a",
+      "handoff_status": "HANDED_OFF",
+      "handoff_digest": "sha256:58c4b3ad10b68f9cdb575f7e86e6d82134b26ff59caf19de54c340167287bf44",
+      "loss_count": 0,
+      "reused_component_count": 5,
+      "truth_ref_count": 4,
+      "reused_component_hashes": {
+        "CMP-COMMON-PRIMITIVES": "sha256:017d198b518a0884fd9517a88eb4dadaf68b217ca58d9746dfc5e8732eb57fb3",
+        "CMP-G0-03-SCHEMAS": "sha256:a3391f0728b054e3b6f35a297cff9ea18d28b130a83b468488b55b3f6a7fa300",
+        "CMP-MAKER-INTENT-TRUTH": "sha256:a40281193fbead728403b0daa6d28f6f3c74658989bcbdef5e303ec987b63c63",
+        "CMP-MODULE-CONTRACT": "sha256:7976e42748bedbaab7d6107a084ad00b05a7e9193d765f69b137824dae203ecf",
+        "CMP-PAVE-SPEC": "sha256:a2032454ee085a844e52f2a78750107b75754e6d4747a290be447f8880158876"
+      },
+      "truth_ref_hashes": {
+        "TR-G0-03-SCHEMAS": "sha256:a3391f0728b054e3b6f35a297cff9ea18d28b130a83b468488b55b3f6a7fa300",
+        "TR-MAKER-INTENT-TRUTH": "sha256:a40281193fbead728403b0daa6d28f6f3c74658989bcbdef5e303ec987b63c63",
+        "TR-MODULE-CONTRACT": "sha256:7976e42748bedbaab7d6107a084ad00b05a7e9193d765f69b137824dae203ecf",
+        "TR-PAVE-SPEC": "sha256:a2032454ee085a844e52f2a78750107b75754e6d4747a290be447f8880158876"
+      },
+      "sbb_reuse_receipt": {
+        "schema": "MAKER-SBB-REUSE-RECEIPT/1",
+        "registry_id": "REG-7299EF62744F3698",
+        "registry_snapshot_digest": "sha256:9b79fbfdbba5f848de5bb5f18f752af8cd4dfd6647ac5acc785d54bf1e325249",
+        "component_count": 5,
+        "truth_ref_count": 4,
+        "unique_source_count": 5,
+        "all_sources_admitted": true,
+        "all_hashes_verified_against_current_files": true,
+        "all_reused_components_existing_assets": true,
+        "new_development_claimed": false,
+        "newly_developed_components": [],
+        "verification_method": "SOURCE_REGISTRY_RESOLVE_AND_SHA256_RECOMPUTE",
+        "reused_source_manifest": [
+          {
+            "source_id": "SRC-G0-03-INTERFACE-SCHEMAS",
+            "locator": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\research\\2026-12-27_五SESSION_SUNF-VNMCE整合研究包\\28_最終研究AES-CKRS_GENIE五件全域整合\\Gen0\\03_INTERFACE_SCHEMAS.md",
+            "sha256": "sha256:a3391f0728b054e3b6f35a297cff9ea18d28b130a83b468488b55b3f6a7fa300",
+            "size": 16283,
+            "mtime_ns": 1798450541294158000,
+            "mtime_utc": "2026-12-28T09:35:41.294158Z",
+            "admission_id": "ADM-82C454371740AF5C"
+          },
+          {
+            "source_id": "SRC-MAKER-INTENT-TRUTH",
+            "locator": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\GENIE MAKER_Workspace\\research\\GENIE MAKER 意圖／原意／需求總表 & 全域研究_CODEX鑑定報告\\01_GENIE_MAKER_意圖原意需求_總表.md",
+            "sha256": "sha256:a40281193fbead728403b0daa6d28f6f3c74658989bcbdef5e303ec987b63c63",
+            "size": 44226,
+            "mtime_ns": 1797047396402715700,
+            "mtime_utc": "2026-12-12T03:49:56.402716Z",
+            "admission_id": "ADM-F2B763BB4C57FB93"
+          },
+          {
+            "source_id": "SRC-PAVE-SPEC",
+            "locator": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\research\\2026-12-27_五SESSION_SUNF-VNMCE整合研究包\\22_PAVE正式規格\\PAVE_正式規格_SWNF-GENIE預設技術_術語對映與系統銜接_2026-12-28.md",
+            "sha256": "sha256:a2032454ee085a844e52f2a78750107b75754e6d4747a290be447f8880158876",
+            "size": 16378,
+            "mtime_ns": 1798396256901777600,
+            "mtime_utc": "2026-12-27T18:30:56.901778Z",
+            "admission_id": "ADM-C46680FB4EBFAB06"
+          },
+          {
+            "source_id": "SRC-SWNGENIE-COMMON",
+            "locator": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\SWNF GENIE_Workspace\\gen1\\src\\swngenie\\common.py",
+            "sha256": "sha256:017d198b518a0884fd9517a88eb4dadaf68b217ca58d9746dfc5e8732eb57fb3",
+            "size": 4162,
+            "mtime_ns": 1798462523329748000,
+            "mtime_utc": "2026-12-28T12:55:23.329748Z",
+            "admission_id": "ADM-68BE855389EB3844"
+          },
+          {
+            "source_id": "SRC-SWNGENIE-MODULE-CONTRACT",
+            "locator": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\SWNF GENIE_Workspace\\gen1\\MODULE-CONTRACT.md",
+            "sha256": "sha256:7976e42748bedbaab7d6107a084ad00b05a7e9193d765f69b137824dae203ecf",
+            "size": 5204,
+            "mtime_ns": 1798462731098652500,
+            "mtime_utc": "2026-12-28T12:58:51.098653Z",
+            "admission_id": "ADM-48A9CE6CC1736F7E"
+          }
+        ],
+        "receipt_id": "RR-E91D975EB116431E",
+        "receipt_digest": "sha256:42ade801c5fbce39310f7754904ff1363d0d24d8a7db29ba051306faa5310258"
+      },
+      "rights_gate_status": "ALLOWED_INTERNAL_READ_ONLY_CANDIDATE_ONLY",
+      "authority_root_count": 1,
+      "second_authority_root_created": false,
+      "wrote_code": false
+    },
+    {
+      "case_id": "PILOT-09",
+      "title": "除濕機使用說明常見問題候選",
+      "owner_verbatim_sha256": "sha256:ca87826792907110d816349d1e0c6475f1d50b273f4991fe522bd675ff3d52a5",
+      "first_attempt_success": true,
+      "owner_touches": 1,
+      "follow_ups": 0,
+      "aes_returned": false,
+      "aes_return_reasons": [],
+      "aes_precheck_scope": "PILOT_FIXTURE_AES_SURFACE_PRECHECK_ONLY__NO_FORMAL_AES_SUBMISSION",
+      "elapsed_ms": 63.275,
+      "expected_status_chain_ok": true,
+      "candidate_id": "CAND-85E8155FCB3E7BD3",
+      "candidate_identity": "sha256:85e8155fcb3e7bd3193031963503839a258878a4ed56f6a6836605a2a77cbbd8",
+      "intent_status": "CANDIDATE_ONLY",
+      "intent_card_digest": "sha256:c596f5c7749db236053574bec4d7c0987e1cd7d674d8604e47a35b67d8e5dd45",
+      "sbb_status": "CANDIDATE_ONLY",
+      "sbb_envelope_digest": "sha256:97be6c50224c8e71274b836f05b00618f1843ac21054f3e2cf6d5876b0f1ab19",
+      "handoff_status": "HANDED_OFF",
+      "handoff_digest": "sha256:646864d55f604665764c99a868be7a580aa0f9060a8112bcbccd1721e71fd12b",
+      "loss_count": 0,
+      "reused_component_count": 5,
+      "truth_ref_count": 4,
+      "reused_component_hashes": {
+        "CMP-COMMON-PRIMITIVES": "sha256:017d198b518a0884fd9517a88eb4dadaf68b217ca58d9746dfc5e8732eb57fb3",
+        "CMP-G0-03-SCHEMAS": "sha256:a3391f0728b054e3b6f35a297cff9ea18d28b130a83b468488b55b3f6a7fa300",
+        "CMP-MAKER-INTENT-TRUTH": "sha256:a40281193fbead728403b0daa6d28f6f3c74658989bcbdef5e303ec987b63c63",
+        "CMP-MODULE-CONTRACT": "sha256:7976e42748bedbaab7d6107a084ad00b05a7e9193d765f69b137824dae203ecf",
+        "CMP-PAVE-SPEC": "sha256:a2032454ee085a844e52f2a78750107b75754e6d4747a290be447f8880158876"
+      },
+      "truth_ref_hashes": {
+        "TR-G0-03-SCHEMAS": "sha256:a3391f0728b054e3b6f35a297cff9ea18d28b130a83b468488b55b3f6a7fa300",
+        "TR-MAKER-INTENT-TRUTH": "sha256:a40281193fbead728403b0daa6d28f6f3c74658989bcbdef5e303ec987b63c63",
+        "TR-MODULE-CONTRACT": "sha256:7976e42748bedbaab7d6107a084ad00b05a7e9193d765f69b137824dae203ecf",
+        "TR-PAVE-SPEC": "sha256:a2032454ee085a844e52f2a78750107b75754e6d4747a290be447f8880158876"
+      },
+      "sbb_reuse_receipt": {
+        "schema": "MAKER-SBB-REUSE-RECEIPT/1",
+        "registry_id": "REG-7299EF62744F3698",
+        "registry_snapshot_digest": "sha256:9b79fbfdbba5f848de5bb5f18f752af8cd4dfd6647ac5acc785d54bf1e325249",
+        "component_count": 5,
+        "truth_ref_count": 4,
+        "unique_source_count": 5,
+        "all_sources_admitted": true,
+        "all_hashes_verified_against_current_files": true,
+        "all_reused_components_existing_assets": true,
+        "new_development_claimed": false,
+        "newly_developed_components": [],
+        "verification_method": "SOURCE_REGISTRY_RESOLVE_AND_SHA256_RECOMPUTE",
+        "reused_source_manifest": [
+          {
+            "source_id": "SRC-G0-03-INTERFACE-SCHEMAS",
+            "locator": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\research\\2026-12-27_五SESSION_SUNF-VNMCE整合研究包\\28_最終研究AES-CKRS_GENIE五件全域整合\\Gen0\\03_INTERFACE_SCHEMAS.md",
+            "sha256": "sha256:a3391f0728b054e3b6f35a297cff9ea18d28b130a83b468488b55b3f6a7fa300",
+            "size": 16283,
+            "mtime_ns": 1798450541294158000,
+            "mtime_utc": "2026-12-28T09:35:41.294158Z",
+            "admission_id": "ADM-82C454371740AF5C"
+          },
+          {
+            "source_id": "SRC-MAKER-INTENT-TRUTH",
+            "locator": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\GENIE MAKER_Workspace\\research\\GENIE MAKER 意圖／原意／需求總表 & 全域研究_CODEX鑑定報告\\01_GENIE_MAKER_意圖原意需求_總表.md",
+            "sha256": "sha256:a40281193fbead728403b0daa6d28f6f3c74658989bcbdef5e303ec987b63c63",
+            "size": 44226,
+            "mtime_ns": 1797047396402715700,
+            "mtime_utc": "2026-12-12T03:49:56.402716Z",
+            "admission_id": "ADM-F2B763BB4C57FB93"
+          },
+          {
+            "source_id": "SRC-PAVE-SPEC",
+            "locator": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\research\\2026-12-27_五SESSION_SUNF-VNMCE整合研究包\\22_PAVE正式規格\\PAVE_正式規格_SWNF-GENIE預設技術_術語對映與系統銜接_2026-12-28.md",
+            "sha256": "sha256:a2032454ee085a844e52f2a78750107b75754e6d4747a290be447f8880158876",
+            "size": 16378,
+            "mtime_ns": 1798396256901777600,
+            "mtime_utc": "2026-12-27T18:30:56.901778Z",
+            "admission_id": "ADM-C46680FB4EBFAB06"
+          },
+          {
+            "source_id": "SRC-SWNGENIE-COMMON",
+            "locator": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\SWNF GENIE_Workspace\\gen1\\src\\swngenie\\common.py",
+            "sha256": "sha256:017d198b518a0884fd9517a88eb4dadaf68b217ca58d9746dfc5e8732eb57fb3",
+            "size": 4162,
+            "mtime_ns": 1798462523329748000,
+            "mtime_utc": "2026-12-28T12:55:23.329748Z",
+            "admission_id": "ADM-68BE855389EB3844"
+          },
+          {
+            "source_id": "SRC-SWNGENIE-MODULE-CONTRACT",
+            "locator": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\SWNF GENIE_Workspace\\gen1\\MODULE-CONTRACT.md",
+            "sha256": "sha256:7976e42748bedbaab7d6107a084ad00b05a7e9193d765f69b137824dae203ecf",
+            "size": 5204,
+            "mtime_ns": 1798462731098652500,
+            "mtime_utc": "2026-12-28T12:58:51.098653Z",
+            "admission_id": "ADM-48A9CE6CC1736F7E"
+          }
+        ],
+        "receipt_id": "RR-E91D975EB116431E",
+        "receipt_digest": "sha256:42ade801c5fbce39310f7754904ff1363d0d24d8a7db29ba051306faa5310258"
+      },
+      "rights_gate_status": "ALLOWED_INTERNAL_READ_ONLY_CANDIDATE_ONLY",
+      "authority_root_count": 1,
+      "second_authority_root_created": false,
+      "wrote_code": false
+    },
+    {
+      "case_id": "PILOT-10",
+      "title": "社區管委會會議待辦追蹤表",
+      "owner_verbatim_sha256": "sha256:05bbc365cc3705d32ec47e7a4fd561239b8a066c9d665c1addc9a0d856a9e8a9",
+      "first_attempt_success": true,
+      "owner_touches": 1,
+      "follow_ups": 0,
+      "aes_returned": false,
+      "aes_return_reasons": [],
+      "aes_precheck_scope": "PILOT_FIXTURE_AES_SURFACE_PRECHECK_ONLY__NO_FORMAL_AES_SUBMISSION",
+      "elapsed_ms": 157.039,
+      "expected_status_chain_ok": true,
+      "candidate_id": "CAND-92DAE01A23BB67AF",
+      "candidate_identity": "sha256:92dae01a23bb67aff5ca2adeb4f76bf1cc921fe779d15bde854116daadf3728b",
+      "intent_status": "CANDIDATE_ONLY",
+      "intent_card_digest": "sha256:dd2f68bedea5dbb154e3dbfe9a7b963b8ca86e1876b73d069b1744cfa08b5d6b",
+      "sbb_status": "CANDIDATE_ONLY",
+      "sbb_envelope_digest": "sha256:e42cb2fca15c9dbd35e2a1c745341c31474cdde08622550d170894c65dcf68f0",
+      "handoff_status": "HANDED_OFF",
+      "handoff_digest": "sha256:369093d5b4629cde453ffb1e505c2d59abbd20e4fd357284407e75f9f196a7d9",
+      "loss_count": 0,
+      "reused_component_count": 5,
+      "truth_ref_count": 4,
+      "reused_component_hashes": {
+        "CMP-COMMON-PRIMITIVES": "sha256:017d198b518a0884fd9517a88eb4dadaf68b217ca58d9746dfc5e8732eb57fb3",
+        "CMP-G0-03-SCHEMAS": "sha256:a3391f0728b054e3b6f35a297cff9ea18d28b130a83b468488b55b3f6a7fa300",
+        "CMP-MAKER-INTENT-TRUTH": "sha256:a40281193fbead728403b0daa6d28f6f3c74658989bcbdef5e303ec987b63c63",
+        "CMP-MODULE-CONTRACT": "sha256:7976e42748bedbaab7d6107a084ad00b05a7e9193d765f69b137824dae203ecf",
+        "CMP-PAVE-SPEC": "sha256:a2032454ee085a844e52f2a78750107b75754e6d4747a290be447f8880158876"
+      },
+      "truth_ref_hashes": {
+        "TR-G0-03-SCHEMAS": "sha256:a3391f0728b054e3b6f35a297cff9ea18d28b130a83b468488b55b3f6a7fa300",
+        "TR-MAKER-INTENT-TRUTH": "sha256:a40281193fbead728403b0daa6d28f6f3c74658989bcbdef5e303ec987b63c63",
+        "TR-MODULE-CONTRACT": "sha256:7976e42748bedbaab7d6107a084ad00b05a7e9193d765f69b137824dae203ecf",
+        "TR-PAVE-SPEC": "sha256:a2032454ee085a844e52f2a78750107b75754e6d4747a290be447f8880158876"
+      },
+      "sbb_reuse_receipt": {
+        "schema": "MAKER-SBB-REUSE-RECEIPT/1",
+        "registry_id": "REG-7299EF62744F3698",
+        "registry_snapshot_digest": "sha256:9b79fbfdbba5f848de5bb5f18f752af8cd4dfd6647ac5acc785d54bf1e325249",
+        "component_count": 5,
+        "truth_ref_count": 4,
+        "unique_source_count": 5,
+        "all_sources_admitted": true,
+        "all_hashes_verified_against_current_files": true,
+        "all_reused_components_existing_assets": true,
+        "new_development_claimed": false,
+        "newly_developed_components": [],
+        "verification_method": "SOURCE_REGISTRY_RESOLVE_AND_SHA256_RECOMPUTE",
+        "reused_source_manifest": [
+          {
+            "source_id": "SRC-G0-03-INTERFACE-SCHEMAS",
+            "locator": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\research\\2026-12-27_五SESSION_SUNF-VNMCE整合研究包\\28_最終研究AES-CKRS_GENIE五件全域整合\\Gen0\\03_INTERFACE_SCHEMAS.md",
+            "sha256": "sha256:a3391f0728b054e3b6f35a297cff9ea18d28b130a83b468488b55b3f6a7fa300",
+            "size": 16283,
+            "mtime_ns": 1798450541294158000,
+            "mtime_utc": "2026-12-28T09:35:41.294158Z",
+            "admission_id": "ADM-82C454371740AF5C"
+          },
+          {
+            "source_id": "SRC-MAKER-INTENT-TRUTH",
+            "locator": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\GENIE MAKER_Workspace\\research\\GENIE MAKER 意圖／原意／需求總表 & 全域研究_CODEX鑑定報告\\01_GENIE_MAKER_意圖原意需求_總表.md",
+            "sha256": "sha256:a40281193fbead728403b0daa6d28f6f3c74658989bcbdef5e303ec987b63c63",
+            "size": 44226,
+            "mtime_ns": 1797047396402715700,
+            "mtime_utc": "2026-12-12T03:49:56.402716Z",
+            "admission_id": "ADM-F2B763BB4C57FB93"
+          },
+          {
+            "source_id": "SRC-PAVE-SPEC",
+            "locator": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\research\\2026-12-27_五SESSION_SUNF-VNMCE整合研究包\\22_PAVE正式規格\\PAVE_正式規格_SWNF-GENIE預設技術_術語對映與系統銜接_2026-12-28.md",
+            "sha256": "sha256:a2032454ee085a844e52f2a78750107b75754e6d4747a290be447f8880158876",
+            "size": 16378,
+            "mtime_ns": 1798396256901777600,
+            "mtime_utc": "2026-12-27T18:30:56.901778Z",
+            "admission_id": "ADM-C46680FB4EBFAB06"
+          },
+          {
+            "source_id": "SRC-SWNGENIE-COMMON",
+            "locator": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\SWNF GENIE_Workspace\\gen1\\src\\swngenie\\common.py",
+            "sha256": "sha256:017d198b518a0884fd9517a88eb4dadaf68b217ca58d9746dfc5e8732eb57fb3",
+            "size": 4162,
+            "mtime_ns": 1798462523329748000,
+            "mtime_utc": "2026-12-28T12:55:23.329748Z",
+            "admission_id": "ADM-68BE855389EB3844"
+          },
+          {
+            "source_id": "SRC-SWNGENIE-MODULE-CONTRACT",
+            "locator": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\SWNF GENIE_Workspace\\gen1\\MODULE-CONTRACT.md",
+            "sha256": "sha256:7976e42748bedbaab7d6107a084ad00b05a7e9193d765f69b137824dae203ecf",
+            "size": 5204,
+            "mtime_ns": 1798462731098652500,
+            "mtime_utc": "2026-12-28T12:58:51.098653Z",
+            "admission_id": "ADM-48A9CE6CC1736F7E"
+          }
+        ],
+        "receipt_id": "RR-E91D975EB116431E",
+        "receipt_digest": "sha256:42ade801c5fbce39310f7754904ff1363d0d24d8a7db29ba051306faa5310258"
+      },
+      "rights_gate_status": "ALLOWED_INTERNAL_READ_ONLY_CANDIDATE_ONLY",
+      "authority_root_count": 1,
+      "second_authority_root_created": false,
+      "wrote_code": false
+    }
+  ],
+  "limitations": [
+    "PILOT_ONLY_NOT_CERTIFIED: n=10 is below n=20, so no formal promotion, certification, or >=80% claim is made.",
+    "The formal >=80% acceptance criterion is recorded as UNKNOWN, not PASS.",
+    "Owner touches = 1 per case is a pilot fixture accounting rule counting only the initial input; no interactive rework or follow-up was measured.",
+    "AES return rate is a local pilot-fixture surface precheck only; no formal AES submission or AES verdict was executed, so the official AES verdict remains UNKNOWN.",
+    "COMPOSE emits only an Artifact Candidate envelope plus handoff; it does not generate the actual document artifact or write code.",
+    "SBB reuse receipts prove actual local file reads and SHA-256 matches at run time; they are not an external legal license audit.",
+    "No OS-level ARTIFICIAL runtime was built or claimed; all evidence is TEST_ENV_ONLY and host_authenticity_verified=false."
+  ]
+}

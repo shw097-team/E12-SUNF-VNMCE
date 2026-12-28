@@ -1,0 +1,235 @@
+{
+  "schema": "SWNF-GEN1-CORES-BUILD/1",
+  "generated_at_utc": "2026-12-28T13:26:41.573215Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "new_build_count": 4,
+  "new_build_names": [
+    "PAVE",
+    "IOEL",
+    "CAME",
+    "SPFR"
+  ],
+  "lafe_first_seat_existing_codex_aes": true,
+  "self_hosted_services": 0,
+  "resident_budget": {
+    "schema": "LAFE-RESIDENT-BUDGET/1",
+    "claim_ceiling": "TEST_ENV_ONLY",
+    "lafe_resident": 1,
+    "lafe_resident_cap": 1,
+    "lafe_resident_ok": true,
+    "other_resident": 0,
+    "total_resident": 1,
+    "total_resident_cap": 4,
+    "total_resident_ok": true,
+    "phase1_plan": 3,
+    "self_hosted_services": 0,
+    "self_hosted_services_cap": 0,
+    "self_hosted_services_ok": true,
+    "ok": true,
+    "within_budget": true,
+    "violations": []
+  },
+  "seats": [
+    {
+      "seat_id": "SEAT-1",
+      "label": "Codex+AES",
+      "harness": "Codex+AES",
+      "activation": "RESIDENT",
+      "resident": 1,
+      "allowed_roles": [
+        "MAKER",
+        "ORCHESTRATOR",
+        "PLANNER",
+        "CHECKER",
+        "RCA",
+        "TAKEOVER"
+      ],
+      "paper_only": false,
+      "on_demand": false,
+      "notes": "first seat; AES ledger-host identity stays with AES, not LAFE",
+      "real_token": false,
+      "credential_material": "NONE"
+    },
+    {
+      "seat_id": "SEAT-2",
+      "label": "Claude Code",
+      "harness": "Claude Code via OpenCode Go",
+      "activation": "ON_DEMAND",
+      "resident": 0,
+      "allowed_roles": [
+        "CHECKER",
+        "RCA",
+        "TAKEOVER"
+      ],
+      "paper_only": false,
+      "on_demand": true,
+      "notes": "on-demand only: checker / RCA / takeover (接手) limited",
+      "real_token": false,
+      "credential_material": "NONE"
+    },
+    {
+      "seat_id": "SEAT-3",
+      "label": "OpenCode+DSH",
+      "harness": "OpenCode + DSH",
+      "activation": "PAPER_ONLY",
+      "resident": 0,
+      "allowed_roles": [
+        "BACKUP",
+        "RESEARCH",
+        "AMBP"
+      ],
+      "paper_only": true,
+      "on_demand": false,
+      "notes": "paper-only seat; never counted as resident, backup or dispatchable",
+      "real_token": false,
+      "credential_material": "NONE"
+    }
+  ],
+  "core_modules": {
+    "PAVE": {
+      "path": "src/swngenie/pave.py",
+      "exists": true,
+      "bytes": 111770,
+      "sha256": "94ea05a0d5c01d568d7408eee421586f59203d98799f2e494d810a41175229ab",
+      "lines": 2780,
+      "top_level_defs": 43
+    },
+    "IOEL": {
+      "path": "src/swngenie/ioel.py",
+      "exists": true,
+      "bytes": 54473,
+      "sha256": "cd24218578dde4665ed494ddde3f67b65d7376e43ca59d04a702880cc0074d75",
+      "lines": 1436,
+      "top_level_defs": 11
+    },
+    "CAME": {
+      "path": "src/swngenie/came.py",
+      "exists": true,
+      "bytes": 42897,
+      "sha256": "0ced80335b53d6d9a18f37f2681caa95da30e31070df16d448caff3fcc6c532d",
+      "lines": 1199,
+      "top_level_defs": 14
+    },
+    "SPFR": {
+      "path": "src/swngenie/spfr.py",
+      "exists": true,
+      "bytes": 38799,
+      "sha256": "a3e298801489e17caa4edb447ffe6e9326918bfed8e975709b39b61c7b5154fc",
+      "lines": 1063,
+      "top_level_defs": 38
+    },
+    "LAFE": {
+      "path": "src/swngenie/lafe.py",
+      "exists": true,
+      "bytes": 68983,
+      "sha256": "d9526e68063775c5f8c54300760cd4009bedb2d2e4451ce2e9ec9d01b3678cbd",
+      "lines": 1871,
+      "top_level_defs": 23
+    },
+    "PAVE_GATE_HOST_AES": {
+      "path": "src/swngenie/gate.py",
+      "exists": true,
+      "bytes": 31446,
+      "sha256": "bc0e121bfc7c496081091552a9bf0b17ced7b6bacbf6f86759c6228a58d0a340",
+      "lines": 711,
+      "top_level_defs": 19,
+      "note": "support modules for Gen1 control plane"
+    }
+  },
+  "maker_modules": {
+    "intent.py": {
+      "path": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\GENIE MAKER_Workspace\\gen1\\maker\\intent.py",
+      "bytes": 31286,
+      "sha256": "6a7b431fcdc795a6a426eb874331dc7219e8e18627cc2d4c57368ffe620e64c0"
+    },
+    "registry.py": {
+      "path": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\GENIE MAKER_Workspace\\gen1\\maker\\registry.py",
+      "bytes": 18524,
+      "sha256": "2ca71b1bf73a2a0a3d7c43f862505ad471f9fc53680c694d5aa9a8bbf13feec2"
+    },
+    "sbb.py": {
+      "path": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\GENIE MAKER_Workspace\\gen1\\maker\\sbb.py",
+      "bytes": 25775,
+      "sha256": "ea5cf9ca8c27674299d2c0f400199eb9287479800fd0a70b48900e50f2fa1c14"
+    },
+    "handoff.py": {
+      "path": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\GENIE MAKER_Workspace\\gen1\\maker\\handoff.py",
+      "bytes": 25955,
+      "sha256": "001b573d32dfad30eb09fb59d7f4b893609c92c9f688f77ef80c5ffa74a8d3ac"
+    },
+    "compose.py": {
+      "path": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\GENIE MAKER_Workspace\\gen1\\maker\\compose.py",
+      "bytes": 7938,
+      "sha256": "9b6a0eab8b3787bcdf3d4e3874fcdc126fd62d665590a237283e73007dcf3b78"
+    },
+    "primitives.py": {
+      "path": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\GENIE MAKER_Workspace\\gen1\\maker\\primitives.py",
+      "bytes": 8562,
+      "sha256": "ffcf7452c9418acbbb1a4ea11ad65f2b915e5809eb6bd70c7c07e99e94aa4277"
+    }
+  },
+  "selfchecks": {
+    "pave": {
+      "exists": true,
+      "path": "evidence/pave/selfcheck.json",
+      "sha256": "d2179629ce4adf8cc83b71bcd0993ed624e94cfb60357d3b32e32c296008c593",
+      "status": "PRESENT"
+    },
+    "ioel": {
+      "exists": true,
+      "path": "evidence/ioel/selfcheck.json",
+      "sha256": "bed78afad824854393a089878303b776be91f8b86c7d36d1d363031d1a2b6b0c",
+      "status": "PRESENT"
+    },
+    "came": {
+      "exists": true,
+      "path": "evidence/came/selfcheck.json",
+      "sha256": "270e93834542f6f4f3abec5bf8e065feb8be7dde5c7fc6691323b47702b9b4dd",
+      "status": "PRESENT"
+    },
+    "spfr": {
+      "exists": true,
+      "path": "evidence/spfr/selfcheck.json",
+      "sha256": "92b3ef1d57671e63cc4aea071bbe4183e32cb1c5839667a6dfae24c7b81e624c",
+      "status": "PRESENT"
+    },
+    "lafe": {
+      "exists": true,
+      "path": "evidence/lafe/selfcheck.json",
+      "sha256": "8e58ea67a616339396b0e06b68455e4cb949b39c2c6ae4a5ecaab218651920ec",
+      "status": "PRESENT"
+    },
+    "maker": {
+      "exists": true,
+      "path": "evidence/C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\GENIE MAKER_Workspace\\gen1\\evidence\\maker-selfcheck.json",
+      "sha256": "54acfecb7188efe7044eba3934df35145969384ff3e9b4e6e133db1afb6b78ab",
+      "status": "TEST_ENV_ONLY_SELFCHECK_RECORDED_NOT_ACCEPTANCE"
+    },
+    "host_gate": {
+      "exists": true,
+      "path": "evidence/host-gate.json",
+      "sha256": "49c158ddae91c1e43cbed7f9da37df14dad8085d9e448ccd43944fc62f7c1da7",
+      "status": "PASS"
+    },
+    "gate_real": {
+      "exists": true,
+      "path": "evidence/gate-real/final.json",
+      "sha256": "b9aafea1d651930e083d966243263d44bc7d0530a6268bcc415d640a017b2b82",
+      "status": "PASS"
+    },
+    "baseline": {
+      "exists": true,
+      "path": "evidence/extraction/baseline-v1.json",
+      "sha256": "f6af995bd36d298bc20f9d34e42623c8ef8738f72209cc8fa56ba17f1caf8838",
+      "status": "FROZEN_CANDIDATE"
+    },
+    "workorder": {
+      "exists": true,
+      "path": "evidence/workorder/result.json",
+      "sha256": "5f34086c4288bce2e168dde0df1d5eccef196baca8ef7c4e242efa8195292ec2",
+      "status": "TECHNICAL_PASS_OWNER_ACCEPTANCE_PENDING"
+    }
+  },
+  "unit_test_note": "All module tests run by scripts/verify_all.py; see evidence/verification.json",
+  "status": "PASS"
+}

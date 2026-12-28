@@ -1,0 +1,142 @@
+{
+  "schema": "SWNF-GEN1-DAG/1",
+  "created_at_local": "2026-12-28T20:56:00+08:00",
+  "mode": "JIT_DYNAMIC_DAG_LOOP",
+  "loop_round_limit": null,
+  "forced_rca_every_rounds": 5,
+  "tasks": [
+    {
+      "id": "GEN1-00",
+      "status": "DONE",
+      "depends_on": []
+    },
+    {
+      "id": "GEN1-01",
+      "status": "DONE",
+      "depends_on": [
+        "GEN1-00"
+      ]
+    },
+    {
+      "id": "GEN1-02",
+      "status": "DONE",
+      "depends_on": [
+        "GEN1-00"
+      ]
+    },
+    {
+      "id": "GEN1-03",
+      "status": "DONE",
+      "depends_on": [
+        "GEN1-00"
+      ]
+    },
+    {
+      "id": "GEN1-04",
+      "status": "DONE",
+      "depends_on": [
+        "GEN1-00"
+      ]
+    },
+    {
+      "id": "GEN1-05",
+      "status": "DONE",
+      "depends_on": [
+        "GEN1-00"
+      ]
+    },
+    {
+      "id": "GEN1-06",
+      "status": "DONE",
+      "depends_on": [
+        "GEN1-00"
+      ]
+    },
+    {
+      "id": "GEN1-07",
+      "status": "DONE",
+      "depends_on": [
+        "GEN1-00"
+      ]
+    },
+    {
+      "id": "GEN1-08",
+      "status": "DONE",
+      "depends_on": [
+        "GEN1-00"
+      ]
+    },
+    {
+      "id": "GEN1-09",
+      "status": "DONE",
+      "depends_on": [
+        "GEN1-00"
+      ]
+    },
+    {
+      "id": "GEN1-10",
+      "status": "DONE",
+      "depends_on": [
+        "GEN1-00",
+        "GEN1-09"
+      ]
+    },
+    {
+      "id": "GEN1-11",
+      "status": "DONE",
+      "depends_on": [
+        "GEN1-00"
+      ]
+    },
+    {
+      "id": "GEN1-12",
+      "status": "DONE",
+      "depends_on": [
+        "GEN1-04",
+        "GEN1-05",
+        "GEN1-06",
+        "GEN1-07",
+        "GEN1-08",
+        "GEN1-09"
+      ]
+    },
+    {
+      "id": "GEN1-13",
+      "status": "DONE",
+      "depends_on": [
+        "GEN1-01",
+        "GEN1-02",
+        "GEN1-03",
+        "GEN1-04",
+        "GEN1-05",
+        "GEN1-06",
+        "GEN1-07",
+        "GEN1-08",
+        "GEN1-09",
+        "GEN1-10",
+        "GEN1-11"
+      ]
+    },
+    {
+      "id": "GEN1-14",
+      "status": "DONE",
+      "depends_on": [
+        "GEN1-01",
+        "GEN1-02",
+        "GEN1-03",
+        "GEN1-04",
+        "GEN1-05",
+        "GEN1-06",
+        "GEN1-07",
+        "GEN1-08",
+        "GEN1-09",
+        "GEN1-10",
+        "GEN1-11",
+        "GEN1-12",
+        "GEN1-13"
+      ]
+    }
+  ],
+  "converged_at_utc": "2026-12-28T13:37:22.087162Z",
+  "loop_rounds_recorded": 6
+}

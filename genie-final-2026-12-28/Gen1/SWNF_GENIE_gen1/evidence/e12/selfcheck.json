@@ -1,0 +1,212 @@
+{
+  "schema": "SWNF-GEN1-E12-SELFCHECK/1",
+  "generated_at_utc": "2026-12-28T13:32:18.983906Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "status": "PASS",
+  "check_count": 21,
+  "failed_checks": [],
+  "checks": [
+    {
+      "name": "candidate_count_ge_5",
+      "ok": true,
+      "detail": 5
+    },
+    {
+      "name": "four_plus_one_pass_count_ge_4",
+      "ok": true,
+      "detail": [
+        "CAND-E12-DELEGATION-DECAY-001",
+        "CAND-E12-PERMIT-INTERCEPTION-001",
+        "CAND-E12-EFFECT-RECONCILIATION-001",
+        "CAND-E12-EVOLUTION-ELIGIBILITY-001",
+        "CAND-E12-SWNF-REUSE-ENTRY-001"
+      ]
+    },
+    {
+      "name": "plus1_pass_count_ge_4",
+      "ok": true,
+      "detail": [
+        "CAND-E12-DELEGATION-DECAY-001",
+        "CAND-E12-PERMIT-INTERCEPTION-001",
+        "CAND-E12-EFFECT-RECONCILIATION-001",
+        "CAND-E12-EVOLUTION-ELIGIBILITY-001",
+        "CAND-E12-SWNF-REUSE-ENTRY-001"
+      ]
+    },
+    {
+      "name": "all_unit_contracts_four_of_four",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "final_gate_audit_pass::CAND-E12-DELEGATION-DECAY-001",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "final_gate_audit_pass::CAND-E12-PERMIT-INTERCEPTION-001",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "final_gate_audit_pass::CAND-E12-EFFECT-RECONCILIATION-001",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "final_gate_audit_pass::CAND-E12-EVOLUTION-ELIGIBILITY-001",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "final_gate_audit_pass::CAND-E12-SWNF-REUSE-ENTRY-001",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "all_final_audits_pass_after_reexecution",
+      "ok": true,
+      "detail": [
+        {
+          "candidate_id": "CAND-E12-DELEGATION-DECAY-001",
+          "fresh_audit": "PASS",
+          "fail_codes": []
+        },
+        {
+          "candidate_id": "CAND-E12-PERMIT-INTERCEPTION-001",
+          "fresh_audit": "PASS",
+          "fail_codes": []
+        },
+        {
+          "candidate_id": "CAND-E12-EFFECT-RECONCILIATION-001",
+          "fresh_audit": "PASS",
+          "fail_codes": []
+        },
+        {
+          "candidate_id": "CAND-E12-EVOLUTION-ELIGIBILITY-001",
+          "fresh_audit": "PASS",
+          "fail_codes": []
+        },
+        {
+          "candidate_id": "CAND-E12-SWNF-REUSE-ENTRY-001",
+          "fresh_audit": "PASS",
+          "fail_codes": []
+        }
+      ]
+    },
+    {
+      "name": "primary_sources_exist_hash_and_locator_in_range",
+      "ok": true,
+      "detail": [
+        {
+          "candidate_id": "CAND-E12-DELEGATION-DECAY-001",
+          "ok": true,
+          "sha256": "bc726a01830c97e4fbff6182c762f8c8c9148b3326f3e9a5fb0d20ed87aa994a"
+        },
+        {
+          "candidate_id": "CAND-E12-PERMIT-INTERCEPTION-001",
+          "ok": true,
+          "sha256": "662811742d284df722da18aa919f01e50f48cc410b18467031a6891ba4c60f42"
+        },
+        {
+          "candidate_id": "CAND-E12-EFFECT-RECONCILIATION-001",
+          "ok": true,
+          "sha256": "3a6beee1fe3c5d0f3ee166a0761265355aae6497a4eb7ff2688a6f2fddc92b25"
+        },
+        {
+          "candidate_id": "CAND-E12-EVOLUTION-ELIGIBILITY-001",
+          "ok": true,
+          "sha256": "bc726a01830c97e4fbff6182c762f8c8c9148b3326f3e9a5fb0d20ed87aa994a"
+        },
+        {
+          "candidate_id": "CAND-E12-SWNF-REUSE-ENTRY-001",
+          "ok": true,
+          "sha256": "11424e958526c56c51ecd39b678b9f54e4b29d4baf4cb71a06f29cb6bba5838a"
+        }
+      ]
+    },
+    {
+      "name": "g4_real_raw_hashes_verified",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "receipts_path": "evidence/gate-real/g4/receipts.json",
+        "receipts_sha256": "7f96d1c610a6b26bb39d165852954561252f7d59488ec7cabd353437f8cf3735",
+        "raw_verified": 11,
+        "raw_total": 11,
+        "raw_checked_on_disk": 11,
+        "raw_missing": [],
+        "raw_mismatches": [],
+        "mechanisms": [
+          "delegation_decay",
+          "permit_interception",
+          "effect_reconciliation",
+          "evolution_eligibility"
+        ],
+        "preregistration_sha256": "c48eda29c8b0de826c3c102ad7f78ee51e29e70e2aee9758e0a1c4b772dbe733",
+        "offline_replay_of_real_fetched_bytes": true,
+        "live_network_used": false
+      }
+    },
+    {
+      "name": "philosophy_religion_isolated_from_engineering_evidence",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no_anchor_declared_and_downgraded",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "acc0_register_only_interception_off",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "acc1_acc2_not_started_blocked",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "acc0_receipt_completeness_1_0",
+      "ok": true,
+      "detail": {
+        "receipt_completeness": 1.0,
+        "contract_four_complete": true
+      }
+    },
+    {
+      "name": "acc1_start_attempt_hard_refused",
+      "ok": true,
+      "detail": {
+        "acc1": "E12_ACC1_START_FORBIDDEN",
+        "acc2": "E12_ACC2_START_FORBIDDEN"
+      }
+    },
+    {
+      "name": "cost_funnel_within_track2_quota",
+      "ok": true,
+      "detail": {
+        "total": 80,
+        "quota": 500
+      }
+    },
+    {
+      "name": "pytest_all_green",
+      "ok": true,
+      "detail": "21 passed in 1.95s"
+    },
+    {
+      "name": "all_evidence_test_env_only",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "token_meter": "UNKNOWN",
+  "limitations": [
+    "No network and no UAC used; G4 is offline replay of frozen raw bytes whose sha256 hashes were re-verified.",
+    "No token metering instrumented; work-unit cost funnel is used and token_meter=UNKNOWN.",
+    "Owner acceptance remains NOT_SIGNED_PENDING_OWNER; ACC-1/ACC-2 not started."
+  ]
+}
