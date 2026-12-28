@@ -1,0 +1,50 @@
+{
+  "schema": "GENIE-FINAL-GAP-CLOSURE/1",
+  "at": "2026-12-28T07:09:36.347642+00:00",
+  "gaps": [
+    {
+      "id": "threshold-table-operational-fields-incomplete",
+      "found_in": "O4",
+      "resolution": "Built 04_門檻總表.tsv 37 rows with N/D/J/S/T/F, status and proposed defaults; conflicts M04/M11/M20/M21/quota/checker identified.",
+      "evidence": [
+        "04_門檻總表.tsv",
+        "04_門檻總表說明.md",
+        "02_逐主張對帳帳本.tsv"
+      ]
+    },
+    {
+      "id": "4plus1-gate-candidate-prereq-fail-calibration-schema-incomplete",
+      "found_in": "O4",
+      "resolution": "Read updated 40 57,812B 4+1 GATE L68-L99; assessed framework present, fields partial; added M36/CL-51 and Gen0/Gen1 tasks covering candidate packet, fail/re-entry, automation grading, pre-registration, calibration, holdout, cost funnel.",
+      "evidence": [
+        "40 final L68-L99",
+        "03_反證與推翻清單.md",
+        "04_門檻總表.tsv",
+        "workorders/GEN0_施工工單包.md",
+        "workorders/GEN1_施工工單包.md"
+      ]
+    },
+    {
+      "id": "checker-and-acceptor-undefined",
+      "found_in": "O4",
+      "resolution": "Collected external findings (formal verification/harness, memory≠permission, cross-carrier attacks) and made independent checker/Acceptor a Gen0 spec; made uncalibrated checker banned from solo release in Gen1.",
+      "evidence": [
+        "08_外部2026-11後查證.md",
+        "lanes/LANE-G_WEB.md",
+        "workorders/GEN0_施工工單包.md",
+        "workorders/GEN1_施工工單包.md"
+      ]
+    },
+    {
+      "id": "external-misattribution-and-window-mismatch",
+      "found_in": "O4",
+      "resolution": "Verified 11/11 URLs; corrected 30-37%/>=20% misattribution, out-of-window PDF/omega, VNX hash off, FTS5 lexical not semantic; added CL-48/53/54/55.",
+      "evidence": [
+        "08_外部2026-11後查證.md",
+        "web/WEB-LEDGER.json",
+        "lanes/LANE-G_WEB.md"
+      ]
+    }
+  ],
+  "recheck_disposition": "All four gaps closed at research level (documented/assigned); none converted to PASS without evidence; residual unknowns kept UNVERIFIED."
+}

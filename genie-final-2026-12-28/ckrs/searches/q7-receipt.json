@@ -1,0 +1,34 @@
+{
+  "ok": true,
+  "kind": "SearchReceipt",
+  "scope_id": "genie-final-2026-12-28-01",
+  "query": "shadow ledger",
+  "operation_status": "SUCCESS",
+  "retrieval_mode": "exact_lexical_ripgrep",
+  "findings_total": 5,
+  "findings_returned": 0,
+  "findings_truncated": true,
+  "findings_ref": null,
+  "drilldown": {
+    "required": true,
+    "materialized": false,
+    "mode": "rerun_search_with_--drilldown",
+    "artifact_ref": null
+  },
+  "artifacts": [
+    {
+      "path": "query-ledger.json",
+      "sha256": "a8efa79c7528314572d54564a7b91de9f15eccfc803ace4156ffa68aaf3b3bc7",
+      "bytes": 17092
+    },
+    {
+      "path": "roots-snapshot.json",
+      "sha256": "301469f534849eecdb47311b76b9462cda81f35679bb6856a27ac4f1bf1d5976",
+      "bytes": 6688
+    }
+  ],
+  "scope_limitations": [
+    "C02 source discovery/exact lexical query only; evidence verification and synthesis are C07",
+    "summary-only: returned 0 of 5 findings; full findings deferred until explicit --drilldown"
+  ]
+}

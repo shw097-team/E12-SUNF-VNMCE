@@ -1,0 +1,146 @@
+{
+  "schema": "GENIE-FINAL-INDEPENDENT-REPRODUCTION/1",
+  "created_at_utc": "2026-12-28T06:33:20.709008+00:00",
+  "method_note": "Facts below derive from direct filesystem, tool output, and P0 state files. Orientation read 00_索引.md, parts of 39/40, and P0 files; this is not claimed as a blind review, but report assertions are not used as premises for these measurements.",
+  "research_package": {
+    "path": "E12 & SUNF-VNMCE_Workspace/research/2026-12-27_五SESSION_SUNF-VNMCE整合研究包",
+    "directory_count_including_28": 40,
+    "preexisting_file_count": 137,
+    "preexisting_md_count": 137,
+    "key_files": {
+      "00_索引.md": true,
+      "39 final": true,
+      "40 current plan": true
+    },
+    "snapshot_ref": "evidence/SOURCE-SNAPSHOT-BEFORE.json",
+    "snapshot_sha256": "bb815df23bc61fa2e3c02b5533cee91fee1023fadce5ce2dfcd2d19828537ae8"
+  },
+  "pc_originals": {
+    "snapshot_ref": "evidence/PC-ORIGINALS-SNAPSHOT-BEFORE.json",
+    "snapshot_sha256": "bb5bcee26f064297c27a37a84b7dc920ab62f33586fc88a8f492e479d9b46dd3",
+    "SWNF_Workspace": {
+      "files": 28,
+      "note": "3 source docs: 481456, 297737, 763615 bytes plus derived research files"
+    },
+    "E12_source": {
+      "files": 66,
+      "dirs": 11,
+      "bytes": 43448566,
+      "note": "66 files; Owner confirmed 66 is current (old 65 historical)."
+    },
+    "E12_database": {
+      "files": 6227,
+      "dirs": 963,
+      "items": 7190,
+      "bytes": 732484184,
+      "long_path_walk_errors": 0,
+      "note": "7,190 items current per Owner (6,227 files + 963 dirs); 9,621 historical after Owner dedup, not a gap/defect."
+    },
+    "SWNF_GENIE_MAKER_Workspace": {
+      "path": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\GENIE MAKER_Workspace",
+      "files": 28,
+      "note": "Owner-supplied new path; file hashes match the earlier snapshot taken before relocation."
+    }
+  },
+  "claim_spot_checks_before_unseal": [
+    {
+      "assertion": "AES P0 is closed",
+      "observed": "NOT SUPPORTED: GOAL.md says ACTIVE; no CLOSEOUT-REPORT.md; round7 pre-review only; no dual ACCEPT",
+      "status": "CONTRADICTED"
+    },
+    {
+      "assertion": "data database is 9,621+ items",
+      "observed": "OWNER_ADJUSTED_DEDUP: report's >9,621 refers to pre-adjustment state; Owner adjusted and deduplicated the database. Current measured 7,190 items (6,227 files + 963 dirs) is the correct current denominator.",
+      "status": "CURRENT_MEASURED_DENOMINATOR_OWNER_AMENDED",
+      "not_a_blocker": true
+    },
+    {
+      "assertion": "source has 65 canonical files",
+      "observed": "CURRENT_COUNT_MISMATCH: 66 files under E12/source",
+      "status": "NOT_REPRODUCED"
+    },
+    {
+      "assertion": "AES version 1.1.2 / CKRS 0.9.0",
+      "observed": "CONFIRMED by CLI output; CKRS plugin_tree_sha256=61aad57f15034e309544cf7e45561e2d189e0d93841e4ff772f9e55826f5a4ee",
+      "status": "CONFIRMED"
+    },
+    {
+      "assertion": "five-family design is already proven/running",
+      "observed": "NOT SUPPORTED: current artifacts are research/spec documents; no runtime five-family implementation evidence located in scoped PC/source/research; design/proof not separated yet",
+      "status": "UNDERDETERMINED_UNPROVEN"
+    }
+  ],
+  "aes_p0_state": {
+    "ticket": "AES-P0-RCA-2026-12-27-01",
+    "observed_status": "ACTIVE / NOT CLOSED",
+    "goal_updated_local": "2026-12-28T14:14:52+08:00",
+    "round7_subject_digest": "e6aa76d1a56ee632a2c46cdc5e18cea9894a0096102db41a06fb0440a5720840",
+    "l0_static_ok": true,
+    "l1_behavior_ok": true,
+    "full_suite_observations": {
+      "runs": 2,
+      "passed": 837,
+      "skipped": 5,
+      "result_count": 842
+    },
+    "prereview_round7_md_exists": false,
+    "dual_accept_present": false,
+    "closure_report_present": false,
+    "latest_files": [
+      "round3/PREREVIEW-ROUND7-L1-BEHAVIOR.json",
+      "round3/ROUNDGUARD-VERIFICATION.json"
+    ],
+    "p0_5_round7_outcome": "PRIVATE_DELIVERABLE_ACCEPTED; main write probes all denied (TEST_ENV_ONLY)",
+    "claim_ceiling": "TEST_ENV_ONLY; host_authenticity_verified=false"
+  },
+  "toolchain": {
+    "aes": {
+      "version": "1.1.2",
+      "ambp_revision": "2026.12.26-r20-ckrs-0.9.0-fullstack-promotion",
+      "construction_revision": "2026.12.27-r23-p0-rca-closure",
+      "claim_ceiling": "TEST_ENV_ONLY"
+    },
+    "ckrs": {
+      "version": "0.9.0",
+      "plugin_tree_sha256": "61aad57f15034e309544cf7e45561e2d189e0d93841e4ff772f9e55826f5a4ee",
+      "claim_ceiling": "TEST_ENV_ONLY",
+      "host_authenticity_verified": false
+    },
+    "pa_blueprint_compiler": {
+      "plugin_manifest_version": "0.6.1",
+      "buildRevision": "r23-20261227",
+      "cli_version_reported": "pa-ases 0.1.0"
+    },
+    "pa_fde_stack": {
+      "plugin_manifest_version": "0.5.1",
+      "buildRevision": "r23-20261227",
+      "cli_version_reported": "pa-ases 0.1.0"
+    }
+  },
+  "boundaries_and_limits": [
+    "No write was made to PC originals; only reads in this phase.",
+    "P0 continues in another execution lane; this snapshot is time-bound and may become stale.",
+    "Counts are filesystem snapshots, not semantic proof of report quality.",
+    "External sources not yet fetched at this stage."
+  ],
+  "amendments": [
+    {
+      "kind": "OWNER_SUPPLEMENT",
+      "date": "2026-12-28",
+      "topic": "database denominator",
+      "summary": "Owner confirmed 9,621→7,190 reflects Owner adjustment/dedup; 7,190 is current correct denominator and not a blocker/gap/defect."
+    },
+    {
+      "kind": "OWNER_SUPPLEMENT",
+      "date": "2026-12-28",
+      "topic": "GENIE MAKER_Workspace path relocation",
+      "summary": "New path verified, 28 files, hashes match pre-relocation snapshot."
+    },
+    {
+      "kind": "OWNER_SUPPLEMENT",
+      "date": "2026-12-28",
+      "topic": "FINAL 40 4+1 GATE / current counts",
+      "summary": "Current 40 = 57,812B sha256 0766d4d6...; source 66 and DB 7,190 are current official; 4+1 Gate added; Owner-authorized update."
+    }
+  ]
+}

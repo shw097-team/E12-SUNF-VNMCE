@@ -1,0 +1,33 @@
+{
+  "ok": true,
+  "kind": "SearchReceipt",
+  "scope_id": "genie-final-2026-12-28-01",
+  "query": "零裁決 完成只認帳本",
+  "operation_status": "SUCCESS",
+  "retrieval_mode": "exact_lexical_ripgrep",
+  "findings_total": 0,
+  "findings_returned": 0,
+  "findings_truncated": false,
+  "findings_ref": null,
+  "drilldown": {
+    "required": false,
+    "materialized": false,
+    "mode": "rerun_search_with_--drilldown",
+    "artifact_ref": null
+  },
+  "artifacts": [
+    {
+      "path": "query-ledger.json",
+      "sha256": "95b6183bf99882e062959403140cb8e5afddffc0643f8855f6c8a4e66594d4c9",
+      "bytes": 13136
+    },
+    {
+      "path": "roots-snapshot.json",
+      "sha256": "365547f7719d77b1cb8e2be113e2b144905ae8245cb9bb71d9a2ae59a266018a",
+      "bytes": 5545
+    }
+  ],
+  "scope_limitations": [
+    "C02 source discovery/exact lexical query only; evidence verification and synthesis are C07"
+  ]
+}

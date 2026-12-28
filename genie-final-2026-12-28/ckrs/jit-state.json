@@ -1,0 +1,553 @@
+{
+  "schema_version": 1,
+  "kind": "OutcomeJitDag",
+  "created_at": "2026-12-28T06:32:14.680776+00:00",
+  "status": "IN_PROGRESS",
+  "brief_sha256": "e07c9e7a593f4e498805c507d489a9f5bd58eb846154d50657b2403765207679",
+  "brief_kind": "ResearchBrief",
+  "research_mode": "adaptive",
+  "outcome_contract": {
+    "schema_version": 1,
+    "kind": "OutcomeContract",
+    "objective": "GENIE-FINAL-CKRS-2026-12-28-01 最終研究：SWNF GENIE／GENIE MAKER × 五件家族（PAVE／IOEL／CAME／SPFR／LAFE）的原始意圖、設計原意、需求、痛點、功能、定位、目標；比較方案與選型，找反證，做 RCA 根因分析與取捨／成本／風險評估；先獨立複現封存，再解封逐主張對帳，最後雙判定＋第 0／1 代施工工單包與建議。核實 AES P0 結案狀態；查證 2026-11-01 後 GitHub／arXiv／官方／教學／論壇資料；產出雙判定、被推翻清單、門檻總表、下一授權建議、檔案清單，研究 only 不施工不改原件。",
+    "language": "zh-Hant",
+    "research_mode": "adaptive",
+    "requested_dimensions": [
+      "original_intent",
+      "design_intent",
+      "requirements",
+      "pain_points",
+      "functions",
+      "positioning",
+      "goals",
+      "comparison",
+      "counterevidence",
+      "root_cause",
+      "tradeoffs",
+      "recommendation",
+      "evidence",
+      "limitations"
+    ],
+    "minimum_depth": "multi_lane",
+    "evidence_policy": {
+      "citations": "exact_readable_locator_and_excerpt",
+      "min_independent_origins_for_verified": 2,
+      "semantic_alignment_required_for_material_verified": true,
+      "semantic_alignment_if_absent": "NOT_PERFORMED",
+      "challenge_policy": "trigger_only",
+      "preserve_contrary_evidence": true,
+      "missing_source_is_not_zero_results": true
+    },
+    "budget_profile": {
+      "reference_baseline": "native",
+      "soft_multipliers": {
+        "wall": 1.5,
+        "total_tokens": 2.0
+      },
+      "hard_stop_policy": "stop_or_degrade_before_overrun; never invent telemetry",
+      "token_allocation_targets": {
+        "core_reading_reasoning_report": 0.6,
+        "evidence_and_citations": 0.15,
+        "triggered_verification": 0.1,
+        "orchestration_and_artifacts_max": 0.1
+      },
+      "enforcement": "ADVISORY_UNLESS_HOST_BUDGET_LEDGER_ENFORCED"
+    },
+    "canonical_report": "research-report.md",
+    "required_sections": [
+      "summary",
+      "findings",
+      "evidence",
+      "limitations"
+    ],
+    "lazy_artifacts": [
+      "evidence-ledger.md",
+      "coverage-matrix.csv",
+      "source-manifest.json",
+      "reverse-audit.md",
+      "intent-quotes.md"
+    ],
+    "artifact_policy": "materialize_only_when_requested_or_gap_requires",
+    "coverage_obligations": {
+      "requested_dimensions": [
+        "original_intent",
+        "design_intent",
+        "requirements",
+        "pain_points",
+        "functions",
+        "positioning",
+        "goals",
+        "comparison",
+        "counterevidence",
+        "root_cause",
+        "tradeoffs",
+        "recommendation",
+        "evidence",
+        "limitations"
+      ],
+      "source_inventory_required": true,
+      "later_or_contrary_sources_required": true,
+      "minimum_depth": "multi_lane",
+      "audit_thresholds": {
+        "min_locators": 12,
+        "min_distinct_source_files": 3,
+        "min_source_coverage_ratio": 0.25,
+        "strict_coverage_recommended": true,
+        "min_source_coverage_note": "ratio of referenced filenames to authorized source inventory; advisory heuristic, not proof of reading"
+      }
+    },
+    "dynamic_dag": {
+      "controller": "ckrs jit-init / jit-advance / jit-status",
+      "executable": true,
+      "static_bundle_is_dag": false,
+      "nodes": [
+        {
+          "id": "O0",
+          "purpose": "corpus map and prompt obligations",
+          "trigger": "always"
+        },
+        {
+          "id": "O1",
+          "purpose": "parallel targeted retrieval",
+          "trigger": "always"
+        },
+        {
+          "id": "O2",
+          "purpose": "coverage outline across requested dimensions",
+          "trigger": "always"
+        },
+        {
+          "id": "O3",
+          "purpose": "deep read and cross-document synthesis",
+          "trigger": "always"
+        },
+        {
+          "id": "O4",
+          "purpose": "coverage gap check",
+          "trigger": "always"
+        },
+        {
+          "id": "O1b",
+          "purpose": "JIT targeted re-read on coverage gap",
+          "trigger": "gap_detected",
+          "optional": true
+        },
+        {
+          "id": "O3b",
+          "purpose": "JIT gap synthesis then O4 recheck",
+          "trigger": "gap_detected",
+          "optional": true
+        },
+        {
+          "id": "O5",
+          "purpose": "material-claim provenance and evidence axes",
+          "trigger": "when_material_claims"
+        },
+        {
+          "id": "O6",
+          "purpose": "triggered challenge or independent check",
+          "trigger": "contrary_or_high_risk_or_decision_flip",
+          "optional": true
+        },
+        {
+          "id": "O7",
+          "purpose": "single canonical report finalization",
+          "trigger": "always"
+        },
+        {
+          "id": "O8",
+          "purpose": "coverage, citations, manifest, budget and consistency check",
+          "trigger": "always"
+        }
+      ]
+    },
+    "completion_criteria": [
+      "canonical report covers every requested dimension or records an explicit gap",
+      "run report-audit and resolve missing dimensions / coverage gaps before finalization",
+      "material findings bind to readable original locators and exact excerpts",
+      "material claims keep provenance, independence, semantic alignment and challenge distinct",
+      "coverage records HIT/NO_MATCH/unavailable/skipped honestly",
+      "limits, alternatives and contrary evidence are preserved",
+      "single canonical report is self-sufficient; lazy artifacts are materialized only when required",
+      "challenge runs only on trigger; semantic alignment is never claimed when NOT_PERFORMED"
+    ]
+  },
+  "requested_dimensions": [
+    "original_intent",
+    "design_intent",
+    "requirements",
+    "pain_points",
+    "functions",
+    "positioning",
+    "goals",
+    "comparison",
+    "counterevidence",
+    "root_cause",
+    "tradeoffs",
+    "recommendation",
+    "evidence",
+    "limitations"
+  ],
+  "canonical_report": "research-report.md",
+  "lazy_artifacts": [
+    "evidence-ledger.md",
+    "coverage-matrix.csv",
+    "source-manifest.json",
+    "reverse-audit.md",
+    "intent-quotes.md"
+  ],
+  "artifact_policy": "materialize_only_when_requested_or_gap_requires",
+  "budget_profile": {
+    "reference_baseline": "native",
+    "soft_multipliers": {
+      "wall": 1.5,
+      "total_tokens": 2.0
+    },
+    "hard_stop_policy": "stop_or_degrade_before_overrun; never invent telemetry",
+    "token_allocation_targets": {
+      "core_reading_reasoning_report": 0.6,
+      "evidence_and_citations": 0.15,
+      "triggered_verification": 0.1,
+      "orchestration_and_artifacts_max": 0.1
+    },
+    "enforcement": "ADVISORY_UNLESS_HOST_BUDGET_LEDGER_ENFORCED"
+  },
+  "budget_file_ref": null,
+  "nodes": {
+    "O0": {
+      "id": "O0",
+      "depends_on": [],
+      "purpose": "corpus map and prompt obligations",
+      "trigger": "always",
+      "budget_role": "orchestration",
+      "status": "DONE",
+      "attempts": 1,
+      "evidence_refs": [
+        "evidence/SOURCE-SNAPSHOT-BEFORE.json",
+        "evidence/PC-ORIGINALS-SNAPSHOT-BEFORE.json",
+        "evidence/INDEPENDENT-REPRODUCTION.json"
+      ],
+      "note": "corpus map + PC originals snapshot sealed"
+    },
+    "O1": {
+      "id": "O1",
+      "depends_on": [
+        "O0"
+      ],
+      "purpose": "parallel targeted retrieval",
+      "trigger": "always",
+      "budget_role": "core_reading",
+      "status": "DONE",
+      "attempts": 1,
+      "evidence_refs": [
+        "lanes/LANE-A_REPORT.md",
+        "lanes/LANE-B_REPORT.md",
+        "lanes/LANE-C1_REPORT.md",
+        "lanes/LANE-C2_REPORT.md",
+        "lanes/LANE-D_REPORT.md",
+        "lanes/LANE-E_REPORT.md",
+        "lanes/LANE-F_REPORT.md",
+        "lanes/LANE-G_WEB.md",
+        "web/search-round1-ledger.json",
+        "web/search-round2-ledger.json"
+      ],
+      "note": "8 lanes + 4 CKRS search ledgers + web ledgers"
+    },
+    "O2": {
+      "id": "O2",
+      "depends_on": [
+        "O1"
+      ],
+      "purpose": "coverage outline across requested dimensions",
+      "trigger": "always",
+      "budget_role": "core_reading",
+      "status": "DONE",
+      "attempts": 1,
+      "evidence_refs": [
+        "02_逐主張對帳帳本.tsv",
+        "ckrs/research-report.md"
+      ],
+      "note": "coverage outline all 14 requested dimensions"
+    },
+    "O3": {
+      "id": "O3",
+      "depends_on": [
+        "O2"
+      ],
+      "purpose": "deep read and cross-document synthesis",
+      "trigger": "always",
+      "budget_role": "core_reading",
+      "status": "DONE",
+      "attempts": 1,
+      "evidence_refs": [
+        "03_反證與推翻清單.md",
+        "04_門檻總表.tsv",
+        "ckrs/research-report.md"
+      ],
+      "note": "deep synthesis + 137/137 file coverage"
+    },
+    "O4": {
+      "id": "O4",
+      "depends_on": [
+        "O3"
+      ],
+      "purpose": "coverage gap check",
+      "trigger": "always",
+      "budget_role": "orchestration",
+      "status": "DONE",
+      "attempts": 2,
+      "evidence_refs": [],
+      "note": "recheck after O1b/O3b: no remaining blocking gaps; residual unknowns tracked"
+    },
+    "O5": {
+      "id": "O5",
+      "depends_on": [
+        "O3"
+      ],
+      "purpose": "material-claim provenance and evidence axes",
+      "trigger": "when_material_claims",
+      "budget_role": "evidence",
+      "status": "DONE",
+      "attempts": 1,
+      "evidence_refs": [
+        "02_逐主張對帳帳本.tsv",
+        "evidence/EVIDENCE-AXES.json",
+        "ckrs/research-report.md"
+      ],
+      "note": "provenance/independence/semantic alignment/challenge tracked"
+    },
+    "O6": {
+      "id": "O6",
+      "depends_on": [
+        "O4",
+        "O5"
+      ],
+      "purpose": "triggered challenge or independent check",
+      "trigger": "contrary_or_high_risk_or_decision_flip",
+      "budget_role": "triggered_verification",
+      "optional": true,
+      "status": "DONE",
+      "attempts": 1,
+      "evidence_refs": [
+        "lanes/LANE-G_WEB.md",
+        "03_反證與推翻清單.md",
+        "08_外部2026-11後查證.md"
+      ],
+      "note": "high-risk/decision-flipping challenge triggered and performed"
+    },
+    "O7": {
+      "id": "O7",
+      "depends_on": [
+        "O4",
+        "O5",
+        "O6"
+      ],
+      "purpose": "single canonical report finalization",
+      "trigger": "always",
+      "budget_role": "core_reading",
+      "status": "READY",
+      "attempts": 0,
+      "evidence_refs": [],
+      "note": ""
+    },
+    "O8": {
+      "id": "O8",
+      "depends_on": [
+        "O7"
+      ],
+      "purpose": "coverage, citations, manifest, budget and consistency check",
+      "trigger": "always",
+      "budget_role": "orchestration",
+      "status": "PENDING",
+      "attempts": 0,
+      "evidence_refs": [],
+      "note": ""
+    },
+    "O1b": {
+      "id": "O1b",
+      "depends_on": [
+        "O4"
+      ],
+      "purpose": "JIT targeted re-read for reported coverage gaps",
+      "trigger": "gap_detected",
+      "budget_role": "core_reading",
+      "optional": true,
+      "status": "DONE",
+      "attempts": 1,
+      "evidence_refs": [
+        "evidence/GAP-CLOSURE.json",
+        "40 final 57,812B"
+      ],
+      "note": "targeted re-read: updated 40 4+1 GATE, thresholds, P0, external ledger"
+    },
+    "O3b": {
+      "id": "O3b",
+      "depends_on": [
+        "O1b"
+      ],
+      "purpose": "JIT deep read/synthesis for coverage gaps, then O4 recheck",
+      "trigger": "gap_detected",
+      "budget_role": "core_reading",
+      "optional": true,
+      "status": "DONE",
+      "attempts": 1,
+      "evidence_refs": [
+        "03_反證與推翻清單.md",
+        "04_門檻總表.tsv",
+        "workorders/GEN0_施工工單包.md",
+        "workorders/GEN1_施工工單包.md"
+      ],
+      "note": "gap synthesis closed"
+    }
+  },
+  "triggered": true,
+  "gaps": [],
+  "gap_rounds": 1,
+  "artifacts": [],
+  "events": [
+    {
+      "at": "2026-12-28T06:34:20.885182+00:00",
+      "node": "O0",
+      "status": "DONE",
+      "note": "corpus map + PC originals snapshot sealed",
+      "evidence_refs": [
+        "evidence/SOURCE-SNAPSHOT-BEFORE.json",
+        "evidence/PC-ORIGINALS-SNAPSHOT-BEFORE.json",
+        "evidence/INDEPENDENT-REPRODUCTION.json"
+      ],
+      "gaps": [],
+      "triggered": false
+    },
+    {
+      "at": "2026-12-28T07:09:15.369208+00:00",
+      "node": "O1",
+      "status": "DONE",
+      "note": "8 lanes + 4 CKRS search ledgers + web ledgers",
+      "evidence_refs": [
+        "lanes/LANE-A_REPORT.md",
+        "lanes/LANE-B_REPORT.md",
+        "lanes/LANE-C1_REPORT.md",
+        "lanes/LANE-C2_REPORT.md",
+        "lanes/LANE-D_REPORT.md",
+        "lanes/LANE-E_REPORT.md",
+        "lanes/LANE-F_REPORT.md",
+        "lanes/LANE-G_WEB.md",
+        "web/search-round1-ledger.json",
+        "web/search-round2-ledger.json"
+      ],
+      "gaps": [],
+      "triggered": false
+    },
+    {
+      "at": "2026-12-28T07:09:15.722854+00:00",
+      "node": "O2",
+      "status": "DONE",
+      "note": "coverage outline all 14 requested dimensions",
+      "evidence_refs": [
+        "02_逐主張對帳帳本.tsv",
+        "ckrs/research-report.md"
+      ],
+      "gaps": [],
+      "triggered": false
+    },
+    {
+      "at": "2026-12-28T07:09:16.077964+00:00",
+      "node": "O3",
+      "status": "DONE",
+      "note": "deep synthesis + 137/137 file coverage",
+      "evidence_refs": [
+        "03_反證與推翻清單.md",
+        "04_門檻總表.tsv",
+        "ckrs/research-report.md"
+      ],
+      "gaps": [],
+      "triggered": false
+    },
+    {
+      "at": "2026-12-28T07:09:16.432575+00:00",
+      "node": "O4",
+      "status": "DONE",
+      "note": "gaps found; trigger O1b/O3b re-read",
+      "evidence_refs": [],
+      "gaps": [
+        "threshold-table-operational-fields-incomplete",
+        "4plus1-gate-candidate-prereq-fail-calibration-schema-incomplete",
+        "checker-and-acceptor-undefined",
+        "external-misattribution-and-window-mismatch"
+      ],
+      "triggered": false
+    },
+    {
+      "at": "2026-12-28T07:09:36.684886+00:00",
+      "node": "O1b",
+      "status": "DONE",
+      "note": "targeted re-read: updated 40 4+1 GATE, thresholds, P0, external ledger",
+      "evidence_refs": [
+        "evidence/GAP-CLOSURE.json",
+        "40 final 57,812B"
+      ],
+      "gaps": [],
+      "triggered": false
+    },
+    {
+      "at": "2026-12-28T07:09:37.039984+00:00",
+      "node": "O3b",
+      "status": "DONE",
+      "note": "gap synthesis closed",
+      "evidence_refs": [
+        "03_反證與推翻清單.md",
+        "04_門檻總表.tsv",
+        "workorders/GEN0_施工工單包.md",
+        "workorders/GEN1_施工工單包.md"
+      ],
+      "gaps": [],
+      "triggered": false
+    },
+    {
+      "at": "2026-12-28T07:09:37.391109+00:00",
+      "node": "O4",
+      "status": "DONE",
+      "note": "recheck after O1b/O3b: no remaining blocking gaps; residual unknowns tracked",
+      "evidence_refs": [],
+      "gaps": [],
+      "triggered": false
+    },
+    {
+      "at": "2026-12-28T07:09:37.740742+00:00",
+      "node": "O5",
+      "status": "DONE",
+      "note": "provenance/independence/semantic alignment/challenge tracked",
+      "evidence_refs": [
+        "02_逐主張對帳帳本.tsv",
+        "evidence/EVIDENCE-AXES.json",
+        "ckrs/research-report.md"
+      ],
+      "gaps": [],
+      "triggered": false
+    },
+    {
+      "at": "2026-12-28T07:09:38.091853+00:00",
+      "node": "O6",
+      "status": "DONE",
+      "note": "high-risk/decision-flipping challenge triggered and performed",
+      "evidence_refs": [
+        "lanes/LANE-G_WEB.md",
+        "03_反證與推翻清單.md",
+        "08_外部2026-11後查證.md"
+      ],
+      "gaps": [],
+      "triggered": true
+    }
+  ],
+  "updated_at": "2026-12-28T07:09:38.091853+00:00",
+  "budget_snapshot": null,
+  "budget_blocked": false,
+  "next_actions": [
+    "O7"
+  ],
+  "required_missing": [
+    "O7",
+    "O8"
+  ],
+  "pending_gap_closure": false
+}

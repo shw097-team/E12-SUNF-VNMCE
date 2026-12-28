@@ -1,0 +1,33 @@
+{
+  "ok": true,
+  "kind": "SearchReceipt",
+  "scope_id": "genie-final-2026-12-28-01",
+  "query": "MAKER 一次組對 碰觸",
+  "operation_status": "SUCCESS",
+  "retrieval_mode": "exact_lexical_ripgrep",
+  "findings_total": 0,
+  "findings_returned": 0,
+  "findings_truncated": false,
+  "findings_ref": null,
+  "drilldown": {
+    "required": false,
+    "materialized": false,
+    "mode": "rerun_search_with_--drilldown",
+    "artifact_ref": null
+  },
+  "artifacts": [
+    {
+      "path": "query-ledger.json",
+      "sha256": "4f2783cde6872b627765e809f2e75f8bc6bd511c836e0bd11cbbd54206850ec5",
+      "bytes": 13079
+    },
+    {
+      "path": "roots-snapshot.json",
+      "sha256": "bb58e8ff76188575b34e9734cb4d22211f4053cbbd8618759bc6ab3546b565b9",
+      "bytes": 5515
+    }
+  ],
+  "scope_limitations": [
+    "C02 source discovery/exact lexical query only; evidence verification and synthesis are C07"
+  ]
+}

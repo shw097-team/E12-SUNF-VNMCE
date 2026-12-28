@@ -1,0 +1,235 @@
+{
+  "schema": "GENIE-FINAL-P0-STATUS/2",
+  "captured_at_utc": "2026-12-28T07:12:17.242028+00:00",
+  "local_time": "2026-12-28T15:11:52+08:00",
+  "ticket": "AES-P0-RCA-2026-12-27-01",
+  "observed_status": "ACTIVE_NOT_CLOSED",
+  "goal_excerpt": "# GOAL — AES-P0-RCA-2026-12-27-01（round7 / loop-to-closure）\n\n- 更新（UTC）：2026-12-28T06:12:22Z\n- 授權依據：Owner 最終補充指令「收斂紀律——預審梯級、缺陷帳、方法 RCA、外部提取」；\n  併同 loop-to-closure 授權（不設總輪數上限，結案前不得停在 REJECT）。\n- 目前狀態：ACTIVE。合併 UAC 已執行、P0-5 保管 worker 已佈建、PA 本地封存已完成；\n  第 7 輪 pre-review subject `e6aa76d1a56ee632a2c46cdc5e18cea9894a0096102db41a06fb0440a5720840`\n  已凍結，L2 fresh-context 唯讀對抗預審進行中；尚未送 SYSTEM guardian 外審。\n\n## 目標\n\n以 AES 1.1.2 / AES-CKRS 0.9.0 / PA-ASES Blueprint Compiler 0.6.1 / FDE Stack 0.5.1\n工具鏈（additive r23），把工單 `AES-P0-RCA-2026-12-27-01` 修到可結案：\n修復 R2 四件真阻斷（P0-3/5/6/7）與 P0-1 收尾後續輪次留下的阻斷，完成\nP0-0..P0-9 全數驗收、守門員雙獨立審查 ACCEPT、`aes r23 validate --require-review`\n全綠、AES additive r23 commit/tag/non-force pus",
+  "round7_l0": {
+    "schema_version": 1,
+    "kind": "AES_PREREVIEW_L0_STATIC",
+    "created_at": "2026-12-28T06:21:15Z",
+    "ticket": "AES-P0-RCA-2026-12-27-01",
+    "subject_digest": "e6aa76d1a56ee632a2c46cdc5e18cea9894a0096102db41a06fb0440a5720840",
+    "file_count": 1019,
+    "freeze_checks": {
+      "frozen_true": true,
+      "subject_matches_actual": true,
+      "file_count_matches_actual": true,
+      "freeze_subject_matches_pin": true,
+      "self_check_sha256_matches_file": true,
+      "self_check_subject_matches": true,
+      "self_check_not_false_pass": true,
+      "freeze_claim_ceiling_test_env_only": true
+    },
+    "freeze_checks_ok": true,
+    "structural_validation": {
+      "ok": true,
+      "status": "PASS",
+      "structural_ok": true,
+      "errors": [],
+      "candidate_subject_digest": "e6aa76d1a56ee632a2c46cdc5e18cea9894a0096102db41a06fb0440a5720840",
+      "candidate_subject_file_count": 1019
+    },
+    "default_require_review_negative": {
+      "ok": false,
+      "status": "FAIL",
+      "structural_ok": true,
+      "errors": [
+        "INDEPENDENT_REVIEW_MISSING"
+      ],
+      "review_gate_is_null": true,
+      "independent_review_required": true
+    },
+    "secret_scans": {
+      "AES": {
+        "ok": true,
+        "files_scanned": 4190,
+        "zip_members_scanned": 7033,
+        "findings_count": 0
+      },
+      "AES-PA-ASES": {
+        "ok": true,
+        "files_scanned": 1741,
+        "zip_members_scanned": 634,
+        "findings_count": 0
+      },
+      "AES-CKRS": {
+        "ok": true,
+        "files_scanned": 1828,
+        "zip_members_scanned": 765,
+        "findings_count": 0
+      }
+    },
+    "ok": true,
+    "claim_ceiling": "TEST_ENV_ONLY",
+    "host_authenticity_verified": false,
+    "receipt_digest": "912f5da0ad3d8197128d93fc28ce1ff0191a2715b84a784c62ba8581efbc58b9"
+  },
+  "round7_l1": {
+    "schema_version": 1,
+    "kind": "AES_PREREVIEW_L1_BEHAVIOR",
+    "created_at": "2026-12-28T06:27:43Z",
+    "ticket": "AES-P0-RCA-2026-12-27-01",
+    "full_suite_runs": {
+      "run1": {
+        "receipt_path": "C:/Projects/Agent_Workspace/AES_Workspace/construction/AES-P0-RCA-2026-12-27-01/staging/run1-receipt.json",
+        "receipt_digest": "0333062a66b1776c40b9469b5c5540d1f779af65e9e28bb2972b280a3216b4b9",
+        "exit_code": 0,
+        "result_count": 842,
+        "outcome_counts": {
+          "PASSED": 837,
+          "SKIPPED": 5
+        },
+        "summary": "837 passed, 5 skipped in 494.29s (0:08:14)",
+        "raw_log_path": "C:/Projects/Agent_Workspace/AES_Workspace/AES/evidence/r23-run1.log",
+        "raw_log_sha256": "d06e53185bd7191d7158335787fdb1ae3daf7d9b1f36fcf3d66f124c1553f239",
+        "raw_log_sha256_matches_receipt": true,
+        "raw_log_summary_line": "================= 837 passed, 5 skipped in 494.29s (0:08:14) ==================",
+        "raw_log_totals_match_outcome_counts": true,
+        "test_files_count": 198,
+        "test_file_hashes_matching_current_tree": 198,
+        "test_file_hash_mismatches": []
+      },
+      "run2": {
+        "receipt_path": "C:/Projects/Agent_Workspace/AES_Workspace/construction/AES-P0-RCA-2026-12-27-01/staging/run2-receipt.json",
+        "receipt_digest": "35dc9f291d258e4fa78e3102cb97e8fe673c97b576f2035290ed4a489eeea76d",
+        "exit_code": 0,
+        "result_count": 842,
+        "outcome_counts": {
+          "PASSED": 837,
+          "SKIPPED": 5
+        },
+        "summary": "837 passed, 5 skipped in 499.88s (0:08:19)",
+        "raw_log_path": "C:/Projects/Agent_Workspace/AES_Workspace/AES/evidence/r23-run2.log",
+        "raw_log_sha256": "3b8ea4358c22693447216d0c24a99b105a6f6e2d633fca063c31269b843c4d5f",
+        "raw_log_sha256_matches_receipt": true,
+        "raw_log_summary_line": "================= 837 passed, 5 skipped in 499.88s (0:08:19) ==================",
+        "raw_log_totals_match_outcome_counts": true,
+        "test_files_count": 198,
+        "test_file_hashes_matching_current_tree": 198,
+        "test_file_hash_mismatches": []
+      }
+    },
+    "two_runs_same_node_set": true,
+    "two_runs_same_outcomes": true,
+    "targeted_r23_tests": {
+      "command": "pytest -q tests/test_r23_p0.py tests/test_r23_gate_v2.py tests/test_r23_bootstrap.py tests/test_r23_cross_repo.py",
+      "sandboxed_first_attempt_log": "C:/Projects/Agent_Workspace/AES_Workspace/construction/AES-P0-RCA-2026-12-27-01/round3/PREREVIEW-ROUND7-L1-TARGETED.log",
+      "sandboxed_first_attempt_tail": [
+        "=========================== short test summary info ===========================",
+        "FAILED tests/test_r23_bootstrap.py::test_p0_08_doctor_reviewer_gate_fails_closed_on_tamper",
+        "FAILED tests/test_r23_cross_repo.py::test_p0_04_cross_repo_pa_chain_gates_real_and_tampered",
+        "2 failed, 47 passed in 34.92s"
+      ],
+      "sandboxed_first_attempt_note": "2 failures were sandbox-only: PA chain S06 URLError WinError 10013 (network denied by command sandbox); not a product defect.",
+      "unsandboxed_log": "C:/Projects/Agent_Workspace/AES_Workspace/construction/AES-P0-RCA-2026-12-27-01/round3/PREREVIEW-ROUND7-L1-TARGETED-UNSANDBOXED.log",
+      "unsandboxed_tail": [
+        ".................................................                        [100%]",
+        "49 passed in 43.74s"
+      ],
+      "unsandboxed_passed": 49,
+      "ok": true
+    },
+    "ok": true,
+    "claim_ceiling": "TEST_ENV_ONLY",
+    "host_authenticity_verified": false
+  },
+  "round7_prereview_md_exists": false,
+  "r8_additional_files": {
+    "pa_r23_r8_freeze": true,
+    "pa_r23_r8_readback": true,
+    "l1_mutants_redgreen": true,
+    "round8_fix_targeted_log_size": 0
+  },
+  "closeout_report_exists": false,
+  "self_check": {
+    "schema_version": 1,
+    "kind": "AES_R23_SELF_CHECK",
+    "revision": "2026.12.27-r23-p0-rca-closure",
+    "ok": false,
+    "status": "FAIL",
+    "errors": [
+      "INDEPENDENT_REVIEW_MISSING"
+    ],
+    "structural_ok": true,
+    "counts": {
+      "r22_wp_nodes": 43,
+      "r22_new_ac_nodes": 126,
+      "r22_unique_test_nodes": 234,
+      "inherited_ac_total": 315,
+      "inherited_coverage": {
+        "covered": 303,
+        "total": 315,
+        "remaining": 12,
+        "remaining_categories": [
+          "artifact",
+          "command",
+          "cross-repo"
+        ]
+      },
+      "overlap_counted_as_independent": false,
+      "r23_added_test_nodes": 49,
+      "r23_unique_test_nodes": 842
+    },
+    "candidate_subject_digest": "e6aa76d1a56ee632a2c46cdc5e18cea9894a0096102db41a06fb0440a5720840",
+    "candidate_subject_file_count": 1019,
+    "independent_review_required": true,
+    "review_gate": null,
+    "results": {
+      "execution": {
+        "ok": true,
+        "errors": [],
+        "result_count": 842,
+        "passed_count": 837,
+        "skipped_count": 5,
+        "log_summary": "837 passed, 5 skipped in 494.29s (0:08:14)"
+      },
+      "gaps": {
+        "ok": true,
+        "errors": [],
+        "gap_count": 10
+      },
+      "manifest": {
+        "ok": true,
+        "errors": [],
+        "p0_covered": [
+          "P0-0",
+          "P0-1",
+          "P0-2",
+          "P0-3",
+          "P0-4",
+          "P0-5",
+          "P0-6",
+          "P0-7",
+          "P0-8",
+          "P0-9"
+        ]
+      },
+      "version": {
+        "ok": true,
+        "errors": []
+      },
+      "p0_6": {
+        "ok": true,
+        "errors": [],
+        "claim_ceiling": "TEST_ENV_ONLY",
+        "host_authenticity_verified": false
+      },
+      "p0_7": {
+        "ok": true,
+        "errors": [],
+        "claim_ceiling": "TEST_ENV_ONLY",
+        "host_authenticity_verified": false
+      }
+    },
+    "claim_ceiling": "TEST_ENV_ONLY",
+    "host_authenticity_verified": false,
+    "formal_qualification": false,
+    "production_release": false,
+    "receipt_digest": "efb35135fe54a5e55874ef673420c45da9a5a0b57c869b0d7231e792b0eb702b"
+  },
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "host_authenticity_verified": false,
+  "impact": "Still ACTIVE; no dual ACCEPT / validate green / closeout / push readback found. Gen1 remains NO_GO; formal ledger/enforce/unattended claims blocked."
+}
