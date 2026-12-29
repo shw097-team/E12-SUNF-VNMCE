@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "kind": "E12_TRACK2_B05_BLOCKING_TRAJECTORY",
+  "generated_at_utc": "2026-12-29T12:08:00Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "blocking_id": "B-05",
+  "attempts": [
+    {"attempt": "ATTEMPT-01", "verdict": "REJECT", "blocking_count": 7, "b05_status": "initial B-05 direct forbidden text gaps"},
+    {"attempt": "ATTEMPT-02", "verdict": "REJECT", "blocking_count": 1, "b05_status": "no-space CJK / underscore codes / contrastive negation"},
+    {"attempt": "ATTEMPT-03", "verdict": "REJECT", "blocking_count": 1, "b05_status": "20 polarity/continuation bypasses"},
+    {"attempt": "ATTEMPT-04", "verdict": "REJECT", "blocking_count": 1, "b05_status": "147/149 fresh probes fail-open"},
+    {"attempt": "ATTEMPT-05", "verdict": "REJECT", "blocking_count": 1, "b05_status": "policy synonyms, obfuscation, prefix injection"},
+    {"attempt": "ATTEMPT-06", "verdict": "REJECT", "blocking_count": 1, "b05_status": "Chinese punctuation, invisible chars, homoglyphs, natural synonyms"},
+    {"attempt": "ATTEMPT-07", "verdict": "REJECT", "blocking_count": 1, "b05_status": "10,575/25,700 fail-open; mixed variants, leet, homoglyphs, natural synonyms"},
+    {"attempt": "ATTEMPT-08", "verdict": "REJECT", "blocking_count": 1, "b05_status": "policy-exact 帳密, mixed CJK, NFKC-order sigma, natural EN/ZH"},
+    {"attempt": "ATTEMPT-09", "verdict": "REJECT", "blocking_count": 1, "b05_status": "Unicode homoglyphs/diacritics, symbol leet, natural EN/ZH"},
+    {"attempt": "ATTEMPT-10", "verdict": "REJECT", "blocking_count": 1, "b05_status": "ASCII I-for-l, extended Latin, new leet, CJK/EN natural synonyms"}
+  ],
+  "same_blocking_id_repeat_count": 10,
+  "owner_2026_12_29_supplement": "Same blocking id >=3: required fix must be mechanism-level; wordlist expansion is forbidden as a fix. Gate order is inverted; flip to default-deny structural whitelist and keep _has_forbidden_target as detection/alert only.",
+  "convergence_dimension": "Mechanism-level default-deny structural whitelist + frozen wordlists + NFKC/UTS-style skeleton/unleet/invisible normalization + overblock appeal/metrics + regression corpus + metamorphic invariant + mutation validation."
+}

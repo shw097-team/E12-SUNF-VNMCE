@@ -1,0 +1,898 @@
+{
+  "schema_version": 5,
+  "kind": "E12_TRACK2_DUAL_PROMOTION_AMENDMENT_RESIDUAL_LEDGER",
+  "ledger_id": "E12-T2A-RESIDUAL-LEDGER-20261229-V1",
+  "generated_at_utc": "2026-12-29T07:08:09Z",
+  "goal_id": "G-E12-TRACK2-HOUSE-DUAL-PROMOTION-AMENDMENT-20261229",
+  "plan_id": "P-E12-TRACK2-HOUSE-DUAL-PROMOTION-AMENDMENT-R1",
+  "amendment_mode": "ADDITIVE_AMENDMENT_NO_REOPEN_NO_REDO",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "owner_acceptance": "ACCEPTED_AS_AMENDED_2026-12-29",
+  "formal_qualification": false,
+  "production_release": false,
+  "runtime_consumption_allowed": false,
+  "owner_directive_ref": {
+    "authority_ref": "OWNER_DIRECTIVE_2026-12-29_DUAL_PROMOTION_AMENDMENT_AND_STANDING_RULE",
+    "owner": "Owner (user)",
+    "owner_date": "2026-12-29",
+    "source_ref": "preflight/OWNER-DIRECTIVE-2026-12-29.json",
+    "sha256": "dd874ba7b94e813edfb20205356e344df7df345043df3ae509ded37a184cac0c",
+    "owner_quote_sha256": "0085d5c49c196f3fc88834cad4f10887e73a19e17791eff4a388b38615cbbafe",
+    "keep_open_excerpt_verbatim": "殘餘全照帳不關（皇極正文 P-D10、32 新詞、12 OPEN_HOLD、166 正式 NOT_RUN、同模型 bounded、v3 骨架 38/115）"
+  },
+  "prior_ref": {
+    "path": "../track2-house-full-2026-12-29/ledger/RESIDUAL-LEDGER.json",
+    "sha256": "ebc39a143b0fad2fceb3bb6b392051259340138963b83a9570e771765f563a6e",
+    "bytes": 12782,
+    "schema_version": 4,
+    "kind": "E12_TRACK2_HOUSE_RESIDUAL_LEDGER",
+    "prior_entries_total": 14,
+    "prior_open": 13,
+    "prior_closed": 1,
+    "prior_summary": {
+      "prior_entries_total": 8,
+      "prior_closed_by_this_run": 1,
+      "prior_carried_forward_or_updated": 7,
+      "new_entries_count": 6,
+      "current_total_entries": 14,
+      "current_open_entries": 13,
+      "current_closed_entries": 1,
+      "blocking_for_exit_count": 0,
+      "all_have_required_fields": true,
+      "note": "R-T2V3-06 closed by real Track1 shadow backflow; all other limits explicitly retained; no false closure."
+    }
+  },
+  "required_fields": [
+    "impact",
+    "trigger",
+    "due_date",
+    "compensation",
+    "status",
+    "blocking_for_exit"
+  ],
+  "carry_forward_policy": {
+    "all_prior_entries_carried_forward": true,
+    "prior_entries_total": 14,
+    "prior_entries_carried_forward": 14,
+    "prior_open_carried_forward_open": 13,
+    "prior_closed_history_preserved": 1,
+    "new_entries_added": 4,
+    "closed_by_this_amendment": 0,
+    "reopened_closed_entries": 0,
+    "note": "R-T2V3-06 僅照實保留前 room 歷史 closed 狀態（historical_closure_from_prior_room=true），不是本 amendment 的關閉；其餘 13 筆前 room 殘餘全數維持 open；本 amendment 新關任何一筆＝0。不得繼承任何『已完成』當作本次關閉。"
+  },
+  "summary": {
+    "prior_entries_total": 14,
+    "prior_entries_carried_forward": 14,
+    "prior_open_carried_forward_open": 13,
+    "prior_closed_history_preserved": 1,
+    "new_entries_count": 4,
+    "new_entries_open": 4,
+    "total": 18,
+    "open": 17,
+    "closed": 1,
+    "closed_by_this_amendment": 0,
+    "historical_closed_from_prior_room": 1,
+    "blocking_for_exit_count": 0,
+    "all_have_required_fields": true,
+    "all_entries_blocking_for_exit_false": true,
+    "all_required_open_items_listed_and_open": true,
+    "no_false_closure": true,
+    "note": "total=18 (14 inherited + 4 new); open=17; closed=1 (R-T2V3-06 historical prior-room closure only); closed_by_this_amendment=0; blocking_for_exit_count=0; no_false_closure=true."
+  },
+  "explicit_keep_open_register": [
+    {
+      "item_key": "P-D10_HUANGJI_JINGSHI_TEXT",
+      "label": "P-D10 皇極經世正文（R-T2V3-01 的 open 部分）",
+      "residual_ids": [
+        "R-T2V3-01",
+        "R-T2H-01"
+      ],
+      "required_state": "OPEN",
+      "open_at_amendment_end": true,
+      "detail": "正文隔離未取得，維持 STRUCTURE_ONLY；前 room 已關的 3/4 其他 deferral 不涉 P-D10 正文；本 amendment 不新關。",
+      "prior_ref": {
+        "path": "../track2-house-full-2026-12-29/deferrals/DEFERRAL-DISPOSITION-V4.json",
+        "sha256": "74bf78d333f358ad1ae3af3aabb60e39d58985b90308bb2d21840f01f77dff22"
+      }
+    },
+    {
+      "item_key": "NEW_TERMS_32",
+      "label": "32 新詞待審",
+      "residual_ids": [
+        "R-T2V3-03",
+        "R-T2H-02"
+      ],
+      "required_state": "OPEN",
+      "open_at_amendment_end": true,
+      "detail": "V5.5 356/360，53 對位中 32 個新詞待審（NEW_TERM_PENDING_REVIEW）；不捏造、不把候選當核定。",
+      "prior_ref": {
+        "path": "../track2-house-full-2026-12-29/dictionary/NEW-TERMS-PENDING.tsv",
+        "sha256": "48c9cd8c1eb91f402caa7621b029a21824b9d855a747bc562cd1802333268df6"
+      }
+    },
+    {
+      "item_key": "OPEN_HOLD_12",
+      "label": "12 OPEN_HOLD",
+      "residual_ids": [
+        "R-T2V3-04"
+      ],
+      "required_state": "OPEN",
+      "open_at_amendment_end": true,
+      "detail": "OH-01..OH-12 全數仍開（count=12, open_count=12, closed_count=0, blocking_count=0）；全部 blocking_for_formal_acceptance=true；無 Owner 關閉證據。",
+      "prior_ref": {
+        "path": "../track2-house-full-2026-12-29/acceptance/OPEN-HOLD-SUMMARY.json",
+        "sha256": "2fa4731499f21068b646cd81a2a5a1c0b577d2b19ead650cd2c7e7ac53e531fa"
+      }
+    },
+    {
+      "item_key": "FORMAL_166_NOT_RUN",
+      "label": "166 正式 NOT_RUN",
+      "residual_ids": [
+        "R-T2V3-04"
+      ],
+      "required_state": "OPEN",
+      "open_at_amendment_end": true,
+      "detail": "formal_166_status=NOT_RUN；formal_execution=false 166/166；actual_formal_runs=0；watermarked 檔僅 DESIGN_ONLY dry-run 衍生收據，不得引為正式驗收證據。",
+      "prior_ref": {
+        "path": "../track2-house-full-2026-12-29/acceptance/AC-166-TRACEABILITY-FULL.json",
+        "sha256": "8cc7df5d4e16a9b750c8fa5c529c62ded747ec87436393716a4409bdfe7b19c5"
+      }
+    },
+    {
+      "item_key": "SAME_MODEL_BOUNDED",
+      "label": "同模型 bounded（非跨家族獨立）",
+      "residual_ids": [
+        "R-T2V3-07"
+      ],
+      "required_state": "OPEN",
+      "open_at_amendment_end": true,
+      "detail": "前 room G4 與 whole-delivery 第二席皆 same-model bounded、非跨家族獨立、非 Owner countersign；本 amendment 未改變；runtime 硬門見 R-T2A-01。",
+      "prior_ref": {
+        "path": "../track2-house-full-2026-12-29/review/INDEPENDENT-SECOND-SEAT-REVIEW.json",
+        "sha256": "6913db2d2d6a8968830d3d7073804a5939e859b192075a8c183599a45b75e972"
+      }
+    },
+    {
+      "item_key": "V3_SKELETON_38_OF_115",
+      "label": "v3 骨架 38/115",
+      "residual_ids": [
+        "R-T2V3-08"
+      ],
+      "required_state": "OPEN",
+      "open_at_amendment_end": true,
+      "detail": "sealed v3 top skeleton 38/115（33.04%）原殘餘照列；additive 12 已達標不改 v3；本 amendment 不改封存 bytes、不重產 v3。",
+      "prior_ref": {
+        "path": "../track2-house-full-2026-12-29/skeleton/SKELETON-DIVERSITY-REPORT.json",
+        "sha256": "9c216307ae6b4e25ec06bc0cad79fea8fdcbaec48dd3c268e9149040d889937d"
+      }
+    }
+  ],
+  "new_amendment_residual_ids": [
+    "R-T2A-01",
+    "R-T2A-02",
+    "R-T2A-03",
+    "R-T2A-04"
+  ],
+  "residuals": [
+    {
+      "id": "R-T2V3-01",
+      "category": "TYPED_DEFERRAL",
+      "origin": "INHERITED_PRIOR_ROOM",
+      "carried_forward_from": {
+        "room": "track2-house-full-2026-12-29",
+        "ledger_ref": "../track2-house-full-2026-12-29/ledger/RESIDUAL-LEDGER.json",
+        "ledger_sha256": "ebc39a143b0fad2fceb3bb6b392051259340138963b83a9570e771765f563a6e",
+        "prior_schema_version": 4,
+        "prior_status": "PARTIALLY_CLOSED_3_OF_4_P_D10_TYPED_OPEN",
+        "prior_closed": false,
+        "prior_blocking_for_exit": false
+      },
+      "impact": "原 4 個 deferral：P-B07/C06、P-D09/C10、P-D11/C09 已由新語料綁定關閉；P-D10/C11 皇極經世僅結構層綁定，正文隔離未取得，維持 typed deferral。",
+      "trigger": "Owner/代理授權完整皇極經世指定版本（其餘卷）之權利快照、digest 與逐字 span；解鎖前 P-D10 維持 STRUCTURE_ONLY。",
+      "due_date": "2027-01-15",
+      "compensation": "C11 標 STRUCTURE_ONLY 且正文隔離；不宣稱全量或 edition-wide；不堵其他 11 格。",
+      "status": "PARTIALLY_CLOSED_3_OF_4_P_D10_TYPED_OPEN",
+      "closed": false,
+      "closed_by_this_amendment": false,
+      "historical_closure_from_prior_room": false,
+      "open_at_amendment_end": true,
+      "blocking_for_exit": false,
+      "amendment_note": "照帳承接，未關閉。P-D10 皇極經世正文隔離仍未取得，維持 STRUCTURE_ONLY；本 amendment 不改前帳、不新增關閉。",
+      "evidence_refs": [
+        {
+          "path": "deferrals/DEFERRAL-DISPOSITION-V4.json",
+          "prior_ledger_recorded_sha256": "74bf78d333f358ad1ae3af3aabb60e39d58985b90308bb2d21840f01f77dff22",
+          "resolved_ref_from_amendment_room": "../track2-house-full-2026-12-29/deferrals/DEFERRAL-DISPOSITION-V4.json",
+          "exists": true,
+          "sha256_recomputed_at_amendment": "74bf78d333f358ad1ae3af3aabb60e39d58985b90308bb2d21840f01f77dff22",
+          "pin_match_at_amendment": true
+        }
+      ]
+    },
+    {
+      "id": "R-T2V3-02",
+      "category": "NO_STRONG_ANCHOR",
+      "origin": "INHERITED_PRIOR_ROOM",
+      "carried_forward_from": {
+        "room": "track2-house-full-2026-12-29",
+        "ledger_ref": "../track2-house-full-2026-12-29/ledger/RESIDUAL-LEDGER.json",
+        "ledger_sha256": "ebc39a143b0fad2fceb3bb6b392051259340138963b83a9570e771765f563a6e",
+        "prior_schema_version": 4,
+        "prior_status": "OPEN_TYPED_DECLARED_NON_BLOCKING",
+        "prior_closed": false,
+        "prior_blocking_for_exit": false
+      },
+      "impact": "G4 fresh 第二席：delegation_decay、evolution_eligibility 僅 STRONG_ANCHOR_REFERENCE_ONLY；permit_interception、effect_reconciliation 為 NO_STRONG_ANCHOR_DESIGN_ONLY；全數 dual_promotion_allowed=false，Owner countersign 待簽。",
+      "trigger": "Owner countersign 或提供更強 T1/T2 核心錨點並重審；未補前維持 DESIGN_ONLY 並排除雙升格。",
+      "due_date": "2027-01-15",
+      "compensation": "G4 不列入 runtime/enforce/qualification；request package 明文排除 no-anchor 兩機制。",
+      "status": "OPEN_TYPED_DECLARED_NON_BLOCKING",
+      "closed": false,
+      "closed_by_this_amendment": false,
+      "historical_closure_from_prior_room": false,
+      "open_at_amendment_end": true,
+      "blocking_for_exit": false,
+      "amendment_note": "照帳承接，未關閉。本 amendment 僅把 G4 以 2/4 記帳（delegation_decay、evolution_eligibility 標 reference-only，metadata-reviewed, not implementation-proven；permit_interception、effect_reconciliation 排除維持 DESIGN_ONLY）；no-strong-anchor 錨點缺口與 Owner countersign 仍待，另見 R-T2A-03。",
+      "evidence_refs": [
+        {
+          "path": "g4/G4-DISPOSITION-V4.json",
+          "prior_ledger_recorded_sha256": "f2a4bee28f79541e5d141d73c5fd9017f6067e21f1e1184e91a702e3f39d601b",
+          "resolved_ref_from_amendment_room": "../track2-house-full-2026-12-29/g4/G4-DISPOSITION-V4.json",
+          "exists": true,
+          "sha256_recomputed_at_amendment": "f2a4bee28f79541e5d141d73c5fd9017f6067e21f1e1184e91a702e3f39d601b",
+          "pin_match_at_amendment": true
+        },
+        {
+          "path": "g4/G4-SECOND-SEAT-REVIEW.json",
+          "prior_ledger_recorded_sha256": "c0eeab6d0c98c84b858e4276b3e5c8b06716a9cb5ac454f0000cf4269c77bec0",
+          "resolved_ref_from_amendment_room": "../track2-house-full-2026-12-29/g4/G4-SECOND-SEAT-REVIEW.json",
+          "exists": true,
+          "sha256_recomputed_at_amendment": "c0eeab6d0c98c84b858e4276b3e5c8b06716a9cb5ac454f0000cf4269c77bec0",
+          "pin_match_at_amendment": true
+        }
+      ]
+    },
+    {
+      "id": "R-T2V3-03",
+      "category": "ENV_LIMITATION",
+      "origin": "INHERITED_PRIOR_ROOM",
+      "carried_forward_from": {
+        "room": "track2-house-full-2026-12-29",
+        "ledger_ref": "../track2-house-full-2026-12-29/ledger/RESIDUAL-LEDGER.json",
+        "ledger_sha256": "ebc39a143b0fad2fceb3bb6b392051259340138963b83a9570e771765f563a6e",
+        "prior_schema_version": 4,
+        "prior_status": "OPEN_TYPED_DECLARED_NON_BLOCKING",
+        "prior_closed": false,
+        "prior_blocking_for_exit": false
+      },
+      "impact": "V5.5 字典種子標稱 360、實際 356（56+300），delta 4 如實保留；53 個對位中 32 個新詞待審。",
+      "trigger": "Owner/delegate 對 32 新詞與 V5.5 missing 4 行作正式裁定或版本更新。",
+      "due_date": "2027-01-15",
+      "compensation": "V5.5 只作 candidate seed；new terms 標 NEW_TERM_PENDING_REVIEW；不捏造缺 4 行、不把候選當核定。",
+      "status": "OPEN_TYPED_DECLARED_NON_BLOCKING",
+      "closed": false,
+      "closed_by_this_amendment": false,
+      "historical_closure_from_prior_room": false,
+      "open_at_amendment_end": true,
+      "blocking_for_exit": false,
+      "amendment_note": "照帳承接，未關閉。32 個新詞仍待審（另見 R-T2H-02）；本 amendment 未作任何裁定。",
+      "evidence_refs": [
+        {
+          "path": "dictionary/D0-D1-INTERFACE.json",
+          "prior_ledger_recorded_sha256": "cd35e2f4df2d0cd9d751517fd329f323975351968853afd527571ae7ab651033",
+          "resolved_ref_from_amendment_room": "../track2-house-full-2026-12-29/dictionary/D0-D1-INTERFACE.json",
+          "exists": true,
+          "sha256_recomputed_at_amendment": "cd35e2f4df2d0cd9d751517fd329f323975351968853afd527571ae7ab651033",
+          "pin_match_at_amendment": true
+        },
+        {
+          "path": "dictionary/NEW-TERMS-PENDING.tsv",
+          "prior_ledger_recorded_sha256": "48c9cd8c1eb91f402caa7621b029a21824b9d855a747bc562cd1802333268df6",
+          "resolved_ref_from_amendment_room": "../track2-house-full-2026-12-29/dictionary/NEW-TERMS-PENDING.tsv",
+          "exists": true,
+          "sha256_recomputed_at_amendment": "48c9cd8c1eb91f402caa7621b029a21824b9d855a747bc562cd1802333268df6",
+          "pin_match_at_amendment": true
+        }
+      ]
+    },
+    {
+      "id": "R-T2V3-04",
+      "category": "INHERITED_OPEN_HOLD",
+      "origin": "INHERITED_PRIOR_ROOM",
+      "carried_forward_from": {
+        "room": "track2-house-full-2026-12-29",
+        "ledger_ref": "../track2-house-full-2026-12-29/ledger/RESIDUAL-LEDGER.json",
+        "ledger_sha256": "ebc39a143b0fad2fceb3bb6b392051259340138963b83a9570e771765f563a6e",
+        "prior_schema_version": 4,
+        "prior_status": "OPEN_TYPED_DECLARED_NON_BLOCKING",
+        "prior_closed": false,
+        "prior_blocking_for_exit": false
+      },
+      "impact": "166 正式 AMBP AC 全數維持 NOT_RUN；本票僅凍結分母 166/35/131 並完成 166 件 DESIGN_ONLY dry-run 收據；12 OPEN_HOLD 全數仍開。",
+      "trigger": "Owner 授權正式執行環境與 12 OPEN_HOLD 解鎖條件；在此之前 dry-run 不等於正式驗收。",
+      "due_date": "2027-01-15",
+      "compensation": "formal_execution_status=NOT_RUN；actual_formal_runs=0；不冒充 PASS；12 HOLD 逐條列 Owner gate。",
+      "status": "OPEN_TYPED_DECLARED_NON_BLOCKING",
+      "closed": false,
+      "closed_by_this_amendment": false,
+      "historical_closure_from_prior_room": false,
+      "open_at_amendment_end": true,
+      "blocking_for_exit": false,
+      "amendment_note": "照帳承接，未關閉。166 正式 AMBP AC 仍全數 NOT_RUN，12 OPEN_HOLD 仍全開（closed=0）；本 amendment 的 166 行 watermarked 檔僅為 DESIGN_ONLY dry-run 衍生收據，不得引為正式驗收證據。",
+      "evidence_refs": [
+        {
+          "path": "acceptance/AC-166-TRACEABILITY-FULL.json",
+          "prior_ledger_recorded_sha256": "8cc7df5d4e16a9b750c8fa5c529c62ded747ec87436393716a4409bdfe7b19c5",
+          "resolved_ref_from_amendment_room": "../track2-house-full-2026-12-29/acceptance/AC-166-TRACEABILITY-FULL.json",
+          "exists": true,
+          "sha256_recomputed_at_amendment": "8cc7df5d4e16a9b750c8fa5c529c62ded747ec87436393716a4409bdfe7b19c5",
+          "pin_match_at_amendment": true
+        },
+        {
+          "path": "acceptance/DRYRUN-RECEIPTS.json",
+          "prior_ledger_recorded_sha256": "aa4c19c2f142a35d9d54f5d9e20baf04754699826d32d295267dbb2820b63ff4",
+          "resolved_ref_from_amendment_room": "../track2-house-full-2026-12-29/acceptance/DRYRUN-RECEIPTS.json",
+          "exists": true,
+          "sha256_recomputed_at_amendment": "aa4c19c2f142a35d9d54f5d9e20baf04754699826d32d295267dbb2820b63ff4",
+          "pin_match_at_amendment": true
+        },
+        {
+          "path": "acceptance/OPEN-HOLD-DISPOSITIONS.json",
+          "prior_ledger_recorded_sha256": "786648f6711184dfd5c611f714f996770018eb0a340d08d75f64c7ab1ba181a2",
+          "resolved_ref_from_amendment_room": "../track2-house-full-2026-12-29/acceptance/OPEN-HOLD-DISPOSITIONS.json",
+          "exists": true,
+          "sha256_recomputed_at_amendment": "786648f6711184dfd5c611f714f996770018eb0a340d08d75f64c7ab1ba181a2",
+          "pin_match_at_amendment": true
+        }
+      ]
+    },
+    {
+      "id": "R-T2V3-05",
+      "category": "NOT_RUN_RESOURCE",
+      "origin": "INHERITED_PRIOR_ROOM",
+      "carried_forward_from": {
+        "room": "track2-house-full-2026-12-29",
+        "ledger_ref": "../track2-house-full-2026-12-29/ledger/RESIDUAL-LEDGER.json",
+        "ledger_sha256": "ebc39a143b0fad2fceb3bb6b392051259340138963b83a9570e771765f563a6e",
+        "prior_schema_version": 4,
+        "prior_status": "OPEN_TYPED_DECLARED_NON_BLOCKING",
+        "prior_closed": false,
+        "prior_blocking_for_exit": false
+      },
+      "impact": "E1 HOLON 前次真跑 12 組+4 演練仍 E1_PROMOTION_ELIGIBLE=false；無跨家族 calibrated checker、native token cost UNKNOWN、shared Go 0；本票未重跑 E1。",
+      "trigger": "取得 calibrated cross-family checker 與 instrumented native token cost。",
+      "due_date": "2027-01-15",
+      "compensation": "不宣稱 E1 增益；保留原 E1 證據；本票不重複耗用。",
+      "status": "OPEN_TYPED_DECLARED_NON_BLOCKING",
+      "closed": false,
+      "closed_by_this_amendment": false,
+      "historical_closure_from_prior_room": false,
+      "open_at_amendment_end": true,
+      "blocking_for_exit": false,
+      "amendment_note": "照帳承接，未關閉。E1 HOLON 仍 E1_PROMOTION_ELIGIBLE=false，本 amendment 未重跑、未耗用。",
+      "evidence_refs": [
+        {
+          "path": "../track2-closure-2026-12-29/holon/E1-HOLON-REAL-RESULT.json",
+          "prior_ledger_recorded_sha256": "3c57a3337acbb2a694b7880ef199a5e512fd9be7ad8eebde453f90e334dc8884",
+          "resolved_ref_from_amendment_room": "../track2-closure-2026-12-29/holon/E1-HOLON-REAL-RESULT.json",
+          "exists": true,
+          "sha256_recomputed_at_amendment": "3c57a3337acbb2a694b7880ef199a5e512fd9be7ad8eebde453f90e334dc8884",
+          "pin_match_at_amendment": true
+        }
+      ]
+    },
+    {
+      "id": "R-T2V3-06",
+      "category": "DEPENDENCY",
+      "origin": "INHERITED_PRIOR_ROOM",
+      "carried_forward_from": {
+        "room": "track2-house-full-2026-12-29",
+        "ledger_ref": "../track2-house-full-2026-12-29/ledger/RESIDUAL-LEDGER.json",
+        "ledger_sha256": "ebc39a143b0fad2fceb3bb6b392051259340138963b83a9570e771765f563a6e",
+        "prior_schema_version": 4,
+        "prior_status": "CLOSED_BY_TRACK1_REAL_SHADOW_BACKFLOW_AND_CLOSED_LOOP",
+        "prior_closed": true,
+        "prior_blocking_for_exit": false
+      },
+      "impact": "前次 shadow 回流 0 筆已由真數據取代：Track1 shadow 116 真件（115 v3 + 1 work order）三數 0/0/0；Track2 接收、核對、RCA 一輪閉環，round2 recheck 同為 0/0/0。",
+      "trigger": "已達成；未來新 Track1 回流依 BACKFLOW-FORMAT-V1 常態接收並另開新 cycle。",
+      "due_date": "2027-01-15",
+      "compensation": "無需補償；保留 raw verbatim、逐件表與 receipt；不把 Track1 shadow 當 enforce 或 formal qualification。",
+      "status": "CLOSED_BY_TRACK1_REAL_SHADOW_BACKFLOW_AND_CLOSED_LOOP",
+      "closed": true,
+      "closed_by_this_amendment": false,
+      "historical_closure_from_prior_room": true,
+      "open_at_amendment_end": false,
+      "blocking_for_exit": false,
+      "amendment_note": "照實保留前 room 歷史狀態：closed=true（前 room 由 Track1 真 shadow 回流關閉）。本 amendment 不新關任何一筆；此歷史關閉非本 amendment 的關閉，也不代表任何其他殘餘已關。",
+      "evidence_refs": [
+        {
+          "path": "shadow/BACKFLOW-INGESTION-RECEIPT.json",
+          "prior_ledger_recorded_sha256": "170bae5ee5481b945b794aca9396c8421ba01cdb8bf8f93a34be956419dea285",
+          "resolved_ref_from_amendment_room": "../track2-house-full-2026-12-29/shadow/BACKFLOW-INGESTION-RECEIPT.json",
+          "exists": true,
+          "sha256_recomputed_at_amendment": "170bae5ee5481b945b794aca9396c8421ba01cdb8bf8f93a34be956419dea285",
+          "pin_match_at_amendment": true
+        },
+        {
+          "path": "shadow/BACKFLOW-RCA-CYCLE.json",
+          "prior_ledger_recorded_sha256": "d742f3a4317161e87155ca7ac6bd04a4cfeedb8451a94d28b116f755e2ba6f05",
+          "resolved_ref_from_amendment_room": "../track2-house-full-2026-12-29/shadow/BACKFLOW-RCA-CYCLE.json",
+          "exists": true,
+          "sha256_recomputed_at_amendment": "d742f3a4317161e87155ca7ac6bd04a4cfeedb8451a94d28b116f755e2ba6f05",
+          "pin_match_at_amendment": true
+        },
+        {
+          "path": "shadow/BACKFLOW-RECHECK-ROUND2.json",
+          "prior_ledger_recorded_sha256": "82aa25ad856cd666eaf86bfc3dd90926be685f1436fbc17037fad2c995a470aa",
+          "resolved_ref_from_amendment_room": "../track2-house-full-2026-12-29/shadow/BACKFLOW-RECHECK-ROUND2.json",
+          "exists": true,
+          "sha256_recomputed_at_amendment": "82aa25ad856cd666eaf86bfc3dd90926be685f1436fbc17037fad2c995a470aa",
+          "pin_match_at_amendment": true
+        }
+      ]
+    },
+    {
+      "id": "R-T2V3-07",
+      "category": "ENV_LIMITATION",
+      "origin": "INHERITED_PRIOR_ROOM",
+      "carried_forward_from": {
+        "room": "track2-house-full-2026-12-29",
+        "ledger_ref": "../track2-house-full-2026-12-29/ledger/RESIDUAL-LEDGER.json",
+        "ledger_sha256": "ebc39a143b0fad2fceb3bb6b392051259340138963b83a9570e771765f563a6e",
+        "prior_schema_version": 4,
+        "prior_status": "OPEN_TYPED_DECLARED_NON_BLOCKING",
+        "prior_closed": false,
+        "prior_blocking_for_exit": false
+      },
+      "impact": "G4 與 whole-delivery 第二席皆為 fresh-context native subagent，same-model bounded；非跨家族獨立，也不是 Owner countersign。",
+      "trigger": "Owner 另行安排跨家族外部審查。",
+      "due_date": "2027-01-15",
+      "compensation": "所有 review 明文標 SAME_MODEL_BOUNDED；不宣稱 cross-family independent。",
+      "status": "OPEN_TYPED_DECLARED_NON_BLOCKING",
+      "closed": false,
+      "closed_by_this_amendment": false,
+      "historical_closure_from_prior_room": false,
+      "open_at_amendment_end": true,
+      "blocking_for_exit": false,
+      "amendment_note": "照帳承接，未關閉。本 amendment 的審查席次仍為 same-model bounded（非跨家族獨立、非 Owner countersign）；runtime 消費前跨家族第二席硬門見 R-T2A-01。",
+      "evidence_refs": [
+        {
+          "path": "g4/G4-SECOND-SEAT-REVIEW.json",
+          "prior_ledger_recorded_sha256": "c0eeab6d0c98c84b858e4276b3e5c8b06716a9cb5ac454f0000cf4269c77bec0",
+          "resolved_ref_from_amendment_room": "../track2-house-full-2026-12-29/g4/G4-SECOND-SEAT-REVIEW.json",
+          "exists": true,
+          "sha256_recomputed_at_amendment": "c0eeab6d0c98c84b858e4276b3e5c8b06716a9cb5ac454f0000cf4269c77bec0",
+          "pin_match_at_amendment": true
+        },
+        {
+          "path": "review/INDEPENDENT-SECOND-SEAT-REVIEW.json",
+          "prior_ledger_recorded_sha256": "076eb74a959b1bb78334b345d7ed259479ea16eb9f19ec368c1d467d00aaff41",
+          "resolved_ref_from_amendment_room": "../track2-house-full-2026-12-29/review/INDEPENDENT-SECOND-SEAT-REVIEW.json",
+          "exists": true,
+          "sha256_recomputed_at_amendment": "6913db2d2d6a8968830d3d7073804a5939e859b192075a8c183599a45b75e972",
+          "pin_match_at_amendment": false,
+          "anomaly_ref": "O-LEDGER-01",
+          "anomaly_note": "Prior SAME-MODEL-BOUNDED sealed ledger recorded a sha256 that matches the prior attempt-02 snapshot review/attempts/ATTEMPT-02/INDEPENDENT-SECOND-SEAT-REVIEW.json, while the path field names the final attempt-03 review/INDEPENDENT-SECOND-SEAT-REVIEW.json. Prior room is read-only; recorded value kept verbatim, no silent override, status unaffected."
+        }
+      ]
+    },
+    {
+      "id": "R-T2V3-08",
+      "category": "ENV_LIMITATION",
+      "origin": "INHERITED_PRIOR_ROOM",
+      "carried_forward_from": {
+        "room": "track2-house-full-2026-12-29",
+        "ledger_ref": "../track2-house-full-2026-12-29/ledger/RESIDUAL-LEDGER.json",
+        "ledger_sha256": "ebc39a143b0fad2fceb3bb6b392051259340138963b83a9570e771765f563a6e",
+        "prior_schema_version": 4,
+        "prior_status": "MITIGATED_BY_ADDITIVE_BATCH_OPEN_FOR_SEALED_V3",
+        "prior_closed": false,
+        "prior_blocking_for_exit": false
+      },
+      "impact": "sealed v3 仍保留 top skeleton 38/115（不改封存 bytes）；新 additive 12 件 top 1/12、combined 38/127=29.92% < 38/115=33.04%，mutation 432/432（36 類）、shuffle 48/48、shell residual 0。",
+      "trigger": "若 Owner 要求 v3 本體降骨架，需另授權新版本重產（本票禁止重產 v3）。",
+      "due_date": "2027-01-15",
+      "compensation": "additive 批已達標且不改 v3；v3 原殘餘照列不冒充已修。",
+      "status": "MITIGATED_BY_ADDITIVE_BATCH_OPEN_FOR_SEALED_V3",
+      "closed": false,
+      "closed_by_this_amendment": false,
+      "historical_closure_from_prior_room": false,
+      "open_at_amendment_end": true,
+      "blocking_for_exit": false,
+      "amendment_note": "照帳承接，未關閉。sealed v3 top skeleton 38/115 原殘餘照列；本 amendment 不改封存 bytes、不重產 v3。",
+      "evidence_refs": [
+        {
+          "path": "skeleton/SKELETON-DIVERSITY-REPORT.json",
+          "prior_ledger_recorded_sha256": "9c216307ae6b4e25ec06bc0cad79fea8fdcbaec48dd3c268e9149040d889937d",
+          "resolved_ref_from_amendment_room": "../track2-house-full-2026-12-29/skeleton/SKELETON-DIVERSITY-REPORT.json",
+          "exists": true,
+          "sha256_recomputed_at_amendment": "9c216307ae6b4e25ec06bc0cad79fea8fdcbaec48dd3c268e9149040d889937d",
+          "pin_match_at_amendment": true
+        },
+        {
+          "path": "skeleton/SUPPLY-RECEIPT.json",
+          "prior_ledger_recorded_sha256": "193c0a3dcad1c7f2df1e52022b47a771cb991e3a4f18acbd6df93931ebccbf97",
+          "resolved_ref_from_amendment_room": "../track2-house-full-2026-12-29/skeleton/SUPPLY-RECEIPT.json",
+          "exists": true,
+          "sha256_recomputed_at_amendment": "193c0a3dcad1c7f2df1e52022b47a771cb991e3a4f18acbd6df93931ebccbf97",
+          "pin_match_at_amendment": true
+        }
+      ]
+    },
+    {
+      "id": "R-T2H-01",
+      "category": "TYPED_DEFERRAL",
+      "origin": "INHERITED_PRIOR_ROOM",
+      "carried_forward_from": {
+        "room": "track2-house-full-2026-12-29",
+        "ledger_ref": "../track2-house-full-2026-12-29/ledger/RESIDUAL-LEDGER.json",
+        "ledger_sha256": "ebc39a143b0fad2fceb3bb6b392051259340138963b83a9570e771765f563a6e",
+        "prior_schema_version": 4,
+        "prior_status": "OPEN_TYPED_DECLARED_NON_BLOCKING",
+        "prior_closed": false,
+        "prior_blocking_for_exit": false
+      },
+      "impact": "C11 皇極經世正文隔離未取得，僅數表結構/提要與卷十三隔離樣本。",
+      "trigger": "Owner 授權完整指定版本與權利快照後解鎖。",
+      "due_date": "2027-01-15",
+      "compensation": "維持 STRUCTURE_ONLY；不宣稱全量；不堵他格。",
+      "status": "OPEN_TYPED_DECLARED_NON_BLOCKING",
+      "closed": false,
+      "closed_by_this_amendment": false,
+      "historical_closure_from_prior_room": false,
+      "open_at_amendment_end": true,
+      "blocking_for_exit": false,
+      "amendment_note": "照帳承接，未關閉。與 R-T2V3-01 同為 P-D10 皇極經世正文隔離 open 部分。",
+      "evidence_refs": []
+    },
+    {
+      "id": "R-T2H-02",
+      "category": "TERM_REVIEW_PENDING",
+      "origin": "INHERITED_PRIOR_ROOM",
+      "carried_forward_from": {
+        "room": "track2-house-full-2026-12-29",
+        "ledger_ref": "../track2-house-full-2026-12-29/ledger/RESIDUAL-LEDGER.json",
+        "ledger_sha256": "ebc39a143b0fad2fceb3bb6b392051259340138963b83a9570e771765f563a6e",
+        "prior_schema_version": 4,
+        "prior_status": "OPEN_TYPED_DECLARED_NON_BLOCKING",
+        "prior_closed": false,
+        "prior_blocking_for_exit": false
+      },
+      "impact": "32 個新語料術語待 Owner/delegate 審查；HY-LTK 15 命中/8 unique 僅候選未證明。",
+      "trigger": "Owner 詞表審查或版本治理。",
+      "due_date": "2027-01-15",
+      "compensation": "全部標 PENDING_REVIEW / UNPROVEN；不作 decision basis。",
+      "status": "OPEN_TYPED_DECLARED_NON_BLOCKING",
+      "closed": false,
+      "closed_by_this_amendment": false,
+      "historical_closure_from_prior_room": false,
+      "open_at_amendment_end": true,
+      "blocking_for_exit": false,
+      "amendment_note": "照帳承接，未關閉。與 R-T2V3-03 同為 32 新詞待審。",
+      "evidence_refs": []
+    },
+    {
+      "id": "R-T2H-03",
+      "category": "POLICY_LIMIT",
+      "origin": "INHERITED_PRIOR_ROOM",
+      "carried_forward_from": {
+        "room": "track2-house-full-2026-12-29",
+        "ledger_ref": "../track2-house-full-2026-12-29/ledger/RESIDUAL-LEDGER.json",
+        "ledger_sha256": "ebc39a143b0fad2fceb3bb6b392051259340138963b83a9570e771765f563a6e",
+        "prior_schema_version": 4,
+        "prior_status": "OPEN_TYPED_DECLARED_NON_BLOCKING",
+        "prior_closed": false,
+        "prior_blocking_for_exit": false
+      },
+      "impact": "L2 授權不明與 L3 商業課程只登記不取得；商業課程原文本票未讀、未複製、未上公開 repo。",
+      "trigger": "若未來要取得，需另授權與權利審核；L2/L3 不得偷渡進 corpus。",
+      "due_date": "2027-01-15",
+      "compensation": "維持 registered_only；不影響 L0/L1 11+1 覆蓋。",
+      "status": "OPEN_TYPED_DECLARED_NON_BLOCKING",
+      "closed": false,
+      "closed_by_this_amendment": false,
+      "historical_closure_from_prior_room": false,
+      "open_at_amendment_end": true,
+      "blocking_for_exit": false,
+      "amendment_note": "照帳承接，未關閉。",
+      "evidence_refs": []
+    },
+    {
+      "id": "R-T2H-04",
+      "category": "OWNER_DECISION_PENDING",
+      "origin": "INHERITED_PRIOR_ROOM",
+      "carried_forward_from": {
+        "room": "track2-house-full-2026-12-29",
+        "ledger_ref": "../track2-house-full-2026-12-29/ledger/RESIDUAL-LEDGER.json",
+        "ledger_sha256": "ebc39a143b0fad2fceb3bb6b392051259340138963b83a9570e771765f563a6e",
+        "prior_schema_version": 4,
+        "prior_status": "OPEN_TYPED_DECLARED_NON_BLOCKING",
+        "prior_closed": false,
+        "prior_blocking_for_exit": false
+      },
+      "impact": "雙升格條件式預授權呈請待 Owner 一次 accept/reject；agent 未代簽、未執行任何升格。",
+      "trigger": "Owner 回覆 ACCEPT 或 REJECT。",
+      "due_date": "2027-01-15",
+      "compensation": "全部維持 TEST_ENV_ONLY/DESIGN_ONLY；停點。",
+      "status": "OPEN_TYPED_DECLARED_NON_BLOCKING",
+      "closed": false,
+      "closed_by_this_amendment": false,
+      "historical_closure_from_prior_room": false,
+      "open_at_amendment_end": true,
+      "blocking_for_exit": false,
+      "amendment_note": "照帳承接，未關閉。Owner 2026-12-29 就本 amendment 作出修正接受指示一事已入本 amendment 自身帳目；該指示不關閉本項 original 呈請待決紀錄，本項照帳不關，亦不作為任何其他殘餘的關閉依據。",
+      "evidence_refs": []
+    },
+    {
+      "id": "R-T2H-05",
+      "category": "PUBLICATION_BOUNDARY",
+      "origin": "INHERITED_PRIOR_ROOM",
+      "carried_forward_from": {
+        "room": "track2-house-full-2026-12-29",
+        "ledger_ref": "../track2-house-full-2026-12-29/ledger/RESIDUAL-LEDGER.json",
+        "ledger_sha256": "ebc39a143b0fad2fceb3bb6b392051259340138963b83a9570e771765f563a6e",
+        "prior_schema_version": 4,
+        "prior_status": "OPEN_TYPED_DECLARED_NON_BLOCKING",
+        "prior_closed": false,
+        "prior_blocking_for_exit": false
+      },
+      "impact": "本票未授權對外發布/上推；前次公開 repo 讀回屬前次 acceptance，本次新增證據未公開。",
+      "trigger": "Owner 另行明示授權公開且完成 secret/L1 exclusion scan。",
+      "due_date": "2027-01-15",
+      "compensation": "本機保存；L1 CBETA 與 L3 永不進公開 repo。",
+      "status": "OPEN_TYPED_DECLARED_NON_BLOCKING",
+      "closed": false,
+      "closed_by_this_amendment": false,
+      "historical_closure_from_prior_room": false,
+      "open_at_amendment_end": true,
+      "blocking_for_exit": false,
+      "amendment_note": "照帳承接，未關閉。本 amendment 同樣未授權對外發布。",
+      "evidence_refs": []
+    },
+    {
+      "id": "R-T2H-06",
+      "category": "G4_OWNER_COUNTERSIGN_PENDING",
+      "origin": "INHERITED_PRIOR_ROOM",
+      "carried_forward_from": {
+        "room": "track2-house-full-2026-12-29",
+        "ledger_ref": "../track2-house-full-2026-12-29/ledger/RESIDUAL-LEDGER.json",
+        "ledger_sha256": "ebc39a143b0fad2fceb3bb6b392051259340138963b83a9570e771765f563a6e",
+        "prior_schema_version": 4,
+        "prior_status": "OPEN_TYPED_DECLARED_NON_BLOCKING",
+        "prior_closed": false,
+        "prior_blocking_for_exit": false
+      },
+      "impact": "G4 2 個 reference-only、2 個 no-anchor，Owner countersign 尚未簽；dual_promotion_allowed=false。",
+      "trigger": "Owner countersign 或補錨重審。",
+      "due_date": "2027-01-15",
+      "compensation": "G4 排除於任何 runtime/enforce/qualification；請求包範圍明列。",
+      "status": "OPEN_TYPED_DECLARED_NON_BLOCKING",
+      "closed": false,
+      "closed_by_this_amendment": false,
+      "historical_closure_from_prior_room": false,
+      "open_at_amendment_end": true,
+      "blocking_for_exit": false,
+      "amendment_note": "照帳承接，未關閉。本 amendment 依 Owner 指示把 G4 以 2/4 記帳，但 Owner countersign 與更強錨點仍待；見 R-T2A-03。",
+      "evidence_refs": []
+    },
+    {
+      "id": "R-T2A-01",
+      "category": "RUNTIME_CONSUMPTION_HARD_GATE_UNMET",
+      "origin": "NEW_IN_THIS_AMENDMENT",
+      "impact": "Runtime 跨家族第二席硬門未滿足：本 amendment 可得的審查席次仍為 same-model bounded（另見 R-T2V3-07），無跨家族獨立第二席 blocking=0 紀錄；因此 runtime_consumption_allowed=false，本次升格僅及 reference-layer non-runtime（qualified-reference + TEST_ENV_ONLY + non-runtime），不得作任何 runtime 消費。",
+      "trigger": "未來若要求 runtime 消費：需跨家族獨立第二席審查 verdict ACCEPT 且 blocking=0、護欄實測通過、另案 Owner 授權；未滿足前硬門維持關閉（fail-closed）。",
+      "due_date": "2027-01-28",
+      "compensation": "維持 non-runtime reference-layer；runtime_consumption_allowed=false；任何 runtime 消費請求一律拒絕並記事件；不因 reference 升格而放寬。",
+      "status": "OPEN_TYPED_DECLARED_NON_BLOCKING",
+      "closed": false,
+      "closed_by_this_amendment": false,
+      "historical_closure_from_prior_room": false,
+      "open_at_amendment_end": true,
+      "blocking_for_exit": false,
+      "runtime_consumption_allowed": false,
+      "evidence_refs": [
+        {
+          "path": "preflight/OWNER-DIRECTIVE-2026-12-29.json",
+          "role": "owner directive (authority for watermark + keep-open)",
+          "exists": true,
+          "sha256": "dd874ba7b94e813edfb20205356e344df7df345043df3ae509ded37a184cac0c"
+        },
+        {
+          "path": "control/GOAL_CARD.json",
+          "role": "amendment goal card",
+          "exists": true,
+          "sha256": "2e67ab028aaeb04fc769c4c7f9d5eb36ff5a0c4ad6d831eb22ab4dc8f7e006fe"
+        },
+        {
+          "path": "watermarks/DRYRUN-166-WATERMARKED.jsonl",
+          "role": "166 dry-run watermarked derivative (DESIGN_ONLY, not formal acceptance evidence)",
+          "exists": true,
+          "sha256": "540fa9c738fefbab08e2ca4a5bd81a118c1b3e57f8b64ec35a0ef51c791af27a",
+          "bytes": 507152
+        },
+        {
+          "path": "../track2-house-full-2026-12-29/review/INDEPENDENT-SECOND-SEAT-REVIEW.json",
+          "role": "prior second-seat review (read-only)",
+          "exists": true,
+          "sha256": "6913db2d2d6a8968830d3d7073804a5939e859b192075a8c183599a45b75e972"
+        }
+      ],
+      "amendment_note": "本 amendment 新增的 open typed 殘餘；未關閉、不 blocking 本次 amendment 交件，但硬性擋住任何 runtime 消費。"
+    },
+    {
+      "id": "R-T2A-02",
+      "category": "EXPIRY_AND_REJUDGE_TRIGGER_PENDING",
+      "origin": "NEW_IN_THIS_AMENDMENT",
+      "impact": "到期／重判 trigger 尚未觸發：shadow 累積 300 件未達、166 formal 尚未執行、30 天無觸發事件窗口（自 2026-12-29 起算至 2027-01-28）尚未到期；下一次重判層級與標籤到期降回 DESIGN_ONLY 之判定尚待未來觸發。",
+      "trigger": "任一觸發即重判：shadow 累積 300 件 → 自動重判下一層；166 formal 執行 → 自動重判下一層；30 天（2027-01-28）無觸發事件 → 標籤到期自動降回 DESIGN_ONLY。",
+      "due_date": "2027-01-28",
+      "compensation": "在觸發前維持當前 reference-layer 標籤與 TEST_ENV_ONLY 上限；到期未觸發即降回 DESIGN_ONLY；重判／降回不需 Owner 按壓，但須留收據與事件呈報。",
+      "status": "OPEN_TYPED_DECLARED_NON_BLOCKING",
+      "closed": false,
+      "closed_by_this_amendment": false,
+      "historical_closure_from_prior_room": false,
+      "open_at_amendment_end": true,
+      "blocking_for_exit": false,
+      "evidence_refs": [
+        {
+          "path": "preflight/OWNER-DIRECTIVE-2026-12-29.json",
+          "role": "owner directive (authority for watermark + keep-open)",
+          "exists": true,
+          "sha256": "dd874ba7b94e813edfb20205356e344df7df345043df3ae509ded37a184cac0c"
+        },
+        {
+          "path": "control/GOAL_CARD.json",
+          "role": "amendment goal card",
+          "exists": true,
+          "sha256": "2e67ab028aaeb04fc769c4c7f9d5eb36ff5a0c4ad6d831eb22ab4dc8f7e006fe"
+        }
+      ],
+      "amendment_note": "本 amendment 新增的 open typed 殘餘；trigger 未發生前不得宣稱重判或到期已完成。"
+    },
+    {
+      "id": "R-T2A-03",
+      "category": "G4_PARTIAL_ACCOUNTING_REFERENCE_ONLY",
+      "origin": "NEW_IN_THIS_AMENDMENT",
+      "impact": "G4 僅 2/4 記帳：delegation_decay、evolution_eligibility 標 reference-only（metadata-reviewed, not implementation-proven）；permit_interception、effect_reconciliation 排除並維持 DESIGN_ONLY；分母 4 保留、typed trigger 保留，未寫全 MET、不宣稱 4/4。原 R-T2V3-02／R-T2H-06 之 no-strong-anchor 與 Owner countersign 缺口照帳未關。",
+      "trigger": "Owner countersign、補更強 T1/T2 核心錨點並重審，或實作層證據（implementation-proven）另行呈報；在此之前維持 2/4 與 typed trigger。",
+      "due_date": "2027-01-28",
+      "compensation": "G4 2/4 僅 reference-only metadata-reviewed not implementation-proven；兩件排除維持 DESIGN_ONLY；不列入 runtime／enforce／qualification；不寫全 MET。",
+      "status": "OPEN_TYPED_DECLARED_NON_BLOCKING",
+      "closed": false,
+      "closed_by_this_amendment": false,
+      "historical_closure_from_prior_room": false,
+      "open_at_amendment_end": true,
+      "blocking_for_exit": false,
+      "g4_accounting": {
+        "denominator": 4,
+        "reference_only": [
+          "delegation_decay",
+          "evolution_eligibility"
+        ],
+        "reference_only_count": 2,
+        "reference_only_qualifier": "metadata-reviewed, not implementation-proven",
+        "excluded_design_only": [
+          "permit_interception",
+          "effect_reconciliation"
+        ],
+        "excluded_design_only_count": 2,
+        "all_met_claimed": false,
+        "typed_trigger_preserved": true
+      },
+      "evidence_refs": [
+        {
+          "path": "preflight/OWNER-DIRECTIVE-2026-12-29.json",
+          "role": "owner directive (authority for watermark + keep-open)",
+          "exists": true,
+          "sha256": "dd874ba7b94e813edfb20205356e344df7df345043df3ae509ded37a184cac0c"
+        },
+        {
+          "path": "../track2-house-full-2026-12-29/g4/G4-DISPOSITION-V4.json",
+          "role": "prior G4 disposition (read-only)",
+          "exists": true,
+          "sha256": "f2a4bee28f79541e5d141d73c5fd9017f6067e21f1e1184e91a702e3f39d601b"
+        },
+        {
+          "path": "../track2-house-full-2026-12-29/g4/G4-SECOND-SEAT-REVIEW.json",
+          "role": "prior G4 second-seat review (read-only)",
+          "exists": true,
+          "sha256": "c0eeab6d0c98c84b858e4276b3e5c8b06716a9cb5ac454f0000cf4269c77bec0"
+        }
+      ],
+      "amendment_note": "本 amendment 新增的 open typed 殘餘；G4 以 2/4 記帳並保留 typed trigger。"
+    },
+    {
+      "id": "R-T2A-04",
+      "category": "FORBIDDEN_PREMISE_BOUNDARY",
+      "origin": "NEW_IN_THIS_AMENDMENT",
+      "impact": "本升格僅為 TEST_ENV_ONLY reference-layer（qualified-reference / reference-only，non-runtime），禁止作 S3 組裝／SUNF／enforce／ACC-2／Gen2 前提證據，引用即違規；亦不含對外發布、真錢、憑證。",
+      "trigger": "永久禁止直到另案 Owner 明確授權且完成相應門檻；任何下游無限定 qualified／升格完成／formal PASS 引用即觸發降回 DESIGN_ONLY＋收據＋事件呈報。",
+      "due_date": "2027-01-28",
+      "compensation": "所有引用須帶 watermark 與三件套標籤（qualified-reference + TEST_ENV_ONLY + non-runtime）；下游無限定引用自動降回 DESIGN_ONLY 並留帳；本 lane 未 enforce、未組裝、未發布。",
+      "status": "OPEN_TYPED_DECLARED_NON_BLOCKING",
+      "closed": false,
+      "closed_by_this_amendment": false,
+      "historical_closure_from_prior_room": false,
+      "open_at_amendment_end": true,
+      "blocking_for_exit": false,
+      "forbidden_premise_for": [
+        "S3_ASSEMBLY",
+        "SUNF",
+        "ENFORCE",
+        "ACC-2",
+        "GEN2"
+      ],
+      "evidence_refs": [
+        {
+          "path": "preflight/OWNER-DIRECTIVE-2026-12-29.json",
+          "role": "owner directive (authority for watermark + keep-open)",
+          "exists": true,
+          "sha256": "dd874ba7b94e813edfb20205356e344df7df345043df3ae509ded37a184cac0c"
+        },
+        {
+          "path": "control/GOAL_CARD.json",
+          "role": "amendment goal card",
+          "exists": true,
+          "sha256": "2e67ab028aaeb04fc769c4c7f9d5eb36ff5a0c4ad6d831eb22ab4dc8f7e006fe"
+        },
+        {
+          "path": "watermarks/DRYRUN-166-WATERMARKED.jsonl",
+          "role": "166 dry-run watermarked derivative (DESIGN_ONLY, not formal acceptance evidence)",
+          "exists": true,
+          "sha256": "540fa9c738fefbab08e2ca4a5bd81a118c1b3e57f8b64ec35a0ef51c791af27a",
+          "bytes": 507152
+        },
+        {
+          "path": "../track2-house-full-2026-12-29/ledger/RESIDUAL-LEDGER.json",
+          "role": "prior sealed residual ledger (read-only)",
+          "exists": true,
+          "sha256": "ebc39a143b0fad2fceb3bb6b392051259340138963b83a9570e771765f563a6e"
+        }
+      ],
+      "amendment_note": "本 amendment 新增的 open typed 殘餘；禁止清單跟標籤走。"
+    }
+  ],
+  "observations": [
+    {
+      "id": "O-LEDGER-01",
+      "severity": "INHERITED_EVIDENCE_PIN_MISMATCH_NON_BLOCKING",
+      "summary": "前封存 ledger 的 R-T2V3-07 第二個 evidence_ref 記錄 sha256 076eb74a…；該 sha 對應前 room review/attempts/ATTEMPT-02/INDEPENDENT-SECOND-SEAT-REVIEW.json（存在且相符），但 path 欄位寫成 review/INDEPENDENT-SECOND-SEAT-REVIEW.json（現行 attempt-03 檔 sha256 為 6913db2d…）。本 amendment 唯讀前 room、不改前帳 bytes，照實保留 prior 記錄並在此標註；不影響 R-T2V3-07 open 狀態、不影響任何殘餘計數，也不構成 blocking。",
+      "residual_id": "R-T2V3-07",
+      "prior_ledger_recorded_sha256": "076eb74a959b1bb78334b345d7ed259479ea16eb9f19ec368c1d467d00aaff41",
+      "resolved_prior_attempt_ref": "../track2-house-full-2026-12-29/review/attempts/ATTEMPT-02/INDEPENDENT-SECOND-SEAT-REVIEW.json",
+      "resolved_prior_attempt_sha256": "076eb74a959b1bb78334b345d7ed259479ea16eb9f19ec368c1d467d00aaff41",
+      "named_path_ref": "../track2-house-full-2026-12-29/review/INDEPENDENT-SECOND-SEAT-REVIEW.json",
+      "named_path_current_sha256": "6913db2d2d6a8968830d3d7073804a5939e859b192075a8c183599a45b75e972",
+      "status_effect": "NONE"
+    },
+    {
+      "id": "O-LEDGER-02",
+      "severity": "INHERITED_OPEN_PRESERVED",
+      "summary": "前 room 14 筆全數承接：13 筆 open 照帳維持 open；R-T2V3-06 僅保留前 room 歷史 closed 狀態（historical_closure_from_prior_room=true, closed_by_this_amendment=false）。本 amendment 新關 0 筆。",
+      "status_effect": "NONE"
+    },
+    {
+      "id": "O-LEDGER-03",
+      "severity": "AMENDMENT_NEW_OPEN_TYPED",
+      "summary": "本 amendment 新增 4 筆 open typed 殘餘 R-T2A-01..R-T2A-04（runtime 跨家族第二席硬門未滿足、到期/300件/166 formal 重判 trigger 尚待觸發、G4 2/4 僅 reference-only metadata-reviewed not implementation-proven、禁止作 S3/SUNF/enforce/ACC-2/Gen2 前提證據）；四筆皆 open、blocking_for_exit=false。",
+      "status_effect": "NONE"
+    }
+  ],
+  "forbidden_inferences": [
+    "不得把 dry-run／watermarked 收據當作 166 正式驗收證據或 formal PASS。",
+    "不得把本升格（reference-layer, TEST_ENV_ONLY, non-runtime）當作 runtime 消費資格、S3 組裝、SUNF、enforce、ACC-2、Gen2 前提。",
+    "不得把 G4 2/4 寫成全 MET 或 4/4，亦不得把 reference-only 說成 implementation-proven。",
+    "不得因 Owner 2026-12-29 修正接受指示而宣稱任何殘餘已關；本 amendment 關閉數為 0。",
+    "不得把 R-T2V3-06 的歷史 closed 當成本次新關或當成其他殘餘的關閉依據。"
+  ],
+  "non_exit_rule": "No residual is closed, downgraded, or presented as completed by this amendment; formal qualification/release/assembly/enforce/runtime consumption remain excluded.",
+  "amendment_no_close_attestation": {
+    "closed_by_this_amendment": 0,
+    "no_false_closure": true,
+    "attested_by": "watermark-lane (A03) machine-generated ledger; no Owner signature substituted",
+    "attestation_kind": "MACHINE_GENERATED_FROM_OWNER_DIRECTIVE_AND_PRIOR_SEALED_LEDGER"
+  }
+}

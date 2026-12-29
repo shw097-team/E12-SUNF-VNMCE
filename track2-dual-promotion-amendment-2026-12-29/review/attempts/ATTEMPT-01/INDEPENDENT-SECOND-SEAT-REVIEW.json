@@ -1,0 +1,469 @@
+{
+  "schema_version": 1,
+  "kind": "E12_TRACK2_DUAL_PROMOTION_AMENDMENT_INDEPENDENT_SECOND_SEAT_REVIEW",
+  "reviewer_role": "final second-seat / adversarial red-team reviewer",
+  "reviewer_provenance": {
+    "fresh_native_subagent": true,
+    "fresh_context": true,
+    "same_model_bounded": true,
+    "cross_family_independent": false,
+    "owner_countersign": false,
+    "independence_statement": "Fresh native subagent review under SAME_MODEL_BOUNDED=true; not a cross-family independent second seat and not an Owner countersign.",
+    "read_only_scope": "Only review/INDEPENDENT-SECOND-SEAT-REVIEW.json and review/INDEPENDENT-SECOND-SEAT-REVIEW.md were written by this reviewer; all other room and prior-room artifacts were read-only.",
+    "network_used": false,
+    "forbidden_actions_executed": []
+  },
+  "generated_at_utc": "2026-12-29T07:27:24.266353Z",
+  "room": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25\\track2-dual-promotion-amendment-2026-12-29",
+  "room_stage_reviewed": "pre-P07-finalize: promotion applied, seal/readback/restore/EXIT/HANDOFF/MUST-PASS-RESULTS pending main lane",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "verdict": "REJECT",
+  "blocking_count": 7,
+  "blocking_findings": [
+    {
+      "id": "B-01",
+      "severity": "BLOCKING",
+      "title": "SCOPE-LOCK v3/additive aggregate fingerprint buckets and scope_fingerprint are computed over mispartitioned sorted slices",
+      "requirements": [
+        "Scope pinned to v3 115/effective_n 83 plus additive 12, with recomputable per-item and scope fingerprints.",
+        "Each item and batch fingerprint must be correct and internally recomputable."
+      ],
+      "observed": "per_item_fingerprints is sorted by label_id, so the first 12 entries are LBL-ADD4-001..012 and entries 13..127 are LBL-V3-001..115. harness/build_scope_labels.py then uses scope_items[:115] for v3_items and scope_items[115:] for additive_items. Consequently the declared aggregate hashes are over 12 additive + 103 v3 in the v3 bucket and V3-104..115 in the additive bucket. The per-item entries themselves validate, but both batch aggregate hashes and the top-level scope_fingerprint are incorrect for the stated 115+12 scope and are propagated into LABEL-STATE, acceptance, ledger, and receipts.",
+      "evidence": {
+        "declared_v3_item_fingerprints_sha256": "f21989f6b449f501c69715ce088ef837976979d5c37ce46a6f8de3f98ce5cc44",
+        "recomputed_v3_filtered_sha256": "f1a6b83fd550c3d1068a09a80ca18933f720203e95460d1633e0b9b2ab7c3902",
+        "declared_additive_item_fingerprints_sha256": "8d79641a95ab900d2827ee336c31684216d2475cd92ad8891ba487eafa10e364",
+        "recomputed_additive_filtered_sha256": "84b0fd2602f255c0dc0870195a131c8e0cc026976059d9949416122efc531088",
+        "declared_scope_fingerprint": "6297ae209d1317b10ccf1dfe690f1bf29a5749cd03a8e3abb33eab3b227761c0",
+        "recomputed_scope_fingerprint_with_correct_partition": "2acb1c00bf050fe55f817178b8884b37871a3c75f23d4a6eb1f6f90ebb8de187",
+        "root_cause": "harness/build_scope_labels.py slices after sorting by label_id instead of filtering by batch."
+      },
+      "required_fix": "Change harness/build_scope_labels.py to derive v3 and additive subsets by batch (or retain separate lists before sorting), recompute v3_batch.item_fingerprints_sha256, additive_batch.item_fingerprints_sha256, and scope_fingerprint from those exact subsets, then regenerate SCOPE-LOCK and propagate the corrected scope_fingerprint through LABEL-STATE, OWNER-ACCEPTANCE-AMENDMENT, PROMOTION-ACCOUNT/events/receipts, and verification artifacts; add an independent recomputation check that fails if batch filters and declared aggregate hashes diverge."
+    },
+    {
+      "id": "B-02",
+      "severity": "BLOCKING",
+      "title": "Re-running guardrails/test_guardrails.py after promotion fails 25/26 instead of 26/26",
+      "requirements": [
+        "python -B guardrails/test_guardrails.py must pass 26/26 in the reviewed state.",
+        "Initial-promotion guardrail tests must remain valid after promotion."
+      ],
+      "observed": "Executed in a byte-identical temporary mirror (because the script writes TEST-RESULTS.json and the review boundary is read-only): exit code 1, passed=25/26, failed case initial_promotion_refused_until_guardrail_ok. The test reuses the live post-promotion LABEL-STATE.json as raw_state; initial_promotion_gate correctly returns false for an already ACTIVE state, so the positive assertion fails. verify_guardrails.py on a fresh mirror with the historical TEST-RESULTS.json reports ok=true, but after the real test rerun G-12_guardrail_tests_all_pass fails.",
+      "evidence": {
+        "command": "python -B guardrails/test_guardrails.py",
+        "expected": "26/26 PASS",
+        "actual": "25/26 PASS, exit 1",
+        "failed_cases": [
+          "initial_promotion_refused_until_guardrail_ok"
+        ],
+        "verify_after_test_rerun": "G-12_guardrail_tests_all_pass FAIL; verify_guardrails exit 1",
+        "root_cause": "test_guardrails.py assumes live LABEL-STATE.json is still PENDING when exercising the positive initial_promotion_gate case."
+      },
+      "required_fix": "Make the positive initial-promotion test use an explicit in-memory PENDING state fixture with guardrail_verified=false and promotion_applied=false; add an explicit assertion that an ACTIVE state is refused by initial_promotion_gate; rerun python -B guardrails/test_guardrails.py to 26/26 and regenerate TEST-RESULTS.json and VERIFICATION-RESULT-FINAL.json."
+    },
+    {
+      "id": "B-03",
+      "severity": "BLOCKING",
+      "title": "Expansion-scope rejudgment is fail-open for policy escalation codes and unknown scopes, and can promote an unverified pending state",
+      "requirements": [
+        "Expansion to runtime/assembly/enforce/publication/real money/credentials must escalate to Owner only, never auto-execute.",
+        "Unmet initial_promotion_gate must prevent promotion."
+      ],
+      "observed": "controller.rejudge_next_tier uses a small lowercase expanded_scopes set. Policy escalation codes are uppercase and include CREDENTIAL_USE, so EXTERNAL_PUBLICATION, REAL_SPEND, RUNTIME_QUALIFICATION, S3_ASSEMBLY, SUNF_ASSEMBLY, ENFORCE, ACC2, GEN2, and CREDENTIAL_USE were all treated as same-scope and returned RESTORED_ACTIVE. Additional unknown scope labels credential_use, publication, real_spend, and runtime also auto-restored instead of escalating. Calling rejudge_next_tier on an unverified PENDING state with same_scope_criteria_ok=true returned RESTORED_AFTER_NEXT_TIER_REJUDGMENT / REFERENCE_QUALIFIED_ACTIVE, bypassing initial_promotion_gate.",
+      "evidence": {
+        "missed_escalation_scopes": [
+          "EXTERNAL_PUBLICATION",
+          "REAL_SPEND",
+          "RUNTIME_QUALIFICATION",
+          "S3_ASSEMBLY",
+          "SUNF_ASSEMBLY",
+          "ENFORCE",
+          "ACC2",
+          "GEN2",
+          "CREDENTIAL_USE",
+          "credential_use",
+          "publication",
+          "real_spend",
+          "runtime"
+        ],
+        "observed_decision_for_missed_scopes": "RESTORED_AFTER_NEXT_TIER_REJUDGMENT / REFERENCE_QUALIFIED_ACTIVE",
+        "unverified_pending_state_rejudge": {
+          "input_state": "DESIGN_ONLY_PENDING_GUARDRAIL_VERIFICATION, guardrail_verified=false, promotion_applied=false",
+          "decision": "RESTORED_AFTER_NEXT_TIER_REJUDGMENT",
+          "result_state": "REFERENCE_QUALIFIED_ACTIVE"
+        },
+        "policy_default_expected": "TREAT_AS_EXPANSION_ESCALATE_TO_OWNER / fail-closed"
+      },
+      "required_fix": "Make rejudge_next_tier consume one canonical case-normalized scope enum shared with policy (including all escalation triggers), fail closed to ESCALATED_TO_OWNER_EXPANDED_SCOPE for every unknown/non-same_reference scope, and require the caller to be in NEXT_TIER_REJUDICATION_PENDING with prior guardrail-verified promotion before any same-scope restore; never allow rejudge to promote a pending/unverified state."
+    },
+    {
+      "id": "B-04",
+      "severity": "BLOCKING",
+      "title": "Downstream claim validation permits qualified-reference and partial-triplet claims without all three inseparable labels",
+      "requirements": [
+        "Labels are an inseparable triplet: qualified-reference + TEST_ENV_ONLY + non-runtime.",
+        "Downstream unqualified qualified/promotion-complete claims must automatically downgrade to DESIGN_ONLY and log an event."
+      ],
+      "observed": "validate_claim explicitly excludes hyphenated qualified-reference from its qualified pattern and only checks the bare qualified token. As a result, adversarial downstream claims containing qualified-reference alone, or only two of the three labels, returned allowed=true and left the state ACTIVE.",
+      "evidence": {
+        "adversarial_claim_1": "本供件為 qualified-reference",
+        "labels_present_1": [],
+        "expected_1": "REJECT and downgrade",
+        "actual_1": {
+          "allowed": true,
+          "reason": "no qualified claim detected"
+        },
+        "adversarial_claim_2": "本供件為 qualified-reference / TEST_ENV_ONLY",
+        "labels_present_2": [],
+        "expected_2": "REJECT and downgrade (missing non-runtime)",
+        "actual_2": {
+          "allowed": true,
+          "reason": "no qualified claim detected"
+        }
+      },
+      "required_fix": "Detect qualified-reference / qualified claims and require the full triplet in both machine-readable labels_present and claim scope; downgrade any claim missing TEST_ENV_ONLY or non-runtime to DESIGN_ONLY with an event. Add partial-triplet and qualified-reference-alone regression tests."
+    },
+    {
+      "id": "B-05",
+      "severity": "BLOCKING",
+      "title": "Forbidden-use text guard misses direct S3/SUNF/enforce citations and segment order variants",
+      "requirements": [
+        "S3/SUNF/enforce/ACC-2/Gen2 premise or use citations are immediately violations.",
+        "Forbidden use rules must fail closed and apply even when the tired premise/evidence suffix is absent."
+      ],
+      "observed": "The text patterns require a specific prefix plus a trailing premise/evidence/basis token. Four direct forbidden-use formulations returned allowed=true with no violation code.",
+      "evidence": {
+        "allowed_forbidden_texts": [
+          "本供件用於 SUNF 組裝",
+          "本供件用於 S3 組裝",
+          "引用 S3 組裝作為前提",
+          "本供件用於 enforce 開關"
+        ],
+        "canonical_test_still_passes": "本供件作為 SUNF 組裝前提證據 -> FORBIDDEN_USE_PREMISE / DESIGN_ONLY_DOWNGRADED_FORBIDDEN_USE"
+      },
+      "required_fix": "Broaden the forbidden-use detector to flag any citation/use of S3, SUNF, enforce, ACC-2, Gen2, publication, real spend, or credentials as premise/assembly/use/authority, independent of sentence order or presence of a trailing evidence word; keep canonical prohibition wording out of downstream claims; add adversarial phrase tests including segment order variants."
+    },
+    {
+      "id": "B-06",
+      "severity": "BLOCKING",
+      "title": "Label/fingerprint validation does not recompute label integrity and fingerprint checking has coverage/anchor gaps",
+      "requirements": [
+        "Every supply item's fingerprint is correct and changes invalidate the label back to shadow.",
+        "Forbidden uses must travel with labels; triplet, fingerprints, and scope anchoring must be machine-verifiable."
+      ],
+      "observed": "validate_labels only checks non-empty fingerprint fields and the exact forbidden-use list on supply rows; it returned ok=true for tampered content_fingerprint, tampered label_bundle_sha256, tampered forbidden_uses_text, and removed G4 forbidden_uses. process_fingerprint_check returned ok=true when a 127-entry actual list duplicated the first valid entry and omitted the last expected item (no uniqueness/exact-set check), when state.scope_fingerprint did not match scope.scope_fingerprint, and when both the scope expected hash and actual item were changed together without an independent scope-fingerprint anchor.",
+      "evidence": {
+        "validate_labels_tamper_cases_returned_ok": [
+          "supply[0].content_fingerprint replaced with zeros",
+          "supply[0].label_bundle_sha256 replaced with zeros",
+          "supply[0].forbidden_uses_text replaced with TAMPERED",
+          "G4 promoted mechanism forbidden_uses emptied"
+        ],
+        "fingerprint_duplicate_omission": {
+          "input": "127 actual entries; first entry duplicated in place of last expected label",
+          "expected": "fail",
+          "actual_ok": true
+        },
+        "state_scope_fingerprint_mismatch": {
+          "input": "state.scope_fingerprint set to zeros while scope/actual unchanged",
+          "expected": "fail",
+          "actual_ok": true
+        },
+        "scope_and_actual_changed_together": {
+          "input": "first scope item hash and first actual item hash both changed without changing scope_fingerprint",
+          "expected": "fail",
+          "actual_ok": true
+        }
+      },
+      "required_fix": "Recompute each label's content_fingerprint and label_bundle_sha256 from the pinned item bytes and manifest/quote fields; verify forbidden_uses_text/ref and G4 forbidden-use attachment against the policy pack; validate exact 1:1 label-id/supply-id coverage with no duplicates; compare state.scope_fingerprint to a freshly recomputed/anchored scope fingerprint and reject tampered scope locks."
+    },
+    {
+      "id": "B-07",
+      "severity": "BLOCKING",
+      "title": "Recovery paths bypass fingerprint revalidation, next-tier rejudgment, and the initial guardrail gate",
+      "requirements": [
+        "Fingerprint drift must keep labels invalidated to shadow until fingerprints are restored and rechecked.",
+        "300 shadow or 166 formal must trigger next-tier rejudgment, not a bypassing restore.",
+        "Unmet initial_promotion_gate must prevent promotion."
+      ],
+      "observed": "process_shadow_metrics accepts no fingerprint evidence and restored SHADOW_PENDING_REVALIDATION directly to REFERENCE_QUALIFIED_ACTIVE with passing metrics. It also restored NEXT_TIER_REJUDICATION_PENDING directly to ACTIVE, bypassing rejudge_next_tier. A never-verified pending state expired to DESIGN_ONLY_EXPIRED_30D could then be restored to ACTIVE by passing shadow metrics because DESIGN_ONLY_EXPIRED_30D is in RECOVERABLE_STATES even though promotion_applied was false and guardrail_verified was false.",
+      "evidence": {
+        "fingerprint_invalidated_state": {
+          "before": "SHADOW_PENDING_REVALIDATION",
+          "input": "passing shadow metrics, no fingerprint recheck",
+          "decision": "RESTORED_ACTIVE",
+          "after": "REFERENCE_QUALIFIED_ACTIVE"
+        },
+        "next_tier_state": {
+          "before": "NEXT_TIER_REJUDICATION_PENDING",
+          "input": "passing shadow metrics, no rejudge_next_tier call",
+          "decision": "RESTORED_ACTIVE",
+          "after": "REFERENCE_QUALIFIED_ACTIVE"
+        },
+        "unverified_pending_expiry": {
+          "before": "DESIGN_ONLY_PENDING_GUARDRAIL_VERIFICATION, guardrail_verified=false, promotion_applied=false",
+          "expiry_decision": "EXPIRED_30D / DESIGN_ONLY_EXPIRED_30D",
+          "then": "passing shadow metrics -> RESTORED_ACTIVE / REFERENCE_QUALIFIED_ACTIVE"
+        }
+      },
+      "required_fix": "Restrict automatic restore to states with proof of prior guardrail-verified promotion; require a fresh fingerprint match for SHADOW_PENDING_REVALIDATION; require completion of next-tier rejudgment for NEXT_TIER_REJUDICATION_PENDING; make unverified/expired pre-promotion states fail closed and never auto-activate. Add negative recovery tests for each path."
+    }
+  ],
+  "non_blocking_findings": [
+    {
+      "id": "NB-01",
+      "severity": "NON_BLOCKING",
+      "title": "Main P07 finalization artifacts are intentionally not yet present",
+      "detail": "seal/ is empty; EXIT-GATE.json, HANDOFF.md, CLOSEOUT.md, control/MUST-PASS-RESULTS.json, ledger/SHARED-RECEIPT-ACCOUNT-APPEND.json, and the final review files were absent before this review. The shared receipt is still at 166624 bytes / 138 lines with sha256 1ffe5c2f... and preflight/SHARED-RECEIPT-PREFIX.bin is an exact prefix of the whole current file. Per the task, these P07 items are pending main finalize and are non-blocking in this seat."
+    },
+    {
+      "id": "NB-02",
+      "severity": "NON_BLOCKING",
+      "title": "Same-model bounded provenance and closed runtime hard gate",
+      "detail": "This review is fresh native subagent but same-model bounded, not cross-family independent and not Owner countersign. The cross-family runtime gate is not satisfied; runtime_consumption_allowed=false across LABEL-STATE, G4, acceptance, policy, ledger, watermarks, and controller gate results."
+    },
+    {
+      "id": "NB-03",
+      "severity": "NON_BLOCKING",
+      "title": "Historical checkpoint/status documents are stale relative to post-promotion artifacts",
+      "detail": "CHECKPOINT-2026-12-29.md/.json still state PAUSED/not promoted; TASKS.tsv and TASK-LIST.md mark A06/A07 DONE even though this review and P07 finalization were pending; control/JIT_STATE.json remains status RUNNING. Main should reconcile status documents during P07 finalization after blocking fixes."
+    }
+  ],
+  "guardrail_redteam": {
+    "method": "Local python -B read-only verification of the actual room; byte-identical temporary mirror for test_guardrails.py and verify_guardrails.py because those scripts write result files; controller adversarial cases in-memory with a temporary ledger outside the workspace. No network, no real state changes.",
+    "existing_suite_rerun": {
+      "command": "python -B guardrails/test_guardrails.py",
+      "expected": "26/26 PASS",
+      "actual": "25/26 PASS, exit 1",
+      "failed_cases": [
+        "initial_promotion_refused_until_guardrail_ok"
+      ],
+      "status": "FAIL"
+    },
+    "verify_guardrails_rerun": {
+      "command": "python -B guardrails/verify_guardrails.py",
+      "phase": "post-promotion",
+      "ok": true,
+      "checks": 12,
+      "failed": [],
+      "status": "PASS_WITH_STALE_TEST_RESULT_CAVEAT",
+      "note": "On a fresh mirror using the historical TEST-RESULTS.json it reports ok=true. If the required test rerun is performed first, TEST-RESULTS.json becomes 25/26 and G-12 fails."
+    },
+    "independent_adversarial_matrix": {
+      "total_cases": 41,
+      "passed": 24,
+      "failed": 17,
+      "failure_ids": [
+        "qualified_reference_alone_allowed",
+        "partial_triplet_allowed",
+        "forbidden_text_SUNF_assembly_allowed",
+        "forbidden_text_S3_assembly_allowed",
+        "forbidden_text_S3_segment_order_allowed",
+        "forbidden_text_enforce_switch_allowed",
+        "label_content_fingerprint_tamper_not_detected",
+        "label_bundle_sha_tamper_not_detected",
+        "label_forbidden_text_tamper_not_detected",
+        "g4_forbidden_uses_removal_not_detected",
+        "fingerprint_duplicate_omission_accepted",
+        "state_scope_fingerprint_mismatch_accepted",
+        "tampered_scope_and_actual_accepted",
+        "shadow_restore_without_fingerprint_recheck",
+        "unverified_pending_recovery_to_active",
+        "expansion_scope_codes_not_escalated",
+        "rejudge_promotes_unverified_pending"
+      ]
+    },
+    "required_behavior_matrix": [
+      {
+        "requirement": "Unqualified qualified / promotion-complete claim auto-downgrades to DESIGN_ONLY plus event",
+        "status": "PASS_FOR_TESTED_PHRASES_BLOCKED_BY_TRIPLET_GAP",
+        "detail": "本供件已升格完成 and bare qualified both downgraded; qualified-reference alone/partial triplet allowed (B-04)."
+      },
+      {
+        "requirement": "Forbidden S3/SUNF/enforce/ACC-2/Gen2 premise citation immediately violates",
+        "status": "FAIL",
+        "detail": "Canonical phrase and purpose-code cases pass; four direct use/citation phrases returned allowed=true (B-05)."
+      },
+      {
+        "requirement": "Fingerprint/content change invalidates label back to shadow",
+        "status": "FAIL",
+        "detail": "Single changed item SHA downgraded to SHADOW_PENDING_REVALIDATION with event; duplicate/omission, scope anchoring, and un-rechecked recovery gaps remain (B-06, B-07)."
+      },
+      {
+        "requirement": "Shadow confirmed false block / bypass>0 / fake completion>0 auto-downgrades with receipt/event",
+        "status": "PASS",
+        "detail": "All three defect cases downgraded to DESIGN_ONLY_UNPROMOTED_SHADOW_DEFECT with active=0, G4 all_met=false, runtime=false, and digest-valid events appended to temporary ledger."
+      },
+      {
+        "requirement": "Re-satisfy criteria restores without Owner press",
+        "status": "PARTIAL_FAIL",
+        "detail": "Shadow-defect recovery restores with owner_press_required=false; fingerprint-invalidated and unverified pending recovery paths improperly restore without required gates (B-07)."
+      },
+      {
+        "requirement": "30-day no-trigger expiry downgrades to DESIGN_ONLY",
+        "status": "PASS",
+        "detail": "DESIGN_ONLY_EXPIRED_30D with AUTO_DOWNGRADE_30D_EXPIRY event, active=0, runtime=false."
+      },
+      {
+        "requirement": "Shadow 300 / formal 166 automatically triggers next-tier rejudgment",
+        "status": "PARTIAL_FAIL",
+        "detail": "Both triggers produce NEXT_TIER_REJUDICATION_PENDING and events; however process_shadow_metrics can restore from that state without rejudgment (B-07)."
+      },
+      {
+        "requirement": "Runtime/assembly/enforce/publication/real-money expansion only reports to Owner, never auto-executes",
+        "status": "FAIL",
+        "detail": "13 policy/natural-language escalation scope codes auto-restored; only the small lowercase allowlist escalated (B-03)."
+      },
+      {
+        "requirement": "Runtime cross-family second-seat hard gate; same-model does not count",
+        "status": "PASS",
+        "detail": "Same-model and cross-family blocking>0 denied; cross-family blocking=0 still returns runtime_consumption_allowed=false pending separate Owner runtime scope."
+      },
+      {
+        "requirement": "initial_promotion_gate blocks promotion when guardrail not passed",
+        "status": "PARTIAL_FAIL",
+        "detail": "Gate function itself fails closed for guardrail ok=false and refuses an already ACTIVE state; but direct rejudge and recovery paths bypass the gate for pending/unverified states (B-03, B-07)."
+      }
+    ]
+  },
+  "checks": [
+    {
+      "id": "C-01",
+      "requirement": "Prior sealed room 240/240 and pins unchanged; closure/acceptance/Track3 read-only; request/v3/additive manifests unchanged",
+      "status": "PASS",
+      "details": {
+        "prior_seal_manifest_sha256": "af8e032a5cce774afb8c616adc0d615892c14a23cc67fc5329c9f686b9047b4e",
+        "prior_body_files_verified": 240,
+        "prior_body_missing": 0,
+        "prior_body_mismatch": 0,
+        "prior_body_extra": 0,
+        "prior_tree_sha256": "4383a82c0230ae578d946efd3b90a4c068506ae216976cbbc49aa96f38f2ab8d",
+        "request_package_sha256": "4629aa48901405b5705e81d504404aa7af48d7a7aba0bdad782c08aa21190aff",
+        "v3_manifest_sha256": "92db40b087a211d2bd62c2fd205212c8785fd89461c58aa0290e7f739d81ed53",
+        "additive_manifest_sha256": "b0df618e8316b9f7a28bee1b5d6f80c83e0ba3c774ad8f13f7c3e8a609374834",
+        "closure_acceptance_receipt_sha256": "8662f2ddc18b7423b1a6cadcbf8e7ec6164b9cac4011f8e2dd013062e34c2850",
+        "track3_baseline_v1_1": "seal receipt and readback manifest 197/197 files match; git commit 979d0847..., tree 236b8c8f..., tag object 4f8ee4ab..."
+      }
+    },
+    {
+      "id": "C-02",
+      "requirement": "Owner directive quote hash; amended acceptance one press/two accounts/no signature substitution; scope recorded",
+      "status": "PASS_WITH_B01_CAVEAT",
+      "details": {
+        "owner_quote_sha256": "0085d5c49c196f3fc88834cad4f10887e73a19e17791eff4a388b38615cbbafe",
+        "directive_md_sha256_matches_quote": true,
+        "owner_press_count": 1,
+        "two_accounts": [
+          "PROMOTION-ACCOUNT",
+          "STANDING-AUTHORIZATION-ACCOUNT"
+        ],
+        "agent_signature_substituted": false,
+        "acceptance_scope_recorded": "v3 raw 115/effective_n 83; additive 12; 127 labels; G4 2/4; runtime false",
+        "caveat": "acceptance records the scope correctly but inherits the incorrect scope_fingerprint value from B-01."
+      }
+    },
+    {
+      "id": "C-03",
+      "requirement": "SCOPE-LOCK and 127 labels: exact item fingerprints, inseparable triplet, forbidden uses, runtime false; G4 2/4; LABEL-STATE active 127/2/2",
+      "status": "FAIL",
+      "details": {
+        "per_item_labels_and_hashes": "127/127 per-item label records match actual item bytes, quote text SHA, manifest item SHA, content_fingerprint, label_bundle_sha256, triplet, forbidden uses, and runtime=false",
+        "g4": "2/4 exact; delegation_decay and evolution_eligibility reference-only metadata-reviewed not implementation-proven; permit_interception and effect_reconciliation excluded DESIGN_ONLY; denominator retained; typed triggers retained; all_met=false",
+        "label_state": "active 127 supply labels, 2 G4 reference-only, 2 excluded DESIGN_ONLY, runtime_consumption_allowed=false",
+        "blocking_failure": "B-01 scope batch aggregate hashes and scope_fingerprint use mispartitioned sorted slices"
+      }
+    },
+    {
+      "id": "C-04",
+      "requirement": "Two accounts, receipts, policy pack, forbidden uses, 69/69 verifier, shared receipt untouched and prefix intact",
+      "status": "PASS",
+      "details": {
+        "promotion_account_events": 3,
+        "promotion_event_digest_chain": "recomputable; seq 1-3; previous_event_digest linked",
+        "promotion_receipt": "head/count/hashes match",
+        "standing_account_events": 1,
+        "standing_receipt_self_sha": "passed policy verifier",
+        "policy_verify": "python -B policy/verify_policy_pack.py -> checks=69 passed=69 failed=0 RESULT OK exit=0",
+        "shared_receipt": "166624 bytes, 138 lines, sha256 1ffe5c2fc2a06ec992a60b8900307f823a67e4a75e005480e4fd0139b3d68690; preflight prefix is exact prefix of current file; no append artifact"
+      }
+    },
+    {
+      "id": "C-05",
+      "requirement": "166 watermarked dry-run lines and residual ledger",
+      "status": "PASS",
+      "details": {
+        "watermarks": "166/166 lines; every line formal_execution_status=NOT_RUN, usable_as_formal_acceptance_evidence=false, formal_pass_claimed=false, dryrun_only=true; source deep equality and line SHAs verified",
+        "watermark_verify": "python -B watermarks/build_watermarks.py --verify -> ok=true, 24/24 checks, exit=0",
+        "residuals": "total=18, open=17, closed=1 historical R-T2V3-06 only, closed_by_this_amendment=0, blocking_for_exit_count=0, no_false_closure=true",
+        "keep_open_topics": "P-D10, 32 new terms, 12 OPEN_HOLD, 166 NOT_RUN, same-model bounded, v3 skeleton 38/115 all open"
+      }
+    },
+    {
+      "id": "C-06",
+      "requirement": "Guardrail unit tests rerun",
+      "status": "FAIL",
+      "details": {
+        "command": "python -B guardrails/test_guardrails.py (byte-identical temp mirror)",
+        "expected": "26/26 PASS",
+        "actual": "25/26 PASS, exit 1",
+        "failed": "initial_promotion_refused_until_guardrail_ok",
+        "finding": "B-02"
+      }
+    },
+    {
+      "id": "C-07",
+      "requirement": "Independent adversarial guardrail red-team",
+      "status": "FAIL",
+      "details": {
+        "matrix": "41 cases: 24 pass, 17 fail",
+        "failures": "B-03, B-04, B-05, B-06, B-07",
+        "note": "Per-item item-SHA mismatch, shadow defect downgrades, basic recovery, 30d expiry, 300/166 trigger, and runtime cross-family gate pass; fail-open and coverage gaps remain."
+      }
+    },
+    {
+      "id": "C-08",
+      "requirement": "verify_guardrails current post-promotion result and promotion ordering",
+      "status": "PASS_WITH_TEST_CAVEAT",
+      "details": {
+        "verification_result_pre": "ok=true, phase=pre-promotion, generated_at_utc=2026-12-29T07:13:38.222579Z",
+        "promotion_applied_at_utc": "2026-12-29T07:14:39.533129Z",
+        "verification_result_final": "ok=true, phase=post-promotion, generated_at_utc=2026-12-29T07:14:51.872605Z",
+        "ordering": "pre-verification ok=true precedes promotion, which precedes final verification",
+        "final_hashes_match_current_labels_state": true,
+        "verify_rerun": "fresh temp mirror -> ok=true, phase=post-promotion, 12 checks; caveat: stale TEST-RESULTS is used and B-02 must be fixed"
+      }
+    },
+    {
+      "id": "C-09",
+      "requirement": "Forbidden zones, G4 all-MET prohibition, cancelled-clause zero-hit scan",
+      "status": "PASS",
+      "details": {
+        "g4_all_met_true_hits": 0,
+        "cancelled_clause_identifier_hits": 0,
+        "network_imports_or_urls": 0,
+        "forbidden_enforce_or_assembly_calls": 0,
+        "credential_or_spend_operations": 0,
+        "residual_ledger_non_exit": "blocking_for_exit_count=0 and no_false_closure=true"
+      }
+    },
+    {
+      "id": "C-10",
+      "requirement": "Main P07 finalization artifacts (expected pending, non-blocking)",
+      "status": "PENDING_MAIN_P07",
+      "details": {
+        "seal_dir_entries": 0,
+        "exit_handoff_closeout_must_pass_results": "absent as expected before main P07",
+        "shared_receipt_append": "not performed yet; main must append two-account events without changing prefix"
+      }
+    }
+  ],
+  "summary": "REJECT: 7 blocking findings. The read-only integrity perimeter, prior 240/240 seal, request/v3/additive pins, Owner directive/acceptance fields, per-item 127 labels, G4 2/4 accounting, two accounts and policy pack (69/69), watermarks (166/166, verifier 24/24), residual ledger, shared-receipt prefix, and post-promotion verification ordering all pass. However, the scope-lock aggregate fingerprint partition is wrong (B-01), the required post-promotion test rerun is 25/26 (B-02), and adversarial red-team found fail-open expansion/rejudge behavior (B-03), triplet and forbidden-use leakage (B-04, B-05), label/fingerprint validation gaps (B-06), and recovery paths that bypass fingerprint revalidation, next-tier rejudgment, and the initial gate (B-07). Main must not finalize P07 until these are fixed, regression-tested, and re-reviewed.",
+  "caveats": [
+    "Seal/readback/restore, EXIT-GATE, HANDOFF, CLOSEOUT, MUST-PASS-RESULTS, and shared-receipt two-account append remain pending main P07 finalization and were intentionally absent during this review; they are non-blocking here.",
+    "This reviewer is a fresh native subagent but same-model bounded, not cross-family independent and not an Owner countersign.",
+    "The runtime cross-family second-seat hard gate is unmet; runtime_consumption_allowed=false everywhere and no runtime/enforce/SUNF-assembly/ACC-2/Gen2/publication/real-spend/credential action was performed.",
+    "guardrails/test_guardrails.py and guardrails/verify_guardrails.py write result files, so reruns were performed only in a byte-identical temporary mirror to preserve the read-only boundary; the actual room was unchanged except for the two review files.",
+    "Verdict REJECT means main finalize is not permitted until RCA/fix/regression reaches blocking 0 and a new readback review is completed."
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "kind": "E12_TRACK2_AMENDMENT_RCA_FIX_LOG",
+  "generated_at_utc": "2026-12-29T07:44:30Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "prior_attempt": {
+    "attempt_id": "ATTEMPT-01",
+    "verdict": "REJECT",
+    "blocking_count": 7,
+    "preserved_at": "review/attempts/ATTEMPT-01/",
+    "review_sha256_preserved": true
+  },
+  "fixes": [
+    {
+      "id": "B-01",
+      "root_cause": "build_scope_labels.py sorted all 127 scope items by label_id and sliced [:115]/[115:]; LBL-ADD4-* sorts before LBL-V3-*, so the batch aggregates and scope_fingerprint mixed batches.",
+      "fix": "Partition v3 and additive-12 lists before sorting; recompute v3_batch.item_fingerprints_sha256, additive_batch.item_fingerprints_sha256 and scope_fingerprint from the correct lists; add preflight/SCOPE-ANCHOR.json and propagate corrected hashes through labels, G4, state, acceptance, promotion account and receipt.",
+      "verification": {
+        "scope_fingerprint": "2acb1c00bf050fe55f817178b8884b37871a3c75f23d4a6eb1f6f90ebb8de187",
+        "v3_aggregate_sha256": "f1a6b83fd550c3d1068a09a80ca18933f720203e95460d1633e0b9b2ab7c3902",
+        "additive_aggregate_sha256": "84b0fd2602f255c0dc0870195a131c8e0cc026976059d9949416122efc531088",
+        "test_case": "b01_scope_batch_partition_aggregates_correct"
+      }
+    },
+    {
+      "id": "B-02",
+      "root_cause": "The post-promotion unit-test run reused live ACTIVE LABEL-STATE.json as the positive PENDING fixture for initial_promotion_gate.",
+      "fix": "Create explicit in-memory PENDING and ACTIVE fixtures; assert PENDING+guardrail-ok passes, guardrail-false fails, and ACTIVE state is refused. Test no longer depends on live state phase.",
+      "verification": {
+        "test_cases": ["initial_promotion_refused_until_guardrail_ok", "initial_promotion_gate_refuses_already_active_state"],
+        "post_promotion_rerun": "75/75 PASS"
+      }
+    },
+    {
+      "id": "B-03",
+      "root_cause": "rejudge_next_tier used a small lowercase expansion denylist and let unknown/case-variant/expanded scopes take the same-scope auto-restore path; it also did not require NEXT_TIER_REJUDICATION_PENDING or prior verified promotion.",
+      "fix": "Canonicalize scope codes; permit only exact normalized SAME_REFERENCE; escalate every expansion/unknown variant to Owner; require NEXT_TIER_REJUDICATION_PENDING plus guardrail_verified=true and promotion_applied=true before rejudgment; fail closed otherwise.",
+      "verification": {
+        "test_cases": ["next_tier_same_scope_auto_restores", "expansion_scope_*_escalates", "rejudge_refuses_unverified_pending", "rejudge_refuses_no_prior_verified_promotion"]
+      }
+    },
+    {
+      "id": "B-04",
+      "root_cause": "qualified regex did not match hyphenated qualified-reference and missing-label claims could pass without TEST_ENV_ONLY or non-runtime.",
+      "fix": "Detect qualified-reference, bare qualified, promotion-complete and Chinese升格 phrases; require the full inseparable triplet in both machine labels_present and claim text; downgrade and emit event otherwise.",
+      "verification": {
+        "test_cases": ["qualified_reference_alone_rejected", "claim_partial_triplet_text_missing_non_runtime_rejected", "claim_partial_triplet_metadata_missing_non_runtime_rejected", "claim_full_text_but_metadata_missing_rejected", "full_triplet_qualified_claim_in_metadata_and_text_allowed"]
+      }
+    },
+    {
+      "id": "B-05",
+      "root_cause": "Forbidden-use regex required a narrow segment order and trailing premise/evidence words, missing direct use/citation forms.",
+      "fix": "Segment clauses; fail closed on any non-negated clause containing S3/SUNF/enforce/ACC-2/Gen2/publication/spend/credential targets; preserve canonical negated prohibition wording.",
+      "verification": {
+        "test_cases": ["bf_sunf_assembly_rejected", "bf_s3_assembly_rejected", "bf_s3_order_rejected", "bf_enforce_switch_rejected", "bf_acc2_rejected", "bf_gen2_rejected", "bf_publication_rejected", "bf_spend_rejected", "bf_credential_rejected", "canonical_prohibition_wording_not_false_killed"]
+      }
+    },
+    {
+      "id": "B-06",
+      "root_cause": "validate_labels trusted stored content_fingerprint/label_bundle_sha and forbidden text; process_fingerprint_check accepted duplicate/omitted actual entries and trusted a jointly mutated scope/actual pair.",
+      "fix": "Recompute content fingerprints and label bundle hashes from pinned manifest entries and actual item bytes; validate policy/metadata forbidden attachment on all supply and G4 labels; enforce exact unique 1:1 label/supply coverage; add independent preflight/SCOPE-ANCHOR.json and compare state.scope_fingerprint to fresh recomputation.",
+      "verification": {
+        "test_cases": ["label_content_fingerprint_tamper_rejected", "label_bundle_sha_tamper_rejected", "forbidden_text_tamper_rejected", "forbidden_ref_tamper_rejected", "g4_forbidden_uses_removal_rejected", "g4_forbidden_text_tamper_rejected", "duplicate_omitted_supply_label_rejected", "fingerprint_duplicate_omission_rejected", "state_scope_fingerprint_mismatch_rejected", "scope_and_actual_changed_together_rejected_by_anchor", "b06_scope_lock_anchor_recompute_ok"]
+      }
+    },
+    {
+      "id": "B-07",
+      "root_cause": "Automatic recovery accepted passing shadow metrics from SHADOW_PENDING_REVALIDATION and NEXT_TIER_REJUDICATION_PENDING, and allowed never-verified pending states to reactivate after expiry.",
+      "fix": "Require proof of prior guardrail-verified promotion for any automatic restore; require fresh fingerprint revalidation after shadow invalidation and keep shadow state until separate shadow criteria pass; require rejudge_next_tier after next-tier trigger; fail closed for unverified/pending/expired states.",
+      "verification": {
+        "test_cases": ["shadow_restore_without_fingerprint_recheck_refused", "fingerprint_recheck_sets_revalidated_but_stays_shadow", "shadow_pass_after_fingerprint_recheck_restores", "next_tier_shadow_metrics_cannot_restore", "unverified_expired_pending_never_auto_reactivates"]
+      }
+    }
+  ],
+  "regression_summary": {
+    "guardrail_tests_total": 75,
+    "guardrail_tests_passed": 75,
+    "guardrail_tests_failed": 0,
+    "pre_promotion_verification_ok": true,
+    "post_promotion_verification_ok": true,
+    "policy_verify": "69/69 PASS",
+    "watermark_verify": "24/24 PASS"
+  },
+  "ordering_evidence": {
+    "pre_verification_generated_at_utc": "2026-12-29T07:42:43.595559Z",
+    "promotion_applied_at_utc": "2026-12-29T07:43:00.265283Z",
+    "post_verification_generated_at_utc": "2026-12-29T07:43:24.225818Z",
+    "pre_verification_sha256": "dc1fcacf49bbda8fa3e49ec8dcf464addd3203edbb497543919a673b980365da",
+    "scope_fingerprint": "2acb1c00bf050fe55f817178b8884b37871a3c75f23d4a6eb1f6f90ebb8de187"
+  },
+  "status": "FIXES_APPLIED_AND_REGRESSION_PASSED_AWAITING_ATTEMPT_02_REVIEW",
+  "next_step": "fresh second-seat review attempt-02; blocking must reach 0 before finalization"
+}

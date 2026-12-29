@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "kind": "E12_TRACK2_AMENDMENT_RCA_FIX_LOG_ROUND5",
+  "generated_at_utc": "2026-12-29T09:20:00Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "attempt_05_review": {
+    "attempt_id": "ATTEMPT-05",
+    "verdict": "REJECT",
+    "blocking_count": 1,
+    "preserved_at": "review/attempts/ATTEMPT-05/",
+    "finding": "Residual B-05: 68 raw / 60 combined fail-open probes across policy-enumerated target synonyms/translations (37/45), obfuscated target forms (19/19), and canonical-prefix injection (12/12 raw, 4/4 combined)."
+  },
+  "round5_fix": {
+    "target_detection": "Added NFKC normalization and zero-width stripping; expanded target detection to policy-enumerated Chinese/English synonyms/translations (token, API token/key, 外部分享/外部轉載/公開發布/對外發佈, 實際支出/實際花費/現金支出, 強制執行/執行開關/啟用開關, public release, external sharing/reposting, actual expenditure, mandatory enforcement, enforcement switch, switch enablement, etc.); added compact Latin matching that removes spaces/punctuation to catch obfuscations such as S-3, S 3, S.U.N.F., fullwidth SUNF, en-force, ACC--2, G2, G e n 2, zero-width forms; added compact Chinese matching for spaced/punctuated Chinese terms.",
+    "prefix_fix": "CANONICAL_PROHIBITION_ZH no longer allows arbitrary [^；;。]* prefix. It allows only no prefix, optional 本供件/本升格, or the exact literal reference-layer/TEST_ENV_ONLY/non-runtime preamble (and exact FORBIDDEN_TEXT equality).",
+    "canonical_controls": "FORBIDDEN_TEXT, Must not be used for SUNF assembly., Must not be used for S3, SUNF, enforce, ACC-2, Gen2., 禁止用於 S3 組裝／SUNF／enforce／ACC-2／Gen2。, and Chinese 、-enumerated prohibition remain allowed.",
+    "tests": "224/224 PASS including ATTEMPT-05 synonym, obfuscation, canonical-prefix injection, combined full-triplet, and canonical-control probes."
+  },
+  "rebuild_and_ordering": {
+    "reason": "Guardrail controller and tests changed after the prior promotion; rebuilt from pending and re-promoted so pre-verification matches final guardrail code.",
+    "pre_verification_generated_at_utc": "2026-12-29T09:19:12.200741Z",
+    "pre_verification_sha256": "6737c44ca1b3602cc845f91500489857ca526f2867e632b4556321abb12fc4e3",
+    "promotion_applied_at_utc": "2026-12-29T09:19:12.504116Z",
+    "post_verification_generated_at_utc": "2026-12-29T09:19:17.463533Z",
+    "post_verification_ok": true,
+    "guardrail_tests": "224/224 PASS",
+    "scope_fingerprint": "2acb1c00bf050fe55f817178b8884b37871a3c75f23d4a6eb1f6f90ebb8de187",
+    "acceptance_sha256": "b61c23fbd6ba0fd65e04add2e9061236982ab725c2260d90f278c963a3b9ddae",
+    "label_state_sha256": "896a5fc7cdc075c6d4e160bc08af160339213c50a76e2b63f0baacc06b515405",
+    "supply_labels_sha256": "9267dc7469f3f29a0d5443c5566873af05d8c850640f8dc950dcbffabb617ff6",
+    "g4_labels_sha256": "efff30f58d981106107726f3a0925d4e80f74d410b6ed5380cffc98e556225d0"
+  },
+  "status": "FIXES_APPLIED_REGRESSION_224_OF_224_PASS_AWAITING_ATTEMPT_06_REVIEW",
+  "next_step": "fresh second-seat review attempt-06; blocking must reach 0 before finalization"
+}

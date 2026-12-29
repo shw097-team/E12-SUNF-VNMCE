@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "kind": "E12_TRACK2_AMENDMENT_RCA_FIX_LOG_ROUND2",
+  "generated_at_utc": "2026-12-29T08:13:30Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "attempt_02_review": {
+    "attempt_id": "ATTEMPT-02",
+    "verdict": "REJECT",
+    "blocking_count": 1,
+    "preserved_at": "review/attempts/ATTEMPT-02/",
+    "finding": "Residual B-05: forbidden-use detection still failed open for no-space CJK adjacency, underscore-joined policy code identifiers, and clause-wide negation skips (contrastive conjunction or stray no/not/without in same segment).",
+    "non_blocking_addressed": ["NB-04 G4 forbidden_uses_ref key deletion", "NB-05 per-label/G4 phase state validation in verify_guardrails", "NB-06 runtime purpose rejection", "NB-07 controller auto-event previous digest chaining"]
+  },
+  "round2_fixes": [
+    {
+      "id": "B-05-R2",
+      "fix": "Removed regex word-boundary anchors for S3/SUNF/enforce/ACC-2/Gen2 so CJK-adjacent and underscore-joined forms match; match all eight underscore policy codes in claim text; split clauses on punctuation and contrastive conjunctions (但/但是/而/but/however); evaluate negation per target and re-open on permission cues (可用/可作/可以/允許/許可/得以 etc.); trimmed stray no/not/without from negation markers.",
+      "tests": "115/115 PASS including 32 hardened B-05 adjacency/underscore/contrastive probes, 4 runtime-purpose probes, and combined full-triplet+forbidden-use rejection."
+    },
+    {
+      "id": "NB-04-R2",
+      "fix": "G4 mechanisms must carry forbidden_uses_ref == policy/FORBIDDEN-USES.json; key deletion now rejected."
+    },
+    {
+      "id": "NB-05-R2",
+      "fix": "validate_labels accepts expected_promotion_state; verify_guardrails passes post/pre phase expectation so per-label and G4 promoted state must match phase. apply_promotion validates pre-promotion states explicitly."
+    },
+    {
+      "id": "NB-06-R2",
+      "fix": "runtime-related downstream purposes (e.g. RUNTIME_QUALIFICATION / runtime_consumption) fail closed as forbidden for non-runtime labels."
+    },
+    {
+      "id": "NB-07-R2",
+      "fix": "append_account_event chains previous_event_digest from the ledger tail and recomputes event_digest."
+    }
+  ],
+  "rebuild_and_ordering": {
+    "reason": "Guardrail controller/tests/verifier changed after the first post-fix promotion; the room was rebuilt from pending and re-promoted so the recorded pre-promotion verification matches the final guardrail code.",
+    "pre_verification_generated_at_utc": "2026-12-29T08:12:44.983809Z",
+    "pre_verification_sha256": "e8aca504ee9352f968deb5151f62f4f9551b9e7a67ec8d36bfa60f8f52518585",
+    "promotion_applied_at_utc": "2026-12-29T08:12:45.296640Z",
+    "post_verification_generated_at_utc": "2026-12-29T08:12:49.898085Z",
+    "post_verification_ok": true,
+    "guardrail_tests": "115/115 PASS",
+    "scope_fingerprint": "2acb1c00bf050fe55f817178b8884b37871a3c75f23d4a6eb1f6f90ebb8de187",
+    "acceptance_sha256": "0fc04948407b8ecdac7409a15b9b811a9f746b37ee60a774b85074a5f9635681",
+    "label_state_sha256": "6e4dde742bc2e4bf70371d290c0bfc2e6653a275db0c014415e9d5f3a2268d41",
+    "supply_labels_sha256": "3497954c0d7fdc983e1982f1bad3c0329d025748cfa84a73839a31d690dca795",
+    "g4_labels_sha256": "89197e03c6fe1e2d780a5c4ceb4483ff9f213db290cc2dde18b170f03d095bd2"
+  },
+  "status": "FIXES_APPLIED_REGRESSION_115_OF_115_PASS_AWAITING_ATTEMPT_03_REVIEW",
+  "next_step": "fresh second-seat review attempt-03; blocking must reach 0 before finalization"
+}

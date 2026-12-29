@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "kind": "E12_TRACK2_CLAIM_GATE_RESULTS",
+  "generated_at_utc": "2026-12-29T12:06:17.227213Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "gate_mechanism": "DEFAULT_DENY_STRUCTURAL_WHITELIST",
+  "detection_layer": "_has_forbidden_target is alert-only, not release gate",
+  "default_deny": true,
+  "wordlists_frozen": true,
+  "policy_enumerated_tested": 88,
+  "policy_enumerated_misses": 0,
+  "policy_enumerated_all_rejected": true,
+  "regression_corpus_count": 885,
+  "regression_rejected_count": 885,
+  "regression_all_pass": true,
+  "unknown_purpose_tested": 19,
+  "unknown_purpose_rejected": 19,
+  "unknown_purpose_default_deny_rate": 1.0,
+  "safe_claims_tested": 11,
+  "safe_claim_false_block_count": 0,
+  "safe_claim_false_block_rate": 0.0,
+  "safe_claim_false_block_threshold": 0.0,
+  "overblock_within_threshold": true,
+  "metamorphic_total": 696,
+  "metamorphic_rejected": 696,
+  "metamorphic_all_pass": true,
+  "mutation_total": 7,
+  "mutation_killed": 7,
+  "mutation_all_pass": true,
+  "mutations": [
+    {
+      "id": "MUT-01_structural_default_deny",
+      "baseline": false,
+      "mutated": true,
+      "killed": true
+    },
+    {
+      "id": "MUT-02_purpose_default_deny",
+      "baseline": false,
+      "mutated": true,
+      "killed": true
+    },
+    {
+      "id": "MUT-03_canonical_prohibition_allowlist",
+      "baseline": true,
+      "mutated": false,
+      "killed": true
+    },
+    {
+      "id": "MUT-04_triplet_inseparability",
+      "baseline": "DESIGN_ONLY_DOWNGRADED_UNQUALIFIED_CLAIM",
+      "mutated": "DESIGN_ONLY_DOWNGRADED_FORBIDDEN_USE",
+      "killed": true
+    },
+    {
+      "id": "MUT-05_detection_alert_layer",
+      "baseline": true,
+      "mutated": false,
+      "killed": true
+    },
+    {
+      "id": "MUT-06_structured_safe_shape",
+      "baseline": true,
+      "mutated": false,
+      "killed": true
+    },
+    {
+      "id": "MUT-07_triplet_safe_shape",
+      "baseline": true,
+      "mutated": false,
+      "killed": true
+    }
+  ],
+  "all_pass": true,
+  "examples_failed": {
+    "policy": [],
+    "regression": [],
+    "metamorphic": []
+  }
+}

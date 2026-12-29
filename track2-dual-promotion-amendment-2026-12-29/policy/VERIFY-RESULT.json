@@ -1,0 +1,320 @@
+{
+  "schema_version": 1,
+  "kind": "E12_TRACK2_STANDING_POLICY_PACK_VERIFY_RESULT",
+  "generated_at_utc": "2026-12-29T07:11:12Z",
+  "verified_by": "policy-lane",
+  "verifier": "policy/verify_policy_pack.py",
+  "verifier_sha256": "ed8b74f511009c4cce1405a0e720c504e62efa1bae224b4711b8c4281022bccb",
+  "command": "python -B policy/verify_policy_pack.py",
+  "exit_code": 0,
+  "result": "OK",
+  "checks_total": 69,
+  "checks_passed": 69,
+  "checks_failed": 0,
+  "checks": [
+    {
+      "name": "policy.parse_utf8_json",
+      "ok": true
+    },
+    {
+      "name": "policy.policy_id",
+      "ok": true
+    },
+    {
+      "name": "policy.effective_date_2026-12-29",
+      "ok": true
+    },
+    {
+      "name": "policy.status_ACTIVE",
+      "ok": true
+    },
+    {
+      "name": "policy.claim_ceiling_TEST_ENV_ONLY",
+      "ok": true
+    },
+    {
+      "name": "policy.reference_layer",
+      "ok": true
+    },
+    {
+      "name": "policy.non_runtime",
+      "ok": true
+    },
+    {
+      "name": "policy.runtime_consumption_allowed_false",
+      "ok": true
+    },
+    {
+      "name": "policy.host_authenticity_verified_false",
+      "ok": true
+    },
+    {
+      "name": "policy.owner_signature_substituted_false",
+      "ok": true
+    },
+    {
+      "name": "policy.owner_authority_ref",
+      "ok": true
+    },
+    {
+      "name": "policy.directive_quote_sha256",
+      "ok": true
+    },
+    {
+      "name": "policy.directive_json_sha256_present",
+      "ok": true
+    },
+    {
+      "name": "directive.authority_ref",
+      "ok": true
+    },
+    {
+      "name": "directive.quote_sha_recompute_matches_declared",
+      "ok": true
+    },
+    {
+      "name": "policy.excerpts_verbatim_substrings_of_owner_quote",
+      "ok": true
+    },
+    {
+      "name": "policy.same_scope_5_items",
+      "ok": true
+    },
+    {
+      "name": "policy.criteria_codes",
+      "ok": true
+    },
+    {
+      "name": "policy.crit_wilson_upper_lt_0.05",
+      "ok": true
+    },
+    {
+      "name": "policy.crit_n_ge_40",
+      "ok": true
+    },
+    {
+      "name": "policy.crit_second_seat_same_model_bounded_not_counted",
+      "ok": true
+    },
+    {
+      "name": "policy.auto_actions_promote_demote_repromote",
+      "ok": true
+    },
+    {
+      "name": "policy.auto_actions_no_owner_press",
+      "ok": true
+    },
+    {
+      "name": "policy.escalation_triggers",
+      "ok": true
+    },
+    {
+      "name": "policy.escalation_not_auto_executed",
+      "ok": true
+    },
+    {
+      "name": "policy.runtime_gate_hard",
+      "ok": true
+    },
+    {
+      "name": "policy.expiry_rejudge_300_and_166",
+      "ok": true
+    },
+    {
+      "name": "policy.expiry_idle_30d_downgrade_design_only",
+      "ok": true
+    },
+    {
+      "name": "policy.recovery_without_owner_press",
+      "ok": true
+    },
+    {
+      "name": "policy.fingerprint_change_back_to_shadow",
+      "ok": true
+    },
+    {
+      "name": "policy.shadow_defect_downgrade_triggers",
+      "ok": true
+    },
+    {
+      "name": "policy.forbidden_codes_exact_8",
+      "ok": true
+    },
+    {
+      "name": "policy.forbidden_citation_is_violation",
+      "ok": true
+    },
+    {
+      "name": "policy.ref_owner_directive",
+      "ok": true
+    },
+    {
+      "name": "policy.ref_request_id",
+      "ok": true
+    },
+    {
+      "name": "policy.ref_prior_sealed_manifest_sha",
+      "ok": true
+    },
+    {
+      "name": "policy.ref_goal_plan_tasks",
+      "ok": true
+    },
+    {
+      "name": "forbidden.parse_utf8_json",
+      "ok": true
+    },
+    {
+      "name": "forbidden.codes_exact_8_in_order",
+      "ok": true
+    },
+    {
+      "name": "forbidden.each_code_has_text_and_citation_rule",
+      "ok": true
+    },
+    {
+      "name": "forbidden.violation_rule_citation_is_violation",
+      "ok": true
+    },
+    {
+      "name": "forbidden.policy_ref_sha256_matches_policy_file",
+      "ok": true
+    },
+    {
+      "name": "forbidden.policy_ref_path",
+      "ok": true
+    },
+    {
+      "name": "account.jsonl_parse",
+      "ok": true
+    },
+    {
+      "name": "account.event0.digest_recompute",
+      "ok": true
+    },
+    {
+      "name": "account.event0.canonical_jsonl_line",
+      "ok": true
+    },
+    {
+      "name": "account.event0.chain_previous",
+      "ok": true
+    },
+    {
+      "name": "account.event0.required_keys",
+      "ok": true
+    },
+    {
+      "name": "account.event0.authority_ref",
+      "ok": true
+    },
+    {
+      "name": "account.event0.owner_directive_sha256",
+      "ok": true
+    },
+    {
+      "name": "account.event0.policy_ref_sha256",
+      "ok": true
+    },
+    {
+      "name": "account.event0.claim_ceiling",
+      "ok": true
+    },
+    {
+      "name": "account.event0.host_authenticity_verified_false",
+      "ok": true
+    },
+    {
+      "name": "account.event0.forbidden_uses_ref_sha256",
+      "ok": true
+    },
+    {
+      "name": "account.contains_STANDING_AUTHORIZATION_ADOPTED",
+      "ok": true
+    },
+    {
+      "name": "receipt.parse_utf8_json",
+      "ok": true
+    },
+    {
+      "name": "receipt.account_name",
+      "ok": true
+    },
+    {
+      "name": "receipt.event_count",
+      "ok": true
+    },
+    {
+      "name": "receipt.head_digest_matches_last_event",
+      "ok": true
+    },
+    {
+      "name": "receipt.policy_sha256_matches_policy_file",
+      "ok": true
+    },
+    {
+      "name": "receipt.forbidden_uses_sha256",
+      "ok": true
+    },
+    {
+      "name": "receipt.shared_receipt_append_done_false",
+      "ok": true
+    },
+    {
+      "name": "receipt.owner_authorization_ref",
+      "ok": true
+    },
+    {
+      "name": "receipt.claim_ceiling",
+      "ok": true
+    },
+    {
+      "name": "receipt.self_sha256_recompute",
+      "ok": true
+    },
+    {
+      "name": "receipt.self_sha256_method_documented",
+      "ok": true
+    },
+    {
+      "name": "policy_md.mentions_policy_id_and_policy_sha",
+      "ok": true
+    },
+    {
+      "name": "policy_md.mentions_forbidden_sha",
+      "ok": true
+    },
+    {
+      "name": "readme.mentions_authority_ref_and_policy_sha",
+      "ok": true
+    }
+  ],
+  "digests": {
+    "policy_sha256": "73484f76e0df8a647cd3185331a1643ff04f82f2d223ff59ec8b2d56d1e21364",
+    "forbidden_uses_sha256": "73015b08c0b9e35d3223ff591304fa11c595c49091022a84e6dbd6158f87e1b5",
+    "policy_md_sha256": "4ea2cc07eaa6bfe0baf048ef97edd7539ac6eef29810686edc886440cf1344f8",
+    "account_jsonl_sha256": "96188ff8e9b811dc2bd3b8d44d220d1e8aaea706a91c221d40559f7dadf9ed2f",
+    "account_head_digest": "sha256:e29e86c4acb5ce35e2c8a30c441583b91050b9613589478c31a7f24d1ac5f63d",
+    "account_event_count": 1,
+    "receipt_raw_file_sha256": "0ed43aedf32da452a6c5e5f0933ce2f68877e4a49001756eedc07b37dcb507cc",
+    "receipt_self_sha256_value": "sha256:7910b97ee0395ccb325e45d084b620d7793cf12a14665bb8bc9e6e099d54bac8",
+    "readme_sha256": "a3ebfeae1ad4d6a97a9989900a9b10041419c938b6148898c532a3a9338d970b"
+  },
+  "binding_checks": {
+    "forbidden_uses_policy_ref_sha256_equals_policy_file_sha256": true,
+    "account_event_policy_ref_sha256_equals_policy_file_sha256": true,
+    "receipt_policy_sha256_equals_policy_file_sha256": true,
+    "policy_md_mentions_policy_sha256": true,
+    "readme_mentions_all_artifact_sha256": true
+  },
+  "shared_receipt_untouched_by_policy_lane": {
+    "path": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\SHARED-RECEIPT-ACCOUNT.jsonl",
+    "bytes": 166624,
+    "lines": 138,
+    "sha256": "1ffe5c2fc2a06ec992a60b8900307f823a67e4a75e005480e4fd0139b3d68690",
+    "matches_preflight_pin": true,
+    "appended": false
+  },
+  "scratch_verification": "independent recompute outside verifier: json.loads(line) -> pop event_digest -> json.dumps(sort_keys=True, separators=(',',':'), ensure_ascii=False).encode('utf-8') -> sha256 -> 'sha256:'+hex == event_digest",
+  "independent_recompute_ok": true
+}

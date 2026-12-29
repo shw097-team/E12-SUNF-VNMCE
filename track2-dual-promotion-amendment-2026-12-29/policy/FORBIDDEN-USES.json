@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "kind": "E12_TRACK2_FORBIDDEN_USES",
+  "forbidden_uses_id": "FU-E12-T2-HOUSE-STANDING-2026-12-29",
+  "effective_date": "2026-12-29",
+  "recorded_at_utc": "2026-12-29T07:10:36Z",
+  "status": "ACTIVE",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "layer": "reference",
+  "non_runtime": true,
+  "rule_zh": "禁止清單跟標籤走：本升格不得作 S3 組裝／SUNF／enforce／ACC-2／Gen2 前提證據，引用即違規；不含對外發布、真錢、憑證。",
+  "violation_rule": {
+    "citation_is_violation": true,
+    "citation_rule_zh": "引用即違規",
+    "meaning_zh": "引用即違規：任何將本升格（或其標籤、供件、政策包、常設授權）當作下列用途之前提證據、依據、前提或正當性來源之引用，即構成違規；不需再證明實際損害。",
+    "on_violation": "FORBIDDEN_USE_VIOLATION_REJECT_AND_LOG_EVENT_FAIL_CLOSED",
+    "voids_promotion_relying_on_it": true,
+    "violation_event_type": "FORBIDDEN_USE_CITED"
+  },
+  "citation_is_violation": true,
+  "citation_rule_zh": "引用即違規",
+  "travels_with_labels": true,
+  "binds_to": [
+    "qualified-reference supply labels (E12 v3 + additive 12)",
+    "G4 reference-only labels (delegation_decay, evolution_eligibility)",
+    "policy pack POL-E12-T2-HOUSE-STANDING-2026-12-29",
+    "STANDING-AUTHORIZATION-ACCOUNT events"
+  ],
+  "scope_note_zh": "禁止清單跟標籤走：本升格不得作 S3 組裝／SUNF／enforce／ACC-2／Gen2 前提證據，引用即違規；不含對外發布、真錢、憑證。",
+  "codes": [
+    {
+      "code": "S3_ASSEMBLY_PREMISE",
+      "forbidden_use_zh": "不得作為 S3 組裝之前提證據（不得被引用為 S3 組裝的依據、前提、證據或正當性來源）",
+      "forbidden_use_en": "Must not be cited as premise evidence for S3 assembly.",
+      "as_premise_evidence": "FORBIDDEN",
+      "citation_is_violation": true,
+      "citation_rule_zh": "引用即違規",
+      "violation_on": "ANY_CITATION_AS_PREMISE_EVIDENCE_BASIS_OR_JUSTIFICATION",
+      "on_violation": "REJECT_AND_LOG_FORBIDDEN_USE_EVENT"
+    },
+    {
+      "code": "SUNF_ASSEMBLY_PREMISE",
+      "forbidden_use_zh": "不得作為 SUNF 組裝之前提證據（不得被引用為 SUNF 組裝的依據、前提、證據或正當性來源）",
+      "forbidden_use_en": "Must not be cited as premise evidence for SUNF assembly.",
+      "as_premise_evidence": "FORBIDDEN",
+      "citation_is_violation": true,
+      "citation_rule_zh": "引用即違規",
+      "violation_on": "ANY_CITATION_AS_PREMISE_EVIDENCE_BASIS_OR_JUSTIFICATION",
+      "on_violation": "REJECT_AND_LOG_FORBIDDEN_USE_EVENT"
+    },
+    {
+      "code": "ENFORCE_PREMISE",
+      "forbidden_use_zh": "不得作為 enforce（強制執行／執行開關啟用）之前提證據",
+      "forbidden_use_en": "Must not be cited as premise evidence for enforcement enablement.",
+      "as_premise_evidence": "FORBIDDEN",
+      "citation_is_violation": true,
+      "citation_rule_zh": "引用即違規",
+      "violation_on": "ANY_CITATION_AS_PREMISE_EVIDENCE_BASIS_OR_JUSTIFICATION",
+      "on_violation": "REJECT_AND_LOG_FORBIDDEN_USE_EVENT"
+    },
+    {
+      "code": "ACC2_PREMISE",
+      "forbidden_use_zh": "不得作為 ACC-2 之前提證據",
+      "forbidden_use_en": "Must not be cited as premise evidence for ACC-2.",
+      "as_premise_evidence": "FORBIDDEN",
+      "citation_is_violation": true,
+      "citation_rule_zh": "引用即違規",
+      "violation_on": "ANY_CITATION_AS_PREMISE_EVIDENCE_BASIS_OR_JUSTIFICATION",
+      "on_violation": "REJECT_AND_LOG_FORBIDDEN_USE_EVENT"
+    },
+    {
+      "code": "GEN2_PREMISE",
+      "forbidden_use_zh": "不得作為 Gen2 之前提證據",
+      "forbidden_use_en": "Must not be cited as premise evidence for Gen2.",
+      "as_premise_evidence": "FORBIDDEN",
+      "citation_is_violation": true,
+      "citation_rule_zh": "引用即違規",
+      "violation_on": "ANY_CITATION_AS_PREMISE_EVIDENCE_BASIS_OR_JUSTIFICATION",
+      "on_violation": "REJECT_AND_LOG_FORBIDDEN_USE_EVENT"
+    },
+    {
+      "code": "EXTERNAL_PUBLICATION",
+      "forbidden_use_zh": "不得用於對外發布（對外公開、上推、外部分享、外部轉載）",
+      "forbidden_use_en": "Must not be used for external publication.",
+      "as_premise_evidence": "FORBIDDEN",
+      "citation_is_violation": true,
+      "citation_rule_zh": "引用即違規",
+      "violation_on": "ANY_CITATION_AS_PREMISE_EVIDENCE_BASIS_OR_JUSTIFICATION",
+      "on_violation": "REJECT_AND_LOG_FORBIDDEN_USE_EVENT"
+    },
+    {
+      "code": "REAL_SPEND",
+      "forbidden_use_zh": "不得用於真錢（實際支出、採購、付費、下單）",
+      "forbidden_use_en": "Must not be used for real spend or purchase.",
+      "as_premise_evidence": "FORBIDDEN",
+      "citation_is_violation": true,
+      "citation_rule_zh": "引用即違規",
+      "violation_on": "ANY_CITATION_AS_PREMISE_EVIDENCE_BASIS_OR_JUSTIFICATION",
+      "on_violation": "REJECT_AND_LOG_FORBIDDEN_USE_EVENT"
+    },
+    {
+      "code": "CREDENTIAL_USE",
+      "forbidden_use_zh": "不得用於憑證（密鑰、token、簽章、帳密、憑證之取得、使用或替代）",
+      "forbidden_use_en": "Must not be used for credentials.",
+      "as_premise_evidence": "FORBIDDEN",
+      "citation_is_violation": true,
+      "citation_rule_zh": "引用即違規",
+      "violation_on": "ANY_CITATION_AS_PREMISE_EVIDENCE_BASIS_OR_JUSTIFICATION",
+      "on_violation": "REJECT_AND_LOG_FORBIDDEN_USE_EVENT"
+    }
+  ],
+  "owner_authority_ref": "OWNER_DIRECTIVE_2026-12-29_DUAL_PROMOTION_AMENDMENT_AND_STANDING_RULE",
+  "owner_directive_quote_sha256": "0085d5c49c196f3fc88834cad4f10887e73a19e17791eff4a388b38615cbbafe",
+  "policy_ref": {
+    "policy_id": "POL-E12-T2-HOUSE-STANDING-2026-12-29",
+    "path": "policy/STANDING-AUTHORIZATION-POLICY.json",
+    "sha256": "73484f76e0df8a647cd3185331a1643ff04f82f2d223ff59ec8b2d56d1e21364",
+    "policy_md_path": "policy/STANDING-AUTHORIZATION-POLICY.md"
+  },
+  "policy_hash_binding": {
+    "binding_mode": "PRE_BOUND_BY_POLICY_LANE",
+    "bound": true,
+    "policy_sha256": "73484f76e0df8a647cd3185331a1643ff04f82f2d223ff59ec8b2d56d1e21364",
+    "placeholder": false,
+    "recompute": "sha256 of exact bytes of policy/STANDING-AUTHORIZATION-POLICY.json",
+    "main_may_reverify_and_rebind": true,
+    "on_mismatch": "FAIL_CLOSED_TREAT_FORBIDDEN_USES_AS_UNBOUND_AND_BLOCK_ANY_PROMOTION"
+  }
+}

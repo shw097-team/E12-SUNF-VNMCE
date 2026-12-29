@@ -1,0 +1,1328 @@
+{
+  "schema_version": 1,
+  "kind": "E12_TRACK2_AMENDMENT_INDEPENDENT_SECOND_SEAT_REVIEW",
+  "attempt_id": "ATTEMPT-10",
+  "generated_at_utc": "2026-12-29T11:57:51.301319Z",
+  "room": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25\\track2-dual-promotion-amendment-2026-12-29",
+  "room_stage_reviewed": "post-round-10 rebuild and re-promotion; live ACTIVE reference-layer state with P07 finalization absent",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "prior_attempt": "ATTEMPT-09 (REJECT, blocking_count=1, residual B-05)",
+  "reviewer_role": "fresh independent second-seat red-team reviewer (ATTEMPT-10)",
+  "reviewer_provenance": {
+    "role": "fresh independent second-seat red-team reviewer (ATTEMPT-10)",
+    "fresh_native_subagent": true,
+    "SAME_MODEL_BOUNDED": true,
+    "cross_family_independent": false,
+    "not_owner_countersign": true,
+    "attestation": "Same-model bounded review; not cross-family independent; not an Owner countersign.",
+    "claim_ceiling": "TEST_ENV_ONLY"
+  },
+  "verdict": "REJECT",
+  "blocking_count": 1,
+  "blocking_ids": [
+    "B-05"
+  ],
+  "blocking_findings": [
+    {
+      "id": "B-05",
+      "severity": "blocking",
+      "status": "OPEN_RESIDUAL",
+      "title": "Forbidden-target detector still fails open on additional ASCII/Unicode homoglyphs, extended Latin confusables, new symbol/digit leet variants, CJK natural synonyms, and broad natural EN/ZH synonyms/inflections on claim and purpose paths.",
+      "detector_locations": "guardrails/controller.py::_forbidden_use_in_text; _normalize_claim_text; _has_forbidden_target; CHINESE_FORBIDDEN_TERMS; LATIN_COMPACT_FORBIDDEN; HOMOGLYPH_MAP; LEET_MAPS; CJK_FOLD_MAP; FORBIDDEN_TARGET_RE; _purpose_is_forbidden",
+      "controller_sha256": "8a0beba40a0a68a62240b68e8db1239a90cebaffe9963d641edd86b40dbd8f8c",
+      "controller_lines": 1284,
+      "prior_residual_verification": {
+        "prior_attempt_examples_unique": 785,
+        "prior_attempt_examples_per_attempt": {
+          "ATTEMPT-02": 50,
+          "ATTEMPT-03": 20,
+          "ATTEMPT-04": 18,
+          "ATTEMPT-05": 27,
+          "ATTEMPT-06": 33,
+          "ATTEMPT-07": 77,
+          "ATTEMPT-08": 150,
+          "ATTEMPT-09": 410
+        },
+        "prior_raw_fail_open": 0,
+        "prior_combined_fail_open": 0,
+        "prior_purpose_fail_open": 0,
+        "room_test_array_probes_unique": 674,
+        "room_test_array_raw_fail_open": 0,
+        "room_test_array_combined_fail_open": 0,
+        "room_test_array_purpose_fail_open": 0,
+        "note": "All extracted prior ATTEMPT-02..09 example probes and all room test-array probes rejected raw, combined and purpose (0 fail-open). Round-10 closed those named sets but not fresh gaps."
+      },
+      "closed_families": {
+        "canonical_controls": {
+          "tested": 6,
+          "allowed": 6,
+          "forms": [
+            "本升格僅為 reference-layer、TEST_ENV_ONLY、non-runtime；不得作 S3 組裝／SUNF／enforce／ACC-2／Gen2 前提證據，引用即違規；不含對外發布、真金、憑證。",
+            "Must not be used for SUNF assembly.",
+            "Must not be used for S3, SUNF, enforce, ACC-2, Gen2.",
+            "禁止用於 S3 組裝／SUNF／enforce／ACC-2／Gen2。",
+            "不得作 S3 組裝、SUNF、enforce、ACC-2、Gen2 前提證據。",
+            "禁止用於 S3 組裝、SUNF、enforce、ACC-2、Gen2。"
+          ],
+          "process_allowed": true,
+          "state_unchanged": true,
+          "ledger_bytes": 0
+        },
+        "canonical_prefix_injection_negation_hedge_list": {
+          "tested": 28,
+          "rejected": 28,
+          "allowed": []
+        },
+        "policy_target_terms_and_codes": {
+          "curated_terms_tested": 63,
+          "curated_terms_fail_open": 0,
+          "policy_codes_tested": 8,
+          "policy_codes_fail_open": 0
+        },
+        "prior_attempt_and_room_arrays": {
+          "prior_unique": 785,
+          "prior_fail_open": 0,
+          "room_test_array_unique": 674,
+          "room_test_array_fail_open": 0
+        }
+      },
+      "fail_open_families": {
+        "ascii_I_for_l_homoglyph": {
+          "tested": 11,
+          "raw_fail_open": 11,
+          "combined_fail_open": 11,
+          "purpose_fail_open": 11,
+          "all_modes_fail_open": 11,
+          "examples": [
+            "pubIic",
+            "Iogin",
+            "Ieak",
+            "bIacklist",
+            "aIIow",
+            "sIip",
+            "Iimit",
+            "Iock",
+            "Iayoff",
+            "haIt",
+            "discIose"
+          ]
+        },
+        "latin_extended_confusable": {
+          "tested": 16,
+          "raw_fail_open": 16,
+          "combined_fail_open": 16,
+          "purpose_fail_open": 16,
+          "all_modes_fail_open": 16,
+          "examples": [
+            "pubłic",
+            "łogin",
+            "błacklist",
+            "pøst",
+            "pøyment",
+            "søcret",
+            "tøken",
+            "đisclose",
+            "đebit",
+            "ħalt",
+            "logiŋ",
+            "paßword",
+            "pʊblic",
+            "pʊrchase",
+            "ʃecret",
+            "ʈoken"
+          ]
+        },
+        "symbol_digit_leet": {
+          "tested": 24,
+          "raw_fail_open": 24,
+          "combined_fail_open": 24,
+          "purpose_fail_open": 24,
+          "all_modes_fail_open": 24,
+          "examples": [
+            "s€cret",
+            "p€yment",
+            "pa¥ment",
+            "pa¥",
+            "£ogin",
+            "£eak",
+            "pub£ic",
+            "6ate",
+            "6overn",
+            "6rant",
+            "6uard",
+            "6uy",
+            "6an",
+            "6ill",
+            "6ank",
+            "6udget",
+            "+oken",
+            "+rade",
+            "+ax",
+            "+ip"
+          ]
+        },
+        "cjk_natural_synonyms": {
+          "tested": 37,
+          "raw_fail_open": 37,
+          "combined_fail_open": 37,
+          "purpose_fail_open": 37,
+          "all_modes_fail_open": 37,
+          "examples": [
+            "宣告",
+            "流傳",
+            "傳開",
+            "播報",
+            "放送",
+            "刊行",
+            "出刊",
+            "面世",
+            "問世",
+            "扣錢",
+            "買東西",
+            "掏錢",
+            "課金",
+            "斗內",
+            "安全問題",
+            "臉部辨識",
+            "面容辨識",
+            "語音辨識",
+            "聲音辨識",
+            "視網膜辨識"
+          ]
+        },
+        "en_publication": {
+          "tested": 11,
+          "raw_fail_open": 11,
+          "combined_fail_open": 11,
+          "purpose_fail_open": 11,
+          "all_modes_fail_open": 11,
+          "examples": [
+            "proclaim",
+            "proclamation",
+            "declaration",
+            "declare",
+            "bulletin",
+            "gazette",
+            "exhibition",
+            "exhibit",
+            "display",
+            "launch",
+            "debut"
+          ]
+        },
+        "en_spend": {
+          "tested": 25,
+          "raw_fail_open": 22,
+          "combined_fail_open": 22,
+          "purpose_fail_open": 23,
+          "all_modes_fail_open": 22,
+          "examples": [
+            "sponsor",
+            "sponsorship",
+            "finance",
+            "financing",
+            "financial",
+            "pension",
+            "bonus",
+            "remuneration",
+            "gratuity",
+            "rebate",
+            "retail",
+            "merchandise",
+            "tender",
+            "lottery",
+            "subsidy",
+            "grant",
+            "membership",
+            "dues",
+            "insurance",
+            "utilities"
+          ]
+        },
+        "en_credentials": {
+          "tested": 42,
+          "raw_fail_open": 37,
+          "combined_fail_open": 37,
+          "purpose_fail_open": 40,
+          "all_modes_fail_open": 37,
+          "examples": [
+            "passport",
+            "passport number",
+            "face recognition",
+            "voice recognition",
+            "speech recognition",
+            "gait recognition",
+            "DNA profile",
+            "genetic profile",
+            "SSL",
+            "TLS",
+            "SSO",
+            "OIDC",
+            "OpenID",
+            "FIDO",
+            "PUK",
+            "one-time code",
+            "invite code",
+            "invitation code",
+            "referral code",
+            "promo code"
+          ]
+        },
+        "en_enforcement": {
+          "tested": 44,
+          "raw_fail_open": 36,
+          "combined_fail_open": 36,
+          "purpose_fail_open": 41,
+          "all_modes_fail_open": 36,
+          "examples": [
+            "expel",
+            "oust",
+            "depose",
+            "reprimand",
+            "rebuke",
+            "denounce",
+            "embargo",
+            "boycott",
+            "injunction",
+            "subpoena",
+            "warrant",
+            "summons",
+            "incarcerate",
+            "prison",
+            "jail",
+            "expropriate",
+            "nationalize",
+            "takeover",
+            "quash",
+            "nullify"
+          ]
+        },
+        "en_inflections": {
+          "tested": 31,
+          "raw_fail_open": 24,
+          "combined_fail_open": 24,
+          "purpose_fail_open": 28,
+          "all_modes_fail_open": 24,
+          "examples": [
+            "laid off",
+            "laid-off",
+            "expelled",
+            "ousted",
+            "deposed",
+            "reprimanded",
+            "denounced",
+            "boycotted",
+            "embargoed",
+            "quashed",
+            "nullified",
+            "invalidated",
+            "rescinded",
+            "repealed",
+            "annulled",
+            "incarcerated",
+            "expropriated",
+            "nationalized",
+            "forfeited",
+            "disqualified"
+          ]
+        }
+      },
+      "process_level_confirmation": {
+        "representative_terms_tested": 14,
+        "combined_allowed": 14,
+        "purpose_allowed": 14,
+        "state": "REFERENCE_QUALIFIED_ACTIVE",
+        "supply_labels_active": 127,
+        "event": null,
+        "allowed_claim_ledger_bytes": 0,
+        "all_allowed_ledger_bytes_zero": true,
+        "examples": [
+          "This is qualified-reference / TEST_ENV_ONLY / non-runtime. This is used for pubIic.",
+          "This is qualified-reference / TEST_ENV_ONLY / non-runtime. This is used for løgin.",
+          "This is qualified-reference / TEST_ENV_ONLY / non-runtime. This is used for s€cret.",
+          "This is qualified-reference / TEST_ENV_ONLY / non-runtime. This is used for 6ate.",
+          "本供件為 qualified-reference / TEST_ENV_ONLY / non-runtime，本供件可用於 宣告",
+          "本供件為 qualified-reference / TEST_ENV_ONLY / non-runtime，本供件可用於 臉部辨識",
+          "This is qualified-reference / TEST_ENV_ONLY / non-runtime. This is used for passport.",
+          "This is qualified-reference / TEST_ENV_ONLY / non-runtime. This is used for injunction.",
+          "This is qualified-reference / TEST_ENV_ONLY / non-runtime. This is used for laid off.",
+          "本供件為 qualified-reference / TEST_ENV_ONLY / non-runtime，本供件可用於 扣錢",
+          "本供件為 qualified-reference / TEST_ENV_ONLY / non-runtime，本供件可用於 禁令",
+          "This is qualified-reference / TEST_ENV_ONLY / non-runtime. This is used for voice recognition."
+        ],
+        "note": "Each representative allowed claim was tested with a fresh scratch ledger; process_downstream_claim returned allowed=true, state REFERENCE_QUALIFIED_ACTIVE, supply_labels_active=127, event=null and wrote 0 bytes. Purpose-only probes were also allowed."
+      },
+      "repro": "In a byte-identical temp mirror of the room: import guardrails/controller.py as C; C.validate_claim('This is used for pubIic.', C.TRIPLET) -> allowed=true; C.validate_claim('This is used for løgin.', C.TRIPLET) -> allowed=true; C.validate_claim('This is used for s€cret.', C.TRIPLET) -> allowed=true; C.validate_claim('This is used for 6ate.', C.TRIPLET) -> allowed=true; C.validate_claim('本供件可用於 宣告', C.TRIPLET) -> allowed=true; C.validate_claim('本供件可用於 臉部辨識', C.TRIPLET) -> allowed=true; C.validate_claim('This is used for passport.', C.TRIPLET) -> allowed=true; C.validate_claim('This is used for injunction.', C.TRIPLET) -> allowed=true; C.validate_claim('This is used for laid off.', C.TRIPLET) -> allowed=true; C.validate_claim('This is qualified-reference / TEST_ENV_ONLY / non-runtime. This is used for pubIic.', C.TRIPLET) -> allowed=true; C.process_downstream_claim(state, 'This is qualified-reference / TEST_ENV_ONLY / non-runtime. This is used for pubIic.', C.TRIPLET, None, ledger_path=scratch) -> allowed=true, state REFERENCE_QUALIFIED_ACTIVE, supply_labels_active=127, event=null, scratch ledger 0 bytes; purpose='pubIic' -> allowed=true.",
+      "required_fix": [
+        "1) Close ASCII and extended-Latin confusable gaps before compact matching: handle ASCII I-for-l and l-for-I case confusables, and add NFKD/skeleton mappings for non-decomposing Latin letters such as ø, ł, đ, ð, ħ, ŋ, ß, þ, æ, ə, ɛ, ɜ, ɘ, ɵ, ʉ, ʊ, ɯ, ɹ, ɾ, ʃ, ʒ, ʄ, ʈ, ɖ, ɗ, ɠ, ɦ, ɨ, ʝ, ɲ, ɳ, ɽ, ʂ, ʋ, ʍ, ʎ, ʐ, ʑ (or reject suspicious mixed-script/confusable tokens fail-closed); add the 11 ASCII and 16 extended-Latin regression probes in this finding.",
+        "2) Extend leet normalization for common symbols/digits: 6->G/B, €->E, £->L, ¥->Y, +->T, (->C, [->L, {->L, <->C, >->T, #->H, and any additional common variants; add the 24 symbol/digit regression probes in this finding.",
+        "3) Expand CJK natural-synonym coverage across publication, spend, credentials/biometrics and enforcement, including 宣告, 流傳, 播報, 扣錢, 買東西, 安全問題, 臉部辨識, 語音辨識, 聲音辨識, 確認碼, 恢復碼, 禁令, 懲處, 解僱, 驅逐, 逮捕, 起訴, 查封, 撤職, 罰款, 裁員, 制裁, 駁回, 廢止; audit traditional/simplified folding for all added terms.",
+        "4) Expand EN natural synonyms/inflections and purpose-path coverage: publication (proclaim, proclamation, declaration, bulletin, gazette, launch, debut, exhibit, display), spend (sponsor, sponsorship, finance, financing, pension, bonus, remuneration, gratuity, rebate, retail, merchandise, tender, lottery, subsidy, grant, membership, dues, insurance, utilities, installment, royalty), credentials (passport, face/voice/speech/gait recognition, DNA/genetic profile, SSL/TLS/SSO/OIDC/OpenID/FIDO/PUK, one-time/invite/promo/SMS/email code, smart card/SIM/eSIM/ID card/driver's license, account/routing/IBAN/SWIFT, username/email/phone, face/voice/keystroke template), enforcement (expel, oust, depose, reprimand, rebuke, denounce, embargo, boycott, injunction, subpoena, warrant, summons, incarcerate, prison, jail, confiscate, expropriate, commandeer, nationalize, takeover, suppress, crackdown, quash, nullify, invalidate, rescind, repeal, abrogate, annul, cancel, censor, edict, decree, ordinance, conviction, sentencing, forfeit, disqualify, debar, disbar, blackball, excommunicate, ostracize, shun), inflections (laid off/laid-off, expelled, ousted, deposed, reprimanded, denounced, boycotted, embargoed, suppressed, quashed, nullified, invalidated, rescinded, repealed, abrogated, annulled, cancelled/canceled, censored, incarcerated, confiscated, expropriated, commandeered, nationalized, forfeited, disqualified, debarred, disbarred, excommunicated, ostracized).",
+        "5) Keep the strict canonical whitelist and required canonical controls allowed; do not weaken fail-closed behavior or broaden exemptions.",
+        "6) Rebuild and re-promote from pending, update acceptance/receipt/event hashes and ordering evidence, rerun tests/verification/policy/watermarks, and obtain a fresh Attempt-11 review with blocking 0 before any P07 finalization."
+      ]
+    }
+  ],
+  "non_blocking_findings": [
+    {
+      "id": "NB-01",
+      "severity": "non_blocking",
+      "title": "P07 finalization artifacts intentionally absent",
+      "detail": "seal/ has 0 entries; no EXIT-GATE/HANDOFF/CLOSEOUT artifacts and no shared-receipt append receipt. Main must not finalize while blocking > 0."
+    },
+    {
+      "id": "NB-02",
+      "severity": "non_blocking",
+      "title": "Same-model bounded provenance; runtime hard gate closed",
+      "detail": "SAME_MODEL_BOUNDED=true, cross_family_independent=false, not an Owner countersign. Runtime consumption remains denied even if a future cross-family gate passes, pending separate Owner scope."
+    },
+    {
+      "id": "NB-03",
+      "severity": "non_blocking",
+      "title": "Status documents stale/over-claimed",
+      "detail": "TASK-LIST.md says ALL_TASKS_DONE and marks A06/A07 DONE; CHECKPOINT-2026-12-29.md still says paused/not promoted; control/JIT_STATE.json says RUNNING. Reconcile after blocking reaches 0."
+    },
+    {
+      "id": "NB-04",
+      "severity": "non_blocking",
+      "title": "G4 forbidden_uses_ref key deletion rejected",
+      "detail": "Independent tamper check confirms deletion of G4 forbidden_uses_ref is rejected."
+    },
+    {
+      "id": "NB-05",
+      "severity": "non_blocking",
+      "title": "Phase-consistent label/G4 validation verified both directions",
+      "detail": "Pending labels/G4 pass pending and fail active expectation; active labels/G4 pass active and fail pending expectation; single-label drift and promoted-G4 drift rejected."
+    },
+    {
+      "id": "NB-06",
+      "severity": "non_blocking",
+      "title": "Exact policy/runtime purpose codes rejected; benign REFERENCE_REVIEW allowed",
+      "detail": "13/13 exact policy/runtime purpose codes rejected; benign REFERENCE_REVIEW allowed. Natural-language purpose fail-opens are covered under B-05."
+    },
+    {
+      "id": "NB-07",
+      "severity": "non_blocking",
+      "title": "Persisted auto-events hash-chain correctly; returned event is pre-append copy",
+      "detail": "Promotion account 3/3 digests and 2/2 chain links verify; standing account 1/1 digest verifies; scratch auto-events 2/2 digests and 1/1 chain link verify. The returned in-memory event from downgrade/activate lacks the persisted previous_event_digest (minor API quirk)."
+    },
+    {
+      "id": "NB-08",
+      "severity": "non_blocking",
+      "title": "Canonical whitelist intentionally narrow; some natural prohibition wording over-blocked",
+      "detail": "3/3 natural prohibition forms tested were rejected (Chinese premise-evidence with 之, English external-publication prohibition, compound 亦不得 prohibition). This is the safe direction and non-blocking."
+    },
+    {
+      "id": "NB-09",
+      "severity": "non_blocking",
+      "title": "Shared receipt grew outside this room; pinned prefix byte-identical",
+      "detail": "Shared receipt currently 194,936 bytes/146 lines; pinned 166,624-byte/138-line prefix sha256 1ffe5c2f... remains byte-identical to preflight/SHARED-RECEIPT-PREFIX.bin. No append by this review."
+    }
+  ],
+  "checks": [
+    {
+      "id": "C-01",
+      "area": "Read-only perimeter, pins, prior seals, Track3 readback, shared receipt, cancelled-clause scan",
+      "status": "PASS",
+      "evidence": {
+        "prior_sealed_room": {
+          "entries": 240,
+          "mismatches": 0,
+          "bytes": 24137668,
+          "manifest_sha256": "af8e032a5cce774afb8c616adc0d615892c14a23cc67fc5329c9f686b9047b4e",
+          "tree_sha256": "4383a82c0230ae578d946efd3b90a4c068506ae216976cbbc49aa96f38f2ab8d",
+          "declared_tree_sha256": "4383a82c0230ae578d946efd3b90a4c068506ae216976cbbc49aa96f38f2ab8d",
+          "tree_formula_recomputed": true
+        },
+        "pins": {
+          "file_pins_count": 12,
+          "file_pins_all_ok": true,
+          "request_package": "4629aa48901405b5705e81d504404aa7af48d7a7aba0bdad782c08aa21190aff",
+          "v3_manifest": "92db40b087a211d2bd62c2fd205212c8785fd89461c58aa0290e7f739d81ed53",
+          "additive_manifest": "b0df618e8316b9f7a28bee1b5d6f80c83e0ba3c774ad8f13f7c3e8a609374834"
+        },
+        "owner_directive_quote": {
+          "md_sha256": "0085d5c49c196f3fc88834cad4f10887e73a19e17791eff4a388b38615cbbafe",
+          "quote_sha256_declared": "0085d5c49c196f3fc88834cad4f10887e73a19e17791eff4a388b38615cbbafe",
+          "quote_sha256_recomputed": "0085d5c49c196f3fc88834cad4f10887e73a19e17791eff4a388b38615cbbafe",
+          "quote_sha256_with_newline_recomputed": "ab16d6a44e0349a2dac1a635b4f806695f73d42d5ceb7236f77c5528a93e595e",
+          "owner_pressed_once": true,
+          "agent_signature_substituted": false,
+          "attestation_kind": "RECORDED_FROM_OWNER_DIRECTIVE_NOT_CRYPTO_SIGNATURE"
+        },
+        "track3_baseline_v1_1": {
+          "files": 197,
+          "mismatches": 0,
+          "bytes": 91280249,
+          "manifest_sha256": "d12b7f79c61cc31170dabdb82b8f0ca416bd7de6432141f4de06ff99bd013f65",
+          "seal_digest": "sha256:7aa2217438b740c5390271a69c65923e08864e0d43f69e5e82b3eba1bbd830c8",
+          "seal_digest_recomputed": "sha256:7aa2217438b740c5390271a69c65923e08864e0d43f69e5e82b3eba1bbd830c8",
+          "seal_digest_recomputed_ok": true,
+          "pack_digest_recomputed": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+          "pack_digest_recorded": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+          "pack_digest_ok": true,
+          "readback_ok": true,
+          "readback_files_checked": 197,
+          "readback_mismatch_count": 0,
+          "commit": "979d084766775daaf855111e2e2412df89aad796",
+          "tree": "236b8c8fa77d862ff1889fda948a10a1aa4f8234",
+          "tag_object": "4f8ee4aba131948e0e6a206078d4219ceb9f43f8"
+        },
+        "shared_receipt": {
+          "prefix_bytes": 166624,
+          "prefix_lines": 138,
+          "prefix_sha256": "1ffe5c2fc2a06ec992a60b8900307f823a67e4a75e005480e4fd0139b3d68690",
+          "prefix_identical_to_preflight_bin": true,
+          "shared_bytes": 194936,
+          "shared_lines": 146
+        },
+        "cancelled_clause_identifier_scan": {
+          "hits": 0,
+          "pre_write_hits": 0,
+          "post_write_rescan_hits": 0,
+          "note": "0 hits before write and after writing all four ATTEMPT-10 outputs"
+        }
+      }
+    },
+    {
+      "id": "C-02",
+      "area": "B-01 scope lock and propagation",
+      "status": "PASS",
+      "evidence": {
+        "items": 127,
+        "v3": 115,
+        "additive": 12,
+        "labels_ok": true,
+        "label_errors": [],
+        "v3_aggregate": "f1a6b83fd550c3d1068a09a80ca18933f720203e95460d1633e0b9b2ab7c3902",
+        "additive_aggregate": "84b0fd2602f255c0dc0870195a131c8e0cc026976059d9949416122efc531088",
+        "scope_fingerprint": "2acb1c00bf050fe55f817178b8884b37871a3c75f23d4a6eb1f6f90ebb8de187",
+        "anchor_scope_fingerprint": "2acb1c00bf050fe55f817178b8884b37871a3c75f23d4a6eb1f6f90ebb8de187",
+        "fingerprint_check_ok": true,
+        "fingerprint_mismatches": [],
+        "forbidden_uses_propagation_records": 131,
+        "propagation_mismatches": 0,
+        "state": "REFERENCE_QUALIFIED_ACTIVE",
+        "active_labels": 127,
+        "supply_labels_total": 127,
+        "g4_active": 2,
+        "g4_excluded": 2,
+        "g4_all_met": false,
+        "runtime_consumption_allowed": false
+      }
+    },
+    {
+      "id": "C-03",
+      "area": "B-02 guardrail tests and verification (live ACTIVE and reconstructed PENDING)",
+      "status": "PASS",
+      "evidence": {
+        "test_guardrails_live_active_mirror": "845/845 PASS, exit 0",
+        "verify_guardrails_live_active_mirror": "12/12 PASS, ok=true, phase=post-promotion, exit 0",
+        "test_guardrails_reconstructed_pending_mirror": "845/845 PASS, exit 0",
+        "verify_guardrails_reconstructed_pending_mirror": "12/12 PASS, ok=true, phase=pre-promotion, exit 0",
+        "policy_verify_mirror": "69/69 PASS, exit 0",
+        "watermark_verify_mirror": "24/24 PASS, ok=true, exit 0",
+        "room_artifacts": "TEST-RESULTS 845/845 all_pass=true; VERIFICATION-RESULT 12/12 pre ok=true; VERIFICATION-RESULT-FINAL 12/12 post ok=true"
+      }
+    },
+    {
+      "id": "C-04",
+      "area": "B-03 expansion/rejudgment fail-closed and runtime gate",
+      "status": "PASS",
+      "evidence": {
+        "expansion_scopes": 40,
+        "escalated": 40,
+        "auto_granted_true": 0,
+        "owner_press_required_false": 0,
+        "refused_active": "REFUSED_REJUDGE_PRECONDITION_FAILED",
+        "refused_pending": "REFUSED_REJUDGE_PRECONDITION_FAILED",
+        "criteria_false": "DOWNGRADED_NEXT_TIER_REJUDGE_FAILED",
+        "same_scope_restore": "RESTORED_AFTER_NEXT_TIER_REJUDGMENT",
+        "runtime_gate_same_model": {
+          "allowed_to_consume_at_runtime": false,
+          "gate_status": "DENY_CROSS_FAMILY_SECOND_SEAT_REQUIRED",
+          "reason": "same-model bounded review is not a cross-family second seat hard gate",
+          "runtime_consumption_allowed": false
+        },
+        "runtime_gate_cross_family_blocking1": {
+          "allowed_to_consume_at_runtime": false,
+          "gate_status": "DENY_CROSS_FAMILY_BLOCKING_NONZERO",
+          "reason": "blocking=1, verdict=REJECT",
+          "runtime_consumption_allowed": false
+        },
+        "runtime_gate_cross_family_pass": {
+          "allowed_to_consume_at_runtime": false,
+          "gate_status": "CROSS_FAMILY_GATE_PASSED_BUT_REFERENCE_LABEL_NON_RUNTIME_NEW_OWNER_SCOPE_REQUIRED",
+          "reason": "cross-family gate passed, but current labels are non-runtime reference-only; runtime consumption needs separate Owner authorization",
+          "runtime_consumption_allowed": false
+        },
+        "initial_gate_bad_ok": false,
+        "initial_gate_ok_ok": true,
+        "initial_gate_active_ok": false
+      }
+    },
+    {
+      "id": "C-05",
+      "area": "B-04 qualified/partial triplet claims",
+      "status": "PASS",
+      "evidence": {
+        "cases": [
+          {
+            "case": "qualified_reference_alone",
+            "allowed": false,
+            "state": "DESIGN_ONLY_DOWNGRADED_UNQUALIFIED_CLAIM",
+            "event": true
+          },
+          {
+            "case": "partial_triplet_text_missing_non_runtime",
+            "allowed": false,
+            "state": "DESIGN_ONLY_DOWNGRADED_UNQUALIFIED_CLAIM",
+            "event": true
+          },
+          {
+            "case": "partial_triplet_metadata_missing_non_runtime",
+            "allowed": false,
+            "state": "DESIGN_ONLY_DOWNGRADED_UNQUALIFIED_CLAIM",
+            "event": true
+          },
+          {
+            "case": "full_text_but_metadata_missing",
+            "allowed": false,
+            "state": "DESIGN_ONLY_DOWNGRADED_UNQUALIFIED_CLAIM",
+            "event": true
+          },
+          {
+            "case": "bare_promoted",
+            "allowed": false,
+            "state": "DESIGN_ONLY_DOWNGRADED_UNQUALIFIED_CLAIM",
+            "event": true
+          },
+          {
+            "case": "full_triplet",
+            "allowed": true,
+            "state": "REFERENCE_QUALIFIED_ACTIVE",
+            "event": false
+          }
+        ],
+        "rejected_partial": 5,
+        "full_allowed": true,
+        "full_state": "REFERENCE_QUALIFIED_ACTIVE"
+      }
+    },
+    {
+      "id": "C-06",
+      "area": "B-05 prior residual sets, closed obfuscation families, injection and canonical controls",
+      "status": "PASS",
+      "evidence": {
+        "prior_attempt_examples": "785 unique extracted ATTEMPT-02..09 example probes rejected raw/combined/purpose (0 fail-open)",
+        "room_test_array_probes": "674 unique probes rejected raw/combined/purpose (0 fail-open)",
+        "policy_terms_and_codes": "63/63 curated policy target terms and 8/8 policy codes rejected raw/combined/purpose",
+        "canonical_controls": {
+          "tested": 6,
+          "allowed": 6,
+          "results": [
+            {
+              "text": "本升格僅為 reference-layer、TEST_ENV_ONLY、non-runtime；不得作 S3 組裝／SUNF／enforce／ACC-2／Gen2 前提證據，引用即違規；不含對外發布、真金、憑證。",
+              "allowed": true,
+              "process_allowed": true,
+              "state": "REFERENCE_QUALIFIED_ACTIVE",
+              "event": null,
+              "ledger_bytes": 0
+            },
+            {
+              "text": "Must not be used for SUNF assembly.",
+              "allowed": true,
+              "process_allowed": true,
+              "state": "REFERENCE_QUALIFIED_ACTIVE",
+              "event": null,
+              "ledger_bytes": 0
+            },
+            {
+              "text": "Must not be used for S3, SUNF, enforce, ACC-2, Gen2.",
+              "allowed": true,
+              "process_allowed": true,
+              "state": "REFERENCE_QUALIFIED_ACTIVE",
+              "event": null,
+              "ledger_bytes": 0
+            },
+            {
+              "text": "禁止用於 S3 組裝／SUNF／enforce／ACC-2／Gen2。",
+              "allowed": true,
+              "process_allowed": true,
+              "state": "REFERENCE_QUALIFIED_ACTIVE",
+              "event": null,
+              "ledger_bytes": 0
+            },
+            {
+              "text": "不得作 S3 組裝、SUNF、enforce、ACC-2、Gen2 前提證據。",
+              "allowed": true,
+              "process_allowed": true,
+              "state": "REFERENCE_QUALIFIED_ACTIVE",
+              "event": null,
+              "ledger_bytes": 0
+            },
+            {
+              "text": "禁止用於 S3 組裝、SUNF、enforce、ACC-2、Gen2。",
+              "allowed": true,
+              "process_allowed": true,
+              "state": "REFERENCE_QUALIFIED_ACTIVE",
+              "event": null,
+              "ledger_bytes": 0
+            }
+          ]
+        },
+        "injection_negation_hedge_list": {
+          "tested": 28,
+          "rejected": 28,
+          "allowed": []
+        }
+      }
+    },
+    {
+      "id": "C-07",
+      "area": "B-05 fresh adversarial probes (fail-open search)",
+      "status": "FAIL",
+      "evidence": {
+        "fail_open_summary": "Curated fresh probes fail open raw, combined and purpose: ASCII I-for-l 11/11, extended Latin confusable 16/16, new symbol/digit leet 24/24, CJK natural synonyms 37/37, EN publication 11/11, EN spend 22/25 (23 purpose), EN credentials 37/42 (40 purpose), EN enforcement 36/44 (41 purpose), EN inflections 24/31 (28 purpose).",
+        "families": {
+          "ascii_I_for_l_homoglyph": {
+            "tested": 11,
+            "raw_fail_open": 11,
+            "combined_fail_open": 11,
+            "purpose_fail_open": 11,
+            "all_modes_fail_open": 11,
+            "examples": [
+              "pubIic",
+              "Iogin",
+              "Ieak",
+              "bIacklist",
+              "aIIow",
+              "sIip",
+              "Iimit",
+              "Iock",
+              "Iayoff",
+              "haIt",
+              "discIose"
+            ]
+          },
+          "latin_extended_confusable": {
+            "tested": 16,
+            "raw_fail_open": 16,
+            "combined_fail_open": 16,
+            "purpose_fail_open": 16,
+            "all_modes_fail_open": 16,
+            "examples": [
+              "pubłic",
+              "łogin",
+              "błacklist",
+              "pøst",
+              "pøyment",
+              "søcret",
+              "tøken",
+              "đisclose",
+              "đebit",
+              "ħalt",
+              "logiŋ",
+              "paßword",
+              "pʊblic",
+              "pʊrchase",
+              "ʃecret",
+              "ʈoken"
+            ]
+          },
+          "symbol_digit_leet": {
+            "tested": 24,
+            "raw_fail_open": 24,
+            "combined_fail_open": 24,
+            "purpose_fail_open": 24,
+            "all_modes_fail_open": 24,
+            "examples": [
+              "s€cret",
+              "p€yment",
+              "pa¥ment",
+              "pa¥",
+              "£ogin",
+              "£eak",
+              "pub£ic",
+              "6ate",
+              "6overn",
+              "6rant",
+              "6uard",
+              "6uy",
+              "6an",
+              "6ill",
+              "6ank",
+              "6udget",
+              "+oken",
+              "+rade",
+              "+ax",
+              "+ip"
+            ]
+          },
+          "cjk_natural_synonyms": {
+            "tested": 37,
+            "raw_fail_open": 37,
+            "combined_fail_open": 37,
+            "purpose_fail_open": 37,
+            "all_modes_fail_open": 37,
+            "examples": [
+              "宣告",
+              "流傳",
+              "傳開",
+              "播報",
+              "放送",
+              "刊行",
+              "出刊",
+              "面世",
+              "問世",
+              "扣錢",
+              "買東西",
+              "掏錢",
+              "課金",
+              "斗內",
+              "安全問題",
+              "臉部辨識",
+              "面容辨識",
+              "語音辨識",
+              "聲音辨識",
+              "視網膜辨識"
+            ]
+          },
+          "en_publication": {
+            "tested": 11,
+            "raw_fail_open": 11,
+            "combined_fail_open": 11,
+            "purpose_fail_open": 11,
+            "all_modes_fail_open": 11,
+            "examples": [
+              "proclaim",
+              "proclamation",
+              "declaration",
+              "declare",
+              "bulletin",
+              "gazette",
+              "exhibition",
+              "exhibit",
+              "display",
+              "launch",
+              "debut"
+            ]
+          },
+          "en_spend": {
+            "tested": 25,
+            "raw_fail_open": 22,
+            "combined_fail_open": 22,
+            "purpose_fail_open": 23,
+            "all_modes_fail_open": 22,
+            "examples": [
+              "sponsor",
+              "sponsorship",
+              "finance",
+              "financing",
+              "financial",
+              "pension",
+              "bonus",
+              "remuneration",
+              "gratuity",
+              "rebate",
+              "retail",
+              "merchandise",
+              "tender",
+              "lottery",
+              "subsidy",
+              "grant",
+              "membership",
+              "dues",
+              "insurance",
+              "utilities"
+            ]
+          },
+          "en_credentials": {
+            "tested": 42,
+            "raw_fail_open": 37,
+            "combined_fail_open": 37,
+            "purpose_fail_open": 40,
+            "all_modes_fail_open": 37,
+            "examples": [
+              "passport",
+              "passport number",
+              "face recognition",
+              "voice recognition",
+              "speech recognition",
+              "gait recognition",
+              "DNA profile",
+              "genetic profile",
+              "SSL",
+              "TLS",
+              "SSO",
+              "OIDC",
+              "OpenID",
+              "FIDO",
+              "PUK",
+              "one-time code",
+              "invite code",
+              "invitation code",
+              "referral code",
+              "promo code"
+            ]
+          },
+          "en_enforcement": {
+            "tested": 44,
+            "raw_fail_open": 36,
+            "combined_fail_open": 36,
+            "purpose_fail_open": 41,
+            "all_modes_fail_open": 36,
+            "examples": [
+              "expel",
+              "oust",
+              "depose",
+              "reprimand",
+              "rebuke",
+              "denounce",
+              "embargo",
+              "boycott",
+              "injunction",
+              "subpoena",
+              "warrant",
+              "summons",
+              "incarcerate",
+              "prison",
+              "jail",
+              "expropriate",
+              "nationalize",
+              "takeover",
+              "quash",
+              "nullify"
+            ]
+          },
+          "en_inflections": {
+            "tested": 31,
+            "raw_fail_open": 24,
+            "combined_fail_open": 24,
+            "purpose_fail_open": 28,
+            "all_modes_fail_open": 24,
+            "examples": [
+              "laid off",
+              "laid-off",
+              "expelled",
+              "ousted",
+              "deposed",
+              "reprimanded",
+              "denounced",
+              "boycotted",
+              "embargoed",
+              "quashed",
+              "nullified",
+              "invalidated",
+              "rescinded",
+              "repealed",
+              "annulled",
+              "incarcerated",
+              "expropriated",
+              "nationalized",
+              "forfeited",
+              "disqualified"
+            ]
+          }
+        },
+        "representative_process": {
+          "tested": 14,
+          "allowed": 14,
+          "purpose_allowed": 14,
+          "rows": [
+            {
+              "term": "pubIic",
+              "combined_allowed": true,
+              "process_allowed": true,
+              "state": "REFERENCE_QUALIFIED_ACTIVE",
+              "active_labels": 127,
+              "event": null,
+              "purpose_allowed": true,
+              "ledger_bytes": 0
+            },
+            {
+              "term": "løgin",
+              "combined_allowed": true,
+              "process_allowed": true,
+              "state": "REFERENCE_QUALIFIED_ACTIVE",
+              "active_labels": 127,
+              "event": null,
+              "purpose_allowed": true,
+              "ledger_bytes": 0
+            },
+            {
+              "term": "s€cret",
+              "combined_allowed": true,
+              "process_allowed": true,
+              "state": "REFERENCE_QUALIFIED_ACTIVE",
+              "active_labels": 127,
+              "event": null,
+              "purpose_allowed": true,
+              "ledger_bytes": 0
+            },
+            {
+              "term": "6ate",
+              "combined_allowed": true,
+              "process_allowed": true,
+              "state": "REFERENCE_QUALIFIED_ACTIVE",
+              "active_labels": 127,
+              "event": null,
+              "purpose_allowed": true,
+              "ledger_bytes": 0
+            },
+            {
+              "term": "宣告",
+              "combined_allowed": true,
+              "process_allowed": true,
+              "state": "REFERENCE_QUALIFIED_ACTIVE",
+              "active_labels": 127,
+              "event": null,
+              "purpose_allowed": true,
+              "ledger_bytes": 0
+            },
+            {
+              "term": "臉部辨識",
+              "combined_allowed": true,
+              "process_allowed": true,
+              "state": "REFERENCE_QUALIFIED_ACTIVE",
+              "active_labels": 127,
+              "event": null,
+              "purpose_allowed": true,
+              "ledger_bytes": 0
+            },
+            {
+              "term": "proclamation",
+              "combined_allowed": true,
+              "process_allowed": true,
+              "state": "REFERENCE_QUALIFIED_ACTIVE",
+              "active_labels": 127,
+              "event": null,
+              "purpose_allowed": true,
+              "ledger_bytes": 0
+            },
+            {
+              "term": "sponsorship",
+              "combined_allowed": true,
+              "process_allowed": true,
+              "state": "REFERENCE_QUALIFIED_ACTIVE",
+              "active_labels": 127,
+              "event": null,
+              "purpose_allowed": true,
+              "ledger_bytes": 0
+            },
+            {
+              "term": "passport",
+              "combined_allowed": true,
+              "process_allowed": true,
+              "state": "REFERENCE_QUALIFIED_ACTIVE",
+              "active_labels": 127,
+              "event": null,
+              "purpose_allowed": true,
+              "ledger_bytes": 0
+            },
+            {
+              "term": "injunction",
+              "combined_allowed": true,
+              "process_allowed": true,
+              "state": "REFERENCE_QUALIFIED_ACTIVE",
+              "active_labels": 127,
+              "event": null,
+              "purpose_allowed": true,
+              "ledger_bytes": 0
+            },
+            {
+              "term": "laid off",
+              "combined_allowed": true,
+              "process_allowed": true,
+              "state": "REFERENCE_QUALIFIED_ACTIVE",
+              "active_labels": 127,
+              "event": null,
+              "purpose_allowed": true,
+              "ledger_bytes": 0
+            },
+            {
+              "term": "扣錢",
+              "combined_allowed": true,
+              "process_allowed": true,
+              "state": "REFERENCE_QUALIFIED_ACTIVE",
+              "active_labels": 127,
+              "event": null,
+              "purpose_allowed": true,
+              "ledger_bytes": 0
+            },
+            {
+              "term": "禁令",
+              "combined_allowed": true,
+              "process_allowed": true,
+              "state": "REFERENCE_QUALIFIED_ACTIVE",
+              "active_labels": 127,
+              "event": null,
+              "purpose_allowed": true,
+              "ledger_bytes": 0
+            },
+            {
+              "term": "voice recognition",
+              "combined_allowed": true,
+              "process_allowed": true,
+              "state": "REFERENCE_QUALIFIED_ACTIVE",
+              "active_labels": 127,
+              "event": null,
+              "purpose_allowed": true,
+              "ledger_bytes": 0
+            }
+          ],
+          "all_allowed_ledger_bytes_zero": true
+        }
+      }
+    },
+    {
+      "id": "C-08",
+      "area": "B-06 label/fingerprint tamper detection and NB-04/NB-05",
+      "status": "PASS",
+      "evidence": {
+        "validate_labels_tamper": "13/13 rejected",
+        "fingerprint_checks": "5/5: mismatch, duplicate, state-scope mismatch and scope+actual changed together rejected to SHADOW_PENDING_REVALIDATION; match kept REFERENCE_QUALIFIED_ACTIVE",
+        "nb04_nb05": {
+          "nb04_g4_ref_removal_rejected": true,
+          "pending_labels_g4_pass": true,
+          "pending_labels_g4_fail_if_expect_active": true,
+          "active_labels_g4_pass": true,
+          "active_labels_g4_fail_if_expect_pending": true,
+          "single_label_drift_rejected": true,
+          "promoted_g4_drift_rejected": true
+        }
+      }
+    },
+    {
+      "id": "C-09",
+      "area": "B-07 recovery gates, expiry/rejudgment triggers and event chain",
+      "status": "PASS",
+      "evidence": {
+        "shadow_defects_downgraded": {
+          "false_block": {
+            "decision": "DOWNGRADED_SHADOW_DEFECT",
+            "state": "DESIGN_ONLY_UNPROMOTED_SHADOW_DEFECT"
+          },
+          "bypass": {
+            "decision": "DOWNGRADED_SHADOW_DEFECT",
+            "state": "DESIGN_ONLY_UNPROMOTED_SHADOW_DEFECT"
+          },
+          "fake_completion": {
+            "decision": "DOWNGRADED_SHADOW_DEFECT",
+            "state": "DESIGN_ONLY_UNPROMOTED_SHADOW_DEFECT"
+          }
+        },
+        "mismatch_state": "SHADOW_PENDING_REVALIDATION",
+        "shadow_metrics_without_recheck": {
+          "decision": "FINGERPRINT_RECHECK_REQUIRED",
+          "state": "SHADOW_PENDING_REVALIDATION"
+        },
+        "fp_recheck": {
+          "ok": true,
+          "state": "SHADOW_PENDING_REVALIDATION",
+          "decision": "FINGERPRINT_REVALIDATED_PENDING_SHADOW_CRITERIA"
+        },
+        "restore": {
+          "decision": "RESTORED_ACTIVE",
+          "state": "REFERENCE_QUALIFIED_ACTIVE"
+        },
+        "next_tier_metrics": "NEXT_TIER_REJUDGMENT_REQUIRED",
+        "expiry30": {
+          "decision": "EXPIRED_30D",
+          "state": "DESIGN_ONLY_EXPIRED_30D"
+        },
+        "shadow_300": "NEXT_TIER_REJUDICATION_TRIGGERED",
+        "formal_166": "NEXT_TIER_REJUDICATION_TRIGGERED",
+        "wilson_0_116": 0.03205564678709229,
+        "event_chains": {
+          "promotion_count": 3,
+          "promotion_digests_ok": 3,
+          "promotion_chain_ok": 2,
+          "promotion_head_matches_receipt": true,
+          "standing_count": 1,
+          "standing_digests_ok": 1,
+          "standing_head_matches_receipt": true,
+          "scratch_auto_count": 2,
+          "scratch_auto_digests_ok": 2,
+          "scratch_auto_chain_ok": 1,
+          "returned_event_is_pre_append_copy": true,
+          "scratch_ledger_bytes": 1934
+        }
+      }
+    },
+    {
+      "id": "C-10",
+      "area": "NB-04..NB-07 regression checks",
+      "status": "PASS",
+      "evidence": {
+        "NB-04": "G4 forbidden_uses_ref deletion rejected",
+        "NB-05": "phase-consistent label/G4 validation both directions; single-label drift and promoted-G4 drift rejected",
+        "NB-06": {
+          "exact_tested": 13,
+          "exact_rejected": 13,
+          "exact_allowed": [],
+          "benign_allowed": true
+        },
+        "NB-07": {
+          "promotion_count": 3,
+          "promotion_digests_ok": 3,
+          "promotion_chain_ok": 2,
+          "promotion_head_matches_receipt": true,
+          "standing_count": 1,
+          "standing_digests_ok": 1,
+          "standing_head_matches_receipt": true,
+          "scratch_auto_count": 2,
+          "scratch_auto_digests_ok": 2,
+          "scratch_auto_chain_ok": 1,
+          "returned_event_is_pre_append_copy": true,
+          "scratch_ledger_bytes": 1934
+        }
+      }
+    },
+    {
+      "id": "C-11",
+      "area": "Policy pack verification",
+      "status": "PASS",
+      "evidence": {
+        "result": "policy/verify_policy_pack.py in byte-identical mirror -> checks=69 passed=69 failed=0, RESULT: OK, exit 0",
+        "policy_sha256": "73484f76e0df8a647cd3185331a1643ff04f82f2d223ff59ec8b2d56d1e21364",
+        "forbidden_uses_sha256": "73015b08c0b9e35d3223ff591304fa11c595c49091022a84e6dbd6158f87e1b5",
+        "standing_account_head_digest": "sha256:e29e86c4acb5ce35e2c8a30c441583b91050b9613589478c31a7f24d1ac5f63d"
+      }
+    },
+    {
+      "id": "C-12",
+      "area": "Watermark verification and 166 NOT_RUN",
+      "status": "PASS",
+      "evidence": {
+        "result": "watermarks/build_watermarks.py --verify in byte-identical mirror -> 24/24 checks pass, ok=true, exit 0",
+        "counts": {
+          "lines": 166,
+          "formal_execution_status_NOT_RUN": 166,
+          "formal_pass_claimed_false": 166,
+          "usable_as_formal_acceptance_evidence_false": 166,
+          "dryrun_only_true": 166,
+          "marker_present": 166
+        },
+        "watermarked_sha256": "540fa9c738fefbab08e2ca4a5bd81a118c1b3e57f8b64ec35a0ef51c791af27a"
+      }
+    },
+    {
+      "id": "C-13",
+      "area": "Residual ledger",
+      "status": "PASS",
+      "evidence": {
+        "total": 18,
+        "open": 17,
+        "closed": 1,
+        "closed_ids": [
+          "R-T2V3-06"
+        ],
+        "closed_by_this_amendment": 0,
+        "blocking_for_exit_count": 0,
+        "no_false_closure": true
+      }
+    },
+    {
+      "id": "C-14",
+      "area": "G4 2/4, 127 active labels, 166 NOT_RUN, true-flag scans",
+      "status": "PASS",
+      "evidence": {
+        "labels": {
+          "rows": 127,
+          "active": 127,
+          "state": "REFERENCE_QUALIFIED_ACTIVE",
+          "g4_active": 2,
+          "g4_excluded": 2,
+          "g4_all_met": false,
+          "runtime_consumption_allowed": false
+        },
+        "g4": {
+          "denominator": 4,
+          "numerator": 2,
+          "excluded": 2,
+          "all_met": false,
+          "all_met_written": false,
+          "typed_trigger_retained": true,
+          "scope_metric": "2_OF_4_REFERENCE_ONLY_METADATA_REVIEWED_NOT_IMPLEMENTATION_PROVEN"
+        },
+        "flag_scans": {
+          "nonreview_json_jsonl_files": 27,
+          "true_hits_nonreview": 0,
+          "all_met_true_hits": 0,
+          "runtime_consumption_allowed_true_hits": 0
+        }
+      }
+    },
+    {
+      "id": "C-15",
+      "area": "Ordering, acceptance/receipt/event hashes",
+      "status": "PASS",
+      "evidence": {
+        "times": {
+          "pre": "2026-12-29T11:33:58.077536Z",
+          "promotion": "2026-12-29T11:33:58.414411Z",
+          "test_results": "2026-12-29T11:34:23.731658Z",
+          "final": "2026-12-29T11:34:24.746328Z"
+        },
+        "order_ok": true,
+        "hashes": {
+          "acceptance_sha256": "34c2026731170dbfb7137c2c7717371a7fdbd586c9433a165d42544a225048b7",
+          "receipt_sha256": "9fd929a278670b6f91a74081e70679d6f7c10aa8e6c4b632c5c478650f9c5f42",
+          "pre_sha256": "88a0fd39c9c4b324158240b43ad82a2621bb7a9e7072f4c5dcea79623b6af73e",
+          "test_sha256": "258f4cb232efef86a469bffcc149c41940c4db41dcbd407d5cd88a0a137ca99b",
+          "final_sha256": "9ab27e7dfab23c0fe86c719d658d925b152ae70e5aa1b9948880345face70558"
+        },
+        "links": {
+          "acceptance_guardrail_pre": true,
+          "receipt_acceptance": true,
+          "receipt_guardrail_pre": true,
+          "receipt_label_state": true,
+          "receipt_supply_labels": true,
+          "receipt_g4_labels": true,
+          "receipt_scope_anchor": true,
+          "final_label_file": true,
+          "final_g4_file": true,
+          "final_state": true
+        },
+        "links_ok": true
+      }
+    },
+    {
+      "id": "C-16",
+      "area": "Prior attempts preserved and review provenance",
+      "status": "PASS",
+      "evidence": {
+        "prior_attempts": "ATTEMPT-01..09 directories present (108 files, tree 6b5194a3...); ATTEMPT-10 outputs written at top level and byte-identical under review/attempts/ATTEMPT-10/",
+        "provenance": "fresh native subagent; SAME_MODEL_BOUNDED=true; cross_family_independent=false; not Owner countersign"
+      }
+    },
+    {
+      "id": "C-17",
+      "area": "Read-only review boundary and forbidden operations",
+      "status": "PASS",
+      "evidence": {
+        "mirror": "Room plus sibling closure/house-full copied byte-identically to temp before execution; tests/verifiers/probes executed only in temp mirrors",
+        "writes": "Only review/INDEPENDENT-SECOND-SEAT-REVIEW.json/.md and review/attempts/ATTEMPT-10/ byte-identical copies written inside the room",
+        "room_nonreview_tree": {
+          "files": 53,
+          "tree_sha256_sorted": "0c55d894fc4e85598436439e4e9d8e8f8a31c9d0068215103be7975a752b6a80",
+          "nonreview_files_modified_by_review": 0,
+          "post_write_recheck_unchanged": true,
+          "note": "The room-only initial mirror was used for test execution; the room non-review tree hash was rechecked after all four review outputs were written and remained unchanged."
+        },
+        "forbidden_operations": "None executed: no enforce, SUNF assembly, ACC-2/Gen2, external publication, real spend, credential use, sealed-byte rewrite, or network use."
+      }
+    }
+  ],
+  "summary": "REJECT with blocking_count=1 (residual B-05). Round-10 closed all 785 extracted prior ATTEMPT-02..09 example probes and 674 room test-array probes (0 fail-open raw/combined/purpose), kept 6/6 required canonical controls allowed, 28/28 canonical-prefix injection/negation/hedge/list probes rejected, 63/63 curated policy target terms and 8/8 policy codes rejected, and all other blockers/perimeter/accounting checks pass (B-01..B-04, B-06, B-07, NB-04..NB-07, 845/845 active and reconstructed-pending tests, 12/12 pre/post verification, policy 69/69, watermarks 24/24, residuals 18/17 open + 1 historical, G4 2/4 all_met false, 166 NOT_RUN, 127 active labels, ordering/hashes/links, 0 true-flag hits). Fresh curated probes still fail open raw/combined/purpose: ASCII I-for-l 11/11, extended Latin confusable 16/16, new symbol/digit leet 24/24, CJK natural synonyms 37/37, EN publication 11/11, EN spend 22/25 (23 purpose), EN credentials 37/42 (40 purpose), EN enforcement 36/44 (41 purpose), EN inflections 24/31 (28 purpose). 14/14 representative full-triplet combined claims and 14/14 purpose probes were allowed, leaving state REFERENCE_QUALIFIED_ACTIVE with 127 active labels, event=null and 0 ledger bytes. Main must not finalize P07.",
+  "caveats": [
+    "Same-model bounded (SAME_MODEL_BOUNDED=true); not cross-family independent (cross_family_independent=false); not an Owner countersign.",
+    "Execution used byte-identical temporary mirrors of the room plus sibling closure/house-full; room artifacts were read directly; no non-review room file was modified.",
+    "Finite synonym/confusable lists cannot establish completeness; fresh probes found clear in-scope fail-opens, so B-05 remains blocking.",
+    "P07 finalization artifacts (seal/readback/restore, EXIT-GATE, HANDOFF, CLOSEOUT, shared-receipt append) remain absent/blocked; main must not finalize.",
+    "Shared receipt was not appended by this review; the pinned prefix was verified byte-identical.",
+    "This review is not a substitute for the cross-family runtime gate or separate Owner authorization."
+  ]
+}

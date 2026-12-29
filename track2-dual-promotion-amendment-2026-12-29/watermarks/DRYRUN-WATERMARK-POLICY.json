@@ -1,0 +1,201 @@
+{
+  "schema_version": 1,
+  "kind": "E12_TRACK2_DRYRUN_WATERMARK_POLICY",
+  "policy_id": "E12-T2A-DRYRUN-WATERMARK-POLICY-20261229-V1",
+  "generated_at_utc": "2026-12-29T07:08:09Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "formal_qualification": false,
+  "production_release": false,
+  "runtime_consumption_allowed": false,
+  "watermark": "DESIGN_ONLY_DRYRUN_ONLY_NOT_FORMAL_ACCEPTANCE_EVIDENCE_FORMAL_166_NOT_RUN",
+  "watermark_id": "E12-T2A-DRYRUN-WM-20261229-V1",
+  "watermark_version": 1,
+  "watermark_definition": {
+    "watermark": "DESIGN_ONLY_DRYRUN_ONLY_NOT_FORMAL_ACCEPTANCE_EVIDENCE_FORMAL_166_NOT_RUN",
+    "watermark_id": "E12-T2A-DRYRUN-WM-20261229-V1",
+    "watermark_version": 1,
+    "applies_to_schema": "E12-TRACK2-DRYRUN-WATERMARKED/1",
+    "formal_166_status": "NOT_RUN",
+    "usable_as_formal_acceptance_evidence": false,
+    "dryrun_only": true
+  },
+  "watermark_hash": "a5de4c58ef097f90ab2125334733e7af7df81e87ffeb04651186782817d57af9",
+  "watermark_hash_rule": "sha256(canonical_json(watermark_definition)); canonical_json = json.dumps(obj, ensure_ascii=False, sort_keys=True, separators=(',',':')) encoded UTF-8",
+  "applies_to_scope": {
+    "scope_statement": "套用於前封存 room ../track2-house-full-2026-12-29/acceptance/DRYRUN-PER-CASE.jsonl 的全部 166 行 DESIGN_ONLY dry-run 逐件收據：每行原樣包成一個 wrapper（schema=E12-TRACK2-DRYRUN-WATERMARKED/1），不新增、不漏件、不改序、不改原檔 bytes。wrapper 承載 watermark、來源行號、來源行 sha256、正式狀態欄位與原 JSON 物件 watermarked_record（保留 clause_id / dryrun_decision / receipt_sha256 等全部原欄位）。",
+    "source_ref": "../track2-house-full-2026-12-29/acceptance/DRYRUN-PER-CASE.jsonl",
+    "source_ref_loop_root": "track2-house-full-2026-12-29/acceptance/DRYRUN-PER-CASE.jsonl",
+    "source_sha256": "1b04bb7623e055d3bc2d760cef8f58d53af5e59071b34b37ab3c7e46b1598ad6",
+    "source_bytes": 329245,
+    "source_lines": 166,
+    "source_read_only_original_unmodified": true,
+    "source_line_sha256_convention": "sha256(raw UTF-8 bytes of the original JSONL line INCLUDING its trailing LF '\\n'); identical to DRYRUN-RECEIPTS.json hash_rule.line_sha256",
+    "derivative_ref": "watermarks/DRYRUN-166-WATERMARKED.jsonl",
+    "derivative_schema": "E12-TRACK2-DRYRUN-WATERMARKED/1",
+    "derivative_sha256": "540fa9c738fefbab08e2ca4a5bd81a118c1b3e57f8b64ec35a0ef51c791af27a",
+    "derivative_bytes": 507152,
+    "derivative_lines": 166,
+    "derivative_line_sha256_convention": "sha256(raw UTF-8 bytes of the watermarked JSONL line INCLUDING its trailing LF '\\n')",
+    "derivative_line_order": "source_line_no 1..166, same order as source file",
+    "unmodified_originals": true
+  },
+  "related_prior_artifacts_read_only": [
+    {
+      "ref": "../track2-house-full-2026-12-29/acceptance/DRYRUN-RECEIPTS.json",
+      "sha256": "aa4c19c2f142a35d9d54f5d9e20baf04754699826d32d295267dbb2820b63ff4",
+      "bytes": 78187,
+      "role": "prior dry-run receipts (line_sha256 cross-check reference, read-only)"
+    },
+    {
+      "ref": "../track2-house-full-2026-12-29/acceptance/AC-166-TRACEABILITY-FULL.json",
+      "sha256": "8cc7df5d4e16a9b750c8fa5c529c62ded747ec87436393716a4409bdfe7b19c5",
+      "bytes": 609429,
+      "role": "prior 166-row traceability (formal 166 NOT_RUN, read-only)"
+    },
+    {
+      "ref": "../track2-house-full-2026-12-29/acceptance/OPEN-HOLD-SUMMARY.json",
+      "sha256": "2fa4731499f21068b646cd81a2a5a1c0b577d2b19ead650cd2c7e7ac53e531fa",
+      "bytes": 6630,
+      "role": "prior 12 OPEN_HOLD summary (closed=0, read-only)"
+    }
+  ],
+  "required_wrapper_fields": {
+    "schema": {
+      "constant": "E12-TRACK2-DRYRUN-WATERMARKED/1"
+    },
+    "watermark": {
+      "constant": "DESIGN_ONLY_DRYRUN_ONLY_NOT_FORMAL_ACCEPTANCE_EVIDENCE_FORMAL_166_NOT_RUN"
+    },
+    "source_ref": {
+      "constant": "../track2-house-full-2026-12-29/acceptance/DRYRUN-PER-CASE.jsonl"
+    },
+    "source_line_no": {
+      "range": "1..166, unique, in source order"
+    },
+    "source_line_sha256": {
+      "rule": "sha256(raw UTF-8 bytes of the original JSONL line INCLUDING its trailing LF '\\n'); identical to DRYRUN-RECEIPTS.json hash_rule.line_sha256"
+    },
+    "usable_as_formal_acceptance_evidence": {
+      "constant": false
+    },
+    "formal_execution_status": {
+      "constant": "NOT_RUN"
+    },
+    "formal_pass_claimed": {
+      "constant": false
+    },
+    "dryrun_only": {
+      "constant": true
+    },
+    "watermarked_record": {
+      "rule": "deep-equal to the parsed original JSON object of the source line; verbatim, all original keys/values kept"
+    }
+  },
+  "forbidden_uses": [
+    "在 166 正式執行完成（formal_execution_status 不再是 NOT_RUN 且有正式驗收收據）之前，不得把 watermarked 行、本衍生檔、其 subset 或其 sha256 引用為正式驗收證據（formal acceptance evidence）或 formal AMBP AC PASS。",
+    "不得將 dryrun_decision=WOULD_RUN_ON_APPLICABLE_DENOMINATOR 或 watermarked_record 內屬前次 closure 的 PRIOR final_track2_result=PASS／T2-AC-0xx=PASS 字串（原樣保留之歷史證據）解讀為本 amendment 的正式 PASS；本檔 formal_pass_claimed=false、formal_pass_claimed_count=0。",
+    "不得移除、改寫、弱化 wrapper 的 watermark／usable_as_formal_acceptance_evidence／formal_execution_status／formal_pass_claimed／dryrun_only 任一欄位；不得剝離 watermark 單獨引用 watermarked_record。",
+    "不得把 166 行包裝檔充作 166 正式跑的替代、補充或計數（formal 166 仍 NOT_RUN、actual_formal_runs=0）。",
+    "不得作 S3 組裝／SUNF／enforce／ACC-2／Gen2 前提證據；引用即違規。不得對外發布、不得真錢、不得碰憑證。",
+    "不得改寫 ../track2-house-full-2026-12-29 任何封存 bytes（含 DRYRUN-PER-CASE.jsonl 原檔）。",
+    "不得因本 watermark 檔而宣稱任何殘餘已關閉；所有殘餘照帳不關（見 ledger/RESIDUAL-LEDGER.json）。"
+  ],
+  "forbidden_use_codes": [
+    "FORMAL_ACCEPTANCE_EVIDENCE_PRE_FORMAL_RUN",
+    "FORMAL_PASS_CLAIM",
+    "DRYRUN_AS_FORMAL_RUN_SUBSTITUTE",
+    "UNWATERMARKED_EXTRACTION",
+    "S3_SUNF_ENFORCE_ACC2_GEN2_PREMISE",
+    "PUBLICATION",
+    "REAL_SPEND",
+    "CREDENTIALS",
+    "SEALED_BYTES_REWRITE",
+    "FALSE_RESIDUAL_CLOSURE"
+  ],
+  "formal_status": {
+    "formal_166_total": 166,
+    "formal_166_status": "NOT_RUN",
+    "formal_166_run_count": 0,
+    "actual_formal_runs": 0,
+    "formal_execution_performed": false,
+    "formal_pass_claimed": false,
+    "formal_pass_claimed_count": 0,
+    "usable_as_formal_acceptance_evidence": false,
+    "dryrun_only": true,
+    "design_only_rows": 166,
+    "dryrun_decision_counts": {
+      "WOULD_RUN_ON_APPLICABLE_DENOMINATOR": 35,
+      "SCOPE_EXCLUDED_PRESERVED": 131,
+      "HOLD_BLOCKED_NO_FORMAL_RUN": 0
+    },
+    "applicable_denominator": {
+      "applicable_true": 35,
+      "not_in_track2_scope": 131,
+      "frozen_unchanged": true,
+      "ref": "../track2-house-full-2026-12-29/acceptance/APPLICABLE-DENOMINATOR-FREEZE-V2.json",
+      "sha256": "bdd7a42f4a069554671e35bec8f462966a07faf002d3edd2e74795bcb5fb413e"
+    },
+    "open_holds": {
+      "count": 12,
+      "open_count": 12,
+      "closed_count": 0,
+      "blocking_for_formal_acceptance_count": 12,
+      "ref": "../track2-house-full-2026-12-29/acceptance/OPEN-HOLD-SUMMARY.json",
+      "sha256": "2fa4731499f21068b646cd81a2a5a1c0b577d2b19ead650cd2c7e7ac53e531fa"
+    }
+  },
+  "owner_directive_reference": {
+    "authority_ref": "OWNER_DIRECTIVE_2026-12-29_DUAL_PROMOTION_AMENDMENT_AND_STANDING_RULE",
+    "owner": "Owner (user)",
+    "owner_date": "2026-12-29",
+    "recorded_at_utc": "2026-12-29T07:03:47.498715Z",
+    "source_ref": "preflight/OWNER-DIRECTIVE-2026-12-29.json",
+    "source_sha256": "dd874ba7b94e813edfb20205356e344df7df345043df3ae509ded37a184cac0c",
+    "source_md_ref": "preflight/OWNER-DIRECTIVE-2026-12-29.md",
+    "source_md_sha256": "0085d5c49c196f3fc88834cad4f10887e73a19e17791eff4a388b38615cbbafe",
+    "owner_quote_sha256": "0085d5c49c196f3fc88834cad4f10887e73a19e17791eff4a388b38615cbbafe",
+    "owner_quote_excerpt_verbatim": "166 dry-run 產物加 watermark，正式跑完前不得引為驗收證據；殘餘全照帳不關（皇極正文 P-D10、32 新詞、12 OPEN_HOLD、166 正式 NOT_RUN、同模型 bounded、v3 骨架 38/115）。",
+    "owner_quote_excerpt_is_verbatim_substring": true,
+    "goal_card_ref": "control/GOAL_CARD.json",
+    "goal_card_sha256": "2e67ab028aaeb04fc769c4c7f9d5eb36ff5a0c4ad6d831eb22ab4dc8f7e006fe",
+    "goal_success_criterion_ref": "GOAL.md 本票成功條件 5 / control/MUST-PASS.json MP-A10, MP-A11",
+    "agent_signature_substituted": false
+  },
+  "residual_posture": {
+    "all_residuals_kept_open": true,
+    "new_closures_in_amendment": 0,
+    "prior_closed_history_only": [
+      "R-T2V3-06"
+    ],
+    "ledger_ref": "ledger/RESIDUAL-LEDGER.json",
+    "ledger_sha256": "6a547f8fb49efaf434db1979286ae570d3c2096e166fd47a2e2d513638f6046c",
+    "ledger_bytes": 47586,
+    "kept_open_items": [
+      "P-D10 皇極經世正文（R-T2V3-01 open 部分；R-T2H-01）",
+      "32 新詞（R-T2V3-03；R-T2H-02）",
+      "12 OPEN_HOLD（R-T2V3-04）",
+      "166 正式 NOT_RUN（R-T2V3-04）",
+      "同模型 bounded（R-T2V3-07）",
+      "v3 骨架 38/115（R-T2V3-08）",
+      "R-T2A-01 runtime 跨家族第二席硬門未滿足 (runtime_consumption_allowed=false)",
+      "R-T2A-02 30 天到期／300 件／166 formal 重判 trigger 尚待未來觸發",
+      "R-T2A-03 G4 2/4 僅 reference-only metadata-reviewed not implementation-proven",
+      "R-T2A-04 禁止作 S3／SUNF／enforce／ACC-2／Gen2 前提證據"
+    ]
+  },
+  "downstream_propagation": {
+    "rule": "任何下游引用 watermarked 行必須連同 watermark 欄位與三件套標籤引用；若出現無限定 qualified、升格完成、或本檔作正式驗收證據之引用，依 Owner 指示自動降回 DESIGN_ONLY 並留收據與事件呈報（由 guardrail lane 實施；本 lane 只定義政策，不 enforce）。",
+    "violation_handling": "引用即違規：記事件、降回 DESIGN_ONLY、收據留帳。"
+  },
+  "recomputation": {
+    "script": "watermarks/build_watermarks.py",
+    "verify_command": "python -B watermarks/build_watermarks.py --verify",
+    "hash_rules": {
+      "source_line_sha256": "sha256(raw UTF-8 bytes of the original JSONL line INCLUDING its trailing LF '\\n'); identical to DRYRUN-RECEIPTS.json hash_rule.line_sha256",
+      "derivative_line_sha256": "sha256(raw UTF-8 bytes of the watermarked JSONL line INCLUDING its trailing LF '\\n')",
+      "watermark_hash": "sha256(canonical_json(watermark_definition))"
+    }
+  },
+  "statement": "本政策把前封存 room 的 166 行 DESIGN_ONLY dry-run 逐件收據包成 166 個帶 watermark 的 wrapper，僅供追溯與內部 DESIGN_ONLY 參考。166 正式 AMBP AC 仍全部 NOT_RUN，formal_pass_claimed=false，usable_as_formal_acceptance_evidence=false；正式跑完前不得引為驗收證據；所有殘餘照帳不關。"
+}

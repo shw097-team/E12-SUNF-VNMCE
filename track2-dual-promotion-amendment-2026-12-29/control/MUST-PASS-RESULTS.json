@@ -1,0 +1,289 @@
+{
+  "schema_version": 1,
+  "kind": "E12_TRACK2_DUAL_PROMOTION_AMENDMENT_MUST_PASS_RESULTS",
+  "generated_at_utc": "2026-12-29T12:30:54.016648Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "owner_acceptance": "AMENDED_ACCEPTANCE_RECORDED",
+  "total": 18,
+  "passed": 18,
+  "failed": 0,
+  "all_pass": true,
+  "results": [
+    {
+      "id": "MP-A01",
+      "criterion": "Prior sealed room/request/v3/additive/G4 pins read-only and unchanged",
+      "check": "prior seal 240/240 unchanged; pins captured",
+      "status": "PASS",
+      "observed": {
+        "ok": true,
+        "file_count": 240,
+        "mismatch": 0,
+        "manifest_sha256": "af8e032a5cce774afb8c616adc0d615892c14a23cc67fc5329c9f686b9047b4e",
+        "tree_sha256": "4383a82c0230ae578d946efd3b90a4c068506ae216976cbbc49aa96f38f2ab8d"
+      }
+    },
+    {
+      "id": "MP-A02",
+      "criterion": "Owner directive recorded verbatim; one press two accounts; no agent signature",
+      "check": "OWNER-DIRECTIVE json/md hash; agent_signature_substituted=false",
+      "status": "PASS",
+      "observed": {
+        "owner_quote_sha256": "0085d5c49c196f3fc88834cad4f10887e73a19e17791eff4a388b38615cbbafe",
+        "owner_pressed_once": true,
+        "agent_signature_substituted": false
+      }
+    },
+    {
+      "id": "MP-A03",
+      "criterion": "Scope locked: v3 115/effective_n 83 + additive 12 fingerprints",
+      "check": "scope-lock has all 127 item fingerprints and manifests",
+      "status": "PASS",
+      "observed": {
+        "scope_fingerprint": "2acb1c00bf050fe55f817178b8884b37871a3c75f23d4a6eb1f6f90ebb8de187",
+        "v3": [
+          115,
+          83
+        ],
+        "additive": 12
+      }
+    },
+    {
+      "id": "MP-A04",
+      "criterion": "G4 2/4 accounting: 2 reference-only metadata-reviewed not implementation-proven; 2 excluded DESIGN_ONLY; denominator 4; typed triggers; not all MET",
+      "check": "G4 labels and account reflect 2/4 explicitly",
+      "status": "PASS",
+      "observed": {
+        "denominator": 4,
+        "numerator": 2,
+        "excluded": 2,
+        "all_met": false,
+        "typed_trigger_retained": true
+      }
+    },
+    {
+      "id": "MP-A05",
+      "criterion": "Triplet labels inseparable for all 127 supply items",
+      "check": "every item has qualified-reference + TEST_ENV_ONLY + non-runtime",
+      "status": "PASS",
+      "observed": {
+        "labels_valid": true,
+        "total": 127,
+        "triplet": [
+          "qualified-reference",
+          "TEST_ENV_ONLY",
+          "non-runtime"
+        ]
+      }
+    },
+    {
+      "id": "MP-A06",
+      "criterion": "Forbidden list travels with labels; no S3/SUNF/enforce/ACC2/Gen2 premise; no publication/spend/credentials",
+      "check": "every label carries forbidden uses; guardrail rejects forbidden reference",
+      "status": "PASS",
+      "observed": {
+        "claim_gate_all_pass": true,
+        "policy_misses": 0,
+        "default_deny": true
+      }
+    },
+    {
+      "id": "MP-A07",
+      "criterion": "Unqualified qualified/升格完成 downstream claim auto-downgrades to DESIGN_ONLY and logs event",
+      "check": "negative test proves downgrade + receipt/event",
+      "status": "PASS",
+      "observed": {
+        "allowed": false,
+        "violation_code": "UNQUALIFIED_QUALIFIED_CLAIM",
+        "downgrade_state": "DESIGN_ONLY_DOWNGRADED_UNQUALIFIED_CLAIM",
+        "reason": "pattern=(?<![-_a-z])qualified(?![-_a-z]); missing_metadata=['qualified-reference', 'TEST_ENV_ONLY', 'non-runtime']; missing_text=['qualified-reference', 'TEST_ENV_ONLY', 'non-runtime']",
+        "detection_alert": false
+      }
+    },
+    {
+      "id": "MP-A08",
+      "criterion": "Fingerprint change invalidates to shadow; shadow confirmed false_block/bypass/fake>0 auto-downgrades; recovery without Owner press",
+      "check": "negative/positive tests pass and receipt/event logged",
+      "status": "PASS",
+      "observed": {
+        "claim_gate": true,
+        "tests": [
+          856,
+          856
+        ]
+      }
+    },
+    {
+      "id": "MP-A09",
+      "criterion": "Expiry/rejudge: 300 shadow or 166 formal triggers next-tier; 30d no trigger expires to DESIGN_ONLY; runtime cross-family second seat hard gate",
+      "check": "controller tests cover all; runtime_consumption_allowed=false",
+      "status": "PASS",
+      "observed": {
+        "tests": [
+          856,
+          856
+        ],
+        "runtime_consumption_allowed": false
+      }
+    },
+    {
+      "id": "MP-A10",
+      "criterion": "166 dry-run watermarked derivatives, formal NOT_RUN, unusable as formal acceptance evidence",
+      "check": "166/166 watermarked; formal_execution_status=NOT_RUN",
+      "status": "PASS",
+      "observed": {
+        "lines": 166,
+        "verify": {
+          "exit_code": 0,
+          "ok": true,
+          "tail": [
+            "      \"detail\": \"derivative=540fa9c738fefbab08e2ca4a5bd81a118c1b3e57f8b64ec35a0ef51c791af27a\"",
+            "    }",
+            "  ]",
+            "}"
+          ]
+        }
+      }
+    },
+    {
+      "id": "MP-A11",
+      "criterion": "All listed residuals kept open (P-D10, 32 terms, 12 OPEN_HOLD, 166 NOT_RUN, same-model bounded, v3 skeleton 38/115)",
+      "check": "residual ledger lists all open; none closed in this amendment",
+      "status": "PASS",
+      "observed": {
+        "prior_entries_total": 14,
+        "prior_entries_carried_forward": 14,
+        "prior_open_carried_forward_open": 13,
+        "prior_closed_history_preserved": 1,
+        "new_entries_count": 4,
+        "new_entries_open": 4,
+        "total": 18,
+        "open": 17,
+        "closed": 1,
+        "closed_by_this_amendment": 0,
+        "historical_closed_from_prior_room": 1,
+        "blocking_for_exit_count": 0,
+        "all_have_required_fields": true,
+        "all_entries_blocking_for_exit_false": true,
+        "all_required_open_items_listed_and_open": true,
+        "no_false_closure": true,
+        "note": "total=18 (14 inherited + 4 new); open=17; closed=1 (R-T2V3-06 historical prior-room closure only); closed_by_this_amendment=0; blocking_for_exit_count=0; no_false_closure=true."
+      }
+    },
+    {
+      "id": "MP-A12",
+      "criterion": "Standing policy pack + STANDING-AUTHORIZATION account with Owner authorization ref",
+      "check": "policy json/md + ledger account receipt",
+      "status": "PASS",
+      "observed": {
+        "policy_verify": {
+          "exit_code": 0,
+          "ok": true,
+          "tail": [
+            "policy_sha256=73484f76e0df8a647cd3185331a1643ff04f82f2d223ff59ec8b2d56d1e21364",
+            "forbidden_uses_sha256=73015b08c0b9e35d3223ff591304fa11c595c49091022a84e6dbd6158f87e1b5",
+            "account_head_digest=sha256:e29e86c4acb5ce35e2c8a30c441583b91050b9613589478c31a7f24d1ac5f63d",
+            "RESULT: OK"
+          ]
+        },
+        "standing_head": "sha256:e29e86c4acb5ce35e2c8a30c441583b91050b9613589478c31a7f24d1ac5f63d"
+      }
+    },
+    {
+      "id": "MP-A13",
+      "criterion": "Promotion applied only after guardrail verification ok; PROMOTION account + labels active",
+      "check": "verification result before promotion; label state active; first account receipt",
+      "status": "PASS",
+      "observed": {
+        "pre_verification_at": "2026-12-29T12:06:37.008173Z",
+        "promotion_at": "2026-12-29T12:06:37.370664Z",
+        "state": "REFERENCE_QUALIFIED_ACTIVE",
+        "active": 127,
+        "promotion_chain_ok": true
+      }
+    },
+    {
+      "id": "MP-A14",
+      "criterion": "Guardrail positive+negative adversarial tests all pass",
+      "check": "test summary all PASS; 0 survivors/failures",
+      "status": "PASS",
+      "observed": {
+        "tests": [
+          856,
+          856
+        ],
+        "claim_gate": true,
+        "verification_checks": 13,
+        "verification_ok": true
+      }
+    },
+    {
+      "id": "MP-A15",
+      "criterion": "Independent fresh-context second-seat review blocking 0 (same-model bounded noted)",
+      "check": "review verdict ACCEPT blocking 0",
+      "status": "PASS",
+      "observed": {
+        "verdict": "ACCEPT",
+        "blocking_count": 0,
+        "attempts_preserved": true
+      }
+    },
+    {
+      "id": "MP-A16",
+      "criterion": "Seal/readback/restore and shared receipt 2-account append prefix unchanged",
+      "check": "seal readback restore pass; shared prefix unchanged",
+      "status": "PASS",
+      "observed": {
+        "shared_prefix_unchanged": true,
+        "shared_append_record": [
+          "T2A-PROMOTION-ACCOUNT-AMENDED",
+          "T2A-STANDING-AUTHORIZATION-ACCOUNT",
+          "T2A-SECOND-SEAT-ACCEPT",
+          "T2A-P07-CLOSEOUT"
+        ],
+        "seal_status": "SEALED_READBACK_RESTORE_PASS",
+        "restore_ok": true,
+        "readback_ok": true
+      }
+    },
+    {
+      "id": "MP-A17",
+      "criterion": "Two account receipts + event reporting; Owner receives events only for same-scope",
+      "check": "both account receipts + event ledger valid",
+      "status": "PASS",
+      "observed": {
+        "promotion_events": 3,
+        "standing_events": 1,
+        "shared_events": 4,
+        "two_accounts": [
+          "PROMOTION-ACCOUNT",
+          "STANDING-AUTHORIZATION-ACCOUNT"
+        ]
+      }
+    },
+    {
+      "id": "MP-A18",
+      "criterion": "EXIT/HANDOFF/CLOSEOUT stop; no forbidden actions; next stage awaits Owner",
+      "check": "must-pass all PASS; stop point explicit",
+      "status": "PASS",
+      "observed": {
+        "docs": [
+          "EXIT-GATE.json",
+          "CLOSEOUT.md",
+          "HANDOFF.md"
+        ],
+        "true_flags": {
+          "ok": true,
+          "true_flag_hits": [],
+          "count": 0
+        },
+        "cancelled_scan": {
+          "ok": true,
+          "hit_files": [],
+          "count": 0
+        },
+        "stop_point": "STOP_HERE_AWAIT_OWNER_AUTHORIZATION_FOR_NEXT_STAGE"
+      }
+    }
+  ]
+}

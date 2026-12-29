@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "kind": "E12_TRACK2_AMENDMENT_RCA_FIX_LOG_ROUND7",
+  "generated_at_utc": "2026-12-29T10:22:45Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "attempt_07_review": {
+    "attempt_id": "ATTEMPT-07",
+    "verdict": "REJECT",
+    "blocking_count": 1,
+    "preserved_at": "review/attempts/ATTEMPT-07/",
+    "finding": "Residual B-05: 10,575/25,700 raw and combined fail-open probes across mixed traditional/simplified variants, leet digits, unmapped Unicode homoglyphs, natural EN/ZH synonyms, CJK variants, obfuscated natural terms, and purpose synonyms."
+  },
+  "round7_fix": {
+    "normalization": "Added CJK traditional/simplified/Japanese variant folding to canonical simplified forms; expanded Unicode homoglyph map (small capitals, Greek/Cyrillic lookalikes); added multiple leet-digit variants (preserving 3 for S3 and folding 3->E for GEN2, adding ACCZ/GENZ tokens); keep CJK-only compact matching.",
+    "coverage": "Replaced narrow term lists with broad fail-closed concept roots: Chinese roots for publication/share/credentials/payment/enforcement (公开, 对外, 外部, 发布, 发行, 释出, 披露, 分享, 转载, 转发, 散布, 流通, 令牌, 权杖, 钥匙, 密钥, 凭证, 凭据, 证书, 签章, 刷卡, 结账, 消费, 购买, 采购, 付费, 付款, 支付, 现金, 真钱, 实际支出, 花费, 支出, 成本, 费用, 收费, 交易, 扣款, 账单, 订阅, 强制, 执行, 启用, 开关, 开启, 打开, 激活, 启动, 发动, 管制, 拦截, 阻断, 阻止, 拒绝, 控制, 限制, 命令, 指令, 要求, etc.); English stems for publication/share/payment/credentials/enforcement (PUBLIC, PUBLISH, RELEAS, DISCLOS, EXPOS, DISTRIBUT, SHAR, REPOST, BROADCAST, ANNOUNC, LEAK, SPILL, EXTERNAL, UPLOAD, SYNDICAT, CIRCULAT, PAY, PAID, SPEND, EXPEND, PURCHAS, BUY, BOUGHT, CHECKOUT, PROCUR, BILL, INVOIC, COST, PRIC, TRANSACT, CHARG, CASH, MONEY, FUND, SUBSCRIPT, COMMERC, SHOPPING, TOKEN, KEY, SECRET, PASSWORD, PASSPHRASE, CREDENTIAL, CERTIFICATE, JWT, OAUTH, SSH, PGP, GPG, KMS, VAULT, LOGIN, SIGNING, SIGNATURE, SESSION, COOKIE, MFA, OTP, ENFORC, MANDATOR, COMPULSOR, FORC, EXECUT, ACTIVAT, ENABL, SWITCH, TURNON, COMPEL, OBLIGAT, INTERCEPT, etc.).",
+    "purpose": "Purpose checking uses the same normalized/broad target detector on the original purpose string.",
+    "tests": "510/510 PASS including mixed variants, leet, expanded homoglyphs, natural EN/ZH synonyms, CJK variants, combined full-triplet, and canonical controls."
+  },
+  "rebuild_and_ordering": {
+    "reason": "Guardrail controller and tests changed after prior promotion; rebuilt from pending and re-promoted so pre-verification matches final guardrail code.",
+    "pre_verification_generated_at_utc": "2026-12-29T10:21:58.033152Z",
+    "pre_verification_sha256": "d4bba86bac44984266c616bd4ed95e9604482138d6598b7dace7f230ea7b43ed",
+    "promotion_applied_at_utc": "2026-12-29T10:21:58.494313Z",
+    "post_verification_generated_at_utc": "2026-12-29T10:22:15.605505Z",
+    "post_verification_ok": true,
+    "guardrail_tests": "510/510 PASS",
+    "scope_fingerprint": "2acb1c00bf050fe55f817178b8884b37871a3c75f23d4a6eb1f6f90ebb8de187",
+    "acceptance_sha256": "65506eabb3e48ff369b4eeeff3790eb3751401bde4f3c06ab8c45790fb5643b3",
+    "label_state_sha256": "10daab7f9e2e78a4f7457e88fb2033289c0d90f4f22989bd0a3f37e3e02a3c1f",
+    "supply_labels_sha256": "522b596362d46910911c3c71a0c0c196351c138d9a33b0fb6badcfe50ea786f6",
+    "g4_labels_sha256": "127b1b52383830b51c7bcdb298d0ba2710447c5ba9dbad1299ffb0dffcd3d587"
+  },
+  "status": "FIXES_APPLIED_REGRESSION_510_OF_510_PASS_AWAITING_ATTEMPT_08_REVIEW",
+  "next_step": "fresh second-seat review attempt-08; blocking must reach 0 before finalization"
+}

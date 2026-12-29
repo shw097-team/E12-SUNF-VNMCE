@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "kind": "E12_TRACK2_AMENDMENT_MUST_PASS",
+  "generated_at_utc": "2026-12-29T07:03:47.652523Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "items": [
+    {
+      "id": "MP-A01",
+      "criterion": "Prior sealed room/request/v3/additive/G4 pins read-only and unchanged",
+      "check": "prior seal 240/240 unchanged; pins captured"
+    },
+    {
+      "id": "MP-A02",
+      "criterion": "Owner directive recorded verbatim; one press two accounts; no agent signature",
+      "check": "OWNER-DIRECTIVE json/md hash; agent_signature_substituted=false"
+    },
+    {
+      "id": "MP-A03",
+      "criterion": "Scope locked: v3 115/effective_n 83 + additive 12 fingerprints",
+      "check": "scope-lock has all 127 item fingerprints and manifests"
+    },
+    {
+      "id": "MP-A04",
+      "criterion": "G4 2/4 accounting: 2 reference-only metadata-reviewed not implementation-proven; 2 excluded DESIGN_ONLY; denominator 4; typed triggers; not all MET",
+      "check": "G4 labels and account reflect 2/4 explicitly"
+    },
+    {
+      "id": "MP-A05",
+      "criterion": "Triplet labels inseparable for all 127 supply items",
+      "check": "every item has qualified-reference + TEST_ENV_ONLY + non-runtime"
+    },
+    {
+      "id": "MP-A06",
+      "criterion": "Forbidden list travels with labels; no S3/SUNF/enforce/ACC2/Gen2 premise; no publication/spend/credentials",
+      "check": "every label carries forbidden uses; guardrail rejects forbidden reference"
+    },
+    {
+      "id": "MP-A07",
+      "criterion": "Unqualified qualified/升格完成 downstream claim auto-downgrades to DESIGN_ONLY and logs event",
+      "check": "negative test proves downgrade + receipt/event"
+    },
+    {
+      "id": "MP-A08",
+      "criterion": "Fingerprint change invalidates to shadow; shadow confirmed false_block/bypass/fake>0 auto-downgrades; recovery without Owner press",
+      "check": "negative/positive tests pass and receipt/event logged"
+    },
+    {
+      "id": "MP-A09",
+      "criterion": "Expiry/rejudge: 300 shadow or 166 formal triggers next-tier; 30d no trigger expires to DESIGN_ONLY; runtime cross-family second seat hard gate",
+      "check": "controller tests cover all; runtime_consumption_allowed=false"
+    },
+    {
+      "id": "MP-A10",
+      "criterion": "166 dry-run watermarked derivatives, formal NOT_RUN, unusable as formal acceptance evidence",
+      "check": "166/166 watermarked; formal_execution_status=NOT_RUN"
+    },
+    {
+      "id": "MP-A11",
+      "criterion": "All listed residuals kept open (P-D10, 32 terms, 12 OPEN_HOLD, 166 NOT_RUN, same-model bounded, v3 skeleton 38/115)",
+      "check": "residual ledger lists all open; none closed in this amendment"
+    },
+    {
+      "id": "MP-A12",
+      "criterion": "Standing policy pack + STANDING-AUTHORIZATION account with Owner authorization ref",
+      "check": "policy json/md + ledger account receipt"
+    },
+    {
+      "id": "MP-A13",
+      "criterion": "Promotion applied only after guardrail verification ok; PROMOTION account + labels active",
+      "check": "verification result before promotion; label state active; first account receipt"
+    },
+    {
+      "id": "MP-A14",
+      "criterion": "Guardrail positive+negative adversarial tests all pass",
+      "check": "test summary all PASS; 0 survivors/failures"
+    },
+    {
+      "id": "MP-A15",
+      "criterion": "Independent fresh-context second-seat review blocking 0 (same-model bounded noted)",
+      "check": "review verdict ACCEPT blocking 0"
+    },
+    {
+      "id": "MP-A16",
+      "criterion": "Seal/readback/restore and shared receipt 2-account append prefix unchanged",
+      "check": "seal readback restore pass; shared prefix unchanged"
+    },
+    {
+      "id": "MP-A17",
+      "criterion": "Two account receipts + event reporting; Owner receives events only for same-scope",
+      "check": "both account receipts + event ledger valid"
+    },
+    {
+      "id": "MP-A18",
+      "criterion": "EXIT/HANDOFF/CLOSEOUT stop; no forbidden actions; next stage awaits Owner",
+      "check": "must-pass all PASS; stop point explicit"
+    }
+  ]
+}

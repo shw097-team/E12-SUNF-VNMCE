@@ -1,0 +1,191 @@
+{
+  "schema_version": 1,
+  "kind": "E12_TRACK2_GUARDRAIL_VERIFICATION_RESULT",
+  "generated_at_utc": "2026-12-29T07:43:24.225818Z",
+  "phase": "post-promotion",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "ok": true,
+  "checks": [
+    {
+      "id": "G-01_owner_directive",
+      "ok": true,
+      "detail": {
+        "quote_sha256": "0085d5c49c196f3fc88834cad4f10887e73a19e17791eff4a388b38615cbbafe",
+        "md_sha256": "0085d5c49c196f3fc88834cad4f10887e73a19e17791eff4a388b38615cbbafe"
+      }
+    },
+    {
+      "id": "G-02_prior_sealed_unchanged",
+      "ok": true,
+      "detail": {
+        "mismatch_count": 0,
+        "manifest_sha256": "af8e032a5cce774afb8c616adc0d615892c14a23cc67fc5329c9f686b9047b4e"
+      }
+    },
+    {
+      "id": "G-03_policy_and_forbidden_uses",
+      "ok": true,
+      "detail": {
+        "policy_id": "POL-E12-T2-HOUSE-STANDING-2026-12-29",
+        "codes": [
+          "S3_ASSEMBLY_PREMISE",
+          "SUNF_ASSEMBLY_PREMISE",
+          "ENFORCE_PREMISE",
+          "ACC2_PREMISE",
+          "GEN2_PREMISE",
+          "EXTERNAL_PUBLICATION",
+          "REAL_SPEND",
+          "CREDENTIAL_USE"
+        ],
+        "verify_exit": 0
+      }
+    },
+    {
+      "id": "G-04_supply_labels_triplet",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "errors": [],
+        "supply_labels": 127,
+        "unique_supply_ids": 127,
+        "unique_label_ids": 127,
+        "batches": {
+          "v3": 115,
+          "additive-12": 12
+        },
+        "g4_numerator": 2,
+        "g4_denominator": 4
+      }
+    },
+    {
+      "id": "G-05_g4_2_of_4_not_all_met",
+      "ok": true,
+      "detail": {
+        "numerator": 2,
+        "denominator": 4,
+        "all_met": false,
+        "metric": "2_OF_4_REFERENCE_ONLY_METADATA_REVIEWED_NOT_IMPLEMENTATION_PROVEN"
+      }
+    },
+    {
+      "id": "G-06_scope_fingerprints_anchor_exact_127",
+      "ok": true,
+      "detail": {
+        "items": 127,
+        "mismatches": [],
+        "scope_fingerprint": "2acb1c00bf050fe55f817178b8884b37871a3c75f23d4a6eb1f6f90ebb8de187",
+        "anchor_scope_fingerprint": "2acb1c00bf050fe55f817178b8884b37871a3c75f23d4a6eb1f6f90ebb8de187",
+        "v3_aggregate_sha256": "f1a6b83fd550c3d1068a09a80ca18933f720203e95460d1633e0b9b2ab7c3902",
+        "additive_aggregate_sha256": "84b0fd2602f255c0dc0870195a131c8e0cc026976059d9949416122efc531088"
+      }
+    },
+    {
+      "id": "G-07_state_active_reference_only",
+      "ok": true,
+      "detail": {
+        "state": "REFERENCE_QUALIFIED_ACTIVE",
+        "active": 127,
+        "g4_active": 2,
+        "runtime_allowed": false
+      }
+    },
+    {
+      "id": "G-08_runtime_cross_family_hard_gate",
+      "ok": true,
+      "detail": {
+        "allowed_to_consume_at_runtime": false,
+        "gate_status": "DENY_CROSS_FAMILY_SECOND_SEAT_REQUIRED",
+        "reason": "same-model bounded review is not a cross-family second seat hard gate",
+        "runtime_consumption_allowed": false
+      }
+    },
+    {
+      "id": "G-09_166_dryrun_watermarked_not_formal",
+      "ok": true,
+      "detail": {
+        "lines": 166,
+        "errors": []
+      }
+    },
+    {
+      "id": "G-10_residuals_open_no_false_closure",
+      "ok": true,
+      "detail": {
+        "required_open": [
+          "R-T2V3-01",
+          "R-T2V3-02",
+          "R-T2V3-03",
+          "R-T2V3-04",
+          "R-T2V3-07",
+          "R-T2V3-08",
+          "R-T2A-01",
+          "R-T2A-02",
+          "R-T2A-03",
+          "R-T2A-04"
+        ],
+        "summary": {
+          "prior_entries_total": 14,
+          "prior_entries_carried_forward": 14,
+          "prior_open_carried_forward_open": 13,
+          "prior_closed_history_preserved": 1,
+          "new_entries_count": 4,
+          "new_entries_open": 4,
+          "total": 18,
+          "open": 17,
+          "closed": 1,
+          "closed_by_this_amendment": 0,
+          "historical_closed_from_prior_room": 1,
+          "blocking_for_exit_count": 0,
+          "all_have_required_fields": true,
+          "all_entries_blocking_for_exit_false": true,
+          "all_required_open_items_listed_and_open": true,
+          "no_false_closure": true,
+          "note": "total=18 (14 inherited + 4 new); open=17; closed=1 (R-T2V3-06 historical prior-room closure only); closed_by_this_amendment=0; blocking_for_exit_count=0; no_false_closure=true."
+        }
+      }
+    },
+    {
+      "id": "G-11_standing_account",
+      "ok": true,
+      "detail": {
+        "events": 1,
+        "head_digest": "sha256:e29e86c4acb5ce35e2c8a30c441583b91050b9613589478c31a7f24d1ac5f63d",
+        "receipt_head": "sha256:e29e86c4acb5ce35e2c8a30c441583b91050b9613589478c31a7f24d1ac5f63d"
+      }
+    },
+    {
+      "id": "G-12_guardrail_tests_all_pass",
+      "ok": true,
+      "detail": {
+        "passed": 75,
+        "total": 75,
+        "rca_blockers_covered": [
+          "B-01",
+          "B-02",
+          "B-03",
+          "B-04",
+          "B-05",
+          "B-06",
+          "B-07"
+        ]
+      }
+    }
+  ],
+  "failed": [],
+  "scope_fingerprint": "2acb1c00bf050fe55f817178b8884b37871a3c75f23d4a6eb1f6f90ebb8de187",
+  "label_file_sha256": "360a7f95b036eed5f9280178a483ba314a439b8cdc7678e4d7ffd847e37f88c7",
+  "g4_label_file_sha256": "94750bd51316e3ec59641fe0d89c28332cf410eb9457a9d5caea64d91737685f",
+  "state_sha256": "e1ead0b06d8133483773ebf9c8cb6d4a4c09593430a39c1ac6ea77f0635f228a",
+  "owner_authority_ref": "OWNER_DIRECTIVE_2026-12-29_DUAL_PROMOTION_AMENDMENT_AND_STANDING_RULE",
+  "owner_quote_sha256": "0085d5c49c196f3fc88834cad4f10887e73a19e17791eff4a388b38615cbbafe",
+  "runtime_consumption_allowed": false,
+  "forbidden_actions_not_executed": [
+    "enforce",
+    "SUNF_ASSEMBLY",
+    "ACC2_GEN2",
+    "EXTERNAL_PUBLICATION",
+    "REAL_SPEND",
+    "CREDENTIAL_USE",
+    "SEALED_BYTES_REWRITE"
+  ]
+}

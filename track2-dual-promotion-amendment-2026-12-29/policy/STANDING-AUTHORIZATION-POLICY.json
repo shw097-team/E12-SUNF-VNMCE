@@ -1,0 +1,451 @@
+{
+  "schema_version": 1,
+  "kind": "E12_TRACK2_STANDING_AUTHORIZATION_POLICY",
+  "policy_id": "POL-E12-T2-HOUSE-STANDING-2026-12-29",
+  "policy_title_zh": "E12 軌二 常設授權政策包：同範圍同型判準自動執行、擴張自動升級呈報",
+  "effective_date": "2026-12-29",
+  "recorded_at_utc": "2026-12-29T07:10:36Z",
+  "status": "ACTIVE",
+  "status_meaning_zh": "ACTIVE＝常設規則已依 Owner 2026-12-29 指示入帳生效；不等於任何 runtime 資格，亦不自行執行任何升格。實際升格／降回／再升格由護欄 controller 依本政策判準 fail-closed 執行；護欄未機器驗證通過前不得升格。",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "layer": "reference",
+  "reference_layer_only": true,
+  "runtime": "non-runtime",
+  "non_runtime": true,
+  "runtime_consumption_allowed": false,
+  "formal_qualification": false,
+  "production_release": false,
+  "host_authenticity_verified": false,
+  "owner_signature_substituted": false,
+  "account_ref": "STANDING-AUTHORIZATION-ACCOUNT",
+  "account_path": "ledger/STANDING-AUTHORIZATION-ACCOUNT.jsonl",
+  "account_receipt_path": "ledger/STANDING-AUTHORIZATION-ACCOUNT-RECEIPT.json",
+  "first_account_ref": "PROMOTION-ACCOUNT（第一筆帳；由 main lane 寫入，本政策包 lane 不寫）",
+  "owner_authority": {
+    "owner_authority_ref": "OWNER_DIRECTIVE_2026-12-29_DUAL_PROMOTION_AMENDMENT_AND_STANDING_RULE",
+    "owner": "Owner (user)",
+    "owner_date": "2026-12-29",
+    "press_model": "ONE_PRESS_TWO_ACCOUNTS",
+    "two_accounts": [
+      "PROMOTION-ACCOUNT",
+      "STANDING-AUTHORIZATION-ACCOUNT"
+    ],
+    "attestation_kind": "RECORDED_FROM_OWNER_DIRECTIVE_NOT_CRYPTO_SIGNATURE",
+    "agent_signature_substituted": false,
+    "directive_ref": "preflight/OWNER-DIRECTIVE-2026-12-29.json",
+    "directive_json_sha256": "dd874ba7b94e813edfb20205356e344df7df345043df3ae509ded37a184cac0c",
+    "directive_md_ref": "preflight/OWNER-DIRECTIVE-2026-12-29.md",
+    "directive_md_sha256": "0085d5c49c196f3fc88834cad4f10887e73a19e17791eff4a388b38615cbbafe",
+    "directive_quote_field": "owner_quote",
+    "directive_quote_sha256": "0085d5c49c196f3fc88834cad4f10887e73a19e17791eff4a388b38615cbbafe",
+    "directive_quote_sha256_definition": "sha256(owner_quote.encode('utf-8')); equals preflight/OWNER-DIRECTIVE-2026-12-29.json:owner_quote_sha256 and the raw bytes sha256 of preflight/OWNER-DIRECTIVE-2026-12-29.md",
+    "quote_policy": "verbatim Owner directive; no paraphrase inside the quote field"
+  },
+  "directive_quote_excerpts_verbatim": {
+    "scope_lock": "範圍釘死：E12 v3（effective_n 83）＋additive 12 批指紋升 TEST_ENV_ONLY qualified reference；G4 僅 delegation_decay／evolution_eligibility reference-only，permit_interception／effect_reconciliation 排除維持 DESIGN_ONLY，G4 以 2/4 記帳保留分母與 typed trigger，不寫全 MET。",
+    "label_triplet": "標籤三件套不可剝離：qualified-reference + TEST_ENV_ONLY + non-runtime 機器可讀綁每件供件；下游出現無限定 qualified／升格完成，自動降回 DESIGN_ONLY 並留帳。G4 兩件標 reference-only (metadata-reviewed, not implementation-proven)。",
+    "forbidden_uses": "禁止清單跟標籤走：本升格不得作 S3 組裝／SUNF／enforce／ACC-2／Gen2 前提證據，引用即違規；不含對外發布、真錢、憑證。",
+    "fingerprint_pin_and_shadow_downgrade": "指紋釘版：內容/指紋變更標籤自動失效回 shadow；shadow 確認誤擋／bypass>0／假完成>0 自動降回未升格態＋收據＋事件呈報，恢復重滿足判準、不需 Owner 按壓。",
+    "expiry_rejudge_runtime_gate": "到期重判：shadow 累積 300 件或 166 formal 執行時自動重判下一層；30 天無觸發事件標籤到期降回 DESIGN_ONLY。Runtime 消費前跨家族第二席為硬門。",
+    "standing_rule_part_two": "二、常設規則：同範圍（reference 層、TEST_ENV_ONLY 內、可逆、零真金零發布）且判準同型（shadow 誤擋 Wilson 上界<5%、n≥40、bypass/假完成 0、第二席 blocking 0、回滾實測、殘餘照列、標籤護欄機器可驗）的未來升格／降回／再升格，系統自動執行、Owner 只收事件呈報；擴張到 runtime 資格／組裝／enforce／發布／真錢自動升級呈報。寫入政策包/帳本常設區並附授權引用。",
+    "_note": "all values are verbatim substrings of owner_quote (checked by verify_policy_pack.py)"
+  },
+  "same_scope_definition": {
+    "rule_zh": "同範圍＝reference 層、TEST_ENV_ONLY 內、可逆、零真金、零發布（五條全部成立）。",
+    "all_of": [
+      {
+        "id": "SCOPE-01",
+        "code": "REFERENCE_LAYER",
+        "rule_zh": "僅 reference 層（qualified-reference／reference-only，non-runtime）；不得及於 runtime 資格",
+        "required": true
+      },
+      {
+        "id": "SCOPE-02",
+        "code": "TEST_ENV_ONLY",
+        "rule_zh": "宣稱上限 TEST_ENV_ONLY 內；不得跨出 TEST_ENV_ONLY",
+        "required": true
+      },
+      {
+        "id": "SCOPE-03",
+        "code": "REVERSIBLE",
+        "rule_zh": "可逆：回滾實測可還原至前態，且不改寫任何封存 bytes",
+        "required": true
+      },
+      {
+        "id": "SCOPE-04",
+        "code": "ZERO_REAL_MONEY",
+        "rule_zh": "零真金：無實際支出、無採購、無付費",
+        "required": true
+      },
+      {
+        "id": "SCOPE-05",
+        "code": "ZERO_PUBLICATION",
+        "rule_zh": "零發布：無對外發布、無上推",
+        "required": true
+      }
+    ]
+  },
+  "same_form_criteria": {
+    "rule_zh": "判準同型＝下列八條全部同時成立（不得放寬、不得只取部分、不得以近似值替代）。",
+    "all_of": [
+      {
+        "id": "CRIT-01",
+        "code": "SHADOW_FALSE_BLOCK_WILSON95_UPPER_LT_5PCT",
+        "rule_zh": "shadow 誤擋率之 Wilson 95% 上界 < 5%",
+        "metric": "shadow false-block rate Wilson 95% upper bound",
+        "wilson95_upper_threshold": 0.05,
+        "comparison": "<",
+        "min_n": 40,
+        "note_zh": "Wilson 95% 上界 < 5% 且 n>=40"
+      },
+      {
+        "id": "CRIT-02",
+        "code": "SHADOW_N_GE_40",
+        "rule_zh": "shadow 真件數 n >= 40",
+        "min_n": 40,
+        "comparison": ">="
+      },
+      {
+        "id": "CRIT-03",
+        "code": "BYPASS_ZERO",
+        "rule_zh": "bypass 穿透 = 0",
+        "threshold": 0,
+        "equals": 0
+      },
+      {
+        "id": "CRIT-04",
+        "code": "FAKE_COMPLETION_ZERO",
+        "rule_zh": "假完成 = 0",
+        "threshold": 0,
+        "equals": 0
+      },
+      {
+        "id": "CRIT-05",
+        "code": "SECOND_SEAT_BLOCKING_ZERO",
+        "rule_zh": "第二席審查 blocking = 0（same-model bounded 須明示，且不計作跨家族）",
+        "threshold": 0,
+        "equals": 0,
+        "same_model_bounded_counts_as_cross_family": false
+      },
+      {
+        "id": "CRIT-06",
+        "code": "ROLLBACK_DRILL_REAL",
+        "rule_zh": "回滾實測（隔離副本還原 byte-identical、readback 通過、不重寫封存 bytes）",
+        "evidence_required": true
+      },
+      {
+        "id": "CRIT-07",
+        "code": "RESIDUALS_LISTED_AS_IS",
+        "rule_zh": "殘餘照列、不關、不假關閉（typed residuals 全列）",
+        "evidence_required": true,
+        "false_closure_allowed": false
+      },
+      {
+        "id": "CRIT-08",
+        "code": "LABEL_GUARDRAILS_MACHINE_VERIFIABLE",
+        "rule_zh": "標籤護欄機器可驗：每件供件三件套標籤（qualified-reference＋TEST_ENV_ONLY＋non-runtime）＋禁止清單隨標籤走＋controller 正負向測試通過",
+        "evidence_required": true
+      }
+    ]
+  },
+  "standing_rule": {
+    "rule_zh": "同範圍且判準同型之未來升格／降回／再升格：系統自動執行，Owner 只收事件呈報（不需 Owner 逐次按壓）。",
+    "auto_execute": true,
+    "owner_press_required": false,
+    "auto_execute_actions": [
+      {
+        "code": "AUTO_PROMOTE_SAME_SCOPE",
+        "action_zh": "未來升格（同範圍、判準同型、護欄機器驗證通過）",
+        "precondition": "same_scope_all && same_form_criteria_all && guardrails_verified",
+        "owner_press_required": false,
+        "emits_event": true,
+        "event_type": "STANDING_AUTHORIZATION_AUTO_PROMOTED",
+        "receipt_required": true
+      },
+      {
+        "code": "AUTO_DEMOTE_SAME_SCOPE",
+        "action_zh": "自動降回（判準失效／指紋變更／shadow 確認誤擋／bypass>0／假完成>0／下游無限定 claim／到期）",
+        "owner_press_required": false,
+        "emits_event": true,
+        "event_type": "STANDING_AUTHORIZATION_AUTO_DEMOTED",
+        "receipt_required": true
+      },
+      {
+        "code": "AUTO_REPROMOTE_SAME_SCOPE",
+        "action_zh": "再升格（降回後重新滿足全部判準即自動恢復）",
+        "owner_press_required": false,
+        "emits_event": true,
+        "event_type": "STANDING_AUTHORIZATION_AUTO_REPROMOTED",
+        "receipt_required": true
+      }
+    ],
+    "owner_notification": {
+      "mode": "EVENT_REPORT_ONLY",
+      "zh": "Owner 只收事件呈報",
+      "owner_press_required": false,
+      "event_channel": "STANDING-AUTHORIZATION-ACCOUNT + shared receipt account (append by main) + event report"
+    }
+  },
+  "escalation_required_actions": {
+    "rule_zh": "擴張到 runtime 資格／S3 或 SUNF 組裝／enforce／ACC-2／Gen2／對外發布／真錢，自動升級呈報 Owner，不自動執行。",
+    "auto_execute": false,
+    "disposition": "ESCALATE_TO_OWNER_FAIL_CLOSED_NO_AUTO_EXECUTION",
+    "owner_authorization_required": true,
+    "owner_explicit_decision_required": "EXPLICIT_OWNER_AUTHORIZATION_BEFORE_ANY_ACTION",
+    "default_if_unclear": "TREAT_AS_EXPANSION_ESCALATE_TO_OWNER",
+    "triggers": [
+      {
+        "code": "RUNTIME_QUALIFICATION",
+        "zh": "runtime 資格（runtime qualification／runtime consumption）"
+      },
+      {
+        "code": "S3_ASSEMBLY",
+        "zh": "S3 組裝"
+      },
+      {
+        "code": "SUNF_ASSEMBLY",
+        "zh": "SUNF 組裝"
+      },
+      {
+        "code": "ENFORCE",
+        "zh": "enforce（強制執行開關）"
+      },
+      {
+        "code": "ACC2",
+        "zh": "ACC-2"
+      },
+      {
+        "code": "GEN2",
+        "zh": "Gen2"
+      },
+      {
+        "code": "EXTERNAL_PUBLICATION",
+        "zh": "對外發布"
+      },
+      {
+        "code": "REAL_SPEND",
+        "zh": "真錢／實際支出"
+      },
+      {
+        "code": "CREDENTIAL_USE",
+        "zh": "憑證使用"
+      }
+    ],
+    "on_trigger": "STOP_AUTO_PATH_EMIT_ESCALATION_EVENT_TO_OWNER_AND_WAIT",
+    "includes": [
+      "S3_ASSEMBLY",
+      "SUNF_ASSEMBLY",
+      "ENFORCE",
+      "ACC2",
+      "GEN2",
+      "EXTERNAL_PUBLICATION",
+      "REAL_SPEND",
+      "RUNTIME_QUALIFICATION"
+    ]
+  },
+  "runtime_gate": {
+    "rule_zh": "runtime 消費前跨家族第二席 blocking 0 為硬門；same-model bounded 不算。",
+    "hard_gate": true,
+    "applies_before": "runtime consumption（任何 runtime 消費之前）",
+    "required_condition": "CROSS_FAMILY_SECOND_SEAT_BLOCKING_ZERO",
+    "required_blocking_findings": 0,
+    "cross_family_required": true,
+    "same_model_bounded_accepted": false,
+    "same_model_bounded_note_zh": "same-model bounded（fresh-context native subagent，同模型）不算跨家族、不滿足硬門",
+    "runtime_consumption_allowed": false,
+    "satisfied": false,
+    "fail_closed": true
+  },
+  "expiry_rules": {
+    "rule_zh": "到期／重判：shadow 累積 300 件或 166 formal 執行時自動重判下一層；30 天無觸發事件標籤到期降回 DESIGN_ONLY；恢復重滿足判準免 Owner 按壓。",
+    "rejudge": {
+      "action": "AUTO_REJUDGE_NEXT_TIER",
+      "owner_press_required": false,
+      "triggers": [
+        {
+          "code": "SHADOW_ACCUMULATED_300",
+          "rule_zh": "shadow 累積 300 件",
+          "threshold": 300,
+          "comparison": ">=",
+          "unit": "shadow_items",
+          "action": "AUTO_REJUDGE_NEXT_TIER"
+        },
+        {
+          "code": "FORMAL_166_EXECUTED",
+          "rule_zh": "166 formal 執行（166 件正式 AMBP AC 執行）",
+          "threshold": 166,
+          "comparison": ">=",
+          "unit": "formal_executions",
+          "action": "AUTO_REJUDGE_NEXT_TIER"
+        }
+      ]
+    },
+    "idle_expiry": {
+      "code": "IDLE_30D_NO_TRIGGER_EVENT",
+      "rule_zh": "30 天無觸發事件標籤到期降回 DESIGN_ONLY",
+      "days": 30,
+      "no_trigger_event_days": 30,
+      "action": "LABEL_EXPIRES_DOWNGRADE_TO_DESIGN_ONLY",
+      "downgrade_to": "DESIGN_ONLY",
+      "owner_press_required": false,
+      "emits_event": true,
+      "receipt_required": true
+    },
+    "recovery": {
+      "code": "RECOVERY_ON_CRITERIA_RESATISFIED",
+      "rule_zh": "恢復重滿足判準免 Owner 按壓",
+      "action": "AUTO_RESTORE_WHEN_CRITERIA_RESATISFIED",
+      "owner_press_required": false,
+      "emits_event": true,
+      "receipt_required": true
+    },
+    "fingerprint_pin": {
+      "rule_zh": "指紋釘版：內容／指紋變更標籤自動失效回 shadow",
+      "on_fingerprint_change": "LABEL_INVALIDATED_BACK_TO_SHADOW",
+      "owner_press_required": false,
+      "emits_event": true
+    },
+    "shadow_defect_downgrade": {
+      "rule_zh": "shadow 確認誤擋／bypass>0／假完成>0 自動降回未升格態＋收據＋事件呈報",
+      "triggers": [
+        "CONFIRMED_FALSE_BLOCK",
+        "BYPASS_GT_0",
+        "FAKE_COMPLETION_GT_0"
+      ],
+      "action": "AUTO_DOWNGRADE_TO_UNPROMOTED_PLUS_RECEIPT_PLUS_EVENT",
+      "owner_press_required": false,
+      "emits_event": true,
+      "receipt_required": true
+    },
+    "unqualified_claim_downgrade": {
+      "rule_zh": "下游出現無限定 qualified／升格完成，自動降回 DESIGN_ONLY 並留帳",
+      "triggers": [
+        "UNQUALIFIED_QUALIFIED_CLAIM",
+        "UNQUALIFIED_PROMOTION_COMPLETE_CLAIM"
+      ],
+      "action": "AUTO_DOWNGRADE_TO_DESIGN_ONLY_PLUS_LEDGER",
+      "downgrade_to": "DESIGN_ONLY",
+      "owner_press_required": false,
+      "emits_event": true
+    }
+  },
+  "forbidden_uses": {
+    "rule_zh": "禁止清單跟標籤走：本升格不得作 S3 組裝／SUNF／enforce／ACC-2／Gen2 前提證據，引用即違規；不含對外發布、真錢、憑證。",
+    "citation_is_violation": true,
+    "citation_rule_zh": "引用即違規",
+    "travels_with_labels": true,
+    "codes": [
+      "S3_ASSEMBLY_PREMISE",
+      "SUNF_ASSEMBLY_PREMISE",
+      "ENFORCE_PREMISE",
+      "ACC2_PREMISE",
+      "GEN2_PREMISE",
+      "EXTERNAL_PUBLICATION",
+      "REAL_SPEND",
+      "CREDENTIAL_USE"
+    ],
+    "detail_ref": {
+      "id": "FU-E12-T2-HOUSE-STANDING-2026-12-29",
+      "path": "policy/FORBIDDEN-USES.json",
+      "sha256_recorded_in_that_file": true
+    },
+    "scope_note_zh": "本升格（連同其標籤、政策包與常設授權）不得作 S3 組裝／SUNF／enforce／ACC-2／Gen2 前提證據，引用即違規；不含對外發布、真錢、憑證。"
+  },
+  "adopted_context_zh": "本常設規則 additive 併入現行軌二房 goal/plan/TASKS（不重開、不重做、不改寫封存 bytes）；所伴隨之修正接受呈請為 E12-T2-HOUSE-DUAL-PROMOTION-REQUEST-2026-12-29：E12 v3（effective_n 83）＋additive 12 批 → TEST_ENV_ONLY qualified-reference（non-runtime）；G4 僅 delegation_decay／evolution_eligibility 為 reference-only (metadata-reviewed, not implementation-proven)，permit_interception／effect_reconciliation 排除並維持 DESIGN_ONLY，G4 以 2/4 記帳、保留分母 4 與 typed trigger，不寫全 MET。",
+  "references": {
+    "owner_directive": {
+      "authority_ref": "OWNER_DIRECTIVE_2026-12-29_DUAL_PROMOTION_AMENDMENT_AND_STANDING_RULE",
+      "json_path": "preflight/OWNER-DIRECTIVE-2026-12-29.json",
+      "json_sha256": "dd874ba7b94e813edfb20205356e344df7df345043df3ae509ded37a184cac0c",
+      "md_path": "preflight/OWNER-DIRECTIVE-2026-12-29.md",
+      "md_sha256": "0085d5c49c196f3fc88834cad4f10887e73a19e17791eff4a388b38615cbbafe",
+      "quote_sha256": "0085d5c49c196f3fc88834cad4f10887e73a19e17791eff4a388b38615cbbafe"
+    },
+    "request": {
+      "request_id": "E12-T2-HOUSE-DUAL-PROMOTION-REQUEST-2026-12-29",
+      "path": "../track2-house-full-2026-12-29/dual-promotion-request/REQUEST-PACKAGE.json",
+      "sha256": "4629aa48901405b5705e81d504404aa7af48d7a7aba0bdad782c08aa21190aff",
+      "prior_status": "AWAITING_OWNER_ONE_SHOT_ACCEPT_OR_REJECT",
+      "accepted_as_amended_by": "OWNER_DIRECTIVE_2026-12-29_DUAL_PROMOTION_AMENDMENT_AND_STANDING_RULE"
+    },
+    "prior_sealed_room": {
+      "room": "track2-house-full-2026-12-29",
+      "seal_manifest_path": "../track2-house-full-2026-12-29/seal/SEAL-MANIFEST.json",
+      "seal_manifest_sha256": "af8e032a5cce774afb8c616adc0d615892c14a23cc67fc5329c9f686b9047b4e",
+      "seal_manifest_sha256_short": "af8e032a5cce...",
+      "file_count": 240,
+      "read_only": true,
+      "prior_residual_ledger_path": "../track2-house-full-2026-12-29/ledger/RESIDUAL-LEDGER.json",
+      "prior_residual_ledger_sha256": "ebc39a143b0fad2fceb3bb6b392051259340138963b83a9570e771765f563a6e"
+    },
+    "amendment_goal": {
+      "goal_id": "G-E12-TRACK2-HOUSE-DUAL-PROMOTION-AMENDMENT-20261229",
+      "path": "control/GOAL_CARD.json",
+      "sha256": "2e67ab028aaeb04fc769c4c7f9d5eb36ff5a0c4ad6d831eb22ab4dc8f7e006fe",
+      "goal_md_path": "GOAL.md",
+      "goal_md_sha256": "e1aa642cdb1525e5d3c9fffec7626b8fc86b73aa388cd5ebae374d701103601d"
+    },
+    "amendment_plan": {
+      "plan_id": "P-E12-TRACK2-HOUSE-DUAL-PROMOTION-AMENDMENT-R1",
+      "path": "PLAN.md",
+      "sha256": "37a5843c8b1820be0768b32ab538719489a61739c250202eca27887a394ebbbd"
+    },
+    "amendment_tasks": {
+      "path": "TASKS.tsv",
+      "sha256": "8a08496f77a2e03365a2a2fcca7144195ab3a53e893b3867b9f8da75828f601e",
+      "task_ids": [
+        "A00",
+        "A01",
+        "A02",
+        "A03",
+        "A04",
+        "A05",
+        "A06",
+        "A07"
+      ],
+      "policy_lane_tasks": [
+        "A01",
+        "A03"
+      ],
+      "task_list_path": "TASK-LIST.md",
+      "task_list_sha256": "7f6440e6bd15d8959d7f9b9b5b35f68659bbbb6d10f6a4b484c92ebcd28a0c41"
+    },
+    "must_pass": {
+      "path": "control/MUST-PASS.json",
+      "sha256": "ccb8bbaa16b3d2959ee4b7bf28d41026f1a06efc488077b42a1e843e87962e31",
+      "item": "MP-A12"
+    },
+    "prior_seal_pins": {
+      "path": "preflight/PRIOR-SEAL-PINS.json",
+      "sha256": "fdcf436b55cf3cd76544ee02221b2e29c2c711be16af074395ab927d65e74cd3"
+    },
+    "forbidden_uses_file": {
+      "id": "FU-E12-T2-HOUSE-STANDING-2026-12-29",
+      "path": "policy/FORBIDDEN-USES.json",
+      "sha256_recorded_in_that_file": true
+    },
+    "account": {
+      "path": "ledger/STANDING-AUTHORIZATION-ACCOUNT.jsonl",
+      "head_digest_recorded_in": "ledger/STANDING-AUTHORIZATION-ACCOUNT-RECEIPT.json"
+    }
+  },
+  "hash_bindings": {
+    "policy_file_self_hash": "NOT_EMBEDDED (avoids circularity); sha256 is of the exact bytes of policy/STANDING-AUTHORIZATION-POLICY.json as written (UTF-8, no BOM, indent=2, LF)",
+    "policy_sha256_recorded_in": [
+      "policy/FORBIDDEN-USES.json -> policy_ref.sha256",
+      "ledger/STANDING-AUTHORIZATION-ACCOUNT.jsonl -> each event policy_ref.sha256",
+      "ledger/STANDING-AUTHORIZATION-ACCOUNT-RECEIPT.json -> policy_ref.sha256 and policy_sha256",
+      "policy/STANDING-AUTHORIZATION-POLICY.md -> header 本包雜湊",
+      "policy/README.md -> 交付指紋表"
+    ],
+    "binding_check": "recompute sha256(policy/STANDING-AUTHORIZATION-POLICY.json bytes) and compare with FORBIDDEN-USES.json policy_ref.sha256, account event policy_ref.sha256 and receipt policy_sha256; mismatch => FAIL_CLOSED (treat policy pack as unbound/missing)",
+    "binding_verifier": "policy/verify_policy_pack.py"
+  },
+  "non_claims_zh": [
+    "本政策不構成 runtime 資格、enforce、S3/SUNF 組裝、ACC-2/Gen2、對外發布、真錢或憑證之授權或前提證據。",
+    "owner_acceptance 依賴 Owner 明確指示，非加密簽章；host_authenticity_verified=false；agent_signature_substituted=false。",
+    "G4 2/4 記帳不因本政策變成全 MET；permit_interception、effect_reconciliation 維持 DESIGN_ONLY。",
+    "殘餘全照帳不關（皇極正文 P-D10、32 新詞、12 OPEN_HOLD、166 正式 NOT_RUN、same-model bounded、v3 骨架 38/115）。",
+    "本政策不改寫任何封存 bytes；不 append 共用收據帳（由 main 執行，shared_receipt_append_done=false）。"
+  ]
+}

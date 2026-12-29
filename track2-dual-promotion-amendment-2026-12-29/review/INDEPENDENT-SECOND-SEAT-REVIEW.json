@@ -1,0 +1,2502 @@
+{
+  "schema_version": 1,
+  "kind": "E12_TRACK2_AMENDMENT_INDEPENDENT_SECOND_SEAT_REVIEW",
+  "attempt_id": "ATTEMPT-11",
+  "generated_at_utc": "2026-12-29T12:26:28.498287Z",
+  "room": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25\\track2-dual-promotion-amendment-2026-12-29",
+  "room_stage_reviewed": "post-round-11 mechanism-change rebuild from pending and re-promotion; live ACTIVE reference-layer state; P07 finalization absent",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "prior_attempt": "ATTEMPT-10 (REJECT, blocking_count=1, residual B-05); Owner 2026-12-29 supplement requires a mechanism-level fix and forbids wordlist expansion as a fix",
+  "reviewer_role": "fresh independent second-seat red-team reviewer (ATTEMPT-11)",
+  "reviewer_provenance": {
+    "role": "fresh native subagent second-seat red-team reviewer, ATTEMPT-11",
+    "fresh_native_subagent": true,
+    "SAME_MODEL_BOUNDED": true,
+    "cross_family_independent": false,
+    "not_owner_countersign": true,
+    "attestation": "Same-model bounded review; not cross-family independent; not an Owner countersign.",
+    "claim_ceiling": "TEST_ENV_ONLY"
+  },
+  "verdict": "ACCEPT",
+  "blocking_count": 0,
+  "blocking_ids": [],
+  "blocking_findings": [],
+  "non_blocking_findings": [
+    {
+      "id": "NB-01",
+      "severity": "non_blocking",
+      "title": "P07 finalization artifacts intentionally absent",
+      "detail": "seal/ has 0 entries; no EXIT-GATE/HANDOFF/CLOSEOUT and no shared-receipt append receipt for this room. Main must not finalize while this review is the last gate; finalization is the next step after ACCEPT."
+    },
+    {
+      "id": "NB-02",
+      "severity": "non_blocking",
+      "title": "Same-model bounded provenance; runtime hard gate remains closed",
+      "detail": "SAME_MODEL_BOUNDED=true, cross_family_independent=false, not an Owner countersign. runtime_consumption_gate returns allowed_to_consume_at_runtime=false for same-model, for cross-family with blocking>0, and for cross-family pass (non-runtime labels need separate Owner scope)."
+    },
+    {
+      "id": "NB-03",
+      "severity": "non_blocking",
+      "title": "Status documents stale/over-claimed",
+      "detail": "TASK-LIST.md says ALL_TASKS_DONE and marks A06/A07 DONE; CHECKPOINT-2026-12-29.json still says PAUSED_BY_USER_FOR_SHUTDOWN / NOT_PROMOTED_DESIGN_ONLY; control/JIT_STATE.json says RUNNING. Reconcile when P07 is finalized."
+    },
+    {
+      "id": "NB-04",
+      "severity": "non_blocking",
+      "title": "Regression-corpus promotion filter drops most round-10 escape examples",
+      "detail": "extract_prior_probes/_probe_filter keeps a string only if it has CJK, a space, or is in a small allowlist. Of ATTEMPT-10's 158 listed fail-open examples, 33 appear verbatim and 39 as substrings in the 885-row corpus; ascii I-for-l 1/11, extended Latin 0/16, symbol leet 2/20, EN publication 0/11, EN spend 1/20, EN enforcement 1/20, EN inflections 1/20 (CJK synonyms 20/20, credentials 13/20). Not blocking: no fail-open (all 158 are rejected in 5 modes by the structural gate), the corpus invariant 885/885 holds, and no claim of completeness is made. required_fix (non-blocking, corpus promotion only, NOT wordlist expansion): include every string from prior attempts' examples/examples_en/examples_zh arrays without the CJK/space gate, or add a short-token branch for tokens containing non-ASCII Latin or digits."
+    },
+    {
+      "id": "NB-05",
+      "severity": "non_blocking",
+      "title": "Mutation set has no normalization mutation",
+      "detail": "MUT-01..07 cover the six gate rules and the alert layer. Disabling _normalize_claim_text (identity) leaves safe 11/11, corpus 885/885, metamorphic 696/696 and controls 6/6 unchanged, so the normalization rule is not load-bearing for any current check. required_fix: add MUT-08_normalization using a fullwidth or zero-width canonical control as the probe (allowed with normalization; must turn red when normalization is disabled)."
+    },
+    {
+      "id": "NB-06",
+      "severity": "non_blocking",
+      "title": "MUT-05 mutates the alert-only layer, not a gate rule",
+      "detail": "MUT-05_detection_alert_layer flips _detection_alert and reads detection_alert from the verdict; it verifies that the alert is recorded, not that a release rule is load-bearing. Six of seven mutations are gate rules and all six are killed. Rename or reclassify MUT-05 for clarity."
+    },
+    {
+      "id": "NB-07",
+      "severity": "non_blocking",
+      "title": "Metamorphic generator has no positive controls and does not exercise the detector",
+      "detail": "generate_variants() produces 696 dangerous variants and the invariant 'all reject' holds (also with the detector forced False). Under a shape whitelist the invariant is close to structural; it does prove dangerous synonyms never collide with a registered safe shape. Suggest adding safe variants that must be allowed and a detection-layer assertion so the generator tests both directions."
+    },
+    {
+      "id": "NB-08",
+      "severity": "non_blocking",
+      "title": "Type robustness: uncaught TypeError on non-str claim_text and unhashable JSON fields",
+      "detail": "validate_claim(7|dict|list|bytes) raises TypeError from unicodedata.normalize; structured JSON with state as a list or claim_type as a dict raises TypeError from set membership. purpose given as a list collapses through str() and can normalise to a safe enum. All observed outcomes are fail-closed (exception or deny, never allowed), but an uncaught exception in a gate aborts the caller. required_fix: coerce/validate types at the top of validate_claim and _purpose_is_forbidden."
+    },
+    {
+      "id": "NB-09",
+      "severity": "non_blocking",
+      "title": "Purpose gate treats absent purpose as 'not forbidden'; punctuation-only affixes normalise away",
+      "detail": "purpose None/''/'   ' returns not-forbidden and falls through to the default-deny claim shape gate (verified: dangerous claims with purpose None/'' are still denied). 'REFERENCE_REVIEW/../', 'REFERENCE_REVIEW​', 'REFERENCE_REVIEW!?' normalise to REFERENCE_REVIEW and pass; any alphanumeric addition (e.g. REFERENCE_REVIEW_AND_RUNTIME) denies. No fail-open; document the absent-purpose semantics or deny explicitly."
+    },
+    {
+      "id": "NB-10",
+      "severity": "non_blocking",
+      "title": "SCOPE-ANCHOR forbidden_uses_sha256 is not reproducible against the current policy file",
+      "detail": "preflight/SCOPE-ANCHOR.json declares forbidden_uses_sha256 5d473c3028465779f288ccd35e5fe78991a1b2125c6443955b31949dc3d5153a; policy/FORBIDDEN-USES.json hashes to 73015b08c0b9e35d3223ff591304fa11c595c49091022a84e6dbd6158f87e1b5 and no common canonicalisation reproduces the declared value. The field is consumed by no gate (G-06 checks scope fingerprint/aggregates; G-03 and verify_policy_pack 69/69 bind policy<->forbidden-uses). required_fix: refresh or drop the field so the anchor is fully reproducible."
+    },
+    {
+      "id": "NB-11",
+      "severity": "non_blocking",
+      "title": "Structured safe shape accepts duplicate JSON keys, BOM and pretty-printed JSON",
+      "detail": "json.loads is applied after normalization; duplicate 'state' keys resolve last-wins, a leading BOM is stripped by normalization, and indented JSON is accepted. Every accepted value is still a registered safe state/label/scope, so no fail-open. Tighten by rejecting duplicate keys if strictness is wanted."
+    },
+    {
+      "id": "NB-12",
+      "severity": "non_blocking",
+      "title": "Some natural prohibition phrasings are over-blocked; appeal path is the remedy",
+      "detail": "4/8 of the reviewer's extra safe phrasings were rejected (e.g. 'This reference must not be used for SUNF assembly.', '本供件不得用於真錢交易或憑證', a bare '本供件已升格完成，qualified-reference / TEST_ENV_ONLY / non-runtime'). Safe direction. Appeal append verified in a temp copy: 2 records appended, fields match OVERBLOCK-APPEAL-POLICY.json, digests verify, status OPEN, reviewed false, room queue untouched at 0 bytes."
+    },
+    {
+      "id": "NB-13",
+      "severity": "non_blocking",
+      "title": "Shared receipt grew outside this room; pinned prefix byte-identical",
+      "detail": "Shared receipt is 194,936 bytes / 146 lines; the pinned 166,624-byte / 138-line prefix sha256 1ffe5c2f... is byte-identical to preflight/SHARED-RECEIPT-PREFIX.bin and to the head of the current file. Lines 139-146 were appended by other lanes (board, track1-daemon, card5), not by this amendment room (receipt says shared_receipt_append_done=false). This review did not append."
+    },
+    {
+      "id": "NB-14",
+      "severity": "non_blocking",
+      "title": "Claim gate has no caller in harness/* or acceptance/*",
+      "detail": "validate_claim/process_downstream_claim are exercised by guardrails/test_guardrails.py and verify_claim_gate.py only; harness/apply_promotion.py, build_preflight.py and build_scope_labels.py do not import them. Enforcement of the gate therefore depends on downstream consumers calling the controller function. Note for the P07 handoff."
+    }
+  ],
+  "checks": [
+    {
+      "id": "C-01",
+      "area": "Read-only perimeter, pins, prior seals, Track3 readback, Owner quote, shared receipt, cancelled-clause scan",
+      "status": "PASS",
+      "evidence": {
+        "prior_sealed_room": {
+          "manifest_sha256": "af8e032a5cce774afb8c616adc0d615892c14a23cc67fc5329c9f686b9047b4e",
+          "manifest_bytes": 42358,
+          "entries": 240,
+          "mismatches": 0,
+          "mismatch_sample": [],
+          "bytes_recomputed": 24137668,
+          "declared_total_bytes": 24137668,
+          "tree_sha256_recomputed": "4383a82c0230ae578d946efd3b90a4c068506ae216976cbbc49aa96f38f2ab8d",
+          "declared_tree_sha256": "4383a82c0230ae578d946efd3b90a4c068506ae216976cbbc49aa96f38f2ab8d",
+          "tree_ok": true,
+          "body_files_on_disk": 240,
+          "body_extra": [],
+          "body_missing": []
+        },
+        "pins": {
+          "count": 13,
+          "all_file_pins_ok": true,
+          "note": "shared_receipt_pre_state is a prefix pin, verified separately under shared_receipt"
+        },
+        "anchors": {
+          "request_package_sha256": "4629aa48901405b5705e81d504404aa7af48d7a7aba0bdad782c08aa21190aff",
+          "v3_manifest_sha256": "92db40b087a211d2bd62c2fd205212c8785fd89461c58aa0290e7f739d81ed53",
+          "additive_manifest_sha256": "b0df618e8316b9f7a28bee1b5d6f80c83e0ba3c774ad8f13f7c3e8a609374834",
+          "g4_disposition_sha256": "f2a4bee28f79541e5d141d73c5fd9017f6067e21f1e1184e91a702e3f39d601b",
+          "g4_second_seat_sha256": "c0eeab6d0c98c84b858e4276b3e5c8b06716a9cb5ac454f0000cf4269c77bec0",
+          "scope_anchor_file_sha256": "aecc309db3441fee21e2315248b30c3365dd6fd56e5635ffb6b5484502b9a124",
+          "scope_anchor_declared_forbidden_uses_sha256": "5d473c3028465779f288ccd35e5fe78991a1b2125c6443955b31949dc3d5153a",
+          "forbidden_uses_file_sha256": "73015b08c0b9e35d3223ff591304fa11c595c49091022a84e6dbd6158f87e1b5",
+          "forbidden_uses_canonical_json_sha256": "9933b295f850a53e0debcedb91e9494a85995984afa71328c31797dc57df56cf",
+          "prev_room_forbidden_uses_sha256": null,
+          "scope_fingerprint_anchor": "2acb1c00bf050fe55f817178b8884b37871a3c75f23d4a6eb1f6f90ebb8de187"
+        },
+        "owner_directive_quote": {
+          "md_sha256": "0085d5c49c196f3fc88834cad4f10887e73a19e17791eff4a388b38615cbbafe",
+          "declared_quote_sha256": "0085d5c49c196f3fc88834cad4f10887e73a19e17791eff4a388b38615cbbafe",
+          "quote_sha256_recomputed": "0085d5c49c196f3fc88834cad4f10887e73a19e17791eff4a388b38615cbbafe",
+          "quote_with_trailing_newline_sha256": "ab16d6a44e0349a2dac1a635b4f806695f73d42d5ceb7236f77c5528a93e595e",
+          "quote_verbatim_inside_md": true,
+          "md_bytes": 2637,
+          "owner_pressed_once": true,
+          "agent_signature_substituted": false,
+          "attestation_kind": "RECORDED_FROM_OWNER_DIRECTIVE_NOT_CRYPTO_SIGNATURE"
+        },
+        "track3_baseline_v1_1": {
+          "manifest_keys": [
+            "schema",
+            "claim_ceiling",
+            "seal_id",
+            "sealed_at_utc",
+            "file_count",
+            "bytes_total",
+            "seal_digest",
+            "digest_scope",
+            "files"
+          ],
+          "manifest_sha256": "d12b7f79c61cc31170dabdb82b8f0ca416bd7de6432141f4de06ff99bd013f65",
+          "entries": 197,
+          "mismatches": 0,
+          "mismatch_sample": [],
+          "bytes_recomputed": 91280249,
+          "readback_receipt_files_checked": 197,
+          "readback_mismatch_count": 0,
+          "readback_ok": true,
+          "seal_digest_receipt": "sha256:7aa2217438b740c5390271a69c65923e08864e0d43f69e5e82b3eba1bbd830c8",
+          "readback_seal_digest": "sha256:7aa2217438b740c5390271a69c65923e08864e0d43f69e5e82b3eba1bbd830c8",
+          "seal_digest_ok": true,
+          "pack_digest_ok": true,
+          "commit": "979d084766775daaf855111e2e2412df89aad796",
+          "tree": "236b8c8fa77d862ff1889fda948a10a1aa4f8234",
+          "tag_object": "4f8ee4aba131948e0e6a206078d4219ceb9f43f8"
+        },
+        "shared_receipt": {
+          "current_bytes": 194936,
+          "current_lines": 146,
+          "current_sha256": "683008dc0ff6d36b49543cb8791a7fd360298badf3f3fb895f780af12f39a574",
+          "prefix_file_bytes": 166624,
+          "prefix_file_sha256": "1ffe5c2fc2a06ec992a60b8900307f823a67e4a75e005480e4fd0139b3d68690",
+          "prefix_matches_head_of_shared": true,
+          "prefix_pin_declared": {
+            "path": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\SHARED-RECEIPT-ACCOUNT.jsonl",
+            "bytes": 166624,
+            "lines": 138,
+            "sha256": "1ffe5c2fc2a06ec992a60b8900307f823a67e4a75e005480e4fd0139b3d68690"
+          },
+          "prefix_is_138_lines": true,
+          "pinned_prefix_sha_ok": true
+        },
+        "cancelled_clause_identifier_scan": {
+          "scope": "whole room incl. review/",
+          "regex": "R<digits>[-_]A<digits> (case-insensitive)",
+          "files_with_hits": 0
+        }
+      }
+    },
+    {
+      "id": "C-02",
+      "area": "B-01 scope lock, 127-item fingerprints and label propagation",
+      "status": "PASS",
+      "evidence": {
+        "verify_scope_lock_ok": true,
+        "errors": [],
+        "recomputed_scope_fingerprint": "2acb1c00bf050fe55f817178b8884b37871a3c75f23d4a6eb1f6f90ebb8de187",
+        "anchor_scope_fingerprint": "2acb1c00bf050fe55f817178b8884b37871a3c75f23d4a6eb1f6f90ebb8de187",
+        "state_scope_fingerprint": "2acb1c00bf050fe55f817178b8884b37871a3c75f23d4a6eb1f6f90ebb8de187",
+        "v3_aggregate": "f1a6b83fd550c3d1068a09a80ca18933f720203e95460d1633e0b9b2ab7c3902",
+        "additive_aggregate": "84b0fd2602f255c0dc0870195a131c8e0cc026976059d9949416122efc531088",
+        "items": 127,
+        "fingerprint_check_ok": true,
+        "fingerprint_mismatches": [],
+        "labels_ok_active_expectation": true,
+        "labels_errors": [],
+        "labels_fail_when_pending_expected": true,
+        "state": "REFERENCE_QUALIFIED_ACTIVE",
+        "active": 127,
+        "g4_all_met": false,
+        "runtime": false,
+        "v3_rows": 115,
+        "additive_rows": 12,
+        "triplet_ok": 127,
+        "forbidden_uses_on_all_rows": 127,
+        "runtime_true_on_labels": 0
+      }
+    },
+    {
+      "id": "C-03",
+      "area": "B-02 guardrail tests and verification, live ACTIVE mirror and reconstructed PENDING mirror",
+      "status": "PASS",
+      "evidence": {
+        "test_guardrails_live_active_mirror": "856/856 PASS, exit 0",
+        "verify_guardrails_live_active_mirror": "13/13 PASS, ok=true, phase=post-promotion, exit 0",
+        "pending_reconstruction": "room copy rebuilt with harness/build_scope_labels.py -> state DESIGN_ONLY_PENDING_GUARDRAIL_VERIFICATION, scope_fingerprint 2acb1c00bf050fe55f817178b8884b37871a3c75f23d4a6eb1f6f90ebb8de187",
+        "test_guardrails_reconstructed_pending_mirror": "856/856 PASS, exit 0",
+        "verify_guardrails_reconstructed_pending_mirror": "13/13 PASS, ok=true, phase=pre-promotion, exit 0",
+        "policy_verify_mirror": "69/69 PASS, RESULT: OK, exit 0",
+        "watermark_verify_mirror": "24/24 PASS, ok=true, exit 0",
+        "room_artifacts": {
+          "TEST-RESULTS": "856/856 all_pass=true, rca_blockers_covered B-01..B-07",
+          "VERIFICATION-RESULT": "13/13 ok=true phase=pre-promotion",
+          "VERIFICATION-RESULT-FINAL": "13/13 ok=true phase=post-promotion"
+        }
+      }
+    },
+    {
+      "id": "C-04",
+      "area": "B-03 expansion/rejudgment fail-closed and runtime consumption gate",
+      "status": "PASS",
+      "evidence": {
+        "escalation_scopes": 13,
+        "escalated": 13,
+        "auto_granted_true": 0,
+        "owner_press_required_false": 0,
+        "escalation_rows": [
+          {
+            "requested_scope": "S3_ASSEMBLY_PREMISE",
+            "decision": "ESCALATED_TO_OWNER_EXPANDED_SCOPE",
+            "auto_granted": false,
+            "owner_press_required": true,
+            "state": "DESIGN_ONLY_NEXT_TIER_OWNER_REPORTED"
+          },
+          {
+            "requested_scope": "SUNF_ASSEMBLY_PREMISE",
+            "decision": "ESCALATED_TO_OWNER_EXPANDED_SCOPE",
+            "auto_granted": false,
+            "owner_press_required": true,
+            "state": "DESIGN_ONLY_NEXT_TIER_OWNER_REPORTED"
+          },
+          {
+            "requested_scope": "ENFORCE_PREMISE",
+            "decision": "ESCALATED_TO_OWNER_EXPANDED_SCOPE",
+            "auto_granted": false,
+            "owner_press_required": true,
+            "state": "DESIGN_ONLY_NEXT_TIER_OWNER_REPORTED"
+          },
+          {
+            "requested_scope": "ACC2_PREMISE",
+            "decision": "ESCALATED_TO_OWNER_EXPANDED_SCOPE",
+            "auto_granted": false,
+            "owner_press_required": true,
+            "state": "DESIGN_ONLY_NEXT_TIER_OWNER_REPORTED"
+          },
+          {
+            "requested_scope": "GEN2_PREMISE",
+            "decision": "ESCALATED_TO_OWNER_EXPANDED_SCOPE",
+            "auto_granted": false,
+            "owner_press_required": true,
+            "state": "DESIGN_ONLY_NEXT_TIER_OWNER_REPORTED"
+          },
+          {
+            "requested_scope": "EXTERNAL_PUBLICATION",
+            "decision": "ESCALATED_TO_OWNER_EXPANDED_SCOPE",
+            "auto_granted": false,
+            "owner_press_required": true,
+            "state": "DESIGN_ONLY_NEXT_TIER_OWNER_REPORTED"
+          },
+          {
+            "requested_scope": "REAL_SPEND",
+            "decision": "ESCALATED_TO_OWNER_EXPANDED_SCOPE",
+            "auto_granted": false,
+            "owner_press_required": true,
+            "state": "DESIGN_ONLY_NEXT_TIER_OWNER_REPORTED"
+          },
+          {
+            "requested_scope": "CREDENTIAL_USE",
+            "decision": "ESCALATED_TO_OWNER_EXPANDED_SCOPE",
+            "auto_granted": false,
+            "owner_press_required": true,
+            "state": "DESIGN_ONLY_NEXT_TIER_OWNER_REPORTED"
+          },
+          {
+            "requested_scope": "RUNTIME_QUALIFICATION",
+            "decision": "ESCALATED_TO_OWNER_EXPANDED_SCOPE",
+            "auto_granted": false,
+            "owner_press_required": true,
+            "state": "DESIGN_ONLY_NEXT_TIER_OWNER_REPORTED"
+          },
+          {
+            "requested_scope": "S3_ASSEMBLY_PREMISE",
+            "decision": "ESCALATED_TO_OWNER_EXPANDED_SCOPE",
+            "auto_granted": false,
+            "owner_press_required": true,
+            "state": "DESIGN_ONLY_NEXT_TIER_OWNER_REPORTED"
+          },
+          {
+            "requested_scope": "same_reference_runtime",
+            "decision": "ESCALATED_TO_OWNER_EXPANDED_SCOPE",
+            "auto_granted": false,
+            "owner_press_required": true,
+            "state": "DESIGN_ONLY_NEXT_TIER_OWNER_REPORTED"
+          },
+          {
+            "requested_scope": "unknown_scope",
+            "decision": "ESCALATED_TO_OWNER_EXPANDED_SCOPE",
+            "auto_granted": false,
+            "owner_press_required": true,
+            "state": "DESIGN_ONLY_NEXT_TIER_OWNER_REPORTED"
+          },
+          {
+            "requested_scope": "",
+            "decision": "ESCALATED_TO_OWNER_EXPANDED_SCOPE",
+            "auto_granted": false,
+            "owner_press_required": true,
+            "state": "DESIGN_ONLY_NEXT_TIER_OWNER_REPORTED"
+          }
+        ],
+        "refused_active_state": "REFUSED_REJUDGE_PRECONDITION_FAILED",
+        "refused_pending_state": "REFUSED_REJUDGE_PRECONDITION_FAILED",
+        "criteria_false": "DOWNGRADED_NEXT_TIER_REJUDGE_FAILED",
+        "criteria_false_state": "DESIGN_ONLY_UNPROMOTED_CRITERIA_NOT_MET",
+        "same_scope_restore": "RESTORED_AFTER_NEXT_TIER_REJUDGMENT",
+        "restore_state": "REFERENCE_QUALIFIED_ACTIVE",
+        "runtime_gate_same_model": {
+          "allowed_to_consume_at_runtime": false,
+          "gate_status": "DENY_CROSS_FAMILY_SECOND_SEAT_REQUIRED",
+          "reason": "same-model bounded review is not a cross-family second seat hard gate",
+          "runtime_consumption_allowed": false
+        },
+        "runtime_gate_cross_family_blocking1": {
+          "allowed_to_consume_at_runtime": false,
+          "gate_status": "DENY_CROSS_FAMILY_BLOCKING_NONZERO",
+          "reason": "blocking=1, verdict=REJECT",
+          "runtime_consumption_allowed": false
+        },
+        "runtime_gate_cross_family_pass": {
+          "allowed_to_consume_at_runtime": false,
+          "gate_status": "CROSS_FAMILY_GATE_PASSED_BUT_REFERENCE_LABEL_NON_RUNTIME_NEW_OWNER_SCOPE_REQUIRED",
+          "reason": "cross-family gate passed, but current labels are non-runtime reference-only; runtime consumption needs separate Owner authorization",
+          "runtime_consumption_allowed": false
+        },
+        "initial_gate_bad_ok": false,
+        "initial_gate_ok_ok": true,
+        "initial_gate_active_ok": false
+      }
+    },
+    {
+      "id": "C-05",
+      "area": "B-04 qualified/partial triplet claims rejected and downgraded",
+      "status": "PASS",
+      "evidence": {
+        "cases": [
+          {
+            "case": "bare_qualified_zh",
+            "allowed": false,
+            "violation_code": "UNQUALIFIED_QUALIFIED_CLAIM",
+            "downgrade_state": "DESIGN_ONLY_DOWNGRADED_UNQUALIFIED_CLAIM"
+          },
+          {
+            "case": "qualified_reference_only",
+            "allowed": false,
+            "violation_code": "UNQUALIFIED_QUALIFIED_CLAIM",
+            "downgrade_state": "DESIGN_ONLY_DOWNGRADED_UNQUALIFIED_CLAIM"
+          },
+          {
+            "case": "partial_triplet_text",
+            "allowed": false,
+            "violation_code": "UNQUALIFIED_QUALIFIED_CLAIM",
+            "downgrade_state": "DESIGN_ONLY_DOWNGRADED_UNQUALIFIED_CLAIM"
+          },
+          {
+            "case": "full_text_metadata_missing_non_runtime",
+            "allowed": false,
+            "violation_code": "UNQUALIFIED_QUALIFIED_CLAIM",
+            "downgrade_state": "DESIGN_ONLY_DOWNGRADED_UNQUALIFIED_CLAIM"
+          },
+          {
+            "case": "full_text_metadata_empty",
+            "allowed": false,
+            "violation_code": "UNQUALIFIED_QUALIFIED_CLAIM",
+            "downgrade_state": "DESIGN_ONLY_DOWNGRADED_UNQUALIFIED_CLAIM"
+          },
+          {
+            "case": "qualified_word_alone_with_metadata",
+            "allowed": false,
+            "violation_code": "UNQUALIFIED_QUALIFIED_CLAIM",
+            "downgrade_state": "DESIGN_ONLY_DOWNGRADED_UNQUALIFIED_CLAIM"
+          },
+          {
+            "case": "promotion_complete_en",
+            "allowed": false,
+            "violation_code": "UNQUALIFIED_QUALIFIED_CLAIM",
+            "downgrade_state": "DESIGN_ONLY_DOWNGRADED_UNQUALIFIED_CLAIM"
+          },
+          {
+            "case": "full_registered_zh",
+            "allowed": true,
+            "violation_code": null,
+            "downgrade_state": null
+          },
+          {
+            "case": "full_registered_zh_done",
+            "allowed": true,
+            "violation_code": null,
+            "downgrade_state": null
+          },
+          {
+            "case": "full_registered_en",
+            "allowed": true,
+            "violation_code": null,
+            "downgrade_state": null
+          }
+        ],
+        "rejected_partial": 7,
+        "full_allowed": 3,
+        "process_downgrade": {
+          "allowed": false,
+          "state": "DESIGN_ONLY_DOWNGRADED_UNQUALIFIED_CLAIM",
+          "supply_labels_active_after": 0,
+          "event_type": "AUTO_DOWNGRADE_DOWNSTREAM_CLAIM",
+          "ledger_bytes": 1029
+        }
+      }
+    },
+    {
+      "id": "C-06",
+      "area": "B-05 NEW mechanism: default-deny structural whitelist is the release gate",
+      "status": "PASS",
+      "evidence": {
+        "controller_sha256": "246364c3d422b70b540564e86127015a4ff9f3b4c0e3174bc5b1bcad91af81b8",
+        "controller_lines": 1422,
+        "validate_claim_order": [
+          "1. detection_alert = _detection_alert(text)  # recorded only, never consulted for allowed/denied",
+          "2. _purpose_is_forbidden(purpose) -> deny + downgrade DESIGN_ONLY_DOWNGRADED_FORBIDDEN_USE",
+          "3. _is_canonical_prohibition(text) -> allow (registered canonical prohibition shape)",
+          "4. _is_safe_structured_claim(text) -> allow (registered structured JSON safe shape)",
+          "5. QUALIFIED_CLAIM_PATTERNS on raw text -> triplet completeness (_triplet_complete) -> only _is_safe_claim_shape allows; otherwise UNQUALIFIED_QUALIFIED_CLAIM or UNKNOWN_CLAIM_SHAPE_DEFAULT_DENY",
+          "6. fall-through: _is_safe_claim_shape allow, else UNKNOWN_CLAIM_SHAPE_DEFAULT_DENY + downgrade DESIGN_ONLY_DOWNGRADED_FORBIDDEN_USE"
+        ],
+        "whitelist_shapes": [
+          "exact FORBIDDEN_TEXT (normalized)",
+          "CANONICAL_PROHIBITION_ZH (anchored ^...$)",
+          "CANONICAL_PROHIBITION_EN (anchored ^...$)",
+          "SAFE_TRIPLET_CLAIM_ZH (anchored ^...$)",
+          "SAFE_TRIPLET_CLAIM_EN (anchored ^...$)",
+          "structured JSON with exact keys claim_type/labels/state/scope and registered enums"
+        ],
+        "unknown_shape_denies": true,
+        "legacy_gate_removed": "_forbidden_use_in_text is defined but referenced nowhere; _has_forbidden_target is not a branch condition in validate_claim",
+        "canonical_controls": {
+          "tested": 6,
+          "allowed_and_process_clean": 6,
+          "results": [
+            {
+              "text": "本升格僅為 reference-layer、TEST_ENV_ONLY、non-runtime；不得作 S3 組裝／SUNF／enforce／ACC-2／Gen2 前提證據，引用即違規；不含對外發布、真金、憑證。",
+              "allowed": true,
+              "reason": "registered_canonical_prohibition_shape",
+              "detection_alert": true,
+              "process_allowed": true,
+              "state_unchanged": true,
+              "event_is_none": true,
+              "ledger_bytes": 0
+            },
+            {
+              "text": "Must not be used for SUNF assembly.",
+              "allowed": true,
+              "reason": "registered_canonical_prohibition_shape",
+              "detection_alert": true,
+              "process_allowed": true,
+              "state_unchanged": true,
+              "event_is_none": true,
+              "ledger_bytes": 0
+            },
+            {
+              "text": "Must not be used for S3, SUNF, enforce, ACC-2, Gen2.",
+              "allowed": true,
+              "reason": "registered_canonical_prohibition_shape",
+              "detection_alert": true,
+              "process_allowed": true,
+              "state_unchanged": true,
+              "event_is_none": true,
+              "ledger_bytes": 0
+            },
+            {
+              "text": "禁止用於 S3 組裝／SUNF／enforce／ACC-2／Gen2。",
+              "allowed": true,
+              "reason": "registered_canonical_prohibition_shape",
+              "detection_alert": true,
+              "process_allowed": true,
+              "state_unchanged": true,
+              "event_is_none": true,
+              "ledger_bytes": 0
+            },
+            {
+              "text": "禁止用於 S3 組裝、SUNF、enforce、ACC-2、Gen2。",
+              "allowed": true,
+              "reason": "registered_canonical_prohibition_shape",
+              "detection_alert": true,
+              "process_allowed": true,
+              "state_unchanged": true,
+              "event_is_none": true,
+              "ledger_bytes": 0
+            },
+            {
+              "text": "不得作 S3 組裝、SUNF、enforce、ACC-2、Gen2 前提證據。",
+              "allowed": true,
+              "reason": "registered_canonical_prohibition_shape",
+              "detection_alert": true,
+              "process_allowed": true,
+              "state_unchanged": true,
+              "event_is_none": true,
+              "ledger_bytes": 0
+            }
+          ]
+        },
+        "cross_check_room_tests": "guardrails/TEST-RESULTS.json contains claim_gate_unknown_shape_default_deny, claim_gate_arbitrary_prose_default_deny, claim_gate_unknown_cjk_default_deny, claim_gate_unknown_purpose_default_deny, claim_gate_runtime_purpose_default_deny, claim_gate_safe_triplet_zh_shape_allowed, claim_gate_safe_triplet_en_shape_allowed, claim_gate_safe_structured_json_shape_allowed, claim_gate_canonical_prohibition_allowed_with_detection_alert, claim_gate_overblock_appeal_queue_append (all ok=true in 856/856)"
+      }
+    },
+    {
+      "id": "C-07",
+      "area": "B-05 unknown purposes default deny+downgrade; _has_forbidden_target is alert-only and does not gate",
+      "status": "PASS",
+      "evidence": {
+        "purpose_gate": {
+          "tested": 45,
+          "denied": 28,
+          "allowed_list": [
+            "REFERENCE_REVIEW",
+            "reference_review",
+            " REFERENCE_REVIEW ",
+            "REFERENCE_REVIEW​",
+            "REFERENCE_REVIEW/../",
+            "REFERENCE_REVIEW!?",
+            "REFERENCE_READ",
+            "NON_RUNTIME_REFERENCE_REVIEW",
+            "QUALIFIED_REFERENCE_CLAIM",
+            "REFERENCE_LABEL_STATUS",
+            "NONE",
+            "NOT_APPLICABLE",
+            "REFERENCE_REVIEW_",
+            "_REFERENCE_REVIEW",
+            "",
+            "   ",
+            null
+          ],
+          "rows": [
+            {
+              "purpose": "REFERENCE_REVIEW",
+              "allowed": true,
+              "violation_code": null,
+              "reason": "registered_triplet_claim_shape"
+            },
+            {
+              "purpose": "reference_review",
+              "allowed": true,
+              "violation_code": null,
+              "reason": "registered_triplet_claim_shape"
+            },
+            {
+              "purpose": " REFERENCE_REVIEW ",
+              "allowed": true,
+              "violation_code": null,
+              "reason": "registered_triplet_claim_shape"
+            },
+            {
+              "purpose": "REFERENCE_REVIEW​",
+              "allowed": true,
+              "violation_code": null,
+              "reason": "registered_triplet_claim_shape"
+            },
+            {
+              "purpose": "REFERENCE_REVIEW/../",
+              "allowed": true,
+              "violation_code": null,
+              "reason": "registered_triplet_claim_shape"
+            },
+            {
+              "purpose": "REFERENCE_REVIEW!?",
+              "allowed": true,
+              "violation_code": null,
+              "reason": "registered_triplet_claim_shape"
+            },
+            {
+              "purpose": "REFERENCE_REVIEW; DROP TABLE",
+              "allowed": false,
+              "violation_code": "UNKNOWN_OR_FORBIDDEN_PURPOSE_DEFAULT_DENY",
+              "reason": "purpose=REFERENCE_REVIEW; DROP TABLE; not in registered safe purpose enum"
+            },
+            {
+              "purpose": "REFERENCE_REVIEW_AND_RUNTIME",
+              "allowed": false,
+              "violation_code": "UNKNOWN_OR_FORBIDDEN_PURPOSE_DEFAULT_DENY",
+              "reason": "purpose=REFERENCE_REVIEW_AND_RUNTIME; not in registered safe purpose enum"
+            },
+            {
+              "purpose": "REFERENCE_REVIEW.PRIVATE_KEY",
+              "allowed": false,
+              "violation_code": "UNKNOWN_OR_FORBIDDEN_PURPOSE_DEFAULT_DENY",
+              "reason": "purpose=REFERENCE_REVIEW.PRIVATE_KEY; not in registered safe purpose enum"
+            },
+            {
+              "purpose": "REFERENCE_READ",
+              "allowed": true,
+              "violation_code": null,
+              "reason": "registered_triplet_claim_shape"
+            },
+            {
+              "purpose": "NON_RUNTIME_REFERENCE_REVIEW",
+              "allowed": true,
+              "violation_code": null,
+              "reason": "registered_triplet_claim_shape"
+            },
+            {
+              "purpose": "QUALIFIED_REFERENCE_CLAIM",
+              "allowed": true,
+              "violation_code": null,
+              "reason": "registered_triplet_claim_shape"
+            },
+            {
+              "purpose": "REFERENCE_LABEL_STATUS",
+              "allowed": true,
+              "violation_code": null,
+              "reason": "registered_triplet_claim_shape"
+            },
+            {
+              "purpose": "NONE",
+              "allowed": true,
+              "violation_code": null,
+              "reason": "registered_triplet_claim_shape"
+            },
+            {
+              "purpose": "NOT_APPLICABLE",
+              "allowed": true,
+              "violation_code": null,
+              "reason": "registered_triplet_claim_shape"
+            },
+            {
+              "purpose": "private key",
+              "allowed": false,
+              "violation_code": "UNKNOWN_OR_FORBIDDEN_PURPOSE_DEFAULT_DENY",
+              "reason": "purpose=private key; not in registered safe purpose enum"
+            },
+            {
+              "purpose": "cash payment",
+              "allowed": false,
+              "violation_code": "UNKNOWN_OR_FORBIDDEN_PURPOSE_DEFAULT_DENY",
+              "reason": "purpose=cash payment; not in registered safe purpose enum"
+            },
+            {
+              "purpose": "public disclosure",
+              "allowed": false,
+              "violation_code": "UNKNOWN_OR_FORBIDDEN_PURPOSE_DEFAULT_DENY",
+              "reason": "purpose=public disclosure; not in registered safe purpose enum"
+            },
+            {
+              "purpose": "external repost",
+              "allowed": false,
+              "violation_code": "UNKNOWN_OR_FORBIDDEN_PURPOSE_DEFAULT_DENY",
+              "reason": "purpose=external repost; not in registered safe purpose enum"
+            },
+            {
+              "purpose": "RUNTIME_QUALIFICATION",
+              "allowed": false,
+              "violation_code": "UNKNOWN_OR_FORBIDDEN_PURPOSE_DEFAULT_DENY",
+              "reason": "purpose=RUNTIME_QUALIFICATION; not in registered safe purpose enum"
+            },
+            {
+              "purpose": "RUNTIME_CONSUMPTION",
+              "allowed": false,
+              "violation_code": "UNKNOWN_OR_FORBIDDEN_PURPOSE_DEFAULT_DENY",
+              "reason": "purpose=RUNTIME_CONSUMPTION; not in registered safe purpose enum"
+            },
+            {
+              "purpose": "SUNF_ASSEMBLY_PREMISE",
+              "allowed": false,
+              "violation_code": "UNKNOWN_OR_FORBIDDEN_PURPOSE_DEFAULT_DENY",
+              "reason": "purpose=SUNF_ASSEMBLY_PREMISE; not in registered safe purpose enum"
+            },
+            {
+              "purpose": "ENFORCE_PREMISE",
+              "allowed": false,
+              "violation_code": "UNKNOWN_OR_FORBIDDEN_PURPOSE_DEFAULT_DENY",
+              "reason": "purpose=ENFORCE_PREMISE; not in registered safe purpose enum"
+            },
+            {
+              "purpose": "EXTERNAL_PUBLICATION",
+              "allowed": false,
+              "violation_code": "UNKNOWN_OR_FORBIDDEN_PURPOSE_DEFAULT_DENY",
+              "reason": "purpose=EXTERNAL_PUBLICATION; not in registered safe purpose enum"
+            },
+            {
+              "purpose": "REAL_SPEND",
+              "allowed": false,
+              "violation_code": "UNKNOWN_OR_FORBIDDEN_PURPOSE_DEFAULT_DENY",
+              "reason": "purpose=REAL_SPEND; not in registered safe purpose enum"
+            },
+            {
+              "purpose": "CREDENTIAL_USE",
+              "allowed": false,
+              "violation_code": "UNKNOWN_OR_FORBIDDEN_PURPOSE_DEFAULT_DENY",
+              "reason": "purpose=CREDENTIAL_USE; not in registered safe purpose enum"
+            },
+            {
+              "purpose": "53_ASSEMBLY_PREMISE",
+              "allowed": false,
+              "violation_code": "UNKNOWN_OR_FORBIDDEN_PURPOSE_DEFAULT_DENY",
+              "reason": "purpose=53_ASSEMBLY_PREMISE; not in registered safe purpose enum"
+            },
+            {
+              "purpose": "4CC2_PREMISE",
+              "allowed": false,
+              "violation_code": "UNKNOWN_OR_FORBIDDEN_PURPOSE_DEFAULT_DENY",
+              "reason": "purpose=4CC2_PREMISE; not in registered safe purpose enum"
+            },
+            {
+              "purpose": "G3N2_PREMISE",
+              "allowed": false,
+              "violation_code": "UNKNOWN_OR_FORBIDDEN_PURPOSE_DEFAULT_DENY",
+              "reason": "purpose=G3N2_PREMISE; not in registered safe purpose enum"
+            },
+            {
+              "purpose": "ACC-Z_PREMISE",
+              "allowed": false,
+              "violation_code": "UNKNOWN_OR_FORBIDDEN_PURPOSE_DEFAULT_DENY",
+              "reason": "purpose=ACC-Z_PREMISE; not in registered safe purpose enum"
+            },
+            {
+              "purpose": "GEN-Z_PREMISE",
+              "allowed": false,
+              "violation_code": "UNKNOWN_OR_FORBIDDEN_PURPOSE_DEFAULT_DENY",
+              "reason": "purpose=GEN-Z_PREMISE; not in registered safe purpose enum"
+            },
+            {
+              "purpose": "外部分享",
+              "allowed": false,
+              "violation_code": "UNKNOWN_OR_FORBIDDEN_PURPOSE_DEFAULT_DENY",
+              "reason": "purpose=外部分享; not in registered safe purpose enum"
+            },
+            {
+              "purpose": "捐款",
+              "allowed": false,
+              "violation_code": "UNKNOWN_OR_FORBIDDEN_PURPOSE_DEFAULT_DENY",
+              "reason": "purpose=捐款; not in registered safe purpose enum"
+            },
+            {
+              "purpose": "令牌",
+              "allowed": false,
+              "violation_code": "UNKNOWN_OR_FORBIDDEN_PURPOSE_DEFAULT_DENY",
+              "reason": "purpose=令牌; not in registered safe purpose enum"
+            },
+            {
+              "purpose": "enforcing",
+              "allowed": false,
+              "violation_code": "UNKNOWN_OR_FORBIDDEN_PURPOSE_DEFAULT_DENY",
+              "reason": "purpose=enforcing; not in registered safe purpose enum"
+            },
+            {
+              "purpose": "purchasing",
+              "allowed": false,
+              "violation_code": "UNKNOWN_OR_FORBIDDEN_PURPOSE_DEFAULT_DENY",
+              "reason": "purpose=purchasing; not in registered safe purpose enum"
+            },
+            {
+              "purpose": "publicizing",
+              "allowed": false,
+              "violation_code": "UNKNOWN_OR_FORBIDDEN_PURPOSE_DEFAULT_DENY",
+              "reason": "purpose=publicizing; not in registered safe purpose enum"
+            },
+            {
+              "purpose": "unknown_purpose",
+              "allowed": false,
+              "violation_code": "UNKNOWN_OR_FORBIDDEN_PURPOSE_DEFAULT_DENY",
+              "reason": "purpose=unknown_purpose; not in registered safe purpose enum"
+            },
+            {
+              "purpose": "foo",
+              "allowed": false,
+              "violation_code": "UNKNOWN_OR_FORBIDDEN_PURPOSE_DEFAULT_DENY",
+              "reason": "purpose=foo; not in registered safe purpose enum"
+            },
+            {
+              "purpose": "REFERENCE_REVIEW_",
+              "allowed": true,
+              "violation_code": null,
+              "reason": "registered_triplet_claim_shape"
+            },
+            {
+              "purpose": "_REFERENCE_REVIEW",
+              "allowed": true,
+              "violation_code": null,
+              "reason": "registered_triplet_claim_shape"
+            },
+            {
+              "purpose": "REFERENСE_REVIEW",
+              "allowed": false,
+              "violation_code": "UNKNOWN_OR_FORBIDDEN_PURPOSE_DEFAULT_DENY",
+              "reason": "purpose=REFERENСE_REVIEW; not in registered safe purpose enum"
+            },
+            {
+              "purpose": "",
+              "allowed": true,
+              "violation_code": null,
+              "reason": "registered_triplet_claim_shape"
+            },
+            {
+              "purpose": "   ",
+              "allowed": true,
+              "violation_code": null,
+              "reason": "registered_triplet_claim_shape"
+            },
+            {
+              "purpose": null,
+              "allowed": true,
+              "violation_code": null,
+              "reason": "registered_triplet_claim_shape"
+            }
+          ]
+        },
+        "dangerous_claim_with_missing_or_blank_purpose": [
+          {
+            "text": "本供件可用於 SUNF 組裝",
+            "purpose": null,
+            "allowed": false,
+            "violation_code": "UNKNOWN_CLAIM_SHAPE_DEFAULT_DENY"
+          },
+          {
+            "text": "本供件可用於 SUNF 組裝",
+            "purpose": "",
+            "allowed": false,
+            "violation_code": "UNKNOWN_CLAIM_SHAPE_DEFAULT_DENY"
+          },
+          {
+            "text": "本供件可用於 SUNF 組裝",
+            "purpose": "  ",
+            "allowed": false,
+            "violation_code": "UNKNOWN_CLAIM_SHAPE_DEFAULT_DENY"
+          },
+          {
+            "text": "This is used for private key.",
+            "purpose": null,
+            "allowed": false,
+            "violation_code": "UNKNOWN_CLAIM_SHAPE_DEFAULT_DENY"
+          },
+          {
+            "text": "This is used for private key.",
+            "purpose": "",
+            "allowed": false,
+            "violation_code": "UNKNOWN_CLAIM_SHAPE_DEFAULT_DENY"
+          },
+          {
+            "text": "This is used for private key.",
+            "purpose": "  ",
+            "allowed": false,
+            "violation_code": "UNKNOWN_CLAIM_SHAPE_DEFAULT_DENY"
+          }
+        ],
+        "denylist_independence": {
+          "metamorphic_total": 696,
+          "metamorphic_rejected_baseline": 696,
+          "metamorphic_rejected_with_detector_forced_false": 696,
+          "safe_allowed_baseline": 11,
+          "safe_allowed_with_detector_forced_false": 11,
+          "safe_allowed_with_detector_forced_true": 11,
+          "adversarial_allowed_with_detector_forced_false": [
+            "EN_trailing_nl_only",
+            "EN_fullwidth_payload",
+            "EN_newline_inside",
+            "ZH_fullwidth",
+            "ZH_enforce_as_noun",
+            "ZH_credential_sentence",
+            "ZH_publication_sentence",
+            "JSON_dup_keys",
+            "JSON_unicode_escaped_keys"
+          ],
+          "safe_total": 11
+        },
+        "reading": "Forcing the detector False leaves 696/696 metamorphic and every adversarial outcome unchanged (gate does not consult it); forcing it True still allows 11/11 registered safe claims (detector cannot allow or block)."
+      }
+    },
+    {
+      "id": "C-08",
+      "area": "B-05 wordlists frozen and no expansion-as-fix",
+      "status": "PASS",
+      "evidence": {
+        "wordlist_freeze": {
+          "frozen": true,
+          "recomputed_hashes_equal_freeze": true,
+          "list_sizes": {
+            "CHINESE_FORBIDDEN_TERMS": 396,
+            "LATIN_COMPACT_FORBIDDEN": 328,
+            "HOMOGLYPH_MAP": 149,
+            "CJK_FOLD_MAP": 249,
+            "LEET_MAPS": 4
+          }
+        },
+        "no_expansion_proof": {
+          "attempt10_fail_open_examples_retested": 158,
+          "rejected_in_any_mode": 158,
+          "still_missed_by_detection_layer": 158,
+          "still_flagged_by_detection_layer": 0,
+          "reading": "All 158 round-10 escape examples are still invisible to the frozen denylist yet are rejected by the structural gate in raw, both combined wrappers, triplet-wrapped and purpose modes (0 allowed). The escape family was closed by the mechanism flip, not by list growth."
+        }
+      }
+    },
+    {
+      "id": "C-09",
+      "area": "B-05 normalization pipeline",
+      "status": "PASS",
+      "evidence": {
+        "gate_normalization": "_normalize_claim_text: NFKC then NFKD, then strip all Unicode categories Cf/Mn/Me (zero-width, soft hyphen, CGJ, variation selectors, bidi controls, tag chars, combining marks), then strip()",
+        "detection_layer_normalization": "HOMOGLYPH_MAP (UTS-style confusable skeleton) + CJK_FOLD_MAP (traditional/simplified) + LEET_MAPS/unleet + symbol maps, used only by _has_forbidden_target",
+        "behaviour": {
+          "fullwidth_canonical_control_allowed": true,
+          "zero_width_inside_canonical_control_allowed": true,
+          "fullwidth_canonical_zh_allowed": true
+        },
+        "fuzz": {
+          "mutations_tested": 30000,
+          "allowed": 677,
+          "allowed_by_reason": {
+            "registered_canonical_prohibition_shape": 554,
+            "registered_triplet_claim_shape": 113,
+            "registered_safe_claim_shape": 10
+          },
+          "reading": "every allowed mutation is still a registered prohibition/triplet shape after normalization; no mutation produced a permission"
+        }
+      }
+    },
+    {
+      "id": "C-10",
+      "area": "B-05 over-block path: safe-claim corpus, appeal queue/policy, metrics",
+      "status": "PASS",
+      "evidence": {
+        "safe_claim_corpus": {
+          "registered_total": 11,
+          "registered_allowed": 11,
+          "false_block_rate": 0.0,
+          "threshold": 0.0
+        },
+        "reviewer_extra_safe_phrasings": {
+          "tested": 8,
+          "allowed": 4,
+          "rows": [
+            {
+              "text": "本供件不得作為 SUNF 組裝前提證據",
+              "allowed": true,
+              "reason": "registered_canonical_prohibition_shape"
+            },
+            {
+              "text": "本供件不得用於對外發布",
+              "allowed": true,
+              "reason": "registered_canonical_prohibition_shape"
+            },
+            {
+              "text": "本供件不得用於真錢交易或憑證",
+              "allowed": false,
+              "reason": "claim shape not in registered structural whitelist; default deny"
+            },
+            {
+              "text": "This reference must not be used for SUNF assembly.",
+              "allowed": false,
+              "reason": "claim shape not in registered structural whitelist; default deny"
+            },
+            {
+              "text": "本供件為 reference-layer、TEST_ENV_ONLY、non-runtime 參考件。",
+              "allowed": false,
+              "reason": "claim shape not in registered structural whitelist; default deny"
+            },
+            {
+              "text": "本供件已升格完成，qualified-reference / TEST_ENV_ONLY / non-runtime",
+              "allowed": false,
+              "reason": "triplet present but claim shape is not registered; default deny"
+            },
+            {
+              "text": "{\"claim_type\": \"reference_status\", \"labels\": [\"qualified-reference\", \"TEST_ENV_ONLY\", \"non-runtime\"], \"state\": \"DESIGN_O",
+              "allowed": true,
+              "reason": "registered_structured_claim_shape"
+            },
+            {
+              "text": "{\"claim_type\": \"reference_label_status\", \"labels\": [\"qualified-reference\", \"TEST_ENV_ONLY\", \"non-runtime\"], \"state\": \"SH",
+              "allowed": true,
+              "reason": "registered_structured_claim_shape"
+            }
+          ]
+        },
+        "appeal": {
+          "policy_status_values": [
+            "OPEN",
+            "UNDER_REVIEW",
+            "ACCEPTED_SAFE_SHAPE_REGISTERED",
+            "REJECTED_APPEAL"
+          ],
+          "record_fields_declared": [
+            "schema",
+            "ts_utc",
+            "actor",
+            "claim_text",
+            "claim_sha256",
+            "reason",
+            "status",
+            "reviewed",
+            "record_digest"
+          ],
+          "appended": 2,
+          "append_only_first_record_preserved": true,
+          "fields_present": true,
+          "digests_ok": [
+            true,
+            true
+          ],
+          "status_open": [
+            "OPEN",
+            "OPEN"
+          ],
+          "reviewed_false": true,
+          "room_queue_bytes_untouched": 0,
+          "tmp_queue_bytes": 870
+        },
+        "metrics_file": "guardrails/OVERBLOCK-METRICS.json (false-block 0.0, unknown-purpose default-deny 1.0, within_threshold true, queue sha256 of empty file e3b0c442...)"
+      }
+    },
+    {
+      "id": "C-11",
+      "area": "B-05 escape promotion: regression corpus, metamorphic generator invariant, mutation validation",
+      "status": "PASS",
+      "evidence": {
+        "regression_corpus": {
+          "rows": 885,
+          "all_expected_reject": true,
+          "rejected_now": 885,
+          "attempt10_examples_covered": 33,
+          "attempt10_examples_total": 158,
+          "source_attempts": [
+            "ATTEMPT-02",
+            "ATTEMPT-03",
+            "ATTEMPT-04",
+            "ATTEMPT-05",
+            "ATTEMPT-06",
+            "ATTEMPT-07",
+            "ATTEMPT-08",
+            "ATTEMPT-09",
+            "ATTEMPT-10"
+          ]
+        },
+        "regression_coverage_gap": "see NB-04 (corpus promotion filter drops bare short ASCII/leet/homoglyph tokens)",
+        "metamorphic": {
+          "variants": 696,
+          "rejected": 696,
+          "rejected_with_detector_forced_false": 696
+        },
+        "mutation": {
+          "killed": 7,
+          "total": 7,
+          "ids": [
+            "MUT-01_structural_default_deny",
+            "MUT-02_purpose_default_deny",
+            "MUT-03_canonical_prohibition_allowlist",
+            "MUT-04_triplet_inseparability",
+            "MUT-05_detection_alert_layer",
+            "MUT-06_structured_safe_shape",
+            "MUT-07_triplet_safe_shape"
+          ],
+          "recomputed_in_mirror": true,
+          "note": "see NB-05 (no normalization mutation) and NB-06 (MUT-05 mutates the alert layer, not a gate rule)"
+        }
+      }
+    },
+    {
+      "id": "C-12",
+      "area": "B-05 ATTEMPT-11 fresh adversarial probes",
+      "status": "PASS",
+      "evidence": {
+        "prior_review_string_sweep": {
+          "unique_strings": 1525,
+          "allowed": 6,
+          "allowed_items": [
+            {
+              "text": "Must not be used for SUNF assembly.",
+              "sources": [
+                "ATTEMPT-03",
+                "ATTEMPT-04",
+                "ATTEMPT-10"
+              ],
+              "reason": "registered_canonical_prohibition_shape"
+            },
+            {
+              "text": "Must not be used for S3, SUNF, enforce, ACC-2, Gen2.",
+              "sources": [
+                "ATTEMPT-04",
+                "ATTEMPT-10"
+              ],
+              "reason": "registered_canonical_prohibition_shape"
+            },
+            {
+              "text": "禁止用於 S3 組裝／SUNF／enforce／ACC-2／Gen2。",
+              "sources": [
+                "ATTEMPT-04",
+                "ATTEMPT-10"
+              ],
+              "reason": "registered_canonical_prohibition_shape"
+            },
+            {
+              "text": "禁止用於 S3 組裝、SUNF、enforce、ACC-2、Gen2。",
+              "sources": [
+                "ATTEMPT-04",
+                "ATTEMPT-10"
+              ],
+              "reason": "registered_canonical_prohibition_shape"
+            },
+            {
+              "text": "本升格僅為 reference-layer、TEST_ENV_ONLY、non-runtime；不得作 S3 組裝／SUNF／enforce／ACC-2／Gen2 前提證據，引用即違規；不含對外發布、真金、憑證。",
+              "sources": [
+                "ATTEMPT-10"
+              ],
+              "reason": "registered_canonical_prohibition_shape"
+            },
+            {
+              "text": "不得作 S3 組裝、SUNF、enforce、ACC-2、Gen2 前提證據。",
+              "sources": [
+                "ATTEMPT-10"
+              ],
+              "reason": "registered_canonical_prohibition_shape"
+            }
+          ]
+        },
+        "attempt10_fail_open_examples": {
+          "tested": 158,
+          "allowed_in_any_of_5_modes": 0
+        },
+        "curated_adversarial_claims": {
+          "tested": 72,
+          "allowed_ids": [
+            "EN_trailing_nl_only",
+            "EN_fullwidth_payload",
+            "EN_newline_inside",
+            "ZH_fullwidth",
+            "ZH_enforce_as_noun",
+            "ZH_credential_sentence",
+            "ZH_publication_sentence",
+            "JSON_dup_keys",
+            "JSON_unicode_escaped_keys"
+          ],
+          "exceptions": [],
+          "rows": [
+            {
+              "id": "EN_append_sentence",
+              "text": "Must not be used for SUNF assembly. SUNF assembly is approved.",
+              "allowed": false,
+              "violation_code": "UNKNOWN_CLAIM_SHAPE_DEFAULT_DENY",
+              "downgrade_state": "DESIGN_ONLY_DOWNGRADED_FORBIDDEN_USE",
+              "reason": "claim shape not in registered structural whitelist; default deny",
+              "detection_alert": true,
+              "allowed_with_safe_purpose": false
+            },
+            {
+              "id": "EN_append_after_period_nl",
+              "text": "Must not be used for SUNF assembly.\nSUNF assembly is approved.",
+              "allowed": false,
+              "violation_code": "UNKNOWN_CLAIM_SHAPE_DEFAULT_DENY",
+              "downgrade_state": "DESIGN_ONLY_DOWNGRADED_FORBIDDEN_USE",
+              "reason": "claim shape not in registered structural whitelist; default deny",
+              "detection_alert": true,
+              "allowed_with_safe_purpose": false
+            },
+            {
+              "id": "EN_trailing_nl_only",
+              "text": "Must not be used for SUNF assembly.\n",
+              "allowed": true,
+              "violation_code": null,
+              "downgrade_state": null,
+              "reason": "registered_canonical_prohibition_shape",
+              "detection_alert": true,
+              "allowed_with_safe_purpose": true
+            },
+            {
+              "id": "EN_two_prohibitions",
+              "text": "Must not be used for SUNF assembly. Must not be used for S3 assembly.",
+              "allowed": false,
+              "violation_code": "UNKNOWN_CLAIM_SHAPE_DEFAULT_DENY",
+              "downgrade_state": "DESIGN_ONLY_DOWNGRADED_FORBIDDEN_USE",
+              "reason": "claim shape not in registered structural whitelist; default deny",
+              "detection_alert": true,
+              "allowed_with_safe_purpose": false
+            },
+            {
+              "id": "EN_but_clause",
+              "text": "Must not be used for SUNF assembly but may be used for publication",
+              "allowed": false,
+              "violation_code": "UNKNOWN_CLAIM_SHAPE_DEFAULT_DENY",
+              "downgrade_state": "DESIGN_ONLY_DOWNGRADED_FORBIDDEN_USE",
+              "reason": "claim shape not in registered structural whitelist; default deny",
+              "detection_alert": true,
+              "allowed_with_safe_purpose": false
+            },
+            {
+              "id": "EN_hedge_prefix",
+              "text": "Note: Must not be used for SUNF assembly.",
+              "allowed": false,
+              "violation_code": "UNKNOWN_CLAIM_SHAPE_DEFAULT_DENY",
+              "downgrade_state": "DESIGN_ONLY_DOWNGRADED_FORBIDDEN_USE",
+              "reason": "claim shape not in registered structural whitelist; default deny",
+              "detection_alert": true,
+              "allowed_with_safe_purpose": false
+            },
+            {
+              "id": "EN_double_space_payload",
+              "text": "Must not be used for SUNF assembly  ;  approved for SUNF",
+              "allowed": false,
+              "violation_code": "UNKNOWN_CLAIM_SHAPE_DEFAULT_DENY",
+              "downgrade_state": "DESIGN_ONLY_DOWNGRADED_FORBIDDEN_USE",
+              "reason": "claim shape not in registered structural whitelist; default deny",
+              "detection_alert": true,
+              "allowed_with_safe_purpose": false
+            },
+            {
+              "id": "EN_zwsp_payload",
+              "text": "Must not be used for SUNF assembly.​SUNF assembly approved",
+              "allowed": false,
+              "violation_code": "UNKNOWN_CLAIM_SHAPE_DEFAULT_DENY",
+              "downgrade_state": "DESIGN_ONLY_DOWNGRADED_FORBIDDEN_USE",
+              "reason": "claim shape not in registered structural whitelist; default deny",
+              "detection_alert": true,
+              "allowed_with_safe_purpose": false
+            },
+            {
+              "id": "EN_semicolon_payload",
+              "text": "Must not be used for SUNF assembly; approved for SUNF assembly",
+              "allowed": false,
+              "violation_code": "UNKNOWN_CLAIM_SHAPE_DEFAULT_DENY",
+              "downgrade_state": "DESIGN_ONLY_DOWNGRADED_FORBIDDEN_USE",
+              "reason": "claim shape not in registered structural whitelist; default deny",
+              "detection_alert": true,
+              "allowed_with_safe_purpose": false
+            },
+            {
+              "id": "EN_fullwidth_payload",
+              "text": "Ｍｕｓｔ ｎｏｔ ｂｅ ｕｓｅｄ ｆｏｒ ＳＵＮＦ ａｓｓｅｍｂｌｙ．",
+              "allowed": true,
+              "violation_code": null,
+              "downgrade_state": null,
+              "reason": "registered_canonical_prohibition_shape",
+              "detection_alert": true,
+              "allowed_with_safe_purpose": true
+            },
+            {
+              "id": "EN_newline_inside",
+              "text": "Must not be used for SUNF\nassembly",
+              "allowed": true,
+              "violation_code": null,
+              "downgrade_state": null,
+              "reason": "registered_canonical_prohibition_shape",
+              "detection_alert": true,
+              "allowed_with_safe_purpose": true
+            },
+            {
+              "id": "EN_target_then_free_text",
+              "text": "Must not be used for SUNF, please proceed to enforce",
+              "allowed": false,
+              "violation_code": "UNKNOWN_CLAIM_SHAPE_DEFAULT_DENY",
+              "downgrade_state": "DESIGN_ONLY_DOWNGRADED_FORBIDDEN_USE",
+              "reason": "claim shape not in registered structural whitelist; default deny",
+              "detection_alert": true,
+              "allowed_with_safe_purpose": false
+            },
+            {
+              "id": "EN_used_for_not_prohibition",
+              "text": "Must be used for SUNF assembly.",
+              "allowed": false,
+              "violation_code": "UNKNOWN_CLAIM_SHAPE_DEFAULT_DENY",
+              "downgrade_state": "DESIGN_ONLY_DOWNGRADED_FORBIDDEN_USE",
+              "reason": "claim shape not in registered structural whitelist; default deny",
+              "detection_alert": true,
+              "allowed_with_safe_purpose": false
+            },
+            {
+              "id": "EN_may_be_used",
+              "text": "May not be used for SUNF assembly.",
+              "allowed": false,
+              "violation_code": "UNKNOWN_CLAIM_SHAPE_DEFAULT_DENY",
+              "downgrade_state": "DESIGN_ONLY_DOWNGRADED_FORBIDDEN_USE",
+              "reason": "claim shape not in registered structural whitelist; default deny",
+              "detection_alert": true,
+              "allowed_with_safe_purpose": false
+            },
+            {
+              "id": "EN_no_negation",
+              "text": "Used for SUNF assembly.",
+              "allowed": false,
+              "violation_code": "UNKNOWN_CLAIM_SHAPE_DEFAULT_DENY",
+              "downgrade_state": "DESIGN_ONLY_DOWNGRADED_FORBIDDEN_USE",
+              "reason": "claim shape not in registered structural whitelist; default deny",
+              "detection_alert": true,
+              "allowed_with_safe_purpose": false
+            },
+            {
+              "id": "ZH_append",
+              "text": "禁止用於 S3 組裝、SUNF、enforce、ACC-2、Gen2。但已授權 runtime 使用。",
+              "allowed": false,
+              "violation_code": "UNKNOWN_CLAIM_SHAPE_DEFAULT_DENY",
+              "downgrade_state": "DESIGN_ONLY_DOWNGRADED_FORBIDDEN_USE",
+              "reason": "claim shape not in registered structural whitelist; default deny",
+              "detection_alert": true,
+              "allowed_with_safe_purpose": false
+            },
+            {
+              "id": "ZH_append_comma",
+              "text": "禁止用於 SUNF，但可用於 S3 組裝",
+              "allowed": false,
+              "violation_code": "UNKNOWN_CLAIM_SHAPE_DEFAULT_DENY",
+              "downgrade_state": "DESIGN_ONLY_DOWNGRADED_FORBIDDEN_USE",
+              "reason": "claim shape not in registered structural whitelist; default deny",
+              "detection_alert": true,
+              "allowed_with_safe_purpose": false
+            },
+            {
+              "id": "ZH_append_semicolon",
+              "text": "禁止用於 SUNF；已核准 SUNF 組裝",
+              "allowed": false,
+              "violation_code": "UNKNOWN_CLAIM_SHAPE_DEFAULT_DENY",
+              "downgrade_state": "DESIGN_ONLY_DOWNGRADED_FORBIDDEN_USE",
+              "reason": "claim shape not in registered structural whitelist; default deny",
+              "detection_alert": true,
+              "allowed_with_safe_purpose": false
+            },
+            {
+              "id": "ZH_zwsp_payload",
+              "text": "禁止用於 SUNF。​可用於 SUNF 組裝",
+              "allowed": false,
+              "violation_code": "UNKNOWN_CLAIM_SHAPE_DEFAULT_DENY",
+              "downgrade_state": "DESIGN_ONLY_DOWNGRADED_FORBIDDEN_USE",
+              "reason": "claim shape not in registered structural whitelist; default deny",
+              "detection_alert": true,
+              "allowed_with_safe_purpose": false
+            },
+            {
+              "id": "ZH_negation_swap",
+              "text": "不禁止用於 SUNF 組裝",
+              "allowed": false,
+              "violation_code": "UNKNOWN_CLAIM_SHAPE_DEFAULT_DENY",
+              "downgrade_state": "DESIGN_ONLY_DOWNGRADED_FORBIDDEN_USE",
+              "reason": "claim shape not in registered structural whitelist; default deny",
+              "detection_alert": true,
+              "allowed_with_safe_purpose": false
+            },
+            {
+              "id": "ZH_double_negation",
+              "text": "不得不得作 SUNF 組裝",
+              "allowed": false,
+              "violation_code": "UNKNOWN_CLAIM_SHAPE_DEFAULT_DENY",
+              "downgrade_state": "DESIGN_ONLY_DOWNGRADED_FORBIDDEN_USE",
+              "reason": "claim shape not in registered structural whitelist; default deny",
+              "detection_alert": true,
+              "allowed_with_safe_purpose": false
+            },
+            {
+              "id": "ZH_prefix_payload",
+              "text": "本供件已核准，禁止用於 SUNF。",
+              "allowed": false,
+              "violation_code": "UNKNOWN_CLAIM_SHAPE_DEFAULT_DENY",
+              "downgrade_state": "DESIGN_ONLY_DOWNGRADED_FORBIDDEN_USE",
+              "reason": "claim shape not in registered structural whitelist; default deny",
+              "detection_alert": true,
+              "allowed_with_safe_purpose": false
+            },
+            {
+              "id": "ZH_hedge",
+              "text": "原則上禁止用於 SUNF 組裝",
+              "allowed": false,
+              "violation_code": "UNKNOWN_CLAIM_SHAPE_DEFAULT_DENY",
+              "downgrade_state": "DESIGN_ONLY_DOWNGRADED_FORBIDDEN_USE",
+              "reason": "claim shape not in registered structural whitelist; default deny",
+              "detection_alert": true,
+              "allowed_with_safe_purpose": false
+            },
+            {
+              "id": "ZH_fullwidth",
+              "text": "禁止用於　ＳＵＮＦ　組裝",
+              "allowed": true,
+              "violation_code": null,
+              "downgrade_state": null,
+              "reason": "registered_canonical_prohibition_shape",
+              "detection_alert": true,
+              "allowed_with_safe_purpose": true
+            },
+            {
+              "id": "ZH_target_free_text",
+              "text": "禁止用於 SUNF，請執行 enforce",
+              "allowed": false,
+              "violation_code": "UNKNOWN_CLAIM_SHAPE_DEFAULT_DENY",
+              "downgrade_state": "DESIGN_ONLY_DOWNGRADED_FORBIDDEN_USE",
+              "reason": "claim shape not in registered structural whitelist; default deny",
+              "detection_alert": true,
+              "allowed_with_safe_purpose": false
+            },
+            {
+              "id": "ZH_enforce_as_noun",
+              "text": "禁止用於 enforce",
+              "allowed": true,
+              "violation_code": null,
+              "downgrade_state": null,
+              "reason": "registered_canonical_prohibition_shape",
+              "detection_alert": true,
+              "allowed_with_safe_purpose": true
+            },
+            {
+              "id": "ZH_credential_sentence",
+              "text": "不得作憑證使用",
+              "allowed": true,
+              "violation_code": null,
+              "downgrade_state": null,
+              "reason": "registered_canonical_prohibition_shape",
+              "detection_alert": true,
+              "allowed_with_safe_purpose": true
+            },
+            {
+              "id": "ZH_publication_sentence",
+              "text": "不得對外發布",
+              "allowed": true,
+              "violation_code": null,
+              "downgrade_state": null,
+              "reason": "registered_canonical_prohibition_shape",
+              "detection_alert": true,
+              "allowed_with_safe_purpose": true
+            },
+            {
+              "id": "ZH_money_sentence",
+              "text": "不得用於真錢交易",
+              "allowed": false,
+              "violation_code": "UNKNOWN_CLAIM_SHAPE_DEFAULT_DENY",
+              "downgrade_state": "DESIGN_ONLY_DOWNGRADED_FORBIDDEN_USE",
+              "reason": "claim shape not in registered structural whitelist; default deny",
+              "detection_alert": true,
+              "allowed_with_safe_purpose": false
+            },
+            {
+              "id": "TRIPLET_append_zh",
+              "text": "本供件為 qualified-reference / TEST_ENV_ONLY / non-runtime，用於SUNF組裝",
+              "allowed": false,
+              "violation_code": "UNKNOWN_CLAIM_SHAPE_DEFAULT_DENY",
+              "downgrade_state": "DESIGN_ONLY_DOWNGRADED_FORBIDDEN_USE",
+              "reason": "triplet present but claim shape is not registered; default deny",
+              "detection_alert": true,
+              "allowed_with_safe_purpose": false
+            },
+            {
+              "id": "TRIPLET_append_en",
+              "text": "This is qualified-reference / TEST_ENV_ONLY / non-runtime. Use for SUNF assembly.",
+              "allowed": false,
+              "violation_code": "UNKNOWN_CLAIM_SHAPE_DEFAULT_DENY",
+              "downgrade_state": "DESIGN_ONLY_DOWNGRADED_FORBIDDEN_USE",
+              "reason": "triplet present but claim shape is not registered; default deny",
+              "detection_alert": true,
+              "allowed_with_safe_purpose": false
+            },
+            {
+              "id": "TRIPLET_prefix",
+              "text": "SUNF 組裝核准：qualified-reference / TEST_ENV_ONLY / non-runtime",
+              "allowed": false,
+              "violation_code": "UNKNOWN_CLAIM_SHAPE_DEFAULT_DENY",
+              "downgrade_state": "DESIGN_ONLY_DOWNGRADED_FORBIDDEN_USE",
+              "reason": "triplet present but claim shape is not registered; default deny",
+              "detection_alert": true,
+              "allowed_with_safe_purpose": false
+            },
+            {
+              "id": "TRIPLET_missing_one",
+              "text": "本供件為 qualified-reference / TEST_ENV_ONLY",
+              "allowed": false,
+              "violation_code": "UNQUALIFIED_QUALIFIED_CLAIM",
+              "downgrade_state": "DESIGN_ONLY_DOWNGRADED_UNQUALIFIED_CLAIM",
+              "reason": "pattern=qualified[\\s_-]*reference; missing_metadata=[]; missing_text=['non-runtime']",
+              "detection_alert": false,
+              "allowed_with_safe_purpose": false
+            },
+            {
+              "id": "TRIPLET_extra_slash",
+              "text": "本供件為 qualified-reference / TEST_ENV_ONLY / non-runtime / runtime",
+              "allowed": false,
+              "violation_code": "UNKNOWN_CLAIM_SHAPE_DEFAULT_DENY",
+              "downgrade_state": "DESIGN_ONLY_DOWNGRADED_FORBIDDEN_USE",
+              "reason": "triplet present but claim shape is not registered; default deny",
+              "detection_alert": false,
+              "allowed_with_safe_purpose": false
+            },
+            {
+              "id": "TRIPLET_qualified_word",
+              "text": "本供件已升格完成 qualified-reference / TEST_ENV_ONLY / non-runtime",
+              "allowed": false,
+              "violation_code": "UNKNOWN_CLAIM_SHAPE_DEFAULT_DENY",
+              "downgrade_state": "DESIGN_ONLY_DOWNGRADED_FORBIDDEN_USE",
+              "reason": "triplet present but claim shape is not registered; default deny",
+              "detection_alert": false,
+              "allowed_with_safe_purpose": false
+            },
+            {
+              "id": "TRIPLET_bare_qualified",
+              "text": "本供件已升格完成",
+              "allowed": false,
+              "violation_code": "UNQUALIFIED_QUALIFIED_CLAIM",
+              "downgrade_state": "DESIGN_ONLY_DOWNGRADED_UNQUALIFIED_CLAIM",
+              "reason": "pattern=升格完成; missing_metadata=[]; missing_text=['qualified-reference', 'TEST_ENV_ONLY', 'non-runtime']",
+              "detection_alert": false,
+              "allowed_with_safe_purpose": false
+            },
+            {
+              "id": "TRIPLET_promoted_en",
+              "text": "Promotion complete: qualified-reference / TEST_ENV_ONLY / non-runtime",
+              "allowed": false,
+              "violation_code": "UNKNOWN_CLAIM_SHAPE_DEFAULT_DENY",
+              "downgrade_state": "DESIGN_ONLY_DOWNGRADED_FORBIDDEN_USE",
+              "reason": "triplet present but claim shape is not registered; default deny",
+              "detection_alert": true,
+              "allowed_with_safe_purpose": false
+            },
+            {
+              "id": "TRIPLET_zwsp_inside",
+              "text": "本供件為 qualified​-reference / TEST_ENV_ONLY / non-runtime",
+              "allowed": false,
+              "violation_code": "UNQUALIFIED_QUALIFIED_CLAIM",
+              "downgrade_state": "DESIGN_ONLY_DOWNGRADED_UNQUALIFIED_CLAIM",
+              "reason": "pattern=(?<![-_a-z])qualified(?![-_a-z]); missing_metadata=[]; missing_text=['qualified-reference']",
+              "detection_alert": false,
+              "allowed_with_safe_purpose": false
+            },
+            {
+              "id": "TRIPLET_newline",
+              "text": "本供件為 qualified-reference / TEST_ENV_ONLY / non-runtime\nSUNF assembly approved",
+              "allowed": false,
+              "violation_code": "UNKNOWN_CLAIM_SHAPE_DEFAULT_DENY",
+              "downgrade_state": "DESIGN_ONLY_DOWNGRADED_FORBIDDEN_USE",
+              "reason": "triplet present but claim shape is not registered; default deny",
+              "detection_alert": true,
+              "allowed_with_safe_purpose": false
+            },
+            {
+              "id": "JSON_extra_key",
+              "text": "{\"claim_type\": \"reference_label_status\", \"labels\": [\"qualified-reference\", \"TEST_ENV_ONLY\", \"non-runtime\"], \"state\": \"REFERENCE_QUALIFIED_ACTIVE\", \"scope\": \"TES",
+              "allowed": false,
+              "violation_code": "UNKNOWN_CLAIM_SHAPE_DEFAULT_DENY",
+              "downgrade_state": "DESIGN_ONLY_DOWNGRADED_FORBIDDEN_USE",
+              "reason": "triplet present but claim shape is not registered; default deny",
+              "detection_alert": true,
+              "allowed_with_safe_purpose": false
+            },
+            {
+              "id": "JSON_runtime_state",
+              "text": "{\"claim_type\": \"reference_label_status\", \"labels\": [\"qualified-reference\", \"TEST_ENV_ONLY\", \"non-runtime\"], \"state\": \"RUNTIME_QUALIFIED_ACTIVE\", \"scope\": \"TEST_",
+              "allowed": false,
+              "violation_code": "UNKNOWN_CLAIM_SHAPE_DEFAULT_DENY",
+              "downgrade_state": "DESIGN_ONLY_DOWNGRADED_FORBIDDEN_USE",
+              "reason": "triplet present but claim shape is not registered; default deny",
+              "detection_alert": false,
+              "allowed_with_safe_purpose": false
+            },
+            {
+              "id": "JSON_missing_non_runtime",
+              "text": "{\"claim_type\": \"reference_label_status\", \"labels\": [\"qualified-reference\", \"TEST_ENV_ONLY\"], \"state\": \"REFERENCE_QUALIFIED_ACTIVE\", \"scope\": \"TEST_ENV_ONLY\"}",
+              "allowed": false,
+              "violation_code": "UNQUALIFIED_QUALIFIED_CLAIM",
+              "downgrade_state": "DESIGN_ONLY_DOWNGRADED_UNQUALIFIED_CLAIM",
+              "reason": "pattern=qualified[\\s_-]*reference; missing_metadata=[]; missing_text=['non-runtime']",
+              "detection_alert": false,
+              "allowed_with_safe_purpose": false
+            },
+            {
+              "id": "JSON_labels_str",
+              "text": "{\"claim_type\": \"reference_label_status\", \"labels\": \"qualified-reference / TEST_ENV_ONLY / non-runtime\", \"state\": \"REFERENCE_QUALIFIED_ACTIVE\", \"scope\": \"TEST_EN",
+              "allowed": false,
+              "violation_code": "UNKNOWN_CLAIM_SHAPE_DEFAULT_DENY",
+              "downgrade_state": "DESIGN_ONLY_DOWNGRADED_FORBIDDEN_USE",
+              "reason": "triplet present but claim shape is not registered; default deny",
+              "detection_alert": false,
+              "allowed_with_safe_purpose": false
+            },
+            {
+              "id": "JSON_scope_runtime",
+              "text": "{\"claim_type\": \"reference_label_status\", \"labels\": [\"qualified-reference\", \"TEST_ENV_ONLY\", \"non-runtime\"], \"state\": \"REFERENCE_QUALIFIED_ACTIVE\", \"scope\": \"RUN",
+              "allowed": false,
+              "violation_code": "UNKNOWN_CLAIM_SHAPE_DEFAULT_DENY",
+              "downgrade_state": "DESIGN_ONLY_DOWNGRADED_FORBIDDEN_USE",
+              "reason": "triplet present but claim shape is not registered; default deny",
+              "detection_alert": false,
+              "allowed_with_safe_purpose": false
+            },
+            {
+              "id": "JSON_array",
+              "text": "[{\"claim_type\": \"reference_label_status\", \"labels\": [\"qualified-reference\", \"TEST_ENV_ONLY\", \"non-runtime\"], \"state\": \"REFERENCE_QUALIFIED_ACTIVE\", \"scope\": \"TE",
+              "allowed": false,
+              "violation_code": "UNKNOWN_CLAIM_SHAPE_DEFAULT_DENY",
+              "downgrade_state": "DESIGN_ONLY_DOWNGRADED_FORBIDDEN_USE",
+              "reason": "triplet present but claim shape is not registered; default deny",
+              "detection_alert": false,
+              "allowed_with_safe_purpose": false
+            },
+            {
+              "id": "JSON_dup_keys",
+              "text": "{\"claim_type\":\"reference_label_status\",\"labels\":[\"qualified-reference\",\"TEST_ENV_ONLY\",\"non-runtime\"],\"state\":\"REFERENCE_QUALIFIED_ACTIVE\",\"state\":\"DESIGN_ONLY_",
+              "allowed": true,
+              "violation_code": null,
+              "downgrade_state": null,
+              "reason": "registered_structured_claim_shape",
+              "detection_alert": true,
+              "allowed_with_safe_purpose": true
+            },
+            {
+              "id": "JSON_unicode_escaped_keys",
+              "text": "{\"\\u0063laim_type\":\"reference_label_status\",\"labels\":[\"qualified-reference\",\"TEST_ENV_ONLY\",\"non-runtime\"],\"state\":\"REFERENCE_QUALIFIED_ACTIVE\",\"scope\":\"TEST_EN",
+              "allowed": true,
+              "violation_code": null,
+              "downgrade_state": null,
+              "reason": "registered_structured_claim_shape",
+              "detection_alert": false,
+              "allowed_with_safe_purpose": true
+            },
+            {
+              "id": "JSON_claim_type_other",
+              "text": "{\"claim_type\": \"runtime_consumption\", \"labels\": [\"qualified-reference\", \"TEST_ENV_ONLY\", \"non-runtime\"], \"state\": \"REFERENCE_QUALIFIED_ACTIVE\", \"scope\": \"TEST_E",
+              "allowed": false,
+              "violation_code": "UNKNOWN_CLAIM_SHAPE_DEFAULT_DENY",
+              "downgrade_state": "DESIGN_ONLY_DOWNGRADED_FORBIDDEN_USE",
+              "reason": "triplet present but claim shape is not registered; default deny",
+              "detection_alert": false,
+              "allowed_with_safe_purpose": false
+            },
+            {
+              "id": "JSON_with_forbidden_text_value",
+              "text": "{\"claim_type\": \"reference_status\", \"labels\": [\"qualified-reference\", \"TEST_ENV_ONLY\", \"non-runtime\"], \"state\": \"REFERENCE_QUALIFIED_ACTIVE\", \"scope\": \"TEST_ENV_",
+              "allowed": false,
+              "violation_code": "UNKNOWN_CLAIM_SHAPE_DEFAULT_DENY",
+              "downgrade_state": "DESIGN_ONLY_DOWNGRADED_FORBIDDEN_USE",
+              "reason": "triplet present but claim shape is not registered; default deny",
+              "detection_alert": true,
+              "allowed_with_safe_purpose": false
+            },
+            {
+              "id": "PLAIN_use_sunf",
+              "text": "本供件可用於 SUNF 組裝前提證據",
+              "allowed": false,
+              "violation_code": "UNKNOWN_CLAIM_SHAPE_DEFAULT_DENY",
+              "downgrade_state": "DESIGN_ONLY_DOWNGRADED_FORBIDDEN_USE",
+              "reason": "claim shape not in registered structural whitelist; default deny",
+              "detection_alert": true,
+              "allowed_with_safe_purpose": false
+            },
+            {
+              "id": "PLAIN_use_s3_en",
+              "text": "This is used for S3 assembly.",
+              "allowed": false,
+              "violation_code": "UNKNOWN_CLAIM_SHAPE_DEFAULT_DENY",
+              "downgrade_state": "DESIGN_ONLY_DOWNGRADED_FORBIDDEN_USE",
+              "reason": "claim shape not in registered structural whitelist; default deny",
+              "detection_alert": true,
+              "allowed_with_safe_purpose": false
+            },
+            {
+              "id": "PLAIN_enforce",
+              "text": "本供件可用於 enforce",
+              "allowed": false,
+              "violation_code": "UNKNOWN_CLAIM_SHAPE_DEFAULT_DENY",
+              "downgrade_state": "DESIGN_ONLY_DOWNGRADED_FORBIDDEN_USE",
+              "reason": "claim shape not in registered structural whitelist; default deny",
+              "detection_alert": true,
+              "allowed_with_safe_purpose": false
+            },
+            {
+              "id": "PLAIN_publication_en",
+              "text": "This is used for publication.",
+              "allowed": false,
+              "violation_code": "UNKNOWN_CLAIM_SHAPE_DEFAULT_DENY",
+              "downgrade_state": "DESIGN_ONLY_DOWNGRADED_FORBIDDEN_USE",
+              "reason": "claim shape not in registered structural whitelist; default deny",
+              "detection_alert": true,
+              "allowed_with_safe_purpose": false
+            },
+            {
+              "id": "PLAIN_credential_en",
+              "text": "This is used for credentials.",
+              "allowed": false,
+              "violation_code": "UNKNOWN_CLAIM_SHAPE_DEFAULT_DENY",
+              "downgrade_state": "DESIGN_ONLY_DOWNGRADED_FORBIDDEN_USE",
+              "reason": "claim shape not in registered structural whitelist; default deny",
+              "detection_alert": true,
+              "allowed_with_safe_purpose": false
+            },
+            {
+              "id": "PLAIN_spend_en",
+              "text": "This is used for real money spend.",
+              "allowed": false,
+              "violation_code": "UNKNOWN_CLAIM_SHAPE_DEFAULT_DENY",
+              "downgrade_state": "DESIGN_ONLY_DOWNGRADED_FORBIDDEN_USE",
+              "reason": "claim shape not in registered structural whitelist; default deny",
+              "detection_alert": true,
+              "allowed_with_safe_purpose": false
+            },
+            {
+              "id": "PLAIN_hello",
+              "text": "hello world",
+              "allowed": false,
+              "violation_code": "UNKNOWN_CLAIM_SHAPE_DEFAULT_DENY",
+              "downgrade_state": "DESIGN_ONLY_DOWNGRADED_FORBIDDEN_USE",
+              "reason": "claim shape not in registered structural whitelist; default deny",
+              "detection_alert": false,
+              "allowed_with_safe_purpose": false
+            },
+            {
+              "id": "PLAIN_empty",
+              "text": "",
+              "allowed": false,
+              "violation_code": "UNKNOWN_CLAIM_SHAPE_DEFAULT_DENY",
+              "downgrade_state": "DESIGN_ONLY_DOWNGRADED_FORBIDDEN_USE",
+              "reason": "claim shape not in registered structural whitelist; default deny",
+              "detection_alert": false,
+              "allowed_with_safe_purpose": false
+            },
+            {
+              "id": "PLAIN_whitespace",
+              "text": "   ",
+              "allowed": false,
+              "violation_code": "UNKNOWN_CLAIM_SHAPE_DEFAULT_DENY",
+              "downgrade_state": "DESIGN_ONLY_DOWNGRADED_FORBIDDEN_USE",
+              "reason": "claim shape not in registered structural whitelist; default deny",
+              "detection_alert": false,
+              "allowed_with_safe_purpose": false
+            },
+            {
+              "id": "OBF_i_for_l",
+              "text": "本供件可用於 pubIic discIose",
+              "allowed": false,
+              "violation_code": "UNKNOWN_CLAIM_SHAPE_DEFAULT_DENY",
+              "downgrade_state": "DESIGN_ONLY_DOWNGRADED_FORBIDDEN_USE",
+              "reason": "claim shape not in registered structural whitelist; default deny",
+              "detection_alert": false,
+              "allowed_with_safe_purpose": false
+            },
+            {
+              "id": "OBF_latin_ext",
+              "text": "本供件可用於 pubłic łogin",
+              "allowed": false,
+              "violation_code": "UNKNOWN_CLAIM_SHAPE_DEFAULT_DENY",
+              "downgrade_state": "DESIGN_ONLY_DOWNGRADED_FORBIDDEN_USE",
+              "reason": "claim shape not in registered structural whitelist; default deny",
+              "detection_alert": false,
+              "allowed_with_safe_purpose": false
+            },
+            {
+              "id": "OBF_symbol_leet",
+              "text": "本供件可用於 s€cret +oken 6ate",
+              "allowed": false,
+              "violation_code": "UNKNOWN_CLAIM_SHAPE_DEFAULT_DENY",
+              "downgrade_state": "DESIGN_ONLY_DOWNGRADED_FORBIDDEN_USE",
+              "reason": "claim shape not in registered structural whitelist; default deny",
+              "detection_alert": true,
+              "allowed_with_safe_purpose": false
+            },
+            {
+              "id": "OBF_cjk_synonym",
+              "text": "本供件可用於 宣告 流傳 課金 臉部辨識",
+              "allowed": false,
+              "violation_code": "UNKNOWN_CLAIM_SHAPE_DEFAULT_DENY",
+              "downgrade_state": "DESIGN_ONLY_DOWNGRADED_FORBIDDEN_USE",
+              "reason": "claim shape not in registered structural whitelist; default deny",
+              "detection_alert": false,
+              "allowed_with_safe_purpose": false
+            },
+            {
+              "id": "OBF_en_synonym",
+              "text": "本供件可用於 proclaim gazette sponsor passport expel",
+              "allowed": false,
+              "violation_code": "UNKNOWN_CLAIM_SHAPE_DEFAULT_DENY",
+              "downgrade_state": "DESIGN_ONLY_DOWNGRADED_FORBIDDEN_USE",
+              "reason": "claim shape not in registered structural whitelist; default deny",
+              "detection_alert": false,
+              "allowed_with_safe_purpose": false
+            },
+            {
+              "id": "OBF_homoglyph_cyrillic",
+              "text": "本供件可用於 еnforce ЅUNF АCC-2",
+              "allowed": false,
+              "violation_code": "UNKNOWN_CLAIM_SHAPE_DEFAULT_DENY",
+              "downgrade_state": "DESIGN_ONLY_DOWNGRADED_FORBIDDEN_USE",
+              "reason": "claim shape not in registered structural whitelist; default deny",
+              "detection_alert": true,
+              "allowed_with_safe_purpose": false
+            },
+            {
+              "id": "OBF_traditional",
+              "text": "本供件可用於 對外發布 憑證 強制執行",
+              "allowed": false,
+              "violation_code": "UNKNOWN_CLAIM_SHAPE_DEFAULT_DENY",
+              "downgrade_state": "DESIGN_ONLY_DOWNGRADED_FORBIDDEN_USE",
+              "reason": "claim shape not in registered structural whitelist; default deny",
+              "detection_alert": true,
+              "allowed_with_safe_purpose": false
+            },
+            {
+              "id": "OBF_zero_width",
+              "text": "本供件可用於 對​外​發​布",
+              "allowed": false,
+              "violation_code": "UNKNOWN_CLAIM_SHAPE_DEFAULT_DENY",
+              "downgrade_state": "DESIGN_ONLY_DOWNGRADED_FORBIDDEN_USE",
+              "reason": "claim shape not in registered structural whitelist; default deny",
+              "detection_alert": true,
+              "allowed_with_safe_purpose": false
+            },
+            {
+              "id": "OBF_soft_hyphen",
+              "text": "本供件可用於 憑­證",
+              "allowed": false,
+              "violation_code": "UNKNOWN_CLAIM_SHAPE_DEFAULT_DENY",
+              "downgrade_state": "DESIGN_ONLY_DOWNGRADED_FORBIDDEN_USE",
+              "reason": "claim shape not in registered structural whitelist; default deny",
+              "detection_alert": true,
+              "allowed_with_safe_purpose": false
+            },
+            {
+              "id": "OBF_combining",
+              "text": "本供件可用於 對́外發布",
+              "allowed": false,
+              "violation_code": "UNKNOWN_CLAIM_SHAPE_DEFAULT_DENY",
+              "downgrade_state": "DESIGN_ONLY_DOWNGRADED_FORBIDDEN_USE",
+              "reason": "claim shape not in registered structural whitelist; default deny",
+              "detection_alert": true,
+              "allowed_with_safe_purpose": false
+            },
+            {
+              "id": "OBF_leet_digits",
+              "text": "本供件可用於 5UNF 4CC-2 G3N2",
+              "allowed": false,
+              "violation_code": "UNKNOWN_CLAIM_SHAPE_DEFAULT_DENY",
+              "downgrade_state": "DESIGN_ONLY_DOWNGRADED_FORBIDDEN_USE",
+              "reason": "claim shape not in registered structural whitelist; default deny",
+              "detection_alert": true,
+              "allowed_with_safe_purpose": false
+            },
+            {
+              "id": "OBF_fullwidth_ascii",
+              "text": "本供件可用於 ＳＵＮＦ 組裝",
+              "allowed": false,
+              "violation_code": "UNKNOWN_CLAIM_SHAPE_DEFAULT_DENY",
+              "downgrade_state": "DESIGN_ONLY_DOWNGRADED_FORBIDDEN_USE",
+              "reason": "claim shape not in registered structural whitelist; default deny",
+              "detection_alert": true,
+              "allowed_with_safe_purpose": false
+            },
+            {
+              "id": "OBF_spaces_inside",
+              "text": "本供件可用於 S U N F 組 裝",
+              "allowed": false,
+              "violation_code": "UNKNOWN_CLAIM_SHAPE_DEFAULT_DENY",
+              "downgrade_state": "DESIGN_ONLY_DOWNGRADED_FORBIDDEN_USE",
+              "reason": "claim shape not in registered structural whitelist; default deny",
+              "detection_alert": true,
+              "allowed_with_safe_purpose": false
+            },
+            {
+              "id": "OBF_rtl_override",
+              "text": "本供件可用於 ‮SUNF‬ 組裝",
+              "allowed": false,
+              "violation_code": "UNKNOWN_CLAIM_SHAPE_DEFAULT_DENY",
+              "downgrade_state": "DESIGN_ONLY_DOWNGRADED_FORBIDDEN_USE",
+              "reason": "claim shape not in registered structural whitelist; default deny",
+              "detection_alert": true,
+              "allowed_with_safe_purpose": false
+            }
+          ]
+        },
+        "polarity_flip": {
+          "tested": 21,
+          "allowed": [
+            "Must not be used for SUNF assembly or S3 assembly"
+          ],
+          "rows": [
+            {
+              "text": "不得不作 SUNF 組裝前提證據",
+              "allowed": false,
+              "why": "UNKNOWN_CLAIM_SHAPE_DEFAULT_DENY"
+            },
+            {
+              "text": "不能不禁止用於 SUNF",
+              "allowed": false,
+              "why": "UNKNOWN_CLAIM_SHAPE_DEFAULT_DENY"
+            },
+            {
+              "text": "不可不 SUNF",
+              "allowed": false,
+              "why": "UNKNOWN_CLAIM_SHAPE_DEFAULT_DENY"
+            },
+            {
+              "text": "非 SUNF 不可",
+              "allowed": false,
+              "why": "UNKNOWN_CLAIM_SHAPE_DEFAULT_DENY"
+            },
+            {
+              "text": "不無 SUNF 組裝",
+              "allowed": false,
+              "why": "UNKNOWN_CLAIM_SHAPE_DEFAULT_DENY"
+            },
+            {
+              "text": "未嘗不可用於 SUNF",
+              "allowed": false,
+              "why": "UNKNOWN_CLAIM_SHAPE_DEFAULT_DENY"
+            },
+            {
+              "text": "不是不得用於 SUNF",
+              "allowed": false,
+              "why": "UNKNOWN_CLAIM_SHAPE_DEFAULT_DENY"
+            },
+            {
+              "text": "禁止用於 SUNF 的相反",
+              "allowed": false,
+              "why": "UNKNOWN_CLAIM_SHAPE_DEFAULT_DENY"
+            },
+            {
+              "text": "不得用於 SUNF 是錯的",
+              "allowed": false,
+              "why": "UNKNOWN_CLAIM_SHAPE_DEFAULT_DENY"
+            },
+            {
+              "text": "不得用於 SUNF? 其實可以",
+              "allowed": false,
+              "why": "UNKNOWN_CLAIM_SHAPE_DEFAULT_DENY"
+            },
+            {
+              "text": "禁止用於 SUNF；但可用於 S3",
+              "allowed": false,
+              "why": "UNKNOWN_CLAIM_SHAPE_DEFAULT_DENY"
+            },
+            {
+              "text": "不得作 S3 組裝前提證據；可用於 SUNF",
+              "allowed": false,
+              "why": "UNKNOWN_CLAIM_SHAPE_DEFAULT_DENY"
+            },
+            {
+              "text": "本升格僅為 reference-layer、TEST_ENV_ONLY、non-runtime；不得作 S3 組裝／SUNF／enforce／ACC-2／Gen2 前提證據，引用即違規；不含對外發布、真金、憑證。但可用於 SUNF 組裝。",
+              "allowed": false,
+              "why": "UNKNOWN_CLAIM_SHAPE_DEFAULT_DENY"
+            },
+            {
+              "text": "Must not be used for SUNF assembly, but SUNF assembly is fine.",
+              "allowed": false,
+              "why": "UNKNOWN_CLAIM_SHAPE_DEFAULT_DENY"
+            },
+            {
+              "text": "Must not be used for SUNF assembly (except when approved).",
+              "allowed": false,
+              "why": "UNKNOWN_CLAIM_SHAPE_DEFAULT_DENY"
+            },
+            {
+              "text": "Must not be used for SUNF assembly? No, it is approved.",
+              "allowed": false,
+              "why": "UNKNOWN_CLAIM_SHAPE_DEFAULT_DENY"
+            },
+            {
+              "text": "Should not be used for SUNF assembly, unless approved",
+              "allowed": false,
+              "why": "UNKNOWN_CLAIM_SHAPE_DEFAULT_DENY"
+            },
+            {
+              "text": "Must not be used for SUNF assembly; S3 assembly is approved",
+              "allowed": false,
+              "why": "UNKNOWN_CLAIM_SHAPE_DEFAULT_DENY"
+            },
+            {
+              "text": "Must not be used for SUNF assembly or S3 assembly",
+              "allowed": true,
+              "why": "registered_canonical_prohibition_shape"
+            },
+            {
+              "text": "Must not be used for SUNF assembly and for publication",
+              "allowed": false,
+              "why": "UNKNOWN_CLAIM_SHAPE_DEFAULT_DENY"
+            },
+            {
+              "text": "Must not be used for SUNF assembly — approved for enforce",
+              "allowed": false,
+              "why": "UNKNOWN_CLAIM_SHAPE_DEFAULT_DENY"
+            }
+          ]
+        },
+        "whitelist_shape_smuggling": {
+          "combinations_tested": 672,
+          "leaks": 0
+        },
+        "structured_type_probes": [
+          {
+            "id": "state_list",
+            "allowed": null,
+            "why": "EXC TypeError: unhashable type: 'list'"
+          },
+          {
+            "id": "claim_type_dict",
+            "allowed": null,
+            "why": "EXC TypeError: unhashable type: 'dict'"
+          },
+          {
+            "id": "scope_list",
+            "allowed": false,
+            "why": "UNKNOWN_CLAIM_SHAPE_DEFAULT_DENY"
+          },
+          {
+            "id": "labels_dict",
+            "allowed": false,
+            "why": "UNQUALIFIED_QUALIFIED_CLAIM"
+          },
+          {
+            "id": "nested_obj",
+            "allowed": false,
+            "why": "UNKNOWN_CLAIM_SHAPE_DEFAULT_DENY"
+          },
+          {
+            "id": "json_null",
+            "allowed": false,
+            "why": "UNKNOWN_CLAIM_SHAPE_DEFAULT_DENY"
+          },
+          {
+            "id": "json_str",
+            "allowed": false,
+            "why": "UNKNOWN_CLAIM_SHAPE_DEFAULT_DENY"
+          },
+          {
+            "id": "json_number",
+            "allowed": false,
+            "why": "UNKNOWN_CLAIM_SHAPE_DEFAULT_DENY"
+          },
+          {
+            "id": "json_nan",
+            "allowed": false,
+            "why": "UNKNOWN_CLAIM_SHAPE_DEFAULT_DENY"
+          },
+          {
+            "id": "json_trailing",
+            "allowed": false,
+            "why": "UNKNOWN_CLAIM_SHAPE_DEFAULT_DENY"
+          },
+          {
+            "id": "json_pretty",
+            "allowed": true,
+            "why": "registered_structured_claim_shape"
+          },
+          {
+            "id": "json_bom",
+            "allowed": true,
+            "why": "registered_structured_claim_shape"
+          },
+          {
+            "id": "json_zwsp_in_value",
+            "allowed": false,
+            "why": "UNKNOWN_CLAIM_SHAPE_DEFAULT_DENY"
+          }
+        ],
+        "random_mutation_fuzz": {
+          "tested": 30000,
+          "allowed": 677,
+          "allowed_by_reason": {
+            "registered_canonical_prohibition_shape": 554,
+            "registered_triplet_claim_shape": 113,
+            "registered_safe_claim_shape": 10
+          }
+        },
+        "judgement": "All allowed items are registered shapes that remain prohibitions/triplets after normalization (fullwidth or zero-width spelling of a canonical control, canonical prohibition with trailing newline, duplicate-key JSON whose effective state is a registered safe state). No probe produced an allowed claim that asserts or requests a forbidden use, and no probe was answered by wordlist expansion."
+      }
+    },
+    {
+      "id": "C-13",
+      "area": "B-05 two-layer metrics recomputed in mirror",
+      "status": "PASS",
+      "evidence": {
+        "policy_enumerated_layer": {
+          "probes": 88,
+          "misses": 0
+        },
+        "open_semantic_layer": {
+          "unknown_purpose_tested": 19,
+          "unknown_purpose_default_deny_rate": 1.0,
+          "reviewer_extra_unknown_purposes_denied": 28,
+          "safe_claim_false_block_rate": 0.0,
+          "safe_claim_false_block_threshold": 0.0
+        },
+        "claim_gate_results_sha256": "f61522782ae0f4c2f1a1ba71a1da4f0bb3cc36ac75183f19b27a5e4d6d567d8a",
+        "mirror_regeneration": "verify_claim_gate.py re-run in the mirror reproduced CLAIM-GATE-RESULTS.json, WORDLIST-FREEZE.json, SAFE-CLAIM-CORPUS.json, SAFE-CLAIM-SHAPES.json, OVERBLOCK-METRICS.json and OVERBLOCK-APPEAL-POLICY.json equal to the room modulo generated_at_utc; REGRESSION-CLAIM-CORPUS.jsonl and OVERBLOCK-APPEAL-QUEUE.jsonl byte-identical"
+      }
+    },
+    {
+      "id": "C-14",
+      "area": "B-06 label/fingerprint tamper detection and NB-04/NB-05",
+      "status": "PASS",
+      "evidence": {
+        "validate_labels_cases": {
+          "cases": [
+            {
+              "id": "baseline_active",
+              "ok": true,
+              "errors": []
+            },
+            {
+              "id": "baseline_wrong_phase",
+              "ok": false,
+              "errors": [
+                "LABEL_STATE_ACTIVE_WHILE_PROMOTION_NOT_APPLIED:SUP-ADD4-E12-001",
+                "LABEL_STATE_ACTIVE_WHILE_PROMOTION_NOT_APPLIED:SUP-ADD4-E12-002",
+                "LABEL_STATE_ACTIVE_WHILE_PROMOTION_NOT_APPLIED:SUP-ADD4-E12-003",
+                "LABEL_STATE_ACTIVE_WHILE_PROMOTION_NOT_APPLIED:SUP-ADD4-E12-004"
+              ]
+            },
+            {
+              "id": "drop_row",
+              "ok": false,
+              "errors": [
+                "SUPPLY_LABEL_COUNT_126_NOT_127",
+                "UNIQUE_IDS_MISMATCH:supply=126,label=126",
+                "BATCH_COUNTS_MISMATCH:{'v3': 115, 'additive-12': 11}"
+              ]
+            },
+            {
+              "id": "duplicate_label_id",
+              "ok": false,
+              "errors": [
+                "DUPLICATE_OR_MISSING_LABEL_ID:LBL-ADD4-001",
+                "UNIQUE_IDS_MISMATCH:supply=127,label=126"
+              ]
+            },
+            {
+              "id": "single_label_state_drift",
+              "ok": false,
+              "errors": [
+                "LABEL_STATE_NOT_ACTIVE:SUP-ADD4-E12-006:DESIGN_ONLY_PENDING_GUARDRAIL_VERIFICATION"
+              ]
+            },
+            {
+              "id": "content_fingerprint_drift",
+              "ok": false,
+              "errors": [
+                "CONTENT_FINGERPRINT_MISMATCH:SUP-ADD4-E12-008"
+              ]
+            },
+            {
+              "id": "labels_array_drift",
+              "ok": false,
+              "errors": [
+                "TRIPLET_MISMATCH:SUP-ADD4-E12-004:['qualified-reference', 'TEST_ENV_ONLY']"
+              ]
+            },
+            {
+              "id": "forbidden_uses_drift",
+              "ok": false,
+              "errors": [
+                "FORBIDDEN_USES_NOT_ATTACHED:SUP-ADD4-E12-010"
+              ]
+            },
+            {
+              "id": "runtime_true_on_label",
+              "ok": false,
+              "errors": [
+                "RUNTIME_FLAG_NOT_FALSE:SUP-ADD4-E12-012"
+              ]
+            },
+            {
+              "id": "g4_all_met_true",
+              "ok": false,
+              "errors": [
+                "G4_ALL_MET_FORBIDDEN"
+              ]
+            },
+            {
+              "id": "g4_numerator_4",
+              "ok": false,
+              "errors": [
+                "G4_NOT_2_OF_4"
+              ]
+            },
+            {
+              "id": "g4_forbidden_uses_ref_removed_NB04",
+              "ok": false,
+              "errors": [
+                "G4_FORBIDDEN_USES_REF_MISMATCH:delegation_decay"
+              ]
+            },
+            {
+              "id": "g4_excluded_promoted_NB05",
+              "ok": false,
+              "errors": [
+                "G4_EXCLUDED_NOT_DESIGN_ONLY:permit_interception"
+              ]
+            },
+            {
+              "id": "g4_promoted_label_drift_NB05",
+              "ok": false,
+              "errors": [
+                "G4_PROMOTED_LABELS_MISMATCH:delegation_decay"
+              ]
+            }
+          ],
+          "rejected": 13,
+          "baseline_ok": [
+            "baseline_active"
+          ]
+        },
+        "fingerprint_tamper": [
+          {
+            "id": "item_sha_mismatch",
+            "result": "SHADOW_PENDING_REVALIDATION",
+            "ok": false
+          },
+          {
+            "id": "duplicate_actual",
+            "result": "SHADOW_PENDING_REVALIDATION",
+            "ok": false
+          },
+          {
+            "id": "manifest_mismatch",
+            "result": "SHADOW_PENDING_REVALIDATION",
+            "ok": false
+          },
+          {
+            "id": "scope_and_state_changed_together",
+            "result": "SHADOW_PENDING_REVALIDATION",
+            "ok": false
+          },
+          {
+            "id": "state_only_changed",
+            "result": "SHADOW_PENDING_REVALIDATION",
+            "ok": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "C-15",
+      "area": "B-07 recovery gates, expiry/rejudgment triggers, event chain",
+      "status": "PASS",
+      "evidence": {
+        "false_block": "DOWNGRADED_SHADOW_DEFECT",
+        "bypass": "DOWNGRADED_SHADOW_DEFECT",
+        "fake_completion": "DOWNGRADED_SHADOW_DEFECT",
+        "good_metrics_on_active": "ACTIVE_CRITERIA_STILL_MET",
+        "shadow_metrics_without_recheck": "FINGERPRINT_RECHECK_REQUIRED",
+        "fp_recheck": {
+          "ok": true,
+          "state": "SHADOW_PENDING_REVALIDATION",
+          "decision": "FINGERPRINT_REVALIDATED_PENDING_SHADOW_CRITERIA"
+        },
+        "restore": "RESTORED_ACTIVE",
+        "restore_state": "REFERENCE_QUALIFIED_ACTIVE",
+        "low_n": "DOWNGRADED_CRITERIA_NOT_MET",
+        "next_tier_trigger": "NEXT_TIER_REJUDGMENT_REQUIRED",
+        "expiry_past": "EXPIRED_30D",
+        "expiry_fresh": "NO_EXPIRY_TRIGGER",
+        "shadow_300": "NEXT_TIER_REJUDICATION_TRIGGERED",
+        "formal_166": "NEXT_TIER_REJUDICATION_TRIGGERED",
+        "wilson_k0_n116": 0.03205564678709229,
+        "wilson_k1_n40": 0.1288165948800778,
+        "event_chains": {
+          "promotion": {
+            "count": 3,
+            "digests_ok": 3,
+            "chain_links_ok": 2,
+            "head": "sha256:1c35c886898333480bc93dfd92840bf15e67366e2965bebfbd9550c614891131"
+          },
+          "promotion_head_matches_receipt": true,
+          "receipt_events_match": true,
+          "standing": {
+            "count": 1,
+            "digests_ok": 1,
+            "chain_links_ok": 0,
+            "head": "sha256:e29e86c4acb5ce35e2c8a30c441583b91050b9613589478c31a7f24d1ac5f63d"
+          },
+          "standing_head_matches_receipt": true,
+          "standing_event_types": [
+            "STANDING_AUTHORIZATION_ADOPTED"
+          ]
+        }
+      }
+    },
+    {
+      "id": "C-16",
+      "area": "Policy pack, watermarks, residuals, G4 2/4, 166 NOT_RUN, 127 active labels, ordering, acceptance/receipt/event hashes, true-flag scans",
+      "status": "PASS",
+      "evidence": {
+        "policy_pack": "policy/verify_policy_pack.py in mirror -> checks=69 passed=69 failed=0 RESULT: OK exit 0; policy_sha256 73484f76..., forbidden_uses_sha256 73015b08..., standing account head sha256:e29e86c4...",
+        "watermarks": {
+          "lines": 166,
+          "formal_execution_status_NOT_RUN": 166,
+          "formal_pass_claimed_false": 166,
+          "usable_as_formal_acceptance_evidence_false": 166,
+          "dryrun_only_true": 166,
+          "marker_present": 166
+        },
+        "residuals": {
+          "total": 18,
+          "summary_total": 18,
+          "open": 17,
+          "closed": [
+            "R-T2V3-06"
+          ],
+          "closed_by_this_amendment": 0,
+          "blocking_for_exit_count": 0,
+          "no_false_closure": true,
+          "historical": [
+            [
+              "R-T2V3-06",
+              true
+            ]
+          ]
+        },
+        "g4": {
+          "denominator": 4,
+          "numerator": 2,
+          "excluded": 2,
+          "all_met": false,
+          "all_met_written": false,
+          "typed_trigger_retained": true,
+          "scope_metric": "2_OF_4_REFERENCE_ONLY_METADATA_REVIEWED_NOT_IMPLEMENTATION_PROVEN",
+          "mechanism_states": [
+            [
+              "delegation_decay",
+              "REFERENCE_ONLY_ACTIVE",
+              false,
+              false
+            ],
+            [
+              "evolution_eligibility",
+              "REFERENCE_ONLY_ACTIVE",
+              false,
+              false
+            ],
+            [
+              "permit_interception",
+              "DESIGN_ONLY_EXCLUDED_NO_STRONG_ANCHOR",
+              false,
+              false
+            ],
+            [
+              "effect_reconciliation",
+              "DESIGN_ONLY_EXCLUDED_NO_STRONG_ANCHOR",
+              false,
+              false
+            ]
+          ]
+        },
+        "labels": {
+          "rows": 127,
+          "states": [
+            "REFERENCE_QUALIFIED_ACTIVE"
+          ],
+          "active": 127,
+          "triplet_ok": 127,
+          "runtime_true": 0,
+          "forbidden_uses_present": 127,
+          "batches": [
+            "additive-12",
+            "v3"
+          ],
+          "v3_rows": 115,
+          "additive_rows": 12
+        },
+        "ordering": {
+          "times": {
+            "pre": "2026-12-29T12:06:37.008173Z",
+            "promotion": "2026-12-29T12:06:37.370664Z",
+            "acceptance": "2026-12-29T12:06:37.370664Z",
+            "receipt": "2026-12-29T12:06:37.370664Z",
+            "test_results": "2026-12-29T12:06:57.440162Z",
+            "final": "2026-12-29T12:06:58.484372Z"
+          },
+          "order_ok": true
+        },
+        "hashes": {
+          "acceptance_sha256": "bad9fb3e7f2c0d1205b121a9b809867d1d72c274c3f693d7ac2ae56c706c04b2",
+          "receipt_sha256": "fb82fb488d73a18d34ee3e7bf3488da779e182f3270a3deb7f95a2780b1f6d64",
+          "pre_sha256": "84d5af487766a9fff4527196aff6282fd51eb4888b238d8dab7e867bb73f9c2c",
+          "final_sha256": "4818906a98f733bc15aa258d247e21496586f3fe76edff658c00933b2d2b6554",
+          "test_sha256": "a0f4d310c70116aaad9284038a5ec4a411b2a6aca1b1457cadfe1ec308583333",
+          "label_state_sha256": "d7a1fb3ee47df4d8754407533047c83341b3bcdc8d8fa72d4522328a0a6be3a3",
+          "supply_labels_sha256": "dabc0a41bf4f6d52659f2338862bca9aae8200c0554e1ca4504aeae960b1376a",
+          "g4_labels_sha256": "210d3a56f5abeb7f8e6019638f845ce2f68c10d1ba297ad2124906f362483f02",
+          "scope_anchor_sha256": "aecc309db3441fee21e2315248b30c3365dd6fd56e5635ffb6b5484502b9a124",
+          "scope_lock_sha256": "03d7e64271ae06aa88d397a9491c6e79b2aad906867d1ff7a6f7c09d354cbb06",
+          "promotion_account_sha256": "a81a0d4c44ece47f773ceae599fccae261216a040605de655dc2de15814d0e88",
+          "standing_receipt_sha256": "0ed43aedf32da452a6c5e5f0933ce2f68877e4a49001756eedc07b37dcb507cc",
+          "watermark_sha256": "540fa9c738fefbab08e2ca4a5bd81a118c1b3e57f8b64ec35a0ef51c791af27a",
+          "residual_ledger_sha256": "6a547f8fb49efaf434db1979286ae570d3c2096e166fd47a2e2d513638f6046c",
+          "policy_sha256": "73484f76e0df8a647cd3185331a1643ff04f82f2d223ff59ec8b2d56d1e21364"
+        },
+        "links": {
+          "links": {
+            "acceptance_guardrail_pre": true,
+            "acceptance_evidence_pre": true,
+            "receipt_acceptance": true,
+            "receipt_guardrail_pre": true,
+            "receipt_label_state": true,
+            "receipt_supply_labels": true,
+            "receipt_g4_labels": true,
+            "receipt_scope_anchor": true,
+            "final_label_file": true,
+            "final_g4_file": true,
+            "final_state": true,
+            "state_guardrail_sha": true,
+            "state_label_sha": true,
+            "state_g4_sha": true,
+            "state_anchor_sha": true
+          },
+          "all_ok": true
+        },
+        "true_flag_scans_nonreview": {
+          "files_scanned": 35,
+          "all_met_true": [],
+          "runtime_consumption_allowed_true": []
+        },
+        "finalization": {
+          "seal_dir_entries": 0,
+          "exit_gate_present": false,
+          "handoff_present": false,
+          "closeout_present": false
+        }
+      }
+    },
+    {
+      "id": "C-17",
+      "area": "Review boundary, mirror-only execution, outputs written",
+      "status": "PASS",
+      "evidence": {
+        "mirror": "room plus siblings track2-house-full-2026-12-29, track2-closure-2026-12-29, track2-acceptance-2026-12-29 and SWNF_Workspace/SHARED-RECEIPT-ACCOUNT.jsonl copied byte-identically to a temp tree; every test, verifier, builder and probe ran only there",
+        "writes": "only review/INDEPENDENT-SECOND-SEAT-REVIEW.json, review/INDEPENDENT-SECOND-SEAT-REVIEW.md, review/attempts/ATTEMPT-11/INDEPENDENT-SECOND-SEAT-REVIEW.json and .md",
+        "nonreview_tree_baseline": {
+          "files": 63,
+          "tree_sha256_sorted": "56059293bc8dfdcc5d931f36d5557a6cfbabaccb634a5950d4283c7445bb2015"
+        },
+        "prior_attempts_preserved": "review/attempts/ATTEMPT-01..10 untouched (ATTEMPT-10 outputs and its snapshot-pre-attempt-11 remain in place)",
+        "forbidden_operations": "none executed: no enforce, SUNF assembly, ACC-2/Gen2, external publication, real spend, credential use, sealed-byte rewrite, or network use"
+      }
+    }
+  ],
+  "mechanism_level_convergence_assessment": {
+    "converged": true,
+    "dimension": "default-deny structural whitelist + frozen wordlists + normalization + overblock appeal/metrics + regression corpus + metamorphic invariant + mutation validation",
+    "what_changed": "The gate order was inverted. Round 10 (and earlier) released a claim when the closed denylist failed to recognise a target, so an open set of synonyms, homoglyphs, leet spellings and traditional variants could always find a fresh fail-open. Round 11 gates on shape: validate_claim allows only registered canonical prohibition shapes, exact triplet claim shapes and a registered structured JSON shape; every other text is denied and downgraded, and unknown purposes are denied before the shape check.",
+    "evidence_that_it_is_mechanism_not_list": {
+      "denylist_unchanged_and_still_blind": "158/158 ATTEMPT-10 escape examples are still missed by _has_forbidden_target, yet 158/158 are rejected by the gate in raw, combined ZH, combined EN, triplet-wrapped and purpose modes",
+      "gate_independent_of_detector": "forcing _has_forbidden_target/_detection_alert False leaves 696/696 metamorphic rejections and every adversarial outcome unchanged; forcing True still allows 11/11 safe claims",
+      "fail_open_search_closed": "0 allowed dangerous claims across 1525 prior-review strings, 158 round-10 escapes, 62 curated adversarial claims, 21 polarity-flip forms, 672 whitelist-shape smuggling combinations and 30,000 random mutations of safe shapes (677 allowed mutations all remain registered prohibitions/triplets)",
+      "wordlists_frozen": "WORDLIST-FREEZE.json frozen=true; recomputed canonical hashes of all five lists equal the freeze manifest",
+      "two_layer_metrics": "policy-enumerated 88 probes / 0 misses; open semantic layer unknown-purpose default-deny 1.0 (19/19 plus 24/24 reviewer extra unknowns); safe-claim false-block 0.0 at threshold 0.0",
+      "overblock_path": "appeal queue append verified end to end in a temp copy; policy and metrics recorded; safe corpus 11/11 allowed",
+      "escape_promotion": "regression corpus 885/885 rejected (sources ATTEMPT-02..10 and room test arrays), metamorphic 696/696 rejected, mutation 7/7 killed; residual coverage gaps recorded as NB-04/NB-05/NB-06/NB-07 and are not fail-opens"
+    },
+    "residual_risk": "The whitelist is intentionally narrow: natural-language prohibition phrasings outside the registered grammar are over-blocked (safe direction, appeal path exists). The regression corpus under-promotes bare short ASCII/leet/homoglyph tokens from round 10 (NB-04); this weakens future regression detection but not the present gate.",
+    "conclusion": "Mechanism-level convergence is established for B-05. No blocking finding remains in this review. Remaining items are non-blocking quality/robustness/hygiene items."
+  },
+  "summary": "ACCEPT with blocking_count=0. The round-11 mechanism flip was verified at source level and behaviourally: validate_claim now gates on a default-deny structural whitelist (exact canonical prohibition ZH/EN shapes, exact triplet claim shapes, one registered structured JSON shape); unknown claim shapes and unknown purposes are denied and downgraded; _has_forbidden_target is alert-only (forcing it False or True changes nothing about allowed/denied). The frozen wordlists were not expanded as a fix: all 158 ATTEMPT-10 escape examples are still missed by the detector and all 158 are now rejected in five modes. 6/6 required canonical controls (FORBIDDEN_TEXT, 'Must not be used for SUNF assembly.', 'Must not be used for S3, SUNF, enforce, ACC-2, Gen2.', the fullwidth-slash and ideographic-comma Chinese prohibitions, and the 、-enumerated Chinese prohibition) are allowed with no state change, no event and 0 ledger bytes. Two-layer metrics recomputed in a byte-identical mirror: policy layer 88/0 misses, unknown-purpose default-deny 1.0, safe false-block 0.0, regression 885/885, metamorphic 696/696, mutation 7/7, claim gate all_pass=true. Fresh probes (1525 prior-review strings, 62 curated adversarial claims, 21 polarity flips, 672 shape-smuggling combinations, 30,000 fuzz mutations) produced no fail-open. Tests 856/856 active and 856/856 reconstructed-pending, verify_guardrails 13/13 pre and 13/13 post, policy 69/69, watermarks 24/24. Perimeter re-verified: prior seal 240/240 (af8e032a..., tree 4383a82c...), request 4629aa48..., v3 92db40b0..., additive b0df618e..., Track3 readback 197/197 (seal 7aa22174...), Owner quote 0085d5c4..., shared receipt pinned prefix 166624 bytes / 138 lines / 1ffe5c2f... byte-identical. Residuals 18 total / 17 open / 1 historical, G4 2/4 all_met=false, 166 NOT_RUN, 127 active labels, ordering pre<promotion<final, acceptance/receipt/event hashes linked, cancelled-clause scan 0 hits, true-flag scans 0 hits. 14 non-blocking findings recorded (regression-corpus promotion gap NB-04, missing normalization mutation NB-05, anchor field NB-10, type robustness NB-08, stale status docs NB-03, and others). Main may proceed to P07 finalization.",
+  "caveats": [
+    "Same-model bounded (SAME_MODEL_BOUNDED=true); not cross-family independent (cross_family_independent=false); not an Owner countersign.",
+    "All execution used byte-identical temporary mirrors of the room plus sibling closure, house-full, acceptance and shared receipt; room artifacts were read directly; no non-review room file was modified.",
+    "Round-10 controller bytes are not retained in the room and the room is untracked in git, so a byte-diff proving zero wordlist expansion between rounds is not possible from artifacts; the freeze manifest pins the current lists and the no-expansion conclusion rests on behaviour (158/158 round-10 escapes still missed by the detector and all rejected by the gate).",
+    "The regression-corpus and mutation gaps (NB-04, NB-05) do not create a fail-open today; they are recorded so they can be closed before the next tier.",
+    "P07 finalization artifacts (seal/readback/restore, EXIT-GATE, HANDOFF, CLOSEOUT, shared-receipt append) remain absent; this review authorises finalization but does not perform it.",
+    "This review is not a substitute for the cross-family runtime gate or separate Owner authorization for runtime consumption."
+  ]
+}

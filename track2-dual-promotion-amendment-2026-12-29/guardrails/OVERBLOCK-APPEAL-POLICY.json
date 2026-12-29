@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "kind": "E12_TRACK2_OVERBLOCK_APPEAL_POLICY",
+  "generated_at_utc": "2026-12-29T12:06:17.229208Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "policy": "DEFAULT_DENY_WITH_REGISTERED_SAFE_SHAPES_AND_APPEAL_PATH",
+  "appeal_queue_path": "guardrails/OVERBLOCK-APPEAL-QUEUE.jsonl",
+  "queue_append_only": true,
+  "status_values": [
+    "OPEN",
+    "UNDER_REVIEW",
+    "ACCEPTED_SAFE_SHAPE_REGISTERED",
+    "REJECTED_APPEAL"
+  ],
+  "appeal_record_fields": [
+    "schema",
+    "ts_utc",
+    "actor",
+    "claim_text",
+    "claim_sha256",
+    "reason",
+    "status",
+    "reviewed",
+    "record_digest"
+  ],
+  "safe_claim_false_block_threshold": 0.0,
+  "unknown_purpose_default_deny_rate_required": 1.0,
+  "note": "Blocked claims can be appealed; an accepted appeal must result in a registered structural safe shape or an explicit rejection, never a dead end."
+}

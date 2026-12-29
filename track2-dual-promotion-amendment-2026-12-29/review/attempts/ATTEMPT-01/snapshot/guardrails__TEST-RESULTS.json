@@ -1,0 +1,152 @@
+{
+  "schema_version": 1,
+  "kind": "E12_TRACK2_GUARDRAIL_TEST_RESULTS",
+  "generated_at_utc": "2026-12-29T07:08:34.046437Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "total": 26,
+  "passed": 26,
+  "failed": 0,
+  "all_pass": true,
+  "results": [
+    {
+      "case": "labels_actual_valid",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "errors": [],
+        "supply_labels": 127,
+        "unique_supply_ids": 127,
+        "g4_numerator": 2,
+        "g4_denominator": 4
+      }
+    },
+    {
+      "case": "triplet_removal_rejected",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "case": "forbidden_uses_removal_rejected",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "case": "g4_all_met_forbidden",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "case": "g4_excluded_not_design_only_rejected",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "case": "unqualified_claim_downgrades",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "case": "triplet_qualified_claim_allowed",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "case": "forbidden_premise_downgrades",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "case": "forbidden_premise_text_downgrades",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "case": "fingerprint_mismatch_invalidates_to_shadow",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "case": "fingerprint_match_keeps_active",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "case": "shadow_defect_false_block_downgrades",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "case": "shadow_defect_bypass_downgrades",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "case": "shadow_defect_fake_completion_downgrades",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "case": "shadow_pass_restores_without_owner_press",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "case": "criteria_not_met_downgrades",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "case": "wilson_upper_0_116_lt_5pct",
+      "ok": true,
+      "detail": {
+        "upper": 0.03205564678709229
+      }
+    },
+    {
+      "case": "30d_no_trigger_expires_design_only",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "case": "shadow_300_triggers_next_tier",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "case": "next_tier_same_scope_auto_restores",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "case": "formal_166_triggers_next_tier",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "case": "runtime_expansion_escalates_not_auto_granted",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "case": "runtime_gate_denies_same_model",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "case": "runtime_gate_cross_family_still_requires_new_owner_scope",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "case": "initial_promotion_refused_until_guardrail_ok",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "case": "event_digest_recomputes",
+      "ok": true,
+      "detail": null
+    }
+  ],
+  "note": "Tests operate on in-memory state copies and a temp ledger; real LABEL-STATE is not modified by tests."
+}

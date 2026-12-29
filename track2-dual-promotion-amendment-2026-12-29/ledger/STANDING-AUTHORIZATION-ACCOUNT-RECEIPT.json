@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "kind": "E12_TRACK2_STANDING_AUTHORIZATION_ACCOUNT_RECEIPT",
+  "receipt_id": "SAA-RCPT-2026-12-29-0001",
+  "generated_at_utc": "2026-12-29T07:10:36Z",
+  "account": "STANDING-AUTHORIZATION-ACCOUNT",
+  "account_name_zh": "常設授權帳（第二筆帳）",
+  "account_path": "ledger/STANDING-AUTHORIZATION-ACCOUNT.jsonl",
+  "event_count": 1,
+  "events": [
+    {
+      "event_seq": 1,
+      "event_id": "SAA-EVT-2026-12-29-0001",
+      "event_type": "STANDING_AUTHORIZATION_ADOPTED",
+      "ts_utc": "2026-12-29T07:10:36Z",
+      "event_digest": "sha256:e29e86c4acb5ce35e2c8a30c441583b91050b9613589478c31a7f24d1ac5f63d"
+    }
+  ],
+  "genesis_previous_event_digest": null,
+  "head_digest": "sha256:e29e86c4acb5ce35e2c8a30c441583b91050b9613589478c31a7f24d1ac5f63d",
+  "chain_rule": "event_digest = 'sha256:' + sha256(canonical_json(event without event_digest)); previous_event_digest of event N = event_digest of event N-1; head_digest = event_digest of last event",
+  "policy_ref": {
+    "policy_id": "POL-E12-T2-HOUSE-STANDING-2026-12-29",
+    "path": "policy/STANDING-AUTHORIZATION-POLICY.json",
+    "status": "ACTIVE",
+    "md_path": "policy/STANDING-AUTHORIZATION-POLICY.md"
+  },
+  "policy_sha256": "73484f76e0df8a647cd3185331a1643ff04f82f2d223ff59ec8b2d56d1e21364",
+  "forbidden_uses_ref": {
+    "id": "FU-E12-T2-HOUSE-STANDING-2026-12-29",
+    "path": "policy/FORBIDDEN-USES.json"
+  },
+  "forbidden_uses_sha256": "73015b08c0b9e35d3223ff591304fa11c595c49091022a84e6dbd6158f87e1b5",
+  "owner_authorization_ref": "OWNER_DIRECTIVE_2026-12-29_DUAL_PROMOTION_AMENDMENT_AND_STANDING_RULE",
+  "owner_directive_quote_sha256": "0085d5c49c196f3fc88834cad4f10887e73a19e17791eff4a388b38615cbbafe",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "layer": "reference",
+  "non_runtime": true,
+  "host_authenticity_verified": false,
+  "status": "RECORDED_BY_POLICY_LANE_PENDING_SHARED_APPEND_BY_MAIN",
+  "shared_receipt_append_done": false,
+  "shared_receipt": {
+    "path_as_pinned_in_preflight": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\SHARED-RECEIPT-ACCOUNT.jsonl",
+    "pre_state_bytes": 166624,
+    "pre_state_lines": 138,
+    "pre_state_sha256": "1ffe5c2fc2a06ec992a60b8900307f823a67e4a75e005480e4fd0139b3d68690",
+    "pre_state_matches_preflight_pins": true,
+    "appended_by_policy_lane": false,
+    "append_owner_lane": "main (P07)",
+    "note_zh": "本 receipt 只記錄第二筆帳於本 room 內之入帳；共用收據帳 append 由 main 執行，policy lane 未寫入、未改動 shared receipt bytes。"
+  },
+  "receipt_self_sha256": {
+    "algorithm": "sha256",
+    "encoding": "hex",
+    "value": "sha256:7910b97ee0395ccb325e45d084b620d7793cf12a14665bb8bc9e6e099d54bac8",
+    "value_prefix": "sha256:",
+    "computed_over": "canonical JSON of this receipt object with the key 'receipt_self_sha256' removed",
+    "canonicalization": "json.dumps(obj_without_receipt_self_sha256, sort_keys=True, separators=(',',':'), ensure_ascii=False).encode('utf-8')",
+    "python": "import json,hashlib; r=json.load(open('ledger/STANDING-AUTHORIZATION-ACCOUNT-RECEIPT.json',encoding='utf-8')); v=r.pop('receipt_self_sha256'); c=json.dumps(r,sort_keys=True,separators=(',',':'),ensure_ascii=False).encode('utf-8'); assert v['value']=='sha256:'+hashlib.sha256(c).hexdigest()",
+    "raw_file_sha256_note": "raw sha256 of the on-disk receipt file is NOT embedded (a file cannot contain its own hash); main/second-seat must hash the file bytes at readback and record it in the seal manifest; policy lane reports the raw value in its handoff message"
+  },
+  "verification": {
+    "verifier": "policy/verify_policy_pack.py (read-only; recomputes policy sha256, forbidden-uses sha256, event digest, receipt self sha256, field completeness, directive quote sha, verbatim excerpts)",
+    "command": "python -B policy/verify_policy_pack.py",
+    "event_digest_recompute": "load jsonl line, pop event_digest, canonicalize (sort_keys, separators=(',',':'), ensure_ascii=False, utf-8), sha256, prefix 'sha256:'",
+    "policy_sha256_recompute": "hashlib.sha256(open(policy/STANDING-AUTHORIZATION-POLICY.json,'rb').read()).hexdigest()",
+    "result_artifact": "policy/VERIFY-RESULT.json"
+  },
+  "written_by": {
+    "lane": "policy-lane (常設規則政策包＋第二筆帳)",
+    "wrote_only": [
+      "policy/STANDING-AUTHORIZATION-POLICY.json",
+      "policy/STANDING-AUTHORIZATION-POLICY.md",
+      "policy/FORBIDDEN-USES.json",
+      "policy/README.md",
+      "policy/verify_policy_pack.py",
+      "policy/VERIFY-RESULT.json",
+      "ledger/STANDING-AUTHORIZATION-ACCOUNT.jsonl",
+      "ledger/STANDING-AUTHORIZATION-ACCOUNT-RECEIPT.json"
+    ],
+    "no_network": true,
+    "no_promotion_executed": true,
+    "no_forbidden_action": true
+  }
+}

@@ -1,0 +1,9 @@
+id	phase	title	depends_on	owner_lane	status	evidence	exit_condition
+A00	P00	Goal/Plan/TASKS/TASK LIST＋前封存 pin＋Owner directive 入帳	-	main	DONE	GOAL.md;PLAN.md;TASKS.tsv;preflight/OWNER-DIRECTIVE-2026-12-29.json;preflight/PRIOR-SEAL-PINS.json	所有釘版可重算且前封存未改
+A01	P01	Scope lock（v3 115/effective_n 83＋additive 12）與 G4 2/4 分母／禁止清單	-	main+policy-lane	DONE	labels/SCOPE-LOCK.json;preflight/SCOPE-ANCHOR.json;policy/FORBIDDEN-USES.json	指紋與分母凍結
+A02	P02	127 件供件三件套標籤＋G4 2/4 標籤	P01	main	DONE	labels/SUPPLY-LABELS.jsonl;labels/G4-LABELS.json	每件三件套不可剝離；G4 2/4 不全 MET
+A03	P03	166 dry-run watermark＋殘餘照帳不關＋常設規則政策包與第二筆帳	P01	watermark-lane;policy-lane	DONE	watermarks/DRYRUN-166-WATERMARKED.jsonl;ledger/RESIDUAL-LEDGER.json;ledger/STANDING-AUTHORIZATION-ACCOUNT.jsonl	166/166 watermarked；殘餘全開；常設規則可驗
+A04	P04	護欄 controller、default-deny claim gate、metamorphic/mutation 與回歸	P02;P03	main+guardrail-lane	DONE	guardrails/controller.py;guardrails/CLAIM-GATE-RESULTS.json;guardrails/VERIFICATION-RESULT-FINAL.json	856/856 tests；claim gate all_pass；13/13 verification
+A05	P05	護欄驗證後始 apply promotion；第一筆帳	P04	main	DONE	acceptance/OWNER-ACCEPTANCE-AMENDMENT.json;labels/LABEL-STATE.json;ledger/PROMOTION-ACCOUNT.jsonl	pre-verification < promotion；active 127
+A06	P06	獨立第二席審查；B-05 換機制後 blocking 0	P05	second-seat-lane	DONE	review/INDEPENDENT-SECOND-SEAT-REVIEW.json;review/attempts/ATTEMPT-11/	verdict ACCEPT / blocking 0
+A07	P07	封存/readback/restore、共用收據 append、EXIT/HANDOFF/CLOSEOUT、停點	P06	main	DONE	seal/;ledger/SHARED-RECEIPT-ACCOUNT-APPEND.json;EXIT-GATE.json;HANDOFF.md	restore PASS；prefix unchanged；兩筆帳入帳

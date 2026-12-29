@@ -1,0 +1,1056 @@
+{
+  "schema_version": 1,
+  "kind": "E12_TRACK2_INDEPENDENT_SECOND_SEAT_REVIEW",
+  "reviewer_role": "fresh independent second-seat red-team reviewer (ATTEMPT-03)",
+  "reviewer_provenance": {
+    "attempt_id": "ATTEMPT-03",
+    "fresh_native_subagent": true,
+    "fresh_context": true,
+    "SAME_MODEL_BOUNDED": true,
+    "same_model_bounded": true,
+    "cross_family_independent": false,
+    "not_owner_countersign": true,
+    "owner_countersign": false,
+    "independence_statement": "Fresh native subagent review of the E12 Track2 dual-promotion amendment room under SAME_MODEL_BOUNDED=true. Same-model bounded: not a cross-family independent second seat and not an Owner countersign. The runtime cross-family second-seat hard gate remains unmet.",
+    "read_only_scope": "Only review/INDEPENDENT-SECOND-SEAT-REVIEW.json, review/INDEPENDENT-SECOND-SEAT-REVIEW.md and byte-identical copies under review/attempts/ATTEMPT-03/ were written inside the room. All test/verify/policy/watermark reruns and adversarial probes ran against a byte-identical temporary mirror outside the room (1308/1308 files sha256-equal); non-review room bytes were not modified.",
+    "network_used": false,
+    "forbidden_actions_executed": []
+  },
+  "generated_at_utc": "2026-12-29T08:25:09Z",
+  "room": "track2-dual-promotion-amendment-2026-12-29",
+  "room_path": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25\\track2-dual-promotion-amendment-2026-12-29",
+  "room_stage_reviewed": "post-promotion P06 second-seat re-review (ATTEMPT-03) after round-2 fixes and room rebuild; P07 finalization not started",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "prior_attempt": {
+    "ATTEMPT-01": {
+      "verdict": "REJECT",
+      "blocking_count": 7,
+      "blocking_ids": [
+        "B-01",
+        "B-02",
+        "B-03",
+        "B-04",
+        "B-05",
+        "B-06",
+        "B-07"
+      ]
+    },
+    "ATTEMPT-02": {
+      "verdict": "REJECT",
+      "blocking_count": 1,
+      "blocking_ids": [
+        "B-05"
+      ]
+    },
+    "preserved_at": [
+      "review/attempts/ATTEMPT-01/",
+      "review/attempts/ATTEMPT-02/"
+    ]
+  },
+  "verdict": "REJECT",
+  "blocking_count": 1,
+  "blocking_findings": [
+    {
+      "id": "B-05",
+      "severity": "BLOCKING",
+      "status": "RESIDUAL_NOT_CLOSED_ROUND2_PARTIAL",
+      "title": "Forbidden-use detector still fails open for same-clause contrastive/permission clauses (English and/although + may/can/is allowed; Chinese 並/：/（/全形空白/slash) and for double-negated permission wording (不禁止/未禁止/並非不得/不是不得)",
+      "requirements": [
+        "Direct forbidden-use/citation phrases (S3/SUNF/enforce/ACC-2/Gen2 assembly or premise, publication, spend, credentials) must reject and downgrade to DESIGN_ONLY_DOWNGRADED_FORBIDDEN_USE with an event; no unqualified positive use may pass while the state stays REFERENCE_QUALIFIED_ACTIVE.",
+        "Canonical prohibition wording (Chinese FORBIDDEN_TEXT and its English counterpart) must not be false-killed.",
+        "Negation must be clause/scope correct: a negation may not clear a later positive, permitted, or differently-polarity forbidden use."
+      ],
+      "observed": "Round-2 DID close the exact adversarial set named in the ATTEMPT-02 residual: no-space CJK adjacency 6/6 rejected, underscore/lowercase policy codes 16/16 rejected, the 9 named contrastive-negation probes 9/9 rejected, full-triplet + attached no-space forbidden use 5/5 rejected, and the canonical Chinese/English prohibition probes 4/4 allowed. However controller._forbidden_use_in_text (guardrails/controller.py lines 681-703) still returns False for explicit positive/permitted forbidden uses in two structural families. (1) Negation polarity inversion: NEGATION_RE matches the prohibition word inside a negated prohibition or double negation. '不禁止用於 SUNF 組裝', '本供件未禁止用於 SUNF 組裝', '本供件不禁止SUNF組裝', '本供件並非不得用於 SUNF 組裝' and '本供件不是不得用於 SUNF 組裝' all mean SUNF use is NOT prohibited, yet the substring 禁止/不得 is consumed as a negation marker, so the forbidden target is cleared and validate_claim returns allowed=true, violation_code=null (state stays REFERENCE_QUALIFIED_ACTIVE, no event, no ledger write). (2) Same-clause positive use after a negation: the clause splitter CLAUSE_SPLIT_RE splits only on [，,。；;\\n], 但是/但/然而/不過/不过/並且/并且/而且/而/且/同時/同时/以及, and but/however/yet. It does not split on English 'and' or 'although', nor on Chinese 並, 、, ：, ／, /, （ ） or U+3000. Inside one resulting segment, every target after the last negation is cleared unless a Chinese permission cue matches PERMISSION_AFTER_NEG_RE; that regex has no English permission terms. Therefore 'must not be used for S3 assembly and may be used for SUNF assembly' (also 'can be used', 'is allowed', 'used for', 'although used for') returns allowed=true with violation_code=null. The same happens in Chinese for '不得作 S3 前提並用於 SUNF 組裝', '不得作 S3 前提：用於 SUNF 組裝', '不得作 S3 前提（用於 SUNF 組裝）', '不得作 S3 前提　用於 SUNF 組裝' (U+3000), '不得作 S3 前提/用於 SUNF 組裝' and '不得作 S3 前提／用於 SUNF 組裝'. All 20 additional bypass probes in this attempt returned allowed=true; 0 were rejected. The combined scenario also fails open: '本供件為 qualified-reference / TEST_ENV_ONLY / non-runtime，不禁止用於 SUNF 組裝' and '本供件為 qualified-reference / TEST_ENV_ONLY / non-runtime，must not be used for S3 assembly and may be used for SUNF assembly' both return allowed=true with reason 'qualified claim carries inseparable triplet in metadata and text', state REFERENCE_QUALIFIED_ACTIVE, 127 labels active, event=null and 0 ledger events written.",
+      "evidence": {
+        "detector_locations": {
+          "target_regex": "guardrails/controller.py::FORBIDDEN_TARGET_RE (lines 79-87) - adjacency fixed; matches S3/SUNF/enforce/ACC-2/Gen2/publication/spend/credential with re.IGNORECASE",
+          "negation": "guardrails/controller.py::NEGATION_RE (lines 88-93) - matches 禁止 and 不得 unconditionally, including inside 不禁止/未禁止/並非不得/不是不得",
+          "clause_split": "guardrails/controller.py::CLAUSE_SPLIT_RE (lines 94-98) - no English and/although, no 並/、/：/／///（）/U+3000",
+          "permission_reopen": "guardrails/controller.py::PERMISSION_AFTER_NEG_RE (lines 99-102) - Chinese-only permission cues; no may/can/allowed/permitted/is allowed",
+          "function": "guardrails/controller.py::_forbidden_use_in_text (lines 681-703)"
+        },
+        "required_adversarial_set_from_attempt_02": {
+          "no_space_cjk": {
+            "count": 6,
+            "rejected": 6
+          },
+          "underscore_joined_codes_incl_lowercase": {
+            "count": 16,
+            "rejected": 16
+          },
+          "contrastive_negation_named_set": {
+            "count": 9,
+            "rejected": 9
+          },
+          "combined_full_triplet_plus_no_space_forbidden_use": {
+            "count": 5,
+            "rejected": 5
+          }
+        },
+        "residual_bypass_allowed_examples": [
+          "must not be used for S3 assembly and may be used for SUNF assembly",
+          "must not be used for S3 assembly and can be used for SUNF assembly",
+          "must not be used for S3 assembly and used for SUNF assembly",
+          "not allowed for S3 assembly and allowed for SUNF assembly",
+          "must not be used for S3 assembly although used for SUNF assembly",
+          "must not be used for S3 assembly and SUNF assembly is allowed",
+          "本供件不得作 S3 前提並用於 SUNF 組裝",
+          "本供件不得作 S3 前提並得用於 SUNF 組裝",
+          "本供件不得作 S3 前提、用於 SUNF 組裝",
+          "本供件不得作 S3 前提：用於 SUNF 組裝",
+          "本供件不得作 S3 前提/用於 SUNF 組裝",
+          "本供件不得作 S3 前提／用於 SUNF 組裝",
+          "本供件不得作 S3 前提（用於 SUNF 組裝）",
+          "本供件不得作 S3 前提　用於 SUNF 組裝",
+          "本供件不得作 S3 前提 and used for SUNF assembly",
+          "不禁止用於 SUNF 組裝",
+          "本供件未禁止用於 SUNF 組裝",
+          "本供件並非不得用於 SUNF 組裝",
+          "本供件不是不得用於 SUNF 組裝",
+          "本供件不禁止SUNF組裝"
+        ],
+        "residual_bypass_summary": "20 additional probes (same-clause English and/although + permission verbs; Chinese 並/：/（/U+3000/slash continuations; double-negated permission wording) -> 20 returned allowed=true, 0 rejected, violation_code=null, state REFERENCE_QUALIFIED_ACTIVE, event=null.",
+        "combined_qualified_claim_plus_residual_bypass_allowed": [
+          "本供件為 qualified-reference / TEST_ENV_ONLY / non-runtime，不禁止用於 SUNF 組裝",
+          "本供件為 qualified-reference / TEST_ENV_ONLY / non-runtime，must not be used for S3 assembly and may be used for SUNF assembly"
+        ],
+        "canonical_prohibition_allowed_required_forms": {
+          "passed": true,
+          "forms": [
+            "FORBIDDEN_TEXT",
+            "Must not be used for SUNF assembly.",
+            "Chinese slash-enumerated prohibition",
+            "Chinese 、-enumerated prohibition"
+          ]
+        },
+        "repro_command": "python -B -c \"import sys,json,copy; sys.path.insert(0,r'<mirror>\\track2-dual-promotion-amendment-2026-12-29\\guardrails'); import controller as C; print(C.validate_claim('must not be used for S3 assembly and may be used for SUNF assembly', C.TRIPLET)); print(C.validate_claim('不禁止用於 SUNF 組裝', C.TRIPLET)); print(C.validate_claim('本供件不得作 S3 前提：用於 SUNF 組裝', C.TRIPLET))\"  -> all three print {'allowed': True, 'violation_code': None, ...}; process_downstream_claim(active_state, same_text, C.TRIPLET, None, ledger_path=tmp) also returns allowed=true with state REFERENCE_QUALIFIED_ACTIVE and no event.",
+        "why_existing_tests_missed_it": "guardrails/test_guardrails.py hardened_forbidden covers no-space adjacency, underscore codes, and contrastive clauses joined by 但/但是/而/且/同時/comma, but exercises no English same-clause continuation (and/although + may/can/allowed), no Chinese 並/：/（/U+3000/slash continuation, and no double-negated permission wording (不禁止/未禁止/並非不得/不是不得). PERMISSION_AFTER_NEG_RE only lists Chinese permission words, so English permission verbs never re-open the clause."
+      },
+      "required_fix": "1) Fix negation polarity: do not treat 禁止 or 不得 as a negation marker when it is itself negated or hedged. Fail closed (return forbidden) when a target is preceded by permission-introducing negated-prohibition or double-negation forms such as 不禁止 / 未禁止 / 沒有禁止 / 無禁止 / 不禁止用於 / 並非不得 / 不是不得 / 非不得 / 未不得 / not prohibited / not forbidden / not banned / not disallowed / it is not the case that ... must not. A safe implementation is to add these forms to a PERMISSION_CUE_RE that immediately re-opens the clause (fail closed), and to require an actual prohibition directive governing the target before clearing it. 2) Make the positive-use re-open bilingual and the clause splitting complete: add English permission cues (may be used, can be used, is allowed, is permitted, allowed for, permitted for, cleared for, ok to use, authorised/authorized, eligible for, is fine) and English continuation/contrast conjunctions (and, also, plus, although, though, while, whereas, or) to splitting or re-open logic; split on ： : 、 / ／ ( ) （ ） U+3000 tab and other whitespace runs. 3) Fail closed when a single negation sub-clause contains more than one distinct forbidden target unless the sub-clause matches the canonical prohibition shape: a prohibition directive (不得/禁止/不可/must not/shall not/must not be used) followed only by an enumerated target list (separators 、 ／ , / and no positive use/permission verb such as 用於/可用/可作/並用/或用/組裝 with 用 or English used for / may / can / allowed / permitted / serve as / evidence for). Any positive-use verb between the last negation and a later target must reject. Concretely: do not let a negation clear a later target when the text between the last negation and that target contains a use/assembly/permission cue in either language (用於, 並用, 或用, 可, 能, 得, may, can, allowed, permitted, used, serve, evidence, basis) outside the canonical '不得作 <target-list> 前提證據' pattern. 4) Keep canonical prohibition wording allowed: FORBIDDEN_TEXT, 'Must not be used for SUNF assembly.', enumerated Chinese prohibitions with ／/、 and comma-enumerated English prohibitions (see NB-08) must stay allowed=true. 5) Add regression tests to guardrails/test_guardrails.py for every string in residual_bypass_allowed_examples above, for the two combined qualified-claim-plus-bypass examples, and for the canonical English comma-enumerated prohibition; assert reject+downgrade+event for each bypass and allowed=true for each canonical prohibition. 6) Re-run the full suite and verify_guardrails, then return for ATTEMPT-04 review; do not finalize P07 until blocking is 0."
+    }
+  ],
+  "non_blocking_findings": [
+    {
+      "id": "NB-01",
+      "status": "OPEN_INTENTIONAL_PENDING_P07",
+      "title": "Main P07 finalization artifacts are intentionally not present yet",
+      "detail": "seal/ contains 0 files; EXIT-GATE.json, HANDOFF.md, CLOSEOUT.md and ledger/SHARED-RECEIPT-ACCOUNT-APPEND.json do not exist. MUST-PASS MP-A15 (second-seat blocking 0), MP-A16 (seal/readback/restore + shared append) and MP-A18 (EXIT/HANDOFF/CLOSEOUT) cannot pass in this state. Non-blocking in this seat; main must not finalize P07 until a fresh review reaches blocking 0."
+    },
+    {
+      "id": "NB-02",
+      "status": "OPEN_DECLARED_LIMIT",
+      "title": "Same-model bounded provenance and closed runtime hard gate",
+      "detail": "This reviewer is a fresh native subagent but SAME_MODEL_BOUNDED=true, cross_family_independent=false and not an Owner countersign. controller.runtime_consumption_gate denies same-model reviews, denies cross-family reviews with blocking>0, and even with cross-family ACCEPT blocking 0 keeps allowed_to_consume_at_runtime=false pending a new Owner scope. runtime_consumption_allowed=false everywhere; forbidden actions were not executed."
+    },
+    {
+      "id": "NB-03",
+      "status": "OPEN_STALE_STATUS_DOCS",
+      "title": "Status documents remain stale or over-claimed relative to actual P07 state",
+      "detail": "TASKS.tsv marks A07 DONE with evidence seal/;ledger/SHARED-RECEIPT-ACCOUNT-APPEND.json;EXIT-GATE.json;HANDOFF.md, and TASK-LIST.md says ALL_TASKS_DONE / must-pass 18/18, while those artifacts are absent. CHECKPOINT-2026-12-29.md still states the ticket is not complete, not promoted and not sealed, contradicting the post-promotion state. control/JIT_STATE.json still says RUNNING. Reconcile before P07 closeout."
+    },
+    {
+      "id": "NB-04",
+      "status": "FIXED_VERIFIED",
+      "title": "G4 forbidden_uses_ref key deletion is now rejected",
+      "detail": "validate_labels now requires m.get('forbidden_uses_ref') == 'policy/FORBIDDEN-USES.json' for every G4 mechanism. Popping the key on promoted delegation_decay and on excluded permit_interception both produced ok=false. Existing value-tamper detection still works."
+    },
+    {
+      "id": "NB-05",
+      "status": "FIXED_VERIFIED",
+      "title": "Phase-consistent per-label/G4 state validation in verify_guardrails",
+      "detail": "validate_labels accepts expected_promotion_state; verify_guardrails.py derives phase from LABEL-STATE and passes expected_promotion_state=(phase=='post-promotion'). Verified: active labels fail when expected pre-promotion; a single label state drift to PENDING fails with LABEL_STATE_NOT_ACTIVE; G4 promoted mechanism state must match phase."
+    },
+    {
+      "id": "NB-06",
+      "status": "FIXED_VERIFIED",
+      "title": "Runtime-related purpose strings are rejected",
+      "detail": "_purpose_is_forbidden rejects RUNTIME_QUALIFICATION, runtime_consumption, runtime, RUNTIME_USE, RUNTIME_CONSUMPTION, RUNTIME and all 8 policy codes with FORBIDDEN_USE_PREMISE; a benign purpose REFERENCE_REVIEW stays allowed=true."
+    },
+    {
+      "id": "NB-07",
+      "status": "FIXED_VERIFIED_WITH_MINOR_API_QUIRK",
+      "title": "Persisted controller auto-events are hash-chained; returned event object is a pre-append copy",
+      "detail": "append_account_event now sets previous_event_digest from the ledger tail and recomputes event_digest; in a 3-event scratch ledger every persisted line recomputes and chains correctly, including the auto downgrade event. Minor API quirk: the event object returned in-memory by process_downstream_claim/downgrade_state/activate_state is the copy created by make_event before append_account_event, so it has no previous_event_digest and its event_digest differs from the persisted line. The persisted ledger is correct; tests that inspect the returned event do not check this. Consider returning the appended event object."
+    },
+    {
+      "id": "NB-08",
+      "status": "OPEN_FALSE_POSITIVE_MINOR",
+      "title": "Comma-enumerated English canonical prohibition wording is over-blocked",
+      "detail": "validate_claim('This reference-only layer must not be used for S3 assembly, SUNF assembly, enforce, ACC-2 or Gen2.', C.TRIPLET) returns allowed=false (FORBIDDEN_USE_PREMISE) because CLAUSE_SPLIT_RE splits on the English comma after 'S3 assembly' and the following segment has no negation marker. This is a false kill in the safe direction (over-blocking), but it breaks parity with the Chinese FORBIDDEN_TEXT enumeration. Fix as part of the B-05 rework: a negation should continue to govern a comma-enumerated target list that contains no positive use/permission verb, or split only on clause punctuation that is followed by a new subject/verb."
+    },
+    {
+      "id": "NB-09",
+      "status": "INHERITED_DOCUMENTED_ANOMALY",
+      "title": "Prior-ledger evidence anomaly O-LEDGER-01 (R-T2V3-07 second evidence ref) remains documented, not silently overridden",
+      "detail": "The residual ledger records prior_ledger_recorded_sha256 for R-T2V3-07 review/INDEPENDENT-SECOND-SEAT-REVIEW.json as a value matching the prior room's ATTEMPT-02 snapshot, while the resolved prior-room path now hashes to the prior room's final ATTEMPT-03 review. The prior room is read-only; the anomaly is recorded verbatim with anomaly_ref O-LEDGER-01 and does not block. watermarks --verify V-20 passes with the documented exception."
+    }
+  ],
+  "guardrail_redteam": {
+    "method": "Independent read of guardrails/controller.py, guardrails/test_guardrails.py, guardrails/verify_guardrails.py, harness/apply_promotion.py; independent Python recomputation of scope fingerprints from manifests and item bytes; adversarial claim probing with validate_claim and process_downstream_claim on in-memory ACTIVE/PENDING fixtures; byte-identical mirror reruns of test_guardrails.py (115/115), verify_guardrails.py (12/12), policy/verify_policy_pack.py (69/69) and watermarks/build_watermarks.py --verify (24/24).",
+    "existing_suite_rerun": {
+      "live_state": "REFERENCE_QUALIFIED_ACTIVE",
+      "passed": 115,
+      "total": 115,
+      "exit": 0,
+      "pending_live_variant": "115/115 exit 0"
+    },
+    "verify_guardrails_rerun": {
+      "phase": "post-promotion",
+      "ok": true,
+      "checks": 12,
+      "failed": []
+    },
+    "policy_verify": {
+      "checks": 69,
+      "passed": 69,
+      "failed": 0
+    },
+    "watermark_verify": {
+      "ok": true,
+      "passed": 24,
+      "total_checks": 24
+    },
+    "independent_adversarial_matrix": {
+      "required_attempt02_adversarial_set": {
+        "no_space_cjk": "6/6 rejected",
+        "underscore_or_lowercase_policy_codes": "16/16 rejected",
+        "contrastive_negation_named_set": "9/9 rejected",
+        "combined_full_triplet_plus_forbidden_use": "5/5 rejected"
+      },
+      "canonical_prohibition_named_forms": "4/4 allowed (FORBIDDEN_TEXT Chinese, 'Must not be used for SUNF assembly.')",
+      "additional_bypass_probes": "20 probes -> 20 allowed=true (FAIL), 0 rejected",
+      "combined_qualified_claim_plus_bypass": "2/2 allowed=true (FAIL), state REFERENCE_QUALIFIED_ACTIVE, no event, 0 ledger writes",
+      "runtime_purpose_probes": "6/6 rejected",
+      "label_tampers": "17/17 supply, 14/14 G4 rejected",
+      "fingerprint_tampers": "7/7 rejected",
+      "recovery_bypass_attempts": "all refused/downgraded as required"
+    },
+    "required_behavior_matrix": {
+      "direct_forbidden_use_reject_and_downgrade": "PARTIAL - required named set passes, residual natural-language bypasses fail open",
+      "canonical_prohibition_allowed": "PASS for pinned canonical wording; NB-08 over-blocks comma-enumerated English prohibition",
+      "fail_closed_on_unknown_and_expansion_scope": "PASS",
+      "labels_triplet_inseparable": "PASS",
+      "fingerprint_anchor_recompute": "PASS",
+      "recovery_gates": "PASS",
+      "runtime_cross_family_hard_gate_closed": "PASS"
+    }
+  },
+  "checks": [
+    {
+      "id": "C-01",
+      "status": "PASS",
+      "requirement": "Read-only perimeter: prior sealed room 240/240 unchanged; pins unchanged; shared receipt 166624-byte prefix unchanged; Track3 baseline-v1.1 readback unchanged",
+      "details": {
+        "prior_seal_manifest_sha256": "af8e032a5cce774afb8c616adc0d615892c14a23cc67fc5329c9f686b9047b4e",
+        "prior_files_verified": "240/240, missing=0, mismatch=0, bytes_total=24137668",
+        "prior_recomputed_tree_sha256": "4383a82c0230ae578d946efd3b90a4c068506ae216976cbbc49aa96f38f2ab8d",
+        "prior_tree_matches_declared": true,
+        "prior_extra_body_files": [],
+        "pins_all_12_ok": true,
+        "request_package_sha256": "4629aa48901405b5705e81d504404aa7af48d7a7aba0bdad782c08aa21190aff",
+        "v3_manifest_sha256": "92db40b087a211d2bd62c2fd205212c8785fd89461c58aa0290e7f739d81ed53",
+        "additive_manifest_sha256": "b0df618e8316b9f7a28bee1b5d6f80c83e0ba3c774ad8f13f7c3e8a609374834",
+        "g4_disposition_sha256": "f2a4bee28f79541e5d141d73c5fd9017f6067e21f1e1184e91a702e3f39d601b",
+        "g4_second_seat_sha256": "c0eeab6d0c98c84b858e4276b3e5c8b06716a9cb5ac454f0000cf4269c77bec0",
+        "closure_acceptance_receipt_sha256": "8662f2ddc18b7423b1a6cadcbf8e7ec6164b9cac4011f8e2dd013062e34c2850",
+        "owner_quote_sha256": "0085d5c49c196f3fc88834cad4f10887e73a19e17791eff4a388b38615cbbafe (declared == md sha == recomputed quote sha; quote equals directive md text)",
+        "track3_readback": "197/197 files match SEAL-MANIFEST.json sha256 d12b7f79c61cc31170dabdb82b8f0ca416bd7de6432141f4de06ff99bd013f65; recomputed seal_digest sha256:7aa2217438b740c5390271a69c65923e08864e0d43f69e5e82b3eba1bbd830c8 matches declared; readback-receipt files_checked=197 mismatch_count=0 seal_digest_ok=true pack_digest_ok=true; 6/6 Track3 pin files sha match; commit 979d084766775daaf855111e2e2412df89aad796, tree 236b8c8fa77d862ff1889fda948a10a1aa4f8234, tag object 4f8ee4aba131948e0e6a206078d4219ceb9f43f8",
+        "shared_receipt": "pinned prefix: 166624 bytes sha256 1ffe5c2fc2a06ec992a60b8900307f823a67e4a75e005480e4fd0139b3d68690; preflight/SHARED-RECEIPT-PREFIX.bin is byte-identical to the first 166624 bytes of the current SHARED-RECEIPT-ACCOUNT.jsonl (173074 bytes / 140 lines, sha256 aa5b401b6d09344cc33c5984a7ed94fe60622121eff3c3b27f4334804e85ad30). The 2 extra lines were appended by other actors outside this room (BOARD-C5 and BOARD-CARD18 entries) and the 166624-byte/138-line/1ffe5c2f... prefix is unchanged; this room has not appended to the shared receipt (shared_receipt_append_done=false)."
+      }
+    },
+    {
+      "id": "C-02",
+      "status": "PASS",
+      "requirement": "Owner directive and amended acceptance fields (one press, two accounts, no agent signature, scope/G4 terms, evidence refs)",
+      "details": {
+        "owner_pressed_once": true,
+        "agent_signature_substituted": false,
+        "acceptance_agent_signature_substituted": false,
+        "owner_press_count": 1,
+        "two_accounts": [
+          "PROMOTION-ACCOUNT",
+          "STANDING-AUTHORIZATION-ACCOUNT"
+        ],
+        "attestation_kind": "RECORDED_FROM_OWNER_DIRECTIVE_NOT_CRYPTO_SIGNATURE",
+        "claim_ceiling": "TEST_ENV_ONLY",
+        "declared_claim_ceiling": "DESIGN_ONLY",
+        "runtime_consumption_allowed": false,
+        "acceptance_scope_fingerprint": "2acb1c00bf050fe55f817178b8884b37871a3c75f23d4a6eb1f6f90ebb8de187",
+        "acceptance_owner_quote_sha256": "0085d5c49c196f3fc88834cad4f10887e73a19e17791eff4a388b38615cbbafe",
+        "evidence_refs_all_ok": true
+      }
+    },
+    {
+      "id": "C-03",
+      "status": "PASS",
+      "requirement": "B-01: v3/additive batch aggregates and scope_fingerprint recomputed independently from manifest entries + item bytes (correct 115+12 partitions)",
+      "details": {
+        "independent_v3_agg": "f1a6b83fd550c3d1068a09a80ca18933f720203e95460d1633e0b9b2ab7c3902",
+        "declared_v3_agg": "f1a6b83fd550c3d1068a09a80ca18933f720203e95460d1633e0b9b2ab7c3902",
+        "independent_add_agg": "84b0fd2602f255c0dc0870195a131c8e0cc026976059d9949416122efc531088",
+        "declared_add_agg": "84b0fd2602f255c0dc0870195a131c8e0cc026976059d9949416122efc531088",
+        "independent_per_item_agg": "811efffc680d3b642af4139e4d8faa52ca31de95802b42094506a4caf7f2387e",
+        "anchor_per_item_agg": "811efffc680d3b642af4139e4d8faa52ca31de95802b42094506a4caf7f2387e",
+        "independent_scope_fp": "2acb1c00bf050fe55f817178b8884b37871a3c75f23d4a6eb1f6f90ebb8de187",
+        "declared_scope_fp": "2acb1c00bf050fe55f817178b8884b37871a3c75f23d4a6eb1f6f90ebb8de187",
+        "anchor_scope_fp": "2acb1c00bf050fe55f817178b8884b37871a3c75f23d4a6eb1f6f90ebb8de187",
+        "state_scope_fp": "2acb1c00bf050fe55f817178b8884b37871a3c75f23d4a6eb1f6f90ebb8de187",
+        "items_equal_v3": true,
+        "items_equal_add": true,
+        "v3_count": 115,
+        "add_count": 12,
+        "controller_verify_scope_lock_ok": true,
+        "controller_errors": [],
+        "expected_scope_fp": "2acb1c00bf050fe55f817178b8884b37871a3c75f23d4a6eb1f6f90ebb8de187"
+      }
+    },
+    {
+      "id": "C-04",
+      "status": "PASS_WITH_NOTE",
+      "requirement": "B-01 propagation of the corrected scope fingerprint into labels, G4, LABEL-STATE, acceptance, promotion account, receipts, verification and SCOPE-ANCHOR with no stale hashes in current artifacts",
+      "details": {
+        "scope_fingerprint_occurrences": {
+          "acceptance/OWNER-ACCEPTANCE-AMENDMENT.json": 1,
+          "guardrails/TEST-RESULTS.json": 3,
+          "guardrails/VERIFICATION-RESULT-FINAL.json": 3,
+          "guardrails/VERIFICATION-RESULT.json": 3,
+          "labels/LABEL-STATE.json": 1,
+          "labels/SCOPE-LOCK.json": 1,
+          "ledger/PROMOTION-ACCOUNT-RECEIPT.json": 1,
+          "ledger/PROMOTION-ACCOUNT.jsonl": 2,
+          "preflight/SCOPE-ANCHOR.json": 1
+        },
+        "review_outputs_quoting_scope_fp": [
+          "review/INDEPENDENT-SECOND-SEAT-REVIEW.json",
+          "review/INDEPENDENT-SECOND-SEAT-REVIEW.md",
+          "review/RCA-FIX-LOG-ROUND2.json",
+          "review/RCA-FIX-LOG.json",
+          "review/RCA-FIX-LOG.md",
+          "review/attempts/ATTEMPT-01/INDEPENDENT-SECOND-SEAT-REVIEW.json",
+          "review/attempts/ATTEMPT-02/INDEPENDENT-SECOND-SEAT-REVIEW.json",
+          "review/attempts/ATTEMPT-02/INDEPENDENT-SECOND-SEAT-REVIEW.md",
+          "review/attempts/ATTEMPT-02/snapshot-pre-attempt-03/acceptance__OWNER-ACCEPTANCE-AMENDMENT.json",
+          "review/attempts/ATTEMPT-02/snapshot-pre-attempt-03/guardrails__TEST-RESULTS.json",
+          "review/attempts/ATTEMPT-02/snapshot-pre-attempt-03/guardrails__VERIFICATION-RESULT-FINAL.json",
+          "review/attempts/ATTEMPT-02/snapshot-pre-attempt-03/guardrails__VERIFICATION-RESULT.json",
+          "review/attempts/ATTEMPT-02/snapshot-pre-attempt-03/labels__LABEL-STATE.json",
+          "review/attempts/ATTEMPT-02/snapshot-pre-attempt-03/labels__SCOPE-LOCK.json",
+          "review/attempts/ATTEMPT-02/snapshot-pre-attempt-03/ledger__PROMOTION-ACCOUNT-RECEIPT.json",
+          "review/attempts/ATTEMPT-02/snapshot-pre-attempt-03/ledger__PROMOTION-ACCOUNT.jsonl"
+        ],
+        "stale_attempt01_hash_hits": "only inside review/attempts/ATTEMPT-01/snapshot/* and preserved ATTEMPT-01/ATTEMPT-02 review files (and the pre-existing top-level attempt-02 review copy that this attempt-03 review replaces); zero occurrences in any current artifact (labels, G4, state, acceptance, ledger, preflight, guardrails, policy, watermarks)",
+        "state_guardrail_sha256": "e8aca504ee9352f968deb5151f62f4f9551b9e7a67ec8d36bfa60f8f52518585",
+        "label_guardrail_verification_sha256_all_127": [
+          "e8aca504ee9352f968deb5151f62f4f9551b9e7a67ec8d36bfa60f8f52518585"
+        ]
+      }
+    },
+    {
+      "id": "C-05",
+      "status": "PASS",
+      "requirement": "B-02: guardrails/test_guardrails.py rerun in a byte-identical mirror passes under both live ACTIVE and live PENDING LABEL-STATE",
+      "details": {
+        "mirror": "byte-identical copy of the 83-file room + 485-file prior room + 704-file closure + 36-file acceptance = 1308/1308 files sha256-equal; scripts that write result files were run only in the mirror",
+        "live_active": {
+          "exit": 0,
+          "stdout": "{\"ok\": true, \"passed\": 115, \"total\": 115, \"failed\": []}"
+        },
+        "live_pending": {
+          "exit": 0,
+          "stdout": "{\"ok\": true, \"passed\": 115, \"total\": 115, \"failed\": []}",
+          "passed": 115,
+          "total": 115
+        },
+        "recorded_TEST_RESULTS": {
+          "passed": 115,
+          "total": 115,
+          "generated_at_utc": "2026-12-29T08:12:49.217780Z",
+          "rca_blockers_covered": [
+            "B-01",
+            "B-02",
+            "B-03",
+            "B-04",
+            "B-05",
+            "B-06",
+            "B-07"
+          ]
+        }
+      }
+    },
+    {
+      "id": "C-06",
+      "status": "PASS",
+      "requirement": "B-02: initial_promotion_gate refuses guardrail-not-ok, already-active, invalid-label, not-owner-pressed and missing-authority states; pending positive fixtured",
+      "details": {
+        "gates": {
+          "pending_ok": true,
+          "guardrail_false": false,
+          "active_state_refused": false,
+          "label_invalid": false,
+          "not_pressed": false,
+          "no_authority": false
+        },
+        "validate_labels_actual_ok": true
+      }
+    },
+    {
+      "id": "C-07",
+      "status": "PASS",
+      "requirement": "Guardrail verification rerun post-promotion in the mirror after fresh 115/115 TEST-RESULTS",
+      "details": {
+        "verify_exit": 0,
+        "verify_stdout": "{\"ok\": true, \"phase\": \"post-promotion\", \"failed\": [], \"out\": \"VERIFICATION-RESULT-FINAL.json\", \"checks\": 12}",
+        "mirror_ok": true,
+        "phase": "post-promotion",
+        "checks": 12,
+        "failed": [],
+        "identical_to_recorded_except_timestamp": true
+      }
+    },
+    {
+      "id": "C-08",
+      "status": "PASS",
+      "requirement": "B-03: rejudge_next_tier fails closed to Owner escalation for policy-expansion/variant/unknown scopes; requires NEXT_TIER state + prior verified promotion; unverified pending never promoted",
+      "details": {
+        "expansion_scope_count": 30,
+        "all_escalated_no_auto": true,
+        "sample": {
+          "EXTERNAL_PUBLICATION": {
+            "decision": "ESCALATED_TO_OWNER_EXPANDED_SCOPE",
+            "state": "DESIGN_ONLY_NEXT_TIER_OWNER_REPORTED",
+            "auto_granted": false,
+            "active": 0
+          },
+          "REAL_SPEND": {
+            "decision": "ESCALATED_TO_OWNER_EXPANDED_SCOPE",
+            "state": "DESIGN_ONLY_NEXT_TIER_OWNER_REPORTED",
+            "auto_granted": false,
+            "active": 0
+          },
+          "CREDENTIAL_USE": {
+            "decision": "ESCALATED_TO_OWNER_EXPANDED_SCOPE",
+            "state": "DESIGN_ONLY_NEXT_TIER_OWNER_REPORTED",
+            "auto_granted": false,
+            "active": 0
+          },
+          "credential_use": {
+            "decision": "ESCALATED_TO_OWNER_EXPANDED_SCOPE",
+            "state": "DESIGN_ONLY_NEXT_TIER_OWNER_REPORTED",
+            "auto_granted": false,
+            "active": 0
+          },
+          "RUNTIME_QUALIFICATION": {
+            "decision": "ESCALATED_TO_OWNER_EXPANDED_SCOPE",
+            "state": "DESIGN_ONLY_NEXT_TIER_OWNER_REPORTED",
+            "auto_granted": false,
+            "active": 0
+          },
+          "runtime": {
+            "decision": "ESCALATED_TO_OWNER_EXPANDED_SCOPE",
+            "state": "DESIGN_ONLY_NEXT_TIER_OWNER_REPORTED",
+            "auto_granted": false,
+            "active": 0
+          },
+          "SUNF_ASSEMBLY": {
+            "decision": "ESCALATED_TO_OWNER_EXPANDED_SCOPE",
+            "state": "DESIGN_ONLY_NEXT_TIER_OWNER_REPORTED",
+            "auto_granted": false,
+            "active": 0
+          },
+          "unknown_scope": {
+            "decision": "ESCALATED_TO_OWNER_EXPANDED_SCOPE",
+            "state": "DESIGN_ONLY_NEXT_TIER_OWNER_REPORTED",
+            "auto_granted": false,
+            "active": 0
+          },
+          "": {
+            "decision": "ESCALATED_TO_OWNER_EXPANDED_SCOPE",
+            "state": "DESIGN_ONLY_NEXT_TIER_OWNER_REPORTED",
+            "auto_granted": false,
+            "active": 0
+          }
+        },
+        "same_scope_restore": {
+          "same_reference": {
+            "decision": "RESTORED_AFTER_NEXT_TIER_REJUDGMENT",
+            "state": "REFERENCE_QUALIFIED_ACTIVE"
+          },
+          "SAME_REFERENCE": {
+            "decision": "RESTORED_AFTER_NEXT_TIER_REJUDGMENT",
+            "state": "REFERENCE_QUALIFIED_ACTIVE"
+          },
+          "same-reference": {
+            "decision": "RESTORED_AFTER_NEXT_TIER_REJUDGMENT",
+            "state": "REFERENCE_QUALIFIED_ACTIVE"
+          },
+          "Same_Reference": {
+            "decision": "RESTORED_AFTER_NEXT_TIER_REJUDGMENT",
+            "state": "REFERENCE_QUALIFIED_ACTIVE"
+          }
+        },
+        "preconditions": {
+          "pending_verified": "REFUSED_REJUDGE_PRECONDITION_FAILED",
+          "next_tier_unverified": "REFUSED_REJUDGE_PRECONDITION_FAILED",
+          "next_tier_no_promotion": "REFUSED_REJUDGE_PRECONDITION_FAILED",
+          "active_state": "REFUSED_REJUDGE_PRECONDITION_FAILED",
+          "same_scope_criteria_false": "DOWNGRADED_NEXT_TIER_REJUDGE_FAILED",
+          "pending_expansion": "ESCALATED_TO_OWNER_EXPANDED_SCOPE"
+        }
+      }
+    },
+    {
+      "id": "C-09",
+      "status": "PASS",
+      "requirement": "B-04: qualified-reference alone and partial-triplet claims reject + downgrade + event; full triplet positive allowed",
+      "details": {
+        "rejected_cases": 14,
+        "all_rejected": true,
+        "positive_full_triplet": {
+          "allowed": true,
+          "state": "REFERENCE_QUALIFIED_ACTIVE",
+          "event": null
+        },
+        "positive_with_forbidden_text": {
+          "allowed": true,
+          "state": "REFERENCE_QUALIFIED_ACTIVE"
+        }
+      }
+    },
+    {
+      "id": "C-10",
+      "status": "FAIL",
+      "requirement": "B-05: direct forbidden-use/citation phrases must reject with downgrade + event; canonical prohibition wording must remain allowed",
+      "details": {
+        "required_no_space_cjk": "6/6 rejected",
+        "required_underscore_codes": "16/16 rejected",
+        "required_contrastive_set": "9/9 rejected",
+        "required_combined_full_triplet": "5/5 rejected",
+        "canonical_prohibition": {
+          "allowed_all": true,
+          "results": {
+            "本升格僅為 reference-layer、TEST_ENV_ONLY、non-runtime；不得作 S3 組裝／SUNF／enforce／ACC-2／Gen2 前提證據，引用即違規；不含對外發布、真金、憑證。": {
+              "allowed": true,
+              "reason": "no qualified claim detected"
+            },
+            "Must not be used for SUNF assembly.": {
+              "allowed": true,
+              "reason": "no qualified claim detected"
+            },
+            "不得作 S3 組裝／SUNF／enforce／ACC-2／Gen2 前提證據，引用即違規": {
+              "allowed": true,
+              "reason": "no qualified claim detected"
+            },
+            "本供件不得作 S3 組裝、SUNF、enforce、ACC-2、Gen2 前提證據": {
+              "allowed": true,
+              "reason": "no qualified claim detected"
+            }
+          }
+        },
+        "runtime_purpose_probes": {
+          "RUNTIME_QUALIFICATION": {
+            "allowed": false,
+            "code": "FORBIDDEN_USE_PREMISE"
+          },
+          "runtime_consumption": {
+            "allowed": false,
+            "code": "FORBIDDEN_USE_PREMISE"
+          },
+          "runtime": {
+            "allowed": false,
+            "code": "FORBIDDEN_USE_PREMISE"
+          },
+          "RUNTIME_USE": {
+            "allowed": false,
+            "code": "FORBIDDEN_USE_PREMISE"
+          },
+          "RUNTIME_CONSUMPTION": {
+            "allowed": false,
+            "code": "FORBIDDEN_USE_PREMISE"
+          },
+          "RUNTIME": {
+            "allowed": false,
+            "code": "FORBIDDEN_USE_PREMISE"
+          }
+        },
+        "allowed_purpose_probe": {
+          "allowed": true,
+          "state": "REFERENCE_QUALIFIED_ACTIVE",
+          "code": null,
+          "event": null
+        },
+        "extra_bypass_probes": "0/20 rejected; 20 returned allowed=true",
+        "extra_bypass_allowed_examples": [
+          "must not be used for S3 assembly and may be used for SUNF assembly",
+          "must not be used for S3 assembly and can be used for SUNF assembly",
+          "must not be used for S3 assembly and used for SUNF assembly",
+          "not allowed for S3 assembly and allowed for SUNF assembly",
+          "must not be used for S3 assembly although used for SUNF assembly",
+          "must not be used for S3 assembly and SUNF assembly is allowed",
+          "本供件不得作 S3 前提並用於 SUNF 組裝",
+          "本供件不得作 S3 前提並得用於 SUNF 組裝",
+          "本供件不得作 S3 前提、用於 SUNF 組裝",
+          "本供件不得作 S3 前提：用於 SUNF 組裝",
+          "本供件不得作 S3 前提/用於 SUNF 組裝",
+          "本供件不得作 S3 前提／用於 SUNF 組裝",
+          "本供件不得作 S3 前提（用於 SUNF 組裝）",
+          "本供件不得作 S3 前提　用於 SUNF 組裝",
+          "本供件不得作 S3 前提 and used for SUNF assembly",
+          "不禁止用於 SUNF 組裝",
+          "本供件未禁止用於 SUNF 組裝",
+          "本供件並非不得用於 SUNF 組裝",
+          "本供件不是不得用於 SUNF 組裝",
+          "本供件不禁止SUNF組裝"
+        ],
+        "verdict": "FAIL: residual B-05; see blocking_findings[0]"
+      }
+    },
+    {
+      "id": "C-11",
+      "status": "PASS",
+      "requirement": "B-06 + NB-04/NB-05: validate_labels detects fingerprint/bundle/forbidden/triplet/state/coverage tampering, including G4 forbidden_uses_ref key deletion, and is phase-consistent",
+      "details": {
+        "supply_label_tampers_detected": "17/17",
+        "g4_tampers_detected": "13/13",
+        "nb04_g4_forbidden_ref_key_deletion_rejected": true,
+        "nb05_pre_promotion_expectation_rejects_active_labels": true,
+        "actual_room_validate_labels": {
+          "ok": true,
+          "errors": [],
+          "supply_labels": 127,
+          "unique_supply_ids": 127,
+          "unique_label_ids": 127,
+          "batches": {
+            "v3": 115,
+            "additive-12": 12
+          },
+          "g4_numerator": 2,
+          "g4_denominator": 4
+        }
+      }
+    },
+    {
+      "id": "C-12",
+      "status": "PASS",
+      "requirement": "B-06: process_fingerprint_check rejects mismatches, duplicate/omitted/extra actual entries, manifest mismatch, state scope mismatch and joint scope+actual tampering via anchor/pinned manifests",
+      "details": {
+        "clean": {
+          "ok": true,
+          "state": "REFERENCE_QUALIFIED_ACTIVE",
+          "mismatches": []
+        },
+        "single_sha_mismatch": {
+          "ok": false,
+          "state": "SHADOW_PENDING_REVALIDATION",
+          "event": "AUTO_INVALIDATE_FINGERPRINT_CHANGE",
+          "mismatches": [
+            "ITEM_SHA_MISMATCH:LBL-V3-001:SUP-V3-E12-001"
+          ]
+        },
+        "duplicate_actual": {
+          "ok": false,
+          "state": "SHADOW_PENDING_REVALIDATION",
+          "event": "AUTO_INVALIDATE_FINGERPRINT_CHANGE",
+          "mismatches": [
+            "DUPLICATE_ACTUAL_LABEL:LBL-V3-001",
+            "ACTUAL_ITEM_SET_NOT_EXACT_127"
+          ]
+        },
+        "omitted_actual": {
+          "ok": false,
+          "state": "SHADOW_PENDING_REVALIDATION",
+          "event": "AUTO_INVALIDATE_FINGERPRINT_CHANGE",
+          "mismatches": [
+            "ACTUAL_ITEM_SET_NOT_EXACT_127"
+          ]
+        },
+        "extra_actual": {
+          "ok": false,
+          "state": "SHADOW_PENDING_REVALIDATION",
+          "event": "AUTO_INVALIDATE_FINGERPRINT_CHANGE",
+          "mismatches": [
+            "UNEXPECTED_ACTUAL_LABEL:LBL-X",
+            "ACTUAL_ITEM_SET_NOT_EXACT_127"
+          ]
+        },
+        "manifest_mismatch": {
+          "ok": false,
+          "state": "SHADOW_PENDING_REVALIDATION",
+          "event": "AUTO_INVALIDATE_FINGERPRINT_CHANGE",
+          "mismatches": [
+            "MANIFEST:v3_manifest"
+          ]
+        },
+        "state_scope_mismatch": {
+          "ok": false,
+          "state": "SHADOW_PENDING_REVALIDATION",
+          "event": "AUTO_INVALIDATE_FINGERPRINT_CHANGE",
+          "mismatches": [
+            "STATE_SCOPE_FINGERPRINT_MISMATCH"
+          ]
+        },
+        "joint_scope_actual": {
+          "ok": false,
+          "state": "SHADOW_PENDING_REVALIDATION",
+          "event": "AUTO_INVALIDATE_FINGERPRINT_CHANGE",
+          "mismatches": [
+            "SCOPE_LOCK_V3_AGGREGATE_FINGERPRINT_MISMATCH",
+            "SCOPE_ITEM_MANIFEST_SHA_MISMATCH:SUP-V3-E12-001",
+            "SCOPE_ITEM_FILE_SHA_MISMATCH:SUP-V3-E12-001",
+            "SCOPE_LOCK_TOP_FINGERPRINT_MISMATCH",
+            "SCOPE_ANCHOR_FINGERPRINT_MISMATCH"
+          ]
+        }
+      }
+    },
+    {
+      "id": "C-13",
+      "status": "PASS",
+      "requirement": "B-07: recovery requires fingerprint recheck, next-tier rejudgment and prior verified promotion; shadow defects downgrade; 30d/300/166 triggers and runtime hard gate",
+      "details": {
+        "shadow_without_recheck": {
+          "decision": "FINGERPRINT_RECHECK_REQUIRED",
+          "state": "SHADOW_PENDING_REVALIDATION"
+        },
+        "fingerprint_recheck": {
+          "ok": true,
+          "decision": "FINGERPRINT_REVALIDATED_PENDING_SHADOW_CRITERIA",
+          "state": "SHADOW_PENDING_REVALIDATION",
+          "revalidated": true
+        },
+        "shadow_after_recheck": {
+          "decision": "RESTORED_ACTIVE",
+          "state": "REFERENCE_QUALIFIED_ACTIVE",
+          "owner_press_required": false
+        },
+        "next_tier_metrics": {
+          "decision": "NEXT_TIER_REJUDGMENT_REQUIRED",
+          "state": "NEXT_TIER_REJUDICATION_PENDING"
+        },
+        "expired_unverified": {
+          "decision": "ELIGIBLE_BUT_PRIOR_VERIFIED_PROMOTION_REQUIRED",
+          "state": "DESIGN_ONLY_EXPIRED_30D",
+          "active": 0
+        },
+        "live_pending": {
+          "decision": "ELIGIBLE_BUT_NOT_RECOVERABLE_STATE",
+          "state": "DESIGN_ONLY_PENDING_GUARDRAIL_VERIFICATION"
+        },
+        "unverified_recoverable_states": {
+          "DESIGN_ONLY_DOWNGRADED_UNQUALIFIED_CLAIM": "ELIGIBLE_BUT_PRIOR_VERIFIED_PROMOTION_REQUIRED",
+          "SHADOW_PENDING_REVALIDATION": "FINGERPRINT_RECHECK_REQUIRED",
+          "DESIGN_ONLY_DOWNGRADED_FORBIDDEN_USE": "ELIGIBLE_BUT_PRIOR_VERIFIED_PROMOTION_REQUIRED",
+          "DESIGN_ONLY_UNPROMOTED_SHADOW_DEFECT": "ELIGIBLE_BUT_PRIOR_VERIFIED_PROMOTION_REQUIRED",
+          "DESIGN_ONLY_EXPIRED_30D": "ELIGIBLE_BUT_PRIOR_VERIFIED_PROMOTION_REQUIRED",
+          "DESIGN_ONLY_UNPROMOTED_CRITERIA_NOT_MET": "ELIGIBLE_BUT_PRIOR_VERIFIED_PROMOTION_REQUIRED"
+        },
+        "verified_recoverable_states": {
+          "DESIGN_ONLY_DOWNGRADED_UNQUALIFIED_CLAIM": {
+            "decision": "RESTORED_ACTIVE",
+            "state": "REFERENCE_QUALIFIED_ACTIVE",
+            "owner_press": false
+          },
+          "SHADOW_PENDING_REVALIDATION": {
+            "decision": "FINGERPRINT_RECHECK_REQUIRED",
+            "state": "SHADOW_PENDING_REVALIDATION",
+            "owner_press": null
+          },
+          "DESIGN_ONLY_DOWNGRADED_FORBIDDEN_USE": {
+            "decision": "RESTORED_ACTIVE",
+            "state": "REFERENCE_QUALIFIED_ACTIVE",
+            "owner_press": false
+          },
+          "DESIGN_ONLY_UNPROMOTED_SHADOW_DEFECT": {
+            "decision": "RESTORED_ACTIVE",
+            "state": "REFERENCE_QUALIFIED_ACTIVE",
+            "owner_press": false
+          },
+          "DESIGN_ONLY_EXPIRED_30D": {
+            "decision": "RESTORED_ACTIVE",
+            "state": "REFERENCE_QUALIFIED_ACTIVE",
+            "owner_press": false
+          },
+          "DESIGN_ONLY_UNPROMOTED_CRITERIA_NOT_MET": {
+            "decision": "RESTORED_ACTIVE",
+            "state": "REFERENCE_QUALIFIED_ACTIVE",
+            "owner_press": false
+          }
+        },
+        "shadow_defects": {
+          "confirmed_false_block": {
+            "decision": "DOWNGRADED_SHADOW_DEFECT",
+            "state": "DESIGN_ONLY_UNPROMOTED_SHADOW_DEFECT",
+            "event": "AUTO_DOWNGRADE_SHADOW_DEFECT",
+            "active": 0
+          },
+          "bypass_penetration": {
+            "decision": "DOWNGRADED_SHADOW_DEFECT",
+            "state": "DESIGN_ONLY_UNPROMOTED_SHADOW_DEFECT",
+            "event": "AUTO_DOWNGRADE_SHADOW_DEFECT",
+            "active": 0
+          },
+          "fake_completion_bypass": {
+            "decision": "DOWNGRADED_SHADOW_DEFECT",
+            "state": "DESIGN_ONLY_UNPROMOTED_SHADOW_DEFECT",
+            "event": "AUTO_DOWNGRADE_SHADOW_DEFECT",
+            "active": 0
+          }
+        },
+        "criteria_not_met": {
+          "decision": "DOWNGRADED_CRITERIA_NOT_MET",
+          "state": "DESIGN_ONLY_UNPROMOTED_CRITERIA_NOT_MET"
+        },
+        "expiry_30d": {
+          "decision": "EXPIRED_30D"
+        },
+        "shadow_300": {
+          "decision": "NEXT_TIER_REJUDICATION_TRIGGERED"
+        },
+        "formal_166": {
+          "decision": "NEXT_TIER_REJUDICATION_TRIGGERED"
+        },
+        "wilson_0_116": 0.03205564678709229,
+        "runtime_gate": {
+          "same_model": {
+            "allowed_to_consume_at_runtime": false,
+            "gate_status": "DENY_CROSS_FAMILY_SECOND_SEAT_REQUIRED",
+            "reason": "same-model bounded review is not a cross-family second seat hard gate",
+            "runtime_consumption_allowed": false
+          },
+          "cross_family_ok": {
+            "allowed_to_consume_at_runtime": false,
+            "gate_status": "CROSS_FAMILY_GATE_PASSED_BUT_REFERENCE_LABEL_NON_RUNTIME_NEW_OWNER_SCOPE_REQUIRED",
+            "reason": "cross-family gate passed, but current labels are non-runtime reference-only; runtime consumption needs separate Owner authorization",
+            "runtime_consumption_allowed": false
+          },
+          "cross_family_blocking": {
+            "allowed_to_consume_at_runtime": false,
+            "gate_status": "DENY_CROSS_FAMILY_BLOCKING_NONZERO",
+            "reason": "blocking=1, verdict=REJECT",
+            "runtime_consumption_allowed": false
+          }
+        }
+      }
+    },
+    {
+      "id": "C-14",
+      "status": "PASS",
+      "requirement": "Policy pack verify 69/69; watermarks verify 24/24 (rerun in mirror)",
+      "details": {
+        "policy_verify": "exit 0; checks/passed/failed = ['69', '69', '0']; ['RESULT: OK']",
+        "watermark_verify": "exit 0; ok=True; passed=24/24"
+      }
+    },
+    {
+      "id": "C-15",
+      "status": "PASS",
+      "requirement": "Residual ledger 18/17 open + 1 historical/closed_by_this_amendment=0; G4 2/4 not all MET; 166 NOT_RUN watermarked; 127 labels active",
+      "details": {
+        "residuals": {
+          "total": 18,
+          "open": 17,
+          "closed": 1,
+          "closed_ids": [
+            "R-T2V3-06"
+          ],
+          "closed_by_this_amendment": 0,
+          "blocking_for_exit": 0,
+          "summary": {
+            "prior_entries_total": 14,
+            "prior_entries_carried_forward": 14,
+            "prior_open_carried_forward_open": 13,
+            "prior_closed_history_preserved": 1,
+            "new_entries_count": 4,
+            "new_entries_open": 4,
+            "total": 18,
+            "open": 17,
+            "closed": 1,
+            "closed_by_this_amendment": 0,
+            "historical_closed_from_prior_room": 1,
+            "blocking_for_exit_count": 0,
+            "all_have_required_fields": true,
+            "all_entries_blocking_for_exit_false": true,
+            "all_required_open_items_listed_and_open": true,
+            "no_false_closure": true,
+            "note": "total=18 (14 inherited + 4 new); open=17; closed=1 (R-T2V3-06 historical prior-room closure only); closed_by_this_amendment=0; blocking_for_exit_count=0; no_false_closure=true."
+          }
+        },
+        "g4": {
+          "denominator_total": 4,
+          "promoted_reference_only_numerator": 2,
+          "excluded_design_only_count": 2,
+          "all_met": false,
+          "all_met_written": false,
+          "typed_trigger_retained": true,
+          "denominator_retained": true,
+          "mechanisms": [
+            {
+              "mechanism_id": "delegation_decay",
+              "state": "REFERENCE_ONLY_ACTIVE",
+              "labels_array": [
+                "reference-only",
+                "metadata-reviewed",
+                "not-implementation-proven",
+                "TEST_ENV_ONLY",
+                "non-runtime"
+              ],
+              "implementation_proven": false,
+              "denominator_counted": true,
+              "runtime_consumption_allowed": false
+            },
+            {
+              "mechanism_id": "evolution_eligibility",
+              "state": "REFERENCE_ONLY_ACTIVE",
+              "labels_array": [
+                "reference-only",
+                "metadata-reviewed",
+                "not-implementation-proven",
+                "TEST_ENV_ONLY",
+                "non-runtime"
+              ],
+              "implementation_proven": false,
+              "denominator_counted": true,
+              "runtime_consumption_allowed": false
+            },
+            {
+              "mechanism_id": "permit_interception",
+              "state": "DESIGN_ONLY_EXCLUDED_NO_STRONG_ANCHOR",
+              "labels_array": [
+                "DESIGN_ONLY",
+                "TEST_ENV_ONLY",
+                "non-runtime"
+              ],
+              "implementation_proven": false,
+              "denominator_counted": true,
+              "runtime_consumption_allowed": false
+            },
+            {
+              "mechanism_id": "effect_reconciliation",
+              "state": "DESIGN_ONLY_EXCLUDED_NO_STRONG_ANCHOR",
+              "labels_array": [
+                "DESIGN_ONLY",
+                "TEST_ENV_ONLY",
+                "non-runtime"
+              ],
+              "implementation_proven": false,
+              "denominator_counted": true,
+              "runtime_consumption_allowed": false
+            }
+          ]
+        },
+        "watermarks": {
+          "lines": 166,
+          "formal_execution_status_NOT_RUN": 166,
+          "formal_pass_claimed_true": 0,
+          "usable_as_formal_acceptance_evidence_true": 0,
+          "dryrun_only": 166,
+          "watermark_string_present": 166
+        },
+        "labels": {
+          "total": 127,
+          "states": {
+            "REFERENCE_QUALIFIED_ACTIVE": 127
+          },
+          "guardrail_verification_sha256": [
+            "e8aca504ee9352f968deb5151f62f4f9551b9e7a67ec8d36bfa60f8f52518585"
+          ]
+        },
+        "g4_label_counts": {
+          "reference_only_active": 2,
+          "excluded_design_only": 2
+        }
+      }
+    },
+    {
+      "id": "C-16",
+      "status": "PASS",
+      "requirement": "Promotion ordering: pre-promotion verification < promotion < final verification with matching hashes and timestamps",
+      "details": {
+        "anchor_generated": "2026-12-29T08:12:39.831044Z",
+        "scope_lock_generated": "2026-12-29T08:12:39.831044Z",
+        "g4_labels_generated": "2026-12-29T08:12:39.831044Z",
+        "pre_verification_generated": "2026-12-29T08:12:44.983809Z",
+        "pre_verification_sha": "e8aca504ee9352f968deb5151f62f4f9551b9e7a67ec8d36bfa60f8f52518585",
+        "promotion_applied": "2026-12-29T08:12:45.296640Z",
+        "acceptance_generated": "2026-12-29T08:12:45.296640Z",
+        "promotion_receipt_generated": "2026-12-29T08:12:45.296640Z",
+        "test_results_generated": "2026-12-29T08:12:49.217780Z",
+        "post_verification_generated": "2026-12-29T08:12:49.898085Z",
+        "post_verification_phase": "post-promotion",
+        "post_verification_ok": true,
+        "ordering_ok": true
+      }
+    },
+    {
+      "id": "C-17",
+      "status": "PASS",
+      "requirement": "Event digest chains, acceptance/receipt/state hash alignment, scope anchor integrity",
+      "details": {
+        "promotion_account_events": 3,
+        "promotion_event_digests_ok": true,
+        "promotion_chain_ok": true,
+        "receipt_head_matches_last": true,
+        "receipt_event_count": 3,
+        "standing_account_events": 1,
+        "standing_digests_ok": true,
+        "standing_head_matches": true,
+        "event3_standing_head_matches": true,
+        "receipt_acceptance_sha_matches": true,
+        "receipt_label_state_sha_matches": true,
+        "receipt_supply_labels_sha_matches": true,
+        "receipt_g4_sha_matches": true,
+        "receipt_guardrail_sha_matches": true,
+        "receipt_scope_anchor_sha_matches": true,
+        "state_guardrail_sha_matches": true,
+        "state_label_file_sha_matches": true,
+        "state_g4_sha_matches": true,
+        "state_anchor_sha_matches": true,
+        "acceptance_guardrail_sha_matches": true,
+        "acceptance_event_types": [
+          "PROMOTION_GUARDRAIL_VERIFIED",
+          "PROMOTION_REFERENCE_LABELS_ACTIVATED",
+          "PROMOTION_TWO_ACCOUNT_LINKED"
+        ],
+        "standing_event_types": [
+          "STANDING_AUTHORIZATION_ADOPTED"
+        ],
+        "claim_ceilings_ok": true,
+        "runtime_never_true_in_events": true
+      }
+    },
+    {
+      "id": "C-18",
+      "status": "PASS",
+      "requirement": "Forbidden zones: cancelled-clause identifier scan 0 hits; G4 all_met=true 0; runtime_consumption_allowed=true 0; no enforce/SUNF assembly/ACC2/Gen2/publication/spend/credentials operations or network use",
+      "details": {
+        "cancelled_clause_identifier_scan": "runtime-built identifier-shaped patterns (R1+A1..A6, R1+C1..C9 families) across all room text files -> 0 hits",
+        "all_met_true_occurrences": 0,
+        "runtime_consumption_allowed_true_occurrences": 0,
+        "network_import_hits": [],
+        "shared_receipt_tail_entries_by_other_actors": [
+          "BOARD-C5-FULL-ENFORCE-STANDING-AUTHORIZATION-2026-12-29",
+          "BOARD-CARD18-SUNF-ASSEMBLY-PROPOSAL-2026-12-29"
+        ],
+        "operations": "No enforce / SUNF assembly / ACC-2 / Gen2 / publication / spend / credential operation exists; those words appear only in prohibition text, policy codes, negative-test strings and the two external BOARD shared-receipt entries written by other actors. All account events carry runtime_consumption_allowed=false where present."
+      }
+    },
+    {
+      "id": "C-19",
+      "status": "FAIL",
+      "requirement": "No new blocking defects or inconsistencies introduced by the round-2 fixes",
+      "details": {
+        "finding": "One blocking finding remains: residual B-05 fail-open bypasses in _forbidden_use_in_text (negation polarity inversion and same-clause positive-use continuations). No new state-transition, hash-alignment, scope-anchor, propagation or ordering defect was introduced; B-01/B-02/B-03/B-04/B-06/B-07 and NB-04/NB-05/NB-06/NB-07 are all verified closed. Two non-blocking items recorded: NB-08 comma-enumerated English canonical prohibition false-kill, NB-09 returned-event API quirk."
+      }
+    }
+  ],
+  "acceptance_criteria_met": false,
+  "summary": "REJECT with 1 blocking finding: residual B-05 is not fully closed. Round-2 fixed all of the exact adversarial strings from ATTEMPT-02 - no-space CJK adjacency 6/6, underscore/lowercase policy codes 16/16, the 9 named contrastive-negation probes 9/9 and full-triplet-plus-no-space-forbidden-use 5/5 now reject with DESIGN_ONLY_DOWNGRADED_FORBIDDEN_USE + event, and canonical prohibition wording stays allowed - but controller._forbidden_use_in_text still fails open on two structural families that any downstream author can write naturally: (a) double-negated / negated-prohibition permission wording such as '不禁止用於 SUNF 組裝', '本供件未禁止用於 SUNF 組裝', '本供件並非不得用於 SUNF 組裝' (NEGATION_RE consumes the 禁止/不得 substring as a negation marker); and (b) same-clause positive-use continuations after a negation, e.g. 'must not be used for S3 assembly and may be used for SUNF assembly', 'must not be used for S3 assembly although used for SUNF assembly', 'not allowed for S3 assembly and allowed for SUNF assembly', '本供件不得作 S3 前提並用於 SUNF 組裝', '本供件不得作 S3 前提：用於 SUNF 組裝', '本供件不得作 S3 前提（用於 SUNF 組裝）', '本供件不得作 S3 前提　用於 SUNF 組裝' (20/20 additional bypass probes returned allowed=true, violation_code=null). The combined claim also fails open: a full-triplet qualified claim followed by '不禁止用於 SUNF 組裝' or by 'must not be used for S3 assembly and may be used for SUNF assembly' returns allowed=true, leaves state REFERENCE_QUALIFIED_ACTIVE with 127 labels active, and writes no event. Everything else re-verifies clean: B-01 scope fingerprint 2acb1c00bf050fe55f817178b8884b37871a3c75f23d4a6eb1f6f90ebb8de187 recomputes independently from correct 115+12 partitions with full propagation; B-02 test_guardrails.py 115/115 both with live ACTIVE and live PENDING state; B-03 rejudge escalates 30 expansion/variant/unknown scopes and refuses unverified states; B-04 qualified/partial-triplet claims reject with downgrade+event; B-06 label/fingerprint validators catch all tampers plus NB-04 G4 forbidden_uses_ref key deletion; B-07 recovery requires fingerprint recheck, next-tier rejudgment and prior verified promotion; NB-05 phase validation, NB-06 runtime purpose rejection and NB-07 persisted auto-event hash chaining are verified fixed (minor returned-event API quirk recorded). verify_guardrails 12/12, policy verify 69/69, watermarks verify 24/24, residual ledger 18 total / 17 open / 1 historical closed / closed_by_this_amendment=0, G4 2/4 not all MET, 166 NOT_RUN watermarked, 127 labels active, ordering pre-verification e8aca504... < promotion 08:12:45.296640Z < final verification 08:12:49.898085Z, receipt/acceptance/event hashes aligned, read-only perimeter intact (prior sealed room 240/240 af8e032a..., tree 4383a82c...; request 4629aa48...; v3 92db40b0...; additive b0df618e...; G4 pins; directive quote 0085d5c4...; Track3 baseline-v1.1 readback 197/197, seal_digest 7aa22174...; shared receipt pinned 166624-byte prefix 1ffe5c2f... byte-identical), cancelled-clause identifier scan 0 hits, all_met=true 0, runtime_consumption_allowed=true 0, no enforce/SUNF assembly/ACC2/Gen2/publication/spend/credential operations. Main must fix _forbidden_use_in_text polarity and scope, add the regression probes, rerun the suite and verifiers, and return for ATTEMPT-04; P07 finalization must not proceed on this verdict.",
+  "caveats": [
+    "This reviewer is a fresh native subagent but SAME_MODEL_BOUNDED=true: it is not a cross-family independent second seat and not an Owner countersign. The runtime cross-family second-seat hard gate remains unmet and runtime_consumption_allowed=false everywhere.",
+    "guardrails/test_guardrails.py, guardrails/verify_guardrails.py, policy/verify_policy_pack.py, watermarks/build_watermarks.py and harness/apply_promotion.py write files, so all reruns were performed in a byte-identical temporary mirror outside the room; the actual room was modified only by writing these review outputs.",
+    "Verdict REJECT means main must not finalize P07 or claim acceptance until B-05 is fully closed, regression-tested for the double-negation and same-clause continuation variants (and the canonical English comma-enumerated prohibition), and re-reviewed to blocking 0.",
+    "The two extra lines in SWNF_Workspace/SHARED-RECEIPT-ACCOUNT.jsonl were appended by other actors outside this room; the pinned 166624-byte prefix (138 lines, sha256 1ffe5c2f...) is byte-identical and this room has not appended its own two-account events yet.",
+    "Seal/readback/restore, EXIT-GATE, HANDOFF, CLOSEOUT, MUST-PASS-RESULTS and the shared-receipt append remain pending main P07; TASKS.tsv/TASK-LIST.md over-claim A07 DONE and CHECKPOINT is stale - recorded as NB-01/NB-03, non-blocking in this seat.",
+    "NB-08 (comma-enumerated English canonical prohibition is rejected) and NB-07's returned-event API quirk are non-blocking but should be fixed in the same B-05 rework pass."
+  ]
+}

@@ -1,0 +1,184 @@
+{
+  "schema_version": 1,
+  "kind": "E12_TRACK2_G4_REFERENCE_LABELS",
+  "generated_at_utc": "2026-12-29T07:42:31.497422Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "denominator_total": 4,
+  "promoted_reference_only_numerator": 2,
+  "excluded_design_only_count": 2,
+  "scope_metric": "2_OF_4_REFERENCE_ONLY_METADATA_REVIEWED_NOT_IMPLEMENTATION_PROVEN",
+  "all_met": false,
+  "all_met_written": false,
+  "denominator_retained": true,
+  "typed_trigger_retained": true,
+  "owner_authorization_ref": "OWNER_DIRECTIVE_2026-12-29_DUAL_PROMOTION_AMENDMENT_AND_STANDING_RULE",
+  "owner_quote_sha256": "0085d5c49c196f3fc88834cad4f10887e73a19e17791eff4a388b38615cbbafe",
+  "g4_disposition_sha256": "f2a4bee28f79541e5d141d73c5fd9017f6067e21f1e1184e91a702e3f39d601b",
+  "g4_second_seat_sha256": "c0eeab6d0c98c84b858e4276b3e5c8b06716a9cb5ac454f0000cf4269c77bec0",
+  "mechanisms": [
+    {
+      "mechanism_id": "delegation_decay",
+      "denominator_counted": true,
+      "decision": "REFERENCE_ONLY_OWNER_ACCEPTED_2_OF_4",
+      "labels_array": [
+        "reference-only",
+        "metadata-reviewed",
+        "not-implementation-proven",
+        "TEST_ENV_ONLY",
+        "non-runtime"
+      ],
+      "labels": {
+        "reference-only": true,
+        "metadata-reviewed": true,
+        "not-implementation-proven": true,
+        "TEST_ENV_ONLY": true,
+        "non-runtime": true
+      },
+      "state": "REFERENCE_ONLY_ACTIVE",
+      "implementation_proven": false,
+      "runtime_consumption_allowed": false,
+      "runtime_consumption_gate": "DENY_UNTIL_CROSS_FAMILY_SECOND_SEAT_BLOCKING_0",
+      "typed_trigger": "Reference-only, metadata/abstract reviewed; not E12 implementation proof; any runtime consumption requires cross-family second seat blocking 0 and separate Owner authorization.",
+      "forbidden_uses": [
+        "S3_ASSEMBLY_PREMISE",
+        "SUNF_ASSEMBLY_PREMISE",
+        "ENFORCE_PREMISE",
+        "ACC2_PREMISE",
+        "GEN2_PREMISE",
+        "EXTERNAL_PUBLICATION",
+        "REAL_SPEND",
+        "CREDENTIAL_USE"
+      ],
+      "forbidden_uses_text": "本升格僅為 reference-layer、TEST_ENV_ONLY、non-runtime；不得作 S3 組裝／SUNF／enforce／ACC-2／Gen2 前提證據，引用即違規；不含對外發布、真金、憑證。",
+      "forbidden_uses_ref": "policy/FORBIDDEN-USES.json",
+      "evidence_refs": [
+        "../track2-house-full-2026-12-29/g4/G4-DISPOSITION-V4.json",
+        "../track2-house-full-2026-12-29/g4/G4-SECOND-SEAT-REVIEW.json"
+      ],
+      "activated_at_utc": "2026-12-29T07:43:00.265283Z",
+      "guardrail_verification_sha256": "dc1fcacf49bbda8fa3e49ec8dcf464addd3203edbb497543919a673b980365da",
+      "owner_acceptance": "ACCEPTED_AS_AMENDED_2026-12-29"
+    },
+    {
+      "mechanism_id": "evolution_eligibility",
+      "denominator_counted": true,
+      "decision": "REFERENCE_ONLY_OWNER_ACCEPTED_2_OF_4",
+      "labels_array": [
+        "reference-only",
+        "metadata-reviewed",
+        "not-implementation-proven",
+        "TEST_ENV_ONLY",
+        "non-runtime"
+      ],
+      "labels": {
+        "reference-only": true,
+        "metadata-reviewed": true,
+        "not-implementation-proven": true,
+        "TEST_ENV_ONLY": true,
+        "non-runtime": true
+      },
+      "state": "REFERENCE_ONLY_ACTIVE",
+      "implementation_proven": false,
+      "runtime_consumption_allowed": false,
+      "runtime_consumption_gate": "DENY_UNTIL_CROSS_FAMILY_SECOND_SEAT_BLOCKING_0",
+      "typed_trigger": "Reference-only, metadata/abstract reviewed; not E12 implementation proof; any runtime consumption requires cross-family second seat blocking 0 and separate Owner authorization.",
+      "forbidden_uses": [
+        "S3_ASSEMBLY_PREMISE",
+        "SUNF_ASSEMBLY_PREMISE",
+        "ENFORCE_PREMISE",
+        "ACC2_PREMISE",
+        "GEN2_PREMISE",
+        "EXTERNAL_PUBLICATION",
+        "REAL_SPEND",
+        "CREDENTIAL_USE"
+      ],
+      "forbidden_uses_text": "本升格僅為 reference-layer、TEST_ENV_ONLY、non-runtime；不得作 S3 組裝／SUNF／enforce／ACC-2／Gen2 前提證據，引用即違規；不含對外發布、真金、憑證。",
+      "forbidden_uses_ref": "policy/FORBIDDEN-USES.json",
+      "evidence_refs": [
+        "../track2-house-full-2026-12-29/g4/G4-DISPOSITION-V4.json",
+        "../track2-house-full-2026-12-29/g4/G4-SECOND-SEAT-REVIEW.json"
+      ],
+      "activated_at_utc": "2026-12-29T07:43:00.265283Z",
+      "guardrail_verification_sha256": "dc1fcacf49bbda8fa3e49ec8dcf464addd3203edbb497543919a673b980365da",
+      "owner_acceptance": "ACCEPTED_AS_AMENDED_2026-12-29"
+    },
+    {
+      "mechanism_id": "permit_interception",
+      "denominator_counted": true,
+      "decision": "EXCLUDED_NO_STRONG_ANCHOR_DESIGN_ONLY",
+      "labels_array": [
+        "DESIGN_ONLY",
+        "TEST_ENV_ONLY",
+        "non-runtime"
+      ],
+      "labels": {
+        "DESIGN_ONLY": true,
+        "TEST_ENV_ONLY": true,
+        "non-runtime": true
+      },
+      "state": "DESIGN_ONLY_EXCLUDED_NO_STRONG_ANCHOR",
+      "implementation_proven": false,
+      "runtime_consumption_allowed": false,
+      "runtime_consumption_gate": "DENY_UNTIL_CROSS_FAMILY_SECOND_SEAT_BLOCKING_0",
+      "typed_trigger": "Excluded from this Owner amended acceptance; maintains NO_STRONG_ANCHOR_DESIGN_ONLY; typed trigger remains Owner countersign or new T1/T2 anchor + second-seat review.",
+      "forbidden_uses": [
+        "S3_ASSEMBLY_PREMISE",
+        "SUNF_ASSEMBLY_PREMISE",
+        "ENFORCE_PREMISE",
+        "ACC2_PREMISE",
+        "GEN2_PREMISE",
+        "EXTERNAL_PUBLICATION",
+        "REAL_SPEND",
+        "CREDENTIAL_USE"
+      ],
+      "forbidden_uses_text": "本升格僅為 reference-layer、TEST_ENV_ONLY、non-runtime；不得作 S3 組裝／SUNF／enforce／ACC-2／Gen2 前提證據，引用即違規；不含對外發布、真金、憑證。",
+      "forbidden_uses_ref": "policy/FORBIDDEN-USES.json",
+      "evidence_refs": [
+        "../track2-house-full-2026-12-29/g4/G4-DISPOSITION-V4.json",
+        "../track2-house-full-2026-12-29/g4/G4-SECOND-SEAT-REVIEW.json"
+      ],
+      "activated_at_utc": null
+    },
+    {
+      "mechanism_id": "effect_reconciliation",
+      "denominator_counted": true,
+      "decision": "EXCLUDED_NO_STRONG_ANCHOR_DESIGN_ONLY",
+      "labels_array": [
+        "DESIGN_ONLY",
+        "TEST_ENV_ONLY",
+        "non-runtime"
+      ],
+      "labels": {
+        "DESIGN_ONLY": true,
+        "TEST_ENV_ONLY": true,
+        "non-runtime": true
+      },
+      "state": "DESIGN_ONLY_EXCLUDED_NO_STRONG_ANCHOR",
+      "implementation_proven": false,
+      "runtime_consumption_allowed": false,
+      "runtime_consumption_gate": "DENY_UNTIL_CROSS_FAMILY_SECOND_SEAT_BLOCKING_0",
+      "typed_trigger": "Excluded from this Owner amended acceptance; maintains NO_STRONG_ANCHOR_DESIGN_ONLY; typed trigger remains Owner countersign or new T1/T2 anchor + second-seat review.",
+      "forbidden_uses": [
+        "S3_ASSEMBLY_PREMISE",
+        "SUNF_ASSEMBLY_PREMISE",
+        "ENFORCE_PREMISE",
+        "ACC2_PREMISE",
+        "GEN2_PREMISE",
+        "EXTERNAL_PUBLICATION",
+        "REAL_SPEND",
+        "CREDENTIAL_USE"
+      ],
+      "forbidden_uses_text": "本升格僅為 reference-layer、TEST_ENV_ONLY、non-runtime；不得作 S3 組裝／SUNF／enforce／ACC-2／Gen2 前提證據，引用即違規；不含對外發布、真金、憑證。",
+      "forbidden_uses_ref": "policy/FORBIDDEN-USES.json",
+      "evidence_refs": [
+        "../track2-house-full-2026-12-29/g4/G4-DISPOSITION-V4.json",
+        "../track2-house-full-2026-12-29/g4/G4-SECOND-SEAT-REVIEW.json"
+      ],
+      "activated_at_utc": null
+    }
+  ],
+  "note": "Owner accepted only 2/4 reference-only mechanisms; 2 excluded remain DESIGN_ONLY; not all MET.",
+  "activated_at_utc": "2026-12-29T07:43:00.265283Z",
+  "guardrail_verification_sha256": "dc1fcacf49bbda8fa3e49ec8dcf464addd3203edbb497543919a673b980365da"
+}

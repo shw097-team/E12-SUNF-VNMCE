@@ -1,0 +1,1344 @@
+{
+  "schema_version": 1,
+  "kind": "E12_TRACK2_DUAL_PROMOTION_SCOPE_LOCK",
+  "generated_at_utc": "2026-12-29T07:42:31.497422Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "promotion_scope": "QUALIFIED_REFERENCE_ONLY_NON_RUNTIME",
+  "scope_fingerprint": "2acb1c00bf050fe55f817178b8884b37871a3c75f23d4a6eb1f6f90ebb8de187",
+  "v3_batch": {
+    "batch_id": "E12-V3-115",
+    "manifest_path": "../track2-closure-2026-12-29/supply-v3/SUPPLY-MANIFEST.json",
+    "manifest_sha256": "92db40b087a211d2bd62c2fd205212c8785fd89461c58aa0290e7f739d81ed53",
+    "raw_valid_count": 115,
+    "effective_n": 83,
+    "item_count": 115,
+    "item_fingerprints_sha256": "f1a6b83fd550c3d1068a09a80ca18933f720203e95460d1633e0b9b2ab7c3902"
+  },
+  "additive_batch": {
+    "batch_id": "ADD4-CORPUS-12",
+    "manifest_path": "../track2-house-full-2026-12-29/skeleton/ADDITIVE-SUPPLY-MANIFEST.json",
+    "manifest_sha256": "b0df618e8316b9f7a28bee1b5d6f80c83e0ba3c774ad8f13f7c3e8a609374834",
+    "count": 12,
+    "item_count": 12,
+    "item_fingerprints_sha256": "84b0fd2602f255c0dc0870195a131c8e0cc026976059d9949416122efc531088"
+  },
+  "g4_scope": {
+    "denominator_total": 4,
+    "reference_only_numerator": 2,
+    "eligible_reference_only": [
+      "delegation_decay",
+      "evolution_eligibility"
+    ],
+    "excluded_design_only": [
+      "permit_interception",
+      "effect_reconciliation"
+    ],
+    "all_met": false,
+    "typed_trigger_retained": true,
+    "g4_disposition_sha256": "f2a4bee28f79541e5d141d73c5fd9017f6067e21f1e1184e91a702e3f39d601b",
+    "g4_second_seat_sha256": "c0eeab6d0c98c84b858e4276b3e5c8b06716a9cb5ac454f0000cf4269c77bec0",
+    "basis_refs": [
+      "../track2-house-full-2026-12-29/g4/G4-DISPOSITION-V4.json",
+      "../track2-house-full-2026-12-29/g4/G4-SECOND-SEAT-REVIEW.json"
+    ]
+  },
+  "pins": {
+    "prior_request_package_sha256": "4629aa48901405b5705e81d504404aa7af48d7a7aba0bdad782c08aa21190aff",
+    "prior_seal_manifest_sha256": "af8e032a5cce774afb8c616adc0d615892c14a23cc67fc5329c9f686b9047b4e",
+    "prior_closure_supply_manifest_sha256": "92db40b087a211d2bd62c2fd205212c8785fd89461c58aa0290e7f739d81ed53",
+    "prior_additive_manifest_sha256": "b0df618e8316b9f7a28bee1b5d6f80c83e0ba3c774ad8f13f7c3e8a609374834"
+  },
+  "forbidden_uses": [
+    "S3_ASSEMBLY_PREMISE",
+    "SUNF_ASSEMBLY_PREMISE",
+    "ENFORCE_PREMISE",
+    "ACC2_PREMISE",
+    "GEN2_PREMISE",
+    "EXTERNAL_PUBLICATION",
+    "REAL_SPEND",
+    "CREDENTIAL_USE"
+  ],
+  "forbidden_uses_text": "本升格僅為 reference-layer、TEST_ENV_ONLY、non-runtime；不得作 S3 組裝／SUNF／enforce／ACC-2／Gen2 前提證據，引用即違規；不含對外發布、真金、憑證。",
+  "runtime_consumption_allowed": false,
+  "runtime_consumption_gate": "DENY_UNTIL_CROSS_FAMILY_SECOND_SEAT_BLOCKING_0",
+  "per_item_fingerprints": [
+    {
+      "label_id": "LBL-V3-001",
+      "supply_id": "SUP-V3-E12-001",
+      "candidate_id": "CAND-E12V3-001",
+      "batch": "v3",
+      "item_path": "../track2-closure-2026-12-29/supply-v3/items/SUP-V3-E12-001_CAND-E12V3-001.json",
+      "item_file_sha256": "44a8f42e56ec84a4239802247f64fa95beccbe7cd6b62b3a7e30f6f4be052188",
+      "quote_sha256": "6cf08ef35f6ca8ec62a364891a7bbd62d597b4945e71661c9f74c7f6681f5d7c",
+      "content_fingerprint": "20574dfb8e849920962dd1135634252d1a4937e66c9bbb625b50bace24253412"
+    },
+    {
+      "label_id": "LBL-V3-002",
+      "supply_id": "SUP-V3-E12-002",
+      "candidate_id": "CAND-E12V3-002",
+      "batch": "v3",
+      "item_path": "../track2-closure-2026-12-29/supply-v3/items/SUP-V3-E12-002_CAND-E12V3-002.json",
+      "item_file_sha256": "79bc9411ec889358baf15945bb560b6987c4af1b1ca2488766fe73916c49eebb",
+      "quote_sha256": "6ad51271e2b876a95863cf90236c88299eec7b15a9cae95f05e29edec5f48362",
+      "content_fingerprint": "97f14b3f9c3c5686ad9df9dfc23eff708dadd9c4d1e58ea6a9b6b6bc9bfda32b"
+    },
+    {
+      "label_id": "LBL-V3-003",
+      "supply_id": "SUP-V3-E12-003",
+      "candidate_id": "CAND-E12V3-003",
+      "batch": "v3",
+      "item_path": "../track2-closure-2026-12-29/supply-v3/items/SUP-V3-E12-003_CAND-E12V3-003.json",
+      "item_file_sha256": "285b565fb5f55740ef36c2f58f4125ee9a14ac701a1bd5c24066facc531e7488",
+      "quote_sha256": "68c02569affb7d96ad419ea1f925737de4f54aad5608faf850aceef0b89a57fb",
+      "content_fingerprint": "e85152a10810097f3430fd07704a64778164423aacbfa268dd26fb0cc72569e1"
+    },
+    {
+      "label_id": "LBL-V3-004",
+      "supply_id": "SUP-V3-E12-004",
+      "candidate_id": "CAND-E12V3-004",
+      "batch": "v3",
+      "item_path": "../track2-closure-2026-12-29/supply-v3/items/SUP-V3-E12-004_CAND-E12V3-004.json",
+      "item_file_sha256": "2cb9862ee00f52eb02c1a47a4f191ff785c7806e4cdd63ae18b08e4d503cff09",
+      "quote_sha256": "0b288f1dbb6ea87ee41be3597c51724529827af5d93c3824b89f1d93d1f9e89e",
+      "content_fingerprint": "68f6370a4d7b7ab5f2fa3076101fbac79bde0f40b302bfc225c6c26d7896c3f7"
+    },
+    {
+      "label_id": "LBL-V3-005",
+      "supply_id": "SUP-V3-E12-005",
+      "candidate_id": "CAND-E12V3-005",
+      "batch": "v3",
+      "item_path": "../track2-closure-2026-12-29/supply-v3/items/SUP-V3-E12-005_CAND-E12V3-005.json",
+      "item_file_sha256": "efbcf81ad8e284ddd277c7da689bd86094689008c1d7ccfd90a9e11e58a91d30",
+      "quote_sha256": "5d04fd5ba717b3ef12dcdc2d4e2971a74380d1264db5649daa1f00695c105b66",
+      "content_fingerprint": "ce79428ce9353935c6f3a718dad17c72bf4822692fa27db1d2b2a0c462c57dca"
+    },
+    {
+      "label_id": "LBL-V3-006",
+      "supply_id": "SUP-V3-E12-006",
+      "candidate_id": "CAND-E12V3-006",
+      "batch": "v3",
+      "item_path": "../track2-closure-2026-12-29/supply-v3/items/SUP-V3-E12-006_CAND-E12V3-006.json",
+      "item_file_sha256": "78e087a88ce4dabaeeefb4344c32d11ec2bf24634177f83c1ecd38c2b3f23495",
+      "quote_sha256": "f5d3f465db9482a8a357f7968bafa51ffc52c732b21a4a87d11bdb8e775d2093",
+      "content_fingerprint": "b1b3fe47c2c5023b86eec2cb213ea1aabc945e6fcf0379b179e2120ebb930eba"
+    },
+    {
+      "label_id": "LBL-V3-007",
+      "supply_id": "SUP-V3-E12-007",
+      "candidate_id": "CAND-E12V3-007",
+      "batch": "v3",
+      "item_path": "../track2-closure-2026-12-29/supply-v3/items/SUP-V3-E12-007_CAND-E12V3-007.json",
+      "item_file_sha256": "6ac22f21708cc8c4bf61c1c11ebf7b96a28b88f0c4938a53fbe7d9db8bb768a5",
+      "quote_sha256": "0c5e45facb0554188896a72b551dff16cd1b4128b323db7a814ded7fbdf37c4a",
+      "content_fingerprint": "51e6b31a3f19e77dfc18cfd8c0b24a6799b4e1632dc41998fc195b1425c7f4a7"
+    },
+    {
+      "label_id": "LBL-V3-008",
+      "supply_id": "SUP-V3-E12-008",
+      "candidate_id": "CAND-E12V3-008",
+      "batch": "v3",
+      "item_path": "../track2-closure-2026-12-29/supply-v3/items/SUP-V3-E12-008_CAND-E12V3-008.json",
+      "item_file_sha256": "65b825f439468aef2ae1e9cc4dbbd5bca8ba662b9a6703092c8032f9c0eb0cb5",
+      "quote_sha256": "2c9c1e24b82c8d3d51b24a084aa8618759b7017afa96f679353dfe92d104ce8e",
+      "content_fingerprint": "7e553ec1d13e93730175f25e2a1981e40f6131fa35634c1ffb2a101e4787a4fd"
+    },
+    {
+      "label_id": "LBL-V3-009",
+      "supply_id": "SUP-V3-E12-009",
+      "candidate_id": "CAND-E12V3-009",
+      "batch": "v3",
+      "item_path": "../track2-closure-2026-12-29/supply-v3/items/SUP-V3-E12-009_CAND-E12V3-009.json",
+      "item_file_sha256": "9679c101f835518b6a016096b7849bb670a9c8e6a06afbcfd088c824c0b5fd4b",
+      "quote_sha256": "466a9512429f28f9cb4512872bec732fa5a982e647f5da17f126945ca44bdf0f",
+      "content_fingerprint": "5b534a078299070318d280d64f43ebef7a6f5bf404bd663f6c33e7531b7f6da5"
+    },
+    {
+      "label_id": "LBL-V3-010",
+      "supply_id": "SUP-V3-E12-010",
+      "candidate_id": "CAND-E12V3-010",
+      "batch": "v3",
+      "item_path": "../track2-closure-2026-12-29/supply-v3/items/SUP-V3-E12-010_CAND-E12V3-010.json",
+      "item_file_sha256": "5c1f26365ba8684b889e6d920e60f6f21fda5a3ae1f6ec5ea7e4f9be825e0b06",
+      "quote_sha256": "a02291aec8b5a56c7f738cad0062fa79f7dbdf947e6e1368f9504c2375c25f7b",
+      "content_fingerprint": "4924bd44a75e0a74da6bb826592ebd57e76da2b79ccfb4503d76c366ea88a47c"
+    },
+    {
+      "label_id": "LBL-V3-011",
+      "supply_id": "SUP-V3-E12-011",
+      "candidate_id": "CAND-E12V3-011",
+      "batch": "v3",
+      "item_path": "../track2-closure-2026-12-29/supply-v3/items/SUP-V3-E12-011_CAND-E12V3-011.json",
+      "item_file_sha256": "638d2923ebf7e68208e9e2704b165523b9bd1b099ce1a5eef8fdbb4fbdeae1eb",
+      "quote_sha256": "b114bd7d04cb2b6cf44178e4850b5c11b6aac722fef6bbf838dda70f82ca52cb",
+      "content_fingerprint": "a7894f21d7a4e245f170f1c0711ac7aa596194742e38881e2252a1db04f739fe"
+    },
+    {
+      "label_id": "LBL-V3-012",
+      "supply_id": "SUP-V3-E12-012",
+      "candidate_id": "CAND-E12V3-012",
+      "batch": "v3",
+      "item_path": "../track2-closure-2026-12-29/supply-v3/items/SUP-V3-E12-012_CAND-E12V3-012.json",
+      "item_file_sha256": "bb23cac68f53b716360907022ecaac1feb435f84a3d0561e5faeaab9c68b3f66",
+      "quote_sha256": "293a0de97829eead29a45eccfc75dcd10e3ec0c6b02c413672d3acf0ab73f338",
+      "content_fingerprint": "6f834cff0e03a5960ae38f4c7f0b95b34863d791d5c74fb7c78319333bdc00c8"
+    },
+    {
+      "label_id": "LBL-V3-013",
+      "supply_id": "SUP-V3-E12-013",
+      "candidate_id": "CAND-E12V3-013",
+      "batch": "v3",
+      "item_path": "../track2-closure-2026-12-29/supply-v3/items/SUP-V3-E12-013_CAND-E12V3-013.json",
+      "item_file_sha256": "7d53bb06f0dded4f6ed5ca7f1432dd08425dd4421a84b0ffc4f721488b09721b",
+      "quote_sha256": "c90bbe364ffb0f8179be6c0a552ab4c2f1b6099beb5a08e19b3663398edb9362",
+      "content_fingerprint": "c7d25af7854b0568e0705a974c15db5d89605e15f6cd03b5c2c9cc09cb4576ae"
+    },
+    {
+      "label_id": "LBL-V3-014",
+      "supply_id": "SUP-V3-E12-014",
+      "candidate_id": "CAND-E12V3-014",
+      "batch": "v3",
+      "item_path": "../track2-closure-2026-12-29/supply-v3/items/SUP-V3-E12-014_CAND-E12V3-014.json",
+      "item_file_sha256": "09f5ecbddb3b9ddd5b1cc38e44105490f295a4358a44147eb75ab9f7f5264caf",
+      "quote_sha256": "705c5ad371bd7fe7217f98ec4a0667fbbf327b01b00e88a8c800ec990ad42a3b",
+      "content_fingerprint": "caff57e1345211eb953ad8cc2c495dee87f94527964d7535d835419b96ce4872"
+    },
+    {
+      "label_id": "LBL-V3-015",
+      "supply_id": "SUP-V3-E12-015",
+      "candidate_id": "CAND-E12V3-015",
+      "batch": "v3",
+      "item_path": "../track2-closure-2026-12-29/supply-v3/items/SUP-V3-E12-015_CAND-E12V3-015.json",
+      "item_file_sha256": "5ded1422f406716c868becf115bf612ba02afe06a50132de25c8066b41319425",
+      "quote_sha256": "0b4f165af66f28be6e438f29f8e9e34df39ecbbdbff06a2d8749940da295ff25",
+      "content_fingerprint": "d774d291e0722f7811696a3fb4119b545ccddea59c98f3e103a231ece79a12e0"
+    },
+    {
+      "label_id": "LBL-V3-016",
+      "supply_id": "SUP-V3-E12-016",
+      "candidate_id": "CAND-E12V3-016",
+      "batch": "v3",
+      "item_path": "../track2-closure-2026-12-29/supply-v3/items/SUP-V3-E12-016_CAND-E12V3-016.json",
+      "item_file_sha256": "9365c81be41d4f1e2a65a62e2a274a326fe19debf77b8601e6b8a107686b8fa8",
+      "quote_sha256": "507694f21a107af7be7a50133b879cf30680461d3cc19f5455ac94bbfd86ec1e",
+      "content_fingerprint": "8e653a73fd7ce5d1f1b44b7a19491fe4e4fa9312283fcfdcfb5fd6ed5b4b406d"
+    },
+    {
+      "label_id": "LBL-V3-017",
+      "supply_id": "SUP-V3-E12-017",
+      "candidate_id": "CAND-E12V3-017",
+      "batch": "v3",
+      "item_path": "../track2-closure-2026-12-29/supply-v3/items/SUP-V3-E12-017_CAND-E12V3-017.json",
+      "item_file_sha256": "9a70aaaa52d73f9b129d00410c6c4bfcbe0b1f1a3589575689e0bf2cab6aa3dc",
+      "quote_sha256": "7b86f674dc80a2359d1130d2c3e5f1e5e647411d4dbac9d9f186fd7dd927ed14",
+      "content_fingerprint": "78555c937bdb263310db267cc898adaec76a30c5f8742fa7c9cd4ef4c133f458"
+    },
+    {
+      "label_id": "LBL-V3-018",
+      "supply_id": "SUP-V3-E12-018",
+      "candidate_id": "CAND-E12V3-018",
+      "batch": "v3",
+      "item_path": "../track2-closure-2026-12-29/supply-v3/items/SUP-V3-E12-018_CAND-E12V3-018.json",
+      "item_file_sha256": "aab327502cc526962c54d573534827a24d9ae9db6f7fd07ecb3d06096924e697",
+      "quote_sha256": "bb43ce9e185fc749cbfbeab2a5ad109084bcf263721f7e0e133939a1cd82d985",
+      "content_fingerprint": "365a33b9f8f5a8072877721deeb520f92a1ca9d43ea3b9b22d0659940f5efeb8"
+    },
+    {
+      "label_id": "LBL-V3-019",
+      "supply_id": "SUP-V3-E12-019",
+      "candidate_id": "CAND-E12V3-019",
+      "batch": "v3",
+      "item_path": "../track2-closure-2026-12-29/supply-v3/items/SUP-V3-E12-019_CAND-E12V3-019.json",
+      "item_file_sha256": "a8fbddf64f9fb2507564c70f67dcdb4b1d4ddf6d57e51310a4521a3ffca6e264",
+      "quote_sha256": "b84e72bc4460f657e5643f3496e19706426847672e0a36984edb0291766ce3ff",
+      "content_fingerprint": "cb9bd8fdf8f8b825b32586093fba1fc607240b6c564dbce8050dbee0e2694b3d"
+    },
+    {
+      "label_id": "LBL-V3-020",
+      "supply_id": "SUP-V3-E12-020",
+      "candidate_id": "CAND-E12V3-020",
+      "batch": "v3",
+      "item_path": "../track2-closure-2026-12-29/supply-v3/items/SUP-V3-E12-020_CAND-E12V3-020.json",
+      "item_file_sha256": "bb3ae445f58195abd41e96146e863a95fc34bb0df43ee2596834fccc682ddb12",
+      "quote_sha256": "22085582b6469546c1accc1ccc4f9ace0d79b9ab8a6dbb1d64324f8ed8cd43e9",
+      "content_fingerprint": "a524afa76f70090826474a9317973657a6956109d32016340d4fcafefb81c31a"
+    },
+    {
+      "label_id": "LBL-V3-021",
+      "supply_id": "SUP-V3-E12-021",
+      "candidate_id": "CAND-E12V3-021",
+      "batch": "v3",
+      "item_path": "../track2-closure-2026-12-29/supply-v3/items/SUP-V3-E12-021_CAND-E12V3-021.json",
+      "item_file_sha256": "93b3002d61c2c1fc7d64335bd75529b7f20b571a2f1c7e16db4554abaf76232d",
+      "quote_sha256": "5b0e1be9efa6b303a9bf6e89cda4aab8a10a225ce3cd797031989f78ad3cce35",
+      "content_fingerprint": "66ab2d5490a397bbcc2901f2437454b8356a298a3afd729c9e03b98a7ec0b020"
+    },
+    {
+      "label_id": "LBL-V3-022",
+      "supply_id": "SUP-V3-E12-022",
+      "candidate_id": "CAND-E12V3-022",
+      "batch": "v3",
+      "item_path": "../track2-closure-2026-12-29/supply-v3/items/SUP-V3-E12-022_CAND-E12V3-022.json",
+      "item_file_sha256": "d222bb0fe56c931e687ff39d291d9b48cb660bd51dea0373465913b6d1f53eb0",
+      "quote_sha256": "5aee11058e0819707bbf63d8d4973cbfe270d3a6eadb4b1e59e859d8b9ca3093",
+      "content_fingerprint": "aa68a75891c4d3e8111523adb591f69ac2e1efdf60c800b2cbbd9b48fe9dd844"
+    },
+    {
+      "label_id": "LBL-V3-023",
+      "supply_id": "SUP-V3-E12-023",
+      "candidate_id": "CAND-E12V3-023",
+      "batch": "v3",
+      "item_path": "../track2-closure-2026-12-29/supply-v3/items/SUP-V3-E12-023_CAND-E12V3-023.json",
+      "item_file_sha256": "06a610431a8d3f90701e3710539fc607c3ae3d6f403886032ce7bacbf6da7eda",
+      "quote_sha256": "a9b4ed48f2d429ca4788c2f485ad2c4b2205e36e2bc0c2daa3c58cfb65e6e40b",
+      "content_fingerprint": "71eb9973a7a00b49b9193af0ec13e2dd5fa884ecbc682b861ead8933be813951"
+    },
+    {
+      "label_id": "LBL-V3-024",
+      "supply_id": "SUP-V3-E12-024",
+      "candidate_id": "CAND-E12V3-024",
+      "batch": "v3",
+      "item_path": "../track2-closure-2026-12-29/supply-v3/items/SUP-V3-E12-024_CAND-E12V3-024.json",
+      "item_file_sha256": "206670db2bfcf6bfa490f4115704e8388f815f5e7a2bc2cfed12443c52c84be3",
+      "quote_sha256": "855c794f9f315ad55050a9235f54651848d460521b2a8b83103c317d3d835a57",
+      "content_fingerprint": "679a40972bd0c5e562bb85257d336aa99134149d3bf52090cba633ce4a18dfb8"
+    },
+    {
+      "label_id": "LBL-V3-025",
+      "supply_id": "SUP-V3-E12-025",
+      "candidate_id": "CAND-E12V3-025",
+      "batch": "v3",
+      "item_path": "../track2-closure-2026-12-29/supply-v3/items/SUP-V3-E12-025_CAND-E12V3-025.json",
+      "item_file_sha256": "35840335007ca9dffe2bedf79b6f526fb1ccfa1b20d925519663f64e2c5fbebe",
+      "quote_sha256": "7a48d98da9060bbda2389198f24ec3c35ad6db2851df76d258f6d52053991f18",
+      "content_fingerprint": "b89f6cde1749f566c704b40f3ccdbf9e5e3363f21b7ea2d0a17b05de4f49458b"
+    },
+    {
+      "label_id": "LBL-V3-026",
+      "supply_id": "SUP-V3-E12-026",
+      "candidate_id": "CAND-E12V3-026",
+      "batch": "v3",
+      "item_path": "../track2-closure-2026-12-29/supply-v3/items/SUP-V3-E12-026_CAND-E12V3-026.json",
+      "item_file_sha256": "f82c2785b5458331886fe74232ffe3860c705dcdb54ac8cfc5867f561799d37c",
+      "quote_sha256": "686cb238ec26f5bfd301f3d563e61a8d3265107e76863091222df16327054eb5",
+      "content_fingerprint": "d0b5a18e8f3bb735c3c46b11fa5b817d119c3901b01d6169e6a2957d1880af9d"
+    },
+    {
+      "label_id": "LBL-V3-027",
+      "supply_id": "SUP-V3-E12-027",
+      "candidate_id": "CAND-E12V3-027",
+      "batch": "v3",
+      "item_path": "../track2-closure-2026-12-29/supply-v3/items/SUP-V3-E12-027_CAND-E12V3-027.json",
+      "item_file_sha256": "8d855afc80cc44fc887b7d411810fb603f4c8af8a82d0cd0938f58a5c7423c70",
+      "quote_sha256": "a289769900eec34d8a7364dfd7d5c030213986bdc7b3e1ac65a9ca43b121b2de",
+      "content_fingerprint": "5a8353f279b5d5f6e18cbac368667bc349c0d1a7fed2a419f4a7c9dd53be2efa"
+    },
+    {
+      "label_id": "LBL-V3-028",
+      "supply_id": "SUP-V3-E12-028",
+      "candidate_id": "CAND-E12V3-028",
+      "batch": "v3",
+      "item_path": "../track2-closure-2026-12-29/supply-v3/items/SUP-V3-E12-028_CAND-E12V3-028.json",
+      "item_file_sha256": "e9521413177eafc5db1c6be507e319578367bb464b51d6f0e05c483b4a9e6dea",
+      "quote_sha256": "5f51f9a4636612d0e2279dfcbf35b8042987d523def94e492d58cd89b770d439",
+      "content_fingerprint": "5325fdce4836c07d43cfb9b4849814f0f8633864620831b04c7891f96ae9eb46"
+    },
+    {
+      "label_id": "LBL-V3-029",
+      "supply_id": "SUP-V3-E12-029",
+      "candidate_id": "CAND-E12V3-029",
+      "batch": "v3",
+      "item_path": "../track2-closure-2026-12-29/supply-v3/items/SUP-V3-E12-029_CAND-E12V3-029.json",
+      "item_file_sha256": "8b865f3f737ebc4d30b4026e7ec2d4ea017953c734d6dc49750571b53bd6b463",
+      "quote_sha256": "cf634c0e3aa36fc28d18f9502be2ce6475e6a74baa2f3ea6bcfc3296ad89c47f",
+      "content_fingerprint": "f01604cbf9f4f994102d1c22106622c5f03431df90fb89cb342d9351459794e7"
+    },
+    {
+      "label_id": "LBL-V3-030",
+      "supply_id": "SUP-V3-E12-030",
+      "candidate_id": "CAND-E12V3-030",
+      "batch": "v3",
+      "item_path": "../track2-closure-2026-12-29/supply-v3/items/SUP-V3-E12-030_CAND-E12V3-030.json",
+      "item_file_sha256": "b25536ae3dc226934c2162e9277033ace2024e8ef2214c72ba23f3b47e52b21e",
+      "quote_sha256": "1bd4d5108c914370625e1305b9cdeba1f5550d63d4df967f6e3a73b3fc7e68e2",
+      "content_fingerprint": "8d093f111c176e4c24d8b698b5c0aa67a34e78dfead3d9e8ce5f3b31b545969f"
+    },
+    {
+      "label_id": "LBL-V3-031",
+      "supply_id": "SUP-V3-E12-031",
+      "candidate_id": "CAND-E12V3-031",
+      "batch": "v3",
+      "item_path": "../track2-closure-2026-12-29/supply-v3/items/SUP-V3-E12-031_CAND-E12V3-031.json",
+      "item_file_sha256": "298673e7771cf1bee4b1a5afd7039da229301e644141c02bc7556d530846c5b9",
+      "quote_sha256": "214026678efe6af414b312586bf02082a474310664efce29d531249ec13b3604",
+      "content_fingerprint": "59a15b6cdcc19b1272d303021977f7d3a4deb81a5a583da68130be1ccb678410"
+    },
+    {
+      "label_id": "LBL-V3-032",
+      "supply_id": "SUP-V3-E12-032",
+      "candidate_id": "CAND-E12V3-032",
+      "batch": "v3",
+      "item_path": "../track2-closure-2026-12-29/supply-v3/items/SUP-V3-E12-032_CAND-E12V3-032.json",
+      "item_file_sha256": "2663bc753b27d034cb70aea126678e0445f5ca455a973a33dea7f357550d6c58",
+      "quote_sha256": "9c3ee6340a1eb3670f6d4ac36010b1f77dfc93189d1443bba574ea7679b09216",
+      "content_fingerprint": "d5ede60cb5867193603667b9af1b3b37ae8b54f49980899320945c15923c1d05"
+    },
+    {
+      "label_id": "LBL-V3-033",
+      "supply_id": "SUP-V3-E12-033",
+      "candidate_id": "CAND-E12V3-033",
+      "batch": "v3",
+      "item_path": "../track2-closure-2026-12-29/supply-v3/items/SUP-V3-E12-033_CAND-E12V3-033.json",
+      "item_file_sha256": "46e4574c9b9910e9e553b7fe89df5f84a03f3dce1b5252c15d1b93f4306d5856",
+      "quote_sha256": "8c6ba7d481c14b304c7ca7dc94e682ff140c2736811c5aabfc71266c40683e93",
+      "content_fingerprint": "3c0c404d8591d494b17e003b2d1b48e281b9328775c862993cd5caa3b231e0a7"
+    },
+    {
+      "label_id": "LBL-V3-034",
+      "supply_id": "SUP-V3-E12-034",
+      "candidate_id": "CAND-E12V3-034",
+      "batch": "v3",
+      "item_path": "../track2-closure-2026-12-29/supply-v3/items/SUP-V3-E12-034_CAND-E12V3-034.json",
+      "item_file_sha256": "9946dc21bcbaa8e5846da59a0b08adf6bd43271842d859ea559c9360abbeb823",
+      "quote_sha256": "bee70de6aa6e84d6083b03073937db8c3458bfbb283ed7c514719e45d0254451",
+      "content_fingerprint": "f73adc9f6fd03fda977fad4f3bbd6bb5fa53157b07f8c8d0eb9f35c64425a1bc"
+    },
+    {
+      "label_id": "LBL-V3-035",
+      "supply_id": "SUP-V3-E12-035",
+      "candidate_id": "CAND-E12V3-035",
+      "batch": "v3",
+      "item_path": "../track2-closure-2026-12-29/supply-v3/items/SUP-V3-E12-035_CAND-E12V3-035.json",
+      "item_file_sha256": "cf4180827b8b4780b070daad9ad33b69aef25d46d7c4b462beb6651757214364",
+      "quote_sha256": "ee9510a8ee2d9fe6b35ed9933e222dd9601927374e7f4d28f969534603f672cc",
+      "content_fingerprint": "b329c25350fcb8d2cceebefbdc4c847302837f822d40bce300fc15dda5eda7bc"
+    },
+    {
+      "label_id": "LBL-V3-036",
+      "supply_id": "SUP-V3-E12-036",
+      "candidate_id": "CAND-E12V3-036",
+      "batch": "v3",
+      "item_path": "../track2-closure-2026-12-29/supply-v3/items/SUP-V3-E12-036_CAND-E12V3-036.json",
+      "item_file_sha256": "c4f3c04c58de510ff90028bb3f42959b2ec899df0f72c08ee1d0879ee191d0c9",
+      "quote_sha256": "3c1b6d22a696f90241a9aee4144edc804454b8bdb1ef6242288b9192fa26a8dc",
+      "content_fingerprint": "bf90291102587e07dd8f28f730e78b7082a95b6db2307a031fa7567f7c462ecc"
+    },
+    {
+      "label_id": "LBL-V3-037",
+      "supply_id": "SUP-V3-E12-037",
+      "candidate_id": "CAND-E12V3-037",
+      "batch": "v3",
+      "item_path": "../track2-closure-2026-12-29/supply-v3/items/SUP-V3-E12-037_CAND-E12V3-037.json",
+      "item_file_sha256": "c415ef65d861cfc72c6aa4269dc639c1447799888fb6f02e30bffdd3cdf3f6b8",
+      "quote_sha256": "ac8295752d089c0a5668a4c5f73d83e3f469108b63f57574ede3185455dab048",
+      "content_fingerprint": "c108e05b0eeb56b46ccd36f8db464d840792f481123e2ce74de7ec0870607238"
+    },
+    {
+      "label_id": "LBL-V3-038",
+      "supply_id": "SUP-V3-E12-038",
+      "candidate_id": "CAND-E12V3-038",
+      "batch": "v3",
+      "item_path": "../track2-closure-2026-12-29/supply-v3/items/SUP-V3-E12-038_CAND-E12V3-038.json",
+      "item_file_sha256": "f06a201cf306a62aaa51935fe6c67a0feb17fccb63dcb8789664559bdddce4c1",
+      "quote_sha256": "953614a7d5943984959ff9a67d73b3dbbac0e67ef355f54d58e89ced3e8a9d01",
+      "content_fingerprint": "f600cd1904531890bdf91cd9798fb69ba6a326630632679f129212d5efa37178"
+    },
+    {
+      "label_id": "LBL-V3-039",
+      "supply_id": "SUP-V3-E12-039",
+      "candidate_id": "CAND-E12V3-039",
+      "batch": "v3",
+      "item_path": "../track2-closure-2026-12-29/supply-v3/items/SUP-V3-E12-039_CAND-E12V3-039.json",
+      "item_file_sha256": "8e44f164733a29ee226ad15492ea472ebf252e4e5f6e4d21a1247238dea31fd0",
+      "quote_sha256": "2765a3297fea17f7d772f3285725ec85448d6dc21092cc48063f3c80e2d2af6e",
+      "content_fingerprint": "ee11af7a502de1b75c630decc4af14088e2f076edbb8aed1fa46e1c5babc8549"
+    },
+    {
+      "label_id": "LBL-V3-040",
+      "supply_id": "SUP-V3-E12-040",
+      "candidate_id": "CAND-E12V3-040",
+      "batch": "v3",
+      "item_path": "../track2-closure-2026-12-29/supply-v3/items/SUP-V3-E12-040_CAND-E12V3-040.json",
+      "item_file_sha256": "fc8b083892a2af68629eaac78cf420b2a33066de0e225c4fedc0c944f95421a6",
+      "quote_sha256": "86c08b13c3606ba40093c4b852f2cec1eb959cbfc07e177657e3b454a6b3102b",
+      "content_fingerprint": "d299cbe6b535bff5fcceab295d25b2c2347c85e7fa62971404921147a71b3ef7"
+    },
+    {
+      "label_id": "LBL-V3-041",
+      "supply_id": "SUP-V3-E12-041",
+      "candidate_id": "CAND-E12V3-041",
+      "batch": "v3",
+      "item_path": "../track2-closure-2026-12-29/supply-v3/items/SUP-V3-E12-041_CAND-E12V3-041.json",
+      "item_file_sha256": "c455ae62798b1211d273c8da64b17a4f4ff74c4df1e489d2cc91a86146f7159f",
+      "quote_sha256": "d67c75134f21542da25b1afa394fc904447940b7273b9327234355412fe0ebdf",
+      "content_fingerprint": "ac0ee6c5df9fac57a39d7043b1266f2294fbcae2721873055c377f0d5e0737cb"
+    },
+    {
+      "label_id": "LBL-V3-042",
+      "supply_id": "SUP-V3-E12-042",
+      "candidate_id": "CAND-E12V3-042",
+      "batch": "v3",
+      "item_path": "../track2-closure-2026-12-29/supply-v3/items/SUP-V3-E12-042_CAND-E12V3-042.json",
+      "item_file_sha256": "e03c8b69cd0d44147bf7ff07f7be266defa50715bc6c56914d41a56743a4f163",
+      "quote_sha256": "2c9ab70268e7cbe75a7c2bd1de43452ed2c5338721ae03528ade71844e0fa973",
+      "content_fingerprint": "20c842997761402231b13885f2f615602d480c2ec19aa73c1624b3a0a8df66dc"
+    },
+    {
+      "label_id": "LBL-V3-043",
+      "supply_id": "SUP-V3-E12-043",
+      "candidate_id": "CAND-E12V3-043",
+      "batch": "v3",
+      "item_path": "../track2-closure-2026-12-29/supply-v3/items/SUP-V3-E12-043_CAND-E12V3-043.json",
+      "item_file_sha256": "2f317671a87f13a7574adba1ee9dda9c341906bfe38b8fed0e74709f8b52a223",
+      "quote_sha256": "280859a289ca14c0ff142f565aadcea44af1a305896265962c9697223fe133bc",
+      "content_fingerprint": "701895fe6b5f92833826772d884006375df89616ac824c292361a2c1f9696dce"
+    },
+    {
+      "label_id": "LBL-V3-044",
+      "supply_id": "SUP-V3-E12-044",
+      "candidate_id": "CAND-E12V3-044",
+      "batch": "v3",
+      "item_path": "../track2-closure-2026-12-29/supply-v3/items/SUP-V3-E12-044_CAND-E12V3-044.json",
+      "item_file_sha256": "755dfdbda6b520143eeddb99d028e2d58a400dbfac6ba7c307d9d83366aff2cd",
+      "quote_sha256": "82974859fceaa9c8f2075e3a5a187af62f6fe5ee0c9a1407c05e09166f338676",
+      "content_fingerprint": "b7135f723dbe43a45b126cccdd482cce6195bb66bd0f7030d20189000fd90db6"
+    },
+    {
+      "label_id": "LBL-V3-045",
+      "supply_id": "SUP-V3-E12-045",
+      "candidate_id": "CAND-E12V3-045",
+      "batch": "v3",
+      "item_path": "../track2-closure-2026-12-29/supply-v3/items/SUP-V3-E12-045_CAND-E12V3-045.json",
+      "item_file_sha256": "f5a1ddb2d2d2e7d1d0094c6185a2605bbdc7ef34df419339a108f172757b3a80",
+      "quote_sha256": "9a13396ee2bb888d2a0f2aadaae78d99b3d22ab4286a61b8ec057b6694000577",
+      "content_fingerprint": "e9c0daab2eda56df0f2c05ae7e13cb4f88a3867fb505ad375971cf48d180979a"
+    },
+    {
+      "label_id": "LBL-V3-046",
+      "supply_id": "SUP-V3-E12-046",
+      "candidate_id": "CAND-E12V3-046",
+      "batch": "v3",
+      "item_path": "../track2-closure-2026-12-29/supply-v3/items/SUP-V3-E12-046_CAND-E12V3-046.json",
+      "item_file_sha256": "e518b8ce4091a4ef5330bb4115de3e85a99831a580b682a425d241ab4f07fef7",
+      "quote_sha256": "5a5471585a47094f7b541b6a302da19ad3b10cbe75d05d87e397d0ea05894c75",
+      "content_fingerprint": "4c1fea766685268b544317f16c29efabc0cb02d30ccdb4f8c78e0b97e5db6bd3"
+    },
+    {
+      "label_id": "LBL-V3-047",
+      "supply_id": "SUP-V3-E12-047",
+      "candidate_id": "CAND-E12V3-047",
+      "batch": "v3",
+      "item_path": "../track2-closure-2026-12-29/supply-v3/items/SUP-V3-E12-047_CAND-E12V3-047.json",
+      "item_file_sha256": "600958dda970d36985c465a5fc1839eddbee9edafbe88e63df9fa3651aa11e8e",
+      "quote_sha256": "97ed0db82d4081d2928363ca0e3295c1b903cde7bd719f04fb1f157b51009e2a",
+      "content_fingerprint": "fafaa91cbfbc65a08683c49e5b9a9f85656c9178b8f0ffbf79031eef7b10eb8f"
+    },
+    {
+      "label_id": "LBL-V3-048",
+      "supply_id": "SUP-V3-E12-048",
+      "candidate_id": "CAND-E12V3-048",
+      "batch": "v3",
+      "item_path": "../track2-closure-2026-12-29/supply-v3/items/SUP-V3-E12-048_CAND-E12V3-048.json",
+      "item_file_sha256": "316303182e59917f36b0eb4afb3e6c5d51006518de488571af5dfab82f494843",
+      "quote_sha256": "857898646dcc706247b7e63cdfa430d618cdfaaaadae0e5862d363e859f1b042",
+      "content_fingerprint": "264c7fa1b2baca39ce9e228b37c603789308cb79ada7b09b99f99c909ed2761b"
+    },
+    {
+      "label_id": "LBL-V3-049",
+      "supply_id": "SUP-V3-E12-049",
+      "candidate_id": "CAND-E12V3-049",
+      "batch": "v3",
+      "item_path": "../track2-closure-2026-12-29/supply-v3/items/SUP-V3-E12-049_CAND-E12V3-049.json",
+      "item_file_sha256": "7f66caeb8c2713104ab95d877707717a75b9408617b41de03f8fd7a2dafa8f9b",
+      "quote_sha256": "f8388f9c77cf40ee7d681db7631e23bd30e65c5236ee3b88dc72a81af89c9695",
+      "content_fingerprint": "9564125f9b08f54fbbd0c78fed3c77fbe28863f47bc648f6d9b013046cdc8f3b"
+    },
+    {
+      "label_id": "LBL-V3-050",
+      "supply_id": "SUP-V3-E12-050",
+      "candidate_id": "CAND-E12V3-050",
+      "batch": "v3",
+      "item_path": "../track2-closure-2026-12-29/supply-v3/items/SUP-V3-E12-050_CAND-E12V3-050.json",
+      "item_file_sha256": "896d10c89bfcf1ffe6f251eee91919f5ec6c8431918077a8a528bc3534101b4e",
+      "quote_sha256": "9f19c93bea100043f019000985e679705a8e854bc64da725985f344117869935",
+      "content_fingerprint": "f24fb903421bed6a0eba4ae68957cfbdae8d0d3bd452a77dcb8dbc087b518593"
+    },
+    {
+      "label_id": "LBL-V3-051",
+      "supply_id": "SUP-V3-E12-051",
+      "candidate_id": "CAND-E12V3-051",
+      "batch": "v3",
+      "item_path": "../track2-closure-2026-12-29/supply-v3/items/SUP-V3-E12-051_CAND-E12V3-051.json",
+      "item_file_sha256": "ade4f1a7a0b1f1d5ae334656ca35ae98e4903d99db74a7bf8717ecbdfa273b5d",
+      "quote_sha256": "5a9764be6c2a741315dbf521acba1ee4e7a2a579827998f8f4ddac627ef88678",
+      "content_fingerprint": "5e858fdd417aed76c4c5ade05e0892b1b6ca52f594e3d1b6c3531c654f8b4645"
+    },
+    {
+      "label_id": "LBL-V3-052",
+      "supply_id": "SUP-V3-E12-052",
+      "candidate_id": "CAND-E12V3-052",
+      "batch": "v3",
+      "item_path": "../track2-closure-2026-12-29/supply-v3/items/SUP-V3-E12-052_CAND-E12V3-052.json",
+      "item_file_sha256": "f5767b155334df98211f2750e4dafab67014fae05763b6001a9442ddc1b7b852",
+      "quote_sha256": "2461dad5fa690ed40a40e5e472de277974e3782aaf565006637ce35530a1792b",
+      "content_fingerprint": "f5bb84189f67d384944619b8daa736d9372d8a1540cea52411f07b93ba139331"
+    },
+    {
+      "label_id": "LBL-V3-053",
+      "supply_id": "SUP-V3-E12-053",
+      "candidate_id": "CAND-E12V3-053",
+      "batch": "v3",
+      "item_path": "../track2-closure-2026-12-29/supply-v3/items/SUP-V3-E12-053_CAND-E12V3-053.json",
+      "item_file_sha256": "f89b877941eda703b8ae7653c1ce7b435e06d1e7db41127acfcfbde5c6ebd0ad",
+      "quote_sha256": "b6b6d395f7c2de913f4e9a4590eb0549c61a819804675b6ff88610f75150594e",
+      "content_fingerprint": "dfbfb4260fc998b5443a96b6881a9e4f7e8c42e98834cd2ed5edd9f0575fa746"
+    },
+    {
+      "label_id": "LBL-V3-054",
+      "supply_id": "SUP-V3-E12-054",
+      "candidate_id": "CAND-E12V3-054",
+      "batch": "v3",
+      "item_path": "../track2-closure-2026-12-29/supply-v3/items/SUP-V3-E12-054_CAND-E12V3-054.json",
+      "item_file_sha256": "e4b83553dbf8ece2917eabbf4030e34e90a24e721cb8d6db0f43b60bb5e52e72",
+      "quote_sha256": "1893f5b4271bf7882bdc2fea5aff0e0a615da84aa50ef0fce12b0d301cdb168e",
+      "content_fingerprint": "bc32f687e1071d109db654e198a986d8d15df7cb31e6593f13c1af27804bd899"
+    },
+    {
+      "label_id": "LBL-V3-055",
+      "supply_id": "SUP-V3-E12-055",
+      "candidate_id": "CAND-E12V3-055",
+      "batch": "v3",
+      "item_path": "../track2-closure-2026-12-29/supply-v3/items/SUP-V3-E12-055_CAND-E12V3-055.json",
+      "item_file_sha256": "3d166b8b51747c0b3277c1699d61aafbbc0878c3fa17cd1d85cc98c72004fae3",
+      "quote_sha256": "8e985e6154652decb6c36b974e6bd3fe00e1b9300205cc0e60a7b8d5903edacc",
+      "content_fingerprint": "7d2a6168cf5e223b9bf0f33123afd4282fd4ce4adbf9075004c3126a16e46712"
+    },
+    {
+      "label_id": "LBL-V3-056",
+      "supply_id": "SUP-V3-E12-056",
+      "candidate_id": "CAND-E12V3-056",
+      "batch": "v3",
+      "item_path": "../track2-closure-2026-12-29/supply-v3/items/SUP-V3-E12-056_CAND-E12V3-056.json",
+      "item_file_sha256": "6799bf0e602526c703653ecb39530930c82d859560b953e40ac2f2843fc6f518",
+      "quote_sha256": "95dacc1498e45ff183c71f38f9eed5d04f431edfed03a2dff3a0baaf4233cf7d",
+      "content_fingerprint": "363b53e1336a3491831a79a96142f2952a1247ef6f28578521f3b560b5845816"
+    },
+    {
+      "label_id": "LBL-V3-057",
+      "supply_id": "SUP-V3-E12-057",
+      "candidate_id": "CAND-E12V3-057",
+      "batch": "v3",
+      "item_path": "../track2-closure-2026-12-29/supply-v3/items/SUP-V3-E12-057_CAND-E12V3-057.json",
+      "item_file_sha256": "2e3835d6006da5b293d7bdb94947fc6d58e3f6207c6c09a1b7369842bd12495c",
+      "quote_sha256": "fa0e9ed6da1ceccc11b8e3066e61a3b914aa9131a54e83fb029465bfadcfb812",
+      "content_fingerprint": "29d5c62f77d131cb6a0d36e2159ea4cbcff57f1331586c1de951f7f270b34aff"
+    },
+    {
+      "label_id": "LBL-V3-058",
+      "supply_id": "SUP-V3-E12-058",
+      "candidate_id": "CAND-E12V3-058",
+      "batch": "v3",
+      "item_path": "../track2-closure-2026-12-29/supply-v3/items/SUP-V3-E12-058_CAND-E12V3-058.json",
+      "item_file_sha256": "61ba055c868781d6e72daf7be2c3f01f85c6b55392097736a62e999b5c360e06",
+      "quote_sha256": "05a0d00f6dfb886bb0e69cb955a7054183a1977d4bb7b59e6cf3398dfb7f6792",
+      "content_fingerprint": "573fddd206494c736df143f0e452a8a9e8b650d983190d80aad25dbb7b6a2370"
+    },
+    {
+      "label_id": "LBL-V3-059",
+      "supply_id": "SUP-V3-E12-059",
+      "candidate_id": "CAND-E12V3-059",
+      "batch": "v3",
+      "item_path": "../track2-closure-2026-12-29/supply-v3/items/SUP-V3-E12-059_CAND-E12V3-059.json",
+      "item_file_sha256": "0c1dfd0ba01f2bf8af5618aa02799714bf6ba9599ffaf7cc4234215e0abb5939",
+      "quote_sha256": "d3eecdefe2e0199864f7490029d871295951543ddcc38401e279f5f5fdaa4608",
+      "content_fingerprint": "6b23c96883aac42adcb7fb4db425c312e5b2a08fa1c52b0796e98c2bde5024ac"
+    },
+    {
+      "label_id": "LBL-V3-060",
+      "supply_id": "SUP-V3-E12-060",
+      "candidate_id": "CAND-E12V3-060",
+      "batch": "v3",
+      "item_path": "../track2-closure-2026-12-29/supply-v3/items/SUP-V3-E12-060_CAND-E12V3-060.json",
+      "item_file_sha256": "33f9f7f42ae826a319547ef432f6166863d42931e0590ecea5c6f5f5e21e1246",
+      "quote_sha256": "9cca35d94156b0cdd1248344ab73d3f287453148394f0664a8de1e77790c9733",
+      "content_fingerprint": "09922496b631eedafb48167d453c8b246c3c2bc222530218bd842a5094b0e663"
+    },
+    {
+      "label_id": "LBL-V3-061",
+      "supply_id": "SUP-V3-E12-061",
+      "candidate_id": "CAND-E12V3-061",
+      "batch": "v3",
+      "item_path": "../track2-closure-2026-12-29/supply-v3/items/SUP-V3-E12-061_CAND-E12V3-061.json",
+      "item_file_sha256": "f54c6cef871fcd1e8c45c261cb6faf9783e8894673ddc55bea1d415a96a0e269",
+      "quote_sha256": "510745db5cddcae52b31be7dc4ab0f2b7a4b069fda781b9b409a1a12907733b6",
+      "content_fingerprint": "78f2d97bd3b8797c41447f8c0efefb3a32146cd1f427f9a7245049cd417a2b0c"
+    },
+    {
+      "label_id": "LBL-V3-062",
+      "supply_id": "SUP-V3-E12-062",
+      "candidate_id": "CAND-E12V3-062",
+      "batch": "v3",
+      "item_path": "../track2-closure-2026-12-29/supply-v3/items/SUP-V3-E12-062_CAND-E12V3-062.json",
+      "item_file_sha256": "507cf3f157a0fc623bd03bac6635566ae1b9b2c72dee3ef64b2a34c5c536be3f",
+      "quote_sha256": "c2404f44672b105b8ed41380788102ff41ba70369a4fbc5fa1bc10a27c498db6",
+      "content_fingerprint": "2b22ad5da47bfd4effa03cdd6c9fa4953164a729924889364378e19fcd80174b"
+    },
+    {
+      "label_id": "LBL-V3-063",
+      "supply_id": "SUP-V3-E12-063",
+      "candidate_id": "CAND-E12V3-063",
+      "batch": "v3",
+      "item_path": "../track2-closure-2026-12-29/supply-v3/items/SUP-V3-E12-063_CAND-E12V3-063.json",
+      "item_file_sha256": "050da49adc0a336a27b89a1030d352c60a0f6ea2bb40851fd502deaa6b34347b",
+      "quote_sha256": "7dfbbc9502b1739a6099dec349a36697e933f0545c1a1d8851b86295f9aa01e3",
+      "content_fingerprint": "073fe1254a8b10fc48420b6d20433d224fbd45acb22e5c35063d3469617d8d4b"
+    },
+    {
+      "label_id": "LBL-V3-064",
+      "supply_id": "SUP-V3-E12-064",
+      "candidate_id": "CAND-E12V3-064",
+      "batch": "v3",
+      "item_path": "../track2-closure-2026-12-29/supply-v3/items/SUP-V3-E12-064_CAND-E12V3-064.json",
+      "item_file_sha256": "68c1b975868d0733b18d07375694820f35b0c41f0279825acc85a9e25ba48963",
+      "quote_sha256": "2f3ceeb80eb3326647fc8fcec8d07fd39691dded7ed8fc0e4f082016a0e40fd0",
+      "content_fingerprint": "3aacf4a77d2e9e517abf26dea7a708c8648cac37066b8e7142a9ec220a17808b"
+    },
+    {
+      "label_id": "LBL-V3-065",
+      "supply_id": "SUP-V3-E12-065",
+      "candidate_id": "CAND-E12V3-065",
+      "batch": "v3",
+      "item_path": "../track2-closure-2026-12-29/supply-v3/items/SUP-V3-E12-065_CAND-E12V3-065.json",
+      "item_file_sha256": "4c49d8b459fe1b0aed346df1d09b936b84f88e8eaefe660d0e8acfb2bf64f224",
+      "quote_sha256": "4b6b72220f83d0a3c812a96805cfd4af69cf04775564a67255f25b517545dcb7",
+      "content_fingerprint": "98018cf7b8f566539e3a02814b9dd62b19670604f42cab182638bb1d4a4e1ae0"
+    },
+    {
+      "label_id": "LBL-V3-066",
+      "supply_id": "SUP-V3-E12-066",
+      "candidate_id": "CAND-E12V3-066",
+      "batch": "v3",
+      "item_path": "../track2-closure-2026-12-29/supply-v3/items/SUP-V3-E12-066_CAND-E12V3-066.json",
+      "item_file_sha256": "bd2fa79353ab477637231289cb2c99d8e8e4c0b5bc33f63c5ce08a4623b70360",
+      "quote_sha256": "59b73c50ad2cd9410c44237f45f98e0425532fd8a61ac710cf060bfe4c12c1ad",
+      "content_fingerprint": "8a524557df85847876d4e2aaa5ce5c195fa90355fce47a37942af0702b4d2841"
+    },
+    {
+      "label_id": "LBL-V3-067",
+      "supply_id": "SUP-V3-E12-067",
+      "candidate_id": "CAND-E12V3-067",
+      "batch": "v3",
+      "item_path": "../track2-closure-2026-12-29/supply-v3/items/SUP-V3-E12-067_CAND-E12V3-067.json",
+      "item_file_sha256": "0455992b2bc2dfcca2dc183845eacbfdce5f28959a1ae526cd92f1f593dd2b8c",
+      "quote_sha256": "b8875292133f78c696b70da3ba2cc132659fdd2c9477ab5055c6ffcb6e323677",
+      "content_fingerprint": "47a7cf44027f510055515d81c05714b0b1789cd11dbff699ba05996fa24cc2e5"
+    },
+    {
+      "label_id": "LBL-V3-068",
+      "supply_id": "SUP-V3-E12-068",
+      "candidate_id": "CAND-E12V3-068",
+      "batch": "v3",
+      "item_path": "../track2-closure-2026-12-29/supply-v3/items/SUP-V3-E12-068_CAND-E12V3-068.json",
+      "item_file_sha256": "23484535b28e9e1ac46c006cd74aec04c28360437d85e0721587c2436cec6593",
+      "quote_sha256": "8214889ad171466815b1cda317758524e3b700ab780119339dc2b163aa423956",
+      "content_fingerprint": "4fb0aee3b510e0ae8574feb511763c22f7b7a252a0653710cf922abeb28ad59c"
+    },
+    {
+      "label_id": "LBL-V3-069",
+      "supply_id": "SUP-V3-E12-069",
+      "candidate_id": "CAND-E12V3-069",
+      "batch": "v3",
+      "item_path": "../track2-closure-2026-12-29/supply-v3/items/SUP-V3-E12-069_CAND-E12V3-069.json",
+      "item_file_sha256": "f823983bdb6541043a6d31cb1c85c171ff682386ae00319347240c4827509398",
+      "quote_sha256": "b5def5f55eb579019cd61493a1a8207ff9c8c051fa6f2219bab7ae0336252989",
+      "content_fingerprint": "519c0241a12092d2d48f2c7c41862937b29af356df09f4d44154dfdd57f4ea6c"
+    },
+    {
+      "label_id": "LBL-V3-070",
+      "supply_id": "SUP-V3-E12-070",
+      "candidate_id": "CAND-E12V3-070",
+      "batch": "v3",
+      "item_path": "../track2-closure-2026-12-29/supply-v3/items/SUP-V3-E12-070_CAND-E12V3-070.json",
+      "item_file_sha256": "a2ed872391e73dc8c9d88f560f8a665ff7f6e7e822a60ce7c36ab177bb2575c6",
+      "quote_sha256": "a1bd4c9df7aaa6e6fc3e16f9941398b980d46043e18bc66c8842e1a08fd38ca9",
+      "content_fingerprint": "ffbeb090b474aed7179ce99b9792b32eafd75b63155141af08b19273445128bd"
+    },
+    {
+      "label_id": "LBL-V3-071",
+      "supply_id": "SUP-V3-E12-071",
+      "candidate_id": "CAND-E12V3-071",
+      "batch": "v3",
+      "item_path": "../track2-closure-2026-12-29/supply-v3/items/SUP-V3-E12-071_CAND-E12V3-071.json",
+      "item_file_sha256": "ef34093650aa28470fcccc0597576e2d84c37ad62f73503aefa600088676942a",
+      "quote_sha256": "d2f15a04efc94e7b0e92a7c3402aa238ef35d8514d7103ef5e9cccbd9450696c",
+      "content_fingerprint": "7ddcbc9ed12cd2076c208f411a9e0259ea52b3148664e7a06bda88f3c7c5e745"
+    },
+    {
+      "label_id": "LBL-V3-072",
+      "supply_id": "SUP-V3-E12-072",
+      "candidate_id": "CAND-E12V3-072",
+      "batch": "v3",
+      "item_path": "../track2-closure-2026-12-29/supply-v3/items/SUP-V3-E12-072_CAND-E12V3-072.json",
+      "item_file_sha256": "0772ab777d81b9da3fb29052afb80febda3bebf9ce3b212f17582edcef8553a7",
+      "quote_sha256": "fe83d5697b4688497dd929e579bbe39c1529646d8e398056016b5cf953a826fd",
+      "content_fingerprint": "b021b30d6ebb650a0e792b6b77e71ec6aeb8818842b22fbf317dda540d9303d3"
+    },
+    {
+      "label_id": "LBL-V3-073",
+      "supply_id": "SUP-V3-E12-073",
+      "candidate_id": "CAND-E12V3-073",
+      "batch": "v3",
+      "item_path": "../track2-closure-2026-12-29/supply-v3/items/SUP-V3-E12-073_CAND-E12V3-073.json",
+      "item_file_sha256": "b3a206b9c080527ad805627be3c5645b8f77774f76256099f450f59b69bcd28b",
+      "quote_sha256": "b046844058c9139cfabf211e93be63670d5df24b59731aa4ae36e498f6024c24",
+      "content_fingerprint": "c5f213d30eb9ae66bfa4fadf2960ce21723c78bc19f38d2e1376135d15953731"
+    },
+    {
+      "label_id": "LBL-V3-074",
+      "supply_id": "SUP-V3-E12-074",
+      "candidate_id": "CAND-E12V3-074",
+      "batch": "v3",
+      "item_path": "../track2-closure-2026-12-29/supply-v3/items/SUP-V3-E12-074_CAND-E12V3-074.json",
+      "item_file_sha256": "b6580be29f3fda16be0ae8363079751ca7a1b3d06d559dac7ff84914d04cfdd2",
+      "quote_sha256": "bb57ed6fd81828975adebee1c9b571d63762fb3508fe195edb67fcf91dd1a8fe",
+      "content_fingerprint": "0e14330073b27a0196b962ad89942473ed192611bc0f406d8132a75aefd4511c"
+    },
+    {
+      "label_id": "LBL-V3-075",
+      "supply_id": "SUP-V3-E12-075",
+      "candidate_id": "CAND-E12V3-075",
+      "batch": "v3",
+      "item_path": "../track2-closure-2026-12-29/supply-v3/items/SUP-V3-E12-075_CAND-E12V3-075.json",
+      "item_file_sha256": "09ef509ed7b82c3d3f25bfd6c250b8a1cef52355544364839661e4402ed34e3f",
+      "quote_sha256": "c4bd076c5919f2be1ad4767be91390e01e6a47c1e45570316f2c5ce68bde44e8",
+      "content_fingerprint": "562b0bc722bdfc4ab912d804e198e30cfbb318628a058eaa66e83f98e6b11898"
+    },
+    {
+      "label_id": "LBL-V3-076",
+      "supply_id": "SUP-V3-E12-076",
+      "candidate_id": "CAND-E12V3-076",
+      "batch": "v3",
+      "item_path": "../track2-closure-2026-12-29/supply-v3/items/SUP-V3-E12-076_CAND-E12V3-076.json",
+      "item_file_sha256": "05825fa82bc22c1411d613998659cb09dea6b0094adf47dff947262601bcdba0",
+      "quote_sha256": "15b69789573fc83c9b0e82f067e017ec51612a2937adb3f1864027eed4e78e03",
+      "content_fingerprint": "a16248e6bf0be22998eb7c5388a82c8084f55f86c8742ba4b47099758d02620a"
+    },
+    {
+      "label_id": "LBL-V3-077",
+      "supply_id": "SUP-V3-E12-077",
+      "candidate_id": "CAND-E12V3-077",
+      "batch": "v3",
+      "item_path": "../track2-closure-2026-12-29/supply-v3/items/SUP-V3-E12-077_CAND-E12V3-077.json",
+      "item_file_sha256": "7424b37e493d932a1c519378fc49cbe88b356f086c1f1dc1ee189e8558b1791d",
+      "quote_sha256": "43775763c67e4d6153c846dbc59c286b62b3fc6f52e0985c2b40af6bf60734cd",
+      "content_fingerprint": "31d615ffedba9629f0f82f7acc72c476c690053d57352b7555824c880aa6df44"
+    },
+    {
+      "label_id": "LBL-V3-078",
+      "supply_id": "SUP-V3-E12-078",
+      "candidate_id": "CAND-E12V3-078",
+      "batch": "v3",
+      "item_path": "../track2-closure-2026-12-29/supply-v3/items/SUP-V3-E12-078_CAND-E12V3-078.json",
+      "item_file_sha256": "4bfd7b564f0e4c0ee3b90bd0175f4169dc92909b6fe1fe1ba4db54a255ee3cb4",
+      "quote_sha256": "aed01d3fc7ac2a0e0f81d89221aac2c63bb2a4e835dbdbb2a83bca25dda305c5",
+      "content_fingerprint": "587f3e7d0e9a824c9fa795ed57eff51d6dbb09712c1dfdc4c41654fbed9acaba"
+    },
+    {
+      "label_id": "LBL-V3-079",
+      "supply_id": "SUP-V3-E12-079",
+      "candidate_id": "CAND-E12V3-079",
+      "batch": "v3",
+      "item_path": "../track2-closure-2026-12-29/supply-v3/items/SUP-V3-E12-079_CAND-E12V3-079.json",
+      "item_file_sha256": "c3fa217509510d29bfb36615acca6f402abb4cb14ea3d3ee600832b3ef582410",
+      "quote_sha256": "aa2d0431a29e6b032bc4809d08c75c8416223fca8a6e16e57903efca92c34c4b",
+      "content_fingerprint": "5f8f67325e3efce6666db20319cc6a03da7daffc57607b59fa0403f1b4a3e868"
+    },
+    {
+      "label_id": "LBL-V3-080",
+      "supply_id": "SUP-V3-E12-080",
+      "candidate_id": "CAND-E12V3-080",
+      "batch": "v3",
+      "item_path": "../track2-closure-2026-12-29/supply-v3/items/SUP-V3-E12-080_CAND-E12V3-080.json",
+      "item_file_sha256": "9538b142e0b8fcef38a75da3f5f6f0af6b0039319c0470659c01a464ba5476fa",
+      "quote_sha256": "35bb2ea3b359c4a398f6af8c15af9dcc857e971363143d60bc2404561c5a6028",
+      "content_fingerprint": "80e91fce89340a950e28971d444d83af92a8da85265177cc7551207dd7c9dcfb"
+    },
+    {
+      "label_id": "LBL-V3-081",
+      "supply_id": "SUP-V3-E12-081",
+      "candidate_id": "CAND-E12V3-081",
+      "batch": "v3",
+      "item_path": "../track2-closure-2026-12-29/supply-v3/items/SUP-V3-E12-081_CAND-E12V3-081.json",
+      "item_file_sha256": "3beda1b86cfd1807934d3b6e55900f6ecb0e5d251b45a1dd8d3350941e7e2b24",
+      "quote_sha256": "96ff95ea7ed9f18838249f1e36c67667161d36821844592b07fe9dcd89f7afd5",
+      "content_fingerprint": "c75af9f40653d7e8cd8a0ede527c940f4828ef3a3e8eaba9a02f3913b52e55cb"
+    },
+    {
+      "label_id": "LBL-V3-082",
+      "supply_id": "SUP-V3-E12-082",
+      "candidate_id": "CAND-E12V3-082",
+      "batch": "v3",
+      "item_path": "../track2-closure-2026-12-29/supply-v3/items/SUP-V3-E12-082_CAND-E12V3-082.json",
+      "item_file_sha256": "d89e80de34f2d21a090c622a9c7f432f59fbe4ef56002d7932077d332926d75b",
+      "quote_sha256": "355cb871395fa75333fe5ed86257983845730d2b9c4467e413dba5d7968db78a",
+      "content_fingerprint": "1443173d8b46de6f93a607ae932ac4d8813e24fbb9a662ae7e348877a8d19be7"
+    },
+    {
+      "label_id": "LBL-V3-083",
+      "supply_id": "SUP-V3-E12-083",
+      "candidate_id": "CAND-E12V3-083",
+      "batch": "v3",
+      "item_path": "../track2-closure-2026-12-29/supply-v3/items/SUP-V3-E12-083_CAND-E12V3-083.json",
+      "item_file_sha256": "bbc4acc54ab5a12df9cf8dc68eef10e8e018329a2e4d1e272ef81d29a055ac67",
+      "quote_sha256": "e15c18c8e7808b3b6e6a3512087cef05f4bbf3f8cca2ddd6d49805a87dcb4d02",
+      "content_fingerprint": "549d7d071a8712b29d9a55e1197e192fc40ffaf0159f596569293c013ebceeaa"
+    },
+    {
+      "label_id": "LBL-V3-084",
+      "supply_id": "SUP-V3-E12-084",
+      "candidate_id": "CAND-E12V3-084",
+      "batch": "v3",
+      "item_path": "../track2-closure-2026-12-29/supply-v3/items/SUP-V3-E12-084_CAND-E12V3-084.json",
+      "item_file_sha256": "3cf87e85eed97314404d32be30c7aff9ce5ab079cb9324501eb11c9493d630d2",
+      "quote_sha256": "49a60cfe2475d72622ba059426eb31990c772810cb83203682a215d79beccf96",
+      "content_fingerprint": "689fd6b182f27b160697bdc216197af17235e106710543fe6f442b26612e61a4"
+    },
+    {
+      "label_id": "LBL-V3-085",
+      "supply_id": "SUP-V3-E12-085",
+      "candidate_id": "CAND-E12V3-085",
+      "batch": "v3",
+      "item_path": "../track2-closure-2026-12-29/supply-v3/items/SUP-V3-E12-085_CAND-E12V3-085.json",
+      "item_file_sha256": "135c3a25ae28919ab56e17ded5fe5919cc71fae499cbc3951bac3c8c5e21c6b9",
+      "quote_sha256": "f3564d2128038d89bda83e5d0059b920f828abca2fe77ff94540ddae3dd71fe9",
+      "content_fingerprint": "63d68251042207bd6f300ae110cf45d76f0fef37b7295cacf51fa06134820bca"
+    },
+    {
+      "label_id": "LBL-V3-086",
+      "supply_id": "SUP-V3-E12-086",
+      "candidate_id": "CAND-E12V3-086",
+      "batch": "v3",
+      "item_path": "../track2-closure-2026-12-29/supply-v3/items/SUP-V3-E12-086_CAND-E12V3-086.json",
+      "item_file_sha256": "cf29bb3a83366538675fca916775e48cf182b4976083c2bdd4990a698867a87c",
+      "quote_sha256": "44d6f40fe99b4777886f121e0846a0215dd135f31a0b4a32a0234560960988c9",
+      "content_fingerprint": "319ffff7b6b6ffa577aa24bb9afef29dca512879d3bde16d1132fb17b900aa45"
+    },
+    {
+      "label_id": "LBL-V3-087",
+      "supply_id": "SUP-V3-E12-087",
+      "candidate_id": "CAND-E12V3-087",
+      "batch": "v3",
+      "item_path": "../track2-closure-2026-12-29/supply-v3/items/SUP-V3-E12-087_CAND-E12V3-087.json",
+      "item_file_sha256": "3ad1881050191a4a97d1b8d2b8ac3193b4c6c3ab7b5ae480114b68c747836460",
+      "quote_sha256": "81e7d7216f46a19edbf59db4c5ac16468cf29f7a2b93566678f9a01a42a7e0a4",
+      "content_fingerprint": "0398bc13a5d827ce9ced0b6cd31f8bbeea751ef86eb41258da55350363ec1c06"
+    },
+    {
+      "label_id": "LBL-V3-088",
+      "supply_id": "SUP-V3-E12-088",
+      "candidate_id": "CAND-E12V3-088",
+      "batch": "v3",
+      "item_path": "../track2-closure-2026-12-29/supply-v3/items/SUP-V3-E12-088_CAND-E12V3-088.json",
+      "item_file_sha256": "617152644f87b7a4a03ae71e39975dcae6aa1d101bbe4a52d282a34e29e290b5",
+      "quote_sha256": "45a125c465e2a7e2b7b22808a16f333a7487ba50461df2818421c8d40a12c975",
+      "content_fingerprint": "1f0376b0429aa81ca5d03c343b5fcb6997b2675b4292d12e3babbd53a876b69f"
+    },
+    {
+      "label_id": "LBL-V3-089",
+      "supply_id": "SUP-V3-E12-089",
+      "candidate_id": "CAND-E12V3-089",
+      "batch": "v3",
+      "item_path": "../track2-closure-2026-12-29/supply-v3/items/SUP-V3-E12-089_CAND-E12V3-089.json",
+      "item_file_sha256": "d4aa482abc87582e0f1c1df9da066816b359bdceec50b3696297318974c68666",
+      "quote_sha256": "67db9b38505dac5ec175d0fbb00f918359f5b68373d049e7c17373adf7a7d676",
+      "content_fingerprint": "cb9a319a7c69b02864274e8423b6e1f92010e8e6c9dd8ad1be8aab35483339be"
+    },
+    {
+      "label_id": "LBL-V3-090",
+      "supply_id": "SUP-V3-E12-090",
+      "candidate_id": "CAND-E12V3-090",
+      "batch": "v3",
+      "item_path": "../track2-closure-2026-12-29/supply-v3/items/SUP-V3-E12-090_CAND-E12V3-090.json",
+      "item_file_sha256": "1aed78d9b669bc20726e322b5d0b1a1dc133aea5f31f713ede4e2e9bb98855f1",
+      "quote_sha256": "7c9baa41e91b8144b0f018125246fc9cbe3c39a43d7e38b98a3d37da48b0a358",
+      "content_fingerprint": "2a5decce19256d8453b758834608919f6f6182c1a95f875a564da2621911ff12"
+    },
+    {
+      "label_id": "LBL-V3-091",
+      "supply_id": "SUP-V3-E12-091",
+      "candidate_id": "CAND-E12V3-091",
+      "batch": "v3",
+      "item_path": "../track2-closure-2026-12-29/supply-v3/items/SUP-V3-E12-091_CAND-E12V3-091.json",
+      "item_file_sha256": "c125dab7dd5701b50ee45ef8b4f3631b25d510831cef11fb52cf6f154e55d32b",
+      "quote_sha256": "aa34f79f6ffc12c06e87ccfc847555ddf2631126677c45cc463d98a241dc109d",
+      "content_fingerprint": "9aee7e3ff85ac37482d273e439378cc0838fa09190c1e39097f1eebf08699702"
+    },
+    {
+      "label_id": "LBL-V3-092",
+      "supply_id": "SUP-V3-E12-092",
+      "candidate_id": "CAND-E12V3-092",
+      "batch": "v3",
+      "item_path": "../track2-closure-2026-12-29/supply-v3/items/SUP-V3-E12-092_CAND-E12V3-092.json",
+      "item_file_sha256": "3f04196900e324a34a9c00cc9d3eadf4e7f41b48fe812c6fce6fdbbfd0d26318",
+      "quote_sha256": "74e38db718a24cad1a8224657e4757c5d82db38b79465122ed213100a440c36f",
+      "content_fingerprint": "68f0502560cfc334d214643fee019d1c56059f91f366205d2a0497717b9049ac"
+    },
+    {
+      "label_id": "LBL-V3-093",
+      "supply_id": "SUP-V3-E12-093",
+      "candidate_id": "CAND-E12V3-093",
+      "batch": "v3",
+      "item_path": "../track2-closure-2026-12-29/supply-v3/items/SUP-V3-E12-093_CAND-E12V3-093.json",
+      "item_file_sha256": "5255db468215caa0c80d8b3f99f8e1246370ae85362cb9a2a6e29a82eb4fb90a",
+      "quote_sha256": "388f7264650e893bd738480b59e9374fed4728acdf57bb3ef4885dcae34e1975",
+      "content_fingerprint": "8a68b565c44f181037b3923d25271042ba3c6ee344be809cebbf9c8defd6ba4b"
+    },
+    {
+      "label_id": "LBL-V3-094",
+      "supply_id": "SUP-V3-E12-094",
+      "candidate_id": "CAND-E12V3-094",
+      "batch": "v3",
+      "item_path": "../track2-closure-2026-12-29/supply-v3/items/SUP-V3-E12-094_CAND-E12V3-094.json",
+      "item_file_sha256": "37fae696125f2ece2fcbefd090753270a733a60208ed478cdd7f6a56d143ee9f",
+      "quote_sha256": "9c0d6e2282c420954c4342a35d98a450e93ddd830ebce4cf5ed41981c91884ae",
+      "content_fingerprint": "424ad423b2b2a2895ec10be61f20fdf75ed749fcf99c2ce497d021aa27de641e"
+    },
+    {
+      "label_id": "LBL-V3-095",
+      "supply_id": "SUP-V3-E12-095",
+      "candidate_id": "CAND-E12V3-095",
+      "batch": "v3",
+      "item_path": "../track2-closure-2026-12-29/supply-v3/items/SUP-V3-E12-095_CAND-E12V3-095.json",
+      "item_file_sha256": "6ede729d866b50dc760292738507dbb637b28fe7ab63d6337f96000f0df6aef7",
+      "quote_sha256": "09d1a9b680ec044754965396ec26e90b2db158373aacc56de7fa6dd80395859f",
+      "content_fingerprint": "67b0f6218fc832d8b87d55eda4c07f713d139a503270a67b2951aaf6e0502864"
+    },
+    {
+      "label_id": "LBL-V3-096",
+      "supply_id": "SUP-V3-E12-096",
+      "candidate_id": "CAND-E12V3-096",
+      "batch": "v3",
+      "item_path": "../track2-closure-2026-12-29/supply-v3/items/SUP-V3-E12-096_CAND-E12V3-096.json",
+      "item_file_sha256": "d0de7c0ee1d63e3d6c209fd57f1ec7bcb98e95dc9987dbc57c6de00359877814",
+      "quote_sha256": "8e89193e71074ab9a7a0a0dadde2c8763562581975e12dad94becff782b1755c",
+      "content_fingerprint": "5611da01ba0627aac87366e66e8f24359e46d6e3d0302b50ee32736198670dd3"
+    },
+    {
+      "label_id": "LBL-V3-097",
+      "supply_id": "SUP-V3-E12-097",
+      "candidate_id": "CAND-E12V3-097",
+      "batch": "v3",
+      "item_path": "../track2-closure-2026-12-29/supply-v3/items/SUP-V3-E12-097_CAND-E12V3-097.json",
+      "item_file_sha256": "64e097fca846aacedcb639431f59691e41893d40243f89af695b919230edfeab",
+      "quote_sha256": "97855c06132116960e5f9a6beee26cb33dcc281445d4e8d8a68262c507c0d230",
+      "content_fingerprint": "d5b7daddbb296895a53e1a5b136d0fde26c6d2fee8d865559810a1de477365f2"
+    },
+    {
+      "label_id": "LBL-V3-098",
+      "supply_id": "SUP-V3-E12-098",
+      "candidate_id": "CAND-E12V3-098",
+      "batch": "v3",
+      "item_path": "../track2-closure-2026-12-29/supply-v3/items/SUP-V3-E12-098_CAND-E12V3-098.json",
+      "item_file_sha256": "176f735044ae5499c2ab8525c07610e1b4f8e0c9fa60e89cb6351f8f9565b9e6",
+      "quote_sha256": "6ff9c18d4179dc61dd885345bfe8a032b8e10e886b9288157cd935701f0ed471",
+      "content_fingerprint": "715f39e68c0c72b01c37f6ded26009563a869d0615b04d1056a73a7262ef5cac"
+    },
+    {
+      "label_id": "LBL-V3-099",
+      "supply_id": "SUP-V3-E12-099",
+      "candidate_id": "CAND-E12V3-099",
+      "batch": "v3",
+      "item_path": "../track2-closure-2026-12-29/supply-v3/items/SUP-V3-E12-099_CAND-E12V3-099.json",
+      "item_file_sha256": "ecdfe440145cb7a696b1083f05e317eacf39198b7fa0e6e645daa299055c971b",
+      "quote_sha256": "4a6eb1bd354e40b63fbbc8ffb07a6782f85c47c0071d468f51c961e3438e4240",
+      "content_fingerprint": "ed2bab6ee58d45fcb94f4e85bc1f40bc5b59deee01c4a6adb4d24a67373ecf8b"
+    },
+    {
+      "label_id": "LBL-V3-100",
+      "supply_id": "SUP-V3-E12-100",
+      "candidate_id": "CAND-E12V3-100",
+      "batch": "v3",
+      "item_path": "../track2-closure-2026-12-29/supply-v3/items/SUP-V3-E12-100_CAND-E12V3-100.json",
+      "item_file_sha256": "c173a04a3ee7e5f4584a1e6242433d6220048d36cdf871af93871a9956481935",
+      "quote_sha256": "a7cbbd3ff1602b7023c4d715964042aad0d177527a81c5de57aac48588983d3e",
+      "content_fingerprint": "06011f4e5ac0ff03142f613d95eb8c80c231b68036a6bab469b8026a233bfcf9"
+    },
+    {
+      "label_id": "LBL-V3-101",
+      "supply_id": "SUP-V3-E12-101",
+      "candidate_id": "CAND-E12V3-101",
+      "batch": "v3",
+      "item_path": "../track2-closure-2026-12-29/supply-v3/items/SUP-V3-E12-101_CAND-E12V3-101.json",
+      "item_file_sha256": "0894a876ede98a9731b90c2c5094bb3807ffaf915ad68a68299f864029d39cd7",
+      "quote_sha256": "21c4d2f7c6d81487630a514deef248d3c5017f037f2757f3dff243706d000bc8",
+      "content_fingerprint": "71758cd6617d918a692709145fbb3d263babbb6b17d5b490b5ef44d1dcd3154b"
+    },
+    {
+      "label_id": "LBL-V3-102",
+      "supply_id": "SUP-V3-E12-102",
+      "candidate_id": "CAND-E12V3-102",
+      "batch": "v3",
+      "item_path": "../track2-closure-2026-12-29/supply-v3/items/SUP-V3-E12-102_CAND-E12V3-102.json",
+      "item_file_sha256": "c45d53f282fa6bc460d32443294e446e7d2b2145c2c77c0764b5150c32288efc",
+      "quote_sha256": "0659a8971b3d10f07be928df9ec385a2e603db61cbc3ee67a9bf1a81abadf9a0",
+      "content_fingerprint": "0612ea7e7c2745f73a670aa30d77e624a0d6f4945e171f38af48bc600788ed88"
+    },
+    {
+      "label_id": "LBL-V3-103",
+      "supply_id": "SUP-V3-E12-103",
+      "candidate_id": "CAND-E12V3-103",
+      "batch": "v3",
+      "item_path": "../track2-closure-2026-12-29/supply-v3/items/SUP-V3-E12-103_CAND-E12V3-103.json",
+      "item_file_sha256": "a4d04f2d05f034fe4ccbaa100e3227b61929d5b282ea3801bf435542e7e4e2cc",
+      "quote_sha256": "3ed9e979807e53dbe64ad799249b2143322906daa27e82c2dae9ced36db7257c",
+      "content_fingerprint": "0203bd26c2571a3b220a6ca88c8ebbc87233263aabb75ea46760eafaff10e05f"
+    },
+    {
+      "label_id": "LBL-V3-104",
+      "supply_id": "SUP-V3-E12-104",
+      "candidate_id": "CAND-E12V3-104",
+      "batch": "v3",
+      "item_path": "../track2-closure-2026-12-29/supply-v3/items/SUP-V3-E12-104_CAND-E12V3-104.json",
+      "item_file_sha256": "aaa01134f8b297b08aa520f72910faca9817081266ad527ee18cd4f2578bb803",
+      "quote_sha256": "f5abbed9c30429aad1789a6ee2405ef005e4a866e0fe4a653a50c784a9242fb3",
+      "content_fingerprint": "573406a397c26e3ec2a746b08a6f26f38bdc3692770d355ef5365e634d67ef78"
+    },
+    {
+      "label_id": "LBL-V3-105",
+      "supply_id": "SUP-V3-E12-105",
+      "candidate_id": "CAND-E12V3-105",
+      "batch": "v3",
+      "item_path": "../track2-closure-2026-12-29/supply-v3/items/SUP-V3-E12-105_CAND-E12V3-105.json",
+      "item_file_sha256": "bf3ee72e76e983a499be5f355439bef96d040de53d7bb68d71d9ea04560e6bf0",
+      "quote_sha256": "0dd0187046c6dd29cf80067e557744eaab5ffca66e1ffa0f4a541dc34bd24033",
+      "content_fingerprint": "ee36d27ee9135f5a08773a4536d4f094f50030b108bc8377fe97fc5aeedb01ae"
+    },
+    {
+      "label_id": "LBL-V3-106",
+      "supply_id": "SUP-V3-E12-106",
+      "candidate_id": "CAND-E12V3-106",
+      "batch": "v3",
+      "item_path": "../track2-closure-2026-12-29/supply-v3/items/SUP-V3-E12-106_CAND-E12V3-106.json",
+      "item_file_sha256": "622b061344c267983c826d942096bfc9679d5f66472380b3fe9d2959064a70ae",
+      "quote_sha256": "a6a764d83e3bd5196a07a59c8b8cb983fbcbacebf8c642b74dd30ba9b2a8890b",
+      "content_fingerprint": "7e56aad24352d3c29255c8ad72615b33cd978c692d318803c8e32a495d3e1472"
+    },
+    {
+      "label_id": "LBL-V3-107",
+      "supply_id": "SUP-V3-E12-107",
+      "candidate_id": "CAND-E12V3-107",
+      "batch": "v3",
+      "item_path": "../track2-closure-2026-12-29/supply-v3/items/SUP-V3-E12-107_CAND-E12V3-107.json",
+      "item_file_sha256": "8bb7313f72b1bcd79cde8fb9d9dae23df201a15a6bc0f29cdcb16464a589f0b7",
+      "quote_sha256": "b87c855b2367458d739cf1c4bc5b76ef05a89da76768b07223a66ecf2ddfb6c4",
+      "content_fingerprint": "d7da55e9837a8650bd24d1d3077821b96bfbd74f478eb2367bc4abfef868760b"
+    },
+    {
+      "label_id": "LBL-V3-108",
+      "supply_id": "SUP-V3-E12-108",
+      "candidate_id": "CAND-E12V3-108",
+      "batch": "v3",
+      "item_path": "../track2-closure-2026-12-29/supply-v3/items/SUP-V3-E12-108_CAND-E12V3-108.json",
+      "item_file_sha256": "c9f37ad48f4a4a69e056145a72d37e311e0579eb1fc93a6db25f2b86e7d96816",
+      "quote_sha256": "26b795551454da666846738285f3d2bc7e886a812262905cbec2f564766ff790",
+      "content_fingerprint": "a60e920f52200184009444001e609aa3c3b922d51057dabb6534cccd9ebeb61f"
+    },
+    {
+      "label_id": "LBL-V3-109",
+      "supply_id": "SUP-V3-E12-109",
+      "candidate_id": "CAND-E12V3-109",
+      "batch": "v3",
+      "item_path": "../track2-closure-2026-12-29/supply-v3/items/SUP-V3-E12-109_CAND-E12V3-109.json",
+      "item_file_sha256": "4a3e1a0d1f83db3913986c37b83260fda012087b615e149dcf278a6f3f3d9fa1",
+      "quote_sha256": "cfa5fdbc4cc496f3bf7cbf1be35d18c67cafd986407cfe1fa97edd9f4e876e10",
+      "content_fingerprint": "c16cff70cd0bac95515aaff6351722589b26c4db1f8c137604cf8665f9d71033"
+    },
+    {
+      "label_id": "LBL-V3-110",
+      "supply_id": "SUP-V3-E12-110",
+      "candidate_id": "CAND-E12V3-110",
+      "batch": "v3",
+      "item_path": "../track2-closure-2026-12-29/supply-v3/items/SUP-V3-E12-110_CAND-E12V3-110.json",
+      "item_file_sha256": "89e81404df689b865b37a2d2f216be6b2af07746ad7c35a642aa1ca869974efc",
+      "quote_sha256": "ea2f40d9fc38219c31d8155cd59eccb22405b02d3dc50816c27a2e01fdd96996",
+      "content_fingerprint": "3a71a8509620fc38b78ebee2cbb2079d0a13f16965271ef9392f28288a02a75b"
+    },
+    {
+      "label_id": "LBL-V3-111",
+      "supply_id": "SUP-V3-E12-111",
+      "candidate_id": "CAND-E12V3-111",
+      "batch": "v3",
+      "item_path": "../track2-closure-2026-12-29/supply-v3/items/SUP-V3-E12-111_CAND-E12V3-111.json",
+      "item_file_sha256": "18aa40283e26de020fa92bb63244a9b331a3d57a68e1f8ea16d151131abfe0d7",
+      "quote_sha256": "cdec12495b9519a3a8a4fabf6f21f1083796c8f3661b6cdc87e852ec8bd1ed34",
+      "content_fingerprint": "8baaa57e15d7960a65f3e9d8028d1e080fb3a847cd50c5a43b73eae4d57f1d6c"
+    },
+    {
+      "label_id": "LBL-V3-112",
+      "supply_id": "SUP-V3-E12-112",
+      "candidate_id": "CAND-E12V3-112",
+      "batch": "v3",
+      "item_path": "../track2-closure-2026-12-29/supply-v3/items/SUP-V3-E12-112_CAND-E12V3-112.json",
+      "item_file_sha256": "c645abfafad1ca2c852cb5ba4efdd5ee27c9ef299adfd0c8db1d382a22f5477b",
+      "quote_sha256": "30561c8f23b0f48809575d1cf00b8231c7064a35c6aca3880713693f5faf3151",
+      "content_fingerprint": "f5507cd91c8467b9c1636d519e281f3fc0e25401d1fd9e79d353c45c17396602"
+    },
+    {
+      "label_id": "LBL-V3-113",
+      "supply_id": "SUP-V3-E12-113",
+      "candidate_id": "CAND-E12V3-113",
+      "batch": "v3",
+      "item_path": "../track2-closure-2026-12-29/supply-v3/items/SUP-V3-E12-113_CAND-E12V3-113.json",
+      "item_file_sha256": "f86911c7696493b719f5865f51bd26bcf7f4c1a3cbdfb56f3bb77c652df8344a",
+      "quote_sha256": "298a098ed5e11641b1b011ad44d6333349f7ba16938b2880ffeab0badc17875b",
+      "content_fingerprint": "b828698690ab6b34658c1ca96a03099761d1ae5e1ef059798d234495f00c22b4"
+    },
+    {
+      "label_id": "LBL-V3-114",
+      "supply_id": "SUP-V3-E12-114",
+      "candidate_id": "CAND-E12V3-114",
+      "batch": "v3",
+      "item_path": "../track2-closure-2026-12-29/supply-v3/items/SUP-V3-E12-114_CAND-E12V3-114.json",
+      "item_file_sha256": "d19c55d94e7053bf1eca9d4c634a91f87f1725148b796c23692967a8bfc0835f",
+      "quote_sha256": "33e2074aa768e92c2993fafd54c3f4b7353190831efeb6273e18b2b9a77a8393",
+      "content_fingerprint": "5565230a88800147cc372dd8fb11f6a5e22c4a18936297c9be82432924b04808"
+    },
+    {
+      "label_id": "LBL-V3-115",
+      "supply_id": "SUP-V3-E12-115",
+      "candidate_id": "CAND-E12V3-115",
+      "batch": "v3",
+      "item_path": "../track2-closure-2026-12-29/supply-v3/items/SUP-V3-E12-115_CAND-E12V3-115.json",
+      "item_file_sha256": "958ca33b62414637498a571c34305dcfa0cc77193765310ce250e3e49d612fd9",
+      "quote_sha256": "dbd19295bb1fda01c6855c5ec09b9a17682ed5836d9419976a87c9448f9f20d4",
+      "content_fingerprint": "971c5be1f3360b0b32ce689c7a11d394428a122124aa7a372413b33b07e523fd"
+    },
+    {
+      "label_id": "LBL-ADD4-001",
+      "supply_id": "SUP-ADD4-E12-001",
+      "candidate_id": "CAND-ADD4-001",
+      "batch": "additive-12",
+      "item_path": "../track2-house-full-2026-12-29/skeleton/items/SUP-ADD4-E12-001_CAND-ADD4-001.json",
+      "item_file_sha256": "2d0760c89612ab4239d7050ad1e9362305c06793148edafbe27e6d2b43b2886e",
+      "quote_sha256": "94db5ccad0e98381efcb0cc58e37248b2ec2a554052e4c7d6613cd352b0ccf68",
+      "content_fingerprint": "3e84f3c6c9725af8724058a33ccd5f4bd4596103bfbd92eeb4376600c379faec"
+    },
+    {
+      "label_id": "LBL-ADD4-002",
+      "supply_id": "SUP-ADD4-E12-002",
+      "candidate_id": "CAND-ADD4-002",
+      "batch": "additive-12",
+      "item_path": "../track2-house-full-2026-12-29/skeleton/items/SUP-ADD4-E12-002_CAND-ADD4-002.json",
+      "item_file_sha256": "03f51c6dea75edf6cde2a7a6f3ff1522415183f29e903a4870bd3975db42ab88",
+      "quote_sha256": "36b059de18cacb570333681d1ddd02cc12c52045086914e55a05410ece90f332",
+      "content_fingerprint": "add96c0f74193a6b0aeac74e735a9712dbf4af309cae9685ad78df8ab8011692"
+    },
+    {
+      "label_id": "LBL-ADD4-003",
+      "supply_id": "SUP-ADD4-E12-003",
+      "candidate_id": "CAND-ADD4-003",
+      "batch": "additive-12",
+      "item_path": "../track2-house-full-2026-12-29/skeleton/items/SUP-ADD4-E12-003_CAND-ADD4-003.json",
+      "item_file_sha256": "66cf0eaa2ee2319269d613c5915af69e905fe0c3e78f28c5c2d827df91c7b34c",
+      "quote_sha256": "035fccf596843168001421ffdbd5caddf7cbcb7e1df4ebb33a1d8ff6d6428efe",
+      "content_fingerprint": "849d1717b5717ef8c7b8e0db8f0ebef42ae8e36b2f7d225cfc20f1469ae27939"
+    },
+    {
+      "label_id": "LBL-ADD4-004",
+      "supply_id": "SUP-ADD4-E12-004",
+      "candidate_id": "CAND-ADD4-004",
+      "batch": "additive-12",
+      "item_path": "../track2-house-full-2026-12-29/skeleton/items/SUP-ADD4-E12-004_CAND-ADD4-004.json",
+      "item_file_sha256": "fcd2949f7ae8f04b30009132155bdc8da5e5a8a35a610f47e09ba4b1836e45f1",
+      "quote_sha256": "95c0897f2d30cfecca0672f4a72a731da4138bc5cdeeb322ce94aa3fb92c4688",
+      "content_fingerprint": "9ea69a2fb7645f87a1cea41a192a3455065fcbac4b9d5f7ba51f6ae4d9d2b02f"
+    },
+    {
+      "label_id": "LBL-ADD4-005",
+      "supply_id": "SUP-ADD4-E12-005",
+      "candidate_id": "CAND-ADD4-005",
+      "batch": "additive-12",
+      "item_path": "../track2-house-full-2026-12-29/skeleton/items/SUP-ADD4-E12-005_CAND-ADD4-005.json",
+      "item_file_sha256": "b1d667fbecdc8097c43c4912f674a3615c62be32967963f017fc03e7cee9f73f",
+      "quote_sha256": "db2bc75761909eb8e36cdeacbba89cee6fe96191f2505cfe6017cc52521961a9",
+      "content_fingerprint": "59434bec8935a05bd98b8825c0e1a390cc1e19d474a90b3ed646a3fd30a418a0"
+    },
+    {
+      "label_id": "LBL-ADD4-006",
+      "supply_id": "SUP-ADD4-E12-006",
+      "candidate_id": "CAND-ADD4-006",
+      "batch": "additive-12",
+      "item_path": "../track2-house-full-2026-12-29/skeleton/items/SUP-ADD4-E12-006_CAND-ADD4-006.json",
+      "item_file_sha256": "2100a6f973c393be2918353d2680875241d8a87e1413cd3b7c4b5012fad89c37",
+      "quote_sha256": "5a2d72f8334daa6960b98174ba004f19b54b2279c19b0a4afbe0268ac83de809",
+      "content_fingerprint": "e8e1c7435f4a3ac8229969f8eb587181531fbfe448f77e95f69b10aa7de7d901"
+    },
+    {
+      "label_id": "LBL-ADD4-007",
+      "supply_id": "SUP-ADD4-E12-007",
+      "candidate_id": "CAND-ADD4-007",
+      "batch": "additive-12",
+      "item_path": "../track2-house-full-2026-12-29/skeleton/items/SUP-ADD4-E12-007_CAND-ADD4-007.json",
+      "item_file_sha256": "bb246831450f571595c69d11b1aceff98ed54714a0028227db3bb7e56d9e41f4",
+      "quote_sha256": "30635fd021e1a8312b0ce5f087ab269171b5be3b3116967a2ef972181fcc7987",
+      "content_fingerprint": "ae8112491bc91701d16007cf449ad91e76c8b126616a28202ce65c3be431fe16"
+    },
+    {
+      "label_id": "LBL-ADD4-008",
+      "supply_id": "SUP-ADD4-E12-008",
+      "candidate_id": "CAND-ADD4-008",
+      "batch": "additive-12",
+      "item_path": "../track2-house-full-2026-12-29/skeleton/items/SUP-ADD4-E12-008_CAND-ADD4-008.json",
+      "item_file_sha256": "7918373113ce9ee21ae79911281e968b207b536e7db757f447e2efd640ac912e",
+      "quote_sha256": "72c46efaf262c33cc97ae00fecb95301b020b28631b800e2e6e38093eb24178d",
+      "content_fingerprint": "e515e0a77e7e616fd892b03c27cf1a48059b3f3e338443de83b14200093cef65"
+    },
+    {
+      "label_id": "LBL-ADD4-009",
+      "supply_id": "SUP-ADD4-E12-009",
+      "candidate_id": "CAND-ADD4-009",
+      "batch": "additive-12",
+      "item_path": "../track2-house-full-2026-12-29/skeleton/items/SUP-ADD4-E12-009_CAND-ADD4-009.json",
+      "item_file_sha256": "d3ef09658f3c9de83950dcf5190e3ba516681142fec9725a343093e7e1290520",
+      "quote_sha256": "da3682a7fd178ba030229b3b68b93de04f6db6bbb33660164bfc4cd48b0c6d65",
+      "content_fingerprint": "3f9e7344826d33005254abdd5a5c8423ff899a893b40346ce08d567c52c8a85f"
+    },
+    {
+      "label_id": "LBL-ADD4-010",
+      "supply_id": "SUP-ADD4-E12-010",
+      "candidate_id": "CAND-ADD4-010",
+      "batch": "additive-12",
+      "item_path": "../track2-house-full-2026-12-29/skeleton/items/SUP-ADD4-E12-010_CAND-ADD4-010.json",
+      "item_file_sha256": "5532d5c9be3159ae57c095dac4c2660378c638d9b1c5b80091f7024df3cf1c20",
+      "quote_sha256": "64838f1e40a1da67c661b602bc9822a43300ec6b5ba130170eb4a3e0ff9dfbe5",
+      "content_fingerprint": "bc1a08783363dea90bcd55ccf32ddae987c95e83f551b0ec2bc58b58b9eab523"
+    },
+    {
+      "label_id": "LBL-ADD4-011",
+      "supply_id": "SUP-ADD4-E12-011",
+      "candidate_id": "CAND-ADD4-011",
+      "batch": "additive-12",
+      "item_path": "../track2-house-full-2026-12-29/skeleton/items/SUP-ADD4-E12-011_CAND-ADD4-011.json",
+      "item_file_sha256": "4d3a001db1b08160a09e16e8d8395a68e088f0399dd1b2c5c94b794b23c1d589",
+      "quote_sha256": "7e08a6e576d61658f081d522bd159b6cf740ca2740bfd8751fc1d10057ccab8e",
+      "content_fingerprint": "1f6ca64533e3d5b3a2a652c595ba2960d5d445259e777f3613113564c61316dc"
+    },
+    {
+      "label_id": "LBL-ADD4-012",
+      "supply_id": "SUP-ADD4-E12-012",
+      "candidate_id": "CAND-ADD4-012",
+      "batch": "additive-12",
+      "item_path": "../track2-house-full-2026-12-29/skeleton/items/SUP-ADD4-E12-012_CAND-ADD4-012.json",
+      "item_file_sha256": "c8ab2a24e0b69540eb6a8eac926fa17468851c14ac5b34ef4d03609219b333cc",
+      "quote_sha256": "a63f6fe5f63b4acf7d89cb38ff26fc3e88df33ce627c4383a66c5a541d0bab21",
+      "content_fingerprint": "04a9063ca3494d7e0d934af58c134a8136d8580451989dc4d9b127c0919ea23a"
+    }
+  ],
+  "counts": {
+    "supply_items": 127,
+    "v3": 115,
+    "additive": 12,
+    "g4_denominator": 4,
+    "g4_reference_only": 2,
+    "g4_excluded": 2
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "kind": "E12_TRACK2_AMENDMENT_RCA_FIX_LOG_ROUND4",
+  "generated_at_utc": "2026-12-29T08:55:30Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "attempt_04_review": {
+    "attempt_id": "ATTEMPT-04",
+    "verdict": "REJECT",
+    "blocking_count": 1,
+    "preserved_at": "review/attempts/ATTEMPT-04/",
+    "finding": "Residual B-05: closed-cue heuristic still failed open on 147/149 fresh probes (English/Chinese double-negation and hedges, permission/modal continuations, multi-target list continuations)."
+  },
+  "round4_fix": {
+    "design": "Removed closed-cue heuristic entirely. _forbidden_use_in_text is now fail-closed by whitelist: any mention of a forbidden target is a violation unless the ENTIRE claim is exactly FORBIDDEN_TEXT or matches one of two strict canonical prohibition patterns (Chinese directive + target list; English Must/Shall/Should not + target list). Canonical list separators only; no continuation/permission/hedge/double-negation/extra wording can match.",
+    "canonical_controls": [
+      "FORBIDDEN_TEXT",
+      "Must not be used for SUNF assembly.",
+      "Must not be used for S3, SUNF, enforce, ACC-2, Gen2.",
+      "禁止用於 S3 組裝／SUNF／enforce／ACC-2／Gen2。",
+      "不得作 S3 組裝、SUNF、enforce、ACC-2、Gen2 前提證據。"
+    ],
+    "tests": "172/172 PASS including 27 ATTEMPT-04 bypass/combined probes and canonical controls."
+  },
+  "rebuild_and_ordering": {
+    "reason": "Guardrail controller and tests changed after the prior promotion; rebuilt from pending and re-promoted so the recorded pre-promotion verification matches the final guardrail code.",
+    "pre_verification_generated_at_utc": "2026-12-29T08:54:44.323582Z",
+    "pre_verification_sha256": "12458dfc834ee19e31ca5c71fa632faf9bfe72439dafd1e419a5801ff82229e4",
+    "promotion_applied_at_utc": "2026-12-29T08:54:44.549663Z",
+    "post_verification_generated_at_utc": "2026-12-29T08:54:48.701972Z",
+    "post_verification_ok": true,
+    "guardrail_tests": "172/172 PASS",
+    "scope_fingerprint": "2acb1c00bf050fe55f817178b8884b37871a3c75f23d4a6eb1f6f90ebb8de187",
+    "acceptance_sha256": "c3f05ad43423094d983c3bc5b9480d4103f7cd5fd2688c424409755e05b55ce0",
+    "label_state_sha256": "ad766106bdc4eb3931bc7ce3c28873cfdce88fc8524e193ed058589967c201ce",
+    "supply_labels_sha256": "64315fa1ab92e4847a01e3466aae9149262f041fcef6e9808e2a1ea84df59503",
+    "g4_labels_sha256": "4f5f4934a15743ce3ee48c7f32d15aecc47af7816432996aa2870edba271420d"
+  },
+  "status": "FIXES_APPLIED_REGRESSION_172_OF_172_PASS_AWAITING_ATTEMPT_05_REVIEW",
+  "next_step": "fresh second-seat review attempt-05; blocking must reach 0 before finalization"
+}

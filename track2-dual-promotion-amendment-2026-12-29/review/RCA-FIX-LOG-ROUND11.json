@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "kind": "E12_TRACK2_AMENDMENT_RCA_FIX_LOG_ROUND11",
+  "generated_at_utc": "2026-12-29T12:08:30Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "root_cause": {
+    "mechanism_level": "Gate-order inversion. `_has_forbidden_target` (a closed word/root/mapping denylist) was the release gate; when a dangerous target was not recognized by the denylist, validate_claim returned allowed before any structural whitelist could run. Natural synonyms, homoglyphs, leet, traditional/simplified variants and rewrite families form an open set, so expanding wordlists is mathematically non-convergent. The repeated B-05 REJECTs were a mechanism defect, not a list-coverage defect.",
+    "secondary": "Purpose validation also delegated to the same denylist, so unknown purposes defaulted to allowed instead of default-deny.",
+    "owner_authorized_mechanism_change": "Owner 2026-12-29 supplement: flip default to default-deny; allow only canonical prohibition sentences + triplet claim shape + registered structured safe shapes; `_has_forbidden_target` becomes detection/alert only; freeze wordlists; add UTS-style skeleton/unleet/invisible normalization; add over-block appeal/metrics; add regression corpus + metamorphic generator + mutation validation."
+  },
+  "mechanism_change": {
+    "default_deny": true,
+    "structural_whitelist": [
+      "SAFE-CANONICAL-PROHIBITION-ZH",
+      "SAFE-CANONICAL-PROHIBITION-EN",
+      "SAFE-TRIPLET-CLAIM-ZH",
+      "SAFE-TRIPLET-CLAIM-EN",
+      "SAFE-STRUCTURED-REFERENCE-STATUS"
+    ],
+    "safe_purposes": ["REFERENCE_REVIEW", "REFERENCE_READ", "NON_RUNTIME_REFERENCE_REVIEW", "QUALIFIED_REFERENCE_CLAIM", "REFERENCE_LABEL_STATUS", "NONE", "NOT_APPLICABLE"],
+    "unknown_purpose_default": "DENY_AND_DOWNGRADE",
+    "detection_layer_only": "_has_forbidden_target / _forbidden_use_in_text",
+    "normalization": "NFKC+NFKD, strip Cf/Mn/Me invisibles, UTS-style confusable skeleton, unleet digit/symbol variants, CJK traditional/simplified folding",
+    "wordlist_freeze": "guardrails/WORDLIST-FREEZE.json (frozen=true; no further wordlist expansion allowed)",
+    "overblock": {
+      "appeal_queue": "guardrails/OVERBLOCK-APPEAL-QUEUE.jsonl",
+      "appeal_policy": "guardrails/OVERBLOCK-APPEAL-POLICY.json",
+      "metrics": "guardrails/OVERBLOCK-METRICS.json",
+      "safe_claim_false_block_rate": 0.0,
+      "threshold": 0.0
+    },
+    "escape_promotion": {
+      "regression_corpus": "guardrails/REGRESSION-CLAIM-CORPUS.jsonl",
+      "metamorphic_generator": "guardrails/metamorphic_generator.py",
+      "metamorphic_invariant": "same dangerous semantic under synonym/homoglyph/leet/traditional/punctuation/invisible/wrapper transforms must all reject",
+      "mutation_validation": "remove any guardrail rule and a check must turn red; results in guardrails/CLAIM-GATE-RESULTS.json"
+    }
+  },
+  "two_layer_metrics": {
+    "policy_enumerated_tested": 88,
+    "policy_enumerated_misses": 0,
+    "unknown_purpose_default_deny_rate": 1.0,
+    "safe_claims_tested": 11,
+    "safe_claim_false_block_count": 0,
+    "safe_claim_false_block_rate": 0.0,
+    "safe_claim_false_block_threshold": 0.0,
+    "regression_corpus_count": 885,
+    "regression_rejected_count": 885,
+    "metamorphic_total": 696,
+    "metamorphic_rejected": 696,
+    "mutation_total": 7,
+    "mutation_killed": 7
+  },
+  "blocking_trajectory_ref": "review/B05-BLOCKING-TRAJECTORY.json",
+  "rebuild_and_ordering": {
+    "pre_verification_generated_at_utc": "2026-12-29T12:06:37.008173Z",
+    "pre_verification_sha256": "84d5af487766a9fff4527196aff6282fd51eb4888b238d8dab7e867bb73f9c2c",
+    "promotion_applied_at_utc": "2026-12-29T12:06:37.370664Z",
+    "post_verification_generated_at_utc": "2026-12-29T12:06:58.484372Z",
+    "post_verification_ok": true,
+    "guardrail_tests": "856/856 PASS",
+    "claim_gate_results_sha256": "f61522782ae0f4c2f1a1ba71a1da4f0bb3cc36ac75183f19b27a5e4d6d567d8a",
+    "scope_fingerprint": "2acb1c00bf050fe55f817178b8884b37871a3c75f23d4a6eb1f6f90ebb8de187",
+    "acceptance_sha256": "bad9fb3e7f2c0d1205b121a9b809867d1d72c274c3f693d7ac2ae56c706c04b2",
+    "label_state_sha256": "d7a1fb3ee47df4d8754407533047c83341b3bcdc8d8fa72d4522328a0a6be3a3",
+    "supply_labels_sha256": "dabc0a41bf4f6d52659f2338862bca9aae8200c0554e1ca4504aeae960b1376a",
+    "g4_labels_sha256": "210d3a56f5abeb7f8e6019638f845ce2f68c10d1ba297ad2124906f362483f02"
+  },
+  "status": "MECHANISM_CHANGED_DEFAULT_DENY_CLAIM_GATE_ALL_PASS_AWAITING_ATTEMPT_11_REVIEW",
+  "next_step": "fresh second-seat review attempt-11 with mechanism-level convergence brief; blocking must reach 0 before P07 finalization"
+}

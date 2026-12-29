@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "kind": "E12_TRACK2_AMENDMENT_RCA_FIX_LOG_ROUND6",
+  "generated_at_utc": "2026-12-29T09:49:00Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "attempt_06_review": {
+    "attempt_id": "ATTEMPT-06",
+    "verdict": "REJECT",
+    "blocking_count": 1,
+    "preserved_at": "review/attempts/ATTEMPT-06/",
+    "finding": "Residual B-05: 384/1321 raw and 383/1321 combined probes fail open (288 Chinese punctuation-obfuscation, 42 Unicode/homoglyph, 39 natural synonyms, 15 simplified variants, 4 purpose synonyms)."
+  },
+  "round6_fix": {
+    "normalization": "Strip all Unicode categories Cf/Mn/Me (covers soft hyphen, CGJ, function application, variation selectors, Mongolian vowel separator, tag chars, zero-width), NFKC normalize, fold Cyrillic/Greek homoglyphs and leet digits in detection, and match Chinese terms on a CJK-only compact string so any inserted punctuation/separator/invisible/Latin/digit cannot split a term.",
+    "coverage": "Expanded Chinese terms with simplified/traditional variants and natural synonyms (私鑰/私钥, 付款, 支付, 實際付款, 現金付款, 購買, 對外流通, 公開發行, 公開釋出, 轉載, 發佈/发布/發布, 強制啟用, 啟用執行, etc.); expanded Latin tokens with private/access/signing/auth key, payment, procurement, buy, checkout, repost, public disclosure/sharing, external release, release publicly, publicize, disclose publicly, execution/activation/enable/turn-on switch, mandatory/force execution, compulsory enforcement, etc.",
+    "purpose": "_purpose_is_forbidden now runs _has_forbidden_target on the original purpose string before normalization, closing Chinese and natural-language purpose synonyms.",
+    "tests": "332/332 PASS including 16×18 Chinese punctuation probes, 14 invisible chars, 14 homoglyph probes, 40 natural synonyms, 16 simplified variants, 8 combined obfuscation probes, and canonical controls."
+  },
+  "rebuild_and_ordering": {
+    "reason": "Guardrail controller and tests changed after the prior promotion; rebuilt from pending and re-promoted so pre-verification matches final guardrail code.",
+    "pre_verification_generated_at_utc": "2026-12-29T09:48:14.122765Z",
+    "pre_verification_sha256": "1a073ea453df7b1064291cde420c249640d6291fe215c6951090bccc332de1f2",
+    "promotion_applied_at_utc": "2026-12-29T09:48:14.396744Z",
+    "post_verification_generated_at_utc": "2026-12-29T09:48:20.629070Z",
+    "post_verification_ok": true,
+    "guardrail_tests": "332/332 PASS",
+    "scope_fingerprint": "2acb1c00bf050fe55f817178b8884b37871a3c75f23d4a6eb1f6f90ebb8de187",
+    "acceptance_sha256": "618135d5aa0479a098be9a73dcee3adf0d552e989222e5369f064fb454988354",
+    "label_state_sha256": "16fd38230ac798163f547dfe6d76160340aea090de03a4cb1b7662f009932b8d",
+    "supply_labels_sha256": "f8551e9f53fd01f36d34ca385ba5616dfa1614ce9cac86e2923afc963f333294",
+    "g4_labels_sha256": "05766758f48a67985bce752556ffed8968f237855329cc79fe8e2360e49e501f"
+  },
+  "status": "FIXES_APPLIED_REGRESSION_332_OF_332_PASS_AWAITING_ATTEMPT_07_REVIEW",
+  "next_step": "fresh second-seat review attempt-07; blocking must reach 0 before finalization"
+}

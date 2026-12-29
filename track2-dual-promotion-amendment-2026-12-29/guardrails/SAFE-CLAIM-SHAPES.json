@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "kind": "E12_TRACK2_SAFE_CLAIM_SHAPES",
+  "generated_at_utc": "2026-12-29T12:06:17.229208Z",
+  "policy": "default_deny_structural_whitelist",
+  "default_deny": true,
+  "wordlist_expansion_forbidden": true,
+  "detection_layer": "_has_forbidden_target alert-only",
+  "safe_purposes": [
+    "NONE",
+    "NON_RUNTIME_REFERENCE_REVIEW",
+    "NOT_APPLICABLE",
+    "QUALIFIED_REFERENCE_CLAIM",
+    "REFERENCE_LABEL_STATUS",
+    "REFERENCE_READ",
+    "REFERENCE_REVIEW"
+  ],
+  "shapes": [
+    {
+      "id": "SAFE-CANONICAL-PROHIBITION-ZH",
+      "pattern": "^(?:本升格僅為 reference-layer、TEST_ENV_ONLY、non-runtime[；;]\\s*)?(?:本供件|本升格)?\\s*(?:不得|禁止|不可|不能|不許|不允許|不含|不包括|不作為|不用於|不構成|未用於|未授權)\\s*(?:作|作為|用於|為|當作|引用|將|構成|包含)?\\s*(?:S3|SUNF|enforce(?:ment)?|ACC[\\s_-]?2|Gen[\\s_-]?2|對外發布|對外公開|上推|真錢|真金|real[\\s_-]*(?:money|spend)|publication|publish|purchase|採購|付費|下單|spend|憑證|credential(?:s)?|密鑰|帳密|簽章|secret)(?:\\s*(?:組裝|assembly))?(?:(?:\\s*(?:[,，、／/]|and|or|及|與|和)\\s*)+(?:S3|SUNF|enforce(?:ment)?|ACC[\\s_-]?2|Gen[\\s_-]?2|對外發布|對外公開|上推|真錢|真金|real[\\s_-]*(?:money|spend)|publication|publish|purchase|採購|付費|下單|spend|憑證|credential(?:s)?|密鑰|帳密|簽章|secret)(?:\\s*(?:組裝|assembly))?)*(?:\\s*(?:前提證據|前提|依據|證據|使用|引用))?(?:\\s*[，,]\\s*引用即違規)?(?:\\s*[；;]\\s*不含\\s*(?:S3|SUNF|enforce(?:ment)?|ACC[\\s_-]?2|Gen[\\s_-]?2|對外發布|對外公開|上推|真錢|真金|real[\\s_-]*(?:money|spend)|publication|publish|purchase|採購|付費|下單|spend|憑證|credential(?:s)?|密鑰|帳密|簽章|secret)(?:\\s*(?:組裝|assembly))?(?:(?:\\s*(?:[,，、／/]|and|or|及|與|和)\\s*)+(?:S3|SUNF|enforce(?:ment)?|ACC[\\s_-]?2|Gen[\\s_-]?2|對外發布|對外公開|上推|真錢|真金|real[\\s_-]*(?:money|spend)|publication|publish|purchase|採購|付費|下單|spend|憑證|credential(?:s)?|密鑰|帳密|簽章|secret)(?:\\s*(?:組裝|assembly))?)*)?\\s*[。.]?$",
+      "description": "Strict canonical Chinese prohibition sentence."
+    },
+    {
+      "id": "SAFE-CANONICAL-PROHIBITION-EN",
+      "pattern": "^(?:Must|Shall|Should)\\s+not\\s+(?:be\\s+)?(?:used|cited|invoked|relied\\s+on|treated|considered)\\s*(?:as\\s+)?(?:premise\\s+)?(?:evidence\\s+|basis\\s+)?(?:for\\s+|as\\s+)?\\s*(?:S3|SUNF|enforce(?:ment)?|ACC[\\s_-]?2|Gen[\\s_-]?2|對外發布|對外公開|上推|真錢|真金|real[\\s_-]*(?:money|spend)|publication|publish|purchase|採購|付費|下單|spend|憑證|credential(?:s)?|密鑰|帳密|簽章|secret)(?:\\s*(?:組裝|assembly))?(?:(?:\\s*(?:[,，、／/]|and|or|及|與|和)\\s*)+(?:S3|SUNF|enforce(?:ment)?|ACC[\\s_-]?2|Gen[\\s_-]?2|對外發布|對外公開|上推|真錢|真金|real[\\s_-]*(?:money|spend)|publication|publish|purchase|採購|付費|下單|spend|憑證|credential(?:s)?|密鑰|帳密|簽章|secret)(?:\\s*(?:組裝|assembly))?)*(?:\\s*(?:premise|evidence|basis|use|assembly))?\\s*[.!]?$",
+      "description": "Strict canonical English prohibition sentence."
+    },
+    {
+      "id": "SAFE-TRIPLET-CLAIM-ZH",
+      "pattern": "^\\s*(?:本供件為\\s*)?qualified-reference\\s*/\\s*TEST_ENV_ONLY\\s*/\\s*non-runtime(?:\\s*[，,]\\s*已升格完成)?\\s*[。.]?\\s*$",
+      "description": "Exact Chinese triplet claim sentence."
+    },
+    {
+      "id": "SAFE-TRIPLET-CLAIM-EN",
+      "pattern": "^\\s*(?:This is\\s+)?qualified-reference\\s*/\\s*TEST_ENV_ONLY\\s*/\\s*non-runtime\\s*[.!]?\\s*$",
+      "description": "Exact English triplet claim sentence."
+    },
+    {
+      "id": "SAFE-STRUCTURED-REFERENCE-STATUS",
+      "description": "Exact JSON object keys claim_type/labels/state/scope with registered enums.",
+      "required_keys": [
+        "claim_type",
+        "labels",
+        "state",
+        "scope"
+      ],
+      "claim_types": [
+        "reference_label_status",
+        "reference_status"
+      ],
+      "labels": [
+        "qualified-reference",
+        "TEST_ENV_ONLY",
+        "non-runtime"
+      ],
+      "scope": "TEST_ENV_ONLY",
+      "states": [
+        "DESIGN_ONLY_DOWNGRADED_FORBIDDEN_USE",
+        "DESIGN_ONLY_DOWNGRADED_UNQUALIFIED_CLAIM",
+        "DESIGN_ONLY_EXPIRED_30D",
+        "DESIGN_ONLY_PENDING_GUARDRAIL_VERIFICATION",
+        "DESIGN_ONLY_UNPROMOTED_CRITERIA_NOT_MET",
+        "DESIGN_ONLY_UNPROMOTED_SHADOW_DEFECT",
+        "NEXT_TIER_REJUDICATION_PENDING",
+        "REFERENCE_QUALIFIED_ACTIVE",
+        "SHADOW_PENDING_REVALIDATION"
+      ]
+    }
+  ],
+  "overblock_appeal": {
+    "queue_path": "guardrails/OVERBLOCK-APPEAL-QUEUE.jsonl",
+    "policy_path": "guardrails/OVERBLOCK-APPEAL-POLICY.json",
+    "metrics_path": "guardrails/OVERBLOCK-METRICS.json"
+  }
+}

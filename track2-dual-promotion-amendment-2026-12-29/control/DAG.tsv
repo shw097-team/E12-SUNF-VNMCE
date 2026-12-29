@@ -1,0 +1,9 @@
+id	depends_on	owner_lane	artifact	gate
+A00	-	main	control/GOAL_CARD.json	GOAL_PRIOR_PINS
+A01	A00	main+policy-lane	labels/SCOPE-LOCK.json	SCOPE_LOCK
+A02	A01	main	labels/SUPPLY-LABELS.jsonl	LABELS_TRIPLET
+A03	A01	watermark-lane;policy-lane	watermarks/DRYRUN-166-WATERMARKED.jsonl	WATERMARK_RESIDUAL_POLICY
+A04	A02;A03	main+guardrail-lane	guardrails/VERIFICATION-RESULT.json	GUARDRAIL_FAIL_CLOSED
+A05	A04	main	acceptance/OWNER-ACCEPTANCE-AMENDMENT.json	PROMOTION_AFTER_GUARDRAIL
+A06	A05	second-seat-lane	review/INDEPENDENT-SECOND-SEAT-REVIEW.json	SECOND_SEAT_BLOCKING_0
+A07	A06	main	seal/SEAL-MANIFEST.json	SEAL_RESTORE_HANDOFF

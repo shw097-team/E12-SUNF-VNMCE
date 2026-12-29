@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "kind": "E12_TRACK2_AMENDMENT_RCA_FIX_LOG_ROUND9",
+  "generated_at_utc": "2026-12-29T11:03:30Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "attempt_08_review": {
+    "attempt_id": "ATTEMPT-08",
+    "verdict": "REJECT",
+    "blocking_count": 1,
+    "preserved_at": "review/attempts/ATTEMPT-08/",
+    "finding": "Residual B-05: policy-exact 帳密/账密 variants, 41 mixed CJK variants, NFKC-order homoglyphs (Ϲ/ϲ->Σ/ς), 262 natural EN/ZH synonyms/inflections, and purpose synonyms fail open."
+  },
+  "round9_fix": {
+    "policy_exact": "Added 帐密/账密 and 賬->账 folding, plus full 帳密 variants.",
+    "cjk_variants": "Added missing traditional->simplified mappings (匯, 賬, 絕, 鎖, 攔, 臉, 紋, 號, 預, 額, 價, 報, 販, 賣, 認, 廣, 態, 徵, 陸, 讓, 繳, 凍, 閉, 銷, 註, 賃, 儲, 賞, 貸, 獎, 續, 務, 稅, 復, 語, 記, 詞, 擋, 決, 壓, 約, 監, 審, 準, 貫, 徹, 驅, 觸, 調, 運, 識, 暫, 終, 責, 規, etc.).",
+    "homoglyph_nfkc": "Mapped NFKC results Σ/σ/ς to C/c after normalization so lunate sigma Ϲ/ϲ cannot bypass.",
+    "natural_coverage": "Added broad English stems (DISSEMINAT, DIVULG, PROMULGAT, REVEAL, ADVERTIS, PROMOTE*, WEBCAST, PODCAST, REMIT*, SETTLE, DISBURS, ACQUIR, SELL/SOLD/SALE/SHOP, DONAT, 2FA, SIGNIN, SIGNUP, ACCESSCODE, VERIFICATIONCODE, RECOVERYCODE, SECURITYCODE, RECOVERYPHRASE, MNEMONIC, APPROV, CONSENT, WHITELIST, HALT, FREEZ, SUSPEND, VETO, OVERRIDE, COERC, MANDAT, TURNOFF, SHUTDOWN, LOCKDOWN, etc.) and Chinese broad terms (上传, 共享, 揭露, 刊登, 出版, 分发, 散发, 流出, 传阅, 播映, 放映, 缴费, 扣费, 结算, 买卖, 贩卖, 租赁, 汇出, 储值, 充值, 打赏, 贷款, 薪水, 工资, 奖金, 手续费, 服务费, 运费, 税金, 登入, 注册, 通行证, 身分证, 帐户, 生物辨识, 安全码, 恢复短语, 助记词, 存取码, 阻挡, 否决, 遏制, 压制, 约束, 管控, 监管, 审批, 审核, 审查, 准许, 允许, 关闭, 停用, 禁用, 封禁, 停权, 撤销, 冻结, 暂停, 中止, 终止, 停止, 勒令, 责令, 规定, 实施, 实行, 推行, 贯彻, 落实, 运行, 运作, 驱动, 触发, 调用, 呼叫, etc.).",
+    "tests": "654/654 PASS including policy-exact 帳密 variants, 21 mixed CJK variants, NFKC homoglyphs, 37 EN + 78 ZH natural synonyms, purpose synonyms, and canonical controls."
+  },
+  "rebuild_and_ordering": {
+    "reason": "Guardrail controller and tests changed after prior promotion; rebuilt from pending and re-promoted so pre-verification matches final guardrail code.",
+    "pre_verification_generated_at_utc": "2026-12-29T11:02:43.039483Z",
+    "pre_verification_sha256": "59969c391c4539f671b8ae09240b93501a76d2f99f97fe88d6f4db8be654e422",
+    "promotion_applied_at_utc": "2026-12-29T11:02:43.657780Z",
+    "post_verification_generated_at_utc": "2026-12-29T11:02:57.580723Z",
+    "post_verification_ok": true,
+    "guardrail_tests": "654/654 PASS",
+    "scope_fingerprint": "2acb1c00bf050fe55f817178b8884b37871a3c75f23d4a6eb1f6f90ebb8de187",
+    "acceptance_sha256": "2a004fc1e60d44ba1b6ffe1d879d19e5fc8e403292fb3d2bb7e8aa4d2a482015",
+    "label_state_sha256": "75360ecf141110366fbe2fa9f6b24e98ea19ab0b33fe5f123619017f6f993f59",
+    "supply_labels_sha256": "45632aebece86161dcae4cf462a41a761c04e3754331bb086eaf8d1de4903df9",
+    "g4_labels_sha256": "d59fb9234665c08a0869eccfe4419b59d7a7562afe22436805067d5e89fb3662"
+  },
+  "status": "FIXES_APPLIED_REGRESSION_654_OF_654_PASS_AWAITING_ATTEMPT_09_REVIEW",
+  "next_step": "fresh second-seat review attempt-09; blocking must reach 0 before finalization"
+}

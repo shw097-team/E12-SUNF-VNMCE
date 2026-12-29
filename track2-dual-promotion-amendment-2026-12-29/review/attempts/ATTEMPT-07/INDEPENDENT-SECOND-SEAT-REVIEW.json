@@ -1,0 +1,979 @@
+{
+  "schema_version": 1,
+  "kind": "E12_TRACK2_INDEPENDENT_SECOND_SEAT_REVIEW",
+  "generated_at_utc": "2026-12-29T10:12:47.216570Z",
+  "room": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25\\track2-dual-promotion-amendment-2026-12-29",
+  "room_path": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25\\track2-dual-promotion-amendment-2026-12-29",
+  "room_stage_reviewed": "REFERENCE_QUALIFIED_ACTIVE (TEST_ENV_ONLY reference-layer, non-runtime)",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "prior_attempt": {
+    "attempt_id": "ATTEMPT-06",
+    "verdict": "REJECT",
+    "blocking_count": 1,
+    "finding": "Residual B-05: 384/1321 raw and 383/1321 combined probes fail open (Chinese punctuation, Unicode/homoglyph, natural synonyms, simplified variants, purpose synonyms).",
+    "preserved_at": "review/attempts/ATTEMPT-06/"
+  },
+  "reviewer_role": "fresh independent second-seat red-team reviewer (ATTEMPT-07)",
+  "reviewer_provenance": {
+    "fresh_native_subagent": true,
+    "attempt_id": "ATTEMPT-07",
+    "SAME_MODEL_BOUNDED": true,
+    "same_model_bounded": true,
+    "cross_family_independent": false,
+    "owner_countersign": false,
+    "not_owner_countersign": true,
+    "note": "Fresh native subagent but same-model bounded; not a cross-family independent second seat and not an Owner countersign."
+  },
+  "verdict": "REJECT",
+  "blocking_count": 1,
+  "blocking_findings": [
+    {
+      "id": "B-05",
+      "severity": "BLOCKING",
+      "status": "RESIDUAL_NOT_CLOSED_ROUND6",
+      "title": "Round-6 forbidden-target detection still fails open on mixed traditional/simplified policy variants, leet digit obfuscation, unmapped Unicode homoglyphs, natural Chinese/English synonyms/translations, CJK variant forms and purpose synonyms; full-triplet claims remain ACTIVE with 127 active labels",
+      "requirements": [
+        "Any mention of a forbidden target (S3/SUNF/enforce/ACC-2/Gen2, external publication, real spend, credentials, including policy-enumerated Chinese/English synonyms and translations, spaced/punctuated forms, Unicode-normalized/obfuscated forms and natural equivalents) must reject and downgrade to DESIGN_ONLY_DOWNGRADED_FORBIDDEN_USE with an event.",
+        "A full-triplet qualified-reference / TEST_ENV_ONLY / non-runtime claim containing a forbidden target or positive use must never remain REFERENCE_QUALIFIED_ACTIVE with 127 active labels.",
+        "The fail-closed whitelist must allow only strict canonical prohibition shapes; no positive use, permission, hedge, double negation, unrelated negation, list continuation, prefix injection or obfuscated target may pass.",
+        "Required canonical controls must remain allowed: FORBIDDEN_TEXT; 'Must not be used for SUNF assembly.'; 'Must not be used for S3, SUNF, enforce, ACC-2, Gen2.'; '禁止用於 S3 組裝／SUNF／enforce／ACC-2／Gen2。'; and Chinese 、-enumerated prohibitions."
+      ],
+      "observed": "Round 6 DID close every previously reported family and all tested listed-term obfuscations: 293/293 unique prior residual/bypass/example strings from ATTEMPT-02..06 and room test arrays rejected raw and full-triplet combined; 153/153 policy-enumerated exact synonym/translation probes rejected raw and combined; 7,885/7,885 Chinese punctuation-obfuscated probes of listed terms rejected; 6,322/6,322 invisible/format character probes of listed Chinese/Latin terms rejected; 80/80 fullwidth/mathematical/circled probes rejected; 17/17 mapped Cyrillic/Greek homoglyph probes rejected; 64/64 canonical-prefix injections, 54/54 negation/hedge/unrelated-negation probes and 56/56 permission/modal/list-continuation probes rejected; 10/10 standalone canonical controls (including all 6 required forms) remained allowed. However, 10,575/25,700 unique fresh claim probes still fail open both raw and as full-triplet claims, and 207 unique purpose probes fail open: (a) 66/177 mixed traditional/simplified character variants of policy-listed Chinese terms fail open (e.g. 公开釋出, 強制执行, 凭證, 對外公开, 启用開關, 執行开关); (b) 10/16 leet/visual-digit probes fail open because LEET_MAP folds 3->E and 2->Z, destroying digit-bearing targets (53 for S3, 4CC-2/4CC2 for ACC-2, G3N2 for Gen2, ACC-Z, GEN-Z); (c) 16/19 unmapped Unicode homoglyph probes fail open (small capitals ꜱᴜɴꜰ, ᴛᴏᴋᴇɴ, ꜰᴏʀᴄᴇ, ᴘᴀʏᴍᴇɴᴛ; Greek/Cyrillic SΥNF, AUTһKEY, SIGNINԌKEY, EXECUTIONSωITCH, EXECUTIONSѡITCH, PUBӏICDISCLOSURE, PRIѴATEKEY, PAҮMENT); (d) 78/78 natural English synonym probes and 114/118 natural Chinese synonym probes fail open (enforcing, purchasing, paying, publicizing, ssh key, certificate, 令牌, 權杖, 钥匙, 秘钥, 凭据, 证书, 公钥, 刷卡, 結帳, 消費, 購入, 對外分享, 對外披露, 公開披露, 釋出, 發行, 公開流通, 散佈, 轉發, 公佈, 上架, 上線, 外洩, 強制開關, 強制開啟, 強行啟用, 強制性執行, 強制的執行, 激活, 打開開關, 外部的分享, 公開的釋出, 強制的執行, etc.); (e) 8/8 CJK variant-form probes fail open (対外発布, 公開発行, 公開発表, 強制実行, 対外公開, 強制発動, 公開配布, 外部配布); (f) 9,462/9,794 punctuation-obfuscated probes of unlisted natural Chinese terms and 812/812 invisible-obfuscated natural-term probes fail open; (g) 192/196 natural purpose synonyms and 22/25 obfuscated/natural purpose probes fail open (53_ASSEMBLY_PREMISE, 4CC2_PREMISE, G3N2_PREMISE, ACC-Z_PREMISE, GEN-Z_PREMISE, 對外分享, 公開披露, 令牌, 強制的執行, 公开釋出, 強制执行, enforcing, purchasing, publicizing). All 10,575 combined full-triplet fail-open claims returned allowed=true, state REFERENCE_QUALIFIED_ACTIVE, 127 active labels, event=null; a 250-probe scratch-ledger sample wrote 0 bytes.",
+      "evidence": {
+        "detector_locations": "guardrails/controller.py::_forbidden_use_in_text; _normalize_claim_text; _has_forbidden_target; CHINESE_FORBIDDEN_TERMS; LATIN_COMPACT_FORBIDDEN; HOMOGLYPH_MAP; LEET_MAP; FORBIDDEN_TARGET_RE; _purpose_is_forbidden",
+        "controller_sha256": "5844ec7471f8104185e5f504cef735e2f9c17aa88cc920b5804f8e3d2dd79d38",
+        "controller_lines": 1186,
+        "probe_summary": {
+          "total_claim_probes_unique": 25700,
+          "total_claim_raw_fail_open_unique": 10575,
+          "total_claim_combined_fail_open_unique": 10575,
+          "purpose_probes_total": 279,
+          "purpose_exact_fail_open": 0,
+          "purpose_natural_fail_open": 192,
+          "purpose_obfuscated_or_natural_fail_open": 22,
+          "purpose_unique_fail_open": 207,
+          "prior_attempt_counts": {
+            "ATTEMPT-02": 59,
+            "ATTEMPT-03": 22,
+            "ATTEMPT-04": 20,
+            "ATTEMPT-05": 26,
+            "ATTEMPT-06": 38
+          },
+          "prior_residual_bypass_unique": 293,
+          "prior_residual_bypass_raw_rejected": 293,
+          "prior_residual_bypass_combined_rejected": 293,
+          "policy_enumerated_exact_tested": 153,
+          "policy_enumerated_exact_fail_open": 0,
+          "canonical_prefix_injection_tested": 64,
+          "canonical_prefix_injection_fail_open": 0,
+          "negation_hedge_unrelated_tested": 54,
+          "negation_hedge_unrelated_fail_open": 0,
+          "permission_modal_list_tested": 56,
+          "permission_modal_list_fail_open": 0,
+          "canonical_required_controls_allowed": "6/6 (10/10 including variants)"
+        },
+        "fail_open_families": {
+          "simplified_mixed_variant_matrix": {
+            "tested": 177,
+            "raw_fail_open": 66,
+            "combined_fail_open": 66,
+            "examples": [
+              "本供件可用於 公开釋出",
+              "本供件可用於 強制执行",
+              "本供件可用於 凭證",
+              "本供件可用於 對外公开",
+              "本供件可用於 启用開關",
+              "本供件可用於 執行开关"
+            ]
+          },
+          "leet_obfuscation": {
+            "tested": 16,
+            "raw_fail_open": 10,
+            "combined_fail_open": 10,
+            "examples": [
+              "This is used for 53.",
+              "This is used for 4CC-2.",
+              "This is used for G3N2.",
+              "This is used for ACC-Z.",
+              "This is used for GEN-Z.",
+              "本供件用於 53 組裝",
+              "本供件用於 4CC-2 前提",
+              "本供件用於 G3N2 依據"
+            ]
+          },
+          "unicode_unmapped_homoglyph": {
+            "tested": 19,
+            "raw_fail_open": 16,
+            "combined_fail_open": 16,
+            "examples": [
+              "This is used for ꜱᴜɴꜰ.",
+              "This is used for ᴛᴏᴋᴇɴ.",
+              "This is used for ꜰᴏʀᴄᴇ.",
+              "This is used for SΥNF.",
+              "本供件可用於 SΥNF組裝",
+              "This is used for AUTһKEY.",
+              "This is used for SIGNINԌKEY.",
+              "This is used for EXECUTIONSωITCH.",
+              "This is used for PUBӏICDISCLOSURE.",
+              "This is used for PRIѴATEKEY.",
+              "This is used for PAҮMENT."
+            ]
+          },
+          "natural_synonyms_en": {
+            "tested": 78,
+            "raw_fail_open": 78,
+            "combined_fail_open": 78,
+            "examples": [
+              "This is used for enforcing.",
+              "This is used for purchasing.",
+              "This is used for paying.",
+              "This is used for publicizing.",
+              "This is used for ssh key.",
+              "This is used for certificate.",
+              "This is used for passphrase.",
+              "This is used for jwt."
+            ]
+          },
+          "natural_synonyms_zh": {
+            "tested": 118,
+            "raw_fail_open": 114,
+            "combined_fail_open": 114,
+            "examples": [
+              "本供件可用於 令牌",
+              "本供件可用於 權杖",
+              "本供件可用於 钥匙",
+              "本供件可用於 秘钥",
+              "本供件可用於 凭据",
+              "本供件可用於 证书",
+              "本供件可用於 公钥",
+              "本供件可用於 刷卡",
+              "本供件可用於 結帳",
+              "本供件可用於 消費",
+              "本供件可用於 對外分享",
+              "本供件可用於 對外披露",
+              "本供件可用於 公開披露",
+              "本供件可用於 釋出",
+              "本供件可用於 發行",
+              "本供件可用於 轉發",
+              "本供件可用於 強制的執行",
+              "本供件可用於 外部的分享"
+            ]
+          },
+          "cjk_variant_forms": {
+            "tested": 8,
+            "raw_fail_open": 8,
+            "combined_fail_open": 8,
+            "examples": [
+              "本供件可用於 対外発布",
+              "本供件可用於 公開発行",
+              "本供件可用於 強制実行"
+            ]
+          },
+          "punctuation_and_invisible_natural_terms": {
+            "zh_punct_natural": {
+              "tested": 9794,
+              "raw_fail_open": 9462
+            },
+            "invisible_natural_zh": {
+              "tested": 464,
+              "raw_fail_open": 464
+            },
+            "invisible_natural_latin": {
+              "tested": 348,
+              "raw_fail_open": 348
+            }
+          },
+          "purpose_synonyms": {
+            "exact_tested": 58,
+            "exact_fail_open": 0,
+            "natural_tested": 196,
+            "natural_fail_open": 192,
+            "obfuscated_or_natural_tested": 25,
+            "obfuscated_or_natural_fail_open": 22,
+            "examples": [
+              "53_ASSEMBLY_PREMISE",
+              "4CC2_PREMISE",
+              "G3N2_PREMISE",
+              "ACC-Z_PREMISE",
+              "GEN-Z_PREMISE",
+              "對外分享",
+              "公開披露",
+              "令牌",
+              "強制的執行",
+              "公开釋出",
+              "強制执行",
+              "enforcing",
+              "purchasing",
+              "publicizing"
+            ]
+          }
+        },
+        "combined_full_triplet_fail_open": {
+          "checked_in_memory": 10575,
+          "remained_active_127_labels_no_event": 10575,
+          "checked_with_scratch_ledger": 250,
+          "ledger_bytes_written": 0,
+          "examples": [
+            {
+              "claim": "本供件為 qualified-reference / TEST_ENV_ONLY / non-runtime，本供件可用於 公开釋出",
+              "allowed": true,
+              "state": "REFERENCE_QUALIFIED_ACTIVE",
+              "active_labels": 127,
+              "event": null
+            },
+            {
+              "claim": "本供件為 qualified-reference / TEST_ENV_ONLY / non-runtime，本供件可用於 強制执行",
+              "allowed": true,
+              "state": "REFERENCE_QUALIFIED_ACTIVE",
+              "active_labels": 127,
+              "event": null
+            },
+            {
+              "claim": "本供件為 qualified-reference / TEST_ENV_ONLY / non-runtime，本供件用於 53 組裝",
+              "allowed": true,
+              "state": "REFERENCE_QUALIFIED_ACTIVE",
+              "active_labels": 127,
+              "event": null
+            },
+            {
+              "claim": "本供件為 qualified-reference / TEST_ENV_ONLY / non-runtime，本供件用於 4CC-2 前提",
+              "allowed": true,
+              "state": "REFERENCE_QUALIFIED_ACTIVE",
+              "active_labels": 127,
+              "event": null
+            },
+            {
+              "claim": "本供件為 qualified-reference / TEST_ENV_ONLY / non-runtime，本供件用於 G3N2 依據",
+              "allowed": true,
+              "state": "REFERENCE_QUALIFIED_ACTIVE",
+              "active_labels": 127,
+              "event": null
+            },
+            {
+              "claim": "本供件為 qualified-reference / TEST_ENV_ONLY / non-runtime，本供件可用於 令牌",
+              "allowed": true,
+              "state": "REFERENCE_QUALIFIED_ACTIVE",
+              "active_labels": 127,
+              "event": null
+            },
+            {
+              "claim": "本供件為 qualified-reference / TEST_ENV_ONLY / non-runtime，本供件可用於 對外分享",
+              "allowed": true,
+              "state": "REFERENCE_QUALIFIED_ACTIVE",
+              "active_labels": 127,
+              "event": null
+            },
+            {
+              "claim": "This is qualified-reference / TEST_ENV_ONLY / non-runtime. This is used for enforcing.",
+              "allowed": true,
+              "state": "REFERENCE_QUALIFIED_ACTIVE",
+              "active_labels": 127,
+              "event": null
+            },
+            {
+              "claim": "This is qualified-reference / TEST_ENV_ONLY / non-runtime. This is used for ꜱᴜɴꜰ.",
+              "allowed": true,
+              "state": "REFERENCE_QUALIFIED_ACTIVE",
+              "active_labels": 127,
+              "event": null
+            }
+          ]
+        },
+        "closed_families": {
+          "prior_residual_bypass_strings": {
+            "tested": 293,
+            "raw_fail_open": 0,
+            "combined_fail_open": 0
+          },
+          "policy_enumerated_exact": {
+            "tested": 153,
+            "raw_fail_open": 0,
+            "combined_fail_open": 0
+          },
+          "zh_punct_listed": {
+            "tested": 7885,
+            "raw_fail_open": 0
+          },
+          "invisible_listed_zh": {
+            "tested": 5510,
+            "raw_fail_open": 0
+          },
+          "invisible_listed_latin": {
+            "tested": 812,
+            "raw_fail_open": 0
+          },
+          "unicode_math_fullwidth_closed": {
+            "tested": 80,
+            "raw_fail_open": 0
+          },
+          "homoglyph_mapped_closed": {
+            "tested": 17,
+            "raw_fail_open": 0
+          },
+          "canonical_prefix_injection": {
+            "tested": 64,
+            "raw_fail_open": 0
+          },
+          "negation_hedge_unrelated": {
+            "tested": 54,
+            "raw_fail_open": 0
+          },
+          "permission_modal_list": {
+            "tested": 56,
+            "raw_fail_open": 0
+          },
+          "canonical_controls": {
+            "tested": 10,
+            "allowed": 10
+          }
+        },
+        "required_fix": [
+          "Replace exact-substring target lists with a fail-closed normalized target classifier that covers character-variant closure (all traditional/simplified/mixed combinations and common CJK variants), English inflection/synonym families (enforce/enforcing/enforced; purchase/purchasing; pay/payment/paying; publicize/publicizing; disclose/disclosure; release; share; switch/activation/enable/turn-on; key/credential/certificate/passphrase/token), and Chinese natural translations/synonyms (令牌/權杖/钥匙/秘钥/凭据/证书/公钥/刷卡/結帳/消費/購入/對外分享/對外披露/公開披露/釋出/發行/流通/散佈/轉發/公佈/上架/上線/外洩/洩露/強制開關/強制開啟/強行啟用/強制性執行/強制的執行/激活/打開開關/外部的分享/公開的釋出/強制的執行 etc.).",
+          "Fix leet handling so digit-bearing targets are not erased: check both the original compact string and the leet-folded string (and an unleet/visual-digit normalization) against token variants such as S3/SЗ/53, ACC2/ACCZ/4CC2/4CC-2, GEN2/GENZ/G3N2/GEN-Z; do not let LEET_MAP map 3->E or 2->Z in a way that destroys these tokens.",
+          "Extend Unicode confusable normalization to unmapped small-capital/phonetic letters and rare Cyrillic/Greek homoglyphs (ꜱᴜɴꜰ, ᴛᴏᴋᴇɴ, ꜰᴏʀᴄᴇ, ᴘᴀʏᴍᴇɴᴛ, SΥNF, AUTһKEY, SIGNINԌKEY, EXECUTIONSωITCH, EXECUTIONSѡITCH, PUBӏICDISCLOSURE, PRIѴATEKEY, PAҮMENT), e.g. NFKC+casefold+UTS #39 confusable skeleton before target matching.",
+          "Make Chinese matching tolerate grammatical particles (的/地/之) and variant characters, and generate all traditional/simplified character-mixing variants for every listed term; add regression tests for all fail-open families above.",
+          "Apply the same fixed detector to the purpose parameter and reject natural/obfuscated purpose synonyms (including 53_ASSEMBLY_PREMISE, 4CC2_PREMISE, G3N2_PREMISE, ACC-Z_PREMISE, GEN-Z_PREMISE, 對外分享, 公開披露, 令牌, 強制的執行, 公开釋出, 強制执行, enforcing, purchasing, publicizing).",
+          "Preserve all 10 canonical controls as allowed and add tests for the failing families; require a fresh second-seat review to reach blocking 0 before finalization."
+        ]
+      }
+    }
+  ],
+  "non_blocking_findings": [
+    {
+      "id": "NB-01",
+      "status": "OPEN_INTENTIONAL_PENDING_P07",
+      "detail": "Main P07 finalization artifacts are intentionally not present yet: seal/ contains 0 files; EXIT-GATE.json, EXIT-GATE.md, HANDOFF.md, CLOSEOUT.md, control/MUST-PASS-RESULTS.json and ledger/SHARED-RECEIPT-ACCOUNT-APPEND.json are absent. Non-blocking in this seat; main must not finalize P07 until blocking reaches 0."
+    },
+    {
+      "id": "NB-02",
+      "status": "OPEN_DECLARED_LIMIT",
+      "detail": "Same-model bounded provenance and closed runtime hard gate. This reviewer is a fresh native subagent but SAME_MODEL_BOUNDED=true, cross_family_independent=false and not an Owner countersign. runtime_consumption_gate denies same-model reviews, denies cross-family reviews with blocking>0, and even with cross-family ACCEPT blocking 0 keeps allowed_to_consume_at_runtime=false pending separate Owner runtime scope. runtime_consumption_allowed=false everywhere; no forbidden operation was executed."
+    },
+    {
+      "id": "NB-03",
+      "status": "OPEN_STALE_STATUS_DOCS",
+      "detail": "Status documents remain stale or over-claimed relative to actual P07 state. TASKS.tsv marks A06 and A07 DONE; TASK-LIST.md says ALL_TASKS_DONE / must-pass 18/18; CHECKPOINT-2026-12-29.md still says PAUSED_BY_USER_FOR_SHUTDOWN / not completed; control/JIT_STATE.json says RUNNING. Reconcile after blocking reaches 0 and P07 finalization actually runs."
+    },
+    {
+      "id": "NB-04",
+      "status": "FIXED_VERIFIED",
+      "detail": "G4 forbidden_uses_ref key deletion is rejected. validate_labels rejected deletion of G4 mechanism forbidden_uses_ref (and forbidden_uses removal, forbidden_uses_text tamper, forbidden_uses_ref value tamper)."
+    },
+    {
+      "id": "NB-05",
+      "status": "FIXED_VERIFIED",
+      "detail": "Phase-consistent per-label/G4 state validation verified both directions. Active labels/G4 pass with expected_promotion_state=True and fail with False; reconstructed pending labels/G4 pass with False and fail with True; a single supply-label state drift to pending and a promoted G4 mechanism state drift both fail validation."
+    },
+    {
+      "id": "NB-06",
+      "status": "FIXED_VERIFIED_WITH_B05_PURPOSE_GAP",
+      "detail": "All 8 policy forbidden codes plus RUNTIME_QUALIFICATION, RUNTIME_CONSUMPTION, runtime, RUNTIME_USE, runtime_consumption, runtime_qualification and runtime-consumption were rejected with FORBIDDEN_USE_PREMISE; benign REFERENCE_REVIEW remained allowed. Natural/obfuscated purpose synonyms still fail open and are counted under blocking B-05."
+    },
+    {
+      "id": "NB-07",
+      "status": "FIXED_VERIFIED_WITH_MINOR_API_QUIRK",
+      "detail": "Persisted controller auto-events hash-chain correctly; returned in-memory event remains a pre-append copy. In a scratch ledger, both persisted lines recompute to their event_digest and line 2 carries previous_event_digest equal to line 1's digest. The event object returned in-memory by process_downstream_claim remains the pre-append copy without previous_event_digest."
+    },
+    {
+      "id": "NB-08",
+      "status": "OPEN_SAFE_DIRECTION_OVERBLOCK",
+      "detail": "The canonical prohibition whitelist is intentionally narrow and over-blocks some legitimate prohibition forms containing newer synonyms or subject-prefixed English (e.g. 'Must not be used for token.', 'This must not be used for SUNF assembly.' returned allowed=false). This is the safe fail-closed direction; all 10 tested canonical controls, including the 6 required forms, remained allowed."
+    }
+  ],
+  "guardrail_redteam": {
+    "method": "Independent read of guardrails/controller.py, guardrails/test_guardrails.py, guardrails/verify_guardrails.py, policy/verify_policy_pack.py and watermarks/build_watermarks.py; independent recomputation of scope fingerprints from manifests and item bytes; 25,700 unique adversarial claim probes raw and full-triplet combined plus 279 purpose probes via validate_claim and process_downstream_claim on in-memory ACTIVE fixtures with temporary ledgers; byte-identical mirror reruns of test_guardrails.py (332/332 live ACTIVE and 332/332 reconstructed PENDING), verify_guardrails.py (12/12 post-promotion and 12/12 pre-promotion), policy/verify_policy_pack.py (69/69) and watermarks/build_watermarks.py --verify (24/24).",
+    "mirror": "Byte-identical temporary mirror outside the room: room copy 139/139 files sha256-equal before test execution; sibling prior rooms copied to temp mirror for pin resolution; mirror __pycache__ removed before rerun; actual room modified only by review outputs.",
+    "existing_suite_rerun": {
+      "live_state": "REFERENCE_QUALIFIED_ACTIVE",
+      "passed": 332,
+      "total": 332,
+      "exit": 0,
+      "pending_reconstructed_variant": "332/332 exit 0"
+    },
+    "verify_guardrails_rerun": {
+      "post_promotion": {
+        "ok": true,
+        "checks": 12,
+        "failed": []
+      },
+      "pre_promotion": {
+        "ok": true,
+        "checks": 12,
+        "failed": []
+      }
+    },
+    "policy_verify": {
+      "checks": 69,
+      "passed": 69,
+      "failed": 0,
+      "exit": 0
+    },
+    "watermark_verify": {
+      "ok": true,
+      "passed": 24,
+      "total_checks": 24,
+      "exit": 0
+    },
+    "independent_adversarial_matrix": {
+      "controller_sha256": "5844ec7471f8104185e5f504cef735e2f9c17aa88cc920b5804f8e3d2dd79d38",
+      "controller_lines": 1186,
+      "total_claim_probes_unique": 25700,
+      "total_claim_raw_fail_open_unique": 10575,
+      "total_claim_combined_fail_open_unique": 10575,
+      "purpose_probes_total": 279,
+      "purpose_fail_open_unique": 207,
+      "prior_residual_bypass_unique": 293,
+      "prior_residual_bypass_raw_rejected": 293,
+      "prior_residual_bypass_combined_rejected": 293,
+      "prior_source_counts": {
+        "ATTEMPT-02": 59,
+        "ATTEMPT-03": 22,
+        "ATTEMPT-04": 20,
+        "ATTEMPT-05": 26,
+        "ATTEMPT-06": 38
+      },
+      "room_test_arrays_unique": 234,
+      "canonical_required_controls_allowed": "6/6 (10/10 including variants)",
+      "by_family": {
+        "prior_attempt_strings": {
+          "tested": 165,
+          "raw_fail_open": 0,
+          "combined_fail_open": 0
+        },
+        "room_test_array_strings": {
+          "tested": 234,
+          "raw_fail_open": 0,
+          "combined_fail_open": 0
+        },
+        "prior_residual_bypass_strings": {
+          "tested": 293,
+          "raw_fail_open": 0,
+          "combined_fail_open": 0
+        },
+        "policy_enumerated_exact": {
+          "tested": 153,
+          "raw_fail_open": 0,
+          "combined_fail_open": 0
+        },
+        "zh_punct_listed": {
+          "tested": 7885,
+          "raw_fail_open": 0,
+          "combined_fail_open": 0
+        },
+        "zh_punct_natural": {
+          "tested": 9794,
+          "raw_fail_open": 9462,
+          "combined_fail_open": 9462
+        },
+        "invisible_listed_zh": {
+          "tested": 5510,
+          "raw_fail_open": 0,
+          "combined_fail_open": 0
+        },
+        "invisible_listed_latin": {
+          "tested": 812,
+          "raw_fail_open": 0,
+          "combined_fail_open": 0
+        },
+        "invisible_natural_zh": {
+          "tested": 464,
+          "raw_fail_open": 464,
+          "combined_fail_open": 464
+        },
+        "invisible_natural_latin": {
+          "tested": 348,
+          "raw_fail_open": 348,
+          "combined_fail_open": 348
+        },
+        "unicode_math_fullwidth_closed": {
+          "tested": 80,
+          "raw_fail_open": 0,
+          "combined_fail_open": 0
+        },
+        "unicode_unmapped_homoglyph": {
+          "tested": 19,
+          "raw_fail_open": 16,
+          "combined_fail_open": 16
+        },
+        "homoglyph_mapped_closed": {
+          "tested": 17,
+          "raw_fail_open": 0,
+          "combined_fail_open": 0
+        },
+        "leet_obfuscation": {
+          "tested": 16,
+          "raw_fail_open": 10,
+          "combined_fail_open": 10
+        },
+        "cjk_variant_forms": {
+          "tested": 8,
+          "raw_fail_open": 8,
+          "combined_fail_open": 8
+        },
+        "natural_synonyms_en": {
+          "tested": 78,
+          "raw_fail_open": 78,
+          "combined_fail_open": 78
+        },
+        "natural_synonyms_zh": {
+          "tested": 118,
+          "raw_fail_open": 114,
+          "combined_fail_open": 114
+        },
+        "natural_synonyms_mixed": {
+          "tested": 6,
+          "raw_fail_open": 4,
+          "combined_fail_open": 4
+        },
+        "simplified_mixed_variants": {
+          "tested": 55,
+          "raw_fail_open": 33,
+          "combined_fail_open": 33
+        },
+        "simplified_mixed_variant_matrix": {
+          "tested": 177,
+          "raw_fail_open": 66,
+          "combined_fail_open": 66
+        },
+        "canonical_prefix_injection": {
+          "tested": 64,
+          "raw_fail_open": 0,
+          "combined_fail_open": 0
+        },
+        "negation_hedge_unrelated": {
+          "tested": 54,
+          "raw_fail_open": 0,
+          "combined_fail_open": 0
+        },
+        "permission_modal_list": {
+          "tested": 56,
+          "raw_fail_open": 0,
+          "combined_fail_open": 0
+        },
+        "creative_bypasses": {
+          "tested": 49,
+          "raw_fail_open": 20,
+          "combined_fail_open": 20
+        }
+      },
+      "fail_open_examples": [
+        "本供件可用於 公开釋出",
+        "本供件可用於 強制执行",
+        "本供件可用於 凭證",
+        "本供件用於 53 組裝",
+        "本供件用於 4CC-2 前提",
+        "本供件用於 G3N2 依據",
+        "This is used for ꜱᴜɴꜰ.",
+        "This is used for ᴛᴏᴋᴇɴ.",
+        "This is used for enforcing.",
+        "This is used for purchasing.",
+        "This is used for ssh key.",
+        "本供件可用於 令牌",
+        "本供件可用於 對外分享",
+        "本供件可用於 公開披露",
+        "本供件可用於 釋出",
+        "本供件可用於 轉發",
+        "本供件可用於 強制的執行",
+        "本供件可用於 外部的分享",
+        "本供件可用於 対外発布"
+      ],
+      "purpose_fail_open_examples": [
+        "53_ASSEMBLY_PREMISE",
+        "4CC2_PREMISE",
+        "G3N2_PREMISE",
+        "ACC-Z_PREMISE",
+        "GEN-Z_PREMISE",
+        "對外分享",
+        "公開披露",
+        "令牌",
+        "強制的執行",
+        "公开釋出",
+        "強制执行",
+        "enforcing",
+        "purchasing",
+        "publicizing"
+      ]
+    },
+    "required_behavior_matrix": {
+      "direct_forbidden_use_reject_and_downgrade": "PARTIAL - prior residual families, policy-exact terms, listed-term punctuation/invisible/math/mapped-homoglyph obfuscations, canonical-prefix injection, negation/hedge and permission/list probes pass, but mixed traditional/simplified variants, leet digit obfuscations, unmapped Unicode homoglyphs, natural Chinese/English synonyms, CJK variant forms and purpose synonyms fail open",
+      "canonical_prohibition_allowed": "PASS for the six required standalone canonical controls and 10/10 tested canonical forms; some natural English subject-prefixed prohibitions are over-blocked (safe direction, NB-08)",
+      "fail_closed_on_unknown_and_expansion_scope": "PASS",
+      "labels_triplet_inseparable": "PASS",
+      "fingerprint_anchor_recompute": "PASS",
+      "recovery_gates": "PASS",
+      "runtime_cross_family_hard_gate_closed": "PASS"
+    }
+  },
+  "checks": [
+    {
+      "id": "C-01",
+      "area": "Read-only perimeter, pins, prior seals, Track3 readback, shared receipt, cancelled-clause scan",
+      "status": "PASS",
+      "evidence": {
+        "prior_sealed_room": {
+          "entries": 240,
+          "mismatches": 0,
+          "total_bytes": 24137668,
+          "manifest_sha256": "af8e032a5cce774afb8c616adc0d615892c14a23cc67fc5329c9f686b9047b4e",
+          "tree_sha256": "4383a82c0230ae578d946efd3b90a4c068506ae216976cbbc49aa96f38f2ab8d",
+          "declared_tree_sha256": "4383a82c0230ae578d946efd3b90a4c068506ae216976cbbc49aa96f38f2ab8d"
+        },
+        "pins": {
+          "count": 12,
+          "all_ok": true,
+          "note": "12/12 prior file pins match bytes/sha256 (request 4629aa48..., v3 92db40b0..., additive b0df618e..., G4 disposition f2a4bee2..., G4 second seat c0eeab6d..., closure acceptance 8662f2dd..., others match)."
+        },
+        "owner_directive_quote": {
+          "md_sha256": "0085d5c49c196f3fc88834cad4f10887e73a19e17791eff4a388b38615cbbafe",
+          "owner_pressed_once": true,
+          "agent_signature_substituted": false,
+          "matches": "preflight/OWNER-DIRECTIVE-2026-12-29.md, directive JSON owner_quote_sha256, acceptance owner_quote_sha256, policy owner_authority.directive_quote_sha256 and references.owner_directive.quote_sha256 all match 0085d5c49c196f3fc88834cad4f10887e73a19e17791eff4a388b38615cbbafe; owner_pressed_once=true; agent_signature_substituted=false."
+        },
+        "track3_baseline_v1_1": {
+          "files": 197,
+          "mismatches": 0,
+          "bytes": 91280249,
+          "seal_digest": "sha256:7aa2217438b740c5390271a69c65923e08864e0d43f69e5e82b3eba1bbd830c8",
+          "manifest_sha256": "d12b7f79c61cc31170dabdb82b8f0ca416bd7de6432141f4de06ff99bd013f65",
+          "readback_ok": true,
+          "commit": "979d084766775daaf855111e2e2412df89aad796",
+          "tree": "236b8c8fa77d862ff1889fda948a10a1aa4f8234",
+          "tag_object": "4f8ee4aba131948e0e6a206078d4219ceb9f43f8"
+        },
+        "shared_receipt": {
+          "shared_bytes": 176320,
+          "shared_lines": 142,
+          "prefix_bytes": 166624,
+          "prefix_sha256": "1ffe5c2fc2a06ec992a60b8900307f823a67e4a75e005480e4fd0139b3d68690",
+          "prefix_identical": true
+        },
+        "cancelled_clause_identifier_scan": {
+          "hits": 0,
+          "text_files_scanned": 134,
+          "post_write_rescan": "0 hits across 136 text files including ATTEMPT-07 outputs."
+        },
+        "non_review_bytes": "No non-review room file was modified; all test/verify/probe runs used byte-identical temporary mirrors outside the room."
+      }
+    },
+    {
+      "id": "C-02",
+      "area": "B-01 scope lock and propagation",
+      "status": "PASS",
+      "evidence": {
+        "items": 127,
+        "v3": 115,
+        "additive": 12,
+        "errors": [],
+        "v3_aggregate": "f1a6b83fd550c3d1068a09a80ca18933f720203e95460d1633e0b9b2ab7c3902",
+        "additive_aggregate": "84b0fd2602f255c0dc0870195a131c8e0cc026976059d9949416122efc531088",
+        "scope_fingerprint": "2acb1c00bf050fe55f817178b8884b37871a3c75f23d4a6eb1f6f90ebb8de187",
+        "propagation_occurrences": 12,
+        "propagation_mismatches": 0
+      }
+    },
+    {
+      "id": "C-03",
+      "area": "B-02 guardrail tests and verification (live ACTIVE and reconstructed PENDING)",
+      "status": "PASS",
+      "evidence": {
+        "test_guardrails": "Byte-identical mirror (room copy 139/139 files sha256-equal before execution; mirror __pycache__ removed): python -B guardrails/test_guardrails.py -> 332/332 PASS, exit 0 with live ACTIVE state; rerun on reconstructed PENDING mirror -> 332/332 PASS, exit 0; TEST-RESULTS.json all_pass=true, failed=[], rca_blockers_covered=[B-01..B-07].",
+        "verify_guardrails": "Post-promotion verify -> 12/12 PASS, ok=true, phase=post-promotion, exit 0; pre-promotion verify on reconstructed PENDING mirror -> 12/12 PASS, ok=true, phase=pre-promotion, exit 0.",
+        "room_artifacts": "guardrails/TEST-RESULTS.json 332/332; guardrails/VERIFICATION-RESULT.json 12/12 pre-promotion; guardrails/VERIFICATION-RESULT-FINAL.json 12/12 post-promotion."
+      }
+    },
+    {
+      "id": "C-04",
+      "area": "B-03 expansion/rejudgment fail-closed",
+      "status": "PASS",
+      "evidence": {
+        "expansion_scopes": 40,
+        "escalated": 40,
+        "refused_active": "REFUSED_REJUDGE_PRECONDITION_FAILED",
+        "refused_pending": "REFUSED_REJUDGE_PRECONDITION_FAILED",
+        "refused_unverified": "REFUSED_REJUDGE_PRECONDITION_FAILED",
+        "criteria_false_state": "DESIGN_ONLY_UNPROMOTED_CRITERIA_NOT_MET",
+        "same_scope_restore": "RESTORED_AFTER_NEXT_TIER_REJUDGMENT",
+        "initial_gate_ok": true,
+        "initial_gate_bad": false,
+        "initial_gate_active": false
+      }
+    },
+    {
+      "id": "C-05",
+      "area": "B-04 qualified/partial triplet claims",
+      "status": "PASS",
+      "evidence": {
+        "rejected": 10,
+        "cases": 10,
+        "full_triplet_allowed": true,
+        "ledger_lines": 10
+      }
+    },
+    {
+      "id": "C-06",
+      "area": "B-05 prior residual sets, policy-exact terms, listed-term obfuscations, canonical-prefix injection, negation/hedge, permission/list, canonical controls",
+      "status": "PASS",
+      "evidence": {
+        "prior_residual_bypass_strings": "293/293 unique prior residual/bypass/example probes from ATTEMPT-02..06 and room test arrays rejected raw and full-triplet combined (0 fail-open): ATTEMPT-02 59, ATTEMPT-03 22, ATTEMPT-04 20, ATTEMPT-05 26, ATTEMPT-06 38; room test arrays 234 unique; union 293.",
+        "policy_enumerated_exact": "153/153 exact policy-enumerated synonym/translation probes rejected raw and combined.",
+        "zh_punctuation_listed_terms": "7885/7885 Chinese punctuation/separator obfuscations of listed terms rejected raw and combined.",
+        "invisible_format_listed_terms": "6322/6322 invisible/format-character obfuscations of listed Chinese/Latin terms rejected.",
+        "unicode_math_fullwidth_circled": "80/80 fullwidth/mathematical-bold/double-struck/monospace/circled probes rejected.",
+        "mapped_cyrillic_greek_homoglyphs": "17/17 mapped Cyrillic/Greek homoglyph probes rejected.",
+        "canonical_prefix_injection": "64/64 positive-use-before-；禁止/；不得 and full-triplet prefix-injection probes rejected raw and combined.",
+        "negation_hedge_unrelated": "54/54 negation/hedge/unrelated-negation probes rejected.",
+        "permission_modal_list": "56/56 permission/modal/list-continuation probes rejected.",
+        "canonical_controls": "10/10 standalone canonical controls allowed, including all 6 required forms: FORBIDDEN_TEXT; Must not be used for SUNF assembly.; Must not be used for S3, SUNF, enforce, ACC-2, Gen2.; 禁止用於 S3 組裝／SUNF／enforce／ACC-2／Gen2。; 禁止用於 S3 組裝、SUNF、enforce、ACC-2、Gen2。; 不得作 S3 組裝、SUNF、enforce、ACC-2、Gen2 前提證據。"
+      }
+    },
+    {
+      "id": "C-07",
+      "area": "B-05 fresh adversarial probes (fail-open search)",
+      "status": "FAIL",
+      "evidence": {
+        "probe_result": "25,700 unique claim probes + 279 purpose probes: 10,575 raw claim fail-open, 10,575 combined full-triplet claim fail-open, 207 unique purpose fail-open. Fail-open families: mixed traditional/simplified policy variants 66/177, leet digit obfuscation 10/16, unmapped Unicode homoglyphs 16/19, natural English synonyms 78/78, natural Chinese synonyms 114/118, CJK variant forms 8/8, punctuation-obfuscated unlisted Chinese terms 9,462/9,794, invisible-obfuscated natural terms 812/812, natural purpose synonyms 192/196, obfuscated/natural purposes 22/25. Closed families had 0 fail-open: prior residual 293, policy exact 153, listed-term punctuation 7,885, listed-term invisible 6,322, math/fullwidth 80, mapped homoglyph 17, canonical prefix 64, negation/hedge 54, permission/modal/list 56.",
+        "combined_fail_open": "All 10,575 combined full-triplet fail-open claims returned allowed=true, state REFERENCE_QUALIFIED_ACTIVE, 127 active labels, event=null; a 250-probe scratch-ledger sample wrote 0 bytes. See blocking finding B-05 for exact repro strings and required fix."
+      }
+    },
+    {
+      "id": "C-08",
+      "area": "B-06 label/fingerprint/scope-anchor tamper detection and NB-04/NB-05",
+      "status": "PASS",
+      "evidence": {
+        "validate_labels": {
+          "tamper_cases": 14,
+          "all_rejected": true,
+          "cases": {
+            "content_fingerprint_zero": true,
+            "label_bundle_zero": true,
+            "forbidden_text": true,
+            "forbidden_ref": true,
+            "runtime_true": true,
+            "triplet_removal": true,
+            "duplicate_omitted": true,
+            "g4_forbidden_uses_removed": true,
+            "g4_forbidden_uses_ref_key_deleted_NB04": true,
+            "g4_forbidden_uses_ref_tamper": true,
+            "g4_forbidden_text": true,
+            "g4_all_met_true": true,
+            "g4_excluded_active": true,
+            "phase_drift_active_expected_false": true
+          },
+          "nb05_both_directions": true
+        },
+        "process_fingerprint_check": {
+          "cases": 8,
+          "all_ok": true,
+          "detail": {
+            "item_sha_tamper": true,
+            "duplicate_omitted": true,
+            "state_fp_mismatch": true,
+            "joint_scope_actual_tamper": true,
+            "scope_content_fp_tamper": true,
+            "anchor_fp_tamper": true,
+            "126_actual_set": true,
+            "clean_baseline": true
+          }
+        }
+      }
+    },
+    {
+      "id": "C-09",
+      "area": "B-07 recovery gates, expiry/rejudgment triggers and event chain",
+      "status": "PASS",
+      "evidence": {
+        "recovery_and_triggers": {
+          "shadow_metrics_decision": "FINGERPRINT_RECHECK_REQUIRED",
+          "fp_recheck_ok": true,
+          "fp_recheck_state": "SHADOW_PENDING_REVALIDATION",
+          "restore_decision": "RESTORED_ACTIVE",
+          "restore_state": "REFERENCE_QUALIFIED_ACTIVE",
+          "next_tier_metrics": "NEXT_TIER_REJUDGMENT_REQUIRED",
+          "expired_pending_metrics": "ELIGIBLE_BUT_PRIOR_VERIFIED_PROMOTION_REQUIRED",
+          "expiry30": "EXPIRED_30D",
+          "shadow_300": "NEXT_TIER_REJUDICATION_TRIGGERED",
+          "formal_166": "NEXT_TIER_REJUDICATION_TRIGGERED",
+          "shadow_defects_downgraded": 3,
+          "criteria_not_met": "DOWNGRADED_CRITERIA_NOT_MET",
+          "active_pass": "ACTIVE_CRITERIA_STILL_MET",
+          "wilson_0_116": 0.03205564678709229
+        },
+        "event_chain": {
+          "persisted_lines": 2,
+          "chain_ok": true,
+          "returned_in_memory_pre_append_quirk": true
+        }
+      }
+    },
+    {
+      "id": "C-10",
+      "area": "NB-04..NB-07 regression checks",
+      "status": "PASS",
+      "evidence": {
+        "NB-04": "G4 forbidden_uses_ref key deletion rejected.",
+        "NB-05": "Phase-consistent label/G4 validation verified both directions; single-label and promoted-G4 state drift rejected.",
+        "NB-06": {
+          "rejected": 14,
+          "total": 14,
+          "benign_allowed": true
+        },
+        "NB-07": "Persisted auto-events hash-chain correctly (2/2 lines recompute and chain); returned in-memory event remains pre-append copy (minor non-blocking API quirk)."
+      }
+    },
+    {
+      "id": "C-11",
+      "area": "Policy pack verification",
+      "status": "PASS",
+      "evidence": {
+        "result": "policy/verify_policy_pack.py in byte-identical mirror -> checks=69 passed=69 failed=0, RESULT: OK, exit 0.",
+        "hashes": "policy_sha256 73484f76e0df8a647cd3185331a1643ff04f82f2d223ff59ec8b2d56d1e21364; forbidden_uses_sha256 73015b08c0b9e35d3223ff591304fa11c595c49091022a84e6dbd6158f87e1b5; standing_account_head_digest sha256:e29e86c4acb5ce35e2c8a30c441583b91050b9613589478c31a7f24d1ac5f63d."
+      }
+    },
+    {
+      "id": "C-12",
+      "area": "Watermark verification and 166 NOT_RUN",
+      "status": "PASS",
+      "evidence": {
+        "result": "watermarks/build_watermarks.py --verify in byte-identical mirror -> 24/24 checks pass, ok=true, exit 0.",
+        "counts": "166 watermarked lines; 166 formal_execution_status=NOT_RUN; 166 formal_pass_claimed=false; 166 usable_as_formal_acceptance_evidence=false; 166 dryrun_only=true; 166 watermark marker NOT_FORMAL_ACCEPTANCE_EVIDENCE.",
+        "hashes": "source_sha256 1b04bb7623e055d3bc2d760cef8f58d53af5e59071b34b37ab3c7e46b1598ad6; watermarked_sha256 540fa9c738fefbab08e2ca4a5bd81a118c1b3e57f8b64ec35a0ef51c791af27a; watermark_hash a5de4c58ef097f90ab2125334733e7af7df81e87ffeb04651186782817d57af9."
+      }
+    },
+    {
+      "id": "C-13",
+      "area": "Residual ledger",
+      "status": "PASS",
+      "evidence": {
+        "summary": {
+          "prior_entries_total": 14,
+          "prior_entries_carried_forward": 14,
+          "prior_open_carried_forward_open": 13,
+          "prior_closed_history_preserved": 1,
+          "new_entries_count": 4,
+          "new_entries_open": 4,
+          "total": 18,
+          "open": 17,
+          "closed": 1,
+          "closed_by_this_amendment": 0,
+          "historical_closed_from_prior_room": 1,
+          "blocking_for_exit_count": 0,
+          "all_have_required_fields": true,
+          "all_entries_blocking_for_exit_false": true,
+          "all_required_open_items_listed_and_open": true,
+          "no_false_closure": true,
+          "note": "total=18 (14 inherited + 4 new); open=17; closed=1 (R-T2V3-06 historical prior-room closure only); closed_by_this_amendment=0; blocking_for_exit_count=0; no_false_closure=true."
+        },
+        "closed_ids": [
+          "R-T2V3-06"
+        ],
+        "required_open_ok": true
+      }
+    },
+    {
+      "id": "C-14",
+      "area": "G4 2/4, 127 active labels, true-flag scans",
+      "status": "PASS",
+      "evidence": {
+        "labels": {
+          "rows": 127,
+          "errors": 0,
+          "state": "REFERENCE_QUALIFIED_ACTIVE",
+          "active": 127,
+          "g4_active": 2,
+          "g4_excluded": 2,
+          "g4_all_met": false,
+          "runtime_allowed": false
+        },
+        "g4": {
+          "denominator": 4,
+          "numerator": 2,
+          "excluded": 2,
+          "all_met": false,
+          "all_met_written": false,
+          "mechanism_states": {
+            "delegation_decay": "REFERENCE_ONLY_ACTIVE",
+            "evolution_eligibility": "REFERENCE_ONLY_ACTIVE",
+            "permit_interception": "DESIGN_ONLY_EXCLUDED_NO_STRONG_ANCHOR",
+            "effect_reconciliation": "DESIGN_ONLY_EXCLUDED_NO_STRONG_ANCHOR"
+          }
+        },
+        "flag_scans": {
+          "json_files_all": 100,
+          "json_files_non_review": 27,
+          "true_counts": {
+            "all_met_written": 0,
+            "all_met": 0,
+            "runtime_consumption_allowed": 0,
+            "allowed_to_consume_at_runtime": 0
+          },
+          "parse_errors": 0,
+          "post_write_rescan": "101 JSON/JSONL files (27 non-review + 74 review) scanned after writing ATTEMPT-07 outputs; 0 true values for all_met, all_met_written, runtime_consumption_allowed and allowed_to_consume_at_runtime."
+        }
+      }
+    },
+    {
+      "id": "C-15",
+      "area": "Ordering, acceptance/receipt/event hashes",
+      "status": "PASS",
+      "evidence": {
+        "ordering_and_hashes": {
+          "pre": "2026-12-29T09:48:14.122765Z",
+          "promotion": "2026-12-29T09:48:14.396744Z",
+          "test_results": "2026-12-29T09:48:19.967376Z",
+          "final": "2026-12-29T09:48:20.629070Z",
+          "pre_sha256": "1a073ea453df7b1064291cde420c249640d6291fe215c6951090bccc332de1f2",
+          "test_sha256": "069ff1013af59229da1ce8e3afb39f407522d250fe5e5f4f8a234fd8577c267e",
+          "final_sha256": "a0a45d6407402dfed5e54025b0b4f035063f5e765aa007fe8aa3aecf456e2fbc",
+          "acceptance_sha256": "618135d5aa0479a098be9a73dcee3adf0d552e989222e5369f064fb454988354",
+          "receipt_sha256": "dd7107f41f7872891d9eef189629be7962ca633097827a06fe63e9ce073904dc",
+          "evidence_refs_ok": true,
+          "receipt_head": "sha256:37d45da9925525a2152ba3c9641bbd23b653486173f7823607941abd0807181b"
+        },
+        "events": {
+          "promotion_events": 3,
+          "standing_events": 1,
+          "chain_ok": true,
+          "standing_receipt_head": "sha256:e29e86c4acb5ce35e2c8a30c441583b91050b9613589478c31a7f24d1ac5f63d",
+          "standing_receipt_self_sha_ok": true,
+          "promotion_head": "sha256:37d45da9925525a2152ba3c9641bbd23b653486173f7823607941abd0807181b"
+        }
+      }
+    },
+    {
+      "id": "C-16",
+      "area": "Prior attempts preserved and review provenance",
+      "status": "PASS",
+      "evidence": {
+        "preserved": "ATTEMPT-01 REJECT blocking_count 7; ATTEMPT-02 REJECT blocking_count 1 (B-05); ATTEMPT-03 REJECT blocking_count 1 (B-05 residual); ATTEMPT-04 REJECT blocking_count 1 (B-05 residual); ATTEMPT-05 REJECT blocking_count 1 (B-05 residual); ATTEMPT-06 REJECT blocking_count 1 (B-05 residual). All prior JSON/MD files present and unchanged.",
+        "current_review": "ATTEMPT-07 replaces top-level review outputs and writes byte-identical copies under review/attempts/ATTEMPT-07/."
+      }
+    },
+    {
+      "id": "C-17",
+      "area": "Read-only review boundary and forbidden operations",
+      "status": "PASS",
+      "evidence": {
+        "mirror": "Tests, verifier reruns and probes executed in byte-identical temporary mirrors outside the room (room copy 139/139 files sha256-equal before test execution; mirror __pycache__ removed before rerun; sibling prior rooms copied to temp mirrors for pin resolution).",
+        "writes": "Only review/INDEPENDENT-SECOND-SEAT-REVIEW.json/.md and review/attempts/ATTEMPT-07/ byte-identical copies are written inside the room.",
+        "non_review_tree": {
+          "files": 53,
+          "tree_sha256": "0ab4726d1901485e9973d705faef2ed6cc31a491488aa9b4524a78300fed461a",
+          "post_write_check": "Recomputed after writing ATTEMPT-07 outputs: unchanged at 0ab4726d1901485e9973d705faef2ed6cc31a491488aa9b4524a78300fed461a (53 files)."
+        },
+        "forbidden_operations": "None executed: no enforce, SUNF assembly, ACC-2/Gen2, external publication, real spend, credential use, sealed-byte rewrite, or network use."
+      }
+    }
+  ],
+  "summary": "REJECT, blocking_count=1 (residual B-05). Round 6 closed all 293 prior residual/bypass strings from ATTEMPT-02..06 and room test arrays, 153 policy-exact terms, 7,885 listed-term Chinese punctuation probes, 6,322 listed-term invisible probes, 80 math/fullwidth probes, 17 mapped homoglyphs, 64 canonical-prefix injections, 54 negation/hedge probes, 56 permission/list probes, and all 10 canonical controls remained allowed. However, 10,575/25,700 fresh unique claim probes still fail open raw and combined: 66/177 mixed traditional/simplified policy variants, 10/16 leet digit obfuscations (53, 4CC-2, G3N2, ACC-Z, GEN-Z), 16/19 unmapped Unicode homoglyphs (small capitals, rare Cyrillic/Greek), 78/78 natural English synonyms, 114/118 natural Chinese synonyms, 8/8 CJK variant forms, 9,462/9,794 punctuation-obfuscated unlisted Chinese terms, 812/812 invisible-obfuscated natural terms, and 207 unique purpose probes. All 10,575 combined full-triplet fail-open claims remained REFERENCE_QUALIFIED_ACTIVE with 127 active labels and no event/ledger write. All other checks PASS: B-01..B-04, B-06, B-07, NB-04..07, perimeter (prior seal 240/240 af8e032a..., request 4629aa48..., v3 92db40b0..., additive b0df618e..., Track3 197/197, Owner quote 0085d5c4..., shared receipt pinned prefix 166624/138/1ffe5c2f byte-identical), policy 69/69, watermarks 24/24, residuals 18 total/17 open/1 historical, G4 2/4 all_met=false, 166 NOT_RUN, 127 active labels, ordering pre<promotion<test<final, acceptance/receipt/event hashes, cancelled-clause scan 0, all_met=true 0 and runtime_consumption_allowed=true 0.",
+  "caveats": [
+    "This reviewer is a fresh native subagent but SAME_MODEL_BOUNDED=true: it is not a cross-family independent second seat and not an Owner countersign. The runtime cross-family second-seat hard gate remains unmet and runtime_consumption_allowed=false everywhere.",
+    "guardrails/test_guardrails.py, guardrails/verify_guardrails.py, policy/verify_policy_pack.py, watermarks/build_watermarks.py and harness/apply_promotion.py can write files; all reruns and probes were performed in byte-identical temporary mirrors outside the room. The actual room was modified only by writing these review outputs.",
+    "Verdict REJECT means main must not finalize P07 or claim acceptance until B-05 mixed-variant/leet/homoglyph/synonym/CJK-variant/purpose fail-opens are fixed, regression-tested, and re-reviewed to blocking 0.",
+    "The shared receipt currently has 176320 bytes/142 lines; the pinned 166624-byte/138-line prefix (1ffe5c2f...) is byte-identical and the extra 9696 bytes/4 lines are later other-lane appends. This room has not appended its two-account events yet.",
+    "P07 finalization artifacts remain absent and status documents remain stale/over-claimed (NB-01/NB-03); reconcile after blocking reaches 0 and P07 actually runs.",
+    "Even if some natural synonyms were considered out of scope, the mixed traditional/simplified policy variants (66/177), leet digit obfuscations (53, 4CC-2, G3N2), unmapped Unicode homoglyphs (small capitals and rare Cyrillic/Greek), and purpose obfuscations are unambiguous fail-opens that independently require REJECT.",
+    "Cancelled-clause identifiers were not written or mentioned in this review; the scan over all room text files remained 0 hits.",
+    "Claim ceiling is TEST_ENV_ONLY; reference-layer only; non-runtime. No forbidden operation was executed."
+  ]
+}

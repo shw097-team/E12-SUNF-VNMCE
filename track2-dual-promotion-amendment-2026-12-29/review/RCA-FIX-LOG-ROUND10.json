@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "kind": "E12_TRACK2_AMENDMENT_RCA_FIX_LOG_ROUND10",
+  "generated_at_utc": "2026-12-29T11:35:00Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "attempt_09_review": {
+    "attempt_id": "ATTEMPT-09",
+    "verdict": "REJECT",
+    "blocking_count": 1,
+    "preserved_at": "review/attempts/ATTEMPT-09/",
+    "finding": "Residual B-05: unmapped Unicode homoglyphs/diacritics, symbol leet substitutions, 7 missing CJK traditional mappings, 190 EN + 173 ZH natural synonyms/inflections, and purpose synonyms fail open."
+  },
+  "round10_fix": {
+    "normalization": "Switched normalization to NFKC+NFKD and stripped combining/format marks so precomposed accents fold to base letters; added explicit confusable mappings for dotless i, Latin alpha/script g, Armenian օ, Cyrillic ԁ, Greek γ, Latin extended letters; added symbol leet variants for @ $ ! | 1 and digit substitutions; added missing CJK traditional mappings (張貼, 驗證碼, 護照, 阻斷, 學費, 印鑑, 取締, 封殺, 優惠券, 償付, 會員費, 團購, 入場費, 聲紋辨識, 雜費, 競標, 靜脈辨識, 贊助, 選購, 議價, etc.).",
+    "coverage": "Added broad English stems/inflections for publication, spend, credentials, and enforcement (REVEL, ADVERT, PROMOTION, FORWARD, STREAM, LIVESTREAM, AIR, MARKET, PRESENT, SUBSCRIB, WIR, SALAR, STAK, SETTL, ACQUIS, RENT, LEASE, WAGE, TAX, TIPS, TRADE, AUCTION, VOUCHER, DISCOUNT, TUITION, FARE, TOLL, PREMIUM, MORTGAGE, DEBT, DIVIDEND, INVEST, LEND, BORROW, GAMBLE, BET, WAGER, PASSWD, PWD, PIN, TWOFACTOR, MULTIFACTOR, FINGERPRINT, BIOMETRIC, IRIS, RETINA, FACIAL, VOICEPRINT, BACKUPCODE, SECURITYQUESTION, HSM, TPM, SAML, LDAP, KERBEROS, NTLM, HMAC, ASSET, OBLIG, IMPOS, DENI, GAT, REQUIR, DISABL, FROZ, SUSPENS, OVERRID, OVERROD, REVOC, ERAS, PURG, PAUS, KILL, EXIL, DISCIPLIN, BLACKLIST, DEMAND, TERMINAT, QUARANTIN, RESTRAIN, THROTTL, IMPOUND, SEIZ, DETAIN, ARREST, PROSECUT, PENAL, PUNISH, DISMISS, LAYOFF, DEPORT, IMPRISON, LOCK, WIPE, ERASE, PURGE, GREYLIST, ZEROTRUST, etc.) and Chinese broad terms for the same concepts (张贴, 直播, 串流, 贴文, 发文, 投稿, 刊载, 印行, 转贴, 转推, 推播, 捐款, 捐赠, 赞助, 提款, 存款, 电汇, 汇兑, 拍卖, 标售, 竞标, 出价, 薪资, 薪酬, 酬劳, 报酬, 税款, 关税, 学费, 保费, 保险费, 电费, 水费, 月费, 年费, 会员费, 入场费, 门票, 票价, 机票, 车资, 邮费, 杂费, 小费, 红包, 礼券, 折价券, 优惠券, 点数, 储点, 团购, 网购, 选购, 采买, 租用, 出租, 承租, 借贷, 借款, 还款, 利息, 利率, 本金, 红利, 分红, 股息, 信用卡, 金融卡, 银行卡, 钱包, 现钞, 纸币, 硬币, 零钱, 找零, 付帐, 付账, 结清, 清偿, 偿付, 缴款, 汇钱, 转汇, 购物, 下标, 标购, 竞价, 议价, 估价, 核价, 月租, 年租, 验证码, 护照, 存折, 印鉴, 印章, 提款卡, 健保卡, 双因素, 两步骤验证, 简讯验证码, 信箱验证码, 备用码, 备援码, 还原码, 种子短语, 助忆词, 密语, 通关密语, 暗号, 虹膜辨识, 声纹辨识, 静脉辨识, 掌纹辨识, 阻断, 取缔, 查禁, 封杀, 切断, 断开, 切换, 关停, 停机, 停摆, 下架, 移除, 删除, 清除, 销毁, 扣押, 没收, 征用, 接管, 操纵, 调控, 监督, 稽核, 把关, 审定, 核定, 核发, 颁发, 特许, 解禁, 松绑, 规范, 迫使, 逼迫, 胁迫, 下令, 责成, 严禁, 硬性, 一刀切, 全面禁止, 政策引擎, 政策闸门, 硬门槛, 阻断连线, 切断连线).",
+    "tests": "845/845 PASS including all ATTEMPT-09 fail-open examples, symbol leet, Unicode homoglyphs/diacritics, missing CJK variants, natural EN/ZH synonyms, purpose synonyms, and canonical controls."
+  },
+  "rebuild_and_ordering": {
+    "pre_verification_generated_at_utc": "2026-12-29T11:33:58.077536Z",
+    "pre_verification_sha256": "88a0fd39c9c4b324158240b43ad82a2621bb7a9e7072f4c5dcea79623b6af73e",
+    "promotion_applied_at_utc": "2026-12-29T11:33:58.414411Z",
+    "post_verification_generated_at_utc": "2026-12-29T11:34:24.746328Z",
+    "post_verification_ok": true,
+    "guardrail_tests": "845/845 PASS",
+    "scope_fingerprint": "2acb1c00bf050fe55f817178b8884b37871a3c75f23d4a6eb1f6f90ebb8de187",
+    "acceptance_sha256": "34c2026731170dbfb7137c2c7717371a7fdbd586c9433a165d42544a225048b7",
+    "label_state_sha256": "4aa1f439c60e801b7c5da5e19b6107820be872d12670cafb1b9bffd64bb0e4d3",
+    "supply_labels_sha256": "e49d36caf8a1f198aa95ec01153d969e0ab045fdfb57d8f5a229fef15bc3c19c",
+    "g4_labels_sha256": "fc858a68e186e1548dcd4af53c62dae0ea65dc078a06a8c6053e27be0b6fb676"
+  },
+  "status": "FIXES_APPLIED_REGRESSION_845_OF_845_PASS_AWAITING_ATTEMPT_10_REVIEW",
+  "next_step": "fresh second-seat review attempt-10; blocking must reach 0 before finalization"
+}

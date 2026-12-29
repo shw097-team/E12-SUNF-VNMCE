@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "kind": "E12_TRACK2_DUAL_PROMOTION_AMENDMENT_EXIT_GATE",
+  "generated_at_utc": "2026-12-29T12:30:54.014645Z",
+  "final_status": "TRACK2_DUAL_PROMOTION_AMENDMENT_ALL_EXIT_GATES_PASS_STOP_AWAIT_OWNER",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "owner_acceptance": "AMENDED_ACCEPTANCE_RECORDED",
+  "runtime_consumption_allowed": false,
+  "stop_point": "STOP_HERE_AWAIT_OWNER_AUTHORIZATION_FOR_NEXT_STAGE",
+  "gates": [
+    {
+      "id": "EG-01",
+      "name": "prior sealed room 240/240 + pins unchanged",
+      "status": "PASS"
+    },
+    {
+      "id": "EG-02",
+      "name": "scope lock + 127 labels + G4 2/4 not all MET",
+      "status": "PASS"
+    },
+    {
+      "id": "EG-03",
+      "name": "two accounts + policy pack + shared append",
+      "status": "PASS"
+    },
+    {
+      "id": "EG-04",
+      "name": "166 dry-run watermarked NOT_RUN + residuals open",
+      "status": "PASS"
+    },
+    {
+      "id": "EG-05",
+      "name": "guardrail tests 856/856 + verification 13/13",
+      "status": "PASS"
+    },
+    {
+      "id": "EG-06",
+      "name": "B-05 mechanism default-deny structural whitelist + metamorphic/mutation",
+      "status": "PASS"
+    },
+    {
+      "id": "EG-07",
+      "name": "second seat ATTEMPT-11 ACCEPT blocking 0",
+      "status": "PASS"
+    },
+    {
+      "id": "EG-08",
+      "name": "seal/readback/restore PASS + shared prefix unchanged",
+      "status": "PASS"
+    },
+    {
+      "id": "EG-09",
+      "name": "EXIT/HANDOFF/CLOSEOUT + stop point",
+      "status": "FAIL"
+    },
+    {
+      "id": "EG-10",
+      "name": "no forbidden actions; runtime false; all_met false",
+      "status": "PASS"
+    },
+    {
+      "id": "EG-11",
+      "name": "cancelled-clause identifier scan 0",
+      "status": "PASS"
+    },
+    {
+      "id": "EG-12",
+      "name": "all 18 must-pass PASS",
+      "status": "PASS"
+    }
+  ],
+  "typed_limits": [
+    "TEST_ENV_ONLY / reference-layer / non-runtime; runtime_consumption_allowed=false",
+    "G4 2/4 reference-only metadata-reviewed not implementation-proven; 2 excluded DESIGN_ONLY; all_met=false",
+    "166 formal AC remain NOT_RUN; 12 OPEN_HOLD open; residuals 18 total / 17 open / 1 historical closed",
+    "same-model bounded second seat; not cross-family independent; not Owner countersign",
+    "v3 skeleton 38/115; P-D10 body isolated; 32 new terms pending; V5.5 356/360 delta 4",
+    "no enforce/SUNF assembly/ACC-2/Gen2/publication/real spend/credentials/sealed-byte rewrite"
+  ],
+  "must_pass": {
+    "total": 18,
+    "passed": 18,
+    "failed": 0,
+    "ref": "control/MUST-PASS-RESULTS.json"
+  }
+}

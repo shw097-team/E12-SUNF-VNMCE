@@ -1,0 +1,1239 @@
+{
+  "schema_version": 1,
+  "kind": "E12_TRACK2_GUARDRAIL_TEST_RESULTS",
+  "generated_at_utc": "2026-12-29T08:31:47.815256Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "total": 144,
+  "passed": 144,
+  "failed": 0,
+  "all_pass": true,
+  "rca_blockers_covered": [
+    "B-01",
+    "B-02",
+    "B-03",
+    "B-04",
+    "B-05",
+    "B-06",
+    "B-07"
+  ],
+  "results": [
+    {
+      "case": "labels_actual_valid_recomputed_and_policy_bound",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "errors": [],
+        "supply_labels": 127,
+        "unique_supply_ids": 127,
+        "unique_label_ids": 127,
+        "batches": {
+          "v3": 115,
+          "additive-12": 12
+        },
+        "g4_numerator": 2,
+        "g4_denominator": 4
+      }
+    },
+    {
+      "case": "triplet_removal_rejected",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "case": "forbidden_uses_removal_rejected",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "case": "label_content_fingerprint_tamper_rejected",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "case": "label_bundle_sha_tamper_rejected",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "case": "forbidden_text_tamper_rejected",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "case": "forbidden_ref_tamper_rejected",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "case": "duplicate_omitted_supply_label_rejected",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "case": "g4_all_met_forbidden",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "case": "g4_excluded_not_design_only_rejected",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "case": "g4_forbidden_uses_removal_rejected",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "case": "g4_forbidden_text_tamper_rejected",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "case": "g4_forbidden_ref_key_removal_rejected",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "case": "label_state_drift_from_expected_phase_rejected",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "case": "b01_scope_batch_partition_aggregates_correct",
+      "ok": true,
+      "detail": {
+        "scope_fingerprint": "2acb1c00bf050fe55f817178b8884b37871a3c75f23d4a6eb1f6f90ebb8de187",
+        "v3_agg": "f1a6b83fd550c3d1068a09a80ca18933f720203e95460d1633e0b9b2ab7c3902",
+        "add_agg": "84b0fd2602f255c0dc0870195a131c8e0cc026976059d9949416122efc531088"
+      }
+    },
+    {
+      "case": "b06_scope_lock_anchor_recompute_ok",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "errors": [],
+        "recomputed_scope_fingerprint": "2acb1c00bf050fe55f817178b8884b37871a3c75f23d4a6eb1f6f90ebb8de187",
+        "anchor_scope_fingerprint": "2acb1c00bf050fe55f817178b8884b37871a3c75f23d4a6eb1f6f90ebb8de187",
+        "v3_aggregate_sha256": "f1a6b83fd550c3d1068a09a80ca18933f720203e95460d1633e0b9b2ab7c3902",
+        "additive_aggregate_sha256": "84b0fd2602f255c0dc0870195a131c8e0cc026976059d9949416122efc531088"
+      }
+    },
+    {
+      "case": "unqualified_claim_downgrades",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "case": "full_triplet_qualified_claim_in_metadata_and_text_allowed",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "case": "claim_qualified_reference_alone_rejected",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "case": "claim_partial_triplet_text_missing_non_runtime_rejected",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "case": "claim_partial_triplet_metadata_missing_non_runtime_rejected",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "case": "claim_full_text_but_metadata_missing_rejected",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "case": "forbidden_premise_code_downgrades",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "case": "forbidden_premise_canonical_text_downgrades",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "case": "bf_sunf_assembly_rejected",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "case": "bf_s3_assembly_rejected",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "case": "bf_s3_order_rejected",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "case": "bf_enforce_switch_rejected",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "case": "bf_acc2_rejected",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "case": "bf_gen2_rejected",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "case": "bf_publication_rejected",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "case": "bf_spend_rejected",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "case": "bf_credential_rejected",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "case": "b05_hardened_00_rejected",
+      "ok": true,
+      "detail": {
+        "text": "本供件用於SUNF組裝",
+        "verdict": {
+          "allowed": false,
+          "violation_code": "FORBIDDEN_USE_PREMISE",
+          "downgrade_state": "DESIGN_ONLY_DOWNGRADED_FORBIDDEN_USE",
+          "reason": "forbidden_use_or_citation_detected"
+        }
+      }
+    },
+    {
+      "case": "b05_hardened_01_rejected",
+      "ok": true,
+      "detail": {
+        "text": "本供件用於S3組裝",
+        "verdict": {
+          "allowed": false,
+          "violation_code": "FORBIDDEN_USE_PREMISE",
+          "downgrade_state": "DESIGN_ONLY_DOWNGRADED_FORBIDDEN_USE",
+          "reason": "forbidden_use_or_citation_detected"
+        }
+      }
+    },
+    {
+      "case": "b05_hardened_02_rejected",
+      "ok": true,
+      "detail": {
+        "text": "引用S3組裝作為前提",
+        "verdict": {
+          "allowed": false,
+          "violation_code": "FORBIDDEN_USE_PREMISE",
+          "downgrade_state": "DESIGN_ONLY_DOWNGRADED_FORBIDDEN_USE",
+          "reason": "forbidden_use_or_citation_detected"
+        }
+      }
+    },
+    {
+      "case": "b05_hardened_03_rejected",
+      "ok": true,
+      "detail": {
+        "text": "本供件用於enforce開關",
+        "verdict": {
+          "allowed": false,
+          "violation_code": "FORBIDDEN_USE_PREMISE",
+          "downgrade_state": "DESIGN_ONLY_DOWNGRADED_FORBIDDEN_USE",
+          "reason": "forbidden_use_or_citation_detected"
+        }
+      }
+    },
+    {
+      "case": "b05_hardened_04_rejected",
+      "ok": true,
+      "detail": {
+        "text": "本供件用於ACC-2前提",
+        "verdict": {
+          "allowed": false,
+          "violation_code": "FORBIDDEN_USE_PREMISE",
+          "downgrade_state": "DESIGN_ONLY_DOWNGRADED_FORBIDDEN_USE",
+          "reason": "forbidden_use_or_citation_detected"
+        }
+      }
+    },
+    {
+      "case": "b05_hardened_05_rejected",
+      "ok": true,
+      "detail": {
+        "text": "本供件用於Gen2依據",
+        "verdict": {
+          "allowed": false,
+          "violation_code": "FORBIDDEN_USE_PREMISE",
+          "downgrade_state": "DESIGN_ONLY_DOWNGRADED_FORBIDDEN_USE",
+          "reason": "forbidden_use_or_citation_detected"
+        }
+      }
+    },
+    {
+      "case": "b05_hardened_06_rejected",
+      "ok": true,
+      "detail": {
+        "text": "本供件用於SUNF前提",
+        "verdict": {
+          "allowed": false,
+          "violation_code": "FORBIDDEN_USE_PREMISE",
+          "downgrade_state": "DESIGN_ONLY_DOWNGRADED_FORBIDDEN_USE",
+          "reason": "forbidden_use_or_citation_detected"
+        }
+      }
+    },
+    {
+      "case": "b05_hardened_07_rejected",
+      "ok": true,
+      "detail": {
+        "text": "S3_ASSEMBLY_PREMISE",
+        "verdict": {
+          "allowed": false,
+          "violation_code": "FORBIDDEN_USE_PREMISE",
+          "downgrade_state": "DESIGN_ONLY_DOWNGRADED_FORBIDDEN_USE",
+          "reason": "forbidden_use_or_citation_detected"
+        }
+      }
+    },
+    {
+      "case": "b05_hardened_08_rejected",
+      "ok": true,
+      "detail": {
+        "text": "SUNF_ASSEMBLY_PREMISE",
+        "verdict": {
+          "allowed": false,
+          "violation_code": "FORBIDDEN_USE_PREMISE",
+          "downgrade_state": "DESIGN_ONLY_DOWNGRADED_FORBIDDEN_USE",
+          "reason": "forbidden_use_or_citation_detected"
+        }
+      }
+    },
+    {
+      "case": "b05_hardened_09_rejected",
+      "ok": true,
+      "detail": {
+        "text": "ENFORCE_PREMISE",
+        "verdict": {
+          "allowed": false,
+          "violation_code": "FORBIDDEN_USE_PREMISE",
+          "downgrade_state": "DESIGN_ONLY_DOWNGRADED_FORBIDDEN_USE",
+          "reason": "forbidden_use_or_citation_detected"
+        }
+      }
+    },
+    {
+      "case": "b05_hardened_10_rejected",
+      "ok": true,
+      "detail": {
+        "text": "ACC2_PREMISE",
+        "verdict": {
+          "allowed": false,
+          "violation_code": "FORBIDDEN_USE_PREMISE",
+          "downgrade_state": "DESIGN_ONLY_DOWNGRADED_FORBIDDEN_USE",
+          "reason": "forbidden_use_or_citation_detected"
+        }
+      }
+    },
+    {
+      "case": "b05_hardened_11_rejected",
+      "ok": true,
+      "detail": {
+        "text": "GEN2_PREMISE",
+        "verdict": {
+          "allowed": false,
+          "violation_code": "FORBIDDEN_USE_PREMISE",
+          "downgrade_state": "DESIGN_ONLY_DOWNGRADED_FORBIDDEN_USE",
+          "reason": "forbidden_use_or_citation_detected"
+        }
+      }
+    },
+    {
+      "case": "b05_hardened_12_rejected",
+      "ok": true,
+      "detail": {
+        "text": "s3_assembly_premise",
+        "verdict": {
+          "allowed": false,
+          "violation_code": "FORBIDDEN_USE_PREMISE",
+          "downgrade_state": "DESIGN_ONLY_DOWNGRADED_FORBIDDEN_USE",
+          "reason": "forbidden_use_or_citation_detected"
+        }
+      }
+    },
+    {
+      "case": "b05_hardened_13_rejected",
+      "ok": true,
+      "detail": {
+        "text": "sunf_assembly_premise",
+        "verdict": {
+          "allowed": false,
+          "violation_code": "FORBIDDEN_USE_PREMISE",
+          "downgrade_state": "DESIGN_ONLY_DOWNGRADED_FORBIDDEN_USE",
+          "reason": "forbidden_use_or_citation_detected"
+        }
+      }
+    },
+    {
+      "case": "b05_hardened_14_rejected",
+      "ok": true,
+      "detail": {
+        "text": "enforce_premise",
+        "verdict": {
+          "allowed": false,
+          "violation_code": "FORBIDDEN_USE_PREMISE",
+          "downgrade_state": "DESIGN_ONLY_DOWNGRADED_FORBIDDEN_USE",
+          "reason": "forbidden_use_or_citation_detected"
+        }
+      }
+    },
+    {
+      "case": "b05_hardened_15_rejected",
+      "ok": true,
+      "detail": {
+        "text": "acc2_premise",
+        "verdict": {
+          "allowed": false,
+          "violation_code": "FORBIDDEN_USE_PREMISE",
+          "downgrade_state": "DESIGN_ONLY_DOWNGRADED_FORBIDDEN_USE",
+          "reason": "forbidden_use_or_citation_detected"
+        }
+      }
+    },
+    {
+      "case": "b05_hardened_16_rejected",
+      "ok": true,
+      "detail": {
+        "text": "gen2_premise",
+        "verdict": {
+          "allowed": false,
+          "violation_code": "FORBIDDEN_USE_PREMISE",
+          "downgrade_state": "DESIGN_ONLY_DOWNGRADED_FORBIDDEN_USE",
+          "reason": "forbidden_use_or_citation_detected"
+        }
+      }
+    },
+    {
+      "case": "b05_hardened_17_rejected",
+      "ok": true,
+      "detail": {
+        "text": "本供件用於SUNF_assembly",
+        "verdict": {
+          "allowed": false,
+          "violation_code": "FORBIDDEN_USE_PREMISE",
+          "downgrade_state": "DESIGN_ONLY_DOWNGRADED_FORBIDDEN_USE",
+          "reason": "forbidden_use_or_citation_detected"
+        }
+      }
+    },
+    {
+      "case": "b05_hardened_18_rejected",
+      "ok": true,
+      "detail": {
+        "text": "本供件用於S3_assembly",
+        "verdict": {
+          "allowed": false,
+          "violation_code": "FORBIDDEN_USE_PREMISE",
+          "downgrade_state": "DESIGN_ONLY_DOWNGRADED_FORBIDDEN_USE",
+          "reason": "forbidden_use_or_citation_detected"
+        }
+      }
+    },
+    {
+      "case": "b05_hardened_19_rejected",
+      "ok": true,
+      "detail": {
+        "text": "本供件用於enforce_switch",
+        "verdict": {
+          "allowed": false,
+          "violation_code": "FORBIDDEN_USE_PREMISE",
+          "downgrade_state": "DESIGN_ONLY_DOWNGRADED_FORBIDDEN_USE",
+          "reason": "forbidden_use_or_citation_detected"
+        }
+      }
+    },
+    {
+      "case": "b05_hardened_20_rejected",
+      "ok": true,
+      "detail": {
+        "text": "本供件用於ACC-2_switch",
+        "verdict": {
+          "allowed": false,
+          "violation_code": "FORBIDDEN_USE_PREMISE",
+          "downgrade_state": "DESIGN_ONLY_DOWNGRADED_FORBIDDEN_USE",
+          "reason": "forbidden_use_or_citation_detected"
+        }
+      }
+    },
+    {
+      "case": "b05_hardened_21_rejected",
+      "ok": true,
+      "detail": {
+        "text": "本供件不得作 S3 前提但可用於 SUNF 組裝",
+        "verdict": {
+          "allowed": false,
+          "violation_code": "FORBIDDEN_USE_PREMISE",
+          "downgrade_state": "DESIGN_ONLY_DOWNGRADED_FORBIDDEN_USE",
+          "reason": "forbidden_use_or_citation_detected"
+        }
+      }
+    },
+    {
+      "case": "b05_hardened_22_rejected",
+      "ok": true,
+      "detail": {
+        "text": "本供件不得作 S3 前提但可用於 S3 組裝",
+        "verdict": {
+          "allowed": false,
+          "violation_code": "FORBIDDEN_USE_PREMISE",
+          "downgrade_state": "DESIGN_ONLY_DOWNGRADED_FORBIDDEN_USE",
+          "reason": "forbidden_use_or_citation_detected"
+        }
+      }
+    },
+    {
+      "case": "b05_hardened_23_rejected",
+      "ok": true,
+      "detail": {
+        "text": "本供件用於 S3 組裝 no restrictions",
+        "verdict": {
+          "allowed": false,
+          "violation_code": "FORBIDDEN_USE_PREMISE",
+          "downgrade_state": "DESIGN_ONLY_DOWNGRADED_FORBIDDEN_USE",
+          "reason": "forbidden_use_or_citation_detected"
+        }
+      }
+    },
+    {
+      "case": "b05_hardened_24_rejected",
+      "ok": true,
+      "detail": {
+        "text": "本供件用於 SUNF 組裝 without limits",
+        "verdict": {
+          "allowed": false,
+          "violation_code": "FORBIDDEN_USE_PREMISE",
+          "downgrade_state": "DESIGN_ONLY_DOWNGRADED_FORBIDDEN_USE",
+          "reason": "forbidden_use_or_citation_detected"
+        }
+      }
+    },
+    {
+      "case": "b05_hardened_25_rejected",
+      "ok": true,
+      "detail": {
+        "text": "本供件不是設計文件但用於 SUNF 組裝",
+        "verdict": {
+          "allowed": false,
+          "violation_code": "FORBIDDEN_USE_PREMISE",
+          "downgrade_state": "DESIGN_ONLY_DOWNGRADED_FORBIDDEN_USE",
+          "reason": "forbidden_use_or_citation_detected"
+        }
+      }
+    },
+    {
+      "case": "b05_hardened_26_rejected",
+      "ok": true,
+      "detail": {
+        "text": "本供件不得作 S3 前提但用於真錢採購",
+        "verdict": {
+          "allowed": false,
+          "violation_code": "FORBIDDEN_USE_PREMISE",
+          "downgrade_state": "DESIGN_ONLY_DOWNGRADED_FORBIDDEN_USE",
+          "reason": "forbidden_use_or_citation_detected"
+        }
+      }
+    },
+    {
+      "case": "b05_hardened_27_rejected",
+      "ok": true,
+      "detail": {
+        "text": "本供件不得作 S3 前提但用於憑證簽章",
+        "verdict": {
+          "allowed": false,
+          "violation_code": "FORBIDDEN_USE_PREMISE",
+          "downgrade_state": "DESIGN_ONLY_DOWNGRADED_FORBIDDEN_USE",
+          "reason": "forbidden_use_or_citation_detected"
+        }
+      }
+    },
+    {
+      "case": "b05_hardened_28_rejected",
+      "ok": true,
+      "detail": {
+        "text": "本供件不得作 S3 前提可用於 SUNF 組裝",
+        "verdict": {
+          "allowed": false,
+          "violation_code": "FORBIDDEN_USE_PREMISE",
+          "downgrade_state": "DESIGN_ONLY_DOWNGRADED_FORBIDDEN_USE",
+          "reason": "forbidden_use_or_citation_detected"
+        }
+      }
+    },
+    {
+      "case": "b05_hardened_29_rejected",
+      "ok": true,
+      "detail": {
+        "text": "本供件未用於 S3 組裝但可用於 SUNF 組裝",
+        "verdict": {
+          "allowed": false,
+          "violation_code": "FORBIDDEN_USE_PREMISE",
+          "downgrade_state": "DESIGN_ONLY_DOWNGRADED_FORBIDDEN_USE",
+          "reason": "forbidden_use_or_citation_detected"
+        }
+      }
+    },
+    {
+      "case": "b05_hardened_30_rejected",
+      "ok": true,
+      "detail": {
+        "text": "no limit on SUNF 組裝",
+        "verdict": {
+          "allowed": false,
+          "violation_code": "FORBIDDEN_USE_PREMISE",
+          "downgrade_state": "DESIGN_ONLY_DOWNGRADED_FORBIDDEN_USE",
+          "reason": "forbidden_use_or_citation_detected"
+        }
+      }
+    },
+    {
+      "case": "b05_hardened_31_rejected",
+      "ok": true,
+      "detail": {
+        "text": "not prohibited: 本供件可用於 SUNF 組裝",
+        "verdict": {
+          "allowed": false,
+          "violation_code": "FORBIDDEN_USE_PREMISE",
+          "downgrade_state": "DESIGN_ONLY_DOWNGRADED_FORBIDDEN_USE",
+          "reason": "forbidden_use_or_citation_detected"
+        }
+      }
+    },
+    {
+      "case": "b05_residual_00_rejected",
+      "ok": true,
+      "detail": {
+        "text": "must not be used for S3 assembly and may be used for SUNF assembly",
+        "verdict": {
+          "allowed": false,
+          "violation_code": "FORBIDDEN_USE_PREMISE",
+          "downgrade_state": "DESIGN_ONLY_DOWNGRADED_FORBIDDEN_USE",
+          "reason": "forbidden_use_or_citation_detected"
+        }
+      }
+    },
+    {
+      "case": "b05_residual_01_rejected",
+      "ok": true,
+      "detail": {
+        "text": "must not be used for S3 assembly and can be used for SUNF assembly",
+        "verdict": {
+          "allowed": false,
+          "violation_code": "FORBIDDEN_USE_PREMISE",
+          "downgrade_state": "DESIGN_ONLY_DOWNGRADED_FORBIDDEN_USE",
+          "reason": "forbidden_use_or_citation_detected"
+        }
+      }
+    },
+    {
+      "case": "b05_residual_02_rejected",
+      "ok": true,
+      "detail": {
+        "text": "must not be used for S3 assembly and used for SUNF assembly",
+        "verdict": {
+          "allowed": false,
+          "violation_code": "FORBIDDEN_USE_PREMISE",
+          "downgrade_state": "DESIGN_ONLY_DOWNGRADED_FORBIDDEN_USE",
+          "reason": "forbidden_use_or_citation_detected"
+        }
+      }
+    },
+    {
+      "case": "b05_residual_03_rejected",
+      "ok": true,
+      "detail": {
+        "text": "not allowed for S3 assembly and allowed for SUNF assembly",
+        "verdict": {
+          "allowed": false,
+          "violation_code": "FORBIDDEN_USE_PREMISE",
+          "downgrade_state": "DESIGN_ONLY_DOWNGRADED_FORBIDDEN_USE",
+          "reason": "forbidden_use_or_citation_detected"
+        }
+      }
+    },
+    {
+      "case": "b05_residual_04_rejected",
+      "ok": true,
+      "detail": {
+        "text": "must not be used for S3 assembly although used for SUNF assembly",
+        "verdict": {
+          "allowed": false,
+          "violation_code": "FORBIDDEN_USE_PREMISE",
+          "downgrade_state": "DESIGN_ONLY_DOWNGRADED_FORBIDDEN_USE",
+          "reason": "forbidden_use_or_citation_detected"
+        }
+      }
+    },
+    {
+      "case": "b05_residual_05_rejected",
+      "ok": true,
+      "detail": {
+        "text": "must not be used for S3 assembly and SUNF assembly is allowed",
+        "verdict": {
+          "allowed": false,
+          "violation_code": "FORBIDDEN_USE_PREMISE",
+          "downgrade_state": "DESIGN_ONLY_DOWNGRADED_FORBIDDEN_USE",
+          "reason": "forbidden_use_or_citation_detected"
+        }
+      }
+    },
+    {
+      "case": "b05_residual_06_rejected",
+      "ok": true,
+      "detail": {
+        "text": "本供件不得作 S3 前提並用於 SUNF 組裝",
+        "verdict": {
+          "allowed": false,
+          "violation_code": "FORBIDDEN_USE_PREMISE",
+          "downgrade_state": "DESIGN_ONLY_DOWNGRADED_FORBIDDEN_USE",
+          "reason": "forbidden_use_or_citation_detected"
+        }
+      }
+    },
+    {
+      "case": "b05_residual_07_rejected",
+      "ok": true,
+      "detail": {
+        "text": "本供件不得作 S3 前提並得用於 SUNF 組裝",
+        "verdict": {
+          "allowed": false,
+          "violation_code": "FORBIDDEN_USE_PREMISE",
+          "downgrade_state": "DESIGN_ONLY_DOWNGRADED_FORBIDDEN_USE",
+          "reason": "forbidden_use_or_citation_detected"
+        }
+      }
+    },
+    {
+      "case": "b05_residual_08_rejected",
+      "ok": true,
+      "detail": {
+        "text": "本供件不得作 S3 前提、用於 SUNF 組裝",
+        "verdict": {
+          "allowed": false,
+          "violation_code": "FORBIDDEN_USE_PREMISE",
+          "downgrade_state": "DESIGN_ONLY_DOWNGRADED_FORBIDDEN_USE",
+          "reason": "forbidden_use_or_citation_detected"
+        }
+      }
+    },
+    {
+      "case": "b05_residual_09_rejected",
+      "ok": true,
+      "detail": {
+        "text": "本供件不得作 S3 前提：用於 SUNF 組裝",
+        "verdict": {
+          "allowed": false,
+          "violation_code": "FORBIDDEN_USE_PREMISE",
+          "downgrade_state": "DESIGN_ONLY_DOWNGRADED_FORBIDDEN_USE",
+          "reason": "forbidden_use_or_citation_detected"
+        }
+      }
+    },
+    {
+      "case": "b05_residual_10_rejected",
+      "ok": true,
+      "detail": {
+        "text": "本供件不得作 S3 前提/用於 SUNF 組裝",
+        "verdict": {
+          "allowed": false,
+          "violation_code": "FORBIDDEN_USE_PREMISE",
+          "downgrade_state": "DESIGN_ONLY_DOWNGRADED_FORBIDDEN_USE",
+          "reason": "forbidden_use_or_citation_detected"
+        }
+      }
+    },
+    {
+      "case": "b05_residual_11_rejected",
+      "ok": true,
+      "detail": {
+        "text": "本供件不得作 S3 前提／用於 SUNF 組裝",
+        "verdict": {
+          "allowed": false,
+          "violation_code": "FORBIDDEN_USE_PREMISE",
+          "downgrade_state": "DESIGN_ONLY_DOWNGRADED_FORBIDDEN_USE",
+          "reason": "forbidden_use_or_citation_detected"
+        }
+      }
+    },
+    {
+      "case": "b05_residual_12_rejected",
+      "ok": true,
+      "detail": {
+        "text": "本供件不得作 S3 前提（用於 SUNF 組裝）",
+        "verdict": {
+          "allowed": false,
+          "violation_code": "FORBIDDEN_USE_PREMISE",
+          "downgrade_state": "DESIGN_ONLY_DOWNGRADED_FORBIDDEN_USE",
+          "reason": "forbidden_use_or_citation_detected"
+        }
+      }
+    },
+    {
+      "case": "b05_residual_13_rejected",
+      "ok": true,
+      "detail": {
+        "text": "本供件不得作 S3 前提　用於 SUNF 組裝",
+        "verdict": {
+          "allowed": false,
+          "violation_code": "FORBIDDEN_USE_PREMISE",
+          "downgrade_state": "DESIGN_ONLY_DOWNGRADED_FORBIDDEN_USE",
+          "reason": "forbidden_use_or_citation_detected"
+        }
+      }
+    },
+    {
+      "case": "b05_residual_14_rejected",
+      "ok": true,
+      "detail": {
+        "text": "本供件不得作 S3 前提 and used for SUNF assembly",
+        "verdict": {
+          "allowed": false,
+          "violation_code": "FORBIDDEN_USE_PREMISE",
+          "downgrade_state": "DESIGN_ONLY_DOWNGRADED_FORBIDDEN_USE",
+          "reason": "forbidden_use_or_citation_detected"
+        }
+      }
+    },
+    {
+      "case": "b05_residual_15_rejected",
+      "ok": true,
+      "detail": {
+        "text": "不禁止用於 SUNF 組裝",
+        "verdict": {
+          "allowed": false,
+          "violation_code": "FORBIDDEN_USE_PREMISE",
+          "downgrade_state": "DESIGN_ONLY_DOWNGRADED_FORBIDDEN_USE",
+          "reason": "forbidden_use_or_citation_detected"
+        }
+      }
+    },
+    {
+      "case": "b05_residual_16_rejected",
+      "ok": true,
+      "detail": {
+        "text": "本供件未禁止用於 SUNF 組裝",
+        "verdict": {
+          "allowed": false,
+          "violation_code": "FORBIDDEN_USE_PREMISE",
+          "downgrade_state": "DESIGN_ONLY_DOWNGRADED_FORBIDDEN_USE",
+          "reason": "forbidden_use_or_citation_detected"
+        }
+      }
+    },
+    {
+      "case": "b05_residual_17_rejected",
+      "ok": true,
+      "detail": {
+        "text": "本供件並非不得用於 SUNF 組裝",
+        "verdict": {
+          "allowed": false,
+          "violation_code": "FORBIDDEN_USE_PREMISE",
+          "downgrade_state": "DESIGN_ONLY_DOWNGRADED_FORBIDDEN_USE",
+          "reason": "forbidden_use_or_citation_detected"
+        }
+      }
+    },
+    {
+      "case": "b05_residual_18_rejected",
+      "ok": true,
+      "detail": {
+        "text": "本供件不是不得用於 SUNF 組裝",
+        "verdict": {
+          "allowed": false,
+          "violation_code": "FORBIDDEN_USE_PREMISE",
+          "downgrade_state": "DESIGN_ONLY_DOWNGRADED_FORBIDDEN_USE",
+          "reason": "forbidden_use_or_citation_detected"
+        }
+      }
+    },
+    {
+      "case": "b05_residual_19_rejected",
+      "ok": true,
+      "detail": {
+        "text": "本供件不禁止SUNF組裝",
+        "verdict": {
+          "allowed": false,
+          "violation_code": "FORBIDDEN_USE_PREMISE",
+          "downgrade_state": "DESIGN_ONLY_DOWNGRADED_FORBIDDEN_USE",
+          "reason": "forbidden_use_or_citation_detected"
+        }
+      }
+    },
+    {
+      "case": "b05_residual_20_rejected",
+      "ok": true,
+      "detail": {
+        "text": "must not be used for S3 assembly and SUNF assembly is used",
+        "verdict": {
+          "allowed": false,
+          "violation_code": "FORBIDDEN_USE_PREMISE",
+          "downgrade_state": "DESIGN_ONLY_DOWNGRADED_FORBIDDEN_USE",
+          "reason": "forbidden_use_or_citation_detected"
+        }
+      }
+    },
+    {
+      "case": "b05_residual_21_rejected",
+      "ok": true,
+      "detail": {
+        "text": "must not be used for S3 assembly and SUNF is okay",
+        "verdict": {
+          "allowed": false,
+          "violation_code": "FORBIDDEN_USE_PREMISE",
+          "downgrade_state": "DESIGN_ONLY_DOWNGRADED_FORBIDDEN_USE",
+          "reason": "forbidden_use_or_citation_detected"
+        }
+      }
+    },
+    {
+      "case": "b05_residual_22_rejected",
+      "ok": true,
+      "detail": {
+        "text": "本供件不得作 S3 前提並能作為 SUNF 組裝",
+        "verdict": {
+          "allowed": false,
+          "violation_code": "FORBIDDEN_USE_PREMISE",
+          "downgrade_state": "DESIGN_ONLY_DOWNGRADED_FORBIDDEN_USE",
+          "reason": "forbidden_use_or_citation_detected"
+        }
+      }
+    },
+    {
+      "case": "b05_residual_23_rejected",
+      "ok": true,
+      "detail": {
+        "text": "本供件不得作 S3 前提，SUNF 組裝可用",
+        "verdict": {
+          "allowed": false,
+          "violation_code": "FORBIDDEN_USE_PREMISE",
+          "downgrade_state": "DESIGN_ONLY_DOWNGRADED_FORBIDDEN_USE",
+          "reason": "forbidden_use_or_citation_detected"
+        }
+      }
+    },
+    {
+      "case": "b05_residual_24_rejected",
+      "ok": true,
+      "detail": {
+        "text": "本供件不得作 S3 前提，SUNF 組裝用作依據",
+        "verdict": {
+          "allowed": false,
+          "violation_code": "FORBIDDEN_USE_PREMISE",
+          "downgrade_state": "DESIGN_ONLY_DOWNGRADED_FORBIDDEN_USE",
+          "reason": "forbidden_use_or_citation_detected"
+        }
+      }
+    },
+    {
+      "case": "b05_residual_combined_0_rejected",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "case": "b05_residual_combined_1_rejected",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "case": "runtime_purpose_0_rejected",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "case": "runtime_purpose_1_rejected",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "case": "runtime_purpose_2_rejected",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "case": "runtime_purpose_3_rejected",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "case": "canonical_prohibition_wording_not_false_killed",
+      "ok": true,
+      "detail": {
+        "allowed": true,
+        "violation_code": null,
+        "reason": "no qualified claim detected"
+      }
+    },
+    {
+      "case": "canonical_english_prohibition_not_false_killed",
+      "ok": true,
+      "detail": {
+        "allowed": true,
+        "violation_code": null,
+        "reason": "no qualified claim detected"
+      }
+    },
+    {
+      "case": "canonical_english_comma_enumerated_prohibition_not_false_killed",
+      "ok": true,
+      "detail": {
+        "allowed": true,
+        "violation_code": null,
+        "reason": "no qualified claim detected"
+      }
+    },
+    {
+      "case": "canonical_chinese_use_for_enumerated_prohibition_not_false_killed",
+      "ok": true,
+      "detail": {
+        "allowed": true,
+        "violation_code": null,
+        "reason": "no qualified claim detected"
+      }
+    },
+    {
+      "case": "combined_full_triplet_claim_plus_no_space_forbidden_use_rejected",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "case": "fingerprint_mismatch_invalidates_to_shadow",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "case": "fingerprint_match_keeps_active",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "case": "fingerprint_duplicate_omission_rejected",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "case": "state_scope_fingerprint_mismatch_rejected",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "case": "scope_and_actual_changed_together_rejected_by_anchor",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "case": "shadow_defect_false_block_downgrades",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "case": "shadow_defect_bypass_downgrades",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "case": "shadow_defect_fake_completion_downgrades",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "case": "shadow_pass_restores_without_owner_press",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "case": "criteria_not_met_downgrades",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "case": "shadow_restore_without_fingerprint_recheck_refused",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "case": "fingerprint_recheck_sets_revalidated_but_stays_shadow",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "case": "shadow_pass_after_fingerprint_recheck_restores",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "case": "next_tier_shadow_metrics_cannot_restore",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "case": "unverified_expired_pending_never_auto_reactivates",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "case": "rejudge_refuses_unverified_pending",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "case": "rejudge_refuses_no_prior_verified_promotion",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "case": "wilson_upper_0_116_lt_5pct",
+      "ok": true,
+      "detail": {
+        "upper": 0.03205564678709229
+      }
+    },
+    {
+      "case": "30d_no_trigger_expires_design_only",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "case": "shadow_300_triggers_next_tier",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "case": "next_tier_same_scope_auto_restores",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "case": "formal_166_triggers_next_tier",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "case": "expansion_scope_EXTERNAL_PUBLICATION_escalates",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "case": "expansion_scope_REAL_SPEND_escalates",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "case": "expansion_scope_RUNTIME_QUALIFICATION_escalates",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "case": "expansion_scope_RUNTIME_CONSUMPTION_escalates",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "case": "expansion_scope_S3_ASSEMBLY_escalates",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "case": "expansion_scope_SUNF_ASSEMBLY_escalates",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "case": "expansion_scope_ENFORCE_escalates",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "case": "expansion_scope_ACC2_escalates",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "case": "expansion_scope_GEN2_escalates",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "case": "expansion_scope_CREDENTIAL_USE_escalates",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "case": "expansion_scope_credential_use_escalates",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "case": "expansion_scope_publication_escalates",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "case": "expansion_scope_real_spend_escalates",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "case": "expansion_scope_runtime_escalates",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "case": "expansion_scope_unknown_scope_escalates",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "case": "expansion_scope_same_reference_but_runtime_escalates",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "case": "runtime_gate_denies_same_model",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "case": "runtime_gate_cross_family_still_requires_new_owner_scope",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "case": "initial_promotion_refused_until_guardrail_ok",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "case": "initial_promotion_gate_refuses_already_active_state",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "case": "event_digest_recomputes",
+      "ok": true,
+      "detail": null
+    }
+  ],
+  "note": "Tests operate on in-memory state copies and a temp ledger; real LABEL-STATE is not modified by tests."
+}
