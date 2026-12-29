@@ -1,0 +1,937 @@
+{
+  "schema_version": 2,
+  "kind": "E12_TRACK2_SUPPLY_V2_BATCH",
+  "format_version": "E12-TRACK2-SEMANTIC-SUPPLY/2.0.0",
+  "batch_id": "BATCH-02",
+  "description": "remaining effective supply items",
+  "generated_at_utc": "2026-12-28T16:14:22.784944Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "owner_acceptance": "PENDING_OWNER",
+  "count": 34,
+  "items": [
+    {
+      "supply_id": "SUP-V2-E12-041",
+      "candidate_id": "CAND-E12V2-041",
+      "profile_id": "P-B05",
+      "mechanism": "FSM_PROC",
+      "clause_refs": [
+        "AMBP-E12-R012",
+        "AMBP-E12-R054",
+        "AMBP-E12-R062"
+      ],
+      "locator": "source/12-EDD × HY-LTK × SUNF-VNMCE/12-EDD × HY-LTK × SUNF-VNMCE_全域工程整合藍圖.md:L191-L191",
+      "quote_sha256": "8d733994293a650b813f14dffcea0ee36ec817f6b3608419de8985df99fd4aa0",
+      "item_path": "supply-v2/items/SUP-V2-E12-041_CAND-E12V2-041.json",
+      "item_sha256": "6d90e797504b8ffa5854e22d21d881feccf6fe80deab98ad230aaa9d52e2cc2c",
+      "gate_result_path": "supply-v2/gate-results/CAND-E12V2-041.json",
+      "gate_result_sha256": "c58b32b32e2ed786ecf792864f51d0e8ab5114f55fa179b48b4b0d6ec014e13a",
+      "final_verdict": "FINAL_PASS",
+      "core_verdict": "PASS",
+      "overlap_axes": {
+        "book_self_consistent": "PASS",
+        "e12_cross_book": "PASS",
+        "sunf_hmgf_overlap": "PASS"
+      },
+      "plus1_status": "PASS",
+      "gate_receipt_digest": "85f6f3dbd8826ab83484a65708548776648a485cec2439a85f300862a3f7d9c7",
+      "consumer": "scaffold.governance_kernels.step_state_machine"
+    },
+    {
+      "supply_id": "SUP-V2-E12-042",
+      "candidate_id": "CAND-E12V2-042",
+      "profile_id": "P-B05",
+      "mechanism": "TYPED_CONTRACT_BOUNDARY",
+      "clause_refs": [
+        "AMBP-E12-R018",
+        "AMBP-E12-R040",
+        "AMBP-E12-R053"
+      ],
+      "locator": "source/12-EDD × HY-LTK × SUNF-VNMCE/12-EDD × HY-LTK × SUNF-VNMCE_全域工程整合藍圖.md:L3295-L3295",
+      "quote_sha256": "1db0bcca72e9454b6f14c86f4c93b2aa34410e2a3af708edfc97de83052e0844",
+      "item_path": "supply-v2/items/SUP-V2-E12-042_CAND-E12V2-042.json",
+      "item_sha256": "0d546d7225c62ab6d4bc3f1740df34f9e75c0f271ed27f465ca8d46506ec804e",
+      "gate_result_path": "supply-v2/gate-results/CAND-E12V2-042.json",
+      "gate_result_sha256": "88a8e2ef70d64cbaa377c2ea8cf9a95f56ae5bd6116268c33f9ca061aa7f2172",
+      "final_verdict": "FINAL_PASS",
+      "core_verdict": "PASS",
+      "overlap_axes": {
+        "book_self_consistent": "PASS",
+        "e12_cross_book": "PASS",
+        "sunf_hmgf_overlap": "PASS"
+      },
+      "plus1_status": "PASS",
+      "gate_receipt_digest": "47a7166735b6fc814465f567f015300a4015100b51a395108ebd2ba09af39e83",
+      "consumer": "scaffold.span_semantics.require_typed_contract"
+    },
+    {
+      "supply_id": "SUP-V2-E12-043",
+      "candidate_id": "CAND-E12V2-043",
+      "profile_id": "P-B05",
+      "mechanism": "NON_EQUIVALENCE_GUARD",
+      "clause_refs": [
+        "AMBP-E12-R036",
+        "AMBP-E12-R058",
+        "AMBP-E12-R061"
+      ],
+      "locator": "source/12-EDD × HY-LTK × SUNF-VNMCE/12-EDD × HY-LTK × SUNF-VNMCE_全域工程整合藍圖.md:L3325-L3325",
+      "quote_sha256": "b8875292133f78c696b70da3ba2cc132659fdd2c9477ab5055c6ffcb6e323677",
+      "item_path": "supply-v2/items/SUP-V2-E12-043_CAND-E12V2-043.json",
+      "item_sha256": "a1e551969b2bb760ea1463711e031b43b0f76332ecc69a4a79dcc447591166ca",
+      "gate_result_path": "supply-v2/gate-results/CAND-E12V2-043.json",
+      "gate_result_sha256": "22f7e318fedd1a2538853c4bd726d70ad860f5e799fcd2b1f6c49220d9adf030",
+      "final_verdict": "FINAL_PASS",
+      "core_verdict": "PASS",
+      "overlap_axes": {
+        "book_self_consistent": "PASS",
+        "e12_cross_book": "PASS",
+        "sunf_hmgf_overlap": "PASS"
+      },
+      "plus1_status": "PASS",
+      "gate_receipt_digest": "ef3cffd0b562aed96be52626a5d4ada2dd17fb33c53073ea894fa71394dd3840",
+      "consumer": "scaffold.profile_policy_kernel.enforce_non_equivalence"
+    },
+    {
+      "supply_id": "SUP-V2-E12-044",
+      "candidate_id": "CAND-E12V2-044",
+      "profile_id": "P-B05",
+      "mechanism": "EFFECT_RECONCILIATION",
+      "clause_refs": [
+        "AMBP-E12-R020",
+        "AMBP-E12-R054",
+        "AMBP-E12-R062"
+      ],
+      "locator": "source/12-EDD × HY-LTK × SUNF-VNMCE/12-EDD × HY-LTK × SUNF-VNMCE_全域工程整合藍圖.md:L3432-L3432",
+      "quote_sha256": "8214889ad171466815b1cda317758524e3b700ab780119339dc2b163aa423956",
+      "item_path": "supply-v2/items/SUP-V2-E12-044_CAND-E12V2-044.json",
+      "item_sha256": "ade2eb4a4e2599d3e571c685fdbe0d871b99984d6a2523ae04e2e5cbf2b0037f",
+      "gate_result_path": "supply-v2/gate-results/CAND-E12V2-044.json",
+      "gate_result_sha256": "2958088af36d7e2a86960735de9ddeb3f5d9fa31780027e6f28a3a55e2d5e112",
+      "final_verdict": "FINAL_PASS",
+      "core_verdict": "PASS",
+      "overlap_axes": {
+        "book_self_consistent": "PASS",
+        "e12_cross_book": "PASS",
+        "sunf_hmgf_overlap": "PASS"
+      },
+      "plus1_status": "PASS",
+      "gate_receipt_digest": "e7440c043648862aae239521c19b9539c2d137105d98f148beb596da953c3590",
+      "consumer": "scaffold.governance_kernels.reconcile_effect"
+    },
+    {
+      "supply_id": "SUP-V2-E12-045",
+      "candidate_id": "CAND-E12V2-045",
+      "profile_id": "P-B05",
+      "mechanism": "TYPED_CONTRACT_BOUNDARY",
+      "clause_refs": [
+        "AMBP-E12-R018",
+        "AMBP-E12-R040",
+        "AMBP-E12-R053"
+      ],
+      "locator": "source/12-EDD_12經統一工程解碼字典_藍圖.md:L176-L176",
+      "quote_sha256": "d2f15a04efc94e7b0e92a7c3402aa238ef35d8514d7103ef5e9cccbd9450696c",
+      "item_path": "supply-v2/items/SUP-V2-E12-045_CAND-E12V2-045.json",
+      "item_sha256": "f17306ab55a37a2a4950cb05fb8605bc0b1621da6bf4b7210f2b012f0c20092f",
+      "gate_result_path": "supply-v2/gate-results/CAND-E12V2-045.json",
+      "gate_result_sha256": "64dc6aa1114f99358398332e84b2ae8da1d440353202d654c3a27429e33db1ba",
+      "final_verdict": "FINAL_PASS",
+      "core_verdict": "PASS",
+      "overlap_axes": {
+        "book_self_consistent": "PASS",
+        "e12_cross_book": "PASS",
+        "sunf_hmgf_overlap": "PASS"
+      },
+      "plus1_status": "PASS",
+      "gate_receipt_digest": "6a50ce3bac906cc2140a98fd1468aebfc83c179a92e6a64474f66cc893cdccaf",
+      "consumer": "scaffold.span_semantics.require_typed_contract"
+    },
+    {
+      "supply_id": "SUP-V2-E12-046",
+      "candidate_id": "CAND-E12V2-046",
+      "profile_id": "P-B05",
+      "mechanism": "TYPED_CONTRACT_BOUNDARY",
+      "clause_refs": [
+        "AMBP-E12-R018",
+        "AMBP-E12-R040",
+        "AMBP-E12-R053"
+      ],
+      "locator": "source/12-EDD_12經統一工程解碼字典_藍圖.md:L305-L305",
+      "quote_sha256": "fe83d5697b4688497dd929e579bbe39c1529646d8e398056016b5cf953a826fd",
+      "item_path": "supply-v2/items/SUP-V2-E12-046_CAND-E12V2-046.json",
+      "item_sha256": "f90ff254ea11f25c4edb70fdcbe2fd7cd9d779edc4cc8ef8f0456abcd8ed449e",
+      "gate_result_path": "supply-v2/gate-results/CAND-E12V2-046.json",
+      "gate_result_sha256": "3bf8e9a61789679363c15e78e9e4f8bb3679fee4b5df2080e3566c807e0c5f83",
+      "final_verdict": "FINAL_PASS",
+      "core_verdict": "PASS",
+      "overlap_axes": {
+        "book_self_consistent": "PASS",
+        "e12_cross_book": "PASS",
+        "sunf_hmgf_overlap": "PASS"
+      },
+      "plus1_status": "PASS",
+      "gate_receipt_digest": "4d0a95228e595d0d9c10f3d7558d722b5af9e525c930d0cc057d1b84c253d063",
+      "consumer": "scaffold.span_semantics.require_typed_contract"
+    },
+    {
+      "supply_id": "SUP-V2-E12-047",
+      "candidate_id": "CAND-E12V2-047",
+      "profile_id": "P-B06",
+      "mechanism": "FSM_PROC",
+      "clause_refs": [
+        "AMBP-E12-R012",
+        "AMBP-E12-R054",
+        "AMBP-E12-R062"
+      ],
+      "locator": "source/12-EDD × HY-LTK × SUNF-VNMCE/12-EDD × HY-LTK × SUNF-VNMCE_全域工程整合藍圖.md:L3354-L3354",
+      "quote_sha256": "43775763c67e4d6153c846dbc59c286b62b3fc6f52e0985c2b40af6bf60734cd",
+      "item_path": "supply-v2/items/SUP-V2-E12-047_CAND-E12V2-047.json",
+      "item_sha256": "159f3e743ddea818376eb0180fd61e55dfda52278f86329b672cb8868cc06cb9",
+      "gate_result_path": "supply-v2/gate-results/CAND-E12V2-047.json",
+      "gate_result_sha256": "00d79576211b0201ca0384a2b602e46fe5d8355a04a3b5f2b1682a976b2fe30b",
+      "final_verdict": "FINAL_PASS",
+      "core_verdict": "PASS",
+      "overlap_axes": {
+        "book_self_consistent": "PASS",
+        "e12_cross_book": "PASS",
+        "sunf_hmgf_overlap": "PASS"
+      },
+      "plus1_status": "PASS",
+      "gate_receipt_digest": "a5cec09dfc6f073740e18f207078b56beba967fbd50539b26b5181cc1ecc9c53",
+      "consumer": "scaffold.governance_kernels.step_state_machine"
+    },
+    {
+      "supply_id": "SUP-V2-E12-048",
+      "candidate_id": "CAND-E12V2-048",
+      "profile_id": "P-B06",
+      "mechanism": "EFFECT_RECONCILIATION",
+      "clause_refs": [
+        "AMBP-E12-R020",
+        "AMBP-E12-R054",
+        "AMBP-E12-R062"
+      ],
+      "locator": "source/12-EDD × HY-LTK × SUNF-VNMCE/12-EDD × HY-LTK × SUNF-VNMCE_全域工程整合藍圖.md:L3364-L3364",
+      "quote_sha256": "90e1beed6cf00587aefc74998456c9be2335f6c5a42336487ab0029b3e92788a",
+      "item_path": "supply-v2/items/SUP-V2-E12-048_CAND-E12V2-048.json",
+      "item_sha256": "430bd724c9b1fea0e8ed5f44186322acf0a7199a8f748ffd1930bdb57aa03618",
+      "gate_result_path": "supply-v2/gate-results/CAND-E12V2-048.json",
+      "gate_result_sha256": "e5eae69784577c1353104b13eb07fa02795512d7ff4df70836c591a0d8fcb068",
+      "final_verdict": "FINAL_PASS",
+      "core_verdict": "PASS",
+      "overlap_axes": {
+        "book_self_consistent": "PASS",
+        "e12_cross_book": "PASS",
+        "sunf_hmgf_overlap": "PASS"
+      },
+      "plus1_status": "PASS",
+      "gate_receipt_digest": "4aa9b3328398fbfdbc1fda6395fb0fdf7297aab3e450c36bac81f7ccd7643814",
+      "consumer": "scaffold.governance_kernels.reconcile_effect"
+    },
+    {
+      "supply_id": "SUP-V2-E12-049",
+      "candidate_id": "CAND-E12V2-049",
+      "profile_id": "P-B06",
+      "mechanism": "FALSIFIABLE_ORACLE",
+      "clause_refs": [
+        "AMBP-E12-R021",
+        "AMBP-E12-R031",
+        "AMBP-E12-R047"
+      ],
+      "locator": "source/12-EDD × HY-LTK × SUNF-VNMCE/12-EDD × HY-LTK × SUNF-VNMCE_全域工程整合藍圖.md:L3390-L3390",
+      "quote_sha256": "2286bc7ca720e97257e50a4c0dba00be00e8bcae47db75a3cd934186664eab4d",
+      "item_path": "supply-v2/items/SUP-V2-E12-049_CAND-E12V2-049.json",
+      "item_sha256": "bd0a451d1e4a1dc6ab95612f829b3c84efca76ef38a64777f5622d3e70ad6169",
+      "gate_result_path": "supply-v2/gate-results/CAND-E12V2-049.json",
+      "gate_result_sha256": "ee27b707d73811d866827f659588ea07b2ed1538ec958695961690a1136cf9ed",
+      "final_verdict": "FINAL_PASS",
+      "core_verdict": "PASS",
+      "overlap_axes": {
+        "book_self_consistent": "PASS",
+        "e12_cross_book": "PASS",
+        "sunf_hmgf_overlap": "PASS"
+      },
+      "plus1_status": "PASS",
+      "gate_receipt_digest": "cd7f97504970921fedb8f7e433e9ca542b7225bc0f83ed440675bd8f553f00a9",
+      "consumer": "scaffold.governance_kernels.check_falsifiable_oracle"
+    },
+    {
+      "supply_id": "SUP-V2-E12-050",
+      "candidate_id": "CAND-E12V2-050",
+      "profile_id": "P-B06",
+      "mechanism": "EFFECT_RECONCILIATION",
+      "clause_refs": [
+        "AMBP-E12-R020",
+        "AMBP-E12-R054",
+        "AMBP-E12-R062"
+      ],
+      "locator": "source/12-EDD_12經統一工程解碼字典_藍圖.md:L274-L274",
+      "quote_sha256": "96ff95ea7ed9f18838249f1e36c67667161d36821844592b07fe9dcd89f7afd5",
+      "item_path": "supply-v2/items/SUP-V2-E12-050_CAND-E12V2-050.json",
+      "item_sha256": "79a2997a5c46c778d29eb3d7c874bfef359dd6adeb1b5a0817950978ddda91f5",
+      "gate_result_path": "supply-v2/gate-results/CAND-E12V2-050.json",
+      "gate_result_sha256": "aa03ad67ff9328b90348cfb438c07a30f1331c88b8e8edd658b8288703790d5f",
+      "final_verdict": "FINAL_PASS",
+      "core_verdict": "PASS",
+      "overlap_axes": {
+        "book_self_consistent": "PASS",
+        "e12_cross_book": "PASS",
+        "sunf_hmgf_overlap": "PASS"
+      },
+      "plus1_status": "PASS",
+      "gate_receipt_digest": "15114e7ee4702f03ef2b4d6fec19f49eee489522bd8fd2759c833ec3dd46ad7c",
+      "consumer": "scaffold.governance_kernels.reconcile_effect"
+    },
+    {
+      "supply_id": "SUP-V2-E12-051",
+      "candidate_id": "CAND-E12V2-051",
+      "profile_id": "P-B06",
+      "mechanism": "APPEND_ONLY_LINEAGE",
+      "clause_refs": [
+        "AMBP-E12-R006",
+        "AMBP-E12-R009",
+        "AMBP-E12-R055"
+      ],
+      "locator": "source/12-EDD_12經統一工程解碼字典_藍圖.md:L277-L277",
+      "quote_sha256": "e15c18c8e7808b3b6e6a3512087cef05f4bbf3f8cca2ddd6d49805a87dcb4d02",
+      "item_path": "supply-v2/items/SUP-V2-E12-051_CAND-E12V2-051.json",
+      "item_sha256": "3ee08e745ba0c3d87c871e2966642adfd8cc53216440d699f4138714c0026b67",
+      "gate_result_path": "supply-v2/gate-results/CAND-E12V2-051.json",
+      "gate_result_sha256": "b7ba5c1fa2113a0ab5b04a8d43ae506afc46c0449adc0bf5cfecf1fd07c9106c",
+      "final_verdict": "FINAL_PASS",
+      "core_verdict": "PASS",
+      "overlap_axes": {
+        "book_self_consistent": "PASS",
+        "e12_cross_book": "PASS",
+        "sunf_hmgf_overlap": "PASS"
+      },
+      "plus1_status": "PASS",
+      "gate_receipt_digest": "9de2205fda5d539fb54436c17ba0ed23df60c049c7f7a808bbbcd259684c89bb",
+      "consumer": "scaffold.governance_kernels.append_only_revision"
+    },
+    {
+      "supply_id": "SUP-V2-E12-052",
+      "candidate_id": "CAND-E12V2-052",
+      "profile_id": "P-B06",
+      "mechanism": "JIT_RESOURCE_PRIORITY",
+      "clause_refs": [
+        "AMBP-E12-R024",
+        "AMBP-E12-R025",
+        "AMBP-E12-R062"
+      ],
+      "locator": "source/12-EDD_12經統一工程解碼字典_藍圖.md:L5467-L5467",
+      "quote_sha256": "eccfaea2c6388c473c88866188e82ac9f7619931bfd21f05512ded5e3a6a5638",
+      "item_path": "supply-v2/items/SUP-V2-E12-052_CAND-E12V2-052.json",
+      "item_sha256": "410997a2d1f3d1c667b2ac19c6bca58c27f10223ef8499edc0077c4665b97f5b",
+      "gate_result_path": "supply-v2/gate-results/CAND-E12V2-052.json",
+      "gate_result_sha256": "c896bf8d9c98de9573aab938bcd13c155b8e203ef08d81ae2a16ba826f659f3f",
+      "final_verdict": "FINAL_PASS",
+      "core_verdict": "PASS",
+      "overlap_axes": {
+        "book_self_consistent": "PASS",
+        "e12_cross_book": "PASS",
+        "sunf_hmgf_overlap": "PASS"
+      },
+      "plus1_status": "PASS",
+      "gate_receipt_digest": "71b0494ac7c218bb91d4a29b780c9e3fb086b4158968a96b15185f40a2523067",
+      "consumer": "scaffold.governance_kernels.plan_jit_priority"
+    },
+    {
+      "supply_id": "SUP-V2-E12-053",
+      "candidate_id": "CAND-E12V2-053",
+      "profile_id": "P-B06",
+      "mechanism": "FSM_PROC",
+      "clause_refs": [
+        "AMBP-E12-R012",
+        "AMBP-E12-R054",
+        "AMBP-E12-R062"
+      ],
+      "locator": "source/12-EDD_12經統一工程解碼字典_藍圖.md:L7391-L7391",
+      "quote_sha256": "d31bfb39094119e215d7c8da4bc146e8b6547e5821ce6097fc8e8e620a7a90a4",
+      "item_path": "supply-v2/items/SUP-V2-E12-053_CAND-E12V2-053.json",
+      "item_sha256": "5b68cbb4c586745b67045cb628de53fb5126f235767b67a05e6779d24e38a544",
+      "gate_result_path": "supply-v2/gate-results/CAND-E12V2-053.json",
+      "gate_result_sha256": "3b97b4eb85d682d9035bd485bf5902c591506473bd33dced45920b6ac76952f1",
+      "final_verdict": "FINAL_PASS",
+      "core_verdict": "PASS",
+      "overlap_axes": {
+        "book_self_consistent": "PASS",
+        "e12_cross_book": "PASS",
+        "sunf_hmgf_overlap": "PASS"
+      },
+      "plus1_status": "PASS",
+      "gate_receipt_digest": "26b9c29a151c06034295c95302deaaa7bf1197c0ec2727cd04241db5d3d751c6",
+      "consumer": "scaffold.governance_kernels.step_state_machine"
+    },
+    {
+      "supply_id": "SUP-V2-E12-054",
+      "candidate_id": "CAND-E12V2-054",
+      "profile_id": "P-B06",
+      "mechanism": "PROMOTION_SEPARATION",
+      "clause_refs": [
+        "AMBP-E12-R021",
+        "AMBP-E12-R058",
+        "AMBP-E12-R071"
+      ],
+      "locator": "source/12-EDD_12經統一工程解碼字典_藍圖.md:L7416-L7416",
+      "quote_sha256": "62c2fd42af29693d55acbe76361aaf8fda87e6b5f489d14b34fd66581b6cf320",
+      "item_path": "supply-v2/items/SUP-V2-E12-054_CAND-E12V2-054.json",
+      "item_sha256": "0a813728a3d94e93ec86d2062be5a0c112538c4ef102477264192454134ea0d0",
+      "gate_result_path": "supply-v2/gate-results/CAND-E12V2-054.json",
+      "gate_result_sha256": "c55cd3852d7b3aed8e8e9810621c8bab0ab370e4585b96a4c2d33aa41e1927b0",
+      "final_verdict": "FINAL_PASS",
+      "core_verdict": "PASS",
+      "overlap_axes": {
+        "book_self_consistent": "PASS",
+        "e12_cross_book": "PASS",
+        "sunf_hmgf_overlap": "PASS"
+      },
+      "plus1_status": "PASS",
+      "gate_receipt_digest": "ab3122d7f066ef3a5356bc40665697105402f7bf8974f317563675d01d5b1630",
+      "consumer": "scaffold.profile_policy_kernel.enforce_promotion_separation"
+    },
+    {
+      "supply_id": "SUP-V2-E12-055",
+      "candidate_id": "CAND-E12V2-055",
+      "profile_id": "P-B06",
+      "mechanism": "EFFECT_RECONCILIATION",
+      "clause_refs": [
+        "AMBP-E12-R020",
+        "AMBP-E12-R054",
+        "AMBP-E12-R062"
+      ],
+      "locator": "source/12-EDD_12經統一工程解碼字典_藍圖.md:L7422-L7422",
+      "quote_sha256": "45a125c465e2a7e2b7b22808a16f333a7487ba50461df2818421c8d40a12c975",
+      "item_path": "supply-v2/items/SUP-V2-E12-055_CAND-E12V2-055.json",
+      "item_sha256": "ced3358ce008869fb1a969adcb1d5d09245dd0bc319e0e5c41655e9f13b51ad2",
+      "gate_result_path": "supply-v2/gate-results/CAND-E12V2-055.json",
+      "gate_result_sha256": "cdffc3a6a472ac2303268d9b2c8c3603d8b8765ed5f5b8b20aa9697661ed2a73",
+      "final_verdict": "FINAL_PASS",
+      "core_verdict": "PASS",
+      "overlap_axes": {
+        "book_self_consistent": "PASS",
+        "e12_cross_book": "PASS",
+        "sunf_hmgf_overlap": "PASS"
+      },
+      "plus1_status": "PASS",
+      "gate_receipt_digest": "5a779769da1c70e128c5dede12e3939a9db78c7c4e76a63b39aaaaf2022503ec",
+      "consumer": "scaffold.governance_kernels.reconcile_effect"
+    },
+    {
+      "supply_id": "SUP-V2-E12-056",
+      "candidate_id": "CAND-E12V2-056",
+      "profile_id": "P-B08",
+      "mechanism": "RECEIVER_CONSUMER_BINDING",
+      "clause_refs": [
+        "AMBP-E12-R030",
+        "AMBP-E12-R053",
+        "AMBP-E12-R058"
+      ],
+      "locator": "source/12-EDD × HY-LTK × SUNF-VNMCE/12-EDD × HY-LTK × SUNF-VNMCE_全域工程整合藍圖.md:L289-L289",
+      "quote_sha256": "aa34f79f6ffc12c06e87ccfc847555ddf2631126677c45cc463d98a241dc109d",
+      "item_path": "supply-v2/items/SUP-V2-E12-056_CAND-E12V2-056.json",
+      "item_sha256": "3a3dd9e9b11827d1a78b5af0a17044912838def4f9889d38f74c091659cab18d",
+      "gate_result_path": "supply-v2/gate-results/CAND-E12V2-056.json",
+      "gate_result_sha256": "f74e5016204f81e7636c4b8e4a5a9cbfe6c80910f1efe74b5d6615317fada179",
+      "final_verdict": "FINAL_PASS",
+      "core_verdict": "PASS",
+      "overlap_axes": {
+        "book_self_consistent": "PASS",
+        "e12_cross_book": "PASS",
+        "sunf_hmgf_overlap": "PASS"
+      },
+      "plus1_status": "PASS",
+      "gate_receipt_digest": "7cb108fd069460f6e44390714f6874505f969ebd8ce282caaaf472225c1c3df4",
+      "consumer": "scaffold.span_semantics.resolve_consumer_binding"
+    },
+    {
+      "supply_id": "SUP-V2-E12-057",
+      "candidate_id": "CAND-E12V2-057",
+      "profile_id": "P-B08",
+      "mechanism": "TYPED_EDGE_STALE_CLOSURE",
+      "clause_refs": [
+        "AMBP-E12-R007",
+        "AMBP-E12-R055",
+        "AMBP-E12-R020"
+      ],
+      "locator": "source/12-EDD × HY-LTK × SUNF-VNMCE/12-EDD × HY-LTK × SUNF-VNMCE_全域工程整合藍圖.md:L301-L301",
+      "quote_sha256": "74e38db718a24cad1a8224657e4757c5d82db38b79465122ed213100a440c36f",
+      "item_path": "supply-v2/items/SUP-V2-E12-057_CAND-E12V2-057.json",
+      "item_sha256": "adcef361d24f92995a19c351161e39befa89b2270f7b4b2b3111ec8f4fadba81",
+      "gate_result_path": "supply-v2/gate-results/CAND-E12V2-057.json",
+      "gate_result_sha256": "b520c676b5d242cfc20a9f44a0e32d4af4e1c834dc7e3f5426d9da2f1b2874f9",
+      "final_verdict": "FINAL_PASS",
+      "core_verdict": "PASS",
+      "overlap_axes": {
+        "book_self_consistent": "PASS",
+        "e12_cross_book": "PASS",
+        "sunf_hmgf_overlap": "PASS"
+      },
+      "plus1_status": "PASS",
+      "gate_receipt_digest": "3d8f57004b5dcf6e8777a0ca5ec31875efaa3eccfd6fac5aaac34cd327386de6",
+      "consumer": "scaffold.governance_kernels.mark_dependents_stale"
+    },
+    {
+      "supply_id": "SUP-V2-E12-058",
+      "candidate_id": "CAND-E12V2-058",
+      "profile_id": "P-B08",
+      "mechanism": "TYPED_EDGE_STALE_CLOSURE",
+      "clause_refs": [
+        "AMBP-E12-R007",
+        "AMBP-E12-R055",
+        "AMBP-E12-R020"
+      ],
+      "locator": "source/12-EDD × HY-LTK × SUNF-VNMCE/12-EDD × HY-LTK × SUNF-VNMCE_全域工程整合藍圖.md:L369-L369",
+      "quote_sha256": "388f7264650e893bd738480b59e9374fed4728acdf57bb3ef4885dcae34e1975",
+      "item_path": "supply-v2/items/SUP-V2-E12-058_CAND-E12V2-058.json",
+      "item_sha256": "caee022be9f17782a24b167187458d720359e49a3a7ae2b4ae4414685e56d46e",
+      "gate_result_path": "supply-v2/gate-results/CAND-E12V2-058.json",
+      "gate_result_sha256": "316f29626ac57796de27a73bee85a60371b926de5a925b06d0cc78724bb85d63",
+      "final_verdict": "FINAL_PASS",
+      "core_verdict": "PASS",
+      "overlap_axes": {
+        "book_self_consistent": "PASS",
+        "e12_cross_book": "PASS",
+        "sunf_hmgf_overlap": "PASS"
+      },
+      "plus1_status": "PASS",
+      "gate_receipt_digest": "f54900561af29c1ee61e1bf8bdfac745b8482e531e82fb4e13b7e5a0bb31f5c3",
+      "consumer": "scaffold.governance_kernels.mark_dependents_stale"
+    },
+    {
+      "supply_id": "SUP-V2-E12-059",
+      "candidate_id": "CAND-E12V2-059",
+      "profile_id": "P-B08",
+      "mechanism": "MULTI_KERNEL_SLOT_LEASE",
+      "clause_refs": [
+        "AMBP-E12-R019",
+        "AMBP-E12-R053",
+        "AMBP-E12-R056"
+      ],
+      "locator": "source/12-EDD_12經統一工程解碼字典_藍圖.md:L170-L170",
+      "quote_sha256": "7c6b07131fa7cba3df80593531922cd14bd40ee5a0989575dfbf00651ca1172e",
+      "item_path": "supply-v2/items/SUP-V2-E12-059_CAND-E12V2-059.json",
+      "item_sha256": "ffcb1f6b8aa5495e791c85abf539d9ecff2698fca6b6572a6387bf1e6f29f0a3",
+      "gate_result_path": "supply-v2/gate-results/CAND-E12V2-059.json",
+      "gate_result_sha256": "16a48f1a9a9fc1914e8cfbf250ae62a9ccceda0a6fce0844cfa358bcb001da90",
+      "final_verdict": "FINAL_PASS",
+      "core_verdict": "PASS",
+      "overlap_axes": {
+        "book_self_consistent": "PASS",
+        "e12_cross_book": "PASS",
+        "sunf_hmgf_overlap": "PASS"
+      },
+      "plus1_status": "PASS",
+      "gate_receipt_digest": "9d3d94a44ac332bb19961b8b48d0c31f32b66b8b985c4fd0af13e64d3cb288f7",
+      "consumer": "scaffold.governance_kernels.bind_slot_lease"
+    },
+    {
+      "supply_id": "SUP-V2-E12-060",
+      "candidate_id": "CAND-E12V2-060",
+      "profile_id": "P-B08",
+      "mechanism": "MULTI_KERNEL_SLOT_LEASE",
+      "clause_refs": [
+        "AMBP-E12-R019",
+        "AMBP-E12-R053",
+        "AMBP-E12-R056"
+      ],
+      "locator": "source/12-EDD_12經統一工程解碼字典_藍圖.md:L212-L212",
+      "quote_sha256": "09d1a9b680ec044754965396ec26e90b2db158373aacc56de7fa6dd80395859f",
+      "item_path": "supply-v2/items/SUP-V2-E12-060_CAND-E12V2-060.json",
+      "item_sha256": "f452b2bb5fc0a27542813396839e19c96bbb403b3a7616d2c2e9d29797dfb6f2",
+      "gate_result_path": "supply-v2/gate-results/CAND-E12V2-060.json",
+      "gate_result_sha256": "62439c7bfacb591790c0cb97b3983e530d389d3ff3bb28d78b6b2684c563ec6b",
+      "final_verdict": "FINAL_PASS",
+      "core_verdict": "PASS",
+      "overlap_axes": {
+        "book_self_consistent": "PASS",
+        "e12_cross_book": "PASS",
+        "sunf_hmgf_overlap": "PASS"
+      },
+      "plus1_status": "PASS",
+      "gate_receipt_digest": "77a2d8d158993a22daaad44755f7fb4948497f1ec237e1d8d326ada62c751116",
+      "consumer": "scaffold.governance_kernels.bind_slot_lease"
+    },
+    {
+      "supply_id": "SUP-V2-E12-061",
+      "candidate_id": "CAND-E12V2-061",
+      "profile_id": "P-B08",
+      "mechanism": "MULTI_KERNEL_SLOT_LEASE",
+      "clause_refs": [
+        "AMBP-E12-R019",
+        "AMBP-E12-R053",
+        "AMBP-E12-R056"
+      ],
+      "locator": "source/12-EDD_12經統一工程解碼字典_藍圖.md:L295-L295",
+      "quote_sha256": "8e89193e71074ab9a7a0a0dadde2c8763562581975e12dad94becff782b1755c",
+      "item_path": "supply-v2/items/SUP-V2-E12-061_CAND-E12V2-061.json",
+      "item_sha256": "e04af4bdd8ac50e79c0e5524cbe202e7e2ba4f8199a60669ac4c1f21d26d1909",
+      "gate_result_path": "supply-v2/gate-results/CAND-E12V2-061.json",
+      "gate_result_sha256": "dbec421ab973020b14aacce46398ba8a36f9e75c267b4970104445807ab4bdab",
+      "final_verdict": "FINAL_PASS",
+      "core_verdict": "PASS",
+      "overlap_axes": {
+        "book_self_consistent": "PASS",
+        "e12_cross_book": "PASS",
+        "sunf_hmgf_overlap": "PASS"
+      },
+      "plus1_status": "PASS",
+      "gate_receipt_digest": "2c908fdb44d7e08af3e23ff42e8c3d77e0685f7e065fce49fa3d47d48f260502",
+      "consumer": "scaffold.governance_kernels.bind_slot_lease"
+    },
+    {
+      "supply_id": "SUP-V2-E12-062",
+      "candidate_id": "CAND-E12V2-062",
+      "profile_id": "P-B08",
+      "mechanism": "MULTI_KERNEL_SLOT_LEASE",
+      "clause_refs": [
+        "AMBP-E12-R019",
+        "AMBP-E12-R053",
+        "AMBP-E12-R056"
+      ],
+      "locator": "source/12-EDD_12經統一工程解碼字典_藍圖.md:L7390-L7390",
+      "quote_sha256": "49d6ffee91e421a842176e71ab285d83f757f3b4ba480668ee85cb2849b77187",
+      "item_path": "supply-v2/items/SUP-V2-E12-062_CAND-E12V2-062.json",
+      "item_sha256": "7121ef080950aaca946344328fb1c7dd84a59452a8df2b66f5d5bf2cee2ebcd6",
+      "gate_result_path": "supply-v2/gate-results/CAND-E12V2-062.json",
+      "gate_result_sha256": "681ea7fb7909bca746fbdd15f00e1918ff8c2d37f43dde0437e6d1703a07ed01",
+      "final_verdict": "FINAL_PASS",
+      "core_verdict": "PASS",
+      "overlap_axes": {
+        "book_self_consistent": "PASS",
+        "e12_cross_book": "PASS",
+        "sunf_hmgf_overlap": "PASS"
+      },
+      "plus1_status": "PASS",
+      "gate_receipt_digest": "acf8ab1fec3b3f5f379ec1aad06f4fb766fffbee36e02e5168a9be3d273c2672",
+      "consumer": "scaffold.governance_kernels.bind_slot_lease"
+    },
+    {
+      "supply_id": "SUP-V2-E12-063",
+      "candidate_id": "CAND-E12V2-063",
+      "profile_id": "P-B08",
+      "mechanism": "PROMOTION_SEPARATION",
+      "clause_refs": [
+        "AMBP-E12-R021",
+        "AMBP-E12-R058",
+        "AMBP-E12-R071"
+      ],
+      "locator": "source/12-EDD_12經統一工程解碼字典_藍圖.md:L7418-L7418",
+      "quote_sha256": "c90bbe364ffb0f8179be6c0a552ab4c2f1b6099beb5a08e19b3663398edb9362",
+      "item_path": "supply-v2/items/SUP-V2-E12-063_CAND-E12V2-063.json",
+      "item_sha256": "efcb0bf59b55370971dfb32fe9ae933b8cd17417d4fc57651cf009f222411d7d",
+      "gate_result_path": "supply-v2/gate-results/CAND-E12V2-063.json",
+      "gate_result_sha256": "6adfda50d6383e39dfa8cf90ce06ab380af6616ffeb36fb4708ecd52b8cd457e",
+      "final_verdict": "FINAL_PASS",
+      "core_verdict": "PASS",
+      "overlap_axes": {
+        "book_self_consistent": "PASS",
+        "e12_cross_book": "PASS",
+        "sunf_hmgf_overlap": "PASS"
+      },
+      "plus1_status": "PASS",
+      "gate_receipt_digest": "9a7642baf79d6ac038f8f62fbc4f8be7b1da81bfec7894a37d52639a83794a2a",
+      "consumer": "scaffold.profile_policy_kernel.enforce_promotion_separation"
+    },
+    {
+      "supply_id": "SUP-V2-E12-064",
+      "candidate_id": "CAND-E12V2-064",
+      "profile_id": "P-S12",
+      "mechanism": "MATH_DOMAIN_GUARD",
+      "clause_refs": [
+        "AMBP-E12-R013",
+        "AMBP-E12-R014",
+        "AMBP-E12-R057"
+      ],
+      "locator": "source/12-EDD × HY-LTK × SUNF-VNMCE/12-EDD × HY-LTK × SUNF-VNMCE_全域工程整合藍圖.md:L192-L192",
+      "quote_sha256": "4a6eb1bd354e40b63fbbc8ffb07a6782f85c47c0071d468f51c961e3438e4240",
+      "item_path": "supply-v2/items/SUP-V2-E12-064_CAND-E12V2-064.json",
+      "item_sha256": "e0c55305de034871fb55f4e8953562ebec23c3da1f86ed62ee75fe968424ce04",
+      "gate_result_path": "supply-v2/gate-results/CAND-E12V2-064.json",
+      "gate_result_sha256": "cee03ef1cf589b35d036cccf9add47e328597727f1ecac2464bec97a00a4cd8c",
+      "final_verdict": "FINAL_PASS",
+      "core_verdict": "PASS",
+      "overlap_axes": {
+        "book_self_consistent": "PASS",
+        "e12_cross_book": "PASS",
+        "sunf_hmgf_overlap": "PASS"
+      },
+      "plus1_status": "PASS",
+      "gate_receipt_digest": "0cbcf7912f69eb1f9eabf40692eb16b3e50d3877d9b0616064b4c6760218681b",
+      "consumer": "scaffold.governance_kernels.guard_math_domain"
+    },
+    {
+      "supply_id": "SUP-V2-E12-065",
+      "candidate_id": "CAND-E12V2-065",
+      "profile_id": "P-S12",
+      "mechanism": "MATH_DOMAIN_GUARD",
+      "clause_refs": [
+        "AMBP-E12-R013",
+        "AMBP-E12-R014",
+        "AMBP-E12-R057"
+      ],
+      "locator": "source/12-EDD × HY-LTK × SUNF-VNMCE/12-EDD × HY-LTK × SUNF-VNMCE_全域工程整合藍圖.md:L206-L206",
+      "quote_sha256": "a7cbbd3ff1602b7023c4d715964042aad0d177527a81c5de57aac48588983d3e",
+      "item_path": "supply-v2/items/SUP-V2-E12-065_CAND-E12V2-065.json",
+      "item_sha256": "627e617f5f39d84ecb22357ba187a5652f745ab663122531d9b381818c09e615",
+      "gate_result_path": "supply-v2/gate-results/CAND-E12V2-065.json",
+      "gate_result_sha256": "496f964eb7bfc1800a5af9110ebfc2bcec99c1c597dc5585a32d9e290d2f9e5a",
+      "final_verdict": "FINAL_PASS",
+      "core_verdict": "PASS",
+      "overlap_axes": {
+        "book_self_consistent": "PASS",
+        "e12_cross_book": "PASS",
+        "sunf_hmgf_overlap": "PASS"
+      },
+      "plus1_status": "PASS",
+      "gate_receipt_digest": "807a23ed02b65d697e934b08b7cdc9671c23f69de791c68a3858f4deddbe4806",
+      "consumer": "scaffold.governance_kernels.guard_math_domain"
+    },
+    {
+      "supply_id": "SUP-V2-E12-066",
+      "candidate_id": "CAND-E12V2-066",
+      "profile_id": "P-S12",
+      "mechanism": "MATH_DOMAIN_GUARD",
+      "clause_refs": [
+        "AMBP-E12-R013",
+        "AMBP-E12-R014",
+        "AMBP-E12-R057"
+      ],
+      "locator": "source/12-EDD × HY-LTK × SUNF-VNMCE/12-EDD × HY-LTK × SUNF-VNMCE_全域工程整合藍圖.md:L208-L208",
+      "quote_sha256": "21c4d2f7c6d81487630a514deef248d3c5017f037f2757f3dff243706d000bc8",
+      "item_path": "supply-v2/items/SUP-V2-E12-066_CAND-E12V2-066.json",
+      "item_sha256": "13f34024e28e69a8edec0b50a84f9350330da869ea99077c26fe507e2b00cf49",
+      "gate_result_path": "supply-v2/gate-results/CAND-E12V2-066.json",
+      "gate_result_sha256": "9cb52b055aabddabb330a79fc4c659d611ef702b1c190edf5478f1fa442f42ce",
+      "final_verdict": "FINAL_PASS",
+      "core_verdict": "PASS",
+      "overlap_axes": {
+        "book_self_consistent": "PASS",
+        "e12_cross_book": "PASS",
+        "sunf_hmgf_overlap": "PASS"
+      },
+      "plus1_status": "PASS",
+      "gate_receipt_digest": "ac90120982d6563656545034dc9a25da3ad936206b88d4abffad7f23bc871c3c",
+      "consumer": "scaffold.governance_kernels.guard_math_domain"
+    },
+    {
+      "supply_id": "SUP-V2-E12-067",
+      "candidate_id": "CAND-E12V2-067",
+      "profile_id": "P-S12",
+      "mechanism": "MATH_DOMAIN_GUARD",
+      "clause_refs": [
+        "AMBP-E12-R013",
+        "AMBP-E12-R014",
+        "AMBP-E12-R057"
+      ],
+      "locator": "source/12-EDD × HY-LTK × SUNF-VNMCE/12-EDD × HY-LTK × SUNF-VNMCE_全域工程整合藍圖.md:L209-L209",
+      "quote_sha256": "0633a074a41f0dab8e0dbe651f588b516a2dda9a70b4054bde25e7baf2538222",
+      "item_path": "supply-v2/items/SUP-V2-E12-067_CAND-E12V2-067.json",
+      "item_sha256": "613512f6ee76d1d4197fb1f5814583b629588eb3d11cfe6a8717eeae3a674338",
+      "gate_result_path": "supply-v2/gate-results/CAND-E12V2-067.json",
+      "gate_result_sha256": "c463edeba79a8a35274edf7c319920c6d3a164f2a0d07ba5a84818121bf1caec",
+      "final_verdict": "FINAL_PASS",
+      "core_verdict": "PASS",
+      "overlap_axes": {
+        "book_self_consistent": "PASS",
+        "e12_cross_book": "PASS",
+        "sunf_hmgf_overlap": "PASS"
+      },
+      "plus1_status": "PASS",
+      "gate_receipt_digest": "79fce14c3a00636cdd6a9da1bf55f92431e8a75343d9d9588b928dced5a1ab37",
+      "consumer": "scaffold.governance_kernels.guard_math_domain"
+    },
+    {
+      "supply_id": "SUP-V2-E12-068",
+      "candidate_id": "CAND-E12V2-068",
+      "profile_id": "P-S12",
+      "mechanism": "JIT_RESOURCE_PRIORITY",
+      "clause_refs": [
+        "AMBP-E12-R024",
+        "AMBP-E12-R025",
+        "AMBP-E12-R062"
+      ],
+      "locator": "source/12-EDD × HY-LTK × SUNF-VNMCE/12-EDD × HY-LTK × SUNF-VNMCE_全域工程整合藍圖.md:L211-L211",
+      "quote_sha256": "bbf93212bd44597cfc503d316c2305bb442b8392f1eb0e2b6ab0b7145bedd275",
+      "item_path": "supply-v2/items/SUP-V2-E12-068_CAND-E12V2-068.json",
+      "item_sha256": "c28796bc86506ed28ebafac548890ea4504ecc93360bd5f53675f3ac26759426",
+      "gate_result_path": "supply-v2/gate-results/CAND-E12V2-068.json",
+      "gate_result_sha256": "44fbc6d894dcede35ffb946115e6465b2212f04cc4eb86f8f820f4e43cbd58da",
+      "final_verdict": "FINAL_PASS",
+      "core_verdict": "PASS",
+      "overlap_axes": {
+        "book_self_consistent": "PASS",
+        "e12_cross_book": "PASS",
+        "sunf_hmgf_overlap": "PASS"
+      },
+      "plus1_status": "PASS",
+      "gate_receipt_digest": "40ebbec80c5178522a1a4f0bad236f77b2076d5990d60adcae4938645b5f1e69",
+      "consumer": "scaffold.governance_kernels.plan_jit_priority"
+    },
+    {
+      "supply_id": "SUP-V2-E12-069",
+      "candidate_id": "CAND-E12V2-069",
+      "profile_id": "P-S12",
+      "mechanism": "MATH_DOMAIN_GUARD",
+      "clause_refs": [
+        "AMBP-E12-R013",
+        "AMBP-E12-R014",
+        "AMBP-E12-R057"
+      ],
+      "locator": "source/12-EDD × HY-LTK × SUNF-VNMCE/12-EDD × HY-LTK × SUNF-VNMCE_全域工程整合藍圖.md:L217-L217",
+      "quote_sha256": "0659a8971b3d10f07be928df9ec385a2e603db61cbc3ee67a9bf1a81abadf9a0",
+      "item_path": "supply-v2/items/SUP-V2-E12-069_CAND-E12V2-069.json",
+      "item_sha256": "e64c8ff2c95a23a0d85e4da0ccde7156e5c2ea4c56edea1bc9a406d4e02172bb",
+      "gate_result_path": "supply-v2/gate-results/CAND-E12V2-069.json",
+      "gate_result_sha256": "b0de7c7e3c8250ca6096de035058dcfb92f461ebb13064fface47f4658d5596b",
+      "final_verdict": "FINAL_PASS",
+      "core_verdict": "PASS",
+      "overlap_axes": {
+        "book_self_consistent": "PASS",
+        "e12_cross_book": "PASS",
+        "sunf_hmgf_overlap": "PASS"
+      },
+      "plus1_status": "PASS",
+      "gate_receipt_digest": "0ebff2de0ea9dbb1beeb7a3cfa7f83ef0dc8436a59a8457756079485f9135cce",
+      "consumer": "scaffold.governance_kernels.guard_math_domain"
+    },
+    {
+      "supply_id": "SUP-V2-E12-070",
+      "candidate_id": "CAND-E12V2-070",
+      "profile_id": "P-S12",
+      "mechanism": "FALSIFIABLE_ORACLE",
+      "clause_refs": [
+        "AMBP-E12-R021",
+        "AMBP-E12-R031",
+        "AMBP-E12-R047"
+      ],
+      "locator": "source/12-EDD × HY-LTK × SUNF-VNMCE/12-EDD × HY-LTK × SUNF-VNMCE_全域工程整合藍圖.md:L219-L219",
+      "quote_sha256": "9a8e850a4f3bac3966c081d46b26a288bc594a7f81fddb247d26e4875875a24a",
+      "item_path": "supply-v2/items/SUP-V2-E12-070_CAND-E12V2-070.json",
+      "item_sha256": "80329493f0cdac37c151ceb62eb3ed488388b4e9eb0b757fa47928fa5daf6ec8",
+      "gate_result_path": "supply-v2/gate-results/CAND-E12V2-070.json",
+      "gate_result_sha256": "487d7f2d3bfe61e7d8d7c885cc5bcc6fdcd22c01017d43781e016918679d54c0",
+      "final_verdict": "FINAL_PASS",
+      "core_verdict": "PASS",
+      "overlap_axes": {
+        "book_self_consistent": "PASS",
+        "e12_cross_book": "PASS",
+        "sunf_hmgf_overlap": "PASS"
+      },
+      "plus1_status": "PASS",
+      "gate_receipt_digest": "a0dc1bbe3191193682618ea095073397da5a4e1da9a4f885451a025100db4c8c",
+      "consumer": "scaffold.governance_kernels.check_falsifiable_oracle"
+    },
+    {
+      "supply_id": "SUP-V2-E12-071",
+      "candidate_id": "CAND-E12V2-071",
+      "profile_id": "P-S12",
+      "mechanism": "MATH_DOMAIN_GUARD",
+      "clause_refs": [
+        "AMBP-E12-R013",
+        "AMBP-E12-R014",
+        "AMBP-E12-R057"
+      ],
+      "locator": "source/12-EDD × HY-LTK × SUNF-VNMCE/12-EDD × HY-LTK × SUNF-VNMCE_全域工程整合藍圖.md:L228-L228",
+      "quote_sha256": "caf188b231808afb1f2d3d74e960ffcb849a4067ff2f747220248a91e556c1ee",
+      "item_path": "supply-v2/items/SUP-V2-E12-071_CAND-E12V2-071.json",
+      "item_sha256": "8a59979ac9de9eab4e5f82a750bf21ca3bbb32ccf686250044145c118a79ed26",
+      "gate_result_path": "supply-v2/gate-results/CAND-E12V2-071.json",
+      "gate_result_sha256": "4f1822b62a377696be98e45db3d0508806cf65f82d91da872ce47ab17df78dd0",
+      "final_verdict": "FINAL_PASS",
+      "core_verdict": "PASS",
+      "overlap_axes": {
+        "book_self_consistent": "PASS",
+        "e12_cross_book": "PASS",
+        "sunf_hmgf_overlap": "PASS"
+      },
+      "plus1_status": "PASS",
+      "gate_receipt_digest": "595567af06cfa0a9088fe0ecafae7298270da61d121e2ddb2d754624cf2d3097",
+      "consumer": "scaffold.governance_kernels.guard_math_domain"
+    },
+    {
+      "supply_id": "SUP-V2-E12-072",
+      "candidate_id": "CAND-E12V2-072",
+      "profile_id": "P-S12",
+      "mechanism": "RESEARCH_CANDIDATE_ONLY",
+      "clause_refs": [
+        "AMBP-E12-R031",
+        "AMBP-E12-R048",
+        "AMBP-E12-R060"
+      ],
+      "locator": "source/12-EDD × HY-LTK × SUNF-VNMCE/12-EDD × HY-LTK × SUNF-VNMCE_全域工程整合藍圖.md:L366-L366",
+      "quote_sha256": "30561c8f23b0f48809575d1cf00b8231c7064a35c6aca3880713693f5faf3151",
+      "item_path": "supply-v2/items/SUP-V2-E12-072_CAND-E12V2-072.json",
+      "item_sha256": "820a97db698f39f50d1f827a0d1a0d6f535b3e5d56216d0e457285217a5cd37e",
+      "gate_result_path": "supply-v2/gate-results/CAND-E12V2-072.json",
+      "gate_result_sha256": "3637ef43b07b8d960d5503d75e1bb1b22ceb9d7c1eaec29e17a69a2e11915d13",
+      "final_verdict": "FINAL_PASS",
+      "core_verdict": "PASS",
+      "overlap_axes": {
+        "book_self_consistent": "PASS",
+        "e12_cross_book": "PASS",
+        "sunf_hmgf_overlap": "PASS"
+      },
+      "plus1_status": "PASS",
+      "gate_receipt_digest": "fb841adfa6a9d84073b13df2936ffa342592643bbfd6d65297f7e8d3d25302b3",
+      "consumer": "scaffold.profile_policy_kernel.enforce_research_candidate_only"
+    },
+    {
+      "supply_id": "SUP-V2-E12-073",
+      "candidate_id": "CAND-E12V2-073",
+      "profile_id": "P-S12",
+      "mechanism": "CLAIM_CEILING_GUARD",
+      "clause_refs": [
+        "AMBP-E12-R031",
+        "AMBP-E12-R048",
+        "AMBP-E12-R070"
+      ],
+      "locator": "source/12-EDD × HY-LTK × SUNF-VNMCE/12-EDD × HY-LTK × SUNF-VNMCE_全域工程整合藍圖.md:L3523-L3523",
+      "quote_sha256": "3ed9e979807e53dbe64ad799249b2143322906daa27e82c2dae9ced36db7257c",
+      "item_path": "supply-v2/items/SUP-V2-E12-073_CAND-E12V2-073.json",
+      "item_sha256": "6e1bcbf975082e28e048e5a80dfc17fbfd6058efeb8cfcaea1a5684f94b04d6f",
+      "gate_result_path": "supply-v2/gate-results/CAND-E12V2-073.json",
+      "gate_result_sha256": "53d9581c966e0f3c08698c61fd2016ffc204b23f5455a32de6bf345eb110d101",
+      "final_verdict": "FINAL_PASS",
+      "core_verdict": "PASS",
+      "overlap_axes": {
+        "book_self_consistent": "PASS",
+        "e12_cross_book": "PASS",
+        "sunf_hmgf_overlap": "PASS"
+      },
+      "plus1_status": "PASS",
+      "gate_receipt_digest": "ee54534253bf8e84ba7356dc092ef736ee073a0ad4aa7e5edbdc2b2018c30940",
+      "consumer": "scaffold.profile_policy_kernel.enforce_claim_ceiling"
+    },
+    {
+      "supply_id": "SUP-V2-E12-074",
+      "candidate_id": "CAND-E12V2-074",
+      "profile_id": "P-S12",
+      "mechanism": "RIGHTS_PRIVATE_ISOLATION",
+      "clause_refs": [
+        "AMBP-E12-R010",
+        "AMBP-E12-R028",
+        "AMBP-E12-R056"
+      ],
+      "locator": "source/12-EDD_12經統一工程解碼字典_藍圖.md:L5471-L5471",
+      "quote_sha256": "cdec12495b9519a3a8a4fabf6f21f1083796c8f3661b6cdc87e852ec8bd1ed34",
+      "item_path": "supply-v2/items/SUP-V2-E12-074_CAND-E12V2-074.json",
+      "item_sha256": "d1025fa207467c066d828581f397cdf1e9f475ca7550658fc32d5f201c0967ee",
+      "gate_result_path": "supply-v2/gate-results/CAND-E12V2-074.json",
+      "gate_result_sha256": "a8f63b4764e91360b1ad8c9803c0152a4a5cca5c0b74ee15688adb1cdf475a47",
+      "final_verdict": "FINAL_PASS",
+      "core_verdict": "PASS",
+      "overlap_axes": {
+        "book_self_consistent": "PASS",
+        "e12_cross_book": "PASS",
+        "sunf_hmgf_overlap": "PASS"
+      },
+      "plus1_status": "PASS",
+      "gate_receipt_digest": "6cf2a444ca68f2a2d1c99cddb7fd940437754c6071204dc6abd82046e9e194c9",
+      "consumer": "scaffold.profile_policy_kernel.enforce_rights_isolation"
+    }
+  ],
+  "supersedes_v1": {
+    "manifest": "track2-e12-decode-2026-12-28/supply/SUPPLY-MANIFEST.json",
+    "manifest_sha256": "91d8eba53dc2be8405ff1f5e60c908e4e508582512f57d1d53fdca733cb6f20b",
+    "v1_preserved": true
+  }
+}

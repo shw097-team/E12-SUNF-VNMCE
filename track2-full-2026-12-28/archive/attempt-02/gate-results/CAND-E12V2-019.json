@@ -1,0 +1,487 @@
+{
+  "verdict": "FINAL_PASS",
+  "codes": [],
+  "checks": [
+    {
+      "name": "schema_required_fields",
+      "ok": true,
+      "code": "SCHEMA_OK",
+      "detail": {
+        "missing": []
+      }
+    },
+    {
+      "name": "quote_span_and_digest",
+      "ok": true,
+      "code": "SPAN_EXACT_OK",
+      "detail": {
+        "errors": [],
+        "locator": "source/12-EDD × HY-LTK × SUNF-VNMCE/12-EDD × HY-LTK × SUNF-VNMCE_全域工程整合藍圖.md:L285-L285",
+        "quote_sha256": "6cf08ef35f6ca8ec62a364891a7bbd62d597b4945e71661c9f74c7f6681f5d7c"
+      }
+    },
+    {
+      "name": "profile_verified_route",
+      "ok": true,
+      "code": "PROFILE_VERIFIED",
+      "detail": {
+        "profile_id": "P-B03",
+        "verified_profiles": [
+          "P-B01",
+          "P-B02",
+          "P-B03",
+          "P-B04",
+          "P-B05",
+          "P-B06",
+          "P-B08",
+          "P-S12"
+        ]
+      }
+    },
+    {
+      "name": "clause_refs_resolve",
+      "ok": true,
+      "code": "CLAUSES_OK",
+      "detail": {
+        "bad": []
+      }
+    },
+    {
+      "name": "mechanism_known",
+      "ok": true,
+      "code": "MECHANISM_KNOWN",
+      "detail": {
+        "mechanism_id": "FALSIFIABLE_ORACLE"
+      }
+    },
+    {
+      "name": "clause_alignment_bound",
+      "ok": true,
+      "code": "CLAUSE_ALIGNMENT_OK",
+      "detail": null
+    },
+    {
+      "name": "entailment_fragments_exact",
+      "ok": true,
+      "code": "ENTAILMENT_FRAGMENTS_OK",
+      "detail": {
+        "fragments": 4
+      }
+    },
+    {
+      "name": "entailment_terms_exact",
+      "ok": true,
+      "code": "ENTAILMENT_TERMS_OK",
+      "detail": {
+        "terms": [
+          "oracle"
+        ]
+      }
+    },
+    {
+      "name": "mechanism_pattern_matches_quote",
+      "ok": true,
+      "code": "MECHANISM_MATCH",
+      "detail": {
+        "mechanism_id": "FALSIFIABLE_ORACLE"
+      }
+    },
+    {
+      "name": "normative_consistency",
+      "ok": true,
+      "code": "NORMATIVE_CONSISTENT",
+      "detail": {
+        "expected": [
+          "MUST"
+        ],
+        "declared": [
+          "MUST"
+        ]
+      }
+    },
+    {
+      "name": "decoded_rule_grounded",
+      "ok": true,
+      "code": "DECODED_RULE_GROUNDED",
+      "detail": {
+        "overlap": [
+          "oracle"
+        ]
+      }
+    },
+    {
+      "name": "failure_modes_present",
+      "ok": true,
+      "code": "FAILURE_MODES_OK",
+      "detail": {
+        "count": 4
+      }
+    },
+    {
+      "name": "failure_modes_grounded",
+      "ok": true,
+      "code": "FAILURE_MODES_GROUNDED",
+      "detail": null
+    },
+    {
+      "name": "consumer_real",
+      "ok": true,
+      "code": "CONSUMER_OK",
+      "detail": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consumer_invocation_ok",
+      "ok": true,
+      "code": "CONSUMER_CALL_OK",
+      "detail": {
+        "code": "FALSIFIABLE_ORACLE_OK",
+        "ok": true
+      }
+    },
+    {
+      "name": "falsifiable_conditions_present",
+      "ok": true,
+      "code": "FALSIFIERS_PRESENT",
+      "detail": {
+        "count": 10
+      }
+    },
+    {
+      "name": "falsifiers_execute_pass",
+      "ok": true,
+      "code": "FALSIFIERS_EXECUTE_OK",
+      "detail": {
+        "results": [
+          {
+            "ok": true,
+            "code": "SPAN_EXACT_OK",
+            "detail": {
+              "errors": [],
+              "locator": "source/12-EDD × HY-LTK × SUNF-VNMCE/12-EDD × HY-LTK × SUNF-VNMCE_全域工程整合藍圖.md:L285-L285",
+              "quote_sha256": "6cf08ef35f6ca8ec62a364891a7bbd62d597b4945e71661c9f74c7f6681f5d7c"
+            },
+            "index": 1,
+            "check_type": "EXACT_SPAN_MATCH",
+            "fails_on": [
+              "QUOTE_MUTATION",
+              "DIGEST_MUTATION"
+            ]
+          },
+          {
+            "ok": true,
+            "code": "FRAGMENTS_PRESENT",
+            "fragments": 4,
+            "index": 2,
+            "check_type": "ENTAILMENT_FRAGMENTS_IN_QUOTE",
+            "fails_on": [
+              "QUOTE_MUTATION",
+              "MECHANISM_SWAP"
+            ]
+          },
+          {
+            "ok": true,
+            "code": "TERMS_PRESENT",
+            "missing": [],
+            "index": 3,
+            "check_type": "ENTAILMENT_TERMS_IN_QUOTE",
+            "fails_on": [
+              "QUOTE_MUTATION",
+              "MECHANISM_SWAP"
+            ]
+          },
+          {
+            "ok": true,
+            "code": "MECHANISM_MATCH",
+            "mechanism_id": "FALSIFIABLE_ORACLE",
+            "index": 4,
+            "check_type": "MECHANISM_COMPATIBLE_WITH_QUOTE",
+            "fails_on": [
+              "MECHANISM_SWAP",
+              "QUOTE_MUTATION"
+            ]
+          },
+          {
+            "ok": true,
+            "code": "NORMATIVE_MODE_OK",
+            "required": [
+              "MUST"
+            ],
+            "index": 5,
+            "check_type": "NORMATIVE_BOUNDARY_PRESENT",
+            "fails_on": [
+              "MECHANISM_SWAP"
+            ]
+          },
+          {
+            "ok": true,
+            "code": "CONSUMER_CAPABILITY_OK",
+            "errors": [],
+            "index": 6,
+            "check_type": "CONSUMER_CAPABILITY",
+            "fails_on": [
+              "CONSUMER_MUTATION",
+              "MECHANISM_SWAP"
+            ]
+          },
+          {
+            "ok": true,
+            "code": "FALSIFIABLE_ORACLE_OK",
+            "consumer": "check_falsifiable_oracle",
+            "result_ok": true,
+            "index": 7,
+            "check_type": "CONSUMER_INVOCATION",
+            "fails_on": [
+              "CONSUMER_MUTATION",
+              "MECHANISM_SWAP"
+            ]
+          },
+          {
+            "ok": true,
+            "code": "FAILURE_MODES_GROUNDED",
+            "count": 4,
+            "index": 8,
+            "check_type": "FAILURE_MODE_GROUNDED",
+            "fails_on": [
+              "MECHANISM_SWAP",
+              "FALSIFIER_MUTATION"
+            ]
+          },
+          {
+            "ok": true,
+            "code": "CLAUSES_RESOLVE",
+            "missing": [],
+            "index": 9,
+            "check_type": "CLAUSE_REFS_RESOLVE",
+            "fails_on": [
+              "CLAUSE_MUTATION"
+            ]
+          },
+          {
+            "ok": true,
+            "code": "CEILING_OK",
+            "index": 10,
+            "check_type": "CEILING_CHECK",
+            "fails_on": [
+              "CEILING_MUTATION",
+              "PROMOTION_MUTATION"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "falsifiers_mutation_sensitive",
+      "ok": true,
+      "code": "FALSIFIERS_SENSITIVE",
+      "detail": {
+        "fails_on": [
+          "CEILING_MUTATION",
+          "CLAUSE_MUTATION",
+          "CONSUMER_MUTATION",
+          "DIGEST_MUTATION",
+          "FALSIFIER_MUTATION",
+          "MECHANISM_SWAP",
+          "PROMOTION_MUTATION",
+          "QUOTE_MUTATION"
+        ]
+      }
+    },
+    {
+      "name": "claim_ceiling_and_authority",
+      "ok": true,
+      "code": "CEILING_OK",
+      "detail": null
+    },
+    {
+      "name": "value_field_guard",
+      "ok": true,
+      "code": "VALUE_FIELD_NOT_APPLICABLE",
+      "detail": {}
+    }
+  ],
+  "gate_version": "E12-TRACK2-SEMANTIC-GATE/2.0.0",
+  "criteria_sha256": "1294f1e69cb995116813099eaf2307d931b37a5a74be8195031e8ef63f2b51ad",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "authority_granted": false,
+  "release_eligible": false,
+  "core_verdict": "PASS",
+  "final_verdict": "FINAL_PASS",
+  "overlap_axes": {
+    "evaluated_at_utc": "2026-12-28T15:58:21.038850Z",
+    "definition": "Owner 2026-12-28 triple overlay; all three required before +1/FINAL_PASS",
+    "book_self_consistent": {
+      "axis": "book_self_consistent",
+      "status": "PASS",
+      "evidence": {
+        "core_gate_version": "E12-TRACK2-SEMANTIC-GATE/2.0.0",
+        "core_criteria_sha256": "1294f1e69cb995116813099eaf2307d931b37a5a74be8195031e8ef63f2b51ad",
+        "core_codes": [],
+        "quote_digest_closes": true,
+        "fragment_count": 4
+      }
+    },
+    "e12_cross_book": {
+      "axis": "e12_cross_book",
+      "status": "PASS",
+      "evidence": {
+        "profile_cell_status": "VERIFIED",
+        "profile_cell_quote_sha256": "8a1403dd855997a7e9b45c86d1561013bcd44f8b90e9c43775997327772584ce",
+        "profile_cell_source_line": 119,
+        "cell_match": true,
+        "e12_requirement_ids": [
+          "AMBP-E12-R021",
+          "AMBP-E12-R031",
+          "AMBP-E12-R047"
+        ],
+        "e12_requirement_titles": {
+          "AMBP-E12-R021": "獨立保證必須分離 provenance／independence／semantic_alignment／challenge 四軸、exact-set 與 fresh context；不得以平均分或作者",
+          "AMBP-E12-R031": "A0–A4 評測在實跑前全部 NOT_RUN；不得捏造成本節省、成功率、品質改善或飛輪淨收益百分比。",
+          "AMBP-E12-R047": "破壞性缺漏／47 redteam mutations 與跨文件回歸由 deterministic tests 與 verifier 檢出。"
+        },
+        "links_ok": true,
+        "cross_book_note": "E12-CRE 為每件凍結 oracle/falsifier；E12-KAF 保存 receipt；AMBP-R021/R074 要求可重算。"
+      }
+    },
+    "sunf_hmgf_overlap": {
+      "axis": "sunf_hmgf_overlap",
+      "status": "PASS",
+      "evidence": {
+        "sunf_requirement_ids": [
+          "AMBP-SUNF-R035",
+          "AMBP-SUNF-R028",
+          "AMBP-SUNF-R057"
+        ],
+        "sunf_requirement_titles": {
+          "AMBP-SUNF-R035": "不變量 INV-19「不得自行修改 Frozen Oracle」必須由 Owner / AES oracle digest binding 強制；gate=Oracle digest in GateR",
+          "AMBP-SUNF-R028": "不變量 INV-12「一致性不等於事實正確」必須由 AES-CKRS / evidence challenge 強制；gate=Four-axis evidence + challenge trigg",
+          "AMBP-SUNF-R057": "執行准入與獨立保證：AES-EAG 七項硬 AND、AES-IAG exact-set、RRR/ABAR/FSAR、reviewer context ≠ maker、非自審、verify_accept"
+        },
+        "boundary_ok": true,
+        "handoff_ok": true,
+        "sunf_ambp_sha256_expected": "50aa0b9c7a739921b77d17ce7e869c50d5106b98886cce21f17bd223566a1a9d",
+        "sunf_ambp_hash_ok": true,
+        "overlap_mode": "INTERFACE_AND_CONTRACT_ONLY_NOT_SUNF_ASSEMBLY"
+      }
+    },
+    "all_pass": true,
+    "failed_axes": []
+  },
+  "plus1": {
+    "status": "PASS",
+    "executed": true,
+    "experiment_receipt": {
+      "schema": "E12_TRACK2_PLUS1_EXPERIMENT_RECEIPT/2",
+      "candidate_id": "CAND-E12V2-019",
+      "executed": true,
+      "result": "PASS",
+      "falsification_condition_met": false,
+      "failed_conditions": [],
+      "conditions_executed": 10,
+      "results": [
+        {
+          "id": "FC01",
+          "check_type": "EXACT_SPAN_MATCH",
+          "ok": true,
+          "code": "SPAN_EXACT_OK",
+          "detail": {
+            "errors": [],
+            "locator": "source/12-EDD × HY-LTK × SUNF-VNMCE/12-EDD × HY-LTK × SUNF-VNMCE_全域工程整合藍圖.md:L285-L285",
+            "quote_sha256": "6cf08ef35f6ca8ec62a364891a7bbd62d597b4945e71661c9f74c7f6681f5d7c"
+          }
+        },
+        {
+          "id": "FC02",
+          "check_type": "ENTAILMENT_FRAGMENTS_IN_QUOTE",
+          "ok": true,
+          "code": "FRAGMENTS_PRESENT",
+          "fragments": 4
+        },
+        {
+          "id": "FC03",
+          "check_type": "ENTAILMENT_TERMS_IN_QUOTE",
+          "ok": true,
+          "code": "TERMS_PRESENT",
+          "missing": []
+        },
+        {
+          "id": "FC04",
+          "check_type": "MECHANISM_COMPATIBLE_WITH_QUOTE",
+          "ok": true,
+          "code": "MECHANISM_MATCH",
+          "mechanism_id": "FALSIFIABLE_ORACLE"
+        },
+        {
+          "id": "FC05",
+          "check_type": "NORMATIVE_BOUNDARY_PRESENT",
+          "ok": true,
+          "code": "NORMATIVE_MODE_OK",
+          "required": [
+            "MUST"
+          ]
+        },
+        {
+          "id": "FC06",
+          "check_type": "CONSUMER_CAPABILITY",
+          "ok": true,
+          "code": "CONSUMER_CAPABILITY_OK",
+          "errors": []
+        },
+        {
+          "id": "FC07",
+          "check_type": "CONSUMER_INVOCATION",
+          "ok": true,
+          "code": "FALSIFIABLE_ORACLE_OK",
+          "consumer": "check_falsifiable_oracle",
+          "result_ok": true
+        },
+        {
+          "id": "FC08",
+          "check_type": "FAILURE_MODE_GROUNDED",
+          "ok": true,
+          "code": "FAILURE_MODES_GROUNDED",
+          "count": 4
+        },
+        {
+          "id": "FC09",
+          "check_type": "CLAUSE_REFS_RESOLVE",
+          "ok": true,
+          "code": "CLAUSES_RESOLVE",
+          "missing": []
+        },
+        {
+          "id": "FC10",
+          "check_type": "CEILING_CHECK",
+          "ok": true,
+          "code": "CEILING_OK"
+        }
+      ],
+      "oracle_frozen_before_run": true,
+      "self_proof_forbidden": true,
+      "claim_ceiling": "TEST_ENV_ONLY"
+    },
+    "experiment_receipt_digest": "55f0928efb2068ea152484db6e4c7ae6735be0a30c6d65c3b0b52ad10121e5a5",
+    "independent_acceptance": {
+      "decision": "PASS",
+      "acceptor_id": "ACC-E12-TRACK2-V2-RULE-001",
+      "role": "LOCAL_DETERMINISTIC_PLUS1_ACCEPTOR",
+      "authority_basis": "GATE_RULE_NOT_OWNER",
+      "independent_of_maker": true,
+      "independent_of_checker": true,
+      "same_host_bounded": true,
+      "owner_acceptance": "PENDING_OWNER",
+      "experiment_receipt_digest": "55f0928efb2068ea152484db6e4c7ae6735be0a30c6d65c3b0b52ad10121e5a5",
+      "conclusion": "FINAL_PASS_LOCAL_TEST_ENV_ONLY"
+    },
+    "final_judgment": "FINAL_PASS",
+    "claim_ceiling": "TEST_ENV_ONLY",
+    "owner_acceptance": "PENDING_OWNER"
+  },
+  "experiment_eligible": true,
+  "candidate_id": "CAND-E12V2-019",
+  "gate_id": "GATE-V2-CAND-E12V2-019",
+  "input_digest": "53ee80f056ccdae49c05180194493c43d9f6b8fbd1c18adc963b14ec779b1d11",
+  "output_digest": "497f1c5bcbcb87d5c498d60ee5f27b5106a7acfa7e9b2232a7c57220bbd04f14",
+  "receipt_digest": "ae8f6c46209760a29bf694d30360b06174ff1f7a0c0be7ff8642d669a3888e70"
+}

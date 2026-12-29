@@ -1,0 +1,132 @@
+{
+  "schema_version": 3,
+  "kind": "E12_TRACK2_EXTERNAL_SECOND_SEAT_REVIEW_V3",
+  "generated_at_utc": "2026-12-29T02:17:13.329393Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "owner_acceptance": "PENDING_OWNER",
+  "attempt_label": "ATTEMPT-02",
+  "schema": "E12_TRACK2_EXTERNAL_REVIEW_V3/1",
+  "model_id": "deepseek-v4.1-flash",
+  "provenance": "SECOND_SEAT_DIRECT_CLI_FRESH_SESSION",
+  "route": "seat2-claude-code direct CLI, separate session, read-only profile (Read/Glob/Grep, plan mode)",
+  "seat_id": "seat2-claude-code",
+  "fresh_second_seat_session": true,
+  "same_model_bounded": true,
+  "cross_family_independent": false,
+  "external_session": true,
+  "independent_from_maker_session": true,
+  "not_owner_acceptance": true,
+  "model_usage_keys": [
+    "deepseek-v4.1-flash"
+  ],
+  "model_gate_pass": true,
+  "verdict": "REJECT",
+  "blocking_finding_count": 1,
+  "blocking_findings": [
+    {
+      "id": "F-01",
+      "severity": "BLOCKING",
+      "area": "archive final-hash gate / exit-gate-handoff consistency",
+      "finding": "The current exit gate reports the combined archive preflight-plus-final-hash check as PASS, and HANDOFF-S2-S3.md section 1 says the start and closing checks both matched, even though the final archive hash has not run: final_tree is null, archive_final_tree_sha256 is null, the cited preflight/ARCHIVE-HASH-FINAL.json does not exist, and section 14 of the same handoff records the closing tree as None. This is a false completion status for a mandatory gate in an already-produced artifact. Final-hash verification is an expected post-review step and must remain FAIL/pending rather than PASS.",
+      "evidence": "EXIT-GATE.json:27-30,209-210; HANDOFF-S2-S3.md:18,158; preflight/ARCHIVE-HASH-FINAL.json absent (Glob); preflight/ARCHIVE-HASH-VERIFICATION.json verifies only the preflight snapshot. harness/build_docs_v3.py:88 uses an OR that lets preflight=true make archive_ok true while the final hash is absent."
+    }
+  ],
+  "non_blocking_finding_count": 0,
+  "non_blocking_findings": [],
+  "findings": [
+    {
+      "id": "F-01",
+      "severity": "BLOCKING",
+      "area": "archive final-hash gate / exit-gate-handoff consistency",
+      "finding": "The current exit gate reports the combined archive preflight-plus-final-hash check as PASS, and HANDOFF-S2-S3.md section 1 says the start and closing checks both matched, even though the final archive hash has not run: final_tree is null, archive_final_tree_sha256 is null, the cited preflight/ARCHIVE-HASH-FINAL.json does not exist, and section 14 of the same handoff records the closing tree as None. This is a false completion status for a mandatory gate in an already-produced artifact. Final-hash verification is an expected post-review step and must remain FAIL/pending rather than PASS.",
+      "evidence": "EXIT-GATE.json:27-30,209-210; HANDOFF-S2-S3.md:18,158; preflight/ARCHIVE-HASH-FINAL.json absent (Glob); preflight/ARCHIVE-HASH-VERIFICATION.json verifies only the preflight snapshot. harness/build_docs_v3.py:88 uses an OR that lets preflight=true make archive_ok true while the final hash is absent."
+    }
+  ],
+  "required_fixes": [
+    "Set EG-01 to FAIL/pending and do not cite preflight/ARCHIVE-HASH-FINAL.json while it is absent; pass EG-01 only after the post-review final archive hash file exists and matches the 1032-file tree.",
+    "Regenerate HANDOFF-S2-S3.md section 1 from final-verification state, removing the 'start and close both match' sentence until the closing tree is non-null, so section 1 agrees with section 14 and EXIT-GATE."
+  ],
+  "reviewed_claims": {
+    "archive": "PASS",
+    "supply": "PASS",
+    "spot_check": "PASS",
+    "hidden_set": "PASS",
+    "g4": "PASS",
+    "e1": "PASS",
+    "value_field_terms_v55_deferral": "PASS",
+    "shadow": "PASS",
+    "s3_prep": "PASS",
+    "acceptance_holds": "PASS"
+  },
+  "notes": [
+    "ATTEMPT-01 F-01 remediation otherwise verified: stale S3, acceptance, and MUST-PASS metrics were regenerated to current raw values (17/17 checks, 10 gaps, 36 manifest inputs; 33 PASS/0 FAIL/2 expected NOT_RUN; 26/33 must-pass with all_pass=false), and the prior attempt remains retained.",
+    "Expected pre-verdict pending states were not treated as defects: review output files absent, AC-E12-R021/AC-SUNF-R034 NOT_RUN, DRY-RUN-RECONCILIATION PENDING_EXTERNAL_REVIEW, and post-verdict seal, final-hash, and cost refreshes.",
+    "All other raw-evidence areas verified as PASS: preflight archive 1032 files/21,427,550 bytes/tree, supply v3 115 raw and effective_n 83 with regressions, spot check 20 real PASS plus 12 known-bad REJECT, hidden set 30/30, G4 4/4, E1 12 groups plus 4 drills, VF/terms/V5.5/deferrals, shadow, S3 prep, and acceptance/holds."
+  ],
+  "raw_path": "review/EXTERNAL-SECOND-SEAT-RAW.txt",
+  "raw_sha256": "bb05b261e177e8d29715b14f1d8c7270e7866e5a926f031b68f00dde292a69ae",
+  "session_id": "2cd95200-f85e-4e09-af1d-4adb27fe82b2",
+  "terminal_reason": "completed",
+  "is_error": false,
+  "duration_ms": 183012,
+  "reported_cost_usd": 2.6926520000000003,
+  "usage": {
+    "input_tokens": 125627,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 2973184,
+    "output_tokens": 23117,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "model_usage": {
+    "deepseek-v4.1-flash": {
+      "inputTokens": 125627,
+      "outputTokens": 23117,
+      "cacheReadInputTokens": 2973184,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 2.6926520000000003,
+      "contextWindow": 200000,
+      "maxOutputTokens": 32000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "deepseek-v4.1-flash",
+      "provider": "firstParty",
+      "costBasis": "unknown"
+    }
+  },
+  "permission_denials": [],
+  "review_pack_ref": {
+    "path": "review/EXTERNAL-REVIEW-PACK.json",
+    "sha256": "270e682804407653a14d0c92ccfda225a1b4ed6239bed76b8ef2989dbb67dc90"
+  },
+  "review_pack_md_ref": {
+    "path": "review/EXTERNAL-REVIEW-PACK.md",
+    "sha256": "36fd780d81c3655e790b946f242a85b62b87a2d55c9a2f5ebd61c31e9c7f22c5"
+  },
+  "rubric_ref": {
+    "path": "review/EXTERNAL-REVIEW-RUBRIC.md",
+    "sha256": "3202d203d865f17f2ff84edb88474379f76b6a35d15b1fe64a3757c0e8f18538"
+  },
+  "limitations": [
+    "Second seat ran in a separate direct-CLI session/harness with read-only tools, but uses the same pinned model family deepseek-v4.1-flash: same-model bounded, not cross-family independent.",
+    "Not Owner acceptance; owner_acceptance remains PENDING_OWNER.",
+    "Review does not authorize assembly, SUNF initial implementation, ACC-2/Gen2, dual promotion, qualification, or release."
+  ]
+}

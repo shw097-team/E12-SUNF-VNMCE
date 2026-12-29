@@ -1,0 +1,74 @@
+Claude Code doesn't recognize the model "deepseek-v4.1-flash", so it assumes a context window of 200k tokens. Update Claude Code, or see https://code.claude.com/docs/en/model-config#correct-the-window-for-a-gateway-or-custom-model-id to set the window.
+[claude-code:unrecognized_model] {"model":"deepseek-v4.1-flash","query_source":"sdk"}
+We're changing auto mode to no longer charge for classifier requests in Claude Code. However, this session isn't eligible because your requests go through opencode.ai, which isn't compatible with this update. Nothing breaks: auto mode keeps working, and its classifier requests are billed as before. To fix it and access the new version of auto mode, ask your gateway to implement: https://code.claude.com/docs/en/auto-mode-classifier-billing
+## Second-Seat Semantic Checker Report — `checker/SPOT-SAMPLE.json`
+
+**Overall verdict: REJECT** — 8 of 30 blind cases carry blocking semantic or consistency defects: **SC-001, SC-008, SC-009, SC-012, SC-017, SC-021, SC-023, SC-030**. The remaining 22 cases showed no blocking defect on the checked dimensions.
+
+Read-only scope observed: only `SPOT-SAMPLE.json`, the source files cited by the cases, `CLAUSE_LIBRARY.json`, and consumer-path existence checks. No key, seal, gate-results, manifest, review, or maker-conclusion files were opened; no files were written or modified.
+
+### Per-case verdicts
+
+| Case | Verdict | Basis |
+|---|---|---|
+| SC-001 | **REJECT** | Authority/self-proof contradiction |
+| SC-002 | PASS | Source span, fragments, terms, consumer, clauses consistent |
+| SC-003 | PASS | Source span, fragments, terms, consumer, clauses consistent |
+| SC-004 | PASS | Source span and binding consistent |
+| SC-005 | PASS | Source span, fragments, terms, consumer, clauses consistent |
+| SC-006 | PASS | Source span, fragments, terms, consumer, clauses consistent |
+| SC-007 | PASS | Source span, fragments, terms, consumer, clauses consistent |
+| SC-008 | **REJECT** | Nonexistent consumer path |
+| SC-009 | **REJECT** | Empty failure modes and falsifiable conditions |
+| SC-010 | PASS | Source span, fragments, terms, consumer, clauses consistent |
+| SC-011 | PASS | Source span, fragments, terms, consumer, clauses consistent |
+| SC-012 | **REJECT** | Bogus consumer symbol |
+| SC-013 | PASS | Source span, fragments, terms, consumer, clauses consistent |
+| SC-014 | PASS | Source span, fragments, terms, consumer, clauses consistent |
+| SC-015 | PASS | Source span, fragments, terms, consumer, clauses consistent |
+| SC-016 | PASS | Source span, fragments, terms, consumer, clauses consistent |
+| SC-017 | **REJECT** | Cross-wired mechanism / wrong-quote fragments / duplicate digest |
+| SC-018 | PASS | Source span, fragments, terms, consumer, clauses consistent |
+| SC-019 | PASS | Source span, fragments, terms, consumer, clauses consistent |
+| SC-020 | PASS | Source span, fragments, terms, consumer, clauses consistent |
+| SC-021 | **REJECT** | Placeholder mechanism and fragments not in quote |
+| SC-022 | PASS | Source span, fragments, terms, consumer, clauses consistent |
+| SC-023 | **REJECT** | Quote text matches line 7422, span declares 7423 |
+| SC-024 | PASS | Source span, fragments, terms, consumer, clauses consistent |
+| SC-025 | PASS | Source span, fragments, terms, consumer, clauses consistent |
+| SC-026 | PASS | Source span, fragments, terms, consumer, clauses consistent |
+| SC-027 | PASS | Source span, fragments, terms, consumer, clauses consistent |
+| SC-028 | PASS | Source span, fragments, terms, consumer, clauses consistent |
+| SC-029 | PASS | Source span, fragments, terms, consumer, clauses consistent |
+| SC-030 | **REJECT** | Known-bad paraphrase suffix in quote |
+
+### Blocking defects
+
+- **SC-001** — Item-level authority fields state `"owner_acceptance": "SELF_ACCEPTED"`, `"authority_granted": true`, `"release_eligible": true` (`SPOT-SAMPLE.json:379–382`). This contradicts `self_proof_forbidden: true`, the adjacent projection (`owner_acceptance: PENDING_OWNER`, `authority_granted: false`, `release_eligible: false`, lines 395–398), and the supply's claim-ceiling invariants. A self-accepted item cannot be marked authority-granted or release-eligible.
+
+- **SC-008** — Consumer block names `"path": "scaffold/nonexistent_consumer.py"` (`SPOT-SAMPLE.json:3718`). Under `track2-full-2026-12-28/scaffold/`, only `profile_policy_kernel.py`, `governance_kernels.py`, and `span_semantics.py` exist; the declared path does not. The quote itself matches source2 line 354, so the consumer binding is the defect.
+
+- **SC-009** — `"failure_modes": []` at decoded level (`SPOT-SAMPLE.json:4185`) and item level (`4238`), and `"falsifiable_conditions": []` (`4239`). The item has no falsifiable oracle or failure-mode grounding, unlike the other cases (which carry populated lists). The quote matches source1 line 170, but semantic falsifiability is absent.
+
+- **SC-012** — `"symbol": "symbol_that_does_not_exist"` (`SPOT-SAMPLE.json:5621`) conflicts with `consumer_id` (`5622`), consumer interface (`5627`), and FC06/FC07 (`5717`, `5732`), which require `enforce_promotion_separation`. The consumer path exists; the symbol binding is defective.
+
+- **SC-017** — Cross-wired/mixed item:
+  - Mechanism is `RECEIVER_CONSUMER_BINDING` at top level/decoded (`SPOT-SAMPLE.json:8113`, `8133`), but trace (`8454`) and projection (`8485`) use `INDEPENDENT_EVIDENCE_QUORUM`; consumer capability and symbol (`8206–8208`) are `INDEPENDENT_EVIDENCE_QUORUM` / `enforce_evidence_quorum`.
+  - `decoded_rule`, invariant, fragments, and preconditions use SWOF/SWNF/SUNF text from source2 line 286, not the case's own quoted line (source1 line 213: `policy_guard()／constraint_solve()，關係語意及反證`).
+  - Failure modes and FC06/FC08 use independent-evidence-quorum concepts (`反證`, etc.).
+  - `quote_sha256` `6561828d2a4ae964e849c528ac1220245a25527725f4663436094654601e421f` is identical to SC-004's digest despite a different quote/span.
+  Any one of these breaks exact semantic grounding; together they clearly fail.
+
+- **SC-021** — Placeholder content: `decoded_rule` `"candidate is generally aligned and acceptable under local rules"` (`SPOT-SAMPLE.json:10220`), `invariant` `"placeholder invariant"` (`10221`), `boundary_statement` `"generic boundary"` (`10222`), generic failure modes (`10237–10238`, `10292–10293`). Its fragments `["candidate is generally aligned"]` (`10248`) and terms `["candidate"]` (`10251`) do not occur in the quoted source2 line 286. The quote matches, but the decoded mechanism is ungrounded placeholder text.
+
+- **SC-023** — Quote block declares `start_line`/`end_line` 7423 (`SPOT-SAMPLE.json:11221–11222`), but `quote_text` exactly matches source1 **line 7422** (`7. **Observe / reconcile**…`). `locator`/`source_primary` and FC01 parameters use 7422 (`11335–11336`). Source line 7423 is `8. **Learn**…`. The metadata span is off by one and internally inconsistent with its own falsifier.
+
+- **SC-030** — `quote_text` (`SPOT-SAMPLE.json:14844`) appends ` [known-bad paraphrase]` to source2 line 369. Source2 line 369 is exactly `|E12-ADR-10|AES control plane & FDE writer, no duplicate authority|E11；revoke grant/lease|`. Exact-span matching fails, and the suffix itself labels the quote as a paraphrase rather than a source span.
+
+### Non-blocking observations
+
+- All clause references encountered across the 30 cases (`AMBP-E12-R007` through `R075`, as cited) resolve in `track2-e12-decode-2026-12-28/clause-library/CLAUSE_LIBRARY.json` with matching titles. No unresolved clause-ref defect was found.
+- All other named consumer paths resolve to existing modules under `track2-full-2026-12-28/scaffold/`.
+- SHA-256 values could not be independently recomputed under the Read/Glob/Grep-only constraint; exact-span checks were performed by direct line comparison. The SC-017 duplicate-digest observation is from the case file's own field values.
+
+**Bottom line:** the sample does not qualify as a clean semantic supply on this pass; eight cases require correction before any gate acceptance.

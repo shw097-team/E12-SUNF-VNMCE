@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "kind": "E12_TRACK2_V2_MUST_PASS",
+  "frozen_at_local": "2026-12-28T23:30:00+08:00",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "must_pass": [
+    {"id": "MP-01", "name": "preflight_integrity", "criterion": "第一程指定檔案 SHA-256 與 HANDOFF/CLOSEOUT receipt 一致；不一致先 RCA"},
+    {"id": "MP-02", "name": "anti_template_discrimination", "criterion": "v1 洗牌重配被 GATE 攔下；錯引文/錯機制/無消費者 known-bad 100% 被攔"},
+    {"id": "MP-03", "name": "ambp_continuation_and_coverage", "criterion": "批次全交付、條款引用全解析、11+1 逐格狀態與四 deferral 處置如實"},
+    {"id": "MP-04", "name": "scaffold_e2e", "criterion": "單一 CLI 端到端 span→候選→GATE→receipt 可跑，fresh replay 一致，失敗模式 fail-closed"},
+    {"id": "MP-05", "name": "real_supply_v2", "criterion": "逐件真 span/locator/digest/機制/消費者/失效/可證偽；無模板輪轉；v2 supersede v1"},
+    {"id": "MP-06", "name": "mutation_diversity", "criterion": "確定性變異 kill rate 與洗牌通過率入帳；多樣性聚類與 effective n 入帳"},
+    {"id": "MP-07", "name": "g4_disposition", "criterion": "四機制逐項有強錨點或 NO_EXTERNAL_ANCHOR；不得自批升格"},
+    {"id": "MP-08", "name": "acceptance_denominator", "criterion": "166 AC 逐條狀態、適用分母凍結、追溯表；適用 NOT_RUN 不得稱驗收完成"},
+    {"id": "MP-09", "name": "independent_review", "criterion": "fresh-context 審查 ACCEPT 0 blocking，或未解 finding 如實入殘餘降標"},
+    {"id": "MP-10", "name": "seal_restore_handoff", "criterion": "manifest 封存、暫存還原重跑、共用帳 append 軌二段、HANDOFF 與 closeout 成立"}
+  ],
+  "typed_or_nonblocking": [
+    "P-B07/P-D09/P-D10/P-D11 版本權利綁不到時維持 typed deferral",
+    "G4 錨點補不到維持 DESIGN_ONLY",
+    "E1 HOLON 若共用資源排不到，照實 NOT_RUN 入殘餘，不擋其他 must-pass",
+    "第二席模型不符只作廢該次判定，不把不符判定入完成帳"
+  ],
+  "fail_policy": "must-pass 未過只能降標交付，不得稱完成；只有 typed deferral 與五例外可停該項"
+}

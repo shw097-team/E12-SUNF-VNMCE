@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "kind": "E12_TRACK2_ADDITIVE_CLAUSES_V2",
+  "additive_only": true,
+  "does_not_modify_sealed_library": true,
+  "sealed_library_ref": {
+    "path": "../track2-e12-decode-2026-12-28/clause-library/CLAUSE_LIBRARY.json",
+    "sha256": "90f92f6170a28ab5f6d090a4093369588b237247e451fadd72425c7630854f50"
+  },
+  "generated_at_local": "2026-12-28T23:50:00+08:00",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "preexisting_library_check": {
+    "checked_terms": ["Φ_德", "Φ德", "協作價值協議", "value field", "勢場", "德勢", "value_field"],
+    "matching_requirement_ids": [],
+    "matching_acceptance_ids": [],
+    "near_matches": [
+      {"clause_id": "AMBP-SUNF-R027", "reason": "只言局部相容不等於共同可行，未明文定義 Φ_德/協作價值協議/value field"},
+      {"clause_id": "AMBP-SUNF-R044", "reason": "只言 joint feasibility/TopologyWitness，未定義價值場或扣分規則"}
+    ],
+    "conclusion": "封存條款庫無明文 Φ_德/協作價值協議/value field 的 REQ/AC；依 Owner additive 指示補新條款，不回寫封存件。"
+  },
+  "requirements": [
+    {
+      "clause_id": "AMBP-E12-ADD-R001",
+      "clause_kind": "REQUIREMENT",
+      "domain": "E12",
+      "title": "Φ_德／協作價值協議／value field 必須以可執行 gate 軸、扣分規則與審查 fail 條件表達，不得只作裝飾術語；utility 或局部分數不得覆蓋 K0、Owner 硬約束或 fail-closed 邊界。",
+      "priority": "P0",
+      "category": "value_field_governance",
+      "acceptance_refs": ["AC-E12-ADD-001"],
+      "source_refs": [
+        "source/12-EDD_12經統一工程解碼字典_藍圖.md:L153-L159",
+        "source/12-EDD_12經統一工程解碼字典_藍圖.md:L209-L209",
+        "source/12-EDD_12經統一工程解碼字典_藍圖.md:L7360-L7394"
+      ],
+      "qualification_state": "ADDITIVE_CANDIDATE_NOT_SEALED_LIBRARY"
+    },
+    {
+      "clause_id": "AMBP-E12-ADD-R002",
+      "clause_kind": "REQUIREMENT",
+      "domain": "E12",
+      "title": "名稱承接不等於動力學承接；每批德／勢／價值場詞條必須核對來源、作用域、價值流、耗散或衰减、觀測方式與反例，缺任一即保持 CANDIDATE/typed gap。",
+      "priority": "P0",
+      "category": "value_field_governance",
+      "acceptance_refs": ["AC-E12-ADD-002"],
+      "source_refs": [
+        "source/12-EDD_12經統一工程解碼字典_藍圖.md:L153-L162",
+        "source/12-EDD_12經統一工程解碼字典_藍圖.md:L6570-L6584",
+        "source/12-EDD_12經統一工程解碼字典_藍圖.md:L7368-L7394"
+      ],
+      "qualification_state": "ADDITIVE_CANDIDATE_NOT_SEALED_LIBRARY"
+    },
+    {
+      "clause_id": "AMBP-E12-ADD-R003",
+      "clause_kind": "REQUIREMENT",
+      "domain": "E12",
+      "title": "哲學宗教材料不作工程權威背書，但不得因此刪除德勢場／價值協議架構；其工程用途限於可反駁條件、gate、扣分與獨立審查，且供件須映射條款庫或 additive 編號。",
+      "priority": "P0",
+      "category": "value_field_governance",
+      "acceptance_refs": ["AC-E12-ADD-003"],
+      "source_refs": [
+        "source/12-EDD_12經統一工程解碼字典_藍圖.md:L127-L127",
+        "source/12-EDD_12經統一工程解碼字典_藍圖.md:L5263-L5286",
+        "source/12-EDD_12經統一工程解碼字典_藍圖.md:L7408-L7423"
+      ],
+      "qualification_state": "ADDITIVE_CANDIDATE_NOT_SEALED_LIBRARY"
+    }
+  ],
+  "acceptance_cases": [
+    {
+      "clause_id": "AC-E12-ADD-001",
+      "clause_kind": "ACCEPTANCE_CASE",
+      "requirement_id": "AMBP-E12-ADD-R001",
+      "title": "value_field_guard 必須提供 k0_floor、utility_override_forbidden=true、authority_backing_forbidden=true、deduction_rules 與 gate_fail_on_absence；缺任一 fail。",
+      "status_at_freeze": "NOT_RUN",
+      "runner_entry": "track2 scaffold CLI verify-value-field"
+    },
+    {
+      "clause_id": "AC-E12-ADD-002",
+      "clause_kind": "ACCEPTANCE_CASE",
+      "requirement_id": "AMBP-E12-ADD-R002",
+      "title": "每批 value-field crosswalk 必須列出 6 欄：source、scope、value_flow、decay/dissipation、observability、counterexample；名稱相同但缺動力學欄位不得判承接通過。",
+      "status_at_freeze": "NOT_RUN",
+      "runner_entry": "track2 scaffold CLI verify-value-field"
+    },
+    {
+      "clause_id": "AC-E12-ADD-003",
+      "clause_kind": "ACCEPTANCE_CASE",
+      "requirement_id": "AMBP-E12-ADD-R003",
+      "title": "哲學宗教 quote 若被使用，工程權重必須為 0，且只能以 value_field_guard/可反駁條件/gate 扣分存在；不得作權威或升格證據。",
+      "status_at_freeze": "NOT_RUN",
+      "runner_entry": "track2 scaffold CLI verify-value-field"
+    }
+  ]
+}

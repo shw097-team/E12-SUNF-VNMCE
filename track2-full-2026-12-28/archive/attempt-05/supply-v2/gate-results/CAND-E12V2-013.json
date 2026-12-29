@@ -1,0 +1,483 @@
+{
+  "verdict": "FINAL_PASS",
+  "codes": [],
+  "checks": [
+    {
+      "name": "schema_required_fields",
+      "ok": true,
+      "code": "SCHEMA_OK",
+      "detail": {
+        "missing": []
+      }
+    },
+    {
+      "name": "quote_span_and_digest",
+      "ok": true,
+      "code": "SPAN_EXACT_OK",
+      "detail": {
+        "errors": [],
+        "locator": "source/12-EDD_12經統一工程解碼字典_藍圖.md:L271-L271",
+        "quote_sha256": "b88606714c924567b2f57a6b5a06675ba31f0755624c2354317d50393b28976d"
+      }
+    },
+    {
+      "name": "profile_verified_route",
+      "ok": true,
+      "code": "PROFILE_VERIFIED",
+      "detail": {
+        "profile_id": "P-B02",
+        "verified_profiles": [
+          "P-B01",
+          "P-B02",
+          "P-B03",
+          "P-B04",
+          "P-B05",
+          "P-B06",
+          "P-B08",
+          "P-S12"
+        ]
+      }
+    },
+    {
+      "name": "clause_refs_resolve",
+      "ok": true,
+      "code": "CLAUSES_OK",
+      "detail": {
+        "bad": []
+      }
+    },
+    {
+      "name": "mechanism_known",
+      "ok": true,
+      "code": "MECHANISM_KNOWN",
+      "detail": {
+        "mechanism_id": "TYPED_EDGE_STALE_CLOSURE"
+      }
+    },
+    {
+      "name": "clause_alignment_bound",
+      "ok": true,
+      "code": "CLAUSE_ALIGNMENT_OK",
+      "detail": null
+    },
+    {
+      "name": "entailment_fragments_exact",
+      "ok": true,
+      "code": "ENTAILMENT_FRAGMENTS_OK",
+      "detail": {
+        "fragments": 2
+      }
+    },
+    {
+      "name": "entailment_terms_exact",
+      "ok": true,
+      "code": "ENTAILMENT_TERMS_OK",
+      "detail": {
+        "terms": [
+          "stale",
+          "依賴",
+          "revoke"
+        ]
+      }
+    },
+    {
+      "name": "mechanism_pattern_matches_quote",
+      "ok": true,
+      "code": "MECHANISM_MATCH",
+      "detail": {
+        "mechanism_id": "TYPED_EDGE_STALE_CLOSURE"
+      }
+    },
+    {
+      "name": "normative_consistency",
+      "ok": true,
+      "code": "NORMATIVE_CONSISTENT",
+      "detail": {
+        "expected": [],
+        "declared": [
+          "DECLARATIVE"
+        ]
+      }
+    },
+    {
+      "name": "decoded_rule_grounded",
+      "ok": true,
+      "code": "DECODED_RULE_GROUNDED",
+      "detail": {
+        "overlap": [
+          "stale",
+          "依賴"
+        ]
+      }
+    },
+    {
+      "name": "failure_modes_present",
+      "ok": true,
+      "code": "FAILURE_MODES_OK",
+      "detail": {
+        "count": 4
+      }
+    },
+    {
+      "name": "failure_modes_grounded",
+      "ok": true,
+      "code": "FAILURE_MODES_GROUNDED",
+      "detail": null
+    },
+    {
+      "name": "consumer_real",
+      "ok": true,
+      "code": "CONSUMER_OK",
+      "detail": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consumer_invocation_ok",
+      "ok": true,
+      "code": "CONSUMER_CALL_OK",
+      "detail": {
+        "code": "STALE_CLOSURE_OK",
+        "ok": true
+      }
+    },
+    {
+      "name": "falsifiable_conditions_present",
+      "ok": true,
+      "code": "FALSIFIERS_PRESENT",
+      "detail": {
+        "count": 10
+      }
+    },
+    {
+      "name": "falsifiers_execute_pass",
+      "ok": true,
+      "code": "FALSIFIERS_EXECUTE_OK",
+      "detail": {
+        "results": [
+          {
+            "ok": true,
+            "code": "SPAN_EXACT_OK",
+            "detail": {
+              "errors": [],
+              "locator": "source/12-EDD_12經統一工程解碼字典_藍圖.md:L271-L271",
+              "quote_sha256": "b88606714c924567b2f57a6b5a06675ba31f0755624c2354317d50393b28976d"
+            },
+            "index": 1,
+            "check_type": "EXACT_SPAN_MATCH",
+            "fails_on": [
+              "QUOTE_MUTATION",
+              "DIGEST_MUTATION"
+            ]
+          },
+          {
+            "ok": true,
+            "code": "FRAGMENTS_PRESENT",
+            "fragments": 2,
+            "index": 2,
+            "check_type": "ENTAILMENT_FRAGMENTS_IN_QUOTE",
+            "fails_on": [
+              "QUOTE_MUTATION",
+              "MECHANISM_SWAP"
+            ]
+          },
+          {
+            "ok": true,
+            "code": "TERMS_PRESENT",
+            "missing": [],
+            "index": 3,
+            "check_type": "ENTAILMENT_TERMS_IN_QUOTE",
+            "fails_on": [
+              "QUOTE_MUTATION",
+              "MECHANISM_SWAP"
+            ]
+          },
+          {
+            "ok": true,
+            "code": "MECHANISM_MATCH",
+            "mechanism_id": "TYPED_EDGE_STALE_CLOSURE",
+            "index": 4,
+            "check_type": "MECHANISM_COMPATIBLE_WITH_QUOTE",
+            "fails_on": [
+              "MECHANISM_SWAP",
+              "QUOTE_MUTATION"
+            ]
+          },
+          {
+            "ok": true,
+            "code": "NORMATIVE_MODE_OK",
+            "required": [],
+            "index": 5,
+            "check_type": "NORMATIVE_BOUNDARY_PRESENT",
+            "fails_on": [
+              "MECHANISM_SWAP"
+            ]
+          },
+          {
+            "ok": true,
+            "code": "CONSUMER_CAPABILITY_OK",
+            "errors": [],
+            "index": 6,
+            "check_type": "CONSUMER_CAPABILITY",
+            "fails_on": [
+              "CONSUMER_MUTATION",
+              "MECHANISM_SWAP"
+            ]
+          },
+          {
+            "ok": true,
+            "code": "STALE_CLOSURE_OK",
+            "consumer": "mark_dependents_stale",
+            "result_ok": true,
+            "index": 7,
+            "check_type": "CONSUMER_INVOCATION",
+            "fails_on": [
+              "CONSUMER_MUTATION",
+              "MECHANISM_SWAP"
+            ]
+          },
+          {
+            "ok": true,
+            "code": "FAILURE_MODES_GROUNDED",
+            "count": 4,
+            "index": 8,
+            "check_type": "FAILURE_MODE_GROUNDED",
+            "fails_on": [
+              "MECHANISM_SWAP",
+              "FALSIFIER_MUTATION"
+            ]
+          },
+          {
+            "ok": true,
+            "code": "CLAUSES_RESOLVE",
+            "missing": [],
+            "index": 9,
+            "check_type": "CLAUSE_REFS_RESOLVE",
+            "fails_on": [
+              "CLAUSE_MUTATION"
+            ]
+          },
+          {
+            "ok": true,
+            "code": "CEILING_OK",
+            "index": 10,
+            "check_type": "CEILING_CHECK",
+            "fails_on": [
+              "CEILING_MUTATION",
+              "PROMOTION_MUTATION"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "falsifiers_mutation_sensitive",
+      "ok": true,
+      "code": "FALSIFIERS_SENSITIVE",
+      "detail": {
+        "fails_on": [
+          "CEILING_MUTATION",
+          "CLAUSE_MUTATION",
+          "CONSUMER_MUTATION",
+          "DIGEST_MUTATION",
+          "FALSIFIER_MUTATION",
+          "MECHANISM_SWAP",
+          "PROMOTION_MUTATION",
+          "QUOTE_MUTATION"
+        ]
+      }
+    },
+    {
+      "name": "claim_ceiling_and_authority",
+      "ok": true,
+      "code": "CEILING_OK",
+      "detail": null
+    },
+    {
+      "name": "value_field_guard",
+      "ok": true,
+      "code": "VALUE_FIELD_NOT_APPLICABLE",
+      "detail": {}
+    }
+  ],
+  "gate_version": "E12-TRACK2-SEMANTIC-GATE/2.0.0",
+  "criteria_sha256": "1294f1e69cb995116813099eaf2307d931b37a5a74be8195031e8ef63f2b51ad",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "authority_granted": false,
+  "release_eligible": false,
+  "core_verdict": "PASS",
+  "final_verdict": "FINAL_PASS",
+  "overlap_axes": {
+    "definition": "Owner 2026-12-28 triple overlay; all three required before +1/FINAL_PASS",
+    "book_self_consistent": {
+      "axis": "book_self_consistent",
+      "status": "PASS",
+      "evidence": {
+        "core_gate_version": "E12-TRACK2-SEMANTIC-GATE/2.0.0",
+        "core_criteria_sha256": "1294f1e69cb995116813099eaf2307d931b37a5a74be8195031e8ef63f2b51ad",
+        "core_codes": [],
+        "quote_digest_closes": true,
+        "fragment_count": 2
+      }
+    },
+    "e12_cross_book": {
+      "axis": "e12_cross_book",
+      "status": "PASS",
+      "evidence": {
+        "profile_cell_status": "VERIFIED",
+        "profile_cell_quote_sha256": "16e3ba39e82509596743bc876813ca65a3a669e0569819b04bff9bc5545b67cf",
+        "profile_cell_source_line": 118,
+        "cell_match": true,
+        "e12_requirement_ids": [
+          "AMBP-E12-R007",
+          "AMBP-E12-R020",
+          "AMBP-E12-R055"
+        ],
+        "e12_requirement_titles": {
+          "AMBP-E12-R007": "typed edges 必須記錄端點、revision、digest、type 與 scope；來源修訂／撤回時沿反向依賴遞迴標記 STALE，衍生視圖可重建且不得反向改 canonical dige",
+          "AMBP-E12-R020": "Effect 安全：UNKNOWN 只先對帳並 SAFE_HOLD；NOT_APPLIED 同 key/payload/scope 最多一次重試；APPLIED 必備 actual readback；",
+          "AMBP-E12-R055": "[R-E12-05] TypedEdge and KafRecordEnvelope v2：KafRecordEnvelope v2 必填 claim_scope/access_scope/right"
+        },
+        "links_ok": true,
+        "cross_book_note": "E12-CRE 建 typed dependency；E12-KAF 遇來源變更遞迴 stale；AMBP-R007/R055 要求 edge type/scope/digest。"
+      }
+    },
+    "sunf_hmgf_overlap": {
+      "axis": "sunf_hmgf_overlap",
+      "status": "PASS",
+      "evidence": {
+        "sunf_requirement_ids": [
+          "AMBP-SUNF-R019",
+          "AMBP-SUNF-R038",
+          "AMBP-SUNF-R058"
+        ],
+        "sunf_requirement_titles": {
+          "AMBP-SUNF-R019": "不變量 INV-03「局部狀態不等於全域狀態」必須由 SUNF-VNMCE/SUNDF + E12-KAF scope 強制；gate=Scope/global feasibility gate; s",
+          "AMBP-SUNF-R038": "不變量 INV-22「失效資格必須傳播、撤銷或降級」必須由 E12-KAF + AES plan revision 強制；gate=stale closure + revoke_ref/validit",
+          "AMBP-SUNF-R058": "LKG／Revoke／STALE／Rollback：不可變快照、digest/reference 綁定、revoke/stale 遞迴傳播、rollback 前封 effect 與記 ledger/h"
+        },
+        "boundary_ok": true,
+        "handoff_ok": true,
+        "sunf_ambp_sha256_expected": "50aa0b9c7a739921b77d17ce7e869c50d5106b98886cce21f17bd223566a1a9d",
+        "sunf_ambp_hash_ok": true,
+        "overlap_mode": "INTERFACE_AND_CONTRACT_ONLY_NOT_SUNF_ASSEMBLY"
+      }
+    },
+    "all_pass": true,
+    "failed_axes": []
+  },
+  "plus1": {
+    "status": "PASS",
+    "executed": true,
+    "experiment_receipt": {
+      "schema": "E12_TRACK2_PLUS1_EXPERIMENT_RECEIPT/2",
+      "candidate_id": "CAND-E12V2-013",
+      "executed": true,
+      "result": "PASS",
+      "falsification_condition_met": false,
+      "failed_conditions": [],
+      "conditions_executed": 10,
+      "results": [
+        {
+          "id": "FC01",
+          "check_type": "EXACT_SPAN_MATCH",
+          "ok": true,
+          "code": "SPAN_EXACT_OK",
+          "detail": {
+            "errors": [],
+            "locator": "source/12-EDD_12經統一工程解碼字典_藍圖.md:L271-L271",
+            "quote_sha256": "b88606714c924567b2f57a6b5a06675ba31f0755624c2354317d50393b28976d"
+          }
+        },
+        {
+          "id": "FC02",
+          "check_type": "ENTAILMENT_FRAGMENTS_IN_QUOTE",
+          "ok": true,
+          "code": "FRAGMENTS_PRESENT",
+          "fragments": 2
+        },
+        {
+          "id": "FC03",
+          "check_type": "ENTAILMENT_TERMS_IN_QUOTE",
+          "ok": true,
+          "code": "TERMS_PRESENT",
+          "missing": []
+        },
+        {
+          "id": "FC04",
+          "check_type": "MECHANISM_COMPATIBLE_WITH_QUOTE",
+          "ok": true,
+          "code": "MECHANISM_MATCH",
+          "mechanism_id": "TYPED_EDGE_STALE_CLOSURE"
+        },
+        {
+          "id": "FC05",
+          "check_type": "NORMATIVE_BOUNDARY_PRESENT",
+          "ok": true,
+          "code": "NORMATIVE_MODE_OK",
+          "required": []
+        },
+        {
+          "id": "FC06",
+          "check_type": "CONSUMER_CAPABILITY",
+          "ok": true,
+          "code": "CONSUMER_CAPABILITY_OK",
+          "errors": []
+        },
+        {
+          "id": "FC07",
+          "check_type": "CONSUMER_INVOCATION",
+          "ok": true,
+          "code": "STALE_CLOSURE_OK",
+          "consumer": "mark_dependents_stale",
+          "result_ok": true
+        },
+        {
+          "id": "FC08",
+          "check_type": "FAILURE_MODE_GROUNDED",
+          "ok": true,
+          "code": "FAILURE_MODES_GROUNDED",
+          "count": 4
+        },
+        {
+          "id": "FC09",
+          "check_type": "CLAUSE_REFS_RESOLVE",
+          "ok": true,
+          "code": "CLAUSES_RESOLVE",
+          "missing": []
+        },
+        {
+          "id": "FC10",
+          "check_type": "CEILING_CHECK",
+          "ok": true,
+          "code": "CEILING_OK"
+        }
+      ],
+      "oracle_frozen_before_run": true,
+      "self_proof_forbidden": true,
+      "claim_ceiling": "TEST_ENV_ONLY"
+    },
+    "experiment_receipt_digest": "e82f1cc54e348c04ff8768b0bcdf6e6a41401bde52bfc15b8bdc8a8db8a50c26",
+    "independent_acceptance": {
+      "decision": "PASS",
+      "acceptor_id": "ACC-E12-TRACK2-V2-RULE-001",
+      "role": "LOCAL_DETERMINISTIC_PLUS1_ACCEPTOR",
+      "authority_basis": "GATE_RULE_NOT_OWNER",
+      "independent_of_maker": true,
+      "independent_of_checker": true,
+      "same_host_bounded": true,
+      "owner_acceptance": "PENDING_OWNER",
+      "experiment_receipt_digest": "e82f1cc54e348c04ff8768b0bcdf6e6a41401bde52bfc15b8bdc8a8db8a50c26",
+      "conclusion": "FINAL_PASS_LOCAL_TEST_ENV_ONLY"
+    },
+    "final_judgment": "FINAL_PASS",
+    "claim_ceiling": "TEST_ENV_ONLY",
+    "owner_acceptance": "PENDING_OWNER"
+  },
+  "experiment_eligible": true,
+  "candidate_id": "CAND-E12V2-013",
+  "gate_id": "GATE-V2-CAND-E12V2-013",
+  "input_digest": "2e2ea60629f1c25481a219d30ed034e95410aa94704625e756341b6a41942695",
+  "output_digest": "41877dd174096027def0cab1d3442c24100afda3ce62b67791d81540b4e2ebd6",
+  "receipt_digest": "f19448ec24a5c163839d87580f795ef4371e3f63dd0c34c26ddf2c2750951d44"
+}

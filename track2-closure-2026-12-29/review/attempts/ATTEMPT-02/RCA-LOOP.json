@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "kind": "E12_TRACK2_EXTERNAL_REVIEW_RCA_LOOP",
+  "generated_at_utc": "2026-12-29T02:17:13.339914Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "review_ref": {
+    "path": "review/EXTERNAL-SECOND-SEAT-REVIEW.json",
+    "sha256": "4db10888f0be1cb4f00ebadb50581537af3ed0ef128000ead6b16ef6c8c216f1"
+  },
+  "rounds": 2,
+  "max_rounds": null,
+  "blocking_finding_count": 1,
+  "prior_blocking_finding_ids": [
+    "F-01"
+  ],
+  "blocking_findings_resolved": 0,
+  "all_blocking_resolved": false,
+  "history": [
+    {
+      "round": 1,
+      "attempt_label": "ATTEMPT-01",
+      "verdict": "REJECT",
+      "blocking_finding_count": 1,
+      "non_blocking_finding_count": 0,
+      "finding_ids": [
+        "F-01"
+      ],
+      "action": "REJECTED_BLOCKING_REPAIRED_AND_FRESH_REVERIFIED",
+      "attempt_metadata_ref": "review/attempts/ATTEMPT-01/ATTEMPT-METADATA.json"
+    },
+    {
+      "round": 2,
+      "attempt_label": "ATTEMPT-02",
+      "verdict": "REJECT",
+      "blocking_finding_count": 1,
+      "non_blocking_finding_count": 0,
+      "finding_ids": [
+        "F-01"
+      ],
+      "action": "REPAIR_REQUIRED_BEFORE_FRESH_REREVIEW",
+      "raw_ref": "review/EXTERNAL-SECOND-SEAT-RAW.txt"
+    }
+  ],
+  "repairs": [
+    {
+      "finding_id": "F-01",
+      "prior_attempt": "ATTEMPT-01",
+      "prior_finding": "The already-produced closure narrative artifacts carry stale pre-refresh metrics that contradict the current raw artifacts and include a false exit-gate completion statement. EXIT-GATE.json, HANDOFF-S2-S3.md, and CLOSEOUT.md report the S3 dry-run as 22/22 checks with 20 declared gaps and 175 assembly-manifest files, Track2 acceptance as 30 PASS / 3 FAIL / 2 NOT_RUN, and MUST-PASS as 0/33 PASS; HANDOFF-S2-S3.md section 14 additionally states 'all exit gates passed' ('全部出口門已過'). The current raw artifacts instead report dry-run 17/17 checks with 10 declared gaps and 36 manifest inputs, acceptance 33 PASS / 0 FAIL / 2 expected NOT_RUN on denominator 35, MUST-PASS 26 PASS / 7 FAIL with all_pass=false, and EXIT-GATE.json itself sets all_exit_gates_pass=false and final_status=TRACK2_CLOSURE_NOT_CLOSED.",
+      "remediation": "Narrative generator made conditional and top-level docs regenerated from current raw artifacts; prior attempt retained; fresh review re-verified.",
+      "verified_by_fresh_review": false,
+      "verification_attempt": "ATTEMPT-02"
+    }
+  ],
+  "non_blocking_dispositions": [],
+  "owner_acceptance": "PENDING_OWNER",
+  "boundary": "RCA loop records external-review findings and dispositions; it does not itself promote, assemble, or accept on behalf of Owner."
+}

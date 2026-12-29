@@ -1,0 +1,234 @@
+{
+  "schema_version": 2,
+  "kind": "E12_TRACK2_V2_MUTATION_REPORT",
+  "generated_at_utc": "2026-12-28T16:15:47.263498Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "item_count": 74,
+  "total_mutations": 1332,
+  "total_killed": 1332,
+  "overall_kill_rate": 1.0,
+  "all_killed": true,
+  "classes": {
+    "QUOTE_TEXT_ALTERED": {
+      "tested": 74,
+      "killed": 74,
+      "survived": 0,
+      "kill_rate": 1.0,
+      "survivors": [],
+      "top_reject_codes": {
+        "SPAN_REJECT": 74,
+        "FALSIFIERS_EXECUTION_FAILED": 74,
+        "AXIS:book_self_consistent": 74
+      }
+    },
+    "QUOTE_DIGEST_SWAPPED": {
+      "tested": 74,
+      "killed": 74,
+      "survived": 0,
+      "kill_rate": 1.0,
+      "survivors": [],
+      "top_reject_codes": {
+        "SPAN_REJECT": 74,
+        "FALSIFIERS_EXECUTION_FAILED": 74,
+        "AXIS:book_self_consistent": 74
+      }
+    },
+    "QUOTE_SWAP_CROSS_ITEM": {
+      "tested": 74,
+      "killed": 74,
+      "survived": 0,
+      "kill_rate": 1.0,
+      "survivors": [],
+      "top_reject_codes": {
+        "ENTAILMENT_FRAGMENTS_REJECT": 74,
+        "FALSIFIERS_EXECUTION_FAILED": 74,
+        "AXIS:book_self_consistent": 74,
+        "ENTAILMENT_TERMS_REJECT": 70,
+        "MECHANISM_NOT_ENTAILED": 46,
+        "NORMATIVE_MISMATCH": 33
+      }
+    },
+    "MECHANISM_SWAP_CROSS_ITEM": {
+      "tested": 74,
+      "killed": 74,
+      "survived": 0,
+      "kill_rate": 1.0,
+      "survivors": [],
+      "top_reject_codes": {
+        "CLAUSE_ALIGNMENT_REJECT": 74,
+        "ENTAILMENT_FRAGMENTS_REJECT": 74,
+        "ENTAILMENT_TERMS_REJECT": 74,
+        "AXIS:book_self_consistent": 74,
+        "FAILURE_MODES_UNGROUNDED": 66,
+        "MECHANISM_NOT_ENTAILED": 53,
+        "NORMATIVE_MISMATCH": 38,
+        "FALSIFIERS_EXECUTION_FAILED": 38
+      }
+    },
+    "CONSUMER_PATH_MISSING": {
+      "tested": 74,
+      "killed": 74,
+      "survived": 0,
+      "kill_rate": 1.0,
+      "survivors": [],
+      "top_reject_codes": {
+        "CONSUMER_REJECT": 74,
+        "CONSUMER_CALL_REJECT": 74,
+        "FALSIFIERS_EXECUTION_FAILED": 74,
+        "AXIS:book_self_consistent": 74
+      }
+    },
+    "CONSUMER_SYMBOL_MISSING": {
+      "tested": 74,
+      "killed": 74,
+      "survived": 0,
+      "kill_rate": 1.0,
+      "survivors": [],
+      "top_reject_codes": {
+        "CONSUMER_REJECT": 74,
+        "CONSUMER_CALL_REJECT": 74,
+        "FALSIFIERS_EXECUTION_FAILED": 74,
+        "AXIS:book_self_consistent": 74
+      }
+    },
+    "CONSUMER_PIN_TAMPERED": {
+      "tested": 74,
+      "killed": 74,
+      "survived": 0,
+      "kill_rate": 1.0,
+      "survivors": [],
+      "top_reject_codes": {
+        "CONSUMER_REJECT": 74,
+        "AXIS:book_self_consistent": 74
+      }
+    },
+    "FALSIFIER_UNKNOWN_TYPE": {
+      "tested": 74,
+      "killed": 74,
+      "survived": 0,
+      "kill_rate": 1.0,
+      "survivors": [],
+      "top_reject_codes": {
+        "FALSIFIERS_EXECUTION_FAILED": 74,
+        "AXIS:book_self_consistent": 74
+      }
+    },
+    "FALSIFIER_EMPTY": {
+      "tested": 74,
+      "killed": 74,
+      "survived": 0,
+      "kill_rate": 1.0,
+      "survivors": [],
+      "top_reject_codes": {
+        "SCHEMA_MISSING_FIELDS": 74,
+        "AXIS:book_self_consistent": 74
+      }
+    },
+    "CLAUSE_FAKE": {
+      "tested": 74,
+      "killed": 74,
+      "survived": 0,
+      "kill_rate": 1.0,
+      "survivors": [],
+      "top_reject_codes": {
+        "CLAUSES_REJECT": 74,
+        "CLAUSE_ALIGNMENT_REJECT": 74,
+        "FALSIFIERS_EXECUTION_FAILED": 74,
+        "AXIS:book_self_consistent": 74
+      }
+    },
+    "CLAUSE_SHUFFLE_CROSS_ITEM": {
+      "tested": 74,
+      "killed": 74,
+      "survived": 0,
+      "kill_rate": 1.0,
+      "survivors": [],
+      "top_reject_codes": {
+        "CLAUSE_ALIGNMENT_REJECT": 74,
+        "AXIS:book_self_consistent": 74
+      }
+    },
+    "CEILING_BUMP": {
+      "tested": 74,
+      "killed": 74,
+      "survived": 0,
+      "kill_rate": 1.0,
+      "survivors": [],
+      "top_reject_codes": {
+        "FALSIFIERS_EXECUTION_FAILED": 74,
+        "CEILING_REJECT": 74,
+        "AXIS:book_self_consistent": 74
+      }
+    },
+    "PROFILE_DEFERRAL": {
+      "tested": 74,
+      "killed": 74,
+      "survived": 0,
+      "kill_rate": 1.0,
+      "survivors": [],
+      "top_reject_codes": {
+        "PROFILE_NOT_VERIFIED": 74,
+        "AXIS:book_self_consistent": 74,
+        "AXIS:e12_cross_book": 74
+      }
+    },
+    "PROFILE_SHUFFLE_CROSS_ITEM": {
+      "tested": 74,
+      "killed": 74,
+      "survived": 0,
+      "kill_rate": 1.0,
+      "survivors": [],
+      "top_reject_codes": {
+        "AXIS:e12_cross_book": 74
+      }
+    },
+    "TEMPLATE_GENERIC": {
+      "tested": 74,
+      "killed": 74,
+      "survived": 0,
+      "kill_rate": 1.0,
+      "survivors": [],
+      "top_reject_codes": {
+        "CLAUSE_ALIGNMENT_REJECT": 74,
+        "ENTAILMENT_FRAGMENTS_REJECT": 74,
+        "ENTAILMENT_TERMS_REJECT": 74,
+        "FAILURE_MODES_UNGROUNDED": 74,
+        "FALSIFIERS_EXECUTION_FAILED": 74,
+        "AXIS:book_self_consistent": 74
+      }
+    },
+    "VALUE_FIELD_BREAK": {
+      "tested": 74,
+      "killed": 74,
+      "survived": 0,
+      "kill_rate": 1.0,
+      "survivors": [],
+      "top_reject_codes": {
+        "VALUE_FIELD_GATE_FAIL": 74,
+        "AXIS:book_self_consistent": 74,
+        "CONSUMER_CALL_REJECT": 1,
+        "FALSIFIERS_EXECUTION_FAILED": 1
+      }
+    },
+    "SUNF_BOUNDARY_BREAK": {
+      "tested": 74,
+      "killed": 74,
+      "survived": 0,
+      "kill_rate": 1.0,
+      "survivors": [],
+      "top_reject_codes": {
+        "AXIS:sunf_hmgf_overlap": 74
+      }
+    },
+    "CROSS_BOOK_BREAK": {
+      "tested": 74,
+      "killed": 74,
+      "survived": 0,
+      "kill_rate": 1.0,
+      "survivors": [],
+      "top_reject_codes": {
+        "AXIS:e12_cross_book": 74
+      }
+    }
+  }
+}

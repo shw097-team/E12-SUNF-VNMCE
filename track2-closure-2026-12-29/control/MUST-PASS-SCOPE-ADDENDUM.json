@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "kind": "E12_TRACK2_CLOSURE_SCOPE_RECONCILIATION_MUST_PASS_ADDENDUM",
+  "recorded_at_utc": "2026-12-29T01:05:00Z",
+  "source": "preflight/SCOPE-RECONCILIATION.json",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "not_refrozen_from_v2": true,
+  "addendum": [
+    {"id": "MP-C01", "criterion": "v3 供件 raw>=74 且 effective_n>=74；覆蓋空格 0；外殼殘餘 0；三軸逐件；mutation kill 1.0；shuffle reject 全數；+1 local-rule label 正確。"},
+    {"id": "MP-C02", "criterion": "final v3 分層盲抽 real>=20 + known-bad 全對；模型 deepseek-v4.1-flash 硬門；clean pass；失敗重抽新樣本且舊結果保留。"},
+    {"id": "MP-C03", "criterion": "aligned hidden set 先封存，直接 GATE 直跑後揭曉；expected=actual 全數（30/30）；無答案洩漏。"},
+    {"id": "MP-C04", "criterion": "G4 4/4 機制第二席逐機制核定；不足維持 DESIGN_ONLY 且明文排除雙升格；dual_promotion_allowed=false；不降錨點標準。"},
+    {"id": "MP-C05", "criterion": "E1 真跑 12 組＋4 演練（非模擬、非 NOT_RUN）；共用資源優先序／重查紀錄；workorder／model／cost／readback／stop-loss 完整。"},
+    {"id": "MP-C06", "criterion": "VF 供件補齊；39 術語逐項裁定或清零；V5.5 356/360 對帳；不捏造缺列。"},
+    {"id": "MP-C07", "criterion": "4 deferral 逐格嘗試綁 edition/rights/span；綁到轉 verified；綁不到 typed 四欄更新；D2/denominator 一致。"},
+    {"id": "MP-C08", "criterion": "shadow v3 envelope 交付；backflow receiver；repair translation SOP（3 輪上限）；誤擋由軌一／獨立判定，不得自跑自判。"},
+    {"id": "MP-C09", "criterion": "S3 準備包 5 件齊──assembly manifest／interface list／conflict-gap list／acceptance clauses draft／dry-run；全 DESIGN_ONLY；不產合併正本。"},
+    {"id": "MP-C10", "criterion": "異 session／第二席外部獨立審查 blocking 0；closure seal／restore rerun；shared receipt append prefix 不變；HANDOFF 給軌一與 S3。"},
+    {"id": "MP-X01", "criterion": "開工與收尾封存 hash/tree 不變；只寫 closure；不改 archive/v1/v2/軌一/軌三/source/AES/憑證；secret scan clean。"},
+    {"id": "MP-X02", "criterion": "全體 claim ceiling／flags 正確；不組裝 AMBP、不做 SUNF 初步實作、不開 ACC-2/Gen2、不雙升格、不發布、不花費、不碰憑證。"},
+    {"id": "MP-X03", "criterion": "不以 UNVERIFIED／HOLD／residual 當出口；只有本次明示 typed outcome 可作為已裁定狀態；LOOP 無上限、無 token/時間/WU 上限，成本只記帳。"},
+    {"id": "MP-X04", "criterion": "166 AC 追蹤更新、35 local scope 口徑不冒充產品驗收；12/12 OPEN_HOLD 維持 open。"},
+    {"id": "MP-X05", "criterion": "GATE v3 版本號＋全量重跑；R-T2V2-14 +1 接受器改為 local_rule_acceptor，不再標 independent_of_maker/checker=true。"}
+  ],
+  "fail_policy": "上述 15 項與主表 MP-01..MP-13 同為 blocking；UNVERIFIED/HOLD/殘餘列清不是出口；只有使用者明示 typed 終局（deferral 綁不到、G4 無強錨維持 DESIGN_ONLY 並排除雙升格、術語逐項裁定）可作已裁定狀態。"
+}

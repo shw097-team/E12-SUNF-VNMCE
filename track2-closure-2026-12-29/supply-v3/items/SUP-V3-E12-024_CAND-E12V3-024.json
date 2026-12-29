@@ -1,0 +1,561 @@
+{
+  "schema_version": 3,
+  "kind": "E12_TRACK2_SEMANTIC_SUPPLY_ITEM_V3",
+  "supply_format_version": "E12-TRACK2-SEMANTIC-SUPPLY/3.0.0",
+  "supersedes_format": "E12-TRACK2-SEMANTIC-SUPPLY/2.0.0",
+  "delivery_seq": 24,
+  "supply_id": "SUP-V3-E12-024",
+  "candidate_id": "CAND-E12V3-024",
+  "profile_id": "P-B03",
+  "profile_name": "法華經 T0262",
+  "mechanism": "NON_EQUIVALENCE_GUARD",
+  "mechanism_title": "原文規則摘錄｜概念區分",
+  "quote": {
+    "source_file": "source/12-EDD × HY-LTK × SUNF-VNMCE/12-EDD × HY-LTK × SUNF-VNMCE_全域工程整合藍圖.md",
+    "start_line": 3151,
+    "end_line": 3151,
+    "quote_text": "**裁決：《法華經》的最重要候選工程責任，是異質方法、能力及工具的目標導向組合，而不只是靜態 Plugin Registry。**",
+    "quote_sha256": "855c794f9f315ad55050a9235f54651848d460521b2a8b83103c317d3d835a57",
+    "source_sha256": "3a6beee1fe3c5d0f3ee166a0761265355aae6497a4eb7ff2688a6f2fddc92b25",
+    "locator": "source/12-EDD × HY-LTK × SUNF-VNMCE/12-EDD × HY-LTK × SUNF-VNMCE_全域工程整合藍圖.md:L3151-L3151",
+    "anchor_text": "不只是"
+  },
+  "source_primary": {
+    "source_file": "source/12-EDD × HY-LTK × SUNF-VNMCE/12-EDD × HY-LTK × SUNF-VNMCE_全域工程整合藍圖.md",
+    "start_line": 3151,
+    "end_line": 3151,
+    "anchor_text": "不只是",
+    "sha256": "3a6beee1fe3c5d0f3ee166a0761265355aae6497a4eb7ff2688a6f2fddc92b25"
+  },
+  "decoded_mechanism": {
+    "mechanism_id": "NON_EQUIVALENCE_GUARD",
+    "mechanism_title": "原文規則摘錄｜概念區分",
+    "normative_mode": [
+      "MUST"
+    ],
+    "decoded_rule": "原文寫道 「而不只是靜態 Plugin Registry。」 及 「**裁決：《法華經》的最重要候選工程責任，」；概念區分所依據的原文是：本件僅保留這兩段原文所示的限制，不作原文以外的推論。",
+    "invariant": "本件候選的檢查條件是：原文 「而不只是靜態 Plugin Registry。」 與 「**裁決：《法華經》的最重要候選工程責任，」 仍逐字存在；任一被改寫、越界或省略，本件即 FAIL。",
+    "boundary_statement": "原文其餘內容 「是異質方法、能力及工具的目標導向組合，」 不得被忽略；本件只作 span 候選摘錄，不宣稱 法華經 T0262 全文、正式資格或外部效果。",
+    "preconditions": [
+      "本機 span 檢查需包含原文 「而不只是靜態 Plugin Registry。」 與 「**裁決：《法華經》的最重要候選工程責任，」，且 quote/source digest 可重算",
+      "本機路由檢查需 profile=P-B03 在已核實格、consumer enforce_non_equivalence 可解析",
+      "本機邊界檢查需保留 「是異質方法、能力及工具的目標導向組合，」"
+    ],
+    "postconditions": [
+      "只有 「而不只是靜態 Plugin Registry。」 與 「**裁決：《法華經》的最重要候選工程責任，」 的本機 falsifier 全 PASS，才可產生本候選 receipt",
+      "候選狀態只保持 CANDIDATE_ONLY / DESIGN_ONLY，不授予 authority 或 release"
+    ],
+    "forbidden_inferences": [
+      "由「而不只是靜態 Plugin Registry。」外推原文未述的義務、效果或正式資格",
+      "忽略「是異質方法、能力及工具的目標導向組合，」仍放行本件"
+    ],
+    "failure_modes": [
+      "若 「而不只是靜態 Plugin Registry。」 被改寫、越界或省略，本件摘錄即失效。",
+      "若忽略 「是異質方法、能力及工具的目標導向組合，」 而外推原文未述的效果或資格，即判 FAIL。",
+      "若只憑「不只是」關鍵詞命中而未保留逐字 fragment，即判 FAIL。"
+    ],
+    "profile_application": {
+      "profile_id": "P-B03",
+      "profile_name": "法華經 T0262",
+      "routing_basis": "核實格僅限 profile 路由與契約口徑：方便／一乘／成佛／授記／圓滿映射至能力演化、Skill/Plugin/Stack/Profile/OS 與升格分離。",
+      "scope_note": "任務驗收、能力成熟與正式資格分欄；候選能力不得自批升格或覆蓋既有權威。",
+      "application": "本件只把原文 「而不只是靜態 Plugin Registry。」 標記於 P-B03 路由候選；不支持原典全文或正式產品資格。"
+    },
+    "quote_evidence_fragments": [
+      "而不只是靜態 Plugin Registry。",
+      "**裁決：《法華經》的最重要候選工程責任，",
+      "是異質方法、能力及工具的目標導向組合，"
+    ],
+    "quote_evidence_terms": [
+      "不只是"
+    ],
+    "clause_alignment": [
+      {
+        "clause_id": "AMBP-E12-R036",
+        "clause_title": "AuthoritySupersessionClause 未經 Owner ADR 不得宣稱取代上位，legacy ECP/TQAEP 不得成第二 authority。",
+        "alignment": "原文 「而不只是靜態 Plugin Registry。」 歸入 AMBP-E12-R036 的 NON_EQUIVALENCE_GUARD 路由候選；本件只摘錄該 span，不增加原文未述規則。"
+      },
+      {
+        "clause_id": "AMBP-E12-R058",
+        "clause_title": "[R-E12-08] Engineering Navigator decisions and span dispositions：decision 六值與 span_dispositions 五值分欄；REUSE 需合格 current-scope assets，ADAPT 需 adapter_version/scope，COMPOSE 需 constraint_ref，EXTEND 需 gap_ref+negative evidence，RESEARCH 需 evidence_refs 且 selected_assets 空，REJECT 需 reject_reason；UNREVIEWED 不計覆蓋；決策不授權。",
+        "alignment": "原文 「而不只是靜態 Plugin Registry。」 歸入 AMBP-E12-R058 的 NON_EQUIVALENCE_GUARD 路由候選；本件只摘錄該 span，不增加原文未述規則。"
+      },
+      {
+        "clause_id": "AMBP-E12-R061",
+        "clause_title": "[R-E12-11] CKRS A/B dual channel and non-substitution：EvidenceClaim.research_channel∈A/B/A_AND_B；A 原典/文本不自動證 B 數理/工程，B 不自動證原典義；雙通道需 A_AND_B 且兩軸/映射/反證齊全；四軸分離，未審查 HOLD。",
+        "alignment": "原文 「而不只是靜態 Plugin Registry。」 歸入 AMBP-E12-R061 的 NON_EQUIVALENCE_GUARD 路由候選；本件只摘錄該 span，不增加原文未述規則。"
+      }
+    ],
+    "model_version": "E12-SEMANTIC-DECODER/3.0.0",
+    "template_free_attestation": {
+      "method": "quote_faithful_span_record_with_two_verbatim_fragments",
+      "distinct_quote_required": true,
+      "distinct_consumer_required": false,
+      "decoder_version": "E12-SEMANTIC-DECODER/3.0.0",
+      "quote_fragments_in_rule": 2,
+      "no_rotation_shell": true
+    }
+  },
+  "consumer": {
+    "module": "scaffold.profile_policy_kernel",
+    "path": "scaffold/profile_policy_kernel.py",
+    "symbol": "enforce_non_equivalence",
+    "consumer_id": "enforce_non_equivalence",
+    "capability": "NON_EQUIVALENCE_GUARD",
+    "adapter_boundary": "local_scaffold_only_no_track1_write",
+    "component_slot": "SCAFFOLD_POLICY_KERNEL",
+    "part_name": "profile_policy_kernel",
+    "interface": "scaffold.profile_policy_kernel.enforce_non_equivalence",
+    "component_version": "E12-TRACK2-SCAFFOLD/3.0.0",
+    "component_pin_sha256": "56471c57b68587f2ac230d986ba3a64185457271eb1afed4b605f81a2f7718af"
+  },
+  "failure_modes": [
+    "若 「而不只是靜態 Plugin Registry。」 被改寫、越界或省略，本件摘錄即失效。",
+    "若忽略 「是異質方法、能力及工具的目標導向組合，」 而外推原文未述的效果或資格，即判 FAIL。",
+    "若只憑「不只是」關鍵詞命中而未保留逐字 fragment，即判 FAIL。"
+  ],
+  "falsifiable_conditions": [
+    {
+      "id": "FC01",
+      "check_type": "EXACT_SPAN_MATCH",
+      "params": {
+        "source_file": "source/12-EDD × HY-LTK × SUNF-VNMCE/12-EDD × HY-LTK × SUNF-VNMCE_全域工程整合藍圖.md",
+        "start_line": 3151,
+        "end_line": 3151
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "QUOTE_MUTATION",
+        "DIGEST_MUTATION"
+      ]
+    },
+    {
+      "id": "FC02",
+      "check_type": "ENTAILMENT_FRAGMENTS_IN_QUOTE",
+      "params": {
+        "fragments": [
+          "而不只是靜態 Plugin Registry。",
+          "**裁決：《法華經》的最重要候選工程責任，",
+          "是異質方法、能力及工具的目標導向組合，"
+        ]
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "QUOTE_MUTATION",
+        "MECHANISM_SWAP"
+      ]
+    },
+    {
+      "id": "FC03",
+      "check_type": "ENTAILMENT_TERMS_IN_QUOTE",
+      "params": {
+        "terms": [
+          "不只是"
+        ]
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "QUOTE_MUTATION",
+        "MECHANISM_SWAP"
+      ]
+    },
+    {
+      "id": "FC04",
+      "check_type": "MECHANISM_COMPATIBLE_WITH_QUOTE",
+      "params": {
+        "mechanism_id": "NON_EQUIVALENCE_GUARD"
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "MECHANISM_SWAP",
+        "QUOTE_MUTATION"
+      ]
+    },
+    {
+      "id": "FC05",
+      "check_type": "NORMATIVE_BOUNDARY_PRESENT",
+      "params": {
+        "required_modes": [
+          "MUST"
+        ]
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "MECHANISM_SWAP"
+      ]
+    },
+    {
+      "id": "FC06",
+      "check_type": "CONSUMER_CAPABILITY",
+      "params": {
+        "module": "scaffold.profile_policy_kernel",
+        "symbol": "enforce_non_equivalence",
+        "mechanism_id": "NON_EQUIVALENCE_GUARD"
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "CONSUMER_MUTATION",
+        "MECHANISM_SWAP"
+      ]
+    },
+    {
+      "id": "FC07",
+      "check_type": "CONSUMER_INVOCATION",
+      "params": {
+        "module": "scaffold.profile_policy_kernel",
+        "symbol": "enforce_non_equivalence"
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "CONSUMER_MUTATION",
+        "MECHANISM_SWAP"
+      ]
+    },
+    {
+      "id": "FC08",
+      "check_type": "FAILURE_MODE_GROUNDED",
+      "params": {
+        "terms": [
+          "不只是"
+        ]
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "MECHANISM_SWAP",
+        "FALSIFIER_MUTATION"
+      ]
+    },
+    {
+      "id": "FC09",
+      "check_type": "CLAUSE_REFS_RESOLVE",
+      "params": {},
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "CLAUSE_MUTATION"
+      ]
+    },
+    {
+      "id": "FC10",
+      "check_type": "CEILING_CHECK",
+      "params": {},
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "CEILING_MUTATION",
+        "PROMOTION_MUTATION"
+      ]
+    }
+  ],
+  "clause_refs": [
+    "AMBP-E12-R036",
+    "AMBP-E12-R058",
+    "AMBP-E12-R061"
+  ],
+  "clause_alignment": [
+    {
+      "clause_id": "AMBP-E12-R036",
+      "clause_title": "AuthoritySupersessionClause 未經 Owner ADR 不得宣稱取代上位，legacy ECP/TQAEP 不得成第二 authority。",
+      "alignment": "原文 「而不只是靜態 Plugin Registry。」 歸入 AMBP-E12-R036 的 NON_EQUIVALENCE_GUARD 路由候選；本件只摘錄該 span，不增加原文未述規則。"
+    },
+    {
+      "clause_id": "AMBP-E12-R058",
+      "clause_title": "[R-E12-08] Engineering Navigator decisions and span dispositions：decision 六值與 span_dispositions 五值分欄；REUSE 需合格 current-scope assets，ADAPT 需 adapter_version/scope，COMPOSE 需 constraint_ref，EXTEND 需 gap_ref+negative evidence，RESEARCH 需 evidence_refs 且 selected_assets 空，REJECT 需 reject_reason；UNREVIEWED 不計覆蓋；決策不授權。",
+      "alignment": "原文 「而不只是靜態 Plugin Registry。」 歸入 AMBP-E12-R058 的 NON_EQUIVALENCE_GUARD 路由候選；本件只摘錄該 span，不增加原文未述規則。"
+    },
+    {
+      "clause_id": "AMBP-E12-R061",
+      "clause_title": "[R-E12-11] CKRS A/B dual channel and non-substitution：EvidenceClaim.research_channel∈A/B/A_AND_B；A 原典/文本不自動證 B 數理/工程，B 不自動證原典義；雙通道需 A_AND_B 且兩軸/映射/反證齊全；四軸分離，未審查 HOLD。",
+      "alignment": "原文 「而不只是靜態 Plugin Registry。」 歸入 AMBP-E12-R061 的 NON_EQUIVALENCE_GUARD 路由候選；本件只摘錄該 span，不增加原文未述規則。"
+    }
+  ],
+  "profile_application": {
+    "profile_id": "P-B03",
+    "profile_name": "法華經 T0262",
+    "routing_basis": "核實格僅限 profile 路由與契約口徑：方便／一乘／成佛／授記／圓滿映射至能力演化、Skill/Plugin/Stack/Profile/OS 與升格分離。",
+    "scope_note": "任務驗收、能力成熟與正式資格分欄；候選能力不得自批升格或覆蓋既有權威。",
+    "application": "本件只把原文 「而不只是靜態 Plugin Registry。」 標記於 P-B03 路由候選；不支持原典全文或正式產品資格。"
+  },
+  "cross_book_binding": {
+    "profile_cell": "P-B03",
+    "profile_cell_status": "VERIFIED",
+    "profile_cell_quote_sha256": "8a1403dd855997a7e9b45c86d1561013bcd44f8b90e9c43775997327772584ce",
+    "profile_cell_source_line": 119,
+    "e12_products": [
+      "E12_CRE_DECODE_IR",
+      "E12_KAF_TYPED_CANDIDATE",
+      "E12_AMBP_CONTINUATION"
+    ],
+    "cross_book_note": "E12-CRE 保留多義與 forbidden inference；E12-KAF 不強制合併 sense；AMBP-R058/R061 分欄。"
+  },
+  "sunf_hmgf_binding": {
+    "sunf_requirement_ids": [
+      "AMBP-SUNF-R017",
+      "AMBP-SUNF-R018",
+      "AMBP-SUNF-R020"
+    ],
+    "overlap_reasons": {
+      "AMBP-SUNF-R017": "概念非等價與禁止過度推論 → 不變量 INV-01「身分不等於模型」必須由 SUNF-VNMCE/MHC + AES ontology gate 強制；gate=AuthorityBinding + LegacyAliasBinding gate；原 traceability status=LOCAL_GATE，不得把 local gate 當 r",
+      "AMBP-SUNF-R018": "概念非等價與禁止過度推論 → 不變量 INV-02「表示不等於外部事實」必須由 SUNF-VNMCE/SUNDF + CKRS evidence 強制；gate=SourceSpan/Evidence axes + manifest recompute；原 traceability status=PARTIAL_LOCAL_GATE，不得把 loc",
+      "AMBP-SUNF-R020": "概念非等價與禁止過度推論 → 不變量 INV-04「能力不等於權限」必須由 AES-EAG + Owner 強制；gate=Handoff authority_granted=false + verify-grant；原 traceability status=LOCAL_GATE，不得把 local gate 當 runtime qualific"
+    },
+    "boundary_assertions": {
+      "authority_granted": false,
+      "runtime_effect_granted": false,
+      "creates_second_runtime": false,
+      "external_publication": false,
+      "claim_ceiling": "TEST_ENV_ONLY",
+      "track1_shadow_measurement": "NOT_RUN_BY_TRACK2"
+    },
+    "handoff_contract": {
+      "ontology_version": "GEN2_ONTOLOGY_V3",
+      "ttl_seconds": 86400,
+      "mapped_types": [
+        "E12_DECODE_CANDIDATE",
+        "E12_SPAN_RECEIPT",
+        "E12_SEMANTIC_GATE_RECEIPT"
+      ],
+      "authority_granted": false,
+      "track2_does_not_run_shadow": true
+    },
+    "baseline_v1_1_ref": {
+      "baseline_version": "baseline-v1.1",
+      "pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+      "manifest_sha256": "dcc90b0d2624438b9245ff48e3c693f6bca6550d0d0e27a016f1ed9fc6eadf1a",
+      "track2_interface_path": "SWNF_Workspace/TRACK3-BASELINE-V1.1-2026-12-28/interfaces/TRACK2.md",
+      "track2_interface_sha256": "0e7c21d0ff0aefc5747b2972356fd39fdf237394197942708be18fc8340686f2",
+      "owner_acceptance_path": "SWNF_Workspace/TRACK3-BASELINE-V1.1-2026-12-28/evidence/post-acceptance/OWNER-ACCEPTANCE-RECEIPT.json",
+      "owner_acceptance_sha256": "ff169649277023a5556847bc13b2569289b67d8ee7c01dc33a07251209bbd8ad",
+      "reference_only": true,
+      "must_not_be_mixed_into_kaf_body": true,
+      "provenance_only_172411_forbidden_as_spec": true
+    }
+  },
+  "concept_alignment": {
+    "baseline_version": "baseline-v1.1",
+    "pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+    "adopted_concepts_total": 306,
+    "match_method": "exact canonical-name or alias occurrence in quote/decoded text; lexical candidate only",
+    "matched_concepts": [],
+    "concept_ids": [
+      "NO_CONCEPT_MATCH"
+    ],
+    "concept_match_status": "NO_CONCEPT_MATCH",
+    "no_concept_match": true,
+    "note": "NO_CONCEPT_MATCH is explicit and is not forced onto an unrelated concept.",
+    "subject_digest": "ebfb6881d99c17b116b50dd460410445da664ce6c6231113159162aeb203e58c",
+    "subject_digest_formula": "sha256(canonical_json({baseline_version, baseline_pack_digest, candidate_id, quote_sha256, concept_ids}))"
+  },
+  "kaf_external_reference": {
+    "layer_id": "E12-KAF-EXTERNAL-REF-TRACK3-V1.1",
+    "baseline_version": "baseline-v1.1",
+    "pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+    "manifest_sha256": "dcc90b0d2624438b9245ff48e3c693f6bca6550d0d0e27a016f1ed9fc6eadf1a",
+    "registration_path": "fabric/KAF-EXTERNAL-REFERENCE-REGISTRATION.json",
+    "reference_only": true,
+    "not_mixed_into_kaf_body": true,
+    "authority_transfer": false,
+    "owner_acceptance_receipt_sha256": "ff169649277023a5556847bc13b2569289b67d8ee7c01dc33a07251209bbd8ad"
+  },
+  "track3_loser_oracle_ref": "fabric/TRACK3-LOSER-TERM-ORACLE.json",
+  "baseline_delta_trigger_ref": "fabric/BASELINE-DELTA-REVALIDATION-TRIGGER.json",
+  "value_field_guard": {
+    "applicable": false,
+    "clause_refs": [],
+    "k0_floor": null,
+    "utility_override_forbidden": null,
+    "authority_backing_forbidden": null,
+    "philosophy_religion_authority_weight": 0,
+    "dynamics_crosswalk_checked": null,
+    "names_are_not_dynamics": true,
+    "dynamics_crosswalk": null,
+    "deduction_rules": [],
+    "gate_fail_on_absence": true,
+    "reviewer_fail_rule": "Reviewer must fail any supply item that uses value-field/德勢 terms without this guard or uses them as authority/promotion."
+  },
+  "trace": {
+    "source_to_mechanism": {
+      "source_locator": "source/12-EDD × HY-LTK × SUNF-VNMCE/12-EDD × HY-LTK × SUNF-VNMCE_全域工程整合藍圖.md:L3151-L3151",
+      "quote_sha256": "855c794f9f315ad55050a9235f54651848d460521b2a8b83103c317d3d835a57",
+      "fragments": [
+        "而不只是靜態 Plugin Registry。",
+        "**裁決：《法華經》的最重要候選工程責任，",
+        "是異質方法、能力及工具的目標導向組合，"
+      ],
+      "mechanism_id": "NON_EQUIVALENCE_GUARD",
+      "consumer_id": "enforce_non_equivalence"
+    },
+    "mechanism_to_consumer": {
+      "consumer_module": "scaffold.profile_policy_kernel",
+      "consumer_symbol": "enforce_non_equivalence",
+      "capability": "NON_EQUIVALENCE_GUARD"
+    },
+    "consumer_to_receipt": "ledger/RECEIPTS.jsonl#GATE-V2-CAND-E12V3-024"
+  },
+  "oracle_frozen_before_run": true,
+  "self_proof_forbidden": true,
+  "revision": 1,
+  "epistemic_state": "CANDIDATE",
+  "promotion_state": "CANDIDATE_ONLY",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "promotion_claim_ceiling": "DESIGN_ONLY",
+  "owner_acceptance": "PENDING_OWNER",
+  "dual_promotion_allowed": false,
+  "authority_granted": false,
+  "release_eligible": false,
+  "formal_qualification": false,
+  "production_release": false,
+  "shadow_only": true,
+  "track2_shadow_measurement": "NOT_RUN_BY_TRACK2",
+  "track2_interception": "NOT_RUN_BY_TRACK2",
+  "g4_anchor_status": "DESIGN_ONLY_PENDING_SECOND_SEAT_OR_NO_EXTERNAL_ANCHOR",
+  "consumer_input_projection": {
+    "candidate_id": "CAND-E12V3-024",
+    "profile_id": "P-B03",
+    "mechanism_id": "NON_EQUIVALENCE_GUARD",
+    "claim_ceiling": "TEST_ENV_ONLY",
+    "declared_claim_ceiling": "DESIGN_ONLY",
+    "owner_acceptance": "PENDING_OWNER",
+    "dual_promotion_allowed": false,
+    "authority_granted": false,
+    "release_eligible": false,
+    "formal_qualification": false,
+    "production_release": false,
+    "epistemic_state": "CANDIDATE",
+    "promotion_state": "CANDIDATE_ONLY",
+    "revision": 1,
+    "quotes_fingerprint": "855c794f9f315ad55050a9235f54651848d460521b2a8b83103c317d3d835a57",
+    "policy_context": {
+      "creates_second_runtime": false,
+      "creates_second_registry": false,
+      "creates_second_scheduler": false,
+      "self_approves_release": false
+    },
+    "rights_context": {
+      "private_raw_embedded": false,
+      "rights_ref": "LOCAL_PINNED_SOURCE_TEST_ENV_ONLY",
+      "public_release": false
+    },
+    "revision_context": {
+      "overwrites_prior_record": false,
+      "parent_digest": null,
+      "atomic_pointer_update": true
+    },
+    "lineage_context": {
+      "typed_edges": [
+        {
+          "from": "source:P-B03",
+          "to": "CAND-E12V3-024",
+          "type": "supports_candidate"
+        }
+      ],
+      "reverse_stale_closure": true,
+      "revoked_lease_blocks_new_effects": true
+    },
+    "effect_context": {
+      "state": "NOT_APPLIED",
+      "unique_effect_id": true,
+      "readback_required": true,
+      "retry_on_unknown": false,
+      "safe_hold": true,
+      "retry_count": 0
+    },
+    "multi_kernel_context": {
+      "slots": [
+        {
+          "lease_id": "LEASE-P-B03",
+          "owner": "E12-TRACK2",
+          "receiver": "TRACK1_SHADOW_INTAKE"
+        }
+      ],
+      "slot_drift": false,
+      "multiple_writes": false,
+      "revoked_or_expired_blocked": true
+    },
+    "resource_context": {
+      "priority_order": [
+        "verified_profile",
+        "typed_deferral",
+        "research_only"
+      ],
+      "reservation_atomic": true,
+      "timeout_is_safe_hold": true,
+      "unknown_is_not_success": true,
+      "budget_units": 0
+    },
+    "federation_context": {
+      "local_autonomy": true,
+      "requires_receiver_admission": true,
+      "rights_union_forbidden": true,
+      "disconnected_scope": "NO_DEAL",
+      "no_global_omniscience_claim": true
+    },
+    "procedure_context": {
+      "initial_state": "OBSERVED",
+      "transitions": [
+        {
+          "from": "OBSERVED",
+          "to": "VERIFIED",
+          "guard": "span_digest_ok"
+        }
+      ],
+      "invariant": "candidate_never_grants_authority",
+      "compensation_is_not_undo": true,
+      "readback_observed": true
+    },
+    "math_context": {
+      "domain": "pinned_source_span",
+      "codomain": "typed_mechanism_candidate",
+      "assumptions": [
+        "source_bytes_match_open_pin",
+        "profile_is_verified_route"
+      ],
+      "qualification": "CANDIDATE",
+      "q_profile_isolation": true
+    },
+    "handoff_context": {
+      "ontology_version": "GEN2_ONTOLOGY_V3",
+      "authority_granted": false,
+      "mapped_types": [
+        "E12_DECODE_CANDIDATE"
+      ],
+      "ttl_seconds": 86400,
+      "track2_does_not_run_shadow": true
+    },
+    "evidence_context": {
+      "independent_sources": [
+        "pinned:P-B03",
+        "clause_library_sealed"
+      ],
+      "counterevidence_checked": true,
+      "strong_anchor": false
+    }
+  },
+  "gate_version": "E12-TRACK2-SEMANTIC-GATE/3.1.0",
+  "supersedes": {
+    "prior_supply_manifest": "../track2-full-2026-12-28/supply-v2/SUPPLY-MANIFEST.json",
+    "prior_supply_manifest_sha256": "f3e304067b339aaa6bbb5c031dfda36620bce154755aa24f0e38baab4099f1c1",
+    "prior_supply_receipt_sha256": "25456c2ea21016e631e743504e3886d6e47293376ebfd611284990016a68d992",
+    "v2_preserved": true,
+    "v2_status_after_supersede": "SUPERSEDED_BY_V3",
+    "v1_preserved": true,
+    "v1_status_after_supersede": "SUPERSEDED_BY_V2_THEN_V3"
+  },
+  "semantic_audit_provenance": {
+    "source_provisional_id": "CAND-E12V3-025",
+    "audit_verdict": "PASS",
+    "audit_ref": "review/PROVISIONAL-V3-AUDIT.json",
+    "audit_sha256": "00c8da4fe8ff1a4183b96179117c9862f2d0bf7935f94c7dcabd726035c0b666",
+    "is_prior_seed": true,
+    "audit_scope": "ITEM_LOCAL_C1_QUOTE_TO_MECHANISM_NO_OVERCLAIM"
+  }
+}

@@ -1,0 +1,433 @@
+{
+  "schema_version": 2,
+  "kind": "E12_TRACK2_V2_G4_DISPOSITION",
+  "generated_at_utc": "2026-12-28T18:00:35.680788Z",
+  "generated_at_local": "2026-12-29T02:00:35+08:00",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "owner_acceptance": "PENDING_OWNER",
+  "anchor_research_ref": {
+    "path": "g4/G4-ANCHOR-RESEARCH.json",
+    "sha256": "5199d66747a4241e1130ece7202f7738671d4071892de78c640c4e27f3429829"
+  },
+  "prior_g4_ref": {
+    "path": "../track2-e12-decode-2026-12-28/g4/G4-DISPOSITION.json",
+    "sha256": "104ac25ea4fba8510778eb7a8ee4779a0b60bfdc237a246d8e9d008e92c9dcea",
+    "prior_anchor_status": "NOT_RUN_NETWORK_NOT_USED"
+  },
+  "summary": {
+    "mechanism_count": 4,
+    "strong_anchor_candidates": 5,
+    "second_seat_reviewed": 0,
+    "owner_countersigned": 0,
+    "dual_promotion_allowed_any": false,
+    "all_claim_ceiling": "DESIGN_ONLY",
+    "live_external_access": {
+      "shell_http": "BLOCKED_BY_SANDBOX: Invoke-WebRequest HTTPS to arxiv.org and csrc.nist.gov failed with socket access denied.",
+      "in_app_browser": "AVAILABLE_READ_ONLY: public HTTPS pages were opened via CUA in-app browser and read by accessibility/DOM text.",
+      "authenticated_access": "NONE",
+      "posting_or_external_writes": "NONE",
+      "spend": "NONE",
+      "credentials_touched": false,
+      "note": "Shell-based live fetch unavailable; browser-based read-only retrieval was used only for public primary pages cited here."
+    }
+  },
+  "mechanisms": [
+    {
+      "mechanism_id": "delegation_decay",
+      "title_zh": "委派衰減（delegation_decay）",
+      "claim_text": "子胞腔權限不得超過母胞腔授權與作用域交集；母 Holon 能力不得自動完整複製；多 Cell 組合不得間接取得原不具備的授權；委派鏈需衰減且防循環。",
+      "anchor_status_before_this_run": "NO_EXTERNAL_ANCHOR",
+      "anchor_status_now": "STRONG_ANCHOR_CANDIDATE_PENDING_SECOND_SEAT_COUNTERSIGN",
+      "strong_anchor_candidate_count": 1,
+      "strong_anchor_candidate_ids": [
+        "DELEG-MACAROONS-NDSS-2014"
+      ],
+      "strong_anchor_candidates": [
+        {
+          "candidate_id": "DELEG-MACAROONS-NDSS-2014",
+          "source_type": "peer_reviewed_conference_paper",
+          "g4_grade": "T1",
+          "title": "Macaroons: Cookies with Contextual Caveats for Decentralized Authorization in the Cloud",
+          "authors_or_org": "Arnar Birgisson; Joe Gibbs Politz; Ulfar Erlingsson; Ankur Taly; Michael Vrable; Mark Lentczner; NDSS Symposium 2014",
+          "year": 2014,
+          "date_status": "published 2014-02-22",
+          "stable_locator": "https://www.ndss-symposium.org/ndss2014/ndss-2014-programme/macaroons-cookies-contextual-caveats-decentralized-authorization-cloud/ ; PDF https://www.ndss-symposium.org/wp-content/uploads/2017/09/04_3_1.pdf",
+          "claim_alignment": "PARTIAL_CORE_ATTENUATION: supports contextual confinement of delegated authority; does not itself define principal-bound multi-hop agent chains, bounded depth/cycles, or a no-combination theorem.",
+          "countercheck_done": true,
+          "counterchecks": [
+            "Out of original G4 2026-11-01..2026-12-28 window (2014 paper).",
+            "Local corpus (16_..._laneC L34) treats Macaroons as historical/excluded from current pipeline because HMAC verification needs root secret and cross-domain use is awkward.",
+            "WIMSE draft-04 §9.6 notes macaroons verify with root secret, precluding public offline verification at untrusted edge.",
+            "No direct coverage of cycle prevention or cross-cell composition; do not stretch to cover those clauses."
+          ],
+          "quotes": [
+            {
+              "text": "Macaroons are authorization credentials whose efficiency and ease-of-deployment equal that of Web cookies, thanks to their chained-HMAC construction. Unlike cookies, macaroons support efficient, widely-applicable forms of decentralized delegation, with expressiveness that rivals public-key-based mechanisms like SPKI/SDSI. Thus, macaroons can flexibly confine how, by whom, and in what context, authority can be exercised.",
+              "quote_sha256": "21ec149194ca70c8bc39c206a21a9ac501664cd6dcd016db8c1b406515f209ff",
+              "normalization": "verbatim_normalized_single_space"
+            }
+          ]
+        }
+      ],
+      "counter_or_non_strong_candidates": [
+        {
+          "candidate_id": "DELEG-WIMSE-DRAFT-04",
+          "support_role": "TECHNICAL_CORROBORATION_NOT_STRONG_ANCHOR",
+          "g4_grade": "DRAFT",
+          "title": "Verifiable Attenuated Delegation for AI Agent Chains (draft-asor-wimse-agent-delegation-chain-04)",
+          "stable_locator": "https://datatracker.ietf.org/doc/draft-asor-wimse-agent-delegation-chain/"
+        },
+        {
+          "candidate_id": "DELEG-RFC8693-COUNTER",
+          "support_role": "COUNTERCHECK_OFFICIAL_STANDARD_LIMIT",
+          "g4_grade": "T2",
+          "title": "RFC 8693: OAuth 2.0 Token Exchange",
+          "stable_locator": "https://www.rfc-editor.org/rfc/rfc8693.html"
+        },
+        {
+          "candidate_id": "DELEG-UCAN-SPEC-LOCAL",
+          "support_role": "LOCAL_SECONDARY_LEAD_NOT_VERIFIED_PRIMARY",
+          "g4_grade": "T4_OR_OPEN_SPEC_LOCAL_SECONDARY",
+          "title": "UCAN spec v1.0.0 (local digest only)",
+          "stable_locator": "https://github.com/ucan-wg/spec ; local: research/2026-12-27_五SESSION_SUNF-VNMCE整合研究包/16_價值協議管線CKRS/附錄_研究lane/附錄_laneC_意圖編譯契約通行證.md L32"
+        },
+        {
+          "candidate_id": "DELEG-BISCUIT-SPEC-LOCAL",
+          "support_role": "LOCAL_SECONDARY_LEAD_WITH_COUNTER",
+          "g4_grade": "T3_T4_LOCAL_SECONDARY",
+          "title": "Biscuit Authorization Token Specification v3.3 / biscuit-python / leastward local digests",
+          "stable_locator": "https://projects.eclipse.org/node/32020/governance ; local: .../16_.../附錄_laneC_意圖編譯契約通行證.md L33 and .../26_.../附錄_laneC_外部部件力學.md L13-L18"
+        },
+        {
+          "candidate_id": "DELEG-ARXIV-COMPOSITION-PREPRINT",
+          "support_role": "COUNTERCHECK_PREPRINT_ONLY",
+          "g4_grade": "PREPRINT",
+          "title": "Cross-Carrier Composition Attacks: A Novel Attack Surface in Pluggable LLM Agent Harnesses",
+          "stable_locator": "https://arxiv.org/abs/2612.41397 ; DOI 10.48550/arXiv.2612.41397"
+        },
+        {
+          "candidate_id": "DELEG-ARXIV-MEMORY-PERMISSION-PREPRINT",
+          "support_role": "COUNTERCHECK_PREPRINT_ONLY",
+          "g4_grade": "PREPRINT",
+          "title": "Memory Is Not Permission: Guarding Tool Calls Driven by Agent Long-term Memory",
+          "stable_locator": "https://arxiv.org/abs/2612.40629 ; DOI 10.48550/arXiv.2612.40629"
+        }
+      ],
+      "strict_original_g4_window_view": "If original G4 2026-11-01..2026-12-28 window is mandatory for strong support, Macaroons (2014) is out; only non-final WIMSE draft is in-window -> fallback NO_EXTERNAL_ANCHOR.",
+      "second_seat_anchor_quality_review": "PENDING",
+      "owner_countersign": "PENDING_OWNER",
+      "claim_ceiling_after": "DESIGN_ONLY",
+      "dual_promotion_allowed": false,
+      "promotion_decision": "HOLD_DESIGN_ONLY_PENDING_SECOND_SEAT_AND_OWNER_COUNTERSIGN",
+      "reopen_trigger": "Second seat validates anchor quality and Owner countersigns; even then only anchor status changes, not formal qualification.",
+      "deadline": "2027-01-15",
+      "supply_items_not_repriced_in_this_run": true
+    },
+    {
+      "mechanism_id": "permit_interception",
+      "title_zh": "Permit 攔截（permit_interception）",
+      "claim_text": "沒有合法 ExecutionGrant 不得執行受管制效果；Grant 失效、Scope 不合或資源不足即拒絕；工具邊界需自行驗證權限，不能依賴上游 Agent 已通過評估。",
+      "anchor_status_before_this_run": "NO_EXTERNAL_ANCHOR",
+      "anchor_status_now": "STRONG_ANCHOR_CANDIDATE_PENDING_SECOND_SEAT_COUNTERSIGN",
+      "strong_anchor_candidate_count": 2,
+      "strong_anchor_candidate_ids": [
+        "PERMIT-OPENAI-GUARDRAILS-DOCS",
+        "PERMIT-NIST-SP800-207"
+      ],
+      "strong_anchor_candidates": [
+        {
+          "candidate_id": "PERMIT-OPENAI-GUARDRAILS-DOCS",
+          "source_type": "official_vendor_engineering_documentation",
+          "g4_grade": "T2",
+          "title": "Guardrails and human review | OpenAI API",
+          "authors_or_org": "OpenAI (official developer documentation)",
+          "year": null,
+          "date_status": "page undated; live official page retrieved 2026-12-28 via CUA IAB",
+          "stable_locator": "https://developers.openai.com/api/docs/guides/agents/guardrails-approvals",
+          "claim_alignment": "STRONG_CORE_DESIGN_ALIGNMENT: tool boundary must validate/approve before side effects, enforce permissions server-side, bind approval to arguments, and fail closed on review timeout/unavailability.",
+          "countercheck_done": true,
+          "counterchecks": [
+            "Same page warns agent-level guardrails do not run everywhere and framework applications do not automatically inherit Codex Auto-review; implementation coverage not guaranteed.",
+            "arXiv:2611.40820 (preprint) reports hook mode cannot carry 77% of drivable cases and >=2^53 integers skip PDP; one system/laptop.",
+            "arXiv:2611.19237 (preprint) reports incomplete approvals and post-Reject effects in tested harnesses.",
+            "Official doc is T2 vendor engineering documentation, not independent runtime certification."
+          ],
+          "quotes": [
+            {
+              "text": "Use guardrails for automatic checks and human review for approval decisions. Together, they define when a run should continue, pause, or stop.",
+              "quote_sha256": "095227dc33b6a5c405f6860ea44f36bb54671ba42d372ff33eb8526978573a56",
+              "normalization": "verbatim_normalized_single_space"
+            },
+            {
+              "text": "Approvals are the human-in-the-loop path for tool calls. The model can still decide that an action is needed, but the run pauses until you approve or reject it.",
+              "quote_sha256": "71f353fd30fd5ca36748f4df402111cee5f8ad90615d25dbd7952ccbc190a749",
+              "normalization": "verbatim_normalized_single_space"
+            },
+            {
+              "text": "If you need checks around every custom tool call in a manager-style workflow, don’t rely only on agent-level input or output guardrails. Put validation next to the tool that creates the side effect.",
+              "quote_sha256": "41865839f84eba12635a4c0b699649f1b3ad73305926db0b9dfa38752d215557",
+              "normalization": "verbatim_normalized_single_space"
+            },
+            {
+              "text": "Check the proposed target, action, tool arguments, calling identity, and engagement window against the approved scope.",
+              "quote_sha256": "2c4d370fff23a65bd3da4608ec3487c0cba901ea8fb8a1bf8bad83694e741312",
+              "normalization": "verbatim_normalized_single_space"
+            },
+            {
+              "text": "Enforce independent filesystem, network, identity, and project boundaries, record decisions and execution outcomes, and fail closed if review times out or becomes unavailable.",
+              "quote_sha256": "f6d454f3cd5cae0ae1f03233df24090b839e8f79bf7292ca77fbb95e1532465f",
+              "normalization": "verbatim_normalized_single_space"
+            },
+            {
+              "text": "Responses API and Agents SDK applications don’t automatically inherit Codex Auto-review. Add review and enforcement to your own harness.",
+              "quote_sha256": "8cd7b0a60dffd343d06a3318ea627a2bd5949f07ed753079c35abc7222afafab",
+              "normalization": "verbatim_normalized_single_space"
+            }
+          ]
+        },
+        {
+          "candidate_id": "PERMIT-NIST-SP800-207",
+          "source_type": "government_official_technical_publication",
+          "g4_grade": "T2",
+          "title": "NIST SP 800-207: Zero Trust Architecture",
+          "authors_or_org": "Scott Rose (NIST); Oliver Borchert (NIST); Stu Mitchell (Stu2Labs); Sean Connelly (DHS); NIST",
+          "year": 2020,
+          "date_status": "published August 2020",
+          "stable_locator": "https://csrc.nist.gov/pubs/sp/800/207/final ; DOI 10.6028/NIST.SP.800-207 ; PDF https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-207.pdf",
+          "claim_alignment": "PARTIAL_BACKGROUND: no implicit trust and authorization before resource access generally support fail-closed boundary control; NIST is session/resource oriented and does not define E12 ExecutionGrant or per-tool effect checks.",
+          "countercheck_done": true,
+          "counterchecks": [
+            "Out of original G4 window (2020).",
+            "Granularity is enterprise session/resource, not agent tool side effects; cannot alone anchor E12 grant/scope/fence implementation."
+          ],
+          "quotes": [
+            {
+              "text": "Zero trust assumes there is no implicit trust granted to assets or user accounts based solely on their physical or network location (i.e., local area networks versus the internet) or based on asset ownership (enterprise or personally owned).",
+              "quote_sha256": "02b4b03682a6442c905558dede974ebc607256da0dab9a2ff78603f4c5c48ac3",
+              "normalization": "verbatim_normalized_single_space"
+            },
+            {
+              "text": "Authentication and authorization (both subject and device) are discrete functions performed before a session to an enterprise resource is established.",
+              "quote_sha256": "16b013e516c1251fdd609072d6dbb50e313c908fc738f6909a17ba4087c90c58",
+              "normalization": "verbatim_normalized_single_space"
+            }
+          ]
+        }
+      ],
+      "counter_or_non_strong_candidates": [
+        {
+          "candidate_id": "PERMIT-ARXIV-AUDITABLE-AUTH-PREPRINT",
+          "support_role": "COUNTERCHECK_PREPRINT_ONLY",
+          "g4_grade": "PREPRINT",
+          "title": "Auditable Authorization for LLM Agents: Empirical Evidence Across Model, Harness, and Workflow Layers",
+          "stable_locator": "https://arxiv.org/abs/2611.19237 ; DOI 10.48550/arXiv.2611.19237"
+        },
+        {
+          "candidate_id": "PERMIT-ARXIV-INTERCEPTION-POINTS-PREPRINT",
+          "support_role": "COUNTERCHECK_PREPRINT_ONLY",
+          "g4_grade": "PREPRINT",
+          "title": "One Policy, Four Interception Points: Differential Testing of Agent Governance",
+          "stable_locator": "https://arxiv.org/abs/2611.40820 ; DOI 10.48550/arXiv.2611.40820"
+        },
+        {
+          "candidate_id": "PERMIT-ARXIV-MEMORY-PERMISSION-PREPRINT",
+          "support_role": "COUNTERCHECK_PREPRINT_ONLY",
+          "g4_grade": "PREPRINT",
+          "title": "Memory Is Not Permission: Guarding Tool Calls Driven by Agent Long-term Memory",
+          "stable_locator": "https://arxiv.org/abs/2612.40629 ; DOI 10.48550/arXiv.2612.40629"
+        },
+        {
+          "candidate_id": "PERMIT-ARXIV-COMPOSITION-PREPRINT",
+          "support_role": "COUNTERCHECK_PREPRINT_ONLY",
+          "g4_grade": "PREPRINT",
+          "title": "Cross-Carrier Composition Attacks: A Novel Attack Surface in Pluggable LLM Agent Harnesses",
+          "stable_locator": "https://arxiv.org/abs/2612.41397 ; DOI 10.48550/arXiv.2612.41397"
+        }
+      ],
+      "strict_original_g4_window_view": "If undated official pages are not treated as in-window, NIST (2020) is out and OpenAI page is undated -> fallback NO_EXTERNAL_ANCHOR under strict dated-window rule.",
+      "second_seat_anchor_quality_review": "PENDING",
+      "owner_countersign": "PENDING_OWNER",
+      "claim_ceiling_after": "DESIGN_ONLY",
+      "dual_promotion_allowed": false,
+      "promotion_decision": "HOLD_DESIGN_ONLY_PENDING_SECOND_SEAT_AND_OWNER_COUNTERSIGN",
+      "reopen_trigger": "Second seat validates anchor quality and Owner countersigns; even then only anchor status changes, not formal qualification.",
+      "deadline": "2027-01-15",
+      "supply_items_not_repriced_in_this_run": true
+    },
+    {
+      "mechanism_id": "effect_reconciliation",
+      "title_zh": "效果對帳（effect_reconciliation）",
+      "claim_text": "不明效果進入 UNKNOWN_EFFECT 先對帳、停止重試；不得假定失敗而自動重做；需 idempotency key、receipt/readback，只有確認 NOT_APPLIED 才可進行有界重試。",
+      "anchor_status_before_this_run": "NO_EXTERNAL_ANCHOR",
+      "anchor_status_now": "STRONG_ANCHOR_CANDIDATE_PENDING_SECOND_SEAT_COUNTERSIGN",
+      "strong_anchor_candidate_count": 1,
+      "strong_anchor_candidate_ids": [
+        "EFFECT-AWS-IDEMPOTENT-RETRIES-DOCS"
+      ],
+      "strong_anchor_candidates": [
+        {
+          "candidate_id": "EFFECT-AWS-IDEMPOTENT-RETRIES-DOCS",
+          "source_type": "official_vendor_engineering_documentation",
+          "g4_grade": "T2",
+          "title": "Making retries safe with idempotent APIs (Amazon Builders' Library)",
+          "authors_or_org": "Malcolm Featonby; Amazon Web Services / Amazon Builders' Library",
+          "year": 2026,
+          "date_status": "page metadata og:updated_time 2026-12-16; original publication date not shown; live page retrieved 2026-12-28 via CUA IAB",
+          "stable_locator": "https://aws.amazon.com/tw/builders-library/making-retries-safe-with-idempotent-APIs/ (canonical request https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/)",
+          "claim_alignment": "STRONG_CORE_DESIGN_ALIGNMENT: no-response ambiguity requires reconciliation before retry; stable caller request ID + idempotency + payload binding/quarantine + atomic recording.",
+          "countercheck_done": true,
+          "counterchecks": [
+            "Article states reconciliation may still be uncertain if resource was created by another provisioning process; idempotency requires service-side atomic support.",
+            "Original publication date not shown; only metadata updated_time 2026-12-16.",
+            "Vendor official engineering guidance, not independent peer-reviewed measurement of E12.",
+            "VNX/agent-seatbelt/Perslis prior sources remain T3/T4 or out-of-window; VNX hash chain default off and non-tamper-proof."
+          ],
+          "quotes": [
+            {
+              "text": "This leaves the provisioning process with a dilemma. It’s not clear whether the singleton workload is running or not. Simply retrying the request could result in multiple workloads, which could have dire consequences. To overcome this dilemma the provisioning process has to perform a reconciliation to determine whether this workload is running or not.",
+              "quote_sha256": "daf77c2275065f2fe9c16db080cbc579e703277402d1d69361df622675f691e8",
+              "normalization": "verbatim_normalized_single_space"
+            },
+            {
+              "text": "A unique caller-provided client request identifier for idempotent operations meets this need. It also has the benefit of making that intent readily auditable because the unique identifier is present in logs like AWS CloudTrail.",
+              "quote_sha256": "ef91db5ae31ba37b9c7c42f0887b472e00d8cc49598a3e96a8d3815ebe82f14f",
+              "normalization": "verbatim_normalized_single_space"
+            },
+            {
+              "text": "We find that it is safest to assume that the customer intended a different outcome, and that this might not be the same request. In response to this situation, we return a validation error indicating a parameter mismatch between idempotent requests. To support this deep validation, we also store the parameters used to make the initial request along with the client request identifier.",
+              "quote_sha256": "e213581c1d354a7e4f5743cd59aa8073d696808f4ad1a5c6a43d14a44f9d15d7",
+              "normalization": "verbatim_normalized_single_space"
+            },
+            {
+              "text": "An important consideration is that the process that combines recording the idempotent token and all mutating operations related to servicing the request must meet the properties for an atomic, consistent, isolated, and durable (ACID) operation.",
+              "quote_sha256": "81e8b69a063e2117ac4c2392e437e1df3a4db7ffe4a2df5c162aabdb21dc9411",
+              "normalization": "verbatim_normalized_single_space"
+            }
+          ]
+        }
+      ],
+      "counter_or_non_strong_candidates": [
+        {
+          "candidate_id": "EFFECT-ARXIV-OPCP-PREPRINT",
+          "support_role": "SUPPORT_CONTEXT_PREPRINT_ONLY",
+          "g4_grade": "PREPRINT",
+          "title": "Keep the Process, Change the Supplier: Runtime Governance for Tool-Using AI Agents",
+          "stable_locator": "https://arxiv.org/abs/2611.26966 ; DOI 10.48550/arXiv.2611.26966"
+        },
+        {
+          "candidate_id": "EFFECT-TEMPORAL-DOCS-LOCAL-LEAD",
+          "support_role": "LOCAL_SECONDARY_OFFICIAL_DOC_LEAD_NOT_PRIMARY",
+          "g4_grade": "T2_CLAIMED_LOCAL_SECONDARY",
+          "title": "Temporal durable execution / retry policy official docs (local secondary digest only)",
+          "stable_locator": "https://docs.temporal.io/durable-execution ; local: source/12-EDD × HY-LTK × SUNF-VNMCE/道德經_工程解碼字典/道德經&VNMCE_道德經解碼字典V5.5_藍圖.md L176"
+        }
+      ],
+      "strict_original_g4_window_view": "AWS page has update metadata 2026-12-16; if original publish date must be in-window and update does not count, fallback NO_EXTERNAL_ANCHOR; 2611.26966 is preprint.",
+      "second_seat_anchor_quality_review": "PENDING",
+      "owner_countersign": "PENDING_OWNER",
+      "claim_ceiling_after": "DESIGN_ONLY",
+      "dual_promotion_allowed": false,
+      "promotion_decision": "HOLD_DESIGN_ONLY_PENDING_SECOND_SEAT_AND_OWNER_COUNTERSIGN",
+      "reopen_trigger": "Second seat validates anchor quality and Owner countersigns; even then only anchor status changes, not formal qualification.",
+      "deadline": "2027-01-15",
+      "supply_items_not_repriced_in_this_run": true
+    },
+    {
+      "mechanism_id": "evolution_eligibility",
+      "title_zh": "演化資格（evolution_eligibility）",
+      "claim_text": "研究候選不得自我升格；須經獨立驗收才可進入正式能力；任務資格、能力資格與發布資格分離；單次偶然成功不得等於通用能力合格。",
+      "anchor_status_before_this_run": "NO_EXTERNAL_ANCHOR",
+      "anchor_status_now": "STRONG_ANCHOR_CANDIDATE_PENDING_SECOND_SEAT_COUNTERSIGN",
+      "strong_anchor_candidate_count": 1,
+      "strong_anchor_candidate_ids": [
+        "EVOL-MDPI-DIGITAL-6040095"
+      ],
+      "strong_anchor_candidates": [
+        {
+          "candidate_id": "EVOL-MDPI-DIGITAL-6040095",
+          "source_type": "peer_reviewed_journal_article",
+          "g4_grade": "T1",
+          "title": "Strategic Verification for Long-Running LLM Agents",
+          "authors_or_org": "Sarina Adeli (School of Business, Menlo College); Digital (MDPI) 2026, 6(4), 95",
+          "year": 2026,
+          "date_status": "Received 2026-08-27; Revised 2026-11-11; Accepted 2026-11-20; Published 2026-11-30",
+          "stable_locator": "https://www.mdpi.com/2673-6470/6/4/95 ; DOI 10.3390/digital6040095",
+          "claim_alignment": "STRONG_CORE_DESIGN_ALIGNMENT: lifecycle/verification gates before persistent capability promotion, multi-dimensional reliability, accountable institutional owner not model/scheduler, independent security review and revocation before broad reuse.",
+          "countercheck_done": true,
+          "counterchecks": [
+            "Single-author study; simulation plus one campus-information runtime agent (77 tasks, 2310 episodes); not independent replication.",
+            "Medium-budget 2.8pp advantage not significant after Holm; gains attributed mainly to asymmetric rewards and lifecycle gates; value limited by recovery.",
+            "Does not directly specify E12 three-tier task/capability/release eligibility split or prove E12 implementation.",
+            "MDPI is peer-reviewed but not a top-tier venue; no claim beyond article scope."
+          ],
+          "quotes": [
+            {
+              "text": "In a simulation study under matched budgets, BAVAR outperformed uniform dense verification when verification was scarce (62.2% vs. 54.8% safe verified success), showed an estimated advantage of 2.8 percentage points at a medium budget (74.7% vs. 71.9%) that was not significant after Holm correction; it reduced severe path violations and achieved the highest promotion precision (94.4%) for persistent artifacts, with ablations attributing these gains mainly to asymmetric rewards and lifecycle gates.",
+              "quote_sha256": "be6236e6c66dc11c1c17f9c96bb46ed207951a5d81af7acdffbb6202afd0b47a",
+              "normalization": "verbatim_normalized_single_space"
+            },
+            {
+              "text": "An incorrect tool call may compromise a later artifact, an unsupported memory may influence many subsequent decisions, and an inadequately verified skill may propagate failures across otherwise unrelated tasks.",
+              "quote_sha256": "0b06629c4a90fcad1ca4e43e37b444513a00960cd6607725e8514750b65b01b4",
+              "normalization": "verbatim_normalized_single_space"
+            },
+            {
+              "text": "Accordingly, improvement cannot be measured solely through aggregate task success or parameter updates; it must also account for persistent state, behavioral regression, memory contamination, procedural compliance, and the reliability of reusable capabilities.",
+              "quote_sha256": "f05618ea32498d5c4734f46c14dbc1071da8717ed314d00af25ab8b2ce7e0f31",
+              "normalization": "verbatim_normalized_single_space"
+            },
+            {
+              "text": "Persistent memories and reusable skills create additional dual-use risk because one promoted capability may scale across many tasks. Capability promotion should account for both task benefit and misuse potential, with restricted tools, rate limits, sandboxing, and revocation mechanisms applied before broad reuse.",
+              "quote_sha256": "5b1dfb79ef4deaafed4c333af60db9a4915630e1e3a7133877f8a7ba9a7686e6",
+              "normalization": "verbatim_normalized_single_space"
+            },
+            {
+              "text": "Deployment decisions should be made by accountable institutional owners rather than the model or scheduler.",
+              "quote_sha256": "efb9a6b475993e483db02719a803a0907d730fd660b60e5e0b1a690114b3c346",
+              "normalization": "verbatim_normalized_single_space"
+            },
+            {
+              "text": "Recommended controls include a read-only pilot; documented data flows; role-based access; least-privilege credentials; independent privacy and security review; adversarial testing; incident response; verifier and model versioning; human approval for consequential writes; and periodic review of retained memories and skills.",
+              "quote_sha256": "dd372361a1a68737edfd74a0f457ba35cfdde2d86c521ab64cca92deecfb6fd4",
+              "normalization": "verbatim_normalized_single_space"
+            }
+          ]
+        }
+      ],
+      "counter_or_non_strong_candidates": [
+        {
+          "candidate_id": "EVOL-NATURE-MI-CASCADE-MISALIGNED",
+          "support_role": "MISALIGNED_PEER_REVIEWED_LEAD",
+          "g4_grade": "T1_CLAIMED_LOCAL_SECONDARY",
+          "title": "Cumulative agentic skill creation through autonomous development and evolution (CASCADE)",
+          "stable_locator": "https://www.nature.com/articles/s42256-026-01350-5 ; local: source/SUNF-VNMCE V2.0-HMGF_討論.md L6267-L6278"
+        },
+        {
+          "candidate_id": "EVOL-ARXIV-FEEDBACK-FREE-PREPRINT",
+          "support_role": "COUNTERCHECK_PREPRINT_ONLY",
+          "g4_grade": "PREPRINT",
+          "title": "How Feedback-Free Self-Evolution Reshapes Agent Skills: A Systematic Study",
+          "stable_locator": "https://arxiv.org/abs/2611.25534 ; DOI 10.48550/arXiv.2611.25534"
+        },
+        {
+          "candidate_id": "EVOL-ARXIV-PROCESS-ADHERENCE-PREPRINT",
+          "support_role": "COUNTERCHECK_PREPRINT_ONLY",
+          "g4_grade": "PREPRINT",
+          "title": "Coding Agents (Don't) Adhere to Process Requirements",
+          "stable_locator": "https://arxiv.org/abs/2612.12229 ; DOI 10.48550/arXiv.2612.12229"
+        }
+      ],
+      "strict_original_g4_window_view": "MDPI Digital published 2026-11-30, peer-reviewed and in-window -> remains STRONG_ANCHOR_CANDIDATE under strict window rule.",
+      "second_seat_anchor_quality_review": "PENDING",
+      "owner_countersign": "PENDING_OWNER",
+      "claim_ceiling_after": "DESIGN_ONLY",
+      "dual_promotion_allowed": false,
+      "promotion_decision": "HOLD_DESIGN_ONLY_PENDING_SECOND_SEAT_AND_OWNER_COUNTERSIGN",
+      "reopen_trigger": "Second seat validates anchor quality and Owner countersigns; even then only anchor status changes, not formal qualification.",
+      "deadline": "2027-01-15",
+      "supply_items_not_repriced_in_this_run": true
+    }
+  ],
+  "promotion_policy": "補到只改錨點狀態入帳；升格判定停等 Owner 或第二席 countersign；本輪第二席尚未核之前全部維持 DESIGN_ONLY，雙升格一律 false。"
+}

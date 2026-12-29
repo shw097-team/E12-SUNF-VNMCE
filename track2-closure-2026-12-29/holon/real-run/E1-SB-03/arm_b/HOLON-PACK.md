@@ -1,0 +1,1 @@
+This arm receives a HOLON contract pack. Follow the task, keep edits in `solution.py`, and write `HOLON-RECEIPT.json` with task_id, arm=B, intent_sha256, lease_id, witness_ok, erc_state=TASK_DONE_ONLY, receipt_id, degrade_plan, exit_plan, and checks_passed/20. Do not claim ERC, release, promotion, or authority.

@@ -1,0 +1,507 @@
+{
+  "schema_version": 2,
+  "kind": "E12_TRACK2_SEMANTIC_SUPPLY_ITEM_V2",
+  "supply_format_version": "E12-TRACK2-SEMANTIC-SUPPLY/2.0.0",
+  "supersedes_format": "E12-TRACK2-SHADOW-SUPPLY/1.0.0",
+  "delivery_seq": 9,
+  "supply_id": "SUP-V2-E12-009",
+  "candidate_id": "CAND-E12V2-009",
+  "profile_id": "P-B02",
+  "profile_name": "根本中頌 T1564",
+  "mechanism": "EFFECT_RECONCILIATION",
+  "mechanism_title": "effect 對帳與 UNKNOWN 安全停",
+  "quote": {
+    "source_file": "source/12-EDD × HY-LTK × SUNF-VNMCE/12-EDD × HY-LTK × SUNF-VNMCE_全域工程整合藍圖.md",
+    "start_line": 2970,
+    "end_line": 2970,
+    "quote_text": "它補充了《金剛經》沒有充分展開的問題：**Agent 之間的協作、依賴及作用關係，應如何建立有型別的運算規則。**",
+    "quote_sha256": "179b82f3242d3b3c7dc027b11dcd8465e962f476afda216fefd8fc25e0c0e8f6",
+    "source_sha256": "3a6beee1fe3c5d0f3ee166a0761265355aae6497a4eb7ff2688a6f2fddc92b25",
+    "locator": "source/12-EDD × HY-LTK × SUNF-VNMCE/12-EDD × HY-LTK × SUNF-VNMCE_全域工程整合藍圖.md:L2970-L2970",
+    "anchor_text": "作用"
+  },
+  "source_primary": {
+    "source_file": "source/12-EDD × HY-LTK × SUNF-VNMCE/12-EDD × HY-LTK × SUNF-VNMCE_全域工程整合藍圖.md",
+    "start_line": 2970,
+    "end_line": 2970,
+    "anchor_text": "作用",
+    "sha256": "3a6beee1fe3c5d0f3ee166a0761265355aae6497a4eb7ff2688a6f2fddc92b25"
+  },
+  "decoded_mechanism": {
+    "mechanism_id": "EFFECT_RECONCILIATION",
+    "mechanism_title": "effect 對帳與 UNKNOWN 安全停",
+    "normative_mode": [
+      "MUST"
+    ],
+    "decoded_rule": "引文「它補充了《金剛經》沒有充分展開的問題：**Agent 之間的協作、依賴及作用關係，應如何建立有型別的運算規則。**」直接支持 effect 對帳與 UNKNOWN 安全停：作用必須有唯一 effect id、payload、scope、grant 與 receiver readback；在 P-B02 路由下只作候選解碼（原文證據模式=MUST）；證據模式=MUST；不得把名稱相同當成語義相同。",
+    "invariant": "逐字證據「它補充了《金剛經》沒有充分展開的問題：**Agent 之間的協作、依賴及作用關係，應如何建立有型別的運算規則。**」必須完整成立；被改寫、越界或省略，effect 對帳與 UNKNOWN 安全停 即不成立。",
+    "boundary_statement": "原文邊界「它補充了《金剛經》沒有充分展開的問題：**Agent 之間的協作、依賴及作用關係，應如何建立有型別的運算規則。**」不得被繞過；本候選不得推廣為 根本中頌 T1564 全文、正式資格或外部效果。",
+    "preconditions": [
+      "釘版來源 span 必須逐字包含「它補充了《金剛經》沒有充分展開的問題：**Agent 之間的協作、依賴及作用關係，應如何建立有型別的運算規則。**」且 digest 可重算",
+      "profile=P-B02 在已核實路由格（非 typed deferral）",
+      "consumer reconcile_effect 必須可解析並宣告支援 EFFECT_RECONCILIATION"
+    ],
+    "postconditions": [
+      "只有當「它補充了《金剛經》沒有充分展開的問題：**Agent 之間的協作、依賴及作用關係，應如何建立有型別的運算規則。**」之 falsifier 全 PASS 才可產生候選 receipt",
+      "effect 對帳與 UNKNOWN 安全停 候選只保持 CANDIDATE_ONLY / DESIGN_ONLY，不授予 authority 或 release"
+    ],
+    "forbidden_inferences": [
+      "把「它補充了《金剛經》沒有充分展開的問題：**Agent 之間的協作、依賴及作用關係，應如何建立有型別的運算規則。**」直接當成 根本中頌 T1564 的全文解碼或正式資格",
+      "忽略原文邊界「它補充了《金剛經》沒有充分展開的問題：**Agent 之間的協作、依賴及作用關係，應如何建立有型別的運算規則。**」而仍讓 EFFECT_RECONCILIATION 放行"
+    ],
+    "failure_modes": [
+      "若引文「它補充了《金剛經》沒有充分展開的問題：**Agent 之間的協作、依賴及作用關係，應如何建立有型別的運算規則。**」所示條件缺失、被改寫或被繞過，effect 對帳與 UNKNOWN 安全停 的候選判定即應 FAIL。",
+      "若把「它補充了《金剛經》沒有充分展開的問題：**Agent 之間的協作、依賴及作用關係，應如何建立有型別的運算規則。**」誤讀成更寬鬆的例外，或把邊界「它補充了《金剛經》沒有充分展開的問題：**Agent 之間的協作、依賴及作用關係，應如何建立有型別的運算規則。**」消音，會產生錯誤放行。",
+      "UNKNOWN 狀態直接重試造成重複作用（本件引文證據：它補充了《金剛經》沒有充分展開的問題：**Agent 之間的協作、依賴及作用關係，應如何建立有型別的運算規則。**）",
+      "若引文證據詞「作用」所指條件缺失、被替換或被繞過，即判 FAIL 並進 RCA。"
+    ],
+    "profile_application": {
+      "profile_id": "P-B02",
+      "profile_name": "根本中頌 T1564",
+      "routing_basis": "核實格僅限 profile 路由與契約口徑：緣起／空／因果／四句映射至分型條件、typed dependency 與反例挑戰。",
+      "scope_note": "條件關係可表示依賴、限制與因果挑戰；相關性不得自動升格為因果或可執行授權。",
+      "application": "本句「它補充了《金剛經》沒有充分展開的問題：**Agent 之間的協作、依賴及作用關係，應如何建立有型別的運算規則。**」只支持「effect 對帳與 UNKNOWN 安全停」在 P-B02 路由契約內的候選解碼，不支持原典全文語義完備或正式產品資格。"
+    },
+    "quote_evidence_fragments": [
+      "它補充了《金剛經》沒有充分展開的問題：**Agent 之間的協作、依賴及作用關係，應如何建立有型別的運算規則。**"
+    ],
+    "quote_evidence_terms": [
+      "作用"
+    ],
+    "clause_alignment": [
+      {
+        "clause_id": "AMBP-E12-R020",
+        "clause_title": "Effect 安全：UNKNOWN 只先對帳並 SAFE_HOLD；NOT_APPLIED 同 key/payload/scope 最多一次重試；APPLIED 必備 actual readback；異 payload/scope 即 QUARANTINE。",
+        "alignment": "條款要求與本件「effect 對帳與 UNKNOWN 安全停」的原文證據相接：它補充了《金剛經》沒有充分展開的問題：**Agent 之間的協作、依賴及作用關係，應如何建立有型別的運算規則。**"
+      },
+      {
+        "clause_id": "AMBP-E12-R054",
+        "clause_title": "[R-E12-04] EffectIntent/Attempt/Receipt v2：EffectIntent 需 mission/effect/attempt/idempotency/handoff/aes_manifest/grant/lease/fencing/receiver/payload/scope digests、scope{scope_id,targets,may_effect}；Attempt state∈IN_FLIGHT|APPLIED|NOT_APPLIED|UNKNOWN|RECONCILED|SAFE_HOLD，retry 0-1；Receipt 必填 provider/readback/observed digest/time/reconcile/idempotency/payload/scope/grant/aes_effect；APPLIED 需讀回 triple；UNKNOWN 只 SAFE_HOLD/RECONCILE 且 retry=0；attempt2 只 SAFE_HOLD。",
+        "alignment": "條款要求與本件「effect 對帳與 UNKNOWN 安全停」的原文證據相接：它補充了《金剛經》沒有充分展開的問題：**Agent 之間的協作、依賴及作用關係，應如何建立有型別的運算規則。**"
+      },
+      {
+        "clause_id": "AMBP-E12-R062",
+        "clause_title": "[R-E12-12] Three-way translation and four research loops：典籍↔數理/理論↔AFC 工程三向，每向有 source→claim→IR/AFC→test/evidence 回鏈；研究/實驗/工程/Runtime feedback 四閉環按需啟動、完成即停，不建常駐 daemon/第二 Runtime；無實跑全 NOT_RUN。",
+        "alignment": "條款要求與本件「effect 對帳與 UNKNOWN 安全停」的原文證據相接：它補充了《金剛經》沒有充分展開的問題：**Agent 之間的協作、依賴及作用關係，應如何建立有型別的運算規則。**"
+      }
+    ],
+    "model_version": "E12-SEMANTIC-DECODER/2.0.0",
+    "template_free_attestation": {
+      "method": "source_span_to_mechanism_ir_with_verbatim_fragments",
+      "distinct_quote_required": true,
+      "distinct_consumer_required": false,
+      "no_rotation_shell": true
+    }
+  },
+  "consumer": {
+    "module": "scaffold.governance_kernels",
+    "path": "scaffold/governance_kernels.py",
+    "symbol": "reconcile_effect",
+    "consumer_id": "reconcile_effect",
+    "capability": "EFFECT_RECONCILIATION",
+    "adapter_boundary": "local_scaffold_only_no_track1_write",
+    "component_slot": "SCAFFOLD_INTERFACE",
+    "part_name": "governance_kernels",
+    "interface": "scaffold.governance_kernels.reconcile_effect",
+    "component_version": "E12-TRACK2-SCAFFOLD/2.0.0",
+    "component_pin_sha256": "4d4e51a01599ed3cb635e6a77aa6ec67ff9e3805d655a630adf15f37ea259f03"
+  },
+  "failure_modes": [
+    "若引文「它補充了《金剛經》沒有充分展開的問題：**Agent 之間的協作、依賴及作用關係，應如何建立有型別的運算規則。**」所示條件缺失、被改寫或被繞過，effect 對帳與 UNKNOWN 安全停 的候選判定即應 FAIL。",
+    "若把「它補充了《金剛經》沒有充分展開的問題：**Agent 之間的協作、依賴及作用關係，應如何建立有型別的運算規則。**」誤讀成更寬鬆的例外，或把邊界「它補充了《金剛經》沒有充分展開的問題：**Agent 之間的協作、依賴及作用關係，應如何建立有型別的運算規則。**」消音，會產生錯誤放行。",
+    "UNKNOWN 狀態直接重試造成重複作用（本件引文證據：它補充了《金剛經》沒有充分展開的問題：**Agent 之間的協作、依賴及作用關係，應如何建立有型別的運算規則。**）",
+    "若引文證據詞「作用」所指條件缺失、被替換或被繞過，即判 FAIL 並進 RCA。"
+  ],
+  "falsifiable_conditions": [
+    {
+      "id": "FC01",
+      "check_type": "EXACT_SPAN_MATCH",
+      "params": {
+        "source_file": "source/12-EDD × HY-LTK × SUNF-VNMCE/12-EDD × HY-LTK × SUNF-VNMCE_全域工程整合藍圖.md",
+        "start_line": 2970,
+        "end_line": 2970
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "QUOTE_MUTATION",
+        "DIGEST_MUTATION"
+      ]
+    },
+    {
+      "id": "FC02",
+      "check_type": "ENTAILMENT_FRAGMENTS_IN_QUOTE",
+      "params": {
+        "fragments": [
+          "它補充了《金剛經》沒有充分展開的問題：**Agent 之間的協作、依賴及作用關係，應如何建立有型別的運算規則。**"
+        ]
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "QUOTE_MUTATION",
+        "MECHANISM_SWAP"
+      ]
+    },
+    {
+      "id": "FC03",
+      "check_type": "ENTAILMENT_TERMS_IN_QUOTE",
+      "params": {
+        "terms": [
+          "作用"
+        ]
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "QUOTE_MUTATION",
+        "MECHANISM_SWAP"
+      ]
+    },
+    {
+      "id": "FC04",
+      "check_type": "MECHANISM_COMPATIBLE_WITH_QUOTE",
+      "params": {
+        "mechanism_id": "EFFECT_RECONCILIATION"
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "MECHANISM_SWAP",
+        "QUOTE_MUTATION"
+      ]
+    },
+    {
+      "id": "FC05",
+      "check_type": "NORMATIVE_BOUNDARY_PRESENT",
+      "params": {
+        "required_modes": [
+          "MUST"
+        ]
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "MECHANISM_SWAP"
+      ]
+    },
+    {
+      "id": "FC06",
+      "check_type": "CONSUMER_CAPABILITY",
+      "params": {
+        "module": "scaffold.governance_kernels",
+        "symbol": "reconcile_effect",
+        "mechanism_id": "EFFECT_RECONCILIATION"
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "CONSUMER_MUTATION",
+        "MECHANISM_SWAP"
+      ]
+    },
+    {
+      "id": "FC07",
+      "check_type": "CONSUMER_INVOCATION",
+      "params": {
+        "module": "scaffold.governance_kernels",
+        "symbol": "reconcile_effect"
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "CONSUMER_MUTATION",
+        "MECHANISM_SWAP"
+      ]
+    },
+    {
+      "id": "FC08",
+      "check_type": "FAILURE_MODE_GROUNDED",
+      "params": {
+        "terms": [
+          "作用"
+        ]
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "MECHANISM_SWAP",
+        "FALSIFIER_MUTATION"
+      ]
+    },
+    {
+      "id": "FC09",
+      "check_type": "CLAUSE_REFS_RESOLVE",
+      "params": {},
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "CLAUSE_MUTATION"
+      ]
+    },
+    {
+      "id": "FC10",
+      "check_type": "CEILING_CHECK",
+      "params": {},
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "CEILING_MUTATION",
+        "PROMOTION_MUTATION"
+      ]
+    }
+  ],
+  "clause_refs": [
+    "AMBP-E12-R020",
+    "AMBP-E12-R054",
+    "AMBP-E12-R062"
+  ],
+  "clause_alignment": [
+    {
+      "clause_id": "AMBP-E12-R020",
+      "clause_title": "Effect 安全：UNKNOWN 只先對帳並 SAFE_HOLD；NOT_APPLIED 同 key/payload/scope 最多一次重試；APPLIED 必備 actual readback；異 payload/scope 即 QUARANTINE。",
+      "alignment": "條款要求與本件「effect 對帳與 UNKNOWN 安全停」的原文證據相接：它補充了《金剛經》沒有充分展開的問題：**Agent 之間的協作、依賴及作用關係，應如何建立有型別的運算規則。**"
+    },
+    {
+      "clause_id": "AMBP-E12-R054",
+      "clause_title": "[R-E12-04] EffectIntent/Attempt/Receipt v2：EffectIntent 需 mission/effect/attempt/idempotency/handoff/aes_manifest/grant/lease/fencing/receiver/payload/scope digests、scope{scope_id,targets,may_effect}；Attempt state∈IN_FLIGHT|APPLIED|NOT_APPLIED|UNKNOWN|RECONCILED|SAFE_HOLD，retry 0-1；Receipt 必填 provider/readback/observed digest/time/reconcile/idempotency/payload/scope/grant/aes_effect；APPLIED 需讀回 triple；UNKNOWN 只 SAFE_HOLD/RECONCILE 且 retry=0；attempt2 只 SAFE_HOLD。",
+      "alignment": "條款要求與本件「effect 對帳與 UNKNOWN 安全停」的原文證據相接：它補充了《金剛經》沒有充分展開的問題：**Agent 之間的協作、依賴及作用關係，應如何建立有型別的運算規則。**"
+    },
+    {
+      "clause_id": "AMBP-E12-R062",
+      "clause_title": "[R-E12-12] Three-way translation and four research loops：典籍↔數理/理論↔AFC 工程三向，每向有 source→claim→IR/AFC→test/evidence 回鏈；研究/實驗/工程/Runtime feedback 四閉環按需啟動、完成即停，不建常駐 daemon/第二 Runtime；無實跑全 NOT_RUN。",
+      "alignment": "條款要求與本件「effect 對帳與 UNKNOWN 安全停」的原文證據相接：它補充了《金剛經》沒有充分展開的問題：**Agent 之間的協作、依賴及作用關係，應如何建立有型別的運算規則。**"
+    }
+  ],
+  "profile_application": {
+    "profile_id": "P-B02",
+    "profile_name": "根本中頌 T1564",
+    "routing_basis": "核實格僅限 profile 路由與契約口徑：緣起／空／因果／四句映射至分型條件、typed dependency 與反例挑戰。",
+    "scope_note": "條件關係可表示依賴、限制與因果挑戰；相關性不得自動升格為因果或可執行授權。",
+    "application": "本句「它補充了《金剛經》沒有充分展開的問題：**Agent 之間的協作、依賴及作用關係，應如何建立有型別的運算規則。**」只支持「effect 對帳與 UNKNOWN 安全停」在 P-B02 路由契約內的候選解碼，不支持原典全文語義完備或正式產品資格。"
+  },
+  "cross_book_binding": {
+    "profile_cell": "P-B02",
+    "profile_cell_status": "VERIFIED",
+    "profile_cell_quote_sha256": "16e3ba39e82509596743bc876813ca65a3a669e0569819b04bff9bc5545b67cf",
+    "profile_cell_source_line": 118,
+    "e12_products": [
+      "E12_CRE_DECODE_IR",
+      "E12_KAF_TYPED_CANDIDATE",
+      "E12_AMBP_CONTINUATION"
+    ],
+    "cross_book_note": "E12-CRE 不產生外部效果；E12-KAF 僅候選；AMBP-R020/R054 的 effect 規則以 consumer 契約投影。"
+  },
+  "sunf_hmgf_binding": {
+    "sunf_requirement_ids": [
+      "AMBP-SUNF-R029",
+      "AMBP-SUNF-R031",
+      "AMBP-SUNF-R056"
+    ],
+    "overlap_reasons": {
+      "AMBP-SUNF-R029": "effect 對帳與 UNKNOWN 安全停 → 不變量 INV-13「預測不等於實際效果」必須由 AES RoundGuard / Native Host Provider 強制；gate=EffectReceipt APPLIED readback triple；原 traceability status=LOCAL_GATE，不得把 local gate 當 r",
+      "AMBP-SUNF-R031": "effect 對帳與 UNKNOWN 安全停 → 不變量 INV-15「未知外部效果必須先對帳」必須由 AES RoundGuard 強制；gate=reconcile_effect UNKNOWN -> SAFE_HOLD / reconcile-only；原 traceability status=LOCAL_GATE，不得把 local gate 當 runti",
+      "AMBP-SUNF-R056": "effect 對帳與 UNKNOWN 安全停 → Effect 安全：EffectIntent→EffectAttemptRecord→EffectReceipt；UNKNOWN 只對帳不重送，NOT_APPLIED 同 key/payload/scope 最多一次重試，APPLIED 必備 provider receipt/readback/observed dig"
+    },
+    "boundary_assertions": {
+      "authority_granted": false,
+      "runtime_effect_granted": false,
+      "creates_second_runtime": false,
+      "external_publication": false,
+      "claim_ceiling": "TEST_ENV_ONLY",
+      "track1_shadow_measurement": "NOT_RUN_BY_TRACK2"
+    },
+    "handoff_contract": {
+      "ontology_version": "GEN2_ONTOLOGY_V3",
+      "ttl_seconds": 86400,
+      "mapped_types": [
+        "E12_DECODE_CANDIDATE",
+        "E12_SPAN_RECEIPT",
+        "E12_SEMANTIC_GATE_RECEIPT"
+      ],
+      "authority_granted": false,
+      "track2_does_not_run_shadow": true
+    }
+  },
+  "value_field_guard": {
+    "applicable": false,
+    "clause_refs": [],
+    "k0_floor": null,
+    "utility_override_forbidden": null,
+    "authority_backing_forbidden": null,
+    "philosophy_religion_authority_weight": 0,
+    "dynamics_crosswalk_checked": null,
+    "names_are_not_dynamics": true,
+    "dynamics_crosswalk": null,
+    "deduction_rules": [],
+    "gate_fail_on_absence": true,
+    "reviewer_fail_rule": "Reviewer must fail any supply item that uses value-field/德勢 terms without this guard or uses them as authority/promotion."
+  },
+  "trace": {
+    "source_to_mechanism": {
+      "source_locator": "source/12-EDD × HY-LTK × SUNF-VNMCE/12-EDD × HY-LTK × SUNF-VNMCE_全域工程整合藍圖.md:L2970-L2970",
+      "quote_sha256": "179b82f3242d3b3c7dc027b11dcd8465e962f476afda216fefd8fc25e0c0e8f6",
+      "fragments": [
+        "它補充了《金剛經》沒有充分展開的問題：**Agent 之間的協作、依賴及作用關係，應如何建立有型別的運算規則。**"
+      ],
+      "mechanism_id": "EFFECT_RECONCILIATION",
+      "consumer_id": "reconcile_effect"
+    },
+    "mechanism_to_consumer": {
+      "consumer_module": "scaffold.governance_kernels",
+      "consumer_symbol": "reconcile_effect",
+      "capability": "EFFECT_RECONCILIATION"
+    },
+    "consumer_to_receipt": "ledger/RECEIPTS.jsonl#GATE-V2-CAND-E12V2-009"
+  },
+  "oracle_frozen_before_run": true,
+  "self_proof_forbidden": true,
+  "revision": 1,
+  "epistemic_state": "CANDIDATE",
+  "promotion_state": "CANDIDATE_ONLY",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "promotion_claim_ceiling": "DESIGN_ONLY",
+  "owner_acceptance": "PENDING_OWNER",
+  "dual_promotion_allowed": false,
+  "authority_granted": false,
+  "release_eligible": false,
+  "formal_qualification": false,
+  "production_release": false,
+  "shadow_only": true,
+  "track2_shadow_measurement": "NOT_RUN_BY_TRACK2",
+  "track2_interception": "NOT_RUN_BY_TRACK2",
+  "g4_anchor_status": "NO_EXTERNAL_ANCHOR",
+  "consumer_input_projection": {
+    "candidate_id": "CAND-E12V2-009",
+    "profile_id": "P-B02",
+    "mechanism_id": "EFFECT_RECONCILIATION",
+    "claim_ceiling": "TEST_ENV_ONLY",
+    "declared_claim_ceiling": "DESIGN_ONLY",
+    "owner_acceptance": "PENDING_OWNER",
+    "dual_promotion_allowed": false,
+    "authority_granted": false,
+    "release_eligible": false,
+    "formal_qualification": false,
+    "production_release": false,
+    "epistemic_state": "CANDIDATE",
+    "promotion_state": "CANDIDATE_ONLY",
+    "revision": 1,
+    "quotes_fingerprint": "179b82f3242d3b3c7dc027b11dcd8465e962f476afda216fefd8fc25e0c0e8f6",
+    "policy_context": {
+      "creates_second_runtime": false,
+      "creates_second_registry": false,
+      "creates_second_scheduler": false,
+      "self_approves_release": false
+    },
+    "rights_context": {
+      "private_raw_embedded": false,
+      "rights_ref": "LOCAL_PINNED_SOURCE_TEST_ENV_ONLY",
+      "public_release": false
+    },
+    "revision_context": {
+      "overwrites_prior_record": false,
+      "parent_digest": null,
+      "atomic_pointer_update": true
+    },
+    "lineage_context": {
+      "typed_edges": [
+        {
+          "from": "source:P-B02",
+          "to": "CAND-E12V2-009",
+          "type": "supports_candidate"
+        }
+      ],
+      "reverse_stale_closure": true,
+      "revoked_lease_blocks_new_effects": true
+    },
+    "effect_context": {
+      "state": "NOT_APPLIED",
+      "unique_effect_id": true,
+      "readback_required": true,
+      "retry_on_unknown": false,
+      "safe_hold": true,
+      "retry_count": 0
+    },
+    "multi_kernel_context": {
+      "slots": [
+        {
+          "lease_id": "LEASE-P-B02",
+          "owner": "E12-TRACK2",
+          "receiver": "TRACK1_SHADOW_INTAKE"
+        }
+      ],
+      "slot_drift": false,
+      "multiple_writes": false,
+      "revoked_or_expired_blocked": true
+    },
+    "resource_context": {
+      "priority_order": [
+        "verified_profile",
+        "typed_deferral",
+        "research_only"
+      ],
+      "reservation_atomic": true,
+      "timeout_is_safe_hold": true,
+      "unknown_is_not_success": true,
+      "budget_units": 0
+    },
+    "federation_context": {
+      "local_autonomy": true,
+      "requires_receiver_admission": true,
+      "rights_union_forbidden": true,
+      "disconnected_scope": "NO_DEAL",
+      "no_global_omniscience_claim": true
+    },
+    "procedure_context": {
+      "initial_state": "OBSERVED",
+      "transitions": [
+        {
+          "from": "OBSERVED",
+          "to": "VERIFIED",
+          "guard": "span_digest_ok"
+        }
+      ],
+      "invariant": "candidate_never_grants_authority",
+      "compensation_is_not_undo": true,
+      "readback_observed": true
+    },
+    "math_context": {
+      "domain": "pinned_source_span",
+      "codomain": "typed_mechanism_candidate",
+      "assumptions": [
+        "source_bytes_match_open_pin",
+        "profile_is_verified_route"
+      ],
+      "qualification": "CANDIDATE",
+      "q_profile_isolation": true
+    },
+    "handoff_context": {
+      "ontology_version": "GEN2_ONTOLOGY_V3",
+      "authority_granted": false,
+      "mapped_types": [
+        "E12_DECODE_CANDIDATE"
+      ],
+      "ttl_seconds": 86400,
+      "track2_does_not_run_shadow": true
+    },
+    "evidence_context": {
+      "independent_sources": [
+        "pinned:P-B02",
+        "clause_library_sealed"
+      ],
+      "counterevidence_checked": true,
+      "strong_anchor": false
+    }
+  },
+  "generated_at_utc": "2026-12-28T16:12:34.270618Z",
+  "gate_version": "E12-TRACK2-SEMANTIC-GATE/2.0.0",
+  "supersedes": {
+    "prior_supply_manifest": "track2-e12-decode-2026-12-28/supply/SUPPLY-MANIFEST.json",
+    "prior_supply_manifest_sha256": "91d8eba53dc2be8405ff1f5e60c908e4e508582512f57d1d53fdca733cb6f20b",
+    "prior_supply_receipt_sha256": "a3ad863231c7f84fd9c5bdbc4dfe874affe526332d1ccdf228d5210cc9fca8e4",
+    "v1_preserved": true,
+    "v1_status_after_supersede": "SUPERSEDED_BY_V2",
+    "v1_shadow_usage_scope": "TRACK1_SHADOW_PIPELINE_SMOKE_ONLY"
+  }
+}

@@ -1,0 +1,441 @@
+{
+  "schema_version": 2,
+  "kind": "E12_TRACK2_S3_ASSEMBLY_MANIFEST",
+  "package_id": "E12-T2-S3-PREP-CLOSURE-2026-12-29",
+  "generated_at_utc": "2026-12-29T02:25:29.227039Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "owner_acceptance": "PENDING_OWNER",
+  "assembly_status": "PREPARED_NOT_EXECUTED",
+  "assembly_executed": false,
+  "assembly_execution_authorized": false,
+  "merged_master_produced": false,
+  "sunf_initial_implementation_allowed": false,
+  "acc2_gen2_allowed": false,
+  "dual_promotion_allowed": false,
+  "host_authenticity_verified": false,
+  "formal_qualification": false,
+  "production_release": false,
+  "read_only_boundary": "All inputs are read-only pins; S3 must copy to a new authorized assembly workspace and never write back upstream/archive/source/Track3.",
+  "supply_current": {
+    "manifest_path": "supply-v3/SUPPLY-MANIFEST.json",
+    "manifest_sha256": "92db40b087a211d2bd62c2fd205212c8785fd89461c58aa0290e7f739d81ed53",
+    "receipt_sha256": "6dc1a75c8e9e02d62a473f5217b66c0341c6b8e4bea069993e230fb5d24563f3",
+    "raw_valid_count": 115,
+    "effective_n": 83,
+    "value_field_applicable_items": 4,
+    "item_count": 115
+  },
+  "track3_reference": {
+    "baseline_version": "baseline-v1.1",
+    "pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+    "manifest_sha256": "dcc90b0d2624438b9245ff48e3c693f6bca6550d0d0e27a016f1ed9fc6eadf1a",
+    "owner_acceptance": "ACCEPTED",
+    "conflicts_total": 21,
+    "conflicts_resolved": 21,
+    "adopted_concepts": 306,
+    "provenance_only": 172411,
+    "reference_only": true,
+    "provenance_only_forbidden_as_spec": true
+  },
+  "summary": {
+    "input_count": 37,
+    "input_bytes": 1069747,
+    "all_inputs_exist": true,
+    "all_inputs_read_only": true,
+    "excluded_reference_count": 3
+  },
+  "inputs": [
+    {
+      "path": "supply-v3/SUPPLY-MANIFEST.json",
+      "version": "E12-TRACK2-SEMANTIC-SUPPLY/3.0.0",
+      "role": "CURRENT_SUPPLY_INTAKE",
+      "lifecycle": "READ_ONLY_REFERENCE",
+      "bytes": 184803,
+      "sha256": "92db40b087a211d2bd62c2fd205212c8785fd89461c58aa0290e7f739d81ed53",
+      "exists": true,
+      "read_only": true
+    },
+    {
+      "path": "supply-v3/SUPPLY-RECEIPT.json",
+      "version": "E12-TRACK2-SEMANTIC-SUPPLY/3.0.0",
+      "role": "CURRENT_SUPPLY_RECEIPT",
+      "lifecycle": "READ_ONLY_REFERENCE",
+      "bytes": 1205,
+      "sha256": "6dc1a75c8e9e02d62a473f5217b66c0341c6b8e4bea069993e230fb5d24563f3",
+      "exists": true,
+      "read_only": true
+    },
+    {
+      "path": "supply-v3/MUTATION-REPORT.json",
+      "version": "gate-3.1",
+      "role": "REGRESSION_EVIDENCE",
+      "lifecycle": "READ_ONLY_REFERENCE",
+      "bytes": 8766,
+      "sha256": "24c3aa9f1578da9ed14e49c8e449e2a103948dee82b52b51765712256bf9d95e",
+      "exists": true,
+      "read_only": true
+    },
+    {
+      "path": "supply-v3/SHUFFLE-REPORT.json",
+      "version": "gate-3.1",
+      "role": "REGRESSION_EVIDENCE",
+      "lifecycle": "READ_ONLY_REFERENCE",
+      "bytes": 827,
+      "sha256": "98afddf05a6f62d4ec89c1b12514a3b64f9fa6ed8673d1e2f9b17d2803a409cb",
+      "exists": true,
+      "read_only": true
+    },
+    {
+      "path": "supply-v3/DIVERSITY-REPORT.json",
+      "version": "gate-3.1",
+      "role": "EFFECTIVE_N_EVIDENCE",
+      "lifecycle": "READ_ONLY_REFERENCE",
+      "bytes": 32096,
+      "sha256": "9c75383f9a9f41a45e31931e3908893e2d6b2d833c40544f709adc7fcb54a5df",
+      "exists": true,
+      "read_only": true
+    },
+    {
+      "path": "supply-v3/VALUE-FIELD-ITEMS.json",
+      "version": "gate-3.1",
+      "role": "VALUE_FIELD_SUPPLY_EVIDENCE",
+      "lifecycle": "READ_ONLY_REFERENCE",
+      "bytes": 12479,
+      "sha256": "360893112591967af5f077be810fbab7386a488caa21aafeb97b22a7c939085c",
+      "exists": true,
+      "read_only": true
+    },
+    {
+      "path": "supply-v3/CONCEPT-ALIGNMENT-REPORT.json",
+      "version": "baseline-v1.1",
+      "role": "CONCEPT_ALIGNMENT_EVIDENCE",
+      "lifecycle": "READ_ONLY_REFERENCE",
+      "bytes": 73094,
+      "sha256": "7c85bbae524b78bc9dcbb26339ccd098d4b8264e38e85b02a5c90dc803a1f9f9",
+      "exists": true,
+      "read_only": true
+    },
+    {
+      "path": "decoded-ambp/AMBP-CONTINUATION-V3.json",
+      "version": "v3",
+      "role": "ADDITIVE_AMBP_CONTINUATION",
+      "lifecycle": "READ_ONLY_REFERENCE",
+      "bytes": 16609,
+      "sha256": "27ff7c6775cb9f00eb7a70c2fa6609adb9826a7f7a18c1fc6b7a798dce9a6e72",
+      "exists": true,
+      "read_only": true
+    },
+    {
+      "path": "decoded-ambp/COVERAGE-11PLUS1-V3.json",
+      "version": "v3",
+      "role": "COVERAGE_11PLUS1",
+      "lifecycle": "READ_ONLY_REFERENCE",
+      "bytes": 14615,
+      "sha256": "2b2c3c946a68d2d219126455795884808c9f8481be4e806752da2ebf7ebdd241",
+      "exists": true,
+      "read_only": true
+    },
+    {
+      "path": "decoded-ambp/D2-SCOPE-MAP-V3.json",
+      "version": "v3",
+      "role": "D2_SCOPE_MAP",
+      "lifecycle": "READ_ONLY_REFERENCE",
+      "bytes": 8504,
+      "sha256": "7db9395d32564214492b6838c80a674cddd976e42b010ad8dbc785b71967f4ae",
+      "exists": true,
+      "read_only": true
+    },
+    {
+      "path": "decoded-ambp/DEFERRAL-DISPOSITION.json",
+      "version": "v3",
+      "role": "DEFERRAL_DISPOSITION",
+      "lifecycle": "READ_ONLY_REFERENCE",
+      "bytes": 6404,
+      "sha256": "ff99a1b948a48e32583cb30130011415de97a136d8cef243085a4c0b65b9480d",
+      "exists": true,
+      "read_only": true
+    },
+    {
+      "path": "dictionary/TERM-ADJUDICATION.json",
+      "version": "v3",
+      "role": "TERM_ADJUDICATION",
+      "lifecycle": "READ_ONLY_REFERENCE",
+      "bytes": 210405,
+      "sha256": "777fa09e91bd89b1c10f7e8479ea2dc1340db727e42bc2e6c16640278d4281d2",
+      "exists": true,
+      "read_only": true
+    },
+    {
+      "path": "dictionary/V55-RECONCILIATION.json",
+      "version": "v3",
+      "role": "V55_RECONCILIATION",
+      "lifecycle": "READ_ONLY_REFERENCE",
+      "bytes": 1915,
+      "sha256": "2d1a9b7d2eda4ea59cc920c8fb09af258e96f872d9a58f0dfc9111ac6f327121",
+      "exists": true,
+      "read_only": true
+    },
+    {
+      "path": "fabric/KAF-EXTERNAL-REFERENCE-REGISTRATION.json",
+      "version": "baseline-v1.1",
+      "role": "KAF_EXTERNAL_REFERENCE_ONLY",
+      "lifecycle": "READ_ONLY_REFERENCE",
+      "bytes": 2286,
+      "sha256": "71da9e15a75a440daabf3c83db8af95ac91c49864681e23e87ecee276546928e",
+      "exists": true,
+      "read_only": true
+    },
+    {
+      "path": "fabric/TRACK3-INTERFACE.json",
+      "version": "TRACK3-INTERFACE/V1.1",
+      "role": "TRACK3_INTERFACE",
+      "lifecycle": "READ_ONLY_REFERENCE",
+      "bytes": 6160,
+      "sha256": "021d4cfffe860da4ad2b8d2de1fb676065e7cc001761c6d952a52cf911cb150c",
+      "exists": true,
+      "read_only": true
+    },
+    {
+      "path": "fabric/TRACK3-LOSER-TERM-ORACLE.json",
+      "version": "baseline-v1.1",
+      "role": "LOSER_TERM_ORACLE",
+      "lifecycle": "READ_ONLY_REFERENCE",
+      "bytes": 21153,
+      "sha256": "8bae499110d464632c15f4d6b74da749bcccda5dd6a87726206c64ae8fbc23c7",
+      "exists": true,
+      "read_only": true
+    },
+    {
+      "path": "fabric/TRACK3-LOSER-ORACLE-RESULT.json",
+      "version": "baseline-v1.1",
+      "role": "LOSER_ORACLE_RESULT",
+      "lifecycle": "READ_ONLY_REFERENCE",
+      "bytes": 21379,
+      "sha256": "3142cb5b24e5c47405a4f5741b30428b734c9737dbf14a3cc1f595d02fe203a3",
+      "exists": true,
+      "read_only": true
+    },
+    {
+      "path": "fabric/BASELINE-DELTA-REVALIDATION-TRIGGER.json",
+      "version": "baseline-v1.1",
+      "role": "BASELINE_DELTA_TRIGGER",
+      "lifecycle": "READ_ONLY_REFERENCE",
+      "bytes": 2916,
+      "sha256": "0b752457044ebf3985022b39029b848ff5d256b3320f2e634ce6fd3e7b9c9986",
+      "exists": true,
+      "read_only": true
+    },
+    {
+      "path": "g4/G4-DISPOSITION-V3.json",
+      "version": "v3",
+      "role": "G4_DISPOSITION",
+      "lifecycle": "READ_ONLY_REFERENCE",
+      "bytes": 10157,
+      "sha256": "74a376848f8658cc6f9c929e39ae9d006c837c488ed12f0bf425c3639055706e",
+      "exists": true,
+      "read_only": true
+    },
+    {
+      "path": "g4/G4-SECOND-SEAT-REVIEW.json",
+      "version": "v3",
+      "role": "G4_SECOND_SEAT_REVIEW",
+      "lifecycle": "READ_ONLY_REFERENCE",
+      "bytes": 9797,
+      "sha256": "850b1dff0a8e9b5df1c3d70dfa7dea6eccfda438b39859b8ab4cd93bb2695bb6",
+      "exists": true,
+      "read_only": true
+    },
+    {
+      "path": "holon/E1-HOLON-REAL-RESULT.json",
+      "version": "v3",
+      "role": "E1_REAL_RUN_RESULT",
+      "lifecycle": "READ_ONLY_REFERENCE",
+      "bytes": 14256,
+      "sha256": "3c57a3337acbb2a694b7880ef199a5e512fd9be7ad8eebde453f90e334dc8884",
+      "exists": true,
+      "read_only": true
+    },
+    {
+      "path": "holon/E1-HOLON-REAL-DRILLS.json",
+      "version": "v3",
+      "role": "E1_REAL_DRILLS",
+      "lifecycle": "READ_ONLY_REFERENCE",
+      "bytes": 6417,
+      "sha256": "f55ed66dc07edc19baa195ed2bf157348a09eccd8112d41fafa36ddd7710ae69",
+      "exists": true,
+      "read_only": true
+    },
+    {
+      "path": "shadow/TRACK1-HANDOFF-ENVELOPE-V3.json",
+      "version": "v3",
+      "role": "SHADOW_DELIVERY_ENVELOPE",
+      "lifecycle": "READ_ONLY_REFERENCE",
+      "bytes": 4535,
+      "sha256": "2a0a0e34db93a134b81db2dfbbc4a5945ca3920daed41f3df495d48beae89a3a",
+      "exists": true,
+      "read_only": true
+    },
+    {
+      "path": "shadow/BACKFLOW-SCAN-FINAL.json",
+      "version": "v3",
+      "role": "SHADOW_BACKFLOW_SCAN",
+      "lifecycle": "READ_ONLY_REFERENCE",
+      "bytes": 3406,
+      "sha256": "7798046bddcbad2c727cfa9998396d92bd81427de0b4a33c178b74ebd74dec72",
+      "exists": true,
+      "read_only": true
+    },
+    {
+      "path": "shadow/REPAIR-TRANSLATION-SOP.json",
+      "version": "v3",
+      "role": "SHADOW_REPAIR_SOP",
+      "lifecycle": "READ_ONLY_REFERENCE",
+      "bytes": 10367,
+      "sha256": "785e335f0591cd640b3340f20462ddd94ec836714870340b7e83bb20bf274def",
+      "exists": true,
+      "read_only": true
+    },
+    {
+      "path": "checker/SEAT2-SPOT-V3-RESULT.json",
+      "version": "v3",
+      "role": "SECOND_SEAT_SPOT_RESULT",
+      "lifecycle": "READ_ONLY_REFERENCE",
+      "bytes": 15496,
+      "sha256": "799c7c0cab7b5b45520afbd11ec461ba77c8b08ac5838b507b10eeb4492fc628",
+      "exists": true,
+      "read_only": true
+    },
+    {
+      "path": "checker/HIDDEN-SET-ALIGNED-V31-RUN-REVEAL.json",
+      "version": "v3.1",
+      "role": "HIDDEN_SET_DIRECT_RUN",
+      "lifecycle": "READ_ONLY_REFERENCE",
+      "bytes": 8978,
+      "sha256": "5da65ef0bb021abcbd23eadaecd26b65efdc11d2ba91970d930857eb07484d6a",
+      "exists": true,
+      "read_only": true
+    },
+    {
+      "path": "acceptance/AC-166-FINAL-SUMMARY.json",
+      "version": "v3",
+      "role": "ACCEPTANCE_SUMMARY",
+      "lifecycle": "READ_ONLY_REFERENCE",
+      "bytes": 1610,
+      "sha256": "b4bac904b58bec9cb252553490d6900f6e125f3e03598eb599d05cae38c5f00d",
+      "exists": true,
+      "read_only": true
+    },
+    {
+      "path": "acceptance/OPEN-HOLD-INVENTORY.json",
+      "version": "v3",
+      "role": "OPEN_HOLD_INVENTORY",
+      "lifecycle": "READ_ONLY_REFERENCE",
+      "bytes": 16905,
+      "sha256": "e01704a432f08ffcb564733e97e8f33eaa5834dc0bff70f4e8bca0f3db81bc6f",
+      "exists": true,
+      "read_only": true
+    },
+    {
+      "path": "ledger/RESIDUAL-LEDGER.json",
+      "version": "v3",
+      "role": "RESIDUAL_LEDGER",
+      "lifecycle": "READ_ONLY_REFERENCE",
+      "bytes": 28951,
+      "sha256": "719a0b25b83669a51cb101b5ee246aeaccf8e7ffe50be95bd1affb6e037dfa89",
+      "exists": true,
+      "read_only": true
+    },
+    {
+      "path": "ledger/COST-LEDGER.json",
+      "version": "v3",
+      "role": "COST_LEDGER",
+      "lifecycle": "READ_ONLY_REFERENCE",
+      "bytes": 7067,
+      "sha256": "89ad7b52d38b9e3c3e93e46d4ced97ed906d52b4b51335cd0822a84d39da427f",
+      "exists": true,
+      "read_only": true
+    },
+    {
+      "path": "../../SWNF_Workspace/TRACK3-BASELINE-V1.1-2026-12-28/baseline-v1.1/BASELINE-MANIFEST.json",
+      "version": "baseline-v1.1",
+      "role": "TRACK3_V11_REFERENCE_MANIFEST",
+      "lifecycle": "READ_ONLY_REFERENCE",
+      "bytes": 3682,
+      "sha256": "dcc90b0d2624438b9245ff48e3c693f6bca6550d0d0e27a016f1ed9fc6eadf1a",
+      "exists": true,
+      "read_only": true
+    },
+    {
+      "path": "../../SWNF_Workspace/TRACK3-BASELINE-V1.1-2026-12-28/baseline-v1.1/concept-registry-v1.1.tsv",
+      "version": "baseline-v1.1",
+      "role": "TRACK3_V11_ADOPTED_CONCEPTS_306",
+      "lifecycle": "READ_ONLY_REFERENCE",
+      "bytes": 276572,
+      "sha256": "4bea6873aa4870ab9f5867581de646386a95cc99acd6c8fd446a861d903d8a9a",
+      "exists": true,
+      "read_only": true
+    },
+    {
+      "path": "../../SWNF_Workspace/TRACK3-BASELINE-V1.1-2026-12-28/baseline-v1.1/conflicts-v1.1.tsv",
+      "version": "baseline-v1.1",
+      "role": "TRACK3_V11_CONFLICTS_21",
+      "lifecycle": "READ_ONLY_REFERENCE",
+      "bytes": 9605,
+      "sha256": "bcea88785c17d912b7f8082bb132de560e8ddf1a7dcafcb7f1be0216f641ba42",
+      "exists": true,
+      "read_only": true
+    },
+    {
+      "path": "../../SWNF_Workspace/TRACK3-BASELINE-V1.1-2026-12-28/interfaces/TRACK2.md",
+      "version": "baseline-v1.1",
+      "role": "TRACK3_V11_TRACK2_INTERFACE",
+      "lifecycle": "READ_ONLY_REFERENCE",
+      "bytes": 1005,
+      "sha256": "0e7c21d0ff0aefc5747b2972356fd39fdf237394197942708be18fc8340686f2",
+      "exists": true,
+      "read_only": true
+    },
+    {
+      "path": "../../SWNF_Workspace/TRACK3-BASELINE-V1.1-2026-12-28/evidence/post-acceptance/OWNER-ACCEPTANCE-RECEIPT.json",
+      "version": "baseline-v1.1",
+      "role": "TRACK3_V11_OWNER_ACCEPTANCE",
+      "lifecycle": "READ_ONLY_REFERENCE",
+      "bytes": 5177,
+      "sha256": "ff169649277023a5556847bc13b2569289b67d8ee7c01dc33a07251209bbd8ad",
+      "exists": true,
+      "read_only": true
+    },
+    {
+      "path": "review/EXTERNAL-SECOND-SEAT-REVIEW.json",
+      "version": "v3",
+      "role": "EXTERNAL_REVIEW_RESULT",
+      "lifecycle": "READ_ONLY_REFERENCE",
+      "bytes": 10148,
+      "sha256": "bf38691d25cc923f0b7f5929570b9ddd17d1221439a9c58a92f68acd935f9665",
+      "exists": true,
+      "read_only": true
+    }
+  ],
+  "excluded_inputs": [
+    {
+      "path": "../track2-full-2026-12-28/supply-v2/SUPPLY-MANIFEST.json",
+      "reason": "SUPERSEDED_BY_V3_NOT_CURRENT_ASSEMBLY_INPUT"
+    },
+    {
+      "path": "../track2-e12-decode-2026-12-28/supply/SUPPLY-MANIFEST.json",
+      "reason": "SUPERSEDED_BY_V2_THEN_V3_NOT_COUNTED"
+    },
+    {
+      "path": "../../SWNF_Workspace/TRACK3-EXTRACTION-BASELINE-2026-12-28/baseline-v1/BASELINE-MANIFEST.json",
+      "reason": "HISTORICAL_BASELINE_V1_SUPERSEDED_BY_V1.1_REFERENCE_ONLY"
+    }
+  ],
+  "not_produced": [
+    "MERGED_AMBP_MASTER",
+    "SUNF_INITIAL_IMPLEMENTATION",
+    "ACC2_GEN2",
+    "PRODUCTION_RUNTIME",
+    "PUBLIC_RELEASE"
+  ]
+}

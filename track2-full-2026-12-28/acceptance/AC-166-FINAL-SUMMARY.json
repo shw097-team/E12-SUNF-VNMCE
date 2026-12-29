@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "kind": "E12_TRACK2_AC166_FINAL_SUMMARY",
+  "generated_at_utc": "2026-12-28T18:27:01.096149Z",
+  "generated_at_local": "2026-12-29T02:27:01+08:00",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "baseline_total": 166,
+  "baseline_status_at_freeze_preserved": "166 NOT_RUN in original AMBP reconciliation",
+  "frozen_track2_applicable_denominator": 35,
+  "not_in_track2_scope": 131,
+  "track2_scoped_result_counts": {
+    "NOT_IN_TRACK2_SCOPE": 131,
+    "PASS": 35
+  },
+  "track2_applicable_pass": 35,
+  "track2_applicable_fail": 0,
+  "track2_applicable_not_run": 0,
+  "acceptance_complete_on_frozen_track2_denominator": true,
+  "full_ambp_product_acceptance_claimed": false,
+  "unit_tests_ok": true,
+  "notes": [
+    "Track2-scoped executable checks are local deterministic checks, not product qualification.",
+    "All 166 AMBP baseline acceptance cases remain NOT_RUN in the original reaudit ledger; original fixtures and case IDs are preserved.",
+    "Any applicable NOT_RUN or FAIL prevents claiming acceptance complete on the Track2 denominator."
+  ],
+  "files": {
+    "status_tsv": {
+      "path": "acceptance/AC-166-FINAL-STATUS.tsv",
+      "sha256": "374cb69760a115f72264b36835808fac2fe2e6584e5765138e6a3093d37999a8"
+    },
+    "traceability_tsv": {
+      "path": "acceptance/AC-166-FINAL-TRACEABILITY.tsv",
+      "sha256": "71a53c5f6f750ab874046700e68f8bb6391bd779e45810178d615520135d0c3f"
+    },
+    "denominator_freeze": {
+      "path": "acceptance/APPLICABLE-DENOMINATOR-FREEZE.json",
+      "sha256": "c4a8b2a0b3a2f41546ffd35542df34faae0ae9992536b26e594c1bf4c9c4b863"
+    }
+  }
+}

@@ -1,0 +1,522 @@
+{
+  "schema_version": 1,
+  "kind": "E12_TRACK2_V2_SELECTION",
+  "generated_at_utc": "2026-12-28T17:10:55.637310Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "semantic_audit_ref": {
+    "input": "review/PROVISIONAL-74.json",
+    "audit": "review/PROVISIONAL-AUDIT.json",
+    "audit_sha256": "fb649481c8a0ada7108b9c73afff6dcd2e31a9c19a68a1bedcba0150a6936274"
+  },
+  "selection_report": {
+    "mode": "strict_semantic_audit_pass_subset",
+    "audited_source_count": 74,
+    "audit_pass_count": 47,
+    "audit_flag_count": 27,
+    "production_target": 47,
+    "by_profile": {
+      "P-B01": 5,
+      "P-B02": 5,
+      "P-B03": 9,
+      "P-B04": 4,
+      "P-B05": 4,
+      "P-B06": 7,
+      "P-B08": 5,
+      "P-S12": 8
+    },
+    "by_mechanism": {
+      "NON_EQUIVALENCE_GUARD": 10,
+      "PROFILE_NAMESPACE_ROUTING": 2,
+      "RIGHTS_PRIVATE_ISOLATION": 1,
+      "RESEARCH_CANDIDATE_ONLY": 4,
+      "FAIL_CLOSED_EVIDENCE": 2,
+      "JIT_RESOURCE_PRIORITY": 1,
+      "FALSIFIABLE_ORACLE": 1,
+      "PROMOTION_SEPARATION": 2,
+      "APPEND_ONLY_LINEAGE": 2,
+      "HOLON_FEDERATION": 3,
+      "RECEIVER_CONSUMER_BINDING": 2,
+      "TYPED_CONTRACT_BOUNDARY": 2,
+      "EFFECT_RECONCILIATION": 4,
+      "FSM_PROC": 1,
+      "TYPED_EDGE_STALE_CLOSURE": 1,
+      "AUTHORITY_SEPARATION": 1,
+      "MULTI_KERNEL_SLOT_LEASE": 2,
+      "MATH_DOMAIN_GUARD": 5,
+      "CLAIM_CEILING_GUARD": 1
+    },
+    "note": "74 is an intake threshold not a production quota; 27 flagged items are excluded rather than templated/replaced; Track1 74 claim remains UNKNOWN."
+  },
+  "candidates": [
+    {
+      "profile_id": "P-B01",
+      "mechanism_id": "NON_EQUIVALENCE_GUARD",
+      "source_file": "source/12-EDD × HY-LTK × SUNF-VNMCE/12-EDD × HY-LTK × SUNF-VNMCE_全域工程整合藍圖.md",
+      "start_line": 285,
+      "end_line": 285,
+      "quote": "圖為責任/data flow，不是新增中央服務。AES 工程治理屬施工 control plane，不替換 SUNF VNMCE Runtime；FDE 操作 native 外部宿主只按 grants；GENIE MAKER/FCFM/SREM 為運行內能力演化候選，不自動改 K0、Oracle 或施工規格。",
+      "source_candidate_id": "CAND-E12V2-001",
+      "semantic_audit": "PASS"
+    },
+    {
+      "profile_id": "P-B01",
+      "mechanism_id": "NON_EQUIVALENCE_GUARD",
+      "source_file": "source/12-EDD × HY-LTK × SUNF-VNMCE/12-EDD × HY-LTK × SUNF-VNMCE_全域工程整合藍圖.md",
+      "start_line": 2945,
+      "end_line": 2945,
+      "quote": "角色可以變化，實例身份及責任歷史不能任意消失。",
+      "source_candidate_id": "CAND-E12V2-002",
+      "semantic_audit": "PASS"
+    },
+    {
+      "profile_id": "P-B01",
+      "mechanism_id": "NON_EQUIVALENCE_GUARD",
+      "source_file": "source/12-EDD × HY-LTK × SUNF-VNMCE/12-EDD × HY-LTK × SUNF-VNMCE_全域工程整合藍圖.md",
+      "start_line": 2947,
+      "end_line": 2947,
+      "quote": "這意味 Agent、Sub-agent、Swarm 不應全部設計成固定階級，而應由 JIT 根據當前目標、能力及治理契約生成適當的協作組織。",
+      "source_candidate_id": "CAND-E12V2-003",
+      "semantic_audit": "PASS"
+    },
+    {
+      "profile_id": "P-B01",
+      "mechanism_id": "PROFILE_NAMESPACE_ROUTING",
+      "source_file": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+      "start_line": 304,
+      "end_line": 304,
+      "quote": "|EDD-D01|legacy identity append-only，兩 Profile add，no rewrite|舊 E10 read view|",
+      "source_candidate_id": "CAND-E12V2-005",
+      "semantic_audit": "PASS"
+    },
+    {
+      "profile_id": "P-B01",
+      "mechanism_id": "RIGHTS_PRIVATE_ISOLATION",
+      "source_file": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+      "start_line": 6283,
+      "end_line": 6283,
+      "quote": "| 3. 善根准入 | WorkOrder/trace/outcome digest, source families, rights/consent, sanitization, contamination, retention, revocation | SWNDF；不允許未授權 teacher outputs、PII、secret、prompt injection；QUARANTINE/REJECT，失敗另分支 |",
+      "source_candidate_id": "CAND-E12V2-006",
+      "semantic_audit": "PASS"
+    },
+    {
+      "profile_id": "P-B02",
+      "mechanism_id": "PROFILE_NAMESPACE_ROUTING",
+      "source_file": "source/12-EDD × HY-LTK × SUNF-VNMCE/12-EDD × HY-LTK × SUNF-VNMCE_全域工程整合藍圖.md",
+      "start_line": 139,
+      "end_line": 139,
+      "quote": "- R01｜在同一 CTFE Core 上接 HY-LTK reference profile，保有 LEX/REL/PAT/ARC schema、revision、dependency、stale、source locator 與 private/public 分離。不是重寫十/十一套引擎。來源 OI01、P21 §4。",
+      "source_candidate_id": "CAND-E12V2-007",
+      "semantic_audit": "PASS"
+    },
+    {
+      "profile_id": "P-B02",
+      "mechanism_id": "RESEARCH_CANDIDATE_ONLY",
+      "source_file": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+      "start_line": 203,
+      "end_line": 203,
+      "quote": "每項皆 candidate family，不是已取得原文段落證明。共同入參 scope/owner policy/version/evidence/oracle/budget，hard constraints 先檢驗；所有 code ref 必實際 pinned，無則 RESEARCH。",
+      "source_candidate_id": "CAND-E12V2-011",
+      "semantic_audit": "PASS"
+    },
+    {
+      "profile_id": "P-B02",
+      "mechanism_id": "RESEARCH_CANDIDATE_ONLY",
+      "source_file": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+      "start_line": 5473,
+      "end_line": 5473,
+      "quote": "全部新增第三方保留 UNVERIFIED 工具准入狀態；先使用已知標準函式庫示例與原有經核准能力，正式 pin 由 FDE 讀回 repo lock + upstream releases/security advisories + 獨立測試。依賴不可在研究階段自動安裝，未 pin 禁止生產發佈。",
+      "source_candidate_id": "CAND-E12V2-014",
+      "semantic_audit": "PASS"
+    },
+    {
+      "profile_id": "P-B02",
+      "mechanism_id": "FAIL_CLOSED_EVIDENCE",
+      "source_file": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+      "start_line": 7389,
+      "end_line": 7389,
+      "quote": "|邏輯固定點/互斥|SCC 分解，單調有限格可 fixed-point；一般用 SAT/SMT，另查 uniqueness/termination|UNSAT 或候選；solver UNKNOWN → HOLD|",
+      "source_candidate_id": "CAND-E12V2-015",
+      "semantic_audit": "PASS"
+    },
+    {
+      "profile_id": "P-B02",
+      "mechanism_id": "JIT_RESOURCE_PRIORITY",
+      "source_file": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+      "start_line": 7418,
+      "end_line": 7418,
+      "quote": "3. **Compute**：QSRF 從有限 candidates、qualified slots 及目前協議建立 constraints，排序候選，包含 Continue/no action；驗證安全轉換、資源/義務、共同見證；不可解/timeout/unknown 走降級。",
+      "source_candidate_id": "CAND-E12V2-016",
+      "semantic_audit": "PASS"
+    },
+    {
+      "profile_id": "P-B03",
+      "mechanism_id": "NON_EQUIVALENCE_GUARD",
+      "source_file": "source/12-EDD × HY-LTK × SUNF-VNMCE/12-EDD × HY-LTK × SUNF-VNMCE_全域工程整合藍圖.md",
+      "start_line": 256,
+      "end_line": 256,
+      "quote": "|小/大模型訓練|模型架構、資料、loss、optimizer、compute、weights|dataset consent、eval holdout、重複實驗、資源；不是 Skill 的直接蒸餾|",
+      "source_candidate_id": "CAND-E12V2-017",
+      "semantic_audit": "PASS"
+    },
+    {
+      "profile_id": "P-B03",
+      "mechanism_id": "RESEARCH_CANDIDATE_ONLY",
+      "source_file": "source/12-EDD × HY-LTK × SUNF-VNMCE/12-EDD × HY-LTK × SUNF-VNMCE_全域工程整合藍圖.md",
+      "start_line": 300,
+      "end_line": 300,
+      "quote": "|afc.proposed|navigator route、math/code contract / cases|candidate AFC，不可 direct effect|",
+      "source_candidate_id": "CAND-E12V2-018",
+      "semantic_audit": "PASS"
+    },
+    {
+      "profile_id": "P-B03",
+      "mechanism_id": "FALSIFIABLE_ORACLE",
+      "source_file": "source/12-EDD × HY-LTK × SUNF-VNMCE/12-EDD × HY-LTK × SUNF-VNMCE_全域工程整合藍圖.md",
+      "start_line": 343,
+      "end_line": 343,
+      "quote": "|Oracle 未凍結或自驗|reject promotion|independent verifier binding|",
+      "source_candidate_id": "CAND-E12V2-019",
+      "semantic_audit": "PASS"
+    },
+    {
+      "profile_id": "P-B03",
+      "mechanism_id": "FAIL_CLOSED_EVIDENCE",
+      "source_file": "source/12-EDD × HY-LTK × SUNF-VNMCE/12-EDD × HY-LTK × SUNF-VNMCE_全域工程整合藍圖.md",
+      "start_line": 565,
+      "end_line": 565,
+      "quote": "|E14 release/evolution R14/R15|all prior + legacy gates PASS exactly, no stale/CR blockers；LKG rollback, authorized promotion, signed receipt|FAIL-CLOSED|",
+      "source_candidate_id": "CAND-E12V2-021",
+      "semantic_audit": "PASS"
+    },
+    {
+      "profile_id": "P-B03",
+      "mechanism_id": "NON_EQUIVALENCE_GUARD",
+      "source_file": "source/12-EDD × HY-LTK × SUNF-VNMCE/12-EDD × HY-LTK × SUNF-VNMCE_全域工程整合藍圖.md",
+      "start_line": 3151,
+      "end_line": 3151,
+      "quote": "**裁決：《法華經》的最重要候選工程責任，是異質方法、能力及工具的目標導向組合，而不只是靜態 Plugin Registry。**",
+      "source_candidate_id": "CAND-E12V2-022",
+      "semantic_audit": "PASS"
+    },
+    {
+      "profile_id": "P-B03",
+      "mechanism_id": "PROMOTION_SEPARATION",
+      "source_file": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+      "start_line": 280,
+      "end_line": 280,
+      "quote": "| Owner/K0|核准 source/scope/oracle/release|缺獨立收據自我升格|",
+      "source_candidate_id": "CAND-E12V2-023",
+      "semantic_audit": "PASS"
+    },
+    {
+      "profile_id": "P-B03",
+      "mechanism_id": "RESEARCH_CANDIDATE_ONLY",
+      "source_file": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+      "start_line": 6284,
+      "end_line": 6284,
+      "quote": "| 4. 能力缺口 | capability need, repeated cost, task suite, baseline model/skill version, failure attribution | D04/FAR/SREM/MAKER；prior art reuse；沒有收益證據只 candidate |",
+      "source_candidate_id": "CAND-E12V2-025",
+      "semantic_audit": "PASS"
+    },
+    {
+      "profile_id": "P-B03",
+      "mechanism_id": "PROMOTION_SEPARATION",
+      "source_file": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+      "start_line": 6287,
+      "end_line": 6287,
+      "quote": "| 7. 升格/成佛 | EvolutionCandidateRecord→PromotionPolicy, required qualification, security/rights, shadow/canary, Owner authority, LKG | H1-16 原 EvolutionHub；不得由 teacher/producer 自批；本包只 PromotionRequest 候選 |",
+      "source_candidate_id": "CAND-E12V2-026",
+      "semantic_audit": "PASS"
+    },
+    {
+      "profile_id": "P-B03",
+      "mechanism_id": "APPEND_ONLY_LINEAGE",
+      "source_file": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+      "start_line": 7335,
+      "end_line": 7335,
+      "quote": "|Agreement lifecycle|既有 change/admission/operational state，非第二 state machine|candidate→reviewed/admitted→active/revision supersedes→closed/revoked/hold；每 rev immutable，已履行義務/歷史保留|",
+      "source_candidate_id": "CAND-E12V2-027",
+      "semantic_audit": "PASS"
+    },
+    {
+      "profile_id": "P-B04",
+      "mechanism_id": "HOLON_FEDERATION",
+      "source_file": "source/12-EDD × HY-LTK × SUNF-VNMCE/12-EDD × HY-LTK × SUNF-VNMCE_全域工程整合藍圖.md",
+      "start_line": 340,
+      "end_line": 340,
+      "quote": "|網路、權威/聯邦斷線|read-only LKG 或 NO_DEAL|fresh witness＋receiver|",
+      "source_candidate_id": "CAND-E12V2-029",
+      "semantic_audit": "PASS"
+    },
+    {
+      "profile_id": "P-B04",
+      "mechanism_id": "NON_EQUIVALENCE_GUARD",
+      "source_file": "source/12-EDD × HY-LTK × SUNF-VNMCE/12-EDD × HY-LTK × SUNF-VNMCE_全域工程整合藍圖.md",
+      "start_line": 6851,
+      "end_line": 6851,
+      "quote": "**本工程中的多宇宙是可形式化的資訊、運算及治理宇宙，不是物理學上平行宇宙存在的證明。**",
+      "source_candidate_id": "CAND-E12V2-031",
+      "semantic_audit": "PASS"
+    },
+    {
+      "profile_id": "P-B04",
+      "mechanism_id": "HOLON_FEDERATION",
+      "source_file": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+      "start_line": 208,
+      "end_line": 208,
+      "quote": "| 華嚴語意宇宙 | compose_world(scope, typed graph, bindings)→compatibility+joint witness→CTFE-HY、FMF | 佛非 oracle；權限不能聯集；有限觀測、去中心化 |",
+      "source_candidate_id": "CAND-E12V2-033",
+      "semantic_audit": "PASS"
+    },
+    {
+      "profile_id": "P-B04",
+      "mechanism_id": "NON_EQUIVALENCE_GUARD",
+      "source_file": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+      "start_line": 6439,
+      "end_line": 6439,
+      "quote": "其中 Universe 並不必然比 Biosphere 擁有更高權限，也不要求所有生態必須形成單一宇宙。",
+      "source_candidate_id": "CAND-E12V2-034",
+      "semantic_audit": "PASS"
+    },
+    {
+      "profile_id": "P-B05",
+      "mechanism_id": "NON_EQUIVALENCE_GUARD",
+      "source_file": "source/12-EDD × HY-LTK × SUNF-VNMCE/12-EDD × HY-LTK × SUNF-VNMCE_全域工程整合藍圖.md",
+      "start_line": 3325,
+      "end_line": 3325,
+      "quote": "最小化的對象是冗餘資料、無效上下文及不必要的操作，而不是必要的治理與驗收。",
+      "source_candidate_id": "CAND-E12V2-039",
+      "semantic_audit": "PASS"
+    },
+    {
+      "profile_id": "P-B05",
+      "mechanism_id": "RECEIVER_CONSUMER_BINDING",
+      "source_file": "source/12-EDD × HY-LTK × SUNF-VNMCE/12-EDD × HY-LTK × SUNF-VNMCE_全域工程整合藍圖.md",
+      "start_line": 3432,
+      "end_line": 3432,
+      "quote": "**裁決：《心經》提供最小充分介面及認知辨析原理；《金剛頂經》提供可程序化的操作結構。兩者組合具有工程互補性，而原生工具及接收端的作用契約，是不可省略的落地條件。**",
+      "source_candidate_id": "CAND-E12V2-040",
+      "semantic_audit": "PASS"
+    },
+    {
+      "profile_id": "P-B05",
+      "mechanism_id": "TYPED_CONTRACT_BOUNDARY",
+      "source_file": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+      "start_line": 176,
+      "end_line": 176,
+      "quote": "候選 JSON Schema 應以既有 HY-LTK validator extension 實作；下列是 EDD 外層 envelope 的可執行最小 schema，不是既有完整 JSON Schema 的替代。payload 各 kind 的 schema_ref 必從批准 registry 解析，再執行跨記錄不變量。未取該 registry 時 schema gate HOLD。",
+      "source_candidate_id": "CAND-E12V2-041",
+      "semantic_audit": "PASS"
+    },
+    {
+      "profile_id": "P-B05",
+      "mechanism_id": "TYPED_CONTRACT_BOUNDARY",
+      "source_file": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+      "start_line": 305,
+      "end_line": 305,
+      "quote": "|EDD-D02|type envelope+offline per-kind schemas，no remote ref|停新 schema projection|",
+      "source_candidate_id": "CAND-E12V2-042",
+      "semantic_audit": "PASS"
+    },
+    {
+      "profile_id": "P-B06",
+      "mechanism_id": "EFFECT_RECONCILIATION",
+      "source_file": "source/12-EDD × HY-LTK × SUNF-VNMCE/12-EDD × HY-LTK × SUNF-VNMCE_全域工程整合藍圖.md",
+      "start_line": 341,
+      "end_line": 341,
+      "quote": "|UNKNOWN effect|reconcile only；no retry on UNKNOWN|authoritative NOT_APPLIED 且同 effect ID、至多一重試在驗證 grant 後|",
+      "source_candidate_id": "CAND-E12V2-044",
+      "semantic_audit": "PASS"
+    },
+    {
+      "profile_id": "P-B06",
+      "mechanism_id": "FSM_PROC",
+      "source_file": "source/12-EDD × HY-LTK × SUNF-VNMCE/12-EDD × HY-LTK × SUNF-VNMCE_全域工程整合藍圖.md",
+      "start_line": 3354,
+      "end_line": 3354,
+      "quote": "這種儀軌具有前置條件、次序、角色、行為及成果等程序性特徵，適合轉譯為現代操作契約與有限狀態機，但不是現成的電子執行指令。",
+      "source_candidate_id": "CAND-E12V2-045",
+      "semantic_audit": "PASS"
+    },
+    {
+      "profile_id": "P-B06",
+      "mechanism_id": "EFFECT_RECONCILIATION",
+      "source_file": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+      "start_line": 274,
+      "end_line": 274,
+      "quote": "|EFFECT_REQUESTED/TIMEOUT|existing ECP, grant/fence/receiver|拒不合約；UNKNOWN freeze/readback，不能盲 retry|",
+      "source_candidate_id": "CAND-E12V2-047",
+      "semantic_audit": "PASS"
+    },
+    {
+      "profile_id": "P-B06",
+      "mechanism_id": "RECEIVER_CONSUMER_BINDING",
+      "source_file": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+      "start_line": 275,
+      "end_line": 275,
+      "quote": "|RECONCILED|receiver authoritative true/false|known applied 不重做；confirmed not applied 才同 id bounded retry 及 fresh grant|",
+      "source_candidate_id": "CAND-E12V2-048",
+      "semantic_audit": "PASS"
+    },
+    {
+      "profile_id": "P-B06",
+      "mechanism_id": "APPEND_ONLY_LINEAGE",
+      "source_file": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+      "start_line": 277,
+      "end_line": 277,
+      "quote": "Event id、aggregate/version、parent digest、payload digest、scope、budget、issuer、time、effect id；同 ID 同 digest no-op，不同 digest quarantine；缺父 HOLD。時間不是因果排序；exact grant before effect。原資產指標更新及 outbox/ledger 原 role，不能假定分散式 exactly-once。",
+      "source_candidate_id": "CAND-E12V2-049",
+      "semantic_audit": "PASS"
+    },
+    {
+      "profile_id": "P-B06",
+      "mechanism_id": "EFFECT_RECONCILIATION",
+      "source_file": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+      "start_line": 296,
+      "end_line": 296,
+      "quote": "| UNKNOWN effect|reconcile only|actual receiver evidence|",
+      "source_candidate_id": "CAND-E12V2-050",
+      "semantic_audit": "PASS"
+    },
+    {
+      "profile_id": "P-B06",
+      "mechanism_id": "EFFECT_RECONCILIATION",
+      "source_file": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+      "start_line": 7422,
+      "end_line": 7422,
+      "quote": "7. **Observe / reconcile**：ONE ECP 收 actual readback；pending/unknown → HOLD/observe/reconcile；known committed 不重做；缺真正證據禁止交付。完成由 TQAEP/Oracle 而非原生 success 標籤決定。",
+      "source_candidate_id": "CAND-E12V2-053",
+      "semantic_audit": "PASS"
+    },
+    {
+      "profile_id": "P-B08",
+      "mechanism_id": "HOLON_FEDERATION",
+      "source_file": "source/12-EDD × HY-LTK × SUNF-VNMCE/12-EDD × HY-LTK × SUNF-VNMCE_全域工程整合藍圖.md",
+      "start_line": 289,
+      "end_line": 289,
+      "quote": "- 保留 canonical/semantic/metaphorical/counterfactual/epistemic 世界分型，單資料權威；實際 X=(S,G,A,H,R,E;B,Theta) 與投影 RPS 不相同，有界觀測不具全局完備性。自治、跨域 lease 與 data sovereignty；聯邦 receiver admission 不允許權限聯集；每個域獨立撤銷、斷線 NO_DEAL。",
+      "source_candidate_id": "CAND-E12V2-054",
+      "semantic_audit": "PASS"
+    },
+    {
+      "profile_id": "P-B08",
+      "mechanism_id": "TYPED_EDGE_STALE_CLOSURE",
+      "source_file": "source/12-EDD × HY-LTK × SUNF-VNMCE/12-EDD × HY-LTK × SUNF-VNMCE_全域工程整合藍圖.md",
+      "start_line": 301,
+      "end_line": 301,
+      "quote": "|source.revised/revoked|唯一資產 writer、old/new digest|transitive STALE，撤 lease、重算、LKG|",
+      "source_candidate_id": "CAND-E12V2-055",
+      "semantic_audit": "PASS"
+    },
+    {
+      "profile_id": "P-B08",
+      "mechanism_id": "AUTHORITY_SEPARATION",
+      "source_file": "source/12-EDD × HY-LTK × SUNF-VNMCE/12-EDD × HY-LTK × SUNF-VNMCE_全域工程整合藍圖.md",
+      "start_line": 369,
+      "end_line": 369,
+      "quote": "|E12-ADR-10|AES control plane & FDE writer, no duplicate authority|E11；revoke grant/lease|",
+      "source_candidate_id": "CAND-E12V2-056",
+      "semantic_audit": "PASS"
+    },
+    {
+      "profile_id": "P-B08",
+      "mechanism_id": "MULTI_KERNEL_SLOT_LEASE",
+      "source_file": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+      "start_line": 212,
+      "end_line": 212,
+      "quote": "| 大妙多 Kernel | bind_kernels(need,slots,owner,leases)→typed capability matching+admit each domain→existing ECP/PEP | 拒絕 slot 漂移、多寫、過期/撤權 |",
+      "source_candidate_id": "CAND-E12V2-057",
+      "semantic_audit": "PASS"
+    },
+    {
+      "profile_id": "P-B08",
+      "mechanism_id": "MULTI_KERNEL_SLOT_LEASE",
+      "source_file": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+      "start_line": 295,
+      "end_line": 295,
+      "quote": "| local scope deny/partition/lease expired|NO_DEAL/read-only|receiver local admission & fence|",
+      "source_candidate_id": "CAND-E12V2-058",
+      "semantic_audit": "PASS"
+    },
+    {
+      "profile_id": "P-S12",
+      "mechanism_id": "MATH_DOMAIN_GUARD",
+      "source_file": "source/12-EDD × HY-LTK × SUNF-VNMCE/12-EDD × HY-LTK × SUNF-VNMCE_全域工程整合藍圖.md",
+      "start_line": 192,
+      "end_line": 192,
+      "quote": "|D4 math|IR3 → typed math model / optional IR4-Q（只 Q Profile）|domain/codomain、assumptions/units、exact/numeric proof status|",
+      "source_candidate_id": "CAND-E12V2-060",
+      "semantic_audit": "PASS"
+    },
+    {
+      "profile_id": "P-S12",
+      "mechanism_id": "MATH_DOMAIN_GUARD",
+      "source_file": "source/12-EDD × HY-LTK × SUNF-VNMCE/12-EDD × HY-LTK × SUNF-VNMCE_全域工程整合藍圖.md",
+      "start_line": 206,
+      "end_line": 206,
+      "quote": "|Jacobian|J=f'(x) 或映射的偏導矩陣，domain/codomain/differentiability、採樣點；離散格點使用明確 finite difference 或圖算子|Owner「Jacobian的晶格理論」指涉未唯一核准；候選 Jacobian matrix、Jacobian variety/lattice、離散模型及數學物件分開；CKRS 尋原始 paper/author/formula；CR06|",
+      "source_candidate_id": "CAND-E12V2-061",
+      "semantic_audit": "PASS"
+    },
+    {
+      "profile_id": "P-S12",
+      "mechanism_id": "MATH_DOMAIN_GUARD",
+      "source_file": "source/12-EDD × HY-LTK × SUNF-VNMCE/12-EDD × HY-LTK × SUNF-VNMCE_全域工程整合藍圖.md",
+      "start_line": 208,
+      "end_line": 208,
+      "quote": "|ER=EPR/全息|特定物理模型、邊界/子區域/可觀察量與重建假設，研究 Q|不是普遍可證通信或任意局部還原；不需要生產 runtime 信仰理論|",
+      "source_candidate_id": "CAND-E12V2-062",
+      "semantic_audit": "PASS"
+    },
+    {
+      "profile_id": "P-S12",
+      "mechanism_id": "MATH_DOMAIN_GUARD",
+      "source_file": "source/12-EDD × HY-LTK × SUNF-VNMCE/12-EDD × HY-LTK × SUNF-VNMCE_全域工程整合藍圖.md",
+      "start_line": 217,
+      "end_line": 217,
+      "quote": "|DEF-01 QF05 不同維度量子狀態|比較前驗 domain/codomain/dimension，拒絕 broadcasting|T-DIM 正反例、非法 Hilbert dim|",
+      "source_candidate_id": "CAND-E12V2-065",
+      "semantic_audit": "PASS"
+    },
+    {
+      "profile_id": "P-S12",
+      "mechanism_id": "CLAIM_CEILING_GUARD",
+      "source_file": "source/12-EDD × HY-LTK × SUNF-VNMCE/12-EDD × HY-LTK × SUNF-VNMCE_全域工程整合藍圖.md",
+      "start_line": 3523,
+      "end_line": 3523,
+      "quote": "但 T0965 的宗教悉地或神通成就敘述，不能直接作為現代軟體、物理效能或 RSI 成功的客觀證據。",
+      "source_candidate_id": "CAND-E12V2-070",
+      "semantic_audit": "PASS"
+    },
+    {
+      "profile_id": "P-S12",
+      "mechanism_id": "NON_EQUIVALENCE_GUARD",
+      "source_file": "source/12-EDD × HY-LTK × SUNF-VNMCE/12-EDD × HY-LTK × SUNF-VNMCE_全域工程整合藍圖.md",
+      "start_line": 3540,
+      "end_line": 3540,
+      "quote": "以上配對沿用既有專案 `HQMCF-QFC V7.0-MCF_藍圖` §4.3 的研究映射，不等於原典已證實這些現代量子或 AI 運算函數。",
+      "source_candidate_id": "CAND-E12V2-071",
+      "semantic_audit": "PASS"
+    },
+    {
+      "profile_id": "P-S12",
+      "mechanism_id": "NON_EQUIVALENCE_GUARD",
+      "source_file": "source/12-EDD × HY-LTK × SUNF-VNMCE/12-EDD × HY-LTK × SUNF-VNMCE_全域工程整合藍圖.md",
+      "start_line": 4905,
+      "end_line": 4905,
+      "quote": "**反向推演不等於物理時間倒流，Adjoint 不必然是逆函數，補償操作也不應刪除已發生的事件歷史。**",
+      "source_candidate_id": "CAND-E12V2-072",
+      "semantic_audit": "PASS"
+    },
+    {
+      "profile_id": "P-S12",
+      "mechanism_id": "MATH_DOMAIN_GUARD",
+      "source_file": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+      "start_line": 6892,
+      "end_line": 6892,
+      "quote": "E10-SUNF 應透過共同型別及契約，使用已合格的 QFC 算子，並保持經典 R-profile 與量子 Q-profile 的研究分型。",
+      "source_candidate_id": "CAND-E12V2-074",
+      "semantic_audit": "PASS"
+    }
+  ]
+}

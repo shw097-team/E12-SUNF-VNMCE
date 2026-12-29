@@ -1,0 +1,121 @@
+{
+  "schema_version": 2,
+  "kind": "E12_TRACK2_S3_CONFLICT_GAP_LIST",
+  "package_id": "E12-T2-S3-PREP-CLOSURE-2026-12-29",
+  "generated_at_utc": "2026-12-29T02:25:29.227039Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "owner_acceptance": "PENDING_OWNER",
+  "assembly_executed": false,
+  "merged_master_produced": false,
+  "summary": {
+    "total_items": 10,
+    "closed_count": 0,
+    "blocking_for_s3_prep_count": 0,
+    "blocking_for_actual_assembly_execution_count": 1,
+    "note": "All skipped closures are typed/declared and evidence-bound; actual assembly remains blocked on Owner authorization."
+  },
+  "items": [
+    {
+      "id": "CG-01",
+      "type": "TYPED_DEFERRAL",
+      "title": "P-B07/P-D09/P-D10/P-D11 remain typed deferral; D2 NO_MAPPING=4/12",
+      "closed": false,
+      "blocking_for_s3_prep": false,
+      "blocking_for_actual_assembly_execution": false,
+      "evidence_ref": "decoded-ambp/DEFERRAL-DISPOSITION.json",
+      "disposition": "KEEP_OPEN_TYPED_NO_FALSE_CLOSURE"
+    },
+    {
+      "id": "CG-02",
+      "type": "NO_STRONG_ANCHOR",
+      "title": "G4: 3 mechanisms no strong anchor; 1 reference-only; all DESIGN_ONLY dual_promotion=false",
+      "closed": false,
+      "blocking_for_s3_prep": false,
+      "blocking_for_actual_assembly_execution": false,
+      "evidence_ref": "g4/G4-DISPOSITION-V3.json",
+      "disposition": "KEEP_OPEN_TYPED_NO_FALSE_CLOSURE"
+    },
+    {
+      "id": "CG-03",
+      "type": "INHERITED_OPEN_HOLD",
+      "title": "12 OPEN_HOLD remain open; 0 closed",
+      "closed": false,
+      "blocking_for_s3_prep": false,
+      "blocking_for_actual_assembly_execution": false,
+      "evidence_ref": "acceptance/OPEN-HOLD-INVENTORY.json",
+      "disposition": "KEEP_OPEN_TYPED_NO_FALSE_CLOSURE"
+    },
+    {
+      "id": "CG-04",
+      "type": "ENV_LIMITATION",
+      "title": "166 formal AMBP AC baseline remains NOT_RUN; 35 Track2 local checks separated",
+      "closed": false,
+      "blocking_for_s3_prep": false,
+      "blocking_for_actual_assembly_execution": false,
+      "evidence_ref": "acceptance/AC-166-FINAL-SUMMARY.json",
+      "disposition": "KEEP_OPEN_TYPED_NO_FALSE_CLOSURE"
+    },
+    {
+      "id": "CG-05",
+      "type": "ENV_LIMITATION",
+      "title": "V5.5 actual 356 rows vs declared 360; delta 4 not fabricated",
+      "closed": false,
+      "blocking_for_s3_prep": false,
+      "blocking_for_actual_assembly_execution": false,
+      "evidence_ref": "dictionary/V55-RECONCILIATION.json",
+      "disposition": "KEEP_OPEN_TYPED_NO_FALSE_CLOSURE"
+    },
+    {
+      "id": "CG-06",
+      "type": "POLICY_BOUNDARY",
+      "title": "172,411 PROVENANCE_ONLY Track3 concepts are forbidden as specification; 306 adopted are reference only",
+      "closed": false,
+      "blocking_for_s3_prep": false,
+      "blocking_for_actual_assembly_execution": false,
+      "evidence_ref": "fabric/TRACK3-INTERFACE.json",
+      "disposition": "KEEP_OPEN_TYPED_NO_FALSE_CLOSURE"
+    },
+    {
+      "id": "CG-07",
+      "type": "DEPENDENCY",
+      "title": "Track1 shadow backflow report count = 0; receiver awaiting E12_TRACK1_EXPERIMENT_REPORT/1",
+      "closed": false,
+      "blocking_for_s3_prep": false,
+      "blocking_for_actual_assembly_execution": false,
+      "evidence_ref": "shadow/BACKFLOW-SCAN-FINAL.json",
+      "disposition": "KEEP_OPEN_TYPED_NO_FALSE_CLOSURE"
+    },
+    {
+      "id": "CG-08",
+      "type": "NOT_RUN_RESOURCE",
+      "title": "E1 real 12+4 done but formal independent calibrated cross-family checker and token cost unavailable; promotion ineligible",
+      "closed": false,
+      "blocking_for_s3_prep": false,
+      "blocking_for_actual_assembly_execution": false,
+      "evidence_ref": "holon/E1-HOLON-REAL-RESULT.json",
+      "disposition": "KEEP_OPEN_TYPED_NO_FALSE_CLOSURE"
+    },
+    {
+      "id": "CG-09",
+      "type": "POLICY_BOUNDARY",
+      "title": "Actual assembly requires explicit Owner authorization; merged master not produced",
+      "closed": false,
+      "blocking_for_s3_prep": false,
+      "blocking_for_actual_assembly_execution": true,
+      "evidence_ref": "s3-prep/ASSEMBLY-MANIFEST.json",
+      "disposition": "KEEP_OPEN_TYPED_NO_FALSE_CLOSURE"
+    },
+    {
+      "id": "CG-10",
+      "type": "POLICY_BOUNDARY",
+      "title": "Local deterministic +1 rule acceptor is not external independent and not Owner acceptance",
+      "closed": false,
+      "blocking_for_s3_prep": false,
+      "blocking_for_actual_assembly_execution": false,
+      "evidence_ref": "supply-v3/SUPPLY-MANIFEST.json",
+      "disposition": "KEEP_OPEN_TYPED_NO_FALSE_CLOSURE"
+    }
+  ],
+  "boundary": "No conflict is silently closed; no assembly result is fabricated."
+}

@@ -1,0 +1,524 @@
+{
+  "schema_version": 2,
+  "kind": "E12_TRACK2_SEMANTIC_SUPPLY_ITEM_V2",
+  "supply_format_version": "E12-TRACK2-SEMANTIC-SUPPLY/2.0.0",
+  "supersedes_format": "E12-TRACK2-SHADOW-SUPPLY/1.0.0",
+  "delivery_seq": 69,
+  "supply_id": "SUP-V2-E12-069",
+  "candidate_id": "CAND-E12V2-069",
+  "profile_id": "P-S12",
+  "profile_name": "現代數理研究域 +1",
+  "mechanism": "MATH_DOMAIN_GUARD",
+  "mechanism_title": "數理 domain/codomain 與 Q 研究隔離",
+  "quote": {
+    "source_file": "source/12-EDD × HY-LTK × SUNF-VNMCE/12-EDD × HY-LTK × SUNF-VNMCE_全域工程整合藍圖.md",
+    "start_line": 217,
+    "end_line": 217,
+    "quote_text": "|DEF-01 QF05 不同維度量子狀態|比較前驗 domain/codomain/dimension，拒絕 broadcasting|T-DIM 正反例、非法 Hilbert dim|",
+    "quote_sha256": "0659a8971b3d10f07be928df9ec385a2e603db61cbc3ee67a9bf1a81abadf9a0",
+    "source_sha256": "3a6beee1fe3c5d0f3ee166a0761265355aae6497a4eb7ff2688a6f2fddc92b25",
+    "locator": "source/12-EDD × HY-LTK × SUNF-VNMCE/12-EDD × HY-LTK × SUNF-VNMCE_全域工程整合藍圖.md:L217-L217",
+    "anchor_text": "Hilbert"
+  },
+  "source_primary": {
+    "source_file": "source/12-EDD × HY-LTK × SUNF-VNMCE/12-EDD × HY-LTK × SUNF-VNMCE_全域工程整合藍圖.md",
+    "start_line": 217,
+    "end_line": 217,
+    "anchor_text": "Hilbert",
+    "sha256": "3a6beee1fe3c5d0f3ee166a0761265355aae6497a4eb7ff2688a6f2fddc92b25"
+  },
+  "decoded_mechanism": {
+    "mechanism_id": "MATH_DOMAIN_GUARD",
+    "mechanism_title": "數理 domain/codomain 與 Q 研究隔離",
+    "normative_mode": [
+      "PROHIBIT",
+      "FAIL_CLOSED"
+    ],
+    "decoded_rule": "數理候選先驗 domain、codomain、assumptions、units 與 exact/numeric 狀態；Q 研究在獨立 profile，未證不得進 R production。 本件直接由引文 「DEF-01 QF05 不同維度量子狀態」；「比較前驗 domain/codomain/dimension，拒絕 broadcasting」；「T-DIM 正反例、非法 Hilbert dim」 解出，套用於 P-S12（現代數理研究域 +1）；原文證據模式=PROHIBIT,FAIL_CLOSED。",
+    "invariant": "domain/codomain 相容、assumption 明列、proof status 分級；Q 與 R 隔離；缺任一即不升格。 原文對應：「DEF-01 QF05 不同維度量子狀態」；「比較前驗 domain/codomain/dimension，拒絕 broadcasting」；「T-DIM 正反例、非法 Hilbert dim」。",
+    "boundary_statement": "不得把類比、未證物理假設或相符數值當成定理，也不得讓 Q 成為 R 的隱含依賴。 引文邊界：T-DIM 正反例、非法 Hilbert dim。",
+    "preconditions": [
+      "已取得釘版來源的逐字 span 與可重算 digest",
+      "profile=P-S12 在已核實路由格（非 typed deferral）",
+      "必要消費者與可執行 falsifier 已宣告"
+    ],
+    "postconditions": [
+      "GATE 以同版本判準與同 oracle 重算通過才產生候選 receipt",
+      "候選只保持 CANDIDATE_ONLY / DESIGN_ONLY，不授予 authority 或 release"
+    ],
+    "forbidden_inferences": [
+      "把「現代數理研究域 +1」的詞面或本句片段直接當成已證明實作或正式資格",
+      "不得把類比、未證物理假設或相符數值當成定理，也不得讓 Q 成為 R 的隱含依賴。"
+    ],
+    "failure_modes": [
+      "domain/codomain 或 assumption 缺失仍執行算子",
+      "把 Q 研究猜想當成 R 生產證明",
+      "原文限制被忽略（例如「DEF-01 QF05 不同維度量子狀態」）時仍放行候選",
+      "若引文證據詞「Hilbert, domain」所指條件缺失、被替換或被繞過，即判 FAIL 並進 RCA。"
+    ],
+    "profile_application": {
+      "profile_id": "P-S12",
+      "profile_name": "現代數理研究域 +1",
+      "routing_basis": "核實格僅限 profile 路由與契約口徑：Jacobian／晶格／協同／ER=EPR／對偶／全息映射至論文、公式、假設、算法與可反駁條件。",
+      "scope_note": "R/QI/Q 分流；domain/codomain、assumptions 與 proof/numeric 狀態必須明列，Q 研究不得成為 R 生產依賴。",
+      "application": "本句只支持「數理 domain/codomain 與 Q 研究隔離」在 P-S12 路由契約內的候選解碼，不支持原典全文語義完備或正式產品資格。"
+    },
+    "quote_evidence_fragments": [
+      "DEF-01 QF05 不同維度量子狀態",
+      "比較前驗 domain/codomain/dimension，拒絕 broadcasting",
+      "T-DIM 正反例、非法 Hilbert dim"
+    ],
+    "quote_evidence_terms": [
+      "Hilbert",
+      "domain",
+      "codomain",
+      "QF"
+    ],
+    "clause_alignment": [
+      {
+        "clause_id": "AMBP-E12-R013",
+        "clause_title": "IR 層序固定 IR0–IR4，不得新增 IR5 或第二 IR；IR0–IR2 名稱與欄位在 schema 凍結前標 HOLD。",
+        "alignment": "條款要求與本件「數理 domain/codomain 與 Q 研究隔離」的原文證據相接：DEF-01 QF05 不同維度量子狀態"
+      },
+      {
+        "clause_id": "AMBP-E12-R014",
+        "clause_title": "IR4 進入數理／量子候選域必須同時有 approved bridge、math guard 與 independent review；缺任一即 INSUFFICIENT_BRIDGE。",
+        "alignment": "條款要求與本件「數理 domain/codomain 與 Q 研究隔離」的原文證據相接：DEF-01 QF05 不同維度量子狀態"
+      },
+      {
+        "clause_id": "AMBP-E12-R057",
+        "clause_title": "[R-E12-07] IR4 approved bridge and coherence：CompileStageRecord v2 加 approved_bridge/cp_ref/tp_ref/tni_ref/independent_review_ref/math_guard_ref/bridge_ref/profile_level；ir_level=4 需 approved_bridge=true 且 proof refs 非空；stage↔IR coherence 固定；缺任一即 CTFE_IR4_INSUFFICIENT_BRIDGE；IR4/HQMCF HOLD。",
+        "alignment": "條款要求與本件「數理 domain/codomain 與 Q 研究隔離」的原文證據相接：DEF-01 QF05 不同維度量子狀態"
+      }
+    ],
+    "model_version": "E12-SEMANTIC-DECODER/2.0.0",
+    "template_free_attestation": {
+      "method": "source_span_to_mechanism_ir_with_verbatim_fragments",
+      "distinct_quote_required": true,
+      "distinct_consumer_required": false,
+      "no_rotation_shell": true
+    }
+  },
+  "consumer": {
+    "module": "scaffold.governance_kernels",
+    "path": "scaffold/governance_kernels.py",
+    "symbol": "guard_math_domain",
+    "consumer_id": "guard_math_domain",
+    "capability": "MATH_DOMAIN_GUARD",
+    "adapter_boundary": "local_scaffold_only_no_track1_write",
+    "component_slot": "SCAFFOLD_INTERFACE",
+    "part_name": "governance_kernels",
+    "interface": "scaffold.governance_kernels.guard_math_domain",
+    "component_version": "E12-TRACK2-SCAFFOLD/2.0.0",
+    "component_pin_sha256": "4d4e51a01599ed3cb635e6a77aa6ec67ff9e3805d655a630adf15f37ea259f03"
+  },
+  "failure_modes": [
+    "domain/codomain 或 assumption 缺失仍執行算子",
+    "把 Q 研究猜想當成 R 生產證明",
+    "原文限制被忽略（例如「DEF-01 QF05 不同維度量子狀態」）時仍放行候選",
+    "若引文證據詞「Hilbert, domain」所指條件缺失、被替換或被繞過，即判 FAIL 並進 RCA。"
+  ],
+  "falsifiable_conditions": [
+    {
+      "id": "FC01",
+      "check_type": "EXACT_SPAN_MATCH",
+      "params": {
+        "source_file": "source/12-EDD × HY-LTK × SUNF-VNMCE/12-EDD × HY-LTK × SUNF-VNMCE_全域工程整合藍圖.md",
+        "start_line": 217,
+        "end_line": 217
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "QUOTE_MUTATION",
+        "DIGEST_MUTATION"
+      ]
+    },
+    {
+      "id": "FC02",
+      "check_type": "ENTAILMENT_FRAGMENTS_IN_QUOTE",
+      "params": {
+        "fragments": [
+          "DEF-01 QF05 不同維度量子狀態",
+          "比較前驗 domain/codomain/dimension，拒絕 broadcasting",
+          "T-DIM 正反例、非法 Hilbert dim"
+        ]
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "QUOTE_MUTATION",
+        "MECHANISM_SWAP"
+      ]
+    },
+    {
+      "id": "FC03",
+      "check_type": "ENTAILMENT_TERMS_IN_QUOTE",
+      "params": {
+        "terms": [
+          "Hilbert",
+          "domain",
+          "codomain",
+          "QF"
+        ]
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "QUOTE_MUTATION",
+        "MECHANISM_SWAP"
+      ]
+    },
+    {
+      "id": "FC04",
+      "check_type": "MECHANISM_COMPATIBLE_WITH_QUOTE",
+      "params": {
+        "mechanism_id": "MATH_DOMAIN_GUARD"
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "MECHANISM_SWAP",
+        "QUOTE_MUTATION"
+      ]
+    },
+    {
+      "id": "FC05",
+      "check_type": "NORMATIVE_BOUNDARY_PRESENT",
+      "params": {
+        "required_modes": [
+          "PROHIBIT",
+          "FAIL_CLOSED"
+        ]
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "MECHANISM_SWAP"
+      ]
+    },
+    {
+      "id": "FC06",
+      "check_type": "CONSUMER_CAPABILITY",
+      "params": {
+        "module": "scaffold.governance_kernels",
+        "symbol": "guard_math_domain",
+        "mechanism_id": "MATH_DOMAIN_GUARD"
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "CONSUMER_MUTATION",
+        "MECHANISM_SWAP"
+      ]
+    },
+    {
+      "id": "FC07",
+      "check_type": "CONSUMER_INVOCATION",
+      "params": {
+        "module": "scaffold.governance_kernels",
+        "symbol": "guard_math_domain"
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "CONSUMER_MUTATION",
+        "MECHANISM_SWAP"
+      ]
+    },
+    {
+      "id": "FC08",
+      "check_type": "FAILURE_MODE_GROUNDED",
+      "params": {
+        "terms": [
+          "Hilbert",
+          "domain",
+          "codomain",
+          "QF"
+        ]
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "MECHANISM_SWAP",
+        "FALSIFIER_MUTATION"
+      ]
+    },
+    {
+      "id": "FC09",
+      "check_type": "CLAUSE_REFS_RESOLVE",
+      "params": {},
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "CLAUSE_MUTATION"
+      ]
+    },
+    {
+      "id": "FC10",
+      "check_type": "CEILING_CHECK",
+      "params": {},
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "CEILING_MUTATION",
+        "PROMOTION_MUTATION"
+      ]
+    }
+  ],
+  "clause_refs": [
+    "AMBP-E12-R013",
+    "AMBP-E12-R014",
+    "AMBP-E12-R057"
+  ],
+  "clause_alignment": [
+    {
+      "clause_id": "AMBP-E12-R013",
+      "clause_title": "IR 層序固定 IR0–IR4，不得新增 IR5 或第二 IR；IR0–IR2 名稱與欄位在 schema 凍結前標 HOLD。",
+      "alignment": "條款要求與本件「數理 domain/codomain 與 Q 研究隔離」的原文證據相接：DEF-01 QF05 不同維度量子狀態"
+    },
+    {
+      "clause_id": "AMBP-E12-R014",
+      "clause_title": "IR4 進入數理／量子候選域必須同時有 approved bridge、math guard 與 independent review；缺任一即 INSUFFICIENT_BRIDGE。",
+      "alignment": "條款要求與本件「數理 domain/codomain 與 Q 研究隔離」的原文證據相接：DEF-01 QF05 不同維度量子狀態"
+    },
+    {
+      "clause_id": "AMBP-E12-R057",
+      "clause_title": "[R-E12-07] IR4 approved bridge and coherence：CompileStageRecord v2 加 approved_bridge/cp_ref/tp_ref/tni_ref/independent_review_ref/math_guard_ref/bridge_ref/profile_level；ir_level=4 需 approved_bridge=true 且 proof refs 非空；stage↔IR coherence 固定；缺任一即 CTFE_IR4_INSUFFICIENT_BRIDGE；IR4/HQMCF HOLD。",
+      "alignment": "條款要求與本件「數理 domain/codomain 與 Q 研究隔離」的原文證據相接：DEF-01 QF05 不同維度量子狀態"
+    }
+  ],
+  "profile_application": {
+    "profile_id": "P-S12",
+    "profile_name": "現代數理研究域 +1",
+    "routing_basis": "核實格僅限 profile 路由與契約口徑：Jacobian／晶格／協同／ER=EPR／對偶／全息映射至論文、公式、假設、算法與可反駁條件。",
+    "scope_note": "R/QI/Q 分流；domain/codomain、assumptions 與 proof/numeric 狀態必須明列，Q 研究不得成為 R 生產依賴。",
+    "application": "本句只支持「數理 domain/codomain 與 Q 研究隔離」在 P-S12 路由契約內的候選解碼，不支持原典全文語義完備或正式產品資格。"
+  },
+  "cross_book_binding": {
+    "profile_cell": "P-S12",
+    "profile_cell_status": "VERIFIED",
+    "profile_cell_quote_sha256": "619c32b60d6a381cf9040032d4dcfb1887d0c904b76cf5d79bae6663763c62f1",
+    "profile_cell_source_line": 128,
+    "e12_products": [
+      "E12_CRE_DECODE_IR",
+      "E12_KAF_TYPED_CANDIDATE",
+      "E12_AMBP_CONTINUATION"
+    ],
+    "cross_book_note": "E12-CRE 分 R/QI/Q；E12-KAF 保持 domain/assumption；AMBP-R013/R057 要求 bridge 與 IR 邊界。"
+  },
+  "sunf_hmgf_binding": {
+    "sunf_requirement_ids": [
+      "AMBP-SUNF-R040",
+      "AMBP-SUNF-R071",
+      "AMBP-SUNF-R073"
+    ],
+    "overlap_reasons": {
+      "AMBP-SUNF-R040": "數理 domain/codomain 與 Q 研究隔離 → 不變量 INV-24「研究假說不得直接升格為物理事實」必須由 Owner / CKRS claim ceiling 強制；gate=Maturity/claim ceiling gate + A0–A4 NOT_RUN；原 traceability status=LOCAL_GATE，不得把 local gate 當 ",
+      "AMBP-SUNF-R071": "數理 domain/codomain 與 Q 研究隔離 → [A5] L2 mathematical role separation：RPF/RPS/RPD/RPDF/QSRF/VAGF/MGC 各自有 typed I/O 與禁止越界；關係/分值/模擬不得成 Truth、Authority、第二排程器或中央 Harness；HMGF 不取代 RPDF；數學型別未實作前為 CAN",
+      "AMBP-SUNF-R073": "數理 domain/codomain 與 Q 研究隔離 → [A7] BoundaryMapSpec and mixed math profiles：混合數學五剖面共用資料型別但不得成五個 Runtime；BoundaryMapSpec 七必要欄 source_chart/target_chart/domain/codomain/invariants_preserved/inf"
+    },
+    "boundary_assertions": {
+      "authority_granted": false,
+      "runtime_effect_granted": false,
+      "creates_second_runtime": false,
+      "external_publication": false,
+      "claim_ceiling": "TEST_ENV_ONLY",
+      "track1_shadow_measurement": "NOT_RUN_BY_TRACK2"
+    },
+    "handoff_contract": {
+      "ontology_version": "GEN2_ONTOLOGY_V3",
+      "ttl_seconds": 86400,
+      "mapped_types": [
+        "E12_DECODE_CANDIDATE",
+        "E12_SPAN_RECEIPT",
+        "E12_SEMANTIC_GATE_RECEIPT"
+      ],
+      "authority_granted": false,
+      "track2_does_not_run_shadow": true
+    }
+  },
+  "value_field_guard": {
+    "applicable": false,
+    "clause_refs": [],
+    "k0_floor": null,
+    "utility_override_forbidden": null,
+    "authority_backing_forbidden": null,
+    "philosophy_religion_authority_weight": 0,
+    "dynamics_crosswalk_checked": null,
+    "names_are_not_dynamics": true,
+    "dynamics_crosswalk": null,
+    "deduction_rules": [],
+    "gate_fail_on_absence": true,
+    "reviewer_fail_rule": "Reviewer must fail any supply item that uses value-field/德勢 terms without this guard or uses them as authority/promotion."
+  },
+  "trace": {
+    "source_to_mechanism": {
+      "source_locator": "source/12-EDD × HY-LTK × SUNF-VNMCE/12-EDD × HY-LTK × SUNF-VNMCE_全域工程整合藍圖.md:L217-L217",
+      "quote_sha256": "0659a8971b3d10f07be928df9ec385a2e603db61cbc3ee67a9bf1a81abadf9a0",
+      "fragments": [
+        "DEF-01 QF05 不同維度量子狀態",
+        "比較前驗 domain/codomain/dimension，拒絕 broadcasting",
+        "T-DIM 正反例、非法 Hilbert dim"
+      ],
+      "mechanism_id": "MATH_DOMAIN_GUARD",
+      "consumer_id": "guard_math_domain"
+    },
+    "mechanism_to_consumer": {
+      "consumer_module": "scaffold.governance_kernels",
+      "consumer_symbol": "guard_math_domain",
+      "capability": "MATH_DOMAIN_GUARD"
+    },
+    "consumer_to_receipt": "ledger/RECEIPTS.jsonl#GATE-V2-CAND-E12V2-069"
+  },
+  "oracle_frozen_before_run": true,
+  "self_proof_forbidden": true,
+  "revision": 1,
+  "epistemic_state": "CANDIDATE",
+  "promotion_state": "CANDIDATE_ONLY",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "promotion_claim_ceiling": "DESIGN_ONLY",
+  "owner_acceptance": "PENDING_OWNER",
+  "dual_promotion_allowed": false,
+  "authority_granted": false,
+  "release_eligible": false,
+  "formal_qualification": false,
+  "production_release": false,
+  "shadow_only": true,
+  "track2_shadow_measurement": "NOT_RUN_BY_TRACK2",
+  "track2_interception": "NOT_RUN_BY_TRACK2",
+  "g4_anchor_status": "NO_EXTERNAL_ANCHOR",
+  "consumer_input_projection": {
+    "candidate_id": "CAND-E12V2-069",
+    "profile_id": "P-S12",
+    "mechanism_id": "MATH_DOMAIN_GUARD",
+    "claim_ceiling": "TEST_ENV_ONLY",
+    "declared_claim_ceiling": "DESIGN_ONLY",
+    "owner_acceptance": "PENDING_OWNER",
+    "dual_promotion_allowed": false,
+    "authority_granted": false,
+    "release_eligible": false,
+    "formal_qualification": false,
+    "production_release": false,
+    "epistemic_state": "CANDIDATE",
+    "promotion_state": "CANDIDATE_ONLY",
+    "revision": 1,
+    "quotes_fingerprint": "0659a8971b3d10f07be928df9ec385a2e603db61cbc3ee67a9bf1a81abadf9a0",
+    "policy_context": {
+      "creates_second_runtime": false,
+      "creates_second_registry": false,
+      "creates_second_scheduler": false,
+      "self_approves_release": false
+    },
+    "rights_context": {
+      "private_raw_embedded": false,
+      "rights_ref": "LOCAL_PINNED_SOURCE_TEST_ENV_ONLY",
+      "public_release": false
+    },
+    "revision_context": {
+      "overwrites_prior_record": false,
+      "parent_digest": null,
+      "atomic_pointer_update": true
+    },
+    "lineage_context": {
+      "typed_edges": [
+        {
+          "from": "source:P-S12",
+          "to": "CAND-E12V2-069",
+          "type": "supports_candidate"
+        }
+      ],
+      "reverse_stale_closure": true,
+      "revoked_lease_blocks_new_effects": true
+    },
+    "effect_context": {
+      "state": "NOT_APPLIED",
+      "unique_effect_id": true,
+      "readback_required": true,
+      "retry_on_unknown": false,
+      "safe_hold": true,
+      "retry_count": 0
+    },
+    "multi_kernel_context": {
+      "slots": [
+        {
+          "lease_id": "LEASE-P-S12",
+          "owner": "E12-TRACK2",
+          "receiver": "TRACK1_SHADOW_INTAKE"
+        }
+      ],
+      "slot_drift": false,
+      "multiple_writes": false,
+      "revoked_or_expired_blocked": true
+    },
+    "resource_context": {
+      "priority_order": [
+        "verified_profile",
+        "typed_deferral",
+        "research_only"
+      ],
+      "reservation_atomic": true,
+      "timeout_is_safe_hold": true,
+      "unknown_is_not_success": true,
+      "budget_units": 0
+    },
+    "federation_context": {
+      "local_autonomy": true,
+      "requires_receiver_admission": true,
+      "rights_union_forbidden": true,
+      "disconnected_scope": "NO_DEAL",
+      "no_global_omniscience_claim": true
+    },
+    "procedure_context": {
+      "initial_state": "OBSERVED",
+      "transitions": [
+        {
+          "from": "OBSERVED",
+          "to": "VERIFIED",
+          "guard": "span_digest_ok"
+        }
+      ],
+      "invariant": "candidate_never_grants_authority",
+      "compensation_is_not_undo": true,
+      "readback_observed": true
+    },
+    "math_context": {
+      "domain": "pinned_source_span",
+      "codomain": "typed_mechanism_candidate",
+      "assumptions": [
+        "source_bytes_match_open_pin",
+        "profile_is_verified_route"
+      ],
+      "qualification": "CANDIDATE",
+      "q_profile_isolation": true
+    },
+    "handoff_context": {
+      "ontology_version": "GEN2_ONTOLOGY_V3",
+      "authority_granted": false,
+      "mapped_types": [
+        "E12_DECODE_CANDIDATE"
+      ],
+      "ttl_seconds": 86400,
+      "track2_does_not_run_shadow": true
+    },
+    "evidence_context": {
+      "independent_sources": [
+        "pinned:P-S12",
+        "clause_library_sealed"
+      ],
+      "counterevidence_checked": true,
+      "strong_anchor": false
+    }
+  },
+  "generated_at_utc": "2026-12-28T15:58:26.658083Z",
+  "gate_version": "E12-TRACK2-SEMANTIC-GATE/2.0.0",
+  "supersedes": {
+    "prior_supply_manifest": "track2-e12-decode-2026-12-28/supply/SUPPLY-MANIFEST.json",
+    "prior_supply_manifest_sha256": "91d8eba53dc2be8405ff1f5e60c908e4e508582512f57d1d53fdca733cb6f20b",
+    "prior_supply_receipt_sha256": "a3ad863231c7f84fd9c5bdbc4dfe874affe526332d1ccdf228d5210cc9fca8e4",
+    "v1_preserved": true,
+    "v1_status_after_supersede": "SUPERSEDED_BY_V2",
+    "v1_shadow_usage_scope": "TRACK1_SHADOW_PIPELINE_SMOKE_ONLY"
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "kind": "E12_TRACK2_ADDITIVE_OWNER_SCOPE_REVIEW",
+  "recorded_at_local": "2026-12-29T01:35:00+08:00",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "owner_additive_source": "Owner 2026-12-28 additive scope instruction",
+  "does_not_refreeze": [
+    "control/SEMANTIC-GATE-SPEC.json frozen criteria (only versioned RCA bump to 2.1.0 before audit trim, with full rerun)",
+    "control/MUST-PASS.json base list"
+  ],
+  "seven_additions": [
+    {
+      "id": "ADD-1",
+      "name": "GATE triple overlap axes + +1 experiment/acceptance gate",
+      "status": "IMPLEMENTED_AND_TESTED",
+      "evidence": [
+        "scaffold/overlap_axes.py",
+        "supply-v2/gate-results/*.json",
+        "supply-v2/SUPPLY-GATE-SUMMARY.json"
+      ],
+      "result": "47/47 final items have book_self_consistent=PASS, e12_cross_book=PASS, sunf_hmgf_overlap=PASS; 47/47 plus1 PASS; any failed axis forces DESIGN_ONLY_PENDING_REPAIR and no FINAL_PASS."
+    },
+    {
+      "id": "ADD-2",
+      "name": "value-field / de-shi field semantic fidelity",
+      "status": "IMPLEMENTED_WITH_DECLARED_LIMIT",
+      "evidence": [
+        "decoded-ambp/VALUE-FIELD-ADDENDUM.json",
+        "decoded-ambp/ADDITIVE-CLAUSES.json",
+        "scaffold/profile_policy_kernel.py",
+        "harness/tests/test_scaffold_v2.py",
+        "ledger/RESIDUAL-LEDGER.json#R-T2V2-11"
+      ],
+      "result": "Sealed library has no explicit Phi_De/value-field REQ/AC (near matches AMBP-SUNF-R027/R044 only); additive 3 REQ + 3 AC added without rewriting sealed library; enforce_value_field compiles to gate/deduction/reviewer fail and is unit-tested with P-B04 VALUE_FIELD_GOVERNANCE; philosophy/religion authority weight = 0. Final supply has 0/47 value_field_guard.applicable because the only provisional VF candidate was flagged for overreach and excluded rather than faked."
+    },
+    {
+      "id": "ADD-3",
+      "name": "knowledge-base dictionary layer and V5.5 360-term seed",
+      "status": "IMPLEMENTED_WITH_DECLARED_LIMIT",
+      "evidence": [
+        "dictionary/DICTIONARY-LAYER.json",
+        "dictionary/DICTIONARY-TERMS.tsv",
+        "dictionary/TERM-ALIGNMENT.json",
+        "supply-v2/TERM-ALIGNMENT-REPORT.json"
+      ],
+      "result": "Pinned dictionary layer candidate extracted 356 rows (56 V5.5 increment + 300 inherited V4) vs declared 360 label; 4-row shortfall recorded, not fabricated. 9 cross-script core overlay terms established as preliminary candidates; HY-LTK marked candidate-only and not a decision basis; Huangji numeric table structure only. Final supply term alignment is quote-only lexical candidate matching (single-char core terms require standalone boundary): 8/47 aligned, 39/47 NEW_TERM_PENDING_REVIEW; no semantic or authority proof is claimed."
+    },
+    {
+      "id": "ADD-4",
+      "name": "coverage integrity and D2 scope mapping",
+      "status": "PASS",
+      "evidence": [
+        "decoded-ambp/COVERAGE-11PLUS1-V2.json",
+        "decoded-ambp/D2-SCOPE-MAP.json"
+      ],
+      "result": "12/12 cells explicitly addressed: 8 verified route-contract cells + 4 typed deferrals; unprocessed cells = 0; all 47 verified items five-of-five fields; D2 mapped 8/12, NO_MAPPING 4/12 = 0.3333333333333333 (all typed deferrals)."
+    },
+    {
+      "id": "ADD-5",
+      "name": "consumer landing point with part/interface/version pin",
+      "status": "PASS",
+      "evidence": [
+        "scaffold/CONSUMER-REGISTRY.json",
+        "supply-v2/items/*.json",
+        "supply-v2/SUPPLY-MANIFEST.json"
+      ],
+      "result": "All 47 items carry consumer.part_name, interface, component_version, component_pin_sha256, module, path and symbol. Registry declares 27 callables, 19 used by supply, 0 missing, all callable and file-pinned; nonexistent consumer/path/symbol is rejected by semantic GATE mutation tests."
+    },
+    {
+      "id": "ADD-6",
+      "name": "flywheel return interface in HANDOFF",
+      "status": "PASS",
+      "evidence": [
+        "fabric/FLYWHEEL-RETURN-INTERFACE.json",
+        "HANDOFF-S2-S3.md"
+      ],
+      "result": "Defines pending-verification delivery format, Track1 experiment report return format, max repair rounds = 3, passed-item SUNF promotion marking, and SUNF initial integration list format (only verification-passed items); interface only, no assembly."
+    },
+    {
+      "id": "ADD-7",
+      "name": "Track3 interface",
+      "status": "PASS",
+      "evidence": [
+        "fabric/TRACK3-INTERFACE.json",
+        "HANDOFF-S2-S3.md"
+      ],
+      "result": "References Track3 baseline v1 (FROZEN, pack sha256:739405...), 16/16 rulings resolved with 0 undecided, adoption before spot-check prohibited as specification, baseline freeze recorded as E12 enforce precondition, interface list for S3 assembly only."
+    }
+  ],
+  "produced_batch_recheck": {
+    "status": "RECHECKED_AND_SUPERSEDED_WITHOUT_REFREEZE",
+    "continuation_batches": ["CONT-BATCH-01 (40)", "CONT-BATCH-02 (7)"],
+    "clause_refs_resolve": true,
+    "five_field_complete": true,
+    "value_field_clean": true,
+    "rebuilt_after_additive_supply_manifest_sha256": "f3e304067b339aaa6bbb5c031dfda36620bce154755aa24f0e38baab4099f1c1",
+    "note": "Final supply was regenerated from audit-PASS subset and re-gated with triple axes/+1/consumer pins; sealed prior clause library and prior track2-e12-decode directory unchanged."
+  },
+  "value_field_library_check": {
+    "sealed_library_total_clause_entries": 390,
+    "breakdown": {"requirements": 166, "acceptance_cases": 166, "work_packages": 46, "open_holds": 12},
+    "normative_entries_checked_for_phi_de": 332,
+    "explicit_phi_de_req_or_ac_found": false,
+    "near_matches": ["AMBP-SUNF-R027", "AMBP-SUNF-R044"],
+    "action": "additive 3 REQ + 3 AC (AMBP-E12-ADD-R001..003, AC-E12-ADD-001..003), sealed library not rewritten"
+  },
+  "coverage_empty_cells": 0,
+  "harness_amendments_since_first_composition": [
+    "build_diversity.py: corrected stale raw-74 note to raw-47/effective_n-42; no threshold change.",
+    "finalize_supply.py: corrected TARGET-74 note to raw 47, effective_n 42, threshold UNKNOWN.",
+    "run_track2_acceptance.py: deep-copy probe to prevent negative-probe mutation of shared item contexts; correct source manifest resolution to source/<path>; no criterion changed.",
+    "build_residual_cost.py: added R-T2V2-11/12/13 and corrected R-T2V2-04/10 texts.",
+    "ledger/OPENCODE-GO-USAGE.json restored byte-identically from archive/attempt-05/ledger for cost accounting.",
+    "Review round 1 fixes: fabric_adapter item_count now reads effective_count/raw_valid_count/entries and adapter_digest recomputes; finalize_supply gate_version now bound to scaffold.semantic_gate.GATE_VERSION (2.1.0); old summary archived; term alignment switched to quote-only lexical candidate with standalone boundary for single-char terms; diversity report adds quote-only representation sensitivity; residual schema uses trigger and allowed categories."
+  ]
+}

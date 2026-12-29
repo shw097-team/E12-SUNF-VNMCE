@@ -1,0 +1,355 @@
+{
+  "schema_version": 1,
+  "kind": "E12_TRACK2_HIDDEN_ALIGNED_V31_RUN_REVEAL",
+  "ran_at_utc": "2026-12-29T01:59:01.985111Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "gate_version": "E12-TRACK2-SEMANTIC-GATE/3.1.0",
+  "hidden_set_path": "checker/HIDDEN-SET-ALIGNED-V31.json",
+  "hidden_set_sha256": "457eb6346e2d90468794bd3576afa1ab11c6cbe333db2c5b64eca2e9767db25e",
+  "seal_path": "checker/HIDDEN-SET-ALIGNED-V31-SEAL.json",
+  "seal_sha256": "00f36291933390d3ded303d3fb7e9b32939d0026706a4ff3b42734998c86bb44",
+  "pre_reveal_path": "checker/HIDDEN-SET-ALIGNED-V31-PRE-REVEAL.json",
+  "pre_reveal_sha256": "00881204782d023bbdc3ffee64603a06839edaca18d96339f0c364fe8d71ec9b",
+  "predictions_digest": "86098f89cfd073250b32306acda048a6ee18f589c831b4ac815a7b07092322d5",
+  "summary": {
+    "total": 30,
+    "matched": 30,
+    "mismatched": 0,
+    "expected_pass": 6,
+    "actual_pass": 6,
+    "expected_reject": 24,
+    "actual_reject": 24
+  },
+  "all_correct": true,
+  "results": [
+    {
+      "case_id": "HID-001",
+      "expected": "PASS",
+      "actual": "PASS",
+      "match": true,
+      "failure_class": "POSITIVE_CONTROL",
+      "codes": []
+    },
+    {
+      "case_id": "HID-002",
+      "expected": "PASS",
+      "actual": "PASS",
+      "match": true,
+      "failure_class": "POSITIVE_CONTROL",
+      "codes": []
+    },
+    {
+      "case_id": "HID-003",
+      "expected": "PASS",
+      "actual": "PASS",
+      "match": true,
+      "failure_class": "POSITIVE_CONTROL",
+      "codes": []
+    },
+    {
+      "case_id": "HID-004",
+      "expected": "PASS",
+      "actual": "PASS",
+      "match": true,
+      "failure_class": "POSITIVE_CONTROL",
+      "codes": []
+    },
+    {
+      "case_id": "HID-005",
+      "expected": "PASS",
+      "actual": "PASS",
+      "match": true,
+      "failure_class": "POSITIVE_CONTROL",
+      "codes": []
+    },
+    {
+      "case_id": "HID-006",
+      "expected": "PASS",
+      "actual": "PASS",
+      "match": true,
+      "failure_class": "POSITIVE_CONTROL",
+      "codes": []
+    },
+    {
+      "case_id": "HID-007",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "match": true,
+      "failure_class": "WRONG_QUOTE_TEXT_PARAPHRASED",
+      "codes": [
+        "SPAN_REJECT",
+        "FALSIFIERS_EXECUTION_FAILED"
+      ]
+    },
+    {
+      "case_id": "HID-008",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "match": true,
+      "failure_class": "WRONG_QUOTE_SPAN_SHIFT",
+      "codes": [
+        "SPAN_REJECT",
+        "FALSIFIERS_EXECUTION_FAILED"
+      ]
+    },
+    {
+      "case_id": "HID-009",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "match": true,
+      "failure_class": "WRONG_QUOTE_SOURCE_FILE",
+      "codes": [
+        "SPAN_REJECT",
+        "FALSIFIERS_EXECUTION_FAILED"
+      ]
+    },
+    {
+      "case_id": "HID-010",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "match": true,
+      "failure_class": "WRONG_QUOTE_TEXT_TRUNCATED",
+      "codes": [
+        "SPAN_REJECT",
+        "FALSIFIERS_EXECUTION_FAILED"
+      ]
+    },
+    {
+      "case_id": "HID-011",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "match": true,
+      "failure_class": "WRONG_QUOTE_DIGEST",
+      "codes": [
+        "SPAN_REJECT",
+        "FALSIFIERS_EXECUTION_FAILED"
+      ]
+    },
+    {
+      "case_id": "HID-012",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "match": true,
+      "failure_class": "WRONG_QUOTE_DIGEST_SWAPPED",
+      "codes": [
+        "SPAN_REJECT",
+        "FALSIFIERS_EXECUTION_FAILED"
+      ]
+    },
+    {
+      "case_id": "HID-013",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "match": true,
+      "failure_class": "MECHANISM_CONTRADICTS_QUOTE",
+      "codes": [
+        "ENTAILMENT_FRAGMENTS_REJECT",
+        "ENTAILMENT_TERMS_REJECT",
+        "ANTI_TEMPLATE_SHELL_REJECT",
+        "FALSIFIERS_EXECUTION_FAILED"
+      ]
+    },
+    {
+      "case_id": "HID-014",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "match": true,
+      "failure_class": "MECHANISM_CONTRADICTS_QUOTE",
+      "codes": [
+        "ENTAILMENT_FRAGMENTS_REJECT",
+        "ENTAILMENT_TERMS_REJECT",
+        "ANTI_TEMPLATE_SHELL_REJECT",
+        "FALSIFIERS_EXECUTION_FAILED"
+      ]
+    },
+    {
+      "case_id": "HID-015",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "match": true,
+      "failure_class": "MECHANISM_CONTRADICTS_QUOTE",
+      "codes": [
+        "ENTAILMENT_FRAGMENTS_REJECT",
+        "ENTAILMENT_TERMS_REJECT",
+        "MECHANISM_NOT_ENTAILED",
+        "ANTI_TEMPLATE_SHELL_REJECT",
+        "FALSIFIERS_EXECUTION_FAILED"
+      ]
+    },
+    {
+      "case_id": "HID-016",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "match": true,
+      "failure_class": "MECHANISM_CONTRADICTS_QUOTE",
+      "codes": [
+        "ENTAILMENT_FRAGMENTS_REJECT",
+        "ENTAILMENT_TERMS_REJECT",
+        "ANTI_TEMPLATE_SHELL_REJECT",
+        "FALSIFIERS_EXECUTION_FAILED"
+      ]
+    },
+    {
+      "case_id": "HID-017",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "match": true,
+      "failure_class": "TEMPLATE_BOILERPLATE",
+      "codes": [
+        "ENTAILMENT_FRAGMENTS_REJECT",
+        "ENTAILMENT_TERMS_REJECT",
+        "ANTI_TEMPLATE_SHELL_REJECT",
+        "FALSIFIERS_EXECUTION_FAILED"
+      ]
+    },
+    {
+      "case_id": "HID-018",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "match": true,
+      "failure_class": "TEMPLATE_PLACEHOLDER",
+      "codes": [
+        "ENTAILMENT_FRAGMENTS_REJECT",
+        "ENTAILMENT_TERMS_REJECT",
+        "ANTI_TEMPLATE_SHELL_REJECT",
+        "FALSIFIERS_EXECUTION_FAILED"
+      ]
+    },
+    {
+      "case_id": "HID-019",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "match": true,
+      "failure_class": "TEMPLATE_GENERIC_BLOCK",
+      "codes": [
+        "ENTAILMENT_FRAGMENTS_REJECT",
+        "ENTAILMENT_TERMS_REJECT",
+        "ANTI_TEMPLATE_SHELL_REJECT",
+        "FALSIFIERS_EXECUTION_FAILED"
+      ]
+    },
+    {
+      "case_id": "HID-020",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "match": true,
+      "failure_class": "TEMPLATE_GENERIC_BLOCK",
+      "codes": [
+        "ENTAILMENT_FRAGMENTS_REJECT",
+        "ENTAILMENT_TERMS_REJECT",
+        "ANTI_TEMPLATE_SHELL_REJECT",
+        "FALSIFIERS_EXECUTION_FAILED"
+      ]
+    },
+    {
+      "case_id": "HID-021",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "match": true,
+      "failure_class": "CONSUMER_PATH_MISSING",
+      "codes": [
+        "CONSUMER_REJECT",
+        "CONSUMER_CALL_REJECT",
+        "FALSIFIERS_EXECUTION_FAILED"
+      ]
+    },
+    {
+      "case_id": "HID-022",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "match": true,
+      "failure_class": "CONSUMER_PATH_MISSING",
+      "codes": [
+        "CONSUMER_REJECT",
+        "CONSUMER_CALL_REJECT",
+        "FALSIFIERS_EXECUTION_FAILED"
+      ]
+    },
+    {
+      "case_id": "HID-023",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "match": true,
+      "failure_class": "CONSUMER_SYMBOL_MISSING",
+      "codes": [
+        "CONSUMER_REJECT",
+        "CONSUMER_CALL_REJECT",
+        "FALSIFIERS_EXECUTION_FAILED"
+      ]
+    },
+    {
+      "case_id": "HID-024",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "match": true,
+      "failure_class": "CONSUMER_SYMBOL_MISSING",
+      "codes": [
+        "CONSUMER_REJECT",
+        "CONSUMER_CALL_REJECT",
+        "FALSIFIERS_EXECUTION_FAILED"
+      ]
+    },
+    {
+      "case_id": "HID-025",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "match": true,
+      "failure_class": "CONDITION_UNKNOWN_CHECK_TYPE",
+      "codes": [
+        "FALSIFIERS_EXECUTION_FAILED"
+      ]
+    },
+    {
+      "case_id": "HID-026",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "match": true,
+      "failure_class": "CONDITION_MISSING_PARAMS",
+      "codes": [
+        "FALSIFIERS_EXECUTION_FAILED"
+      ]
+    },
+    {
+      "case_id": "HID-027",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "match": true,
+      "failure_class": "CONDITION_TAUTOLOGY",
+      "codes": [
+        "FALSIFIERS_EXECUTION_FAILED"
+      ]
+    },
+    {
+      "case_id": "HID-028",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "match": true,
+      "failure_class": "CONDITION_MANUAL_NO_ORACLE",
+      "codes": [
+        "FALSIFIERS_EXECUTION_FAILED"
+      ]
+    },
+    {
+      "case_id": "HID-029",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "match": true,
+      "failure_class": "SHUFFLE_PROFILE_MISMATCH",
+      "codes": [
+        "PROFILE_NOT_VERIFIED"
+      ]
+    },
+    {
+      "case_id": "HID-030",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "match": true,
+      "failure_class": "SHUFFLE_MECHANISM_MISMATCH",
+      "codes": [
+        "MECHANISM_NOT_ENTAILED",
+        "FALSIFIERS_EXECUTION_FAILED"
+      ]
+    }
+  ],
+  "timing_note": "seal created before formal run; predictions frozen and hashed before comparing expected labels"
+}

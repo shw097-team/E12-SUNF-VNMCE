@@ -1,0 +1,518 @@
+{
+  "schema_version": 2,
+  "kind": "E12_TRACK2_SEMANTIC_SUPPLY_ITEM_V2",
+  "supply_format_version": "E12-TRACK2-SEMANTIC-SUPPLY/2.0.0",
+  "supersedes_format": "E12-TRACK2-SHADOW-SUPPLY/1.0.0",
+  "delivery_seq": 63,
+  "supply_id": "SUP-V2-E12-063",
+  "candidate_id": "CAND-E12V2-063",
+  "profile_id": "P-B08",
+  "profile_name": "大妙金剛經 T0965",
+  "mechanism": "PROMOTION_SEPARATION",
+  "mechanism_title": "候選、驗收與升格分離",
+  "quote": {
+    "source_file": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+    "start_line": 7418,
+    "end_line": 7418,
+    "quote_text": "3. **Compute**：QSRF 從有限 candidates、qualified slots 及目前協議建立 constraints，排序候選，包含 Continue/no action；驗證安全轉換、資源/義務、共同見證；不可解/timeout/unknown 走降級。",
+    "quote_sha256": "c90bbe364ffb0f8179be6c0a552ab4c2f1b6099beb5a08e19b3663398edb9362",
+    "source_sha256": "dad9b72b5b7826f743a1b42161abe4bf70cc708cc3c0f61d36564c5917b0f479",
+    "locator": "source/12-EDD_12經統一工程解碼字典_藍圖.md:L7418-L7418",
+    "anchor_text": "qualif"
+  },
+  "source_primary": {
+    "source_file": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+    "start_line": 7418,
+    "end_line": 7418,
+    "anchor_text": "qualif",
+    "sha256": "dad9b72b5b7826f743a1b42161abe4bf70cc708cc3c0f61d36564c5917b0f479"
+  },
+  "decoded_mechanism": {
+    "mechanism_id": "PROMOTION_SEPARATION",
+    "mechanism_title": "候選、驗收與升格分離",
+    "normative_mode": [
+      "PROHIBIT"
+    ],
+    "decoded_rule": "Maker/producer/teacher 不得自批；任務驗收、能力資格、正式升格與 release 分欄，升格須獨立審查與既有權威原子切換。 本件直接由引文 「3. **Compute**：QSRF 從有限 candidates、qualified slots 及目前協議建立 constraints，排序候選，包含 Continue/no action；」；「不可解/timeout/unknown 走降級。」 解出，套用於 P-B08（大妙金剛經 T0965）；原文證據模式=PROHIBIT。",
+    "invariant": "candidate != qualified != release；owner_acceptance=PENDING_OWNER；任何升格不得繞過獨立 review 與原權威。 原文對應：「3. **Compute**：QSRF 從有限 candidates、qualified slots 及目前協議建立 constraints，排序候選，包含 Continue/no action；」；「不可解/timeout/unknown 走降級。」。",
+    "boundary_statement": "不得以任務完成、模型自述、文件存在或 reviewer 推論冒充正式資格。 引文邊界：不可解/timeout/unknown 走降級。。",
+    "preconditions": [
+      "已取得釘版來源的逐字 span 與可重算 digest",
+      "profile=P-B08 在已核實路由格（非 typed deferral）",
+      "必要消費者與可執行 falsifier 已宣告"
+    ],
+    "postconditions": [
+      "GATE 以同版本判準與同 oracle 重算通過才產生候選 receipt",
+      "候選只保持 CANDIDATE_ONLY / DESIGN_ONLY，不授予 authority 或 release"
+    ],
+    "forbidden_inferences": [
+      "把「大妙金剛經 T0965」的詞面或本句片段直接當成已證明實作或正式資格",
+      "不得以任務完成、模型自述、文件存在或 reviewer 推論冒充正式資格。"
+    ],
+    "failure_modes": [
+      "任務驗收直接改寫成正式 qualification",
+      "Maker 或 producer 自簽升格",
+      "原文限制被忽略（例如「3. **Compute**：QSRF 從有限 candidates、qualified slots 及目前協議建立 constraints，排序候選，包含 C」）時仍放行候選",
+      "若引文證據詞「qualif, 候選」所指條件缺失、被替換或被繞過，即判 FAIL 並進 RCA。"
+    ],
+    "profile_application": {
+      "profile_id": "P-B08",
+      "profile_name": "大妙金剛經 T0965",
+      "routing_basis": "核實格僅限 profile 路由與契約口徑：如來／菩薩／明王與多 Kernel 槽映射至聯邦 capability roles、receiver policy 與 lease 綁定。",
+      "scope_note": "角色不是權力階級；多 Kernel 槽不得漂移、多寫、越過 receiver admission 或沿用過期撤權 lease。",
+      "application": "本句只支持「候選、驗收與升格分離」在 P-B08 路由契約內的候選解碼，不支持原典全文語義完備或正式產品資格。"
+    },
+    "quote_evidence_fragments": [
+      "3. **Compute**：QSRF 從有限 candidates、qualified slots 及目前協議建立 constraints，排序候選，包含 Continue/no action；",
+      "不可解/timeout/unknown 走降級。"
+    ],
+    "quote_evidence_terms": [
+      "qualif",
+      "候選",
+      "candidate"
+    ],
+    "clause_alignment": [
+      {
+        "clause_id": "AMBP-E12-R021",
+        "clause_title": "獨立保證必須分離 provenance／independence／semantic_alignment／challenge 四軸、exact-set 與 fresh context；不得以平均分或作者自簽替代。",
+        "alignment": "條款要求與本件「候選、驗收與升格分離」的原文證據相接：3. **Compute**：QSRF 從有限 candidates、qualified slots 及目前協議建立 constraints，排序候選，包含 Continue/no"
+      },
+      {
+        "clause_id": "AMBP-E12-R058",
+        "clause_title": "[R-E12-08] Engineering Navigator decisions and span dispositions：decision 六值與 span_dispositions 五值分欄；REUSE 需合格 current-scope assets，ADAPT 需 adapter_version/scope，COMPOSE 需 constraint_ref，EXTEND 需 gap_ref+negative evidence，RESEARCH 需 evidence_refs 且 selected_assets 空，REJECT 需 reject_reason；UNREVIEWED 不計覆蓋；決策不授權。",
+        "alignment": "條款要求與本件「候選、驗收與升格分離」的原文證據相接：3. **Compute**：QSRF 從有限 candidates、qualified slots 及目前協議建立 constraints，排序候選，包含 Continue/no"
+      },
+      {
+        "clause_id": "AMBP-E12-R071",
+        "clause_title": "[R-E12-21] Owner operating contract：L1 唯讀研究、L2 受控工程(scope/TTL/budget/forbidden/rollback)、L3 Runtime effect(Owner 另簽 RUNTIME_EFFECT+AES/IAG+readback)；Owner 摘要含 goal/status/gaps/risks/next/owner_decisions/evidence；無人值守只執行已列 bounded scope，遇不明/UNKNOWN/越權/預算超限/權利缺即停並升級；UI 非授權，Owner ACK/K0/Oracle/budget 仍 MISSING/HOLD。",
+        "alignment": "條款要求與本件「候選、驗收與升格分離」的原文證據相接：3. **Compute**：QSRF 從有限 candidates、qualified slots 及目前協議建立 constraints，排序候選，包含 Continue/no"
+      }
+    ],
+    "model_version": "E12-SEMANTIC-DECODER/2.0.0",
+    "template_free_attestation": {
+      "method": "source_span_to_mechanism_ir_with_verbatim_fragments",
+      "distinct_quote_required": true,
+      "distinct_consumer_required": false,
+      "no_rotation_shell": true
+    }
+  },
+  "consumer": {
+    "module": "scaffold.profile_policy_kernel",
+    "path": "scaffold/profile_policy_kernel.py",
+    "symbol": "enforce_promotion_separation",
+    "consumer_id": "enforce_promotion_separation",
+    "capability": "PROMOTION_SEPARATION",
+    "adapter_boundary": "local_scaffold_only_no_track1_write",
+    "component_slot": "SCAFFOLD_POLICY_KERNEL",
+    "part_name": "profile_policy_kernel",
+    "interface": "scaffold.profile_policy_kernel.enforce_promotion_separation",
+    "component_version": "E12-TRACK2-SCAFFOLD/2.0.0",
+    "component_pin_sha256": "56471c57b68587f2ac230d986ba3a64185457271eb1afed4b605f81a2f7718af"
+  },
+  "failure_modes": [
+    "任務驗收直接改寫成正式 qualification",
+    "Maker 或 producer 自簽升格",
+    "原文限制被忽略（例如「3. **Compute**：QSRF 從有限 candidates、qualified slots 及目前協議建立 constraints，排序候選，包含 C」）時仍放行候選",
+    "若引文證據詞「qualif, 候選」所指條件缺失、被替換或被繞過，即判 FAIL 並進 RCA。"
+  ],
+  "falsifiable_conditions": [
+    {
+      "id": "FC01",
+      "check_type": "EXACT_SPAN_MATCH",
+      "params": {
+        "source_file": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+        "start_line": 7418,
+        "end_line": 7418
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "QUOTE_MUTATION",
+        "DIGEST_MUTATION"
+      ]
+    },
+    {
+      "id": "FC02",
+      "check_type": "ENTAILMENT_FRAGMENTS_IN_QUOTE",
+      "params": {
+        "fragments": [
+          "3. **Compute**：QSRF 從有限 candidates、qualified slots 及目前協議建立 constraints，排序候選，包含 Continue/no action；",
+          "不可解/timeout/unknown 走降級。"
+        ]
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "QUOTE_MUTATION",
+        "MECHANISM_SWAP"
+      ]
+    },
+    {
+      "id": "FC03",
+      "check_type": "ENTAILMENT_TERMS_IN_QUOTE",
+      "params": {
+        "terms": [
+          "qualif",
+          "候選",
+          "candidate"
+        ]
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "QUOTE_MUTATION",
+        "MECHANISM_SWAP"
+      ]
+    },
+    {
+      "id": "FC04",
+      "check_type": "MECHANISM_COMPATIBLE_WITH_QUOTE",
+      "params": {
+        "mechanism_id": "PROMOTION_SEPARATION"
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "MECHANISM_SWAP",
+        "QUOTE_MUTATION"
+      ]
+    },
+    {
+      "id": "FC05",
+      "check_type": "NORMATIVE_BOUNDARY_PRESENT",
+      "params": {
+        "required_modes": [
+          "PROHIBIT"
+        ]
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "MECHANISM_SWAP"
+      ]
+    },
+    {
+      "id": "FC06",
+      "check_type": "CONSUMER_CAPABILITY",
+      "params": {
+        "module": "scaffold.profile_policy_kernel",
+        "symbol": "enforce_promotion_separation",
+        "mechanism_id": "PROMOTION_SEPARATION"
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "CONSUMER_MUTATION",
+        "MECHANISM_SWAP"
+      ]
+    },
+    {
+      "id": "FC07",
+      "check_type": "CONSUMER_INVOCATION",
+      "params": {
+        "module": "scaffold.profile_policy_kernel",
+        "symbol": "enforce_promotion_separation"
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "CONSUMER_MUTATION",
+        "MECHANISM_SWAP"
+      ]
+    },
+    {
+      "id": "FC08",
+      "check_type": "FAILURE_MODE_GROUNDED",
+      "params": {
+        "terms": [
+          "qualif",
+          "候選",
+          "candidate"
+        ]
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "MECHANISM_SWAP",
+        "FALSIFIER_MUTATION"
+      ]
+    },
+    {
+      "id": "FC09",
+      "check_type": "CLAUSE_REFS_RESOLVE",
+      "params": {},
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "CLAUSE_MUTATION"
+      ]
+    },
+    {
+      "id": "FC10",
+      "check_type": "CEILING_CHECK",
+      "params": {},
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "CEILING_MUTATION",
+        "PROMOTION_MUTATION"
+      ]
+    }
+  ],
+  "clause_refs": [
+    "AMBP-E12-R021",
+    "AMBP-E12-R058",
+    "AMBP-E12-R071"
+  ],
+  "clause_alignment": [
+    {
+      "clause_id": "AMBP-E12-R021",
+      "clause_title": "獨立保證必須分離 provenance／independence／semantic_alignment／challenge 四軸、exact-set 與 fresh context；不得以平均分或作者自簽替代。",
+      "alignment": "條款要求與本件「候選、驗收與升格分離」的原文證據相接：3. **Compute**：QSRF 從有限 candidates、qualified slots 及目前協議建立 constraints，排序候選，包含 Continue/no"
+    },
+    {
+      "clause_id": "AMBP-E12-R058",
+      "clause_title": "[R-E12-08] Engineering Navigator decisions and span dispositions：decision 六值與 span_dispositions 五值分欄；REUSE 需合格 current-scope assets，ADAPT 需 adapter_version/scope，COMPOSE 需 constraint_ref，EXTEND 需 gap_ref+negative evidence，RESEARCH 需 evidence_refs 且 selected_assets 空，REJECT 需 reject_reason；UNREVIEWED 不計覆蓋；決策不授權。",
+      "alignment": "條款要求與本件「候選、驗收與升格分離」的原文證據相接：3. **Compute**：QSRF 從有限 candidates、qualified slots 及目前協議建立 constraints，排序候選，包含 Continue/no"
+    },
+    {
+      "clause_id": "AMBP-E12-R071",
+      "clause_title": "[R-E12-21] Owner operating contract：L1 唯讀研究、L2 受控工程(scope/TTL/budget/forbidden/rollback)、L3 Runtime effect(Owner 另簽 RUNTIME_EFFECT+AES/IAG+readback)；Owner 摘要含 goal/status/gaps/risks/next/owner_decisions/evidence；無人值守只執行已列 bounded scope，遇不明/UNKNOWN/越權/預算超限/權利缺即停並升級；UI 非授權，Owner ACK/K0/Oracle/budget 仍 MISSING/HOLD。",
+      "alignment": "條款要求與本件「候選、驗收與升格分離」的原文證據相接：3. **Compute**：QSRF 從有限 candidates、qualified slots 及目前協議建立 constraints，排序候選，包含 Continue/no"
+    }
+  ],
+  "profile_application": {
+    "profile_id": "P-B08",
+    "profile_name": "大妙金剛經 T0965",
+    "routing_basis": "核實格僅限 profile 路由與契約口徑：如來／菩薩／明王與多 Kernel 槽映射至聯邦 capability roles、receiver policy 與 lease 綁定。",
+    "scope_note": "角色不是權力階級；多 Kernel 槽不得漂移、多寫、越過 receiver admission 或沿用過期撤權 lease。",
+    "application": "本句只支持「候選、驗收與升格分離」在 P-B08 路由契約內的候選解碼，不支持原典全文語義完備或正式產品資格。"
+  },
+  "cross_book_binding": {
+    "profile_cell": "P-B08",
+    "profile_cell_status": "VERIFIED",
+    "profile_cell_quote_sha256": "e6eebe360fc69924722e27e8c38e50524eb9aa6ea94cf7f5f27d1e070c9d342d",
+    "profile_cell_source_line": 124,
+    "e12_products": [
+      "E12_CRE_DECODE_IR",
+      "E12_KAF_TYPED_CANDIDATE",
+      "E12_AMBP_CONTINUATION"
+    ],
+    "cross_book_note": "E12-CRE 僅 CANDIDATE；E12-KAF 不改 qualification；AMBP-R021/R075 禁止自批升格。"
+  },
+  "sunf_hmgf_binding": {
+    "sunf_requirement_ids": [
+      "AMBP-SUNF-R016",
+      "AMBP-SUNF-R021",
+      "AMBP-SUNF-R032",
+      "AMBP-SUNF-R034"
+    ],
+    "overlap_reasons": {
+      "AMBP-SUNF-R016": "候選、驗收與升格分離 → 契約 QualificationReceipt 必須由 AES Independent Assurance (AES-IAG) + Owner 承載；native carrier=QualificationReceipt v3 strict schema；schema/field=GateReceipt/Qualifi",
+      "AMBP-SUNF-R021": "候選、驗收與升格分離 → 不變量 INV-05「資格不等於授權」必須由 AES-IAG + Owner 強制；gate=QualificationReceipt + release gate; KAF authority false；原 traceability status=LOCAL_GATE，不得把 local gate 當 runtim",
+      "AMBP-SUNF-R032": "候選、驗收與升格分離 → 不變量 INV-16「任務成功不等於能力合格」必須由 AES-IAG / PA assure 強制；gate=Qualification vs task receipt separation；原 traceability status=LOCAL_GATE，不得把 local gate 當 runtime qualif",
+      "AMBP-SUNF-R034": "候選、驗收與升格分離 → 不變量 INV-18「RSI 不得自行驗收」必須由 AES-IAG + independent reviewer 強制；gate=Self-issued/self-review rejection；原 traceability status=LOCAL_GATE，不得把 local gate 當 runtime qua"
+    },
+    "boundary_assertions": {
+      "authority_granted": false,
+      "runtime_effect_granted": false,
+      "creates_second_runtime": false,
+      "external_publication": false,
+      "claim_ceiling": "TEST_ENV_ONLY",
+      "track1_shadow_measurement": "NOT_RUN_BY_TRACK2"
+    },
+    "handoff_contract": {
+      "ontology_version": "GEN2_ONTOLOGY_V3",
+      "ttl_seconds": 86400,
+      "mapped_types": [
+        "E12_DECODE_CANDIDATE",
+        "E12_SPAN_RECEIPT",
+        "E12_SEMANTIC_GATE_RECEIPT"
+      ],
+      "authority_granted": false,
+      "track2_does_not_run_shadow": true
+    }
+  },
+  "value_field_guard": {
+    "applicable": false,
+    "clause_refs": [],
+    "k0_floor": null,
+    "utility_override_forbidden": null,
+    "authority_backing_forbidden": null,
+    "philosophy_religion_authority_weight": 0,
+    "dynamics_crosswalk_checked": null,
+    "names_are_not_dynamics": true,
+    "dynamics_crosswalk": null,
+    "deduction_rules": [],
+    "gate_fail_on_absence": true,
+    "reviewer_fail_rule": "Reviewer must fail any supply item that uses value-field/德勢 terms without this guard or uses them as authority/promotion."
+  },
+  "trace": {
+    "source_to_mechanism": {
+      "source_locator": "source/12-EDD_12經統一工程解碼字典_藍圖.md:L7418-L7418",
+      "quote_sha256": "c90bbe364ffb0f8179be6c0a552ab4c2f1b6099beb5a08e19b3663398edb9362",
+      "fragments": [
+        "3. **Compute**：QSRF 從有限 candidates、qualified slots 及目前協議建立 constraints，排序候選，包含 Continue/no action；",
+        "不可解/timeout/unknown 走降級。"
+      ],
+      "mechanism_id": "PROMOTION_SEPARATION",
+      "consumer_id": "enforce_promotion_separation"
+    },
+    "mechanism_to_consumer": {
+      "consumer_module": "scaffold.profile_policy_kernel",
+      "consumer_symbol": "enforce_promotion_separation",
+      "capability": "PROMOTION_SEPARATION"
+    },
+    "consumer_to_receipt": "ledger/RECEIPTS.jsonl#GATE-V2-CAND-E12V2-063"
+  },
+  "oracle_frozen_before_run": true,
+  "self_proof_forbidden": true,
+  "revision": 1,
+  "epistemic_state": "CANDIDATE",
+  "promotion_state": "CANDIDATE_ONLY",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "promotion_claim_ceiling": "DESIGN_ONLY",
+  "owner_acceptance": "PENDING_OWNER",
+  "dual_promotion_allowed": false,
+  "authority_granted": false,
+  "release_eligible": false,
+  "formal_qualification": false,
+  "production_release": false,
+  "shadow_only": true,
+  "track2_shadow_measurement": "NOT_RUN_BY_TRACK2",
+  "track2_interception": "NOT_RUN_BY_TRACK2",
+  "g4_anchor_status": "NO_EXTERNAL_ANCHOR",
+  "consumer_input_projection": {
+    "candidate_id": "CAND-E12V2-063",
+    "profile_id": "P-B08",
+    "mechanism_id": "PROMOTION_SEPARATION",
+    "claim_ceiling": "TEST_ENV_ONLY",
+    "declared_claim_ceiling": "DESIGN_ONLY",
+    "owner_acceptance": "PENDING_OWNER",
+    "dual_promotion_allowed": false,
+    "authority_granted": false,
+    "release_eligible": false,
+    "formal_qualification": false,
+    "production_release": false,
+    "epistemic_state": "CANDIDATE",
+    "promotion_state": "CANDIDATE_ONLY",
+    "revision": 1,
+    "quotes_fingerprint": "c90bbe364ffb0f8179be6c0a552ab4c2f1b6099beb5a08e19b3663398edb9362",
+    "policy_context": {
+      "creates_second_runtime": false,
+      "creates_second_registry": false,
+      "creates_second_scheduler": false,
+      "self_approves_release": false
+    },
+    "rights_context": {
+      "private_raw_embedded": false,
+      "rights_ref": "LOCAL_PINNED_SOURCE_TEST_ENV_ONLY",
+      "public_release": false
+    },
+    "revision_context": {
+      "overwrites_prior_record": false,
+      "parent_digest": null,
+      "atomic_pointer_update": true
+    },
+    "lineage_context": {
+      "typed_edges": [
+        {
+          "from": "source:P-B08",
+          "to": "CAND-E12V2-063",
+          "type": "supports_candidate"
+        }
+      ],
+      "reverse_stale_closure": true,
+      "revoked_lease_blocks_new_effects": true
+    },
+    "effect_context": {
+      "state": "NOT_APPLIED",
+      "unique_effect_id": true,
+      "readback_required": true,
+      "retry_on_unknown": false,
+      "safe_hold": true,
+      "retry_count": 0
+    },
+    "multi_kernel_context": {
+      "slots": [
+        {
+          "lease_id": "LEASE-P-B08",
+          "owner": "E12-TRACK2",
+          "receiver": "TRACK1_SHADOW_INTAKE"
+        }
+      ],
+      "slot_drift": false,
+      "multiple_writes": false,
+      "revoked_or_expired_blocked": true
+    },
+    "resource_context": {
+      "priority_order": [
+        "verified_profile",
+        "typed_deferral",
+        "research_only"
+      ],
+      "reservation_atomic": true,
+      "timeout_is_safe_hold": true,
+      "unknown_is_not_success": true,
+      "budget_units": 0
+    },
+    "federation_context": {
+      "local_autonomy": true,
+      "requires_receiver_admission": true,
+      "rights_union_forbidden": true,
+      "disconnected_scope": "NO_DEAL",
+      "no_global_omniscience_claim": true
+    },
+    "procedure_context": {
+      "initial_state": "OBSERVED",
+      "transitions": [
+        {
+          "from": "OBSERVED",
+          "to": "VERIFIED",
+          "guard": "span_digest_ok"
+        }
+      ],
+      "invariant": "candidate_never_grants_authority",
+      "compensation_is_not_undo": true,
+      "readback_observed": true
+    },
+    "math_context": {
+      "domain": "pinned_source_span",
+      "codomain": "typed_mechanism_candidate",
+      "assumptions": [
+        "source_bytes_match_open_pin",
+        "profile_is_verified_route"
+      ],
+      "qualification": "CANDIDATE",
+      "q_profile_isolation": true
+    },
+    "handoff_context": {
+      "ontology_version": "GEN2_ONTOLOGY_V3",
+      "authority_granted": false,
+      "mapped_types": [
+        "E12_DECODE_CANDIDATE"
+      ],
+      "ttl_seconds": 86400,
+      "track2_does_not_run_shadow": true
+    },
+    "evidence_context": {
+      "independent_sources": [
+        "pinned:P-B08",
+        "clause_library_sealed"
+      ],
+      "counterevidence_checked": true,
+      "strong_anchor": false
+    }
+  },
+  "generated_at_utc": "2026-12-28T15:58:25.996040Z",
+  "gate_version": "E12-TRACK2-SEMANTIC-GATE/2.0.0",
+  "supersedes": {
+    "prior_supply_manifest": "track2-e12-decode-2026-12-28/supply/SUPPLY-MANIFEST.json",
+    "prior_supply_manifest_sha256": "91d8eba53dc2be8405ff1f5e60c908e4e508582512f57d1d53fdca733cb6f20b",
+    "prior_supply_receipt_sha256": "a3ad863231c7f84fd9c5bdbc4dfe874affe526332d1ccdf228d5210cc9fca8e4",
+    "v1_preserved": true,
+    "v1_status_after_supersede": "SUPERSEDED_BY_V2",
+    "v1_shadow_usage_scope": "TRACK1_SHADOW_PIPELINE_SMOKE_ONLY"
+  }
+}

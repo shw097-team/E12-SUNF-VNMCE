@@ -1,0 +1,132 @@
+{
+  "schema_version": 3,
+  "kind": "E12_TRACK2_EXTERNAL_SECOND_SEAT_REVIEW_V3",
+  "generated_at_utc": "2026-12-29T02:12:03.369225Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "owner_acceptance": "PENDING_OWNER",
+  "attempt_label": "ATTEMPT-01",
+  "schema": "E12_TRACK2_EXTERNAL_REVIEW_V3/1",
+  "model_id": "deepseek-v4.1-flash",
+  "provenance": "SECOND_SEAT_DIRECT_CLI_FRESH_SESSION",
+  "route": "seat2-claude-code direct CLI, separate session, read-only profile (Read/Glob/Grep, plan mode)",
+  "seat_id": "seat2-claude-code",
+  "fresh_second_seat_session": true,
+  "same_model_bounded": true,
+  "cross_family_independent": false,
+  "external_session": true,
+  "independent_from_maker_session": true,
+  "not_owner_acceptance": true,
+  "model_usage_keys": [
+    "deepseek-v4.1-flash"
+  ],
+  "model_gate_pass": true,
+  "verdict": "REJECT",
+  "blocking_finding_count": 1,
+  "blocking_findings": [
+    {
+      "id": "F-01",
+      "severity": "BLOCKING",
+      "area": "independent_review_consistency / handoff-exit-gate-closeout",
+      "finding": "The already-produced closure narrative artifacts carry stale pre-refresh metrics that contradict the current raw artifacts and include a false exit-gate completion statement. EXIT-GATE.json, HANDOFF-S2-S3.md, and CLOSEOUT.md report the S3 dry-run as 22/22 checks with 20 declared gaps and 175 assembly-manifest files, Track2 acceptance as 30 PASS / 3 FAIL / 2 NOT_RUN, and MUST-PASS as 0/33 PASS; HANDOFF-S2-S3.md section 14 additionally states 'all exit gates passed' ('全部出口門已過'). The current raw artifacts instead report dry-run 17/17 checks with 10 declared gaps and 36 manifest inputs, acceptance 33 PASS / 0 FAIL / 2 expected NOT_RUN on denominator 35, MUST-PASS 26 PASS / 7 FAIL with all_pass=false, and EXIT-GATE.json itself sets all_exit_gates_pass=false and final_status=TRACK2_CLOSURE_NOT_CLOSED.",
+      "evidence": "EXIT-GATE.json:151-158,274-292,324-327 and 8-9; HANDOFF-S2-S3.md:82,137,157-159; CLOSEOUT.md:8,13 vs s3-prep/DRY-RUN-RECONCILIATION.json:15-22,110-121; s3-prep/ASSEMBLY-MANIFEST.json:41-43; acceptance/AC-166-FINAL-SUMMARY.json:9-19; control/MUST-PASS-RESULTS.json:8-20. Timestamps show the narrative files were generated at 02:05:18Z before the current raw summaries at 02:06:47Z-02:07:39Z."
+    }
+  ],
+  "non_blocking_finding_count": 0,
+  "non_blocking_findings": [],
+  "findings": [
+    {
+      "id": "F-01",
+      "severity": "BLOCKING",
+      "area": "independent_review_consistency / handoff-exit-gate-closeout",
+      "finding": "The already-produced closure narrative artifacts carry stale pre-refresh metrics that contradict the current raw artifacts and include a false exit-gate completion statement. EXIT-GATE.json, HANDOFF-S2-S3.md, and CLOSEOUT.md report the S3 dry-run as 22/22 checks with 20 declared gaps and 175 assembly-manifest files, Track2 acceptance as 30 PASS / 3 FAIL / 2 NOT_RUN, and MUST-PASS as 0/33 PASS; HANDOFF-S2-S3.md section 14 additionally states 'all exit gates passed' ('全部出口門已過'). The current raw artifacts instead report dry-run 17/17 checks with 10 declared gaps and 36 manifest inputs, acceptance 33 PASS / 0 FAIL / 2 expected NOT_RUN on denominator 35, MUST-PASS 26 PASS / 7 FAIL with all_pass=false, and EXIT-GATE.json itself sets all_exit_gates_pass=false and final_status=TRACK2_CLOSURE_NOT_CLOSED.",
+      "evidence": "EXIT-GATE.json:151-158,274-292,324-327 and 8-9; HANDOFF-S2-S3.md:82,137,157-159; CLOSEOUT.md:8,13 vs s3-prep/DRY-RUN-RECONCILIATION.json:15-22,110-121; s3-prep/ASSEMBLY-MANIFEST.json:41-43; acceptance/AC-166-FINAL-SUMMARY.json:9-19; control/MUST-PASS-RESULTS.json:8-20. Timestamps show the narrative files were generated at 02:05:18Z before the current raw summaries at 02:06:47Z-02:07:39Z."
+    }
+  ],
+  "required_fixes": [
+    "Regenerate EXIT-GATE.json, HANDOFF-S2-S3.md, and CLOSEOUT.md (and any derivative status lines) from the current raw artifacts so the reported S3 dry-run counts (17/17 checks, 10 gaps, 36 manifest inputs), Track2 acceptance counts (33 PASS / 0 FAIL / 2 expected NOT_RUN of 35), and MUST-PASS results (26 PASS / 7 FAIL, all_pass=false) match the raw evidence.",
+    "Remove the false 'all exit gates passed' statement from HANDOFF-S2-S3.md section 14 and report all_exit_gates_pass=false / TRACK2_CLOSURE_NOT_CLOSED until the 7 pending must-pass checks actually pass."
+  ],
+  "reviewed_claims": {
+    "archive": "PASS",
+    "supply": "PASS",
+    "spot_check": "PASS",
+    "hidden_set": "PASS",
+    "g4": "PASS",
+    "e1": "PASS",
+    "value_field_terms_v55_deferral": "PASS",
+    "shadow": "PASS",
+    "s3_prep": "PASS",
+    "acceptance_holds": "PASS"
+  },
+  "notes": [
+    "The expected pre-verdict pending states are not treated as defects: review/EXTERNAL-SECOND-SEAT-REVIEW.json, review/INDEPENDENT-REVIEW.json, and review/RCA-LOOP.json are absent; AC-166-FINAL-SUMMARY carries 2 NOT_RUN items (AC-E12-R021, AC-SUNF-R034) dependent on this review; DRY-RUN-RECONCILIATION reads PENDING_EXTERNAL_REVIEW; seals/restore/final archive hash and cost-ledger entry for this invocation occur after verdict.",
+    "All raw evidence areas otherwise verified against their cited artifacts: archive 1032 files/tree digest, supply v3 raw 115/effective_n 83/all FINAL_PASS, spot check 20 real PASS + 12 known-bad REJECT with model deepseek-v4.1-flash and retained failed attempt, hidden set 30/30 with pre-reveal digest, G4 4 mechanisms with dual_promotion_allowed=false, E1 real 12 groups + 4 drills with promotion ineligible, VF/terms/V5.5/deferrals, shadow envelope/backflow/SOP, S3 prep DESIGN_ONLY pack, and acceptance 166 NOT_RUN preserved with 12 OPEN_HOLD open.",
+    "The blocking finding is confined to the stale closure narrative/handoff/exit-gate/closeout artifacts; the underlying raw S3-prep, acceptance, and MUST-PASS result files are internally consistent and carry the correct not-closed claim ceiling."
+  ],
+  "raw_path": "review/EXTERNAL-SECOND-SEAT-RAW.txt",
+  "raw_sha256": "ae2a64a91fba8adb4aeb407f0c50d74df8456d880670fe0385212d9ce33bfc8d",
+  "session_id": "65998e4e-7024-4576-9537-d7a3d0394043",
+  "terminal_reason": "completed",
+  "is_error": false,
+  "duration_ms": 212297,
+  "reported_cost_usd": 3.0628469999999997,
+  "usage": {
+    "input_tokens": 171979,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 2528768,
+    "output_tokens": 29397,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "model_usage": {
+    "deepseek-v4.1-flash": {
+      "inputTokens": 173335,
+      "outputTokens": 33964,
+      "cacheReadInputTokens": 2694144,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 3.0628469999999997,
+      "contextWindow": 200000,
+      "maxOutputTokens": 32000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "deepseek-v4.1-flash",
+      "provider": "firstParty",
+      "costBasis": "unknown"
+    }
+  },
+  "permission_denials": [],
+  "review_pack_ref": {
+    "path": "review/EXTERNAL-REVIEW-PACK.json",
+    "sha256": "d6dc8258ffa55eecdebbe01fb9506a73f8fe18734041602cfc0a280484e80463"
+  },
+  "review_pack_md_ref": {
+    "path": "review/EXTERNAL-REVIEW-PACK.md",
+    "sha256": "f9534f7a456c0ccb58ea597718988564c7c8c1808f4125cd756c613bb7342999"
+  },
+  "rubric_ref": {
+    "path": "review/EXTERNAL-REVIEW-RUBRIC.md",
+    "sha256": "3202d203d865f17f2ff84edb88474379f76b6a35d15b1fe64a3757c0e8f18538"
+  },
+  "limitations": [
+    "Second seat ran in a separate direct-CLI session/harness with read-only tools, but uses the same pinned model family deepseek-v4.1-flash: same-model bounded, not cross-family independent.",
+    "Not Owner acceptance; owner_acceptance remains PENDING_OWNER.",
+    "Review does not authorize assembly, SUNF initial implementation, ACC-2/Gen2, dual promotion, qualification, or release."
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "schema_version": 3,
+  "kind": "E12_TRACK2_SEMANTIC_GATE_SPEC",
+  "gate_version": "E12-TRACK2-SEMANTIC-GATE/3.1.0",
+  "frozen_at_utc": "2026-12-29T00:50:00Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "criteria": {
+    "C1_quote_to_mechanism_entailment": {
+      "requirement": "Each item must carry at least two verbatim quote fragments inside the exact source span; evidence terms must occur in the quote; declared mechanism must match its frozen model pattern and quote evidence terms; normative mode and decoded prose must be grounded in exact fragments.",
+      "fail_closed": "Any missing/inexact/unmatched item is REJECT."
+    },
+    "C2_consumer_reality": {
+      "requirement": "Consumer module/path/symbol must exist inside the session scaffold, declare the mechanism in CONSUMER_CAPABILITIES, and its callable must return ok=true with authority_granted=false and release_eligible=false on the typed probe.",
+      "fail_closed": "Missing file, symbol, capability mismatch, import error or call failure is REJECT."
+    },
+    "C3_falsifiable_condition_executable": {
+      "requirement": "At least two falsifiable conditions using known checker types must execute to PASS and collectively declare sensitivity to QUOTE_MUTATION, MECHANISM_SWAP, CONSUMER_MUTATION and FALSIFIER_MUTATION.",
+      "fail_closed": "Unknown check type, non-executable condition, failed execution or missing mutation sensitivity is REJECT."
+    },
+    "C4_anti_template_shell": {
+      "requirement": "decoded_rule must contain at least two long verbatim quote fragments (>=6 chars), invariant and boundary_statement must each contain at least one, decoder version must be E12-SEMANTIC-DECODER/3.x, template_free_attestation.no_rotation_shell=true, and retired v2 boilerplate markers must be absent.",
+      "fail_closed": "Boilerplate shell or ungrounded decoded prose is REJECT."
+    },
+    "C5_track3_v11_bridge": {
+      "requirement": "Every v3 item must carry concept_alignment to baseline-v1.1 (pack_digest sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89), a non-empty concept_ids list of valid C11 ids or exactly NO_CONCEPT_MATCH, a matching subject_digest, and sunf_hmgf_binding.baseline_v1_1_ref with reference_only=true and no KAF body mixing; no loser term from the v1.1 loser oracle may appear in quote or decoded claim fields.",
+      "fail_closed": "Unknown concept id, digest mismatch, missing bridge, or loser-term match is REJECT."
+    }
+  },
+  "triple_overlap_axes": [
+    "book_self_consistent",
+    "e12_cross_book",
+    "sunf_hmgf_overlap"
+  ],
+  "plus1_rule": {
+    "requires_three_axes_pass": true,
+    "acceptor_role": "LOCAL_DETERMINISTIC_RULE_ACCEPTOR",
+    "external_independent": false,
+    "completion_authority": false,
+    "note": "The +1 acceptor is a local GATE rule role, not an external independent reviewer, second seat, or Owner."
+  },
+  "forbid_template_rotation": {
+    "requires_distinct_verbatim_quote_per_item": true,
+    "requires_real_consumer_call": true,
+    "requires_executable_falsifiers": true,
+    "requires_anti_template_shell": true,
+    "shuffled_v1_must_be_rejected": true,
+    "gate_change_rule": "Any GATE criterion change requires gate_version increment and full rerun of known-bad, mutation, shuffle and hidden sets."
+  },
+  "required_falsifier_sensitivity": [
+    "QUOTE_MUTATION",
+    "MECHANISM_SWAP",
+    "CONSUMER_MUTATION",
+    "FALSIFIER_MUTATION"
+  ],
+  "reject_codes_are_fail_closed": true,
+  "unknown_check_type_policy": "REJECT",
+  "revision_notes": [
+    {
+      "version": "E12-TRACK2-SEMANTIC-GATE/3.0.0",
+      "trigger": "Track2 closure 2026-12-29: eliminate shared decoder shell (R-T2V2-13), relabel local rule acceptor (R-T2V2-14), reach effective_n>=74, align hidden set schema and re-run full regression.",
+      "changes": [
+        "Added C4 anti-template-shell grounding check requiring long verbatim quote fragments in decoded fields.",
+        "Changed +1 acceptance fields to explicit LOCAL_DETERMINISTIC_RULE_ACCEPTOR with external_independent=false and completion_authority=false.",
+        "Accepted v3 supply format; consumer invocation must also report release_eligible=false.",
+        "Expanded supply selection pool and rewrote mechanism decoder prose; full mutation/shuffle/hidden/spot regression required."
+      ]
+    }
+    ,{
+      "version": "E12-TRACK2-SEMANTIC-GATE/3.1.0",
+      "trigger": "Owner additive 2026-12-29 Track3 baseline-v1.1 adoption into E12-KAF external reference layer; loser-term negative oracle and concept_id/subject_digest alignment.",
+      "changes": [
+        "Added C5 Track3 baseline-v1.1 bridge check on every v3 item.",
+        "Added KAF loser-term ban using baseline-v1.1 conflicts-v1.1.tsv losers and 24 SUPERSEDED_BY names.",
+        "Updated SUNF-HMGF overlap axis evidence to cite Owner-accepted baseline-v1.1 pack digest.",
+        "Native subagents and direct CLI remain advisory/not Owner acceptance; dual promotion excluded."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "kind": "E12_TRACK2_FALSE_BLOCK_ADJUDICATION_BOUNDARY",
+  "generated_at_utc": "2026-12-29T00:53:11Z",
+  "generated_at_local": "2026-12-29T08:53:11+08:00",
+  "generated_by": "track2-shadow-lane-subagent",
+  "session": "track2-closure-2026-12-29",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "owner_acceptance": "PENDING_OWNER",
+  "authority_granted": false,
+  "definitions": {
+    "false_block": "In track1's sealed-answer-key experiment, an item that track1's adjudication classifies as would-block/intercept by track2's gate/decoder although ground truth says it should be allowed (valid).",
+    "false_block_count": "Number of such items in one E12_TRACK1_EXPERIMENT_REPORT/1; a track1-reported adjudication result, verified by an independent reviewer.",
+    "interception_decision": "The would-block / would-allow decision recorded by track1's experiment harness (shadow only; no enforcement by track2).",
+    "adjudication": "The determination of whether an interception is a false block, made by track1 experiment scoring against its sealed answer key and confirmed by an independent reviewer."
+  },
+  "decision_authority": {
+    "who_observes_decisions": "track1_experiment (its shadow harness records INTERCEPT / PASS / UNKNOWN_BLOCKED / NOT_RUN)",
+    "who_adjudicates_false_block": "track1_experiment (sealed-answer-key scoring) + independent_reviewer (not track1 report author, not track2)",
+    "track2_role": "NONE in adjudication; track2 only receives the reported result, cites it verbatim, and repairs its own artifacts under REPAIR-TRANSLATION-SOP.json",
+    "owner_role": "Final acceptance / promotion authority (PENDING_OWNER)"
+  },
+  "decision_authority_matrix": [
+    {
+      "actor": "track2 (this session)",
+      "may_run_shadow_measurement": false,
+      "may_simulate_shadow_measurement": false,
+      "may_record_interception_decisions": false,
+      "may_compute_false_block_count": false,
+      "may_label_item_false_block": false,
+      "may_accept_own_fix": false,
+      "may_self_review_independent_reviewer_field": false,
+      "may_receive_track1_report": true,
+      "may_cite_track1_reported_numbers_verbatim": true,
+      "may_repair_own_artifacts_after_valid_report": true,
+      "may_promote": false
+    },
+    {
+      "actor": "track1 experiment",
+      "may_run_shadow_measurement": true,
+      "may_record_interception_decisions": true,
+      "may_score_against_sealed_answer_key": true,
+      "may_produce_E12_TRACK1_EXPERIMENT_REPORT": true,
+      "may_finalize_false_block_alone": false,
+      "may_promote": false
+    },
+    {
+      "actor": "independent reviewer (not track1 report author, not track2)",
+      "may_verify_report_schema": true,
+      "may_recompute_counts_and_wilson": true,
+      "may_confirm_or_reject_false_block_adjudication": true,
+      "may_issue_final_adjudication_verdict": true,
+      "may_promote": false
+    },
+    {
+      "actor": "Owner",
+      "may_accept_residuals": true,
+      "may_authorize_promotion_or_assembly": true
+    }
+  ],
+  "required_adjudication_record_fields": [
+    "adjudication_id",
+    "report_id",
+    "report_sha256",
+    "subject_manifest_sha256",
+    "candidate_id",
+    "track1_decision",
+    "track1_ground_truth_label",
+    "track1_false_block_flag",
+    "independent_reviewer_id",
+    "independent_reviewer_provenance",
+    "independent_reviewer_verdict (CONFIRMED | REJECTED | PENDING)",
+    "independent_review_receipt_sha256",
+    "adjudication_status (ONE_OF: TRACK1_REPORTED_PENDING_INDEPENDENT_CONFIRMATION | INDEPENDENTLY_CONFIRMED | DISPUTED | NOT_AVAILABLE)"
+  ],
+  "permitted_track2_statements": [
+    "TRACK1_REPORTED: false_block_count=<value> (report_id=<id>, report_sha256=<sha>, independent_reviewer_verdict=<verdict>)",
+    "FALSE_BLOCK_ADJUDICATION_STATUS: NOT_AVAILABLE (no valid track1 report received)",
+    "TRACK2_DID_NOT_RUN_SHADOW_MEASUREMENT: true",
+    "Repair initiated for finding <finding_id> under REPAIR-TRANSLATION-SOP.json round <n>"
+  ],
+  "prohibited_track2_statements_or_actions": [
+    "claiming a false_block_count computed by track2 itself",
+    "labeling any candidate as a false block based on track2's local gate",
+    "presenting local deterministic replay or local rule acceptor results as shadow experiment results",
+    "writing the independent_reviewer field itself or nominating itself/track2 as reviewer",
+    "presenting gen1's ACC-1 shadow R4 numbers as if they were a return for supply-v3",
+    "upgrading track1-reported numbers beyond their claim_ceiling",
+    "using a track1 report to self-promote any item"
+  ],
+  "hard_boundaries": [
+    "Track2 must never execute or simulate shadow measurement; shadow measurement is track1-only.",
+    "Track2 must never adjudicate false_block on its own measurement, its own gate, or its own supply.",
+    "false_block_count becomes final only when track1 experiment produces it AND an independent reviewer (not track1 report author, not track2) confirms it.",
+    "Disputes default to HOLD; only independent reviewer / Owner resolves.",
+    "If no valid report exists: record NO_TRACK2_TARGET_BACKFLOW_OBSERVED and provide the receiver; fabricating a return is forbidden.",
+    "All track2 statements remain within TEST_ENV_ONLY / DESIGN_ONLY; owner_acceptance=PENDING_OWNER; dual_promotion_allowed=false."
+  ],
+  "escalation_when_false_block_reported": {
+    "trigger": "Validated E12_TRACK1_EXPERIMENT_REPORT/1 with false_block_count > 0 (track1-reported, independently confirmed).",
+    "action": "Open finding(s) and run REPAIR-TRANSLATION-SOP.json (max 3 rounds per finding); track2 repairs its own artifacts only.",
+    "does_not_include": ["track2 re-scoring track1's answer key", "track2 deciding whether the block was legitimate on its own", "track2 declaring the false block resolved without track1 re-experiment + independent reviewer confirmation"]
+  },
+  "related_documents": {
+    "receiver_spec": "shadow/BACKFLOW-RECEIVER-SPEC.json",
+    "repair_translation_sop": "shadow/REPAIR-TRANSLATION-SOP.json",
+    "backflow_scan_result": "shadow/BACKFLOW-SCAN-RESULT.json"
+  }
+}

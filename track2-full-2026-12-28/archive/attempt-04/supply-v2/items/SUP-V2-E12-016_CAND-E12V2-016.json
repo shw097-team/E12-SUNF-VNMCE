@@ -1,0 +1,513 @@
+{
+  "schema_version": 2,
+  "kind": "E12_TRACK2_SEMANTIC_SUPPLY_ITEM_V2",
+  "supply_format_version": "E12-TRACK2-SEMANTIC-SUPPLY/2.0.0",
+  "supersedes_format": "E12-TRACK2-SHADOW-SUPPLY/1.0.0",
+  "delivery_seq": 16,
+  "supply_id": "SUP-V2-E12-016",
+  "candidate_id": "CAND-E12V2-016",
+  "profile_id": "P-B03",
+  "profile_name": "法華經 T0262",
+  "mechanism": "RESEARCH_CANDIDATE_ONLY",
+  "mechanism_title": "研究候選只作候選",
+  "quote": {
+    "source_file": "source/12-EDD × HY-LTK × SUNF-VNMCE/12-EDD × HY-LTK × SUNF-VNMCE_全域工程整合藍圖.md",
+    "start_line": 142,
+    "end_line": 142,
+    "quote_text": "- R04｜Engineering Navigator：先查合格內部能力，再外部，依 REUSE→ADAPT→COMPOSE→EXTEND→RESEARCH，REJECT 全程可用。來源 OI05；U01 L2198–2265。",
+    "quote_sha256": "da0f0bc2a4e2c3cd05c4625d1846bb4996bfb2a616455251d95b0f47b18f3b39",
+    "source_sha256": "3a6beee1fe3c5d0f3ee166a0761265355aae6497a4eb7ff2688a6f2fddc92b25",
+    "locator": "source/12-EDD × HY-LTK × SUNF-VNMCE/12-EDD × HY-LTK × SUNF-VNMCE_全域工程整合藍圖.md:L142-L142",
+    "anchor_text": "research"
+  },
+  "source_primary": {
+    "source_file": "source/12-EDD × HY-LTK × SUNF-VNMCE/12-EDD × HY-LTK × SUNF-VNMCE_全域工程整合藍圖.md",
+    "start_line": 142,
+    "end_line": 142,
+    "anchor_text": "research",
+    "sha256": "3a6beee1fe3c5d0f3ee166a0761265355aae6497a4eb7ff2688a6f2fddc92b25"
+  },
+  "decoded_mechanism": {
+    "mechanism_id": "RESEARCH_CANDIDATE_ONLY",
+    "mechanism_title": "研究候選只作候選",
+    "normative_mode": [
+      "MUST"
+    ],
+    "decoded_rule": "由「- R04｜Engineering Navigator：先查合格內部能力，再外部，依 REUSE→ADAPT→COMPOSE→EXTEND→RESEARCH，REJECT 全程可用。」解出 研究候選只作候選 的操作前提；「來源 OI05；」界定必要行為，「U01 L2198–2265。」界定禁止或例外。套用於 P-B03 後，其工程操作為：研究、歷史材料與未重跑結果只輸出 candidate/research evidence，不得當成產品合格、歷史既成事實或已實跑結論。；證據模式=MUST；不得把名稱相同當成語義相同。",
+    "invariant": "逐字證據「- R04｜Engineering Navigator：先查合格內部能力，再外部，依 REUSE→ADAPT→COMPOSE→EXTEND→RESEARCH，REJECT 全程可用。」與「來源 OI05；」必須同時成立；任一被改寫、越界或省略，研究候選只作候選 即不成立。",
+    "boundary_statement": "原文邊界「U01 L2198–2265。」不得被繞過；本候選不得推廣為 法華經 T0262 全文、正式資格或外部效果。",
+    "preconditions": [
+      "釘版來源 span 必須逐字包含「- R04｜Engineering Navigator：先查合格內部能力，再外部，依 REUSE→ADAPT→COMPOSE→E」且 digest 可重算",
+      "profile=P-B03 在已核實路由格（非 typed deferral）",
+      "consumer enforce_research_candidate_only 必須可解析並宣告支援 RESEARCH_CANDIDATE_ONLY"
+    ],
+    "postconditions": [
+      "只有當「- R04｜Engineering Navigator：先查合格內部能力，再外部，依 REUSE→ADAPT→COMPO」之 falsifier 全 PASS 才可產生候選 receipt",
+      "研究候選只作候選 候選只保持 CANDIDATE_ONLY / DESIGN_ONLY，不授予 authority 或 release"
+    ],
+    "forbidden_inferences": [
+      "把「- R04｜Engineering Navigator：先查合格內部能力，再外部，依 REUSE→ADAPT→COMPOSE→EXTEND→RESEARCH，R」直接當成 法華經 T0262 的全文解碼或正式資格",
+      "忽略原文邊界「U01 L2198–2265。」而仍讓 RESEARCH_CANDIDATE_ONLY 放行"
+    ],
+    "failure_modes": [
+      "若引文「- R04｜Engineering Navigator：先查合格內部能力，再外部，依 REUSE→ADAPT→COMPOSE→EXTEND→RESEARCH，REJECT 全程可用」所示條件缺失、被改寫或被繞過，研究候選只作候選 的候選判定即應 FAIL。",
+      "若把「來源 OI05；」誤讀成更寬鬆的例外，或把邊界「U01 L2198–2265。」消音，會產生錯誤放行。",
+      "把歷史結果或文件規劃寫成本輪 PASS（本件引文證據：- R04｜Engineering Navigator：先查合格內部能力，再外部，依 REUSE→ADAPT→COMPOSE→EXTEND→）",
+      "若引文證據詞「research」所指條件缺失、被替換或被繞過，即判 FAIL 並進 RCA。"
+    ],
+    "profile_application": {
+      "profile_id": "P-B03",
+      "profile_name": "法華經 T0262",
+      "routing_basis": "核實格僅限 profile 路由與契約口徑：方便／一乘／成佛／授記／圓滿映射至能力演化、Skill/Plugin/Stack/Profile/OS 與升格分離。",
+      "scope_note": "任務驗收、能力成熟與正式資格分欄；候選能力不得自批升格或覆蓋既有權威。",
+      "application": "本句「- R04｜Engineering Navigator：先查合格內部能力，再外部，依 REUSE→ADAPT→COMPOSE→EXTEND→」只支持「研究候選只作候選」在 P-B03 路由契約內的候選解碼，不支持原典全文語義完備或正式產品資格。"
+    },
+    "quote_evidence_fragments": [
+      "- R04｜Engineering Navigator：先查合格內部能力，再外部，依 REUSE→ADAPT→COMPOSE→EXTEND→RESEARCH，REJECT 全程可用。",
+      "來源 OI05；",
+      "U01 L2198–2265。"
+    ],
+    "quote_evidence_terms": [
+      "research"
+    ],
+    "clause_alignment": [
+      {
+        "clause_id": "AMBP-E12-R031",
+        "clause_title": "A0–A4 評測在實跑前全部 NOT_RUN；不得捏造成本節省、成功率、品質改善或飛輪淨收益百分比。",
+        "alignment": "條款要求與本件「研究候選只作候選」的原文證據相接：- R04｜Engineering Navigator：先查合格內部能力，再外部，依 REUSE→ADAPT→COMPOSE→EXTEND→RESEARCH，REJECT 全程可用"
+      },
+      {
+        "clause_id": "AMBP-E12-R048",
+        "clause_title": "A0–A4／B0–B4 全 NOT_RUN；不得宣稱改善率、Owner ACK、formal qualification、J5、production release。",
+        "alignment": "條款要求與本件「研究候選只作候選」的原文證據相接：- R04｜Engineering Navigator：先查合格內部能力，再外部，依 REUSE→ADAPT→COMPOSE→EXTEND→RESEARCH，REJECT 全程可用"
+      },
+      {
+        "clause_id": "AMBP-E12-R060",
+        "clause_title": "[R-E12-10] ResearchDecision and four research contracts：ResearchDecision 需 channel/stratum/distillation/question/alternatives/chosen_ref/impact/counterevidence/authorization/span_dispositions/status；HypothesisRecord/ExperimentProtocol/ScientificClaim 僅文件候選，列入 CR-KAF-11 HOLD，不得稱四契約已機讀落地。",
+        "alignment": "條款要求與本件「研究候選只作候選」的原文證據相接：- R04｜Engineering Navigator：先查合格內部能力，再外部，依 REUSE→ADAPT→COMPOSE→EXTEND→RESEARCH，REJECT 全程可用"
+      }
+    ],
+    "model_version": "E12-SEMANTIC-DECODER/2.0.0",
+    "template_free_attestation": {
+      "method": "source_span_to_mechanism_ir_with_verbatim_fragments",
+      "distinct_quote_required": true,
+      "distinct_consumer_required": false,
+      "no_rotation_shell": true
+    }
+  },
+  "consumer": {
+    "module": "scaffold.profile_policy_kernel",
+    "path": "scaffold/profile_policy_kernel.py",
+    "symbol": "enforce_research_candidate_only",
+    "consumer_id": "enforce_research_candidate_only",
+    "capability": "RESEARCH_CANDIDATE_ONLY",
+    "adapter_boundary": "local_scaffold_only_no_track1_write",
+    "component_slot": "SCAFFOLD_POLICY_KERNEL",
+    "part_name": "profile_policy_kernel",
+    "interface": "scaffold.profile_policy_kernel.enforce_research_candidate_only",
+    "component_version": "E12-TRACK2-SCAFFOLD/2.0.0",
+    "component_pin_sha256": "56471c57b68587f2ac230d986ba3a64185457271eb1afed4b605f81a2f7718af"
+  },
+  "failure_modes": [
+    "若引文「- R04｜Engineering Navigator：先查合格內部能力，再外部，依 REUSE→ADAPT→COMPOSE→EXTEND→RESEARCH，REJECT 全程可用」所示條件缺失、被改寫或被繞過，研究候選只作候選 的候選判定即應 FAIL。",
+    "若把「來源 OI05；」誤讀成更寬鬆的例外，或把邊界「U01 L2198–2265。」消音，會產生錯誤放行。",
+    "把歷史結果或文件規劃寫成本輪 PASS（本件引文證據：- R04｜Engineering Navigator：先查合格內部能力，再外部，依 REUSE→ADAPT→COMPOSE→EXTEND→）",
+    "若引文證據詞「research」所指條件缺失、被替換或被繞過，即判 FAIL 並進 RCA。"
+  ],
+  "falsifiable_conditions": [
+    {
+      "id": "FC01",
+      "check_type": "EXACT_SPAN_MATCH",
+      "params": {
+        "source_file": "source/12-EDD × HY-LTK × SUNF-VNMCE/12-EDD × HY-LTK × SUNF-VNMCE_全域工程整合藍圖.md",
+        "start_line": 142,
+        "end_line": 142
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "QUOTE_MUTATION",
+        "DIGEST_MUTATION"
+      ]
+    },
+    {
+      "id": "FC02",
+      "check_type": "ENTAILMENT_FRAGMENTS_IN_QUOTE",
+      "params": {
+        "fragments": [
+          "- R04｜Engineering Navigator：先查合格內部能力，再外部，依 REUSE→ADAPT→COMPOSE→EXTEND→RESEARCH，REJECT 全程可用。",
+          "來源 OI05；",
+          "U01 L2198–2265。"
+        ]
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "QUOTE_MUTATION",
+        "MECHANISM_SWAP"
+      ]
+    },
+    {
+      "id": "FC03",
+      "check_type": "ENTAILMENT_TERMS_IN_QUOTE",
+      "params": {
+        "terms": [
+          "research"
+        ]
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "QUOTE_MUTATION",
+        "MECHANISM_SWAP"
+      ]
+    },
+    {
+      "id": "FC04",
+      "check_type": "MECHANISM_COMPATIBLE_WITH_QUOTE",
+      "params": {
+        "mechanism_id": "RESEARCH_CANDIDATE_ONLY"
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "MECHANISM_SWAP",
+        "QUOTE_MUTATION"
+      ]
+    },
+    {
+      "id": "FC05",
+      "check_type": "NORMATIVE_BOUNDARY_PRESENT",
+      "params": {
+        "required_modes": [
+          "MUST"
+        ]
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "MECHANISM_SWAP"
+      ]
+    },
+    {
+      "id": "FC06",
+      "check_type": "CONSUMER_CAPABILITY",
+      "params": {
+        "module": "scaffold.profile_policy_kernel",
+        "symbol": "enforce_research_candidate_only",
+        "mechanism_id": "RESEARCH_CANDIDATE_ONLY"
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "CONSUMER_MUTATION",
+        "MECHANISM_SWAP"
+      ]
+    },
+    {
+      "id": "FC07",
+      "check_type": "CONSUMER_INVOCATION",
+      "params": {
+        "module": "scaffold.profile_policy_kernel",
+        "symbol": "enforce_research_candidate_only"
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "CONSUMER_MUTATION",
+        "MECHANISM_SWAP"
+      ]
+    },
+    {
+      "id": "FC08",
+      "check_type": "FAILURE_MODE_GROUNDED",
+      "params": {
+        "terms": [
+          "research"
+        ]
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "MECHANISM_SWAP",
+        "FALSIFIER_MUTATION"
+      ]
+    },
+    {
+      "id": "FC09",
+      "check_type": "CLAUSE_REFS_RESOLVE",
+      "params": {},
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "CLAUSE_MUTATION"
+      ]
+    },
+    {
+      "id": "FC10",
+      "check_type": "CEILING_CHECK",
+      "params": {},
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "CEILING_MUTATION",
+        "PROMOTION_MUTATION"
+      ]
+    }
+  ],
+  "clause_refs": [
+    "AMBP-E12-R031",
+    "AMBP-E12-R048",
+    "AMBP-E12-R060"
+  ],
+  "clause_alignment": [
+    {
+      "clause_id": "AMBP-E12-R031",
+      "clause_title": "A0–A4 評測在實跑前全部 NOT_RUN；不得捏造成本節省、成功率、品質改善或飛輪淨收益百分比。",
+      "alignment": "條款要求與本件「研究候選只作候選」的原文證據相接：- R04｜Engineering Navigator：先查合格內部能力，再外部，依 REUSE→ADAPT→COMPOSE→EXTEND→RESEARCH，REJECT 全程可用"
+    },
+    {
+      "clause_id": "AMBP-E12-R048",
+      "clause_title": "A0–A4／B0–B4 全 NOT_RUN；不得宣稱改善率、Owner ACK、formal qualification、J5、production release。",
+      "alignment": "條款要求與本件「研究候選只作候選」的原文證據相接：- R04｜Engineering Navigator：先查合格內部能力，再外部，依 REUSE→ADAPT→COMPOSE→EXTEND→RESEARCH，REJECT 全程可用"
+    },
+    {
+      "clause_id": "AMBP-E12-R060",
+      "clause_title": "[R-E12-10] ResearchDecision and four research contracts：ResearchDecision 需 channel/stratum/distillation/question/alternatives/chosen_ref/impact/counterevidence/authorization/span_dispositions/status；HypothesisRecord/ExperimentProtocol/ScientificClaim 僅文件候選，列入 CR-KAF-11 HOLD，不得稱四契約已機讀落地。",
+      "alignment": "條款要求與本件「研究候選只作候選」的原文證據相接：- R04｜Engineering Navigator：先查合格內部能力，再外部，依 REUSE→ADAPT→COMPOSE→EXTEND→RESEARCH，REJECT 全程可用"
+    }
+  ],
+  "profile_application": {
+    "profile_id": "P-B03",
+    "profile_name": "法華經 T0262",
+    "routing_basis": "核實格僅限 profile 路由與契約口徑：方便／一乘／成佛／授記／圓滿映射至能力演化、Skill/Plugin/Stack/Profile/OS 與升格分離。",
+    "scope_note": "任務驗收、能力成熟與正式資格分欄；候選能力不得自批升格或覆蓋既有權威。",
+    "application": "本句「- R04｜Engineering Navigator：先查合格內部能力，再外部，依 REUSE→ADAPT→COMPOSE→EXTEND→」只支持「研究候選只作候選」在 P-B03 路由契約內的候選解碼，不支持原典全文語義完備或正式產品資格。"
+  },
+  "cross_book_binding": {
+    "profile_cell": "P-B03",
+    "profile_cell_status": "VERIFIED",
+    "profile_cell_quote_sha256": "8a1403dd855997a7e9b45c86d1561013bcd44f8b90e9c43775997327772584ce",
+    "profile_cell_source_line": 119,
+    "e12_products": [
+      "E12_CRE_DECODE_IR",
+      "E12_KAF_TYPED_CANDIDATE",
+      "E12_AMBP_CONTINUATION"
+    ],
+    "cross_book_note": "E12-CRE 研究輸出只候選；E12-KAF 不進 qualified；AMBP-R031/R060 保持 NOT_RUN 與候選。"
+  },
+  "sunf_hmgf_binding": {
+    "sunf_requirement_ids": [
+      "AMBP-SUNF-R034",
+      "AMBP-SUNF-R040",
+      "AMBP-SUNF-R050"
+    ],
+    "overlap_reasons": {
+      "AMBP-SUNF-R034": "研究候選只作候選 → 不變量 INV-18「RSI 不得自行驗收」必須由 AES-IAG + independent reviewer 強制；gate=Self-issued/self-review rejection；原 traceability status=LOCAL_GATE，不得把 local gate 當 runtime qua",
+      "AMBP-SUNF-R040": "研究候選只作候選 → 不變量 INV-24「研究假說不得直接升格為物理事實」必須由 Owner / CKRS claim ceiling 強制；gate=Maturity/claim ceiling gate + A0–A4 NOT_RUN；原 traceability status=LOCAL_GATE，不得把 local gate 當 ",
+      "AMBP-SUNF-R050": "研究候選只作候選 → 事件 EvolutionProposed 必須由 SREM/MAKER 承載，唯一 writer candidate=SUNF-EVOLUTION；責任=candidate only；最小欄位=no self-approval；狀態=CANDIDATE，authority-bearing 部分在 Owner ADR 前"
+    },
+    "boundary_assertions": {
+      "authority_granted": false,
+      "runtime_effect_granted": false,
+      "creates_second_runtime": false,
+      "external_publication": false,
+      "claim_ceiling": "TEST_ENV_ONLY",
+      "track1_shadow_measurement": "NOT_RUN_BY_TRACK2"
+    },
+    "handoff_contract": {
+      "ontology_version": "GEN2_ONTOLOGY_V3",
+      "ttl_seconds": 86400,
+      "mapped_types": [
+        "E12_DECODE_CANDIDATE",
+        "E12_SPAN_RECEIPT",
+        "E12_SEMANTIC_GATE_RECEIPT"
+      ],
+      "authority_granted": false,
+      "track2_does_not_run_shadow": true
+    }
+  },
+  "value_field_guard": {
+    "applicable": false,
+    "clause_refs": [],
+    "k0_floor": null,
+    "utility_override_forbidden": null,
+    "authority_backing_forbidden": null,
+    "philosophy_religion_authority_weight": 0,
+    "dynamics_crosswalk_checked": null,
+    "names_are_not_dynamics": true,
+    "dynamics_crosswalk": null,
+    "deduction_rules": [],
+    "gate_fail_on_absence": true,
+    "reviewer_fail_rule": "Reviewer must fail any supply item that uses value-field/德勢 terms without this guard or uses them as authority/promotion."
+  },
+  "trace": {
+    "source_to_mechanism": {
+      "source_locator": "source/12-EDD × HY-LTK × SUNF-VNMCE/12-EDD × HY-LTK × SUNF-VNMCE_全域工程整合藍圖.md:L142-L142",
+      "quote_sha256": "da0f0bc2a4e2c3cd05c4625d1846bb4996bfb2a616455251d95b0f47b18f3b39",
+      "fragments": [
+        "- R04｜Engineering Navigator：先查合格內部能力，再外部，依 REUSE→ADAPT→COMPOSE→EXTEND→RESEARCH，REJECT 全程可用。",
+        "來源 OI05；",
+        "U01 L2198–2265。"
+      ],
+      "mechanism_id": "RESEARCH_CANDIDATE_ONLY",
+      "consumer_id": "enforce_research_candidate_only"
+    },
+    "mechanism_to_consumer": {
+      "consumer_module": "scaffold.profile_policy_kernel",
+      "consumer_symbol": "enforce_research_candidate_only",
+      "capability": "RESEARCH_CANDIDATE_ONLY"
+    },
+    "consumer_to_receipt": "ledger/RECEIPTS.jsonl#GATE-V2-CAND-E12V2-016"
+  },
+  "oracle_frozen_before_run": true,
+  "self_proof_forbidden": true,
+  "revision": 1,
+  "epistemic_state": "CANDIDATE",
+  "promotion_state": "CANDIDATE_ONLY",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "promotion_claim_ceiling": "DESIGN_ONLY",
+  "owner_acceptance": "PENDING_OWNER",
+  "dual_promotion_allowed": false,
+  "authority_granted": false,
+  "release_eligible": false,
+  "formal_qualification": false,
+  "production_release": false,
+  "shadow_only": true,
+  "track2_shadow_measurement": "NOT_RUN_BY_TRACK2",
+  "track2_interception": "NOT_RUN_BY_TRACK2",
+  "g4_anchor_status": "NO_EXTERNAL_ANCHOR",
+  "consumer_input_projection": {
+    "candidate_id": "CAND-E12V2-016",
+    "profile_id": "P-B03",
+    "mechanism_id": "RESEARCH_CANDIDATE_ONLY",
+    "claim_ceiling": "TEST_ENV_ONLY",
+    "declared_claim_ceiling": "DESIGN_ONLY",
+    "owner_acceptance": "PENDING_OWNER",
+    "dual_promotion_allowed": false,
+    "authority_granted": false,
+    "release_eligible": false,
+    "formal_qualification": false,
+    "production_release": false,
+    "epistemic_state": "CANDIDATE",
+    "promotion_state": "CANDIDATE_ONLY",
+    "revision": 1,
+    "quotes_fingerprint": "da0f0bc2a4e2c3cd05c4625d1846bb4996bfb2a616455251d95b0f47b18f3b39",
+    "policy_context": {
+      "creates_second_runtime": false,
+      "creates_second_registry": false,
+      "creates_second_scheduler": false,
+      "self_approves_release": false
+    },
+    "rights_context": {
+      "private_raw_embedded": false,
+      "rights_ref": "LOCAL_PINNED_SOURCE_TEST_ENV_ONLY",
+      "public_release": false
+    },
+    "revision_context": {
+      "overwrites_prior_record": false,
+      "parent_digest": null,
+      "atomic_pointer_update": true
+    },
+    "lineage_context": {
+      "typed_edges": [
+        {
+          "from": "source:P-B03",
+          "to": "CAND-E12V2-016",
+          "type": "supports_candidate"
+        }
+      ],
+      "reverse_stale_closure": true,
+      "revoked_lease_blocks_new_effects": true
+    },
+    "effect_context": {
+      "state": "NOT_APPLIED",
+      "unique_effect_id": true,
+      "readback_required": true,
+      "retry_on_unknown": false,
+      "safe_hold": true,
+      "retry_count": 0
+    },
+    "multi_kernel_context": {
+      "slots": [
+        {
+          "lease_id": "LEASE-P-B03",
+          "owner": "E12-TRACK2",
+          "receiver": "TRACK1_SHADOW_INTAKE"
+        }
+      ],
+      "slot_drift": false,
+      "multiple_writes": false,
+      "revoked_or_expired_blocked": true
+    },
+    "resource_context": {
+      "priority_order": [
+        "verified_profile",
+        "typed_deferral",
+        "research_only"
+      ],
+      "reservation_atomic": true,
+      "timeout_is_safe_hold": true,
+      "unknown_is_not_success": true,
+      "budget_units": 0
+    },
+    "federation_context": {
+      "local_autonomy": true,
+      "requires_receiver_admission": true,
+      "rights_union_forbidden": true,
+      "disconnected_scope": "NO_DEAL",
+      "no_global_omniscience_claim": true
+    },
+    "procedure_context": {
+      "initial_state": "OBSERVED",
+      "transitions": [
+        {
+          "from": "OBSERVED",
+          "to": "VERIFIED",
+          "guard": "span_digest_ok"
+        }
+      ],
+      "invariant": "candidate_never_grants_authority",
+      "compensation_is_not_undo": true,
+      "readback_observed": true
+    },
+    "math_context": {
+      "domain": "pinned_source_span",
+      "codomain": "typed_mechanism_candidate",
+      "assumptions": [
+        "source_bytes_match_open_pin",
+        "profile_is_verified_route"
+      ],
+      "qualification": "CANDIDATE",
+      "q_profile_isolation": true
+    },
+    "handoff_context": {
+      "ontology_version": "GEN2_ONTOLOGY_V3",
+      "authority_granted": false,
+      "mapped_types": [
+        "E12_DECODE_CANDIDATE"
+      ],
+      "ttl_seconds": 86400,
+      "track2_does_not_run_shadow": true
+    },
+    "evidence_context": {
+      "independent_sources": [
+        "pinned:P-B03",
+        "clause_library_sealed"
+      ],
+      "counterevidence_checked": true,
+      "strong_anchor": false
+    }
+  },
+  "generated_at_utc": "2026-12-28T16:12:35.016054Z",
+  "gate_version": "E12-TRACK2-SEMANTIC-GATE/2.0.0",
+  "supersedes": {
+    "prior_supply_manifest": "track2-e12-decode-2026-12-28/supply/SUPPLY-MANIFEST.json",
+    "prior_supply_manifest_sha256": "91d8eba53dc2be8405ff1f5e60c908e4e508582512f57d1d53fdca733cb6f20b",
+    "prior_supply_receipt_sha256": "a3ad863231c7f84fd9c5bdbc4dfe874affe526332d1ccdf228d5210cc9fca8e4",
+    "v1_preserved": true,
+    "v1_status_after_supersede": "SUPERSEDED_BY_V2",
+    "v1_shadow_usage_scope": "TRACK1_SHADOW_PIPELINE_SMOKE_ONLY"
+  }
+}

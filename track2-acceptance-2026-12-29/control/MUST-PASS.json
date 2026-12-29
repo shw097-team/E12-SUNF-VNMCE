@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "kind": "E12_TRACK2_ACCEPTANCE_MUST_PASS",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "must_pass": [
+    {"id": "AMP-01", "name": "owner_acceptance_accounted", "criterion": "`OWNER-ACCEPTANCE-RECEIPT.json` 記載 Owner 2026-12-29 接受、`owner_acceptance=ACCEPTED_2026-12-29`，並引用原 closure manifest sha/tree；原封存 698 檔 bytes 未變。"},
+    {"id": "AMP-02", "name": "status_sync_and_limits_preserved", "criterion": "HANDOFF-S2-S3.md、CLOSEOUT.md、EXIT-GATE.json/.md 狀態行同步為 Owner accepted；`TEST_ENV_ONLY`/`DESIGN_ONLY` 與全部 typed 限制（G4 無強錨、166 AC NOT_RUN、shadow 回流 0、4 deferral 等）不變。"},
+    {"id": "AMP-03", "name": "pre_push_secret_scan_clean", "criterion": "來源樹與最終 staging payload（含 root README 與 PUSH-MANIFEST.json）全量 pre-push secret scan 完成且 0 真 secret；最終掃描集合=推送集合、綁定 payload count/manifest sha/tree digest；憑證/token/key 不入 repo、商業課程 source 原文不外推。"},
+    {"id": "AMP-04", "name": "public_repo_pushed_with_readme", "criterion": "公開 repo E12-SUNF-VNMCE 存在且 public；push 含 track2-full-2026-12-28、track2-closure-2026-12-29、track2-acceptance-2026-12-29 與 root README；README 明標 TEST_ENV_ONLY/DESIGN_ONLY/Owner 已接受/typed 限制。"},
+    {"id": "AMP-05", "name": "remote_readback_verified", "criterion": "遠端讀回核對檔案數、payload manifest digest、README 狀態行三項一致；`PUSH-READBACK-RECEIPT.json` 落盤。"},
+    {"id": "AMP-06", "name": "boundaries_and_stop", "criterion": "未組裝 AMBP/SUNF、未雙升格、未開 ACC-2/Gen2、未改封存證據本體、未花費；憑證只用於本次上推；接受＋上推＋讀回全達即停。"},
+    {"id": "AMP-07", "name": "acceptance_seal_addendum_and_deliverables", "criterion": "`ACCEPTANCE-SEAL-ADDENDUM.json` 已落盤且封存增補涵蓋接受層與原 closure manifest；Owner 點名推送交付物（HANDOFF/EXIT-GATE/CLOSEOUT/供件 manifest/S3 準備包五件/Track3 接口與 KAF 登記）在遠端讀回清單中全部存在。"}
+  ],
+  "fail_policy": "任何 must-pass 未達不得停；未收斂則 RCA 續跑。"
+}

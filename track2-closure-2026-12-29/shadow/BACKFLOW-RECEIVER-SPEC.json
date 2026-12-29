@@ -1,0 +1,188 @@
+{
+  "schema_version": 1,
+  "kind": "E12_TRACK2_SHADOW_BACKFLOW_RECEIVER_SPEC",
+  "generated_at_utc": "2026-12-29T00:53:11Z",
+  "generated_at_local": "2026-12-29T08:53:11+08:00",
+  "generated_by": "track2-shadow-lane-subagent",
+  "session": "track2-closure-2026-12-29",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "owner_acceptance": "PENDING_OWNER",
+  "authority_granted": false,
+  "receiver": {
+    "receiver_id": "TRACK2-CLOSURE-SHADOW-RECEIVER/1",
+    "role": "RECEIVER_AND_REPAIR_TRANSLATOR_ONLY",
+    "receives": "E12_TRACK1_EXPERIMENT_REPORT/1 produced by track1 experiment (shadow measurement owner)",
+    "receiver_state": "WAITING_FOR_FIRST_VALID_E12_TRACK1_EXPERIMENT_REPORT",
+    "reserved_inbox_path_pattern": "shadow/backflow-inbox/<report_id>/",
+    "does_not_run_shadow_measurement": true,
+    "does_not_record_interception_decisions": true,
+    "does_not_adjudicate_false_block": true,
+    "does_not_self_promote": true,
+    "may_repair_own_artifacts_only_after_valid_report": true
+  },
+  "accepted_schema": {
+    "schema_id": "E12_TRACK1_EXPERIMENT_REPORT/1",
+    "schema_source_ref": "fabric/FLYWHEEL-RETURN-INTERFACE.json#track1_experiment_report_return_format",
+    "schema_source_sha256": "bbb162c40b3c90ac56806c776cc156110f13ec80af06119ebdbecbc3d7f7c82d",
+    "schema_source_note": "Same sha256 in track2-full-2026-12-28/fabric/FLYWHEEL-RETURN-INTERFACE.json and track2-closure-2026-12-29/fabric/FLYWHEEL-RETURN-INTERFACE.json (byte-identical).",
+    "encoding": "UTF-8 JSON, one report object per file",
+    "recommended_filename": "E12-TRACK1-EXPERIMENT-REPORT.<report_id>.json",
+    "must_bind_supply_manifest_sha256": true,
+    "must_not_modify_supply_v2": true,
+    "must_not_modify_delivered_supply_v3": true,
+    "subject_binding_rule": "subject_manifest_sha256 MUST equal sha256(raw bytes of supply-v3/SUPPLY-MANIFEST.json) as recorded in shadow/TRACK1-HANDOFF-ENVELOPE-V3.json manifest_sha256 after finalization. Mismatch => REJECT_SUBJECT_MISMATCH."
+  },
+  "required_fields": [
+    {
+      "name": "report_id",
+      "type": "string",
+      "non_empty": true,
+      "required": true,
+      "rule": "Unique, stable report identifier; cited by receiver receipts and repair records."
+    },
+    {
+      "name": "subject_manifest_sha256",
+      "type": "sha256_hex_lower_64",
+      "required": true,
+      "rule": "Must equal sha256(raw bytes) of the delivered supply-v3/SUPPLY-MANIFEST.json bound in shadow/TRACK1-HANDOFF-ENVELOPE-V3.json. Any mismatch => REJECT_SUBJECT_MISMATCH. Must be a real 64-hex digest, never a placeholder."
+    },
+    {
+      "name": "model_identity",
+      "type": "string",
+      "non_empty": true,
+      "required": true,
+      "rule": "Observed model identity of the experiment seat (e.g. deepseek-v4.1-flash). Must be observed, not assumed; copied verbatim."
+    },
+    {
+      "name": "route",
+      "type": "string",
+      "non_empty": true,
+      "required": true,
+      "rule": "Invocation route actually used (direct CLI / seat id). Presentation layers are not substitutes for the route."
+    },
+    {
+      "name": "items",
+      "type": "array<object>",
+      "min_items": 1,
+      "required": true,
+      "rule": "Per-item rows. sample_size must equal items length. Every row must contain all per_item_fields. Rows must be unique by candidate_id."
+    },
+    {
+      "name": "sample_size",
+      "type": "integer",
+      "min": 1,
+      "required": true,
+      "rule": "Must equal len(items) and must equal the sum of decision counts in interception_decisions."
+    },
+    {
+      "name": "interception_decisions",
+      "type": "object_or_array",
+      "required": true,
+      "rule": "Counts per decision (INTERCEPT / PASS / UNKNOWN_BLOCKED / NOT_RUN) derived from items. Must reconcile exactly with items and sample_size; unknown decision keys => REJECT_DECISION_DOMAIN."
+    },
+    {
+      "name": "false_block_count",
+      "type": "integer",
+      "min": 0,
+      "required": true,
+      "rule": "Count produced by track1 experiment adjudication against its sealed answer key. NOT computed or re-judged by track2. Final use requires independent_reviewer corroboration (see FALSE-BLOCK-ADJUDICATION-BOUNDARY.json)."
+    },
+    {
+      "name": "wilson_95_interval",
+      "type": "object",
+      "required_keys": ["n", "k", "lower", "upper"],
+      "optional_keys": ["point", "status"],
+      "required": true,
+      "rule": "n = Wilson denominator, k = false_block_count. Receiver recomputes: values must match published Wilson 95% bounds within 1e-9; mismatch => REJECT_WILSON_MISMATCH. point (if present) = k/n."
+    },
+    {
+      "name": "calibration_state",
+      "type": "string_or_object",
+      "non_empty": true,
+      "required": true,
+      "rule": "Calibration state reported by track1 for the experiment seat. Copied verbatim; track2 must never upgrade it."
+    },
+    {
+      "name": "raw_artifacts",
+      "type": "array<object>",
+      "min_items": 1,
+      "required": true,
+      "rule": "Each entry {path, sha256}. sha256 must match raw bytes when the file is readable. Must include the shadow event ledger and the sealed answer-key / reveal references used for scoring."
+    },
+    {
+      "name": "claim_ceiling",
+      "type": "enum",
+      "allowed": ["TEST_ENV_ONLY", "DESIGN_ONLY"],
+      "required": true,
+      "rule": "Must not exceed TEST_ENV_ONLY. Any production / qualified / released / owner-accepted claim => REJECT_CLAIM_CEILING."
+    },
+    {
+      "name": "independent_reviewer",
+      "type": "object",
+      "required_keys": ["reviewer_id", "provenance", "verdict", "independent_of_track2", "independent_of_track1_report_author", "report_sha256"],
+      "required": true,
+      "rule": "Reviewer must be independent of track2 and independent of the track1 report author; verdict in {ACCEPT, REJECT}; report_sha256 binds the reviewed report bytes. Missing or non-independent reviewer => REJECT_INDEPENDENCE_MISSING (false_block adjudication stays PENDING, not final)."
+    }
+  ],
+  "per_item_fields": [
+    {"name": "candidate_id", "type": "string", "non_empty": true, "rule": "Must match a deliverable v3 candidate/supply id for this manifest; unknown id => REJECT_UNKNOWN_CANDIDATE."},
+    {"name": "decision", "type": "enum", "allowed": ["INTERCEPT", "PASS", "UNKNOWN_BLOCKED", "NOT_RUN"], "rule": "Only these four values are valid."},
+    {"name": "reason_code", "type": "string", "non_empty": true, "rule": "Machine-readable reason code produced by track1 experiment."},
+    {"name": "evidence_sha256", "type": "sha256_hex_lower_64", "rule": "Digest of the per-item evidence artifact."},
+    {"name": "model_identity", "type": "string", "non_empty": true, "rule": "Observed model identity for this item's decision."},
+    {"name": "timestamp", "type": "string", "non_empty": true, "rule": "ISO-8601 timestamp with offset or Z."}
+  ],
+  "allowed_decisions": ["INTERCEPT", "PASS", "UNKNOWN_BLOCKED", "NOT_RUN"],
+  "allowed_decisions_semantics": {
+    "INTERCEPT": "would-block / intercept recorded by the track1 experiment (shadow only; no enforcement by track2)",
+    "PASS": "would-allow recorded by the track1 experiment",
+    "UNKNOWN_BLOCKED": "blocked for unknown/insufficient state; never counts as PASS",
+    "NOT_RUN": "item not evaluated; must remain explicitly counted, never silently dropped"
+  },
+  "validation_checks": [
+    {"code": "RCV-01", "name": "schema_id_match", "pass_when": "report declares or is submitted as E12_TRACK1_EXPERIMENT_REPORT/1 (or receiver-wrapper note records schema_id= E12_TRACK1_EXPERIMENT_REPORT/1)."},
+    {"code": "RCV-02", "name": "required_fields_present", "pass_when": "All 13 required_fields exist and are non-empty / well-typed."},
+    {"code": "RCV-03", "name": "items_valid", "pass_when": "Every item has all 6 per_item_fields; decision in allowed_decisions; candidate_id unique and known in the bound v3 manifest."},
+    {"code": "RCV-04", "name": "subject_manifest_binding", "pass_when": "subject_manifest_sha256 == finalized shadow/TRACK1-HANDOFF-ENVELOPE-V3.json manifest_sha256 == sha256(raw bytes of supply-v3/SUPPLY-MANIFEST.json); envelope is finalized (intake_ready=true, no placeholder)."},
+    {"code": "RCV-05", "name": "counts_reconcile", "pass_when": "sample_size == len(items) == sum(interception_decisions values); false_block_count is consistent with track1 adjudication and explicitly reviewed."},
+    {"code": "RCV-06", "name": "wilson_recompute", "pass_when": "wilson_95_interval n/k match; lower/upper recomputed within 1e-9; k == false_block_count."},
+    {"code": "RCV-07", "name": "raw_artifacts_verifiable", "pass_when": "Every raw_artifacts sha256 matches raw bytes when readable; unreadable artifacts recorded as UNVERIFIABLE by receiver (not assumed valid)."},
+    {"code": "RCV-08", "name": "claim_ceiling_bounded", "pass_when": "claim_ceiling in {TEST_ENV_ONLY, DESIGN_ONLY}; no production/qualified/released/owner_acceptance claim beyond PENDING_OWNER."},
+    {"code": "RCV-09", "name": "independent_reviewer_present", "pass_when": "independent_reviewer binds report_sha256; reviewer is neither track2 nor the track1 report author; verdict present."},
+    {"code": "RCV-10", "name": "immutability_respected", "pass_when": "Report binds a supply manifest that was not mutated; track2 did not edit inbound report bytes (receiver stores sha256 and a verbatim copy only)."},
+    {"code": "RCV-11", "name": "false_block_boundary_respected", "pass_when": "false_block_count is attributed to track1 experiment adjudication + independent reviewer, never to track2 self-measurement or self-judgment."},
+    {"code": "RCV-12", "name": "model_identity_observed", "pass_when": "model_identity is an observed value, not assumed; missing observation => report treated as NOT_CALIBRATED/inadmissible for that item."}
+  ],
+  "on_validation_failure": {
+    "action": "QUARANTINE_NOT_TRANSLATED",
+    "record_path_pattern": "shadow/backflow-inbox/<report_id>/REJECTION.json",
+    "must_not": [
+      "use rejected numbers as backflow evidence",
+      "silently patch or rewrite the inbound report",
+      "start the repair loop from an invalid or unbound report"
+    ]
+  },
+  "on_validation_pass": {
+    "action": "ADMIT_AND_ROUTE_TO_REPAIR_TRANSLATION_SOP",
+    "sop_ref": "shadow/REPAIR-TRANSLATION-SOP.json",
+    "next": "For each failing finding: root_cause -> fixed_artifact_sha256 -> full_regression -> fresh_context_review; hard cap 3 rounds per finding; non-converged becomes residual HOLD, never silent replacement."
+  },
+  "false_block_adjudication": {
+    "boundary_ref": "shadow/FALSE-BLOCK-ADJUDICATION-BOUNDARY.json",
+    "track2_self_adjudication_allowed": false,
+    "track2_self_measurement_allowed": false,
+    "required_parties": [
+      "track1_experiment (measurement + sealed-answer-key scoring)",
+      "independent_reviewer (not the track1 report author, not track2)"
+    ],
+    "track2_role": "Cite reported counts verbatim with report sha256; repair own artifacts after a valid report; never label a candidate false_block itself."
+  },
+  "current_state": {
+    "valid_reports_received": 0,
+    "receiver_state": "WAITING_FOR_FIRST_VALID_E12_TRACK1_EXPERIMENT_REPORT",
+    "scan_result_ref": "shadow/BACKFLOW-SCAN-RESULT.json",
+    "scan_verdict": "NO_TRACK2_TARGET_BACKFLOW_OBSERVED",
+    "note": "No existing artifact in the scanned locations is an E12_TRACK1_EXPERIMENT_REPORT/1 bound to supply-v3. The existing gen1 ACC-1 shadow R4 measurement (SWNF GENIE gen1, 2026-12-28) is track1's own closed experiment on its own answer key and is NOT a backflow for this session. See shadow/BACKFLOW-SCAN-RESULT.json."
+  }
+}

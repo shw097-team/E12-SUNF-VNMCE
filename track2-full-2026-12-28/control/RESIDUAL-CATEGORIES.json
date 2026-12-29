@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "kind": "E12_TRACK2_V2_RESIDUAL_CATEGORIES",
+  "required_fields": ["impact", "trigger", "due_date", "compensation"],
+  "categories": [
+    {"id": "TYPED_DEFERRAL", "description": "來源版本/權利/span 綁不到，維持 typed deferral"},
+    {"id": "NO_STRONG_ANCHOR", "description": "G4 無 peer-review/獨立測量/官方文件強錨點，維持 DESIGN_ONLY"},
+    {"id": "NOT_RUN_RESOURCE", "description": "E1 HOLON/第二席共用資源未排到，NOT_RUN"},
+    {"id": "INVALID_CHECKER_RUN", "description": "模型或其工具面不符硬門，該次判定作廢"},
+    {"id": "UNRESOLVED_FINDING", "description": "獨立審查未解 blocking finding"},
+    {"id": "UNMET_SUPPLY_THRESHOLD", "description": "有效供件數未達 74 收件門，照實 UNKNOWN"},
+    {"id": "INHERITED_OPEN_HOLD", "description": "12 OPEN_HOLD 或 166 AC 不屬本程可關項"},
+    {"id": "ENV_LIMITATION", "description": "沙箱/網路/宿主限制"}
+  ],
+  "discipline": "每筆殘餘四欄位齊全；分類由獨立審查/第二席判；爭議預設假完成級"
+}

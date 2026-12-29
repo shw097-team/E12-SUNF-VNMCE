@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "kind": "E12_TRACK2_REVIEW_ROUND1_RCA_AND_FIX",
+  "recorded_at_local": "2026-12-29T02:05:00+08:00",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "round1_review": {
+    "archived_paths": [
+      "archive/review-round1/INDEPENDENT-REVIEW-ROUND1.json",
+      "archive/review-round1/INDEPENDENT-REVIEW-ROUND1.md",
+      "review/ROUND1-REJECTED-INDEPENDENT-REVIEW.json",
+      "review/ROUND1-REJECTED-INDEPENDENT-REVIEW.md"
+    ],
+    "verdict": "REJECT",
+    "blocking_finding_count": 3
+  },
+  "fixes": [
+    {
+      "finding": "F-01",
+      "rca": "scaffold/fabric_adapter.py read manifest['item_count'] but final manifest schema uses effective_count/raw_valid_count/entries; default 0 silently produced a false Track1 envelope.",
+      "fix": "fabric_adapter.to_handoff now resolves item_count from effective_count, then raw_valid_count, then len(entries), includes effective_count/raw_valid_count/manifest_entry_count, and computes adapter_digest over the resolved count.",
+      "regression": "finalize_supply rerun; TRACK1-HANDOFF-ENVELOPE.json now item_count=47, manifest_entry_count=47, adapter_digest=690de3dee83aacad1e4c4a270994c0d872d699a3329fc80682168a016e620ce1; verify-supply passed 47 entries.",
+      "current_manifest_sha256": "f3e304067b339aaa6bbb5c031dfda36620bce154755aa24f0e38baab4099f1c1",
+      "current_envelope_sha256": "e99f2e88ae8cc426b82349f38a3855cab39e011ddc622dd0c5c2405079a31bd4"
+    },
+    {
+      "finding": "F-02",
+      "rca": "HANDOFF/EXIT-GATE/CLOSEOUT were composed before the final acceptance summary existed, so the finalizer read an empty AC summary and emitted 0/0/0.",
+      "fix": "Composition order corrected: build_residual_cost -> run_track2_acceptance -> finalize_closeout. Pre-rereview composition now reflects the actual AC summary (35 applicable: 33 PASS, 0 FAIL, 2 NOT_RUN because the new fresh review is pending); final composition will run after the new review ACCEPT and rerun acceptance (expected 35/35 PASS), then seal.",
+      "current_pre_rereview_acceptance": {
+        "applicable": 35,
+        "pass": 33,
+        "fail": 0,
+        "not_run": 2,
+        "not_run_clause_ids": ["AC-E12-R021", "AC-SUNF-R034"],
+        "reason_not_run": "both are waiting on the fresh-context review verdict; they are expected to PASS after re-review and rerun"
+      }
+    },
+    {
+      "finding": "F-03",
+      "rca": "harness/finalize_supply.py hardcoded semantic gate version 2.0.0 after gate implementation/spec moved to 2.1.0.",
+      "fix": "finalize_supply now imports scaffold.semantic_gate.GATE_VERSION and writes the actual version into SUPPLY-GATE-SUMMARY.json; old summary archived in archive/review-round1/SUPPLY-GATE-SUMMARY-2.0.0.json; manifest report hash regenerated.",
+      "regression": "SUPPLY-GATE-SUMMARY.json now gate_version=E12-TRACK2-SEMANTIC-GATE/2.1.0, item_count=47, final_pass_count=47."
+    },
+    {
+      "finding": "N-02",
+      "rca": "term alignment used raw substring `term in quote+decoded_rule`; single-char core terms like 中 matched inside 中央/其中 and decoded boilerplate text.",
+      "fix": "build_diversity now matches only verbatim quote_text, requires standalone boundaries for single-char core terms, and labels matches as lexical candidates only. Old report archived at archive/review-round1/TERM-ALIGNMENT-REPORT-substring.json.",
+      "regression": "alignment is now 8/47 with 39/47 NEW_TERM_PENDING_REVIEW; no semantic/authority claim attached. Residual R-T2V2-06 updated."
+    },
+    {
+      "finding": "N-04",
+      "rca": "R-T2V2-13 used category METHODOLOGICAL_LIMITATION not in frozen residual categories; residual field was named trigger_condition instead of frozen trigger.",
+      "fix": "R-T2V2-13 category changed to UNRESOLVED_FINDING; build_residual_cost emits residual key `trigger` and required_fields=[impact,trigger,due_date,compensation] for all entries.",
+      "regression": "residual ledger regenerated with 13 entries, all four required fields nonempty, all categories in control/RESIDUAL-CATEGORIES.json."
+    },
+    {
+      "finding": "N-05",
+      "rca": "G4 anchor research recorded research-time input hashes for two mutable files that changed during later session composition.",
+      "fix": "Added explicit evidence_hashes_snapshot_note to g4/G4-ANCHOR-RESEARCH.json and regenerated G4-DISPOSITION.json; all four mechanisms remain DESIGN_ONLY with dual_promotion_allowed=false and pending second-seat/Owner countersign.",
+      "regression": "G4-ANCHOR-RESEARCH.json and G4-DISPOSITION.json hashes updated; no anchor claim promoted."
+    },
+    {
+      "finding": "N-07",
+      "rca": "effective_n definition text and representation sensitivity were under-explained.",
+      "fix": "build_diversity now reports quote-only representation clustering at primary threshold (47 clusters) alongside primary decoded-representation effective_n=42 and labels effective_n as a representation-sensitive conservative proxy.",
+      "regression": "DIVERSITY-REPORT.json regenerated with representation_sensitivity block; 42 remains the conservative figure."
+    }
+  ],
+  "non_blockers_not_changed": [
+    "N-01 plus1 deterministic rule acceptor labels remain local TEST_ENV_ONLY/DESIGN_ONLY with owner_acceptance PENDING_OWNER; no external promotion claimed.",
+    "N-03 aggregate Track2-scoped acceptance checks remain explicitly non-product acceptance; strengthened in residual R-T2V2-08.",
+    "N-06 seal/restore/shared-receipt append are executed after re-review in the planned order."
+  ],
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "owner_acceptance": "PENDING_OWNER"
+}

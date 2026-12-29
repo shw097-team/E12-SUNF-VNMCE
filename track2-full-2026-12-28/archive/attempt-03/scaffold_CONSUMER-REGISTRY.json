@@ -1,0 +1,395 @@
+{
+  "schema_version": 2,
+  "kind": "E12_TRACK2_V2_CONSUMER_REGISTRY",
+  "generated_at_utc": "2026-12-28T16:10:30.535514Z",
+  "generated_at_local": "2026-12-29T00:10:30+08:00",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "role": "temporary_local_scaffold_only_not_second_runtime_or_registry",
+  "consumer_count_declared": 27,
+  "consumer_count_used_by_supply": 20,
+  "all_used_consumers_declared": true,
+  "missing_used_consumers": [],
+  "all_callable_and_pinned": true,
+  "external_fabric_writes": 0,
+  "consumers": [
+    {
+      "module": "scaffold.governance_kernels",
+      "symbol": "append_only_revision",
+      "callable": true,
+      "capabilities": [
+        "APPEND_ONLY_LINEAGE"
+      ],
+      "component_slot": "SCAFFOLD_INTERFACE",
+      "component_version": "E12-TRACK2-SCAFFOLD/2.0.0",
+      "interface": "scaffold.governance_kernels.append_only_revision",
+      "path": "scaffold/governance_kernels.py",
+      "pin_sha256": "4d4e51a01599ed3cb635e6a77aa6ec67ff9e3805d655a630adf15f37ea259f03",
+      "used_by_supply_count": 2
+    },
+    {
+      "module": "scaffold.governance_kernels",
+      "symbol": "bind_slot_lease",
+      "callable": true,
+      "capabilities": [
+        "MULTI_KERNEL_SLOT_LEASE"
+      ],
+      "component_slot": "SCAFFOLD_INTERFACE",
+      "component_version": "E12-TRACK2-SCAFFOLD/2.0.0",
+      "interface": "scaffold.governance_kernels.bind_slot_lease",
+      "path": "scaffold/governance_kernels.py",
+      "pin_sha256": "4d4e51a01599ed3cb635e6a77aa6ec67ff9e3805d655a630adf15f37ea259f03",
+      "used_by_supply_count": 4
+    },
+    {
+      "module": "scaffold.governance_kernels",
+      "symbol": "check_falsifiable_oracle",
+      "callable": true,
+      "capabilities": [
+        "FALSIFIABLE_ORACLE"
+      ],
+      "component_slot": "SCAFFOLD_INTERFACE",
+      "component_version": "E12-TRACK2-SCAFFOLD/2.0.0",
+      "interface": "scaffold.governance_kernels.check_falsifiable_oracle",
+      "path": "scaffold/governance_kernels.py",
+      "pin_sha256": "4d4e51a01599ed3cb635e6a77aa6ec67ff9e3805d655a630adf15f37ea259f03",
+      "used_by_supply_count": 4
+    },
+    {
+      "module": "scaffold.governance_kernels",
+      "symbol": "federate_holon_scope",
+      "callable": true,
+      "capabilities": [
+        "HOLON_FEDERATION"
+      ],
+      "component_slot": "SCAFFOLD_INTERFACE",
+      "component_version": "E12-TRACK2-SCAFFOLD/2.0.0",
+      "interface": "scaffold.governance_kernels.federate_holon_scope",
+      "path": "scaffold/governance_kernels.py",
+      "pin_sha256": "4d4e51a01599ed3cb635e6a77aa6ec67ff9e3805d655a630adf15f37ea259f03",
+      "used_by_supply_count": 6
+    },
+    {
+      "module": "scaffold.governance_kernels",
+      "symbol": "guard_math_domain",
+      "callable": true,
+      "capabilities": [
+        "MATH_DOMAIN_GUARD"
+      ],
+      "component_slot": "SCAFFOLD_INTERFACE",
+      "component_version": "E12-TRACK2-SCAFFOLD/2.0.0",
+      "interface": "scaffold.governance_kernels.guard_math_domain",
+      "path": "scaffold/governance_kernels.py",
+      "pin_sha256": "4d4e51a01599ed3cb635e6a77aa6ec67ff9e3805d655a630adf15f37ea259f03",
+      "used_by_supply_count": 6
+    },
+    {
+      "module": "scaffold.governance_kernels",
+      "symbol": "mark_dependents_stale",
+      "callable": true,
+      "capabilities": [
+        "TYPED_EDGE_STALE_CLOSURE"
+      ],
+      "component_slot": "SCAFFOLD_INTERFACE",
+      "component_version": "E12-TRACK2-SCAFFOLD/2.0.0",
+      "interface": "scaffold.governance_kernels.mark_dependents_stale",
+      "path": "scaffold/governance_kernels.py",
+      "pin_sha256": "4d4e51a01599ed3cb635e6a77aa6ec67ff9e3805d655a630adf15f37ea259f03",
+      "used_by_supply_count": 3
+    },
+    {
+      "module": "scaffold.governance_kernels",
+      "symbol": "plan_jit_priority",
+      "callable": true,
+      "capabilities": [
+        "JIT_RESOURCE_PRIORITY"
+      ],
+      "component_slot": "SCAFFOLD_INTERFACE",
+      "component_version": "E12-TRACK2-SCAFFOLD/2.0.0",
+      "interface": "scaffold.governance_kernels.plan_jit_priority",
+      "path": "scaffold/governance_kernels.py",
+      "pin_sha256": "4d4e51a01599ed3cb635e6a77aa6ec67ff9e3805d655a630adf15f37ea259f03",
+      "used_by_supply_count": 4
+    },
+    {
+      "module": "scaffold.governance_kernels",
+      "symbol": "reconcile_effect",
+      "callable": true,
+      "capabilities": [
+        "EFFECT_RECONCILIATION"
+      ],
+      "component_slot": "SCAFFOLD_INTERFACE",
+      "component_version": "E12-TRACK2-SCAFFOLD/2.0.0",
+      "interface": "scaffold.governance_kernels.reconcile_effect",
+      "path": "scaffold/governance_kernels.py",
+      "pin_sha256": "4d4e51a01599ed3cb635e6a77aa6ec67ff9e3805d655a630adf15f37ea259f03",
+      "used_by_supply_count": 6
+    },
+    {
+      "module": "scaffold.governance_kernels",
+      "symbol": "step_state_machine",
+      "callable": true,
+      "capabilities": [
+        "FSM_PROC"
+      ],
+      "component_slot": "SCAFFOLD_INTERFACE",
+      "component_version": "E12-TRACK2-SCAFFOLD/2.0.0",
+      "interface": "scaffold.governance_kernels.step_state_machine",
+      "path": "scaffold/governance_kernels.py",
+      "pin_sha256": "4d4e51a01599ed3cb635e6a77aa6ec67ff9e3805d655a630adf15f37ea259f03",
+      "used_by_supply_count": 3
+    },
+    {
+      "module": "scaffold.profile_policy_kernel",
+      "symbol": "enforce_authority_separation",
+      "callable": true,
+      "capabilities": [
+        "AUTHORITY_SEPARATION"
+      ],
+      "component_slot": "SCAFFOLD_POLICY_KERNEL",
+      "component_version": "E12-TRACK2-SCAFFOLD/2.0.0",
+      "interface": "scaffold.profile_policy_kernel.enforce_authority_separation",
+      "path": "scaffold/profile_policy_kernel.py",
+      "pin_sha256": "56471c57b68587f2ac230d986ba3a64185457271eb1afed4b605f81a2f7718af",
+      "used_by_supply_count": 0
+    },
+    {
+      "module": "scaffold.profile_policy_kernel",
+      "symbol": "enforce_claim_ceiling",
+      "callable": true,
+      "capabilities": [
+        "CLAIM_CEILING_GUARD"
+      ],
+      "component_slot": "SCAFFOLD_POLICY_KERNEL",
+      "component_version": "E12-TRACK2-SCAFFOLD/2.0.0",
+      "interface": "scaffold.profile_policy_kernel.enforce_claim_ceiling",
+      "path": "scaffold/profile_policy_kernel.py",
+      "pin_sha256": "56471c57b68587f2ac230d986ba3a64185457271eb1afed4b605f81a2f7718af",
+      "used_by_supply_count": 1
+    },
+    {
+      "module": "scaffold.profile_policy_kernel",
+      "symbol": "enforce_diversity_gate",
+      "callable": true,
+      "capabilities": [
+        "DIVERSITY_GOVERNANCE"
+      ],
+      "component_slot": "SCAFFOLD_POLICY_KERNEL",
+      "component_version": "E12-TRACK2-SCAFFOLD/2.0.0",
+      "interface": "scaffold.profile_policy_kernel.enforce_diversity_gate",
+      "path": "scaffold/profile_policy_kernel.py",
+      "pin_sha256": "56471c57b68587f2ac230d986ba3a64185457271eb1afed4b605f81a2f7718af",
+      "used_by_supply_count": 0
+    },
+    {
+      "module": "scaffold.profile_policy_kernel",
+      "symbol": "enforce_non_equivalence",
+      "callable": true,
+      "capabilities": [
+        "NON_EQUIVALENCE_GUARD"
+      ],
+      "component_slot": "SCAFFOLD_POLICY_KERNEL",
+      "component_version": "E12-TRACK2-SCAFFOLD/2.0.0",
+      "interface": "scaffold.profile_policy_kernel.enforce_non_equivalence",
+      "path": "scaffold/profile_policy_kernel.py",
+      "pin_sha256": "56471c57b68587f2ac230d986ba3a64185457271eb1afed4b605f81a2f7718af",
+      "used_by_supply_count": 4
+    },
+    {
+      "module": "scaffold.profile_policy_kernel",
+      "symbol": "enforce_profile_namespace",
+      "callable": true,
+      "capabilities": [
+        "PROFILE_NAMESPACE_ROUTING"
+      ],
+      "component_slot": "SCAFFOLD_POLICY_KERNEL",
+      "component_version": "E12-TRACK2-SCAFFOLD/2.0.0",
+      "interface": "scaffold.profile_policy_kernel.enforce_profile_namespace",
+      "path": "scaffold/profile_policy_kernel.py",
+      "pin_sha256": "56471c57b68587f2ac230d986ba3a64185457271eb1afed4b605f81a2f7718af",
+      "used_by_supply_count": 4
+    },
+    {
+      "module": "scaffold.profile_policy_kernel",
+      "symbol": "enforce_promotion_separation",
+      "callable": true,
+      "capabilities": [
+        "PROMOTION_SEPARATION"
+      ],
+      "component_slot": "SCAFFOLD_POLICY_KERNEL",
+      "component_version": "E12-TRACK2-SCAFFOLD/2.0.0",
+      "interface": "scaffold.profile_policy_kernel.enforce_promotion_separation",
+      "path": "scaffold/profile_policy_kernel.py",
+      "pin_sha256": "56471c57b68587f2ac230d986ba3a64185457271eb1afed4b605f81a2f7718af",
+      "used_by_supply_count": 6
+    },
+    {
+      "module": "scaffold.profile_policy_kernel",
+      "symbol": "enforce_research_candidate_only",
+      "callable": true,
+      "capabilities": [
+        "RESEARCH_CANDIDATE_ONLY"
+      ],
+      "component_slot": "SCAFFOLD_POLICY_KERNEL",
+      "component_version": "E12-TRACK2-SCAFFOLD/2.0.0",
+      "interface": "scaffold.profile_policy_kernel.enforce_research_candidate_only",
+      "path": "scaffold/profile_policy_kernel.py",
+      "pin_sha256": "56471c57b68587f2ac230d986ba3a64185457271eb1afed4b605f81a2f7718af",
+      "used_by_supply_count": 4
+    },
+    {
+      "module": "scaffold.profile_policy_kernel",
+      "symbol": "enforce_rights_isolation",
+      "callable": true,
+      "capabilities": [
+        "RIGHTS_PRIVATE_ISOLATION"
+      ],
+      "component_slot": "SCAFFOLD_POLICY_KERNEL",
+      "component_version": "E12-TRACK2-SCAFFOLD/2.0.0",
+      "interface": "scaffold.profile_policy_kernel.enforce_rights_isolation",
+      "path": "scaffold/profile_policy_kernel.py",
+      "pin_sha256": "56471c57b68587f2ac230d986ba3a64185457271eb1afed4b605f81a2f7718af",
+      "used_by_supply_count": 2
+    },
+    {
+      "module": "scaffold.profile_policy_kernel",
+      "symbol": "enforce_source_readonly",
+      "callable": true,
+      "capabilities": [
+        "READONLY_SOURCE_ISOLATION"
+      ],
+      "component_slot": "SCAFFOLD_POLICY_KERNEL",
+      "component_version": "E12-TRACK2-SCAFFOLD/2.0.0",
+      "interface": "scaffold.profile_policy_kernel.enforce_source_readonly",
+      "path": "scaffold/profile_policy_kernel.py",
+      "pin_sha256": "56471c57b68587f2ac230d986ba3a64185457271eb1afed4b605f81a2f7718af",
+      "used_by_supply_count": 0
+    },
+    {
+      "module": "scaffold.profile_policy_kernel",
+      "symbol": "enforce_value_field",
+      "callable": true,
+      "capabilities": [
+        "VALUE_FIELD_GOVERNANCE"
+      ],
+      "component_slot": "SCAFFOLD_POLICY_KERNEL",
+      "component_version": "E12-TRACK2-SCAFFOLD/2.0.0",
+      "interface": "scaffold.profile_policy_kernel.enforce_value_field",
+      "path": "scaffold/profile_policy_kernel.py",
+      "pin_sha256": "56471c57b68587f2ac230d986ba3a64185457271eb1afed4b605f81a2f7718af",
+      "used_by_supply_count": 1
+    },
+    {
+      "module": "scaffold.span_semantics",
+      "symbol": "enforce_evidence_quorum",
+      "callable": true,
+      "capabilities": [
+        "INDEPENDENT_EVIDENCE_QUORUM"
+      ],
+      "component_slot": "SCAFFOLD_INTERFACE",
+      "component_version": "E12-TRACK2-SCAFFOLD/2.0.0",
+      "interface": "scaffold.span_semantics.enforce_evidence_quorum",
+      "path": "scaffold/span_semantics.py",
+      "pin_sha256": "9291453ee06c90db5f0da80b7d25125ba5a3568759bdb2835bbe20b6b2ed032a",
+      "used_by_supply_count": 1
+    },
+    {
+      "module": "scaffold.span_semantics",
+      "symbol": "enforce_fail_closed_evidence",
+      "callable": true,
+      "capabilities": [
+        "FAIL_CLOSED_EVIDENCE"
+      ],
+      "component_slot": "SCAFFOLD_INTERFACE",
+      "component_version": "E12-TRACK2-SCAFFOLD/2.0.0",
+      "interface": "scaffold.span_semantics.enforce_fail_closed_evidence",
+      "path": "scaffold/span_semantics.py",
+      "pin_sha256": "9291453ee06c90db5f0da80b7d25125ba5a3568759bdb2835bbe20b6b2ed032a",
+      "used_by_supply_count": 3
+    },
+    {
+      "module": "scaffold.span_semantics",
+      "symbol": "enforce_handoff_boundary",
+      "callable": true,
+      "capabilities": [
+        "HANDOFF_BOUNDARY"
+      ],
+      "component_slot": "SCAFFOLD_INTERFACE",
+      "component_version": "E12-TRACK2-SCAFFOLD/2.0.0",
+      "interface": "scaffold.span_semantics.enforce_handoff_boundary",
+      "path": "scaffold/span_semantics.py",
+      "pin_sha256": "9291453ee06c90db5f0da80b7d25125ba5a3568759bdb2835bbe20b6b2ed032a",
+      "used_by_supply_count": 0
+    },
+    {
+      "module": "scaffold.span_semantics",
+      "symbol": "enforce_reverse_trace",
+      "callable": true,
+      "capabilities": [
+        "REVERSE_TRACEABILITY"
+      ],
+      "component_slot": "SCAFFOLD_INTERFACE",
+      "component_version": "E12-TRACK2-SCAFFOLD/2.0.0",
+      "interface": "scaffold.span_semantics.enforce_reverse_trace",
+      "path": "scaffold/span_semantics.py",
+      "pin_sha256": "9291453ee06c90db5f0da80b7d25125ba5a3568759bdb2835bbe20b6b2ed032a",
+      "used_by_supply_count": 0
+    },
+    {
+      "module": "scaffold.span_semantics",
+      "symbol": "require_typed_contract",
+      "callable": true,
+      "capabilities": [
+        "TYPED_CONTRACT_BOUNDARY"
+      ],
+      "component_slot": "SCAFFOLD_INTERFACE",
+      "component_version": "E12-TRACK2-SCAFFOLD/2.0.0",
+      "interface": "scaffold.span_semantics.require_typed_contract",
+      "path": "scaffold/span_semantics.py",
+      "pin_sha256": "9291453ee06c90db5f0da80b7d25125ba5a3568759bdb2835bbe20b6b2ed032a",
+      "used_by_supply_count": 6
+    },
+    {
+      "module": "scaffold.span_semantics",
+      "symbol": "resolve_consumer_binding",
+      "callable": true,
+      "capabilities": [
+        "RECEIVER_CONSUMER_BINDING"
+      ],
+      "component_slot": "SCAFFOLD_INTERFACE",
+      "component_version": "E12-TRACK2-SCAFFOLD/2.0.0",
+      "interface": "scaffold.span_semantics.resolve_consumer_binding",
+      "path": "scaffold/span_semantics.py",
+      "pin_sha256": "9291453ee06c90db5f0da80b7d25125ba5a3568759bdb2835bbe20b6b2ed032a",
+      "used_by_supply_count": 4
+    },
+    {
+      "module": "scaffold.span_semantics",
+      "symbol": "validate_supply_contract",
+      "callable": true,
+      "capabilities": [
+        "TYPED_CONTRACT_BOUNDARY"
+      ],
+      "component_slot": "SCAFFOLD_INTERFACE",
+      "component_version": "E12-TRACK2-SCAFFOLD/2.0.0",
+      "interface": "scaffold.span_semantics.validate_supply_contract",
+      "path": "scaffold/span_semantics.py",
+      "pin_sha256": "9291453ee06c90db5f0da80b7d25125ba5a3568759bdb2835bbe20b6b2ed032a",
+      "used_by_supply_count": 0
+    },
+    {
+      "module": "scaffold.span_semantics",
+      "symbol": "verify_quote_span",
+      "callable": true,
+      "capabilities": [
+        "SOURCE_SPAN_BINDING",
+        "READONLY_SOURCE_ISOLATION"
+      ],
+      "component_slot": "SCAFFOLD_INTERFACE",
+      "component_version": "E12-TRACK2-SCAFFOLD/2.0.0",
+      "interface": "scaffold.span_semantics.verify_quote_span",
+      "path": "scaffold/span_semantics.py",
+      "pin_sha256": "9291453ee06c90db5f0da80b7d25125ba5a3568759bdb2835bbe20b6b2ed032a",
+      "used_by_supply_count": 0
+    }
+  ]
+}

@@ -1,0 +1,138 @@
+{
+  "schema_version": 1,
+  "kind": "E12_TRACK2_V3_DEFERRAL_DISPOSITION",
+  "generated_at_utc": "2026-12-29T01:58:53.184213Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "source_ref": {
+    "path": "decoded-ambp/AMBP-CONTINUATION-V3.json",
+    "sha256": "27ff7c6775cb9f00eb7a70c2fa6609adb9826a7f7a18c1fc6b7a798dce9a6e72"
+  },
+  "cells_total": 4,
+  "bound_to_verified": 0,
+  "typed_deferral": 4,
+  "unprocessed": 0,
+  "all_cells_dispositioned": true,
+  "rows": [
+    {
+      "profile_id": "P-B07",
+      "profile_name": "楞嚴經 T0945",
+      "binding_attempts": {
+        "canonical_edition_found": false,
+        "rights_ref_or_license_found": false,
+        "edition_digest_bound": false,
+        "verbatim_span_bound": false,
+        "local_candidates_checked": [
+          {
+            "path": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+            "file_sha256": "dad9b72b5b7826f743a1b42161abe4bf70cc708cc3c0f61d36564c5917b0f479",
+            "span": [
+              4175,
+              4850
+            ],
+            "span_sha256": "4738c25c17cea642eefad7138d97b3bd7edab569baf867bd4890e07f30d7d3bb",
+            "sufficient_as_canonical_edition": false
+          }
+        ],
+        "result": "UNBOUND"
+      },
+      "final_status": "TYPED_DEFERRAL",
+      "verified_items_generated": 0,
+      "denominator_counted": false,
+      "updated_trigger": "Owner OH-05 綁定 canonical T0945 edition bytes、digest、rights_ref、逐項 span 與逐字 quote 校驗；在此之前維持 typed deferral。",
+      "owner_ticket": "TRACK2-COV-005",
+      "deadline": "2027-01-15",
+      "compensation": "維持 typed deferral；不生成 verified 供件、不混算分母、不以解碼藍圖冒充 canonical edition。",
+      "reason": "僅有解碼字典附錄段落，不是釘版 canonical T0945 edition bytes；缺權利參照與逐項本文 span，AFC loc=UNBOUND。"
+    },
+    {
+      "profile_id": "P-D09",
+      "profile_name": "太乙金華宗旨",
+      "binding_attempts": {
+        "canonical_edition_found": false,
+        "rights_ref_or_license_found": false,
+        "edition_digest_bound": false,
+        "verbatim_span_bound": false,
+        "local_candidates_checked": [
+          {
+            "path": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+            "file_sha256": "dad9b72b5b7826f743a1b42161abe4bf70cc708cc3c0f61d36564c5917b0f479",
+            "span": [
+              125,
+              125
+            ],
+            "span_sha256": "74e21a1be688d8b9c6fd35b11f7415b14c4505b4b1030c35cde2bdafe7bbae21",
+            "sufficient_as_canonical_edition": false
+          }
+        ],
+        "result": "UNBOUND"
+      },
+      "final_status": "TYPED_DEFERRAL",
+      "verified_items_generated": 0,
+      "denominator_counted": false,
+      "updated_trigger": "來源版本、授權、digest 與逐字 span 綁入 rights registry 並通過核對；在此之前維持 typed deferral。",
+      "owner_ticket": "TRACK2-COV-001",
+      "deadline": "2027-01-15",
+      "compensation": "維持 typed deferral；不生成 verified 供件、不混算分母、不以解碼藍圖冒充 canonical edition。",
+      "reason": "來源版次 MISSING；本地僅有 profile 路由列與二手解碼討論，無 canonical edition、權利與 span。"
+    },
+    {
+      "profile_id": "P-D10",
+      "profile_name": "皇極經世書",
+      "binding_attempts": {
+        "canonical_edition_found": false,
+        "rights_ref_or_license_found": false,
+        "edition_digest_bound": false,
+        "verbatim_span_bound": false,
+        "local_candidates_checked": [
+          {
+            "path": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+            "file_sha256": "dad9b72b5b7826f743a1b42161abe4bf70cc708cc3c0f61d36564c5917b0f479",
+            "span": [
+              126,
+              126
+            ],
+            "span_sha256": "946a1a0877f885edb263fb8b637adc1ef3996c93a586fe613c9daf6a561b836e",
+            "sufficient_as_canonical_edition": false
+          }
+        ],
+        "result": "UNBOUND"
+      },
+      "final_status": "TYPED_DEFERRAL",
+      "verified_items_generated": 0,
+      "denominator_counted": false,
+      "updated_trigger": "canonical edition/digest/rights 與至少一條已核對 quote-evidence span；在此之前維持 typed deferral。",
+      "owner_ticket": "TRACK2-COV-002",
+      "deadline": "2027-01-15",
+      "compensation": "維持 typed deferral；不生成 verified 供件、不混算分母、不以解碼藍圖冒充 canonical edition。",
+      "reason": "來源版次 MISSING 且無 canonical edition bytes；只可保留數表結構候選，不能綁定逐字 span 或權利。"
+    },
+    {
+      "profile_id": "P-D11",
+      "profile_name": "道德經",
+      "binding_attempts": {
+        "canonical_edition_found": false,
+        "rights_ref_or_license_found": false,
+        "edition_digest_bound": false,
+        "verbatim_span_bound": false,
+        "local_candidates_checked": [
+          {
+            "path": "source/12-EDD × HY-LTK × SUNF-VNMCE/道德經_工程解碼字典/道德經&VNMCE_道德經解碼字典V5.5_藍圖.md",
+            "file_sha256": "e272d35c9b75be4393a51c12e9785552d42a5d46eafc5ad493270657f9820ef4",
+            "sufficient_as_canonical_edition": false,
+            "reason": "DECODE_BLUEPRINT_NOT_CANONICAL_EDITION"
+          }
+        ],
+        "result": "UNBOUND"
+      },
+      "final_status": "TYPED_DEFERRAL",
+      "verified_items_generated": 0,
+      "denominator_counted": false,
+      "updated_trigger": "綁定 canonical P-D11 edition bytes/digest/rights/license，並把 V5.5 暫定 crosswalk 與逐字 span 對齊；在此之前維持 typed deferral。",
+      "owner_ticket": "TRACK2-COV-003",
+      "deadline": "2027-01-15",
+      "compensation": "維持 typed deferral；不生成 verified 供件、不混算分母、不以解碼藍圖冒充 canonical edition。",
+      "reason": "本地有 V5.5 解碼藍圖/詞表，但它是解碼藍圖非 canonical 道德經 edition，且 rights/license 與逐字本文 span 未綁定；不能冒充 edition。"
+    }
+  ],
+  "summary": "All four cells were checked against pinned local source candidates; none has canonical edition/rights/edition digest/verbatim binding in the authorized source set. They remain typed deferral with updated trigger, owner ticket and compensation; D2 NO_MAPPING=4/12 is truthful."
+}

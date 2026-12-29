@@ -1,0 +1,171 @@
+{
+  "schema_version": 3,
+  "kind": "E12_TRACK2_V3_COST_LEDGER",
+  "generated_at_utc": "2026-12-29T02:25:16.413214Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "owner_acceptance": "PENDING_OWNER",
+  "policy": "No LOOP round limit; no token/time/work-unit/cost ceiling (cost ceiling frozen to none); cost recorded only. No purchase, publication, or credential access.",
+  "cost_recording_only": true,
+  "loop_round_limit": null,
+  "internal_work_units_ceiling": null,
+  "token_ceiling": null,
+  "time_ceiling": null,
+  "cost_ceiling_usd": null,
+  "actual_cost_billed_or_purchased_by_this_closure_usd": 0,
+  "local_work_units_total": null,
+  "local_work_units_note": "Not metered as a budget and no ceiling applies; wall time and artifact/invocation counts are recorded instead.",
+  "shared_go_units": 0.0,
+  "shared_go_note": "No shared Go quota units were requested or consumed; E1 used native subagents only.",
+  "second_seat_direct_cli": {
+    "invocations_total_including_failed": 6,
+    "valid_model_gate_calls": 5,
+    "failed_calls_retained": 1,
+    "models_observed": [
+      "deepseek-v4.1-flash"
+    ],
+    "all_valid_calls_model_gate_pass": true,
+    "reported_cost_usd_total": 12.564341,
+    "reported_cost_usd_valid_calls": 12.564341,
+    "input_tokens_valid_calls": 619997,
+    "output_tokens_valid_calls": 122001,
+    "cache_read_input_tokens_valid_calls": 12421376,
+    "cost_basis_note": "costUSD reported by Claude Code CLI/OpenCode Go usage accounting; not a new purchase; failed call cost 0.",
+    "external_review_raw_present": true,
+    "invocations": [
+      {
+        "purpose": "SPOT_CHECK_V3_ATTEMPT_1_FAILED",
+        "session_id": "1cd6fdee-5cfe-4d24-8afe-f80279806fc8",
+        "model_observed": [],
+        "model_gate_pass": false,
+        "is_error": true,
+        "terminal_reason": "api_error",
+        "duration_ms": 183722,
+        "total_cost_usd": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "raw_path": "checker/SEAT2-SPOT-V3-ATTEMPT-01-FAILED.json",
+        "raw_sha256": null,
+        "retained_failed_attempt": true
+      },
+      {
+        "purpose": "SPOT_CHECK_V3",
+        "session_id": "95506223-9031-41a1-894b-41c823afc678",
+        "model_observed": [
+          "deepseek-v4.1-flash"
+        ],
+        "model_gate_pass": true,
+        "is_error": false,
+        "terminal_reason": "completed",
+        "duration_ms": 238413,
+        "total_cost_usd": 2.766547,
+        "input_tokens": 109206,
+        "output_tokens": 39213,
+        "cache_read_input_tokens": 2480384,
+        "raw_path": "checker/SEAT2-SPOT-V3-RAW.txt",
+        "raw_sha256": "4c0d0560828ab9be691746ca2672187f4dd215ca02c1fc63af22e1ae42d3dba4",
+        "retained_failed_attempt": false
+      },
+      {
+        "purpose": "G4_SECOND_SEAT_V3",
+        "session_id": "02a1ef9e-3a49-47e3-94ad-b280295a3eb4",
+        "model_observed": [
+          "deepseek-v4.1-flash"
+        ],
+        "model_gate_pass": true,
+        "is_error": false,
+        "terminal_reason": "completed",
+        "duration_ms": 26416,
+        "total_cost_usd": 0.452095,
+        "input_tokens": 61206,
+        "output_tokens": 4665,
+        "cache_read_input_tokens": 58880,
+        "raw_path": "g4/G4-SECOND-SEAT-RAW.txt",
+        "raw_sha256": "0496b3e69f395dd9fbc2986af48d22f11c5a6c908ae3a4bf75e33580499e2556",
+        "retained_failed_attempt": false
+      },
+      {
+        "purpose": "EXTERNAL_REVIEW_V3",
+        "session_id": "6c778358-0a82-4a29-aaa1-5374037aa97f",
+        "model_observed": [
+          "deepseek-v4.1-flash"
+        ],
+        "model_gate_pass": true,
+        "is_error": false,
+        "terminal_reason": "completed",
+        "duration_ms": 197436,
+        "total_cost_usd": 3.5902000000000003,
+        "input_tokens": 151979,
+        "output_tokens": 25609,
+        "cache_read_input_tokens": 4380160,
+        "raw_path": "review/EXTERNAL-SECOND-SEAT-RAW.txt",
+        "raw_sha256": "92824b0ddafd8c634d9a6275130d6ce2c231d6497a2d4f69ae6a6c2629c74dde",
+        "retained_failed_attempt": false
+      },
+      {
+        "purpose": "EXTERNAL_REVIEW_V3_ATTEMPT_01_REJECTED",
+        "session_id": "65998e4e-7024-4576-9537-d7a3d0394043",
+        "model_observed": [
+          "deepseek-v4.1-flash"
+        ],
+        "model_gate_pass": true,
+        "is_error": false,
+        "terminal_reason": "completed",
+        "duration_ms": 212297,
+        "total_cost_usd": 3.0628469999999997,
+        "input_tokens": 171979,
+        "output_tokens": 29397,
+        "cache_read_input_tokens": 2528768,
+        "raw_path": "review/attempts/ATTEMPT-01/EXTERNAL-SECOND-SEAT-RAW.txt",
+        "raw_sha256": "ae2a64a91fba8adb4aeb407f0c50d74df8456d880670fe0385212d9ce33bfc8d",
+        "retained_failed_attempt": false
+      },
+      {
+        "purpose": "EXTERNAL_REVIEW_V3_ATTEMPT_02_REJECTED",
+        "session_id": "2cd95200-f85e-4e09-af1d-4adb27fe82b2",
+        "model_observed": [
+          "deepseek-v4.1-flash"
+        ],
+        "model_gate_pass": true,
+        "is_error": false,
+        "terminal_reason": "completed",
+        "duration_ms": 183012,
+        "total_cost_usd": 2.6926520000000003,
+        "input_tokens": 125627,
+        "output_tokens": 23117,
+        "cache_read_input_tokens": 2973184,
+        "raw_path": "review/attempts/ATTEMPT-02/EXTERNAL-SECOND-SEAT-RAW.txt",
+        "raw_sha256": "bb05b261e177e8d29715b14f1d8c7270e7866e5a926f031b68f00dde292a69ae",
+        "retained_failed_attempt": false
+      }
+    ]
+  },
+  "reported_cost_usd_total": 12.564341,
+  "external_purchase_spend_usd": 0,
+  "external_publication_count": 0,
+  "real_money_purchase_events": 0,
+  "real_credentials_read_or_persisted_by_agent": 0,
+  "credentials_note": "The seat2 wrapper mapped the pre-existing environment credential into the child Claude Code process only; no credential was read, copied, printed, or stored by this agent or written into the closure session.",
+  "uac_prompts": 0,
+  "native_subagents": {
+    "route": "native multi-subagent collaboration (actual subagents)",
+    "reported_cost_usd": null,
+    "token_metering": "UNKNOWN_NOT_INSTRUMENTED_FOR_NATIVE_SUBAGENTS",
+    "e1_native_arm_invocations": 24,
+    "e1_local_work_units_per_arm": 1.0,
+    "other_native_subagent_invocations": "recorded in session transcripts; token cost not metered",
+    "note": "Native subagent token usage is not instrumented and no dollar cost is fabricated; reported_cost_usd_total covers only direct-CLI model usage."
+  },
+  "source_file_refs": {
+    "opencode_go_usage": {
+      "path": "ledger/OPENCODE-GO-USAGE-V3.json",
+      "sha256": "b11632a2f00e27c40f3d8a80305976ca3227ba5974d7b2e5f279fe10c081d581"
+    },
+    "cost_ceiling_policy": {
+      "path": "control/COST-CEILING.json",
+      "sha256": "e7dcf94e7487bbf6dd92e5431285a20abac5375ef8e7b0b7832827b531cddf04"
+    }
+  },
+  "basis_note": "Direct-CLI costUSD as reported by Claude Code CLI/OpenCode Go usage accounting; not a new purchase; failed connection call cost 0; native subagent token cost unknown."
+}

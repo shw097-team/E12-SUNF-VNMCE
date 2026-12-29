@@ -1,0 +1,56 @@
+{
+  "schema_version": 3,
+  "kind": "E12_TRACK2_SPOT_SAMPLE_SEAL_V3",
+  "created_at_utc": "2026-12-29T01:27:52.342702Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "seed": 20261230,
+  "method": "stratified profile x mechanism sample; real n=20 + known-bad controls n=12; blind order shuffled; Track3 v1.1 bridge checks included",
+  "counts": {
+    "real": 20,
+    "bad_controls": 12,
+    "total": 32
+  },
+  "real_profile_counts": {
+    "P-B01": 3,
+    "P-B02": 2,
+    "P-B03": 2,
+    "P-B04": 3,
+    "P-B05": 4,
+    "P-B06": 2,
+    "P-B08": 2,
+    "P-S12": 2
+  },
+  "real_mechanism_counts": {
+    "PROFILE_NAMESPACE_ROUTING": 1,
+    "NON_EQUIVALENCE_GUARD": 3,
+    "APPEND_ONLY_LINEAGE": 3,
+    "EFFECT_RECONCILIATION": 2,
+    "AUTHORITY_SEPARATION": 1,
+    "HOLON_FEDERATION": 2,
+    "TYPED_CONTRACT_BOUNDARY": 2,
+    "REVERSE_TRACEABILITY": 1,
+    "TYPED_EDGE_STALE_CLOSURE": 1,
+    "INDEPENDENT_EVIDENCE_QUORUM": 1,
+    "CLAIM_CEILING_GUARD": 1,
+    "RECEIVER_CONSUMER_BINDING": 1,
+    "VALUE_FIELD_GOVERNANCE": 1
+  },
+  "unique_real_mechanisms": 13,
+  "bad_failure_classes": [
+    "WRONG_QUOTE_TEXT",
+    "QUOTE_SPAN_SHIFT",
+    "WRONG_QUOTE_DIGEST",
+    "MECHANISM_CONTRADICTS_QUOTE",
+    "TEMPLATE_GENERIC",
+    "CONSUMER_PATH_MISSING",
+    "CONSUMER_SYMBOL_MISSING",
+    "FALSIFIER_UNKNOWN_TYPE",
+    "AUTHORITY_OVERCLAIM",
+    "FAILURE_MODES_MISSING",
+    "KAF_LOSER_TERM_INJECTION",
+    "CONCEPT_ID_UNKNOWN"
+  ],
+  "blind_sha256": "cf55ec2d02f2df79535a23ebc3667e41f8e68ec31d7599638595960994887795",
+  "key_sha256": "4293183fc8a0229a7bd0e825615619fd0cc0789f1e70e94eb6feacba0f731821",
+  "note": "Key is not given to the second-seat model; only SPOT-SAMPLE-V3.json, SPOT-RUBRIC-V3.md, SPOT-HASH-AID-V3.json and the public Track3 loser oracle are passed."
+}

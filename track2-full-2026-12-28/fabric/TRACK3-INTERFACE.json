@@ -1,0 +1,75 @@
+{
+  "schema_version": 2,
+  "kind": "E12_TRACK2_TRACK3_INTERFACE",
+  "recorded_at_local": "2026-12-29T00:20:00+08:00",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "interface_only": true,
+  "track3_baseline_location": {
+    "root": "SWNF_Workspace/TRACK3-EXTRACTION-BASELINE-2026-12-28",
+    "session_status": "OWNER_ACCEPTED / POST_COMPLETE",
+    "baseline_v1": "baseline-v1",
+    "baseline_status": "FROZEN",
+    "pack_digest": "sha256:739405603b835538a87647b9bafab5b027e8522b59e428a4de769189879a12f5",
+    "manifest_sha256": "522484a20ca53c2e00b70c6ac945d363432a3b171ff1dc5aa0b1e51f77581041",
+    "handoff_sha256": "d6abeebe6c2d069711ddbd745ed985d2e60f3964469790a10f34656082fa2535",
+    "owner_acceptance_receipt_sha256": "8f5faa8093a4bf068b313383e8ba50870ded56f411cbd4b96addd9d93d7deaf1"
+  },
+  "sixteen_rulings": {
+    "source": "SWNF_Workspace/TRACK3-EXTRACTION-BASELINE-2026-12-28/baseline-v1/conflicts-v1.tsv",
+    "sha256": "7c42272ac8d5cd4e51fce0cf145abbb7150c4e9723a2ac5c56fd03efb0609567",
+    "total": 16,
+    "resolved": 16,
+    "undecided": 0,
+    "adoption_rule": "citation/interface only; no track3 concept becomes a Track2 specification before spot-check gate and S3 disposition."
+  },
+  "adoption_gate": {
+    "concept_adoption_before_spot_check": "NOT_ALLOWED_AS_SPECIFICATION",
+    "spot_check_status_required": "PASS",
+    "baseline_freeze_is_e12_enforce_precondition": true,
+    "baseline_v1_frozen": true,
+    "current_interface_state": "INTERFACE_DEFINED_NOT_ASSEMBLED"
+  },
+  "interface_list_for_s3_assembly": [
+    {
+      "id": "T3-IF-01",
+      "name": "concept_provenance_reference",
+      "input": "baseline-v1/registry-v1.tsv + concepts-v1.tsv (read-only)",
+      "output_for_s3": "concept_ref, source_span, provenance_state, namespace",
+      "precondition": "baseline-v1 FROZEN + track3 spot-check gate PASS"
+    },
+    {
+      "id": "T3-IF-02",
+      "name": "conflict_resolution_citation",
+      "input": "baseline-v1/conflicts-v1.tsv",
+      "output_for_s3": "conflict_id, winner_terms, loser_terms, status=RESOLVED",
+      "precondition": "16/16 resolved, no undecided"
+    },
+    {
+      "id": "T3-IF-03",
+      "name": "contract_mapping_reference",
+      "input": "baseline-v1/contract-mapping-v1.tsv + contract-matrix-v1.tsv",
+      "output_for_s3": "kernel/mechanism×contract mapping rows (DIRECT/PARTIAL/N/A) as references only",
+      "precondition": "no adoption as spec before spot-check"
+    },
+    {
+      "id": "T3-IF-04",
+      "name": "extraction_denominator_and_source_boundary",
+      "input": "baseline-v1/denominator-freeze-v1.json + provenance-v1.json",
+      "output_for_s3": "L0=7190/L1=6918 denominators and read-only source boundary",
+      "precondition": "source tree unchanged; no SWOF extraction run by Track2"
+    },
+    {
+      "id": "T3-IF-05",
+      "name": "enforce_precondition_gate",
+      "input": "baseline freeze status + owner acceptance receipt",
+      "output_for_s3": "E12 enforce remains HOLD until S3 consumes frozen baseline and spot-check gate",
+      "precondition": "Track3 baseline freeze verified; S3 owns assembly"
+    }
+  ],
+  "what_track2_does_not_do": [
+    "no SWOF extraction integration",
+    "no adoption of Track3 concepts as specifications",
+    "no assembly of SUNF initial implementation",
+    "no modification of Track3 baseline"
+  ]
+}

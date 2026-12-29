@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "kind": "E12_TRACK2_E1_RESOURCE_SCHEDULER_LOG",
+  "recorded_at_utc": "2026-12-29T01:59:04.479714Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "shared_resource": "native_subagent_concurrency_slots",
+  "observed_max_concurrent_slots": 4,
+  "priority_order": [
+    "decomposable_medium",
+    "unknown_debug",
+    "maintenance_drift",
+    "small_bugfix"
+  ],
+  "contention_events": [
+    {
+      "event": "INITIAL_PARALLEL_DISPATCH",
+      "spawn_requests": 6,
+      "accepted": 1,
+      "rejected_thread_limit": 5,
+      "response": "queued rejected arms; did not idle; continued supply/GATE/Track3 work; retried as slots freed",
+      "slot_rechecks": 18
+    }
+  ],
+  "requeued_arms_completed": true,
+  "did_not_idle_wait": true,
+  "shared_go_quota_used": 0.0,
+  "owner_touches": 0
+}

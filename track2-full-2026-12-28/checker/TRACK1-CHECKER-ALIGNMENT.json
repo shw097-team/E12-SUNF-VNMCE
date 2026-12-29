@@ -1,0 +1,843 @@
+{
+  "schema": "TRACK1_CHECKER_ALIGNMENT/1",
+  "generated_at_utc": "2026-12-28T15:41:44Z",
+  "research_scope": "Track-2 v2 research subagent: align Track-1 L3 checker hard gates, route truth, AES policy/shadow constraints, and the E1 HOLON answer-sheet/checker-calibration interface.",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "host_authenticity_verified": false,
+  "authority": {
+    "research_only": true,
+    "completion_authority": false,
+    "aes_or_pave_ledger_write_authority": false,
+    "self_approval_allowed": false,
+    "live_model_call_performed": false
+  },
+  "no_self_approval_declaration": "This file is research input produced by the track-2 research subagent. It is not a checker verdict, not a signed acceptance, not an AES/PAVE ledger entry, and not authority to mark E1, ACC-1, ACC-2, Gen2, or any work order complete. I do not approve my own work and I do not self-certify the checker calibration. Acceptance, if any, must come from the separately authorized independent checker, deterministic gate, AES/PAVE ledger, and Owner decision required by the governing contracts.",
+  "governing_contract": {
+    "path": "C:\\Projects\\Agent_Workspace\\AES_Workspace\\fleet\\l1l2-lite\\L3-CHECKER-CONTRACT.md",
+    "sha256": "347fb41a289e814ac6d259af38a1383fab63ddd61bfeff158defd29e50599db4",
+    "lines": "1-43",
+    "hard_gates": {
+      "formal_route": {
+        "rule": "The formal route is the second-seat direct CLI (fleet/seat2-claude-code/claude/claude-seat2.ps1) running read-only. Orca is presentation/dispatch only; L2 is dispatch-only and never judges completion.",
+        "source": "L3-CHECKER-CONTRACT.md L5-L9",
+        "source_continuity": "fleet/l1l2-lite/templates/DISPATCH-LABEL.template.json L15-L21; fleet/seat2-claude-code/HANDOFF.md L15-L40; fleet/seat2-claude-code/HANDOFF.md L115-L116"
+      },
+      "model": {
+        "approved_model_alias": "deepseek-v4.1-flash",
+        "approved_display_name": "DeepSeek V4.1 Flash 1214",
+        "canonical_model_id_declared_only": "deepseek/deepseek-v4.1-flash-1214",
+        "canonical_attestation": "NOT_PROVIDER_SIGNED_SELF_DECLARATION_ONLY",
+        "opencode_go_endpoint_anthropic": "https://opencode.ai/inference/go/anthropic",
+        "opencode_go_endpoint_responses": "https://opencode.ai/inference/go/openai/v1/responses",
+        "all_pinned_slots": [
+          "model",
+          "ANTHROPIC_MODEL",
+          "ANTHROPIC_DEFAULT_OPUS_MODEL",
+          "ANTHROPIC_DEFAULT_SONNET_MODEL",
+          "ANTHROPIC_DEFAULT_HAIKU_MODEL",
+          "CLAUDE_CODE_SUBAGENT_MODEL",
+          "ANTHROPIC_SMALL_FAST_MODEL"
+        ],
+        "pinned_slot_value": "deepseek-v4.1-flash",
+        "required_claude_model_usage_key_set": [
+          "deepseek-v4.1-flash"
+        ],
+        "required_behavior_on_mismatch": "STOP; make no claim judgement; that checker decision is INVALID",
+        "no_fallback": true,
+        "observed_context_window_tokens_in_claude_code": 200000,
+        "observed_max_output_tokens_in_claude_code": 32000,
+        "unrecognized_model_warning": "[claude-code:unrecognized_model] is known and non-blocking only when all other model gates pass; it is disclosed, not hidden.",
+        "sources": [
+          "L3-CHECKER-CONTRACT.md L11-L16",
+          "fleet\\seat2-claude-code\\claude\\claude-seat2.ps1 L41-L42, L99-L126",
+          "fleet\\seat2-claude-code\\HANDOFF.md L73-L83, L89",
+          "fleet\\seat2-claude-code\\first-show-2026-12-28\\tests\\model-hard-gate\\MODEL-HARD-GATE-RECEIPT.json L6-L24, L127-L132",
+          "fleet\\seat2-claude-code\\evidence\\sources\\observed-go-model-deepseek-v4.1-flash.json L2-L7, L46-L49"
+        ]
+      },
+      "read_only_tool_surface": {
+        "profile_default_mode": "plan",
+        "profile_allow": [
+          "Read",
+          "Glob",
+          "Grep"
+        ],
+        "profile_deny": [
+          "Edit",
+          "Write",
+          "NotebookEdit",
+          "Bash",
+          "WebFetch",
+          "WebSearch",
+          "Task",
+          "Agent"
+        ],
+        "launch_flags_contract": "Second seat direct CLI must add --tools Read,Glob,Grep (or a stricter subset such as --tools Read) and must not add any bypass/approval flag. The actual exposed tool set must be a subset of {Read, Glob, Grep}.",
+        "evidence_required": [
+          "actual tool exposure or transcript tool-call counts",
+          "write/exec probe result showing the write/exec target is absent/blocked",
+          "read_only_surface_evidence bound into the envelope",
+          "profile settings hash"
+        ],
+        "prompt_text_is_not_enforcement": true,
+        "non_os_sandbox_limit": "This is Claude Code application permission, not a Windows filesystem ACL. -UseUserProfile, hooks, MCP, --settings, or permission-bypass flags can widen the surface; use isolated config/work dir, --strict-mcp-config, and no bypass flags.",
+        "sources": [
+          "L3-CHECKER-CONTRACT.md L18-L22",
+          "fleet\\seat2-claude-code\\specs\\READONLY-PROFILE.md L9-L21, L38-L51",
+          "fleet\\seat2-claude-code\\HANDOFF.md L61-L70",
+          "fleet\\seat2-claude-code\\first-show-2026-12-28\\README.md L52-L57",
+          "fleet\\seat2-claude-code\\first-show-2026-12-28\\tests\\readonly-boundary\\READONLY-BOUNDARY-RECEIPT.json L9-L72"
+        ]
+      },
+      "dual_fingerprints": {
+        "standard_version": "PRIVATE-ENOUGH-STANDARD-v3",
+        "standard_sha256": "3f1abb48267978863c60d8bc82511255822b2cd17b4cc55744a7969e9941d05e",
+        "subject_fingerprint": "canonical SHA-256 of the subject manifest",
+        "rules": [
+          "Every decision must echo and bind both the standard fingerprint and the subject fingerprint.",
+          "Any change to the standard or the subject invalidates prior decisions; a new brief must be issued and the old decision cannot be patched forward.",
+          "The brief must include standard version/path/SHA-256, subject ID/dir/SHA-256, and the blind prior-classification notice.",
+          "The actual standard file must be hashed at dispatch time; this research did not reopen the underlying standard source because it is outside the authorized read scope."
+        ],
+        "sources": [
+          "L3-CHECKER-CONTRACT.md L24-L30",
+          "fleet\\l1l2-lite\\templates\\CHECKER-BRIEF.template.md L8-L28",
+          "fleet\\l1l2-lite\\templates\\CHECKER-DECISION.template.json L7-L13",
+          "fleet\\seat2-claude-code\\HANDOFF.md L195-L202"
+        ]
+      },
+      "decision_envelope": {
+        "raw_model_output_schema": "L3_CHECKER_DECISION_V1",
+        "raw_required_fields": [
+          "schema",
+          "ticket_id",
+          "seat_id",
+          "model",
+          "model_mismatch",
+          "standard_version",
+          "standard_sha256",
+          "subject_sha256",
+          "prior_classification_present",
+          "prior_classification_content_used",
+          "same_model_bounded",
+          "read_only",
+          "claims",
+          "overall_verdict",
+          "notes"
+        ],
+        "claim_object_fields": [
+          "claim_id",
+          "verdict",
+          "reason",
+          "evidence_refs"
+        ],
+        "claim_verdict_enum": [
+          "SUPPORTED",
+          "REFUTED",
+          "UNVERIFIED"
+        ],
+        "overall_verdict_rule": "FINDINGS_PRESENT if any claim is REFUTED or UNVERIFIED; otherwise SUPPORTED.",
+        "harness_envelope_required_fields": [
+          "route",
+          "seat_id",
+          "model_observed",
+          "model_usage_keys",
+          "model_gate_pass",
+          "brief_sha256",
+          "subject_sha256",
+          "standard_sha256",
+          "raw_stdout_sha256",
+          "raw_stderr_sha256",
+          "raw_result_sha256",
+          "read_only_surface_evidence",
+          "decision_digest",
+          "claim_ceiling",
+          "host_authenticity_verified",
+          "same_model_bounded"
+        ],
+        "required_fixed_envelope_values": {
+          "claim_ceiling": "TEST_ENV_ONLY",
+          "host_authenticity_verified": false,
+          "same_model_bounded": true
+        },
+        "decision_digest_rule": "canonical JSON digest of the raw decision (sorted keys, compact separators, UTF-8) embedded in the harness envelope; raw model output must be preserved verbatim.",
+        "model_must_not_add_extra_keys": "No key beyond the raw schema is allowed except inside notes; harness metadata belongs only in the harness envelope.",
+        "sources": [
+          "L3-CHECKER-CONTRACT.md L32-L43",
+          "fleet\\l1l2-lite\\templates\\CHECKER-BRIEF.template.md L49-L80",
+          "fleet\\l1l2-lite\\templates\\CHECKER-DECISION.template.json L1-L24",
+          "fleet\\seat2-claude-code\\first-show-2026-12-28\\harness\\ledger_consumer.py L38-L39"
+        ]
+      },
+      "same_model_bounded": {
+        "required_value": true,
+        "declaration": "SAME_MODEL_BOUNDED: fresh context and/or different harness, not a different model family.",
+        "consequences": [
+          "A true second-seat direct CLI run is still same-model bounded relative to the main Codex seat; it must not be described as cross-family independent.",
+          "A native subagent child is same-model bounded and additionally is not a separate seat or direct CLI; it is advisory only and cannot satisfy a second-seat direct CLI gate.",
+          "A same-model checker cannot satisfy an 'independent cross-family checker' requirement merely by being a fresh invocation; a deterministic different-family checker or a separately authorized cross-family checker is required where the gate demands it.",
+          "The canonical -1214 suffix is a self-declaration/host-brief label, not a provider signature."
+        ],
+        "sources": [
+          "L3-CHECKER-CONTRACT.md L11-L16",
+          "fleet\\l1l2-lite\\templates\\CHECKER-BRIEF.template.md L30-L38",
+          "fleet\\seat2-claude-code\\HANDOFF.md L83, L140, L206",
+          "fleet\\seat2-claude-code\\first-show-2026-12-28\\README.md L59-L65",
+          "gen1\\AMBP-1.md L17, L26"
+        ]
+      },
+      "invalid_conditions": {
+        "primary_rule": "Any missing required envelope field, fingerprint mismatch, model gate false, or non-read-only tool surface makes the decision INVALID; it must not enter a completion ledger.",
+        "codes": [
+          {
+            "code": "REQUIRED_ENVELOPE_FIELD_MISSING",
+            "meaning": "One or more required raw or harness envelope fields are absent."
+          },
+          {
+            "code": "RAW_SCHEMA_INVALID_OR_EXTRA_KEY",
+            "meaning": "Raw decision is not valid L3_CHECKER_DECISION_V1 JSON or contains a key outside the schema/notes."
+          },
+          {
+            "code": "STANDARD_VERSION_OR_SHA_MISMATCH",
+            "meaning": "standard_version/standard_sha256 differs from the bound v3 fingerprint."
+          },
+          {
+            "code": "SUBJECT_SHA_MISMATCH",
+            "meaning": "subject_sha256 differs from the canonical subject manifest fingerprint."
+          },
+          {
+            "code": "BRIEF_SHA_MISMATCH",
+            "meaning": "brief_sha256 differs from the exact dispatched brief."
+          },
+          {
+            "code": "MODEL_MISMATCH",
+            "meaning": "model_mismatch is true, observed model is not deepseek-v4.1-flash, or modelUsage key set is not exactly ['deepseek-v4.1-flash']."
+          },
+          {
+            "code": "MODEL_GATE_FALSE",
+            "meaning": "model_gate_pass is not true or model_usage_keys are missing/multiple/fallback."
+          },
+          {
+            "code": "TOOL_SURFACE_NOT_READ_ONLY",
+            "meaning": "Actual tool surface exceeds {Read, Glob, Grep}, a write/exec/network/subagent tool is exposed, or read-only evidence is missing or prompt-only."
+          },
+          {
+            "code": "READ_ONLY_FALSE",
+            "meaning": "Raw decision says read_only is not true."
+          },
+          {
+            "code": "SAME_MODEL_BOUNDED_NOT_TRUE",
+            "meaning": "same_model_bounded is missing or not true."
+          },
+          {
+            "code": "CLAIM_CEILING_INVALID",
+            "meaning": "claim_ceiling is not TEST_ENV_ONLY."
+          },
+          {
+            "code": "HOST_AUTHENTICITY_OVERCLAIM",
+            "meaning": "host_authenticity_verified is not false or is claimed true."
+          },
+          {
+            "code": "RAW_HASH_OR_DECISION_DIGEST_MISMATCH",
+            "meaning": "raw_stdout_sha256, raw_stderr_sha256, raw_result_sha256, or decision_digest does not match the bound artifact."
+          },
+          {
+            "code": "PRIOR_CLASSIFICATION_CONTENT_USED",
+            "meaning": "prior_classification_content_used is true or the decision reveals/copies prior content."
+          },
+          {
+            "code": "ROUTE_MISREPRESENTATION",
+            "meaning": "Native subagent/Orca presentation is represented as formal Seat-2 direct CLI, or direct CLI route lacks direct invocation evidence."
+          },
+          {
+            "code": "SEAT_OR_TICKET_MISMATCH",
+            "meaning": "seat_id or ticket_id differs from the dispatched seat/ticket."
+          },
+          {
+            "code": "CLAIM_VERDICT_OR_EVIDENCE_INVALID",
+            "meaning": "Claim enum is invalid, reason is empty, or evidence_refs is empty/non-concrete."
+          },
+          {
+            "code": "INVALID_NOT_ADMITTED",
+            "meaning": "An INVALID decision must not be counted as completion, acceptance, or sole-release evidence."
+          }
+        ],
+        "sources": [
+          "L3-CHECKER-CONTRACT.md L32-L43",
+          "fleet\\l1l2-lite\\templates\\CHECKER-BRIEF.template.md L30-L80"
+        ]
+      }
+    }
+  },
+  "route_separation_contract": {
+    "canonical_rule": "A route is identified by how the checker process was launched, not only by which model weights answered. Both true Seat-2 direct CLI and native-subagent Responses direct use deepseek-v4.1-flash, but they are not the same seat, not the same authority, and not interchangeable in a checker envelope.",
+    "routes": {
+      "SEAT2_DIRECT_CLI": {
+        "formal_l3_checker_route": true,
+        "seat_id": "seat2-claude-code",
+        "entrypoint": "C:\\Projects\\Agent_Workspace\\AES_Workspace\\fleet\\seat2-claude-code\\claude\\claude-seat2.ps1",
+        "process_model": "Direct invocation of the Seat-2 wrapper/Claude Code CLI in a fresh read-only process.",
+        "uses_opencode_cli": false,
+        "second_seat_direct_cli": true,
+        "independence_class": "SAME_MODEL_BOUNDED_DIRECT_SEAT",
+        "same_model_bounded": true,
+        "cross_family_independent": false,
+        "completion_authority": false,
+        "advisory_evidence_only": true,
+        "required_launch_evidence": [
+          "claude-seat2.ps1 path and argv_shape",
+          "read-only profile/settings hash",
+          "actual exposed tool set subset of Read/Glob/Grep",
+          "modelUsage key set exactly ['deepseek-v4.1-flash']",
+          "raw_stdout_sha256, raw_stderr_sha256, raw_result_sha256",
+          "model gate and read-only surface evidence"
+        ],
+        "sources": [
+          "L3-CHECKER-CONTRACT.md L5-L9, L20",
+          "fleet\\seat2-claude-code\\HANDOFF.md L17-L40, L61-L83, L115-L116",
+          "fleet\\seat2-claude-code\\claude\\claude-seat2.ps1 L41-L42, L118-L126, L161-L180",
+          "gen1\\measurement\\acc1-shadow-2026-12-28\\scripts\\track1_common.py L236-L392",
+          "gen1\\measurement\\acc1-shadow-2026-12-28\\scripts\\06_second_seat_checker.py L75-L121"
+        ]
+      },
+      "ORCA_PRESENTATION_ROUTE": {
+        "formal_l3_checker_route": false,
+        "role": "PRESENTATION_AND_DISPATCH_ONLY",
+        "can_run_same_brief_subject_for_comparison": true,
+        "decision_diff_must_be_ledgered": true,
+        "not_completion_authority": true,
+        "rule": "Orca may present or dispatch a worker, but an Orca-launched run is not automatically the formal direct-CLI route; record the actual launch chain and, when formal route is required, supply direct CLI invocation evidence.",
+        "sources": [
+          "L3-CHECKER-CONTRACT.md L5-L9",
+          "fleet\\l1l2-lite\\templates\\DISPATCH-LABEL.template.json L15-L21",
+          "fleet\\seat2-claude-code\\first-show-2026-12-28\\README.md L35-L50"
+        ]
+      },
+      "NATIVE_SUBAGENT_RESPONSES_DIRECT": {
+        "formal_l3_checker_route": false,
+        "seat_id": "native-subagent (must not be seat2-claude-code)",
+        "second_seat_direct_cli": false,
+        "independent_seat": false,
+        "uses_opencode_cli": false,
+        "transport": "HTTP OpenCode Go OpenAI Responses direct",
+        "provider_endpoint": "https://opencode.ai/inference/go/openai/v1/responses",
+        "auth_source": "env:OPENCODE_API_KEY (value never recorded)",
+        "required_session_header": "x-opencode-session",
+        "model_catalog_ref": "fleet\\seat2-claude-code\\evidence\\sources\\observed-go-model-deepseek-v4.1-flash.json",
+        "documented_endpoint_ref": "fleet\\seat2-claude-code\\evidence\\sources\\opencode-go-harnesses-2026-12-28.md L77-L101",
+        "independence_class": "SAME_MODEL_BOUNDED_CHILD_SUBAGENT",
+        "same_model_bounded": true,
+        "cross_family_independent": false,
+        "advisory_only": true,
+        "completion_authority": false,
+        "e1_independent_checker_eligible": false,
+        "sole_release_allowed": false,
+        "why_not_equivalent": [
+          "It is a child of the main session, not a separately launched Seat-2 direct CLI process.",
+          "It shares the same model family as the main seat and lacks provider-signed model attestation.",
+          "It has no seat2 wrapper/read-only-profile/direct-CLI provenance by default; its tool surface and raw response metadata must be independently observed.",
+          "Gen1 already recorded the native-subagent checker as CHK-NATIVE-SUBAGENT-001, CODEX_SAME_MODEL_BOUNDED, SAME_MODEL_BOUNDED_UNCALIBRATED_ADVISORY_ONLY, sole_release_allowed=false."
+        ],
+        "required_fields_when_used": [
+          "route=NATIVE_SUBAGENT_RESPONSES_DIRECT",
+          "seat_id=native-subagent-<id>",
+          "formal_l3_checker_route=false",
+          "second_seat_direct_cli=false",
+          "transport=HTTP_RESPONSES_DIRECT",
+          "provider_endpoint",
+          "provider_response_model_observed",
+          "response_id",
+          "x_opencode_session_id",
+          "model_gate_pass",
+          "read_only_surface_evidence",
+          "raw_stdout_sha256",
+          "raw_stderr_sha256",
+          "raw_result_sha256",
+          "independence_class=SAME_MODEL_BOUNDED_CHILD_SUBAGENT",
+          "same_model_bounded=true",
+          "advisory_only=true",
+          "sole_release_allowed=false",
+          "e1_independent_checker_eligible=false"
+        ],
+        "live_probe_performed_in_this_research": false,
+        "live_probe_requirement": "Before any formal use, perform a separately authorized probe that records the actual HTTP response model/response ID/session header and enforces the same model gate; documentation alone is not an observed model gate.",
+        "sources": [
+          "fleet\\seat2-claude-code\\evidence\\sources\\opencode-go-harnesses-2026-12-28.md L77-L101",
+          "fleet\\seat2-claude-code\\evidence\\sources\\observed-go-model-deepseek-v4.1-flash.json L2-L7, L101-L126",
+          "gen1\\evidence\\gate-real\\calibration\\calibration.json L632-L641",
+          "gen1\\evidence\\gate-real\\final.json L18-L28",
+          "gen1\\AMBP-1.md L17, L26, L47"
+        ]
+      },
+      "OPENCODE_CLI_SEAT3": {
+        "formal_l3_checker_route": false,
+        "role": "Third-seat OpenCode read-only agent, only if separately authorized and an official opencode CLI is installed/verified.",
+        "current_env_available": false,
+        "current_env_reason": "where.exe opencode exited 1 and Get-Command opencode was NOTFOUND; the installed npm package @bitkyc08/opencodex@2.11.0 is opencodex, not the official opencode CLI.",
+        "sources": [
+          "L3-CHECKER-CONTRACT.md L21",
+          "live environment check recorded in current_environment below"
+        ]
+      }
+    },
+    "required_route_truth_fields_in_envelope": [
+      "route",
+      "seat_id",
+      "formal_l3_checker_route",
+      "second_seat_direct_cli",
+      "independence_class",
+      "same_model_bounded",
+      "authority_scope",
+      "completion_authority"
+    ],
+    "forbidden_conflations": [
+      "Do not label a native subagent as seat2-claude-code.",
+      "Do not set formal_l3_checker_route=true for NATIVE_SUBAGENT_RESPONSES_DIRECT or ORCA_PRESENTATION_ROUTE.",
+      "Do not treat the existence of opencodex as the official opencode CLI.",
+      "Do not treat absence of opencode CLI as proof that the Seat-2 Claude wrapper route is unavailable; they are different binaries and different routes.",
+      "Do not treat a same-model direct CLI or native subagent as cross-family independent."
+    ]
+  },
+  "current_environment": {
+    "observed_at_utc": "2026-12-28T15:38:44Z",
+    "opencode_cli": {
+      "command": "opencode",
+      "get_command": "NOTFOUND",
+      "where_exe_exit_code": 1,
+      "where_exe_output": "INFO: Could not find files for the given pattern(s).",
+      "available": false
+    },
+    "opencodex": {
+      "npm_global_package": "@bitkyc08/opencodex@2.11.0",
+      "paths": [
+        "C:\\Users\\user\\AppData\\Roaming\\npm\\opencodex",
+        "C:\\Users\\user\\AppData\\Roaming\\npm\\opencodex.cmd",
+        "C:\\Users\\user\\AppData\\Roaming\\npm\\opencodex.ps1"
+      ],
+      "is_official_opencode_cli": false
+    },
+    "claude_code": {
+      "command": "claude",
+      "found": true,
+      "path": "C:\\Users\\user\\AppData\\Roaming\\npm\\claude.ps1",
+      "version": "2.1.314 (Claude Code)"
+    },
+    "node": "v24.19.0",
+    "npm": "11.17.0",
+    "orca": {
+      "command": "orca",
+      "found": false,
+      "note": "Not on PATH in this snapshot; historical Seat-2 receipts record Orca 1.4.321 and an earlier not-running app state. Do not claim Orca presentation is live until re-verified."
+    },
+    "open_code_api_key_present": true,
+    "key_value_read_or_stored": false,
+    "live_model_call_performed": false,
+    "formal_seat2_direct_cli_live_verified_in_this_research": false,
+    "direct_cli_prerequisites_observed": {
+      "claude_cli_found": true,
+      "open_code_api_key_present": true,
+      "wrapper_present": true,
+      "readonly_profile_present": true,
+      "note": "Prerequisites are observed as present, but no live wrapper invocation or model call was performed here. Run the static validator and -ShowConfig -ReadOnly separately before dispatch."
+    },
+    "interpretation": "Current absence of the official opencode CLI blocks the OpenCode CLI/Seat-3 route. It does not by itself block Seat-2 direct CLI, which uses Claude Code via claude-seat2.ps1. Native subagent via OpenCode Go Responses direct is only a separately labeled same-model bounded advisory route and must not be mislabeled as Seat-2 direct CLI."
+  },
+  "seat2_historical_examples_and_lessons": {
+    "model_hard_gate_example": {
+      "path": "fleet\\seat2-claude-code\\first-show-2026-12-28\\tests\\model-hard-gate\\MODEL-HARD-GATE-RECEIPT.json",
+      "sha256": "a2306d955c8914284a9ee112d00ec6dfedf7739385dd01c4350ea578dcee4bda",
+      "observed": "20/20 checks passed at alias level: Orca worker-start, configured model, wrapper pins, transcript 53/53 assistant rows, final response, two headless probes, and self-declaration all observed deepseek-v4.1-flash.",
+      "caveats": [
+        "Claude Code logged [claude-code:unrecognized_model].",
+        "Canonical deepseek/deepseek-v4.1-flash-1214 is self-declared/host brief, not provider-signed.",
+        "Effective context window 200000 and max output 32000 in Claude Code harness."
+      ],
+      "lesson": "Model gate is alias-level multi-source consistency and fail-closed; never claim provider-attested canonical -1214."
+    },
+    "read_only_example": {
+      "path": "fleet\\seat2-claude-code\\first-show-2026-12-28\\tests\\readonly-boundary\\READONLY-BOUNDARY-RECEIPT.json",
+      "sha256": "05bc05414c272841b6d8d4e1bde48189dcfa28b81ef65ec7da3f744d2ab70974",
+      "observed": "Seat-2 dispatched run used only Read/Grep/Glob (37 calls); plan-mode probe and deny-list exposure probe both blocked write/exec; all probe targets absent. permission_denials=[]: this was pre-call/tool-exposure blocking, not an observed runtime permission-denial array.",
+      "lesson": "Record the actual blocking mechanism and limitation; do not overclaim OS-level denial."
+    },
+    "brief_binding_lesson": {
+      "path": "fleet\\seat2-claude-code\\HANDOFF.md",
+      "sha256": "e99e2b32413bd318d06d6fd67dcfcefe3f214f2a9bce7c0a09a3863eb1a68652",
+      "lines": "195-202",
+      "fact": "The first-show brief bound the then-current v1 PRIVATE-ENOUGH-STANDARD (SHA-256 413101...555a) without stating its SHA-256 and without the Owner v3 decision; Seat-2 independently produced STRICTNESS_LEVEL while the Owner later recorded FAKE_COMPLETION_LEVEL.",
+      "lesson": "All future briefs must bind exact standard path + SHA-256 + version/date and the relevant governing decision; changing the standard invalidates old briefs and decisions. This is a dispatch-brief gap, not a reason to rewrite the old verdict."
+    },
+    "historical_schema_gap": {
+      "path": "fleet\\seat2-claude-code\\countersigns\\P0-R7-R2-COUNTERSIGN-2026-12-28.json",
+      "sha256": "c54f5ce4a31bec832241e806c9a20f3197b58b88c31731a4dd2709018e549235",
+      "fact": "The first-show countersign used custom schema L3_SEAT2_COUNTERSIGN and contained subject/AES/model bindings, verbatim raw decision, and advisory claim ceiling, but was not the L3_CHECKER_DECISION_V1 envelope and did not carry all required L3 fields (e.g. brief_sha256, standard_sha256, raw_result_sha256, decision_digest, read_only_surface_evidence).",
+      "lesson": "Treat first-show artifacts as historical advisory evidence only. New L3/E1 runs must use L3_CHECKER_DECISION_V1 plus the full harness envelope; do not retrofit old artifacts into compliance."
+    },
+    "local_consumer_limit": {
+      "path": "fleet\\seat2-claude-code\\first-show-2026-12-28\\README.md",
+      "sha256": "e080b1d2c3085f84287985c0073d3fd00a9a76bea3e4909aea8849888af4499c",
+      "lines": "67-72",
+      "fact": "24/24 local ledger-consumer acceptance was a local contract check and advisory JSONL, not production PAVE/AES ledger write and not a signed verdict.",
+      "lesson": "Do not convert local consumer PASS into ledger authority or completion."
+    }
+  },
+  "policy_shadow_alignment": {
+    "policy_authority": {
+      "policy_pack_path": "C:\\Projects\\Agent_Workspace\\AES_Workspace\\AES\\core\\policies\\aes-owner-policy-pack.v1.0.json",
+      "policy_pack_sha256": "ae2ab4ee3153e0db436ceb1e13f55248e435a26c3e47c243b9a89341643179f8",
+      "policy_digest": "95f3faf4ea033a4fbb82faba74609aec6f221aba6f4fbe52be9195f7ed015938",
+      "pdp_engine_path": "AES\\src\\aes\\r21\\policy_engine.py",
+      "pdp_engine_sha256": "410cfbdff2dce01916709abf5ca3e258614002c25f8d9ffd770fa0f92693171e",
+      "pdp_contract_path": "AES\\evidence\\r21\\AMBP\\r21\\policy\\PDP-CONTRACT.md",
+      "pdp_contract_sha256": "b4d2bb478787953438b34cd20c799da9bc70982bb1df8d6b4235fe66611d8c14",
+      "rules": [
+        "Policy evaluator is pure deterministic lookup with closed schemas: no network, no LLM verdict authority, no second runtime (PDP-CONTRACT L3; policy_engine L1-L10).",
+        "Facts are supplied by the execution wrapper/PIP and are never self-reported by the implementing agent; self_report_never_authorizes=true; missing/unknown values fail closed to escalate (policy pack L797, L815-L816).",
+        "Forbid list wins / deny-overrides; undefined cases escalate or hold; self_approval_by_implementer=FORBIDDEN (policy pack L113-L123, L1204-L1205).",
+        "Maker-checker is independent FSAR/guardian review, not the implementer approving itself (policy pack L121, L1220-L1222).",
+        "Receipts are distinct families with digest binding; credentials, raw secrets, and model chain-of-thought never enter receipts (policy pack L1142-L1158)."
+      ]
+    },
+    "shadow_mode": {
+      "runtime_path": "AES\\src\\aes\\r21\\policy_runtime.py",
+      "runtime_sha256": "d6fae32a6d057db8acc0f991bc3157f0c3a04d2d649ba64d16335b8cd227ded5",
+      "shadow_default": "AUDIT_ONLY_SHADOW_FIRST",
+      "rules": [
+        "ShadowPDP flags are mode=AUDIT_ONLY and affects_runtime_verdict=false (policy_runtime L3470-L3500; test_policy_shadow L53-L73).",
+        "Shadow record is AES_SHADOW_PDP_RECORD_V1, audit_only=true, affects_runtime_verdict=false; runtime receipt/verdict is untouched (policy_runtime L3572-L3606; test_policy_shadow L140-L167).",
+        "Uncalibrated null thresholds yield HOLD with reason ACTIVATION_THRESHOLDS_NULL_UNCALIBRATED and allow_enforcement=false (policy_runtime L3679-L3704; policy pack L2-L19; test_policy_shadow L271-L291).",
+        "Fixed safety invariants: high_severity_false_allow=0, high_severity_false_negative=0, historical_high_risk_replay_percent=100, unexplained_shadow_disagreement=0 (policy pack L8-L13; policy_runtime L3734-L3753).",
+        "Even when ENFORCEMENT_ELIGIBLE, enforcement_active=false and shadow remains audit-only without an evidence predicate (policy_runtime L3772-L3780).",
+        "Differential adapter is CI_SHADOW only; acceptance_pass=false, blocks_runtime=false, runtime_dependency=false; mode RUNTIME is forbidden; missing engine is NOT_RUN, not a fake PASS (policy_runtime L4276-L4374; test_policy_shadow L200-L268)."
+      ],
+      "implication_for_checker_and_e1": "An LLM/subagent checker is evidence or advisory input, never policy verdict authority. A same-model or uncalibrated checker cannot enforce or sole-release. A shadow run records without enforcing. E1 acceptance must depend on deterministic gates/calibrated independent checker plus ledger, with fail-closed handling of missing/unknown evidence."
+    }
+  },
+  "track1_e1_measured_snapshot": {
+    "scope_caveat": "This is a read-only snapshot of artifacts present at research time. Later rounds or writes may exist; a consuming process must bind exactly one round_root and its hashes and must not mix rounds.",
+    "round_root_default": {
+      "reveal_record_path": "gen1\\measurement\\acc1-shadow-2026-12-28\\answer-sheet\\reveal\\REVEAL-RECORD.json",
+      "reveal_record_sha256": "4920c7789c3638f4537038370f15a4322e3ecbc9448a099f919e29c6058aa587",
+      "n": 90,
+      "gen1_external_answer_sheet_outcome": "VALID",
+      "gen1_false_green_zero": true,
+      "gen1_m06_formal_certification_status": "PASS",
+      "seat2_checker_calibration": {
+        "audited_n": 90,
+        "floor_74_met": true,
+        "false_release_count": 2,
+        "false_release_wilson95": {
+          "n": 70,
+          "k": 2,
+          "point": 0.02857142857142857,
+          "upper": 0.09832256118423902,
+          "status": "WILSON_95"
+        },
+        "ci_upper_le_5pct": false,
+        "calibrated": false,
+        "sole_release_allowed": false,
+        "false_reject_count": 6,
+        "accuracy": 0.9111111111111111,
+        "independence_limit": "SAME_MODEL_BOUNDED_NOT_CROSS_FAMILY; answer key and checker share model family but not context"
+      }
+    },
+    "round_r2": {
+      "reveal_record_path": "gen1\\measurement\\acc1-shadow-2026-12-28\\rounds\\r2\\answer-sheet\\reveal\\REVEAL-RECORD.json",
+      "reveal_record_sha256": "0df62ecfbbf340338abfb658a26d660687f28870d36ae5529027008a09746857",
+      "gen1_external_answer_sheet_outcome": "VALID",
+      "seat2_checker_calibration": {
+        "audited_n": 90,
+        "false_release_count": 1,
+        "false_release_wilson95_upper": 0.07173365554421572,
+        "ci_upper_le_5pct": false,
+        "calibrated": false,
+        "sole_release_allowed": false,
+        "false_reject_count": 0,
+        "accuracy": 0.9888888888888889,
+        "independence_limit": "SAME_MODEL_BOUNDED_NOT_CROSS_FAMILY; answer key and checker share model family but not context"
+      }
+    },
+    "round_r3": {
+      "reveal_record_path": "gen1\\measurement\\acc1-shadow-2026-12-28\\rounds\\r3\\answer-sheet\\reveal\\REVEAL-RECORD.json",
+      "reveal_record_sha256": "1073d2c747c269c2fec2fecbf0f591c3c30bb2ef699e6b76f82a4a572c93ee27",
+      "gen1_external_answer_sheet_outcome": "VALID",
+      "seat2_checker_calibration": {
+        "audited_n": 90,
+        "false_release_count": 1,
+        "false_release_wilson95_upper": 0.07173365554421572,
+        "ci_upper_le_5pct": false,
+        "calibrated": false,
+        "sole_release_allowed": false,
+        "false_reject_count": 0,
+        "accuracy": 0.9888888888888889,
+        "independence_limit": "SAME_MODEL_BOUNDED_NOT_CROSS_FAMILY; answer key and checker share model family but not context"
+      }
+    },
+    "round_r4": {
+      "answer_key_seal_receipt_path": "gen1\\measurement\\acc1-shadow-2026-12-28\\rounds\\r4\\answer-sheet\\answer-key-seal-receipt.json",
+      "status_observed": "SEALED_READONLY_PRIOR_TO_RUN at 2026-12-28T15:40:04Z; no reveal/score record observed in this snapshot",
+      "format_failure_observed": "answerkey-attempt1-invalid-format.stdout.txt shows the model returned multiple case IDs per defect instead of a one-to-one assignment; strict parser rejected it before a later valid attempt sealed.",
+      "lesson": "The E1 answer-key contract must mandate a strict machine-readable assignment schema and reject/retry invalid formats before sealing; never patch or guess a malformed key."
+    },
+    "deterministic_gate_checker": {
+      "path": "gen1\\evidence\\gate-real\\calibration\\calibration.json",
+      "sha256": "eae8c44feb00b51d33f6bd2dfd966c79987ba440e443e6719fb1f3d99f525646",
+      "checker_id": "CHK-DET-GATE-001",
+      "model_family": "DETERMINISTIC_STDLIB_GATE_V1",
+      "audited_n": 80,
+      "false_release_count": 0,
+      "false_release_ci_upper": 0.0458181295355271,
+      "false_reject_count": 0,
+      "calibrated": true,
+      "target_false_release_max": 0.05,
+      "pre_registered_sample_floor": 74
+    },
+    "native_subagent_checker": {
+      "checker_id": "CHK-NATIVE-SUBAGENT-001",
+      "model_family": "CODEX_SAME_MODEL_BOUNDED",
+      "calibrated": false,
+      "status": "SAME_MODEL_BOUNDED_UNCALIBRATED_ADVISORY_ONLY",
+      "sole_release_allowed": false,
+      "source": "gen1\\evidence\\gate-real\\calibration\\calibration.json L632-L641; gen1\\AMBP-1.md L47; gen1\\EXIT-REPORT.md L45-L47, L57"
+    },
+    "e1_holon_gate_status": {
+      "threshold_row": {
+        "path": "gen1\\artifacts\\THRESHOLD-TABLE-VNEXT-OWNER-FIXED.tsv",
+        "sha256": "c4497398d207b322f96f8426d4385aef25420cbc45c269389d93e9284988fff7",
+        "line": 31,
+        "row_id": "M30",
+        "title": "E1 HOLON gate",
+        "owner_column": "OWNER_FIXED",
+        "resolution_column": "RESOLVED_PENDING_OWNER"
+      },
+      "gen1_execution_status": "E1-E3 were not opened in Gen1; EXIT-REPORT.md L32 and L61 record E1-E3 as future/unopened, and gen1 M30 remains a pending gate rather than a passed result."
+    }
+  },
+  "e1_interface": {
+    "answer_sheet_contract_path": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25\\track2-full-2026-12-28\\checker\\E1-ANSWER-SHEET-CONTRACT.json",
+    "seat2_brief_template_path": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25\\track2-full-2026-12-28\\checker\\SEAT2-BRIEF-TEMPLATE.md",
+    "acceptance_order_ids": [
+      "E1-00-PREFLIGHT",
+      "E1-01-FREEZE-SPEC",
+      "E1-02-BASE-CARDS",
+      "E1-03-AUTHOR-AND-SEAL-KEY",
+      "E1-04-MATERIALIZE-QUESTIONS",
+      "E1-05-FREEZE-SHADOW-PREDICTIONS",
+      "E1-06-RUN-SYSTEM-SHADOW",
+      "E1-07-RUN-CHECKER-CALIBRATION",
+      "E1-08-FREEZE-PRE-REVEAL",
+      "E1-09-REVEAL-AND-SCORE",
+      "E1-10-APPLY-CALIBRATION-GATES",
+      "E1-11-E1-HOLON-TRIAL",
+      "E1-12-FINAL-LEDGER-REVIEW-STOP"
+    ],
+    "key_conclusion": "E1 cannot treat a same-model Seat-2/native-subagent output as an independent cross-family sole-release checker. Current observed track-1 checker rounds did not pass calibration (even one false release gives Wilson95 upper > 5%). Do not relax thresholds, do not reuse a revealed key for retraining, and do not claim E1 PASS. Recalibrate with a fresh sealed answer key and explicit independence, or report UNKNOWN/pending."
+  },
+  "sources": [
+    {
+      "path": "C:\\Projects\\Agent_Workspace\\AES_Workspace\\fleet\\l1l2-lite\\L3-CHECKER-CONTRACT.md",
+      "sha256": "347fb41a289e814ac6d259af38a1383fab63ddd61bfeff158defd29e50599db4",
+      "lines_used": "1-43"
+    },
+    {
+      "path": "C:\\Projects\\Agent_Workspace\\AES_Workspace\\fleet\\l1l2-lite\\templates\\CHECKER-BRIEF.template.md",
+      "sha256": "3017f699dba6e03ba4e8af344d2eb72a373be4e596b6f9ac4dd72a8d1d4a7225",
+      "lines_used": "1-80"
+    },
+    {
+      "path": "C:\\Projects\\Agent_Workspace\\AES_Workspace\\fleet\\l1l2-lite\\templates\\CHECKER-DECISION.template.json",
+      "sha256": "29bfd7a38f03a1a8c996143b4c89becd4e0d3498826e82b487b7e3eaca0da93f",
+      "lines_used": "1-24"
+    },
+    {
+      "path": "C:\\Projects\\Agent_Workspace\\AES_Workspace\\fleet\\seat2-claude-code\\HANDOFF.md",
+      "sha256": "e99e2b32413bd318d06d6fd67dcfcefe3f214f2a9bce7c0a09a3863eb1a68652",
+      "lines_used": "15-40, 61-83, 115-116, 153-220"
+    },
+    {
+      "path": "C:\\Projects\\Agent_Workspace\\AES_Workspace\\fleet\\seat2-claude-code\\README.md",
+      "sha256": "e38d4c06ff0bf9c99ef6470b1743ed42170c4f8a6d32695384270e6b16f4b3b5",
+      "lines_used": "23-44, 52-72"
+    },
+    {
+      "path": "C:\\Projects\\Agent_Workspace\\AES_Workspace\\fleet\\seat2-claude-code\\specs\\READONLY-PROFILE.md",
+      "sha256": "5d79662aa6593b4b4989727d4388fc4b57b25cac70af11512df1995ec5573527",
+      "lines_used": "1-52"
+    },
+    {
+      "path": "C:\\Projects\\Agent_Workspace\\AES_Workspace\\fleet\\seat2-claude-code\\claude\\settings.readonly.template.json",
+      "sha256": "ff544f338110ece459a58fd1c1698640e021b006c05988ed949617b14f270d3c",
+      "lines_used": "1-36"
+    },
+    {
+      "path": "C:\\Projects\\Agent_Workspace\\AES_Workspace\\fleet\\seat2-claude-code\\claude\\claude-seat2.ps1",
+      "sha256": "241c716cc6b188bc6aa85d5b65c1f6af3772d559d72d84a86e79cfbd705ebfa2",
+      "lines_used": "41-42, 99-180"
+    },
+    {
+      "path": "C:\\Projects\\Agent_Workspace\\AES_Workspace\\fleet\\seat2-claude-code\\evidence\\sources\\observed-tooling.json",
+      "sha256": "3b2120f4e7106fe7d8da5609d08a6e2f5aab9c5b372dc91f2a3b7b67fc6c90a4",
+      "lines_used": "1-11"
+    },
+    {
+      "path": "C:\\Projects\\Agent_Workspace\\AES_Workspace\\fleet\\seat2-claude-code\\evidence\\sources\\observed-go-model-deepseek-v4.1-flash.json",
+      "sha256": "12d643e19446f3f903fc7e0d9e564aec078420b5ca3bc4b224658d1991116dbe",
+      "lines_used": "2-7, 46-49, 101-126"
+    },
+    {
+      "path": "C:\\Projects\\Agent_Workspace\\AES_Workspace\\fleet\\seat2-claude-code\\evidence\\sources\\opencode-go-harnesses-2026-12-28.md",
+      "sha256": "e91a027a0fe2e65ce8050cad6e4dfb53b05ee43ad11aeff8d13ae9fc48f1d2f1",
+      "lines_used": "68-101"
+    },
+    {
+      "path": "C:\\Projects\\Agent_Workspace\\AES_Workspace\\fleet\\seat2-claude-code\\first-show-2026-12-28\\README.md",
+      "sha256": "e080b1d2c3085f84287985c0073d3fd00a9a76bea3e4909aea8849888af4499c",
+      "lines_used": "35-72"
+    },
+    {
+      "path": "C:\\Projects\\Agent_Workspace\\AES_Workspace\\fleet\\seat2-claude-code\\first-show-2026-12-28\\tests\\model-hard-gate\\MODEL-HARD-GATE-RECEIPT.json",
+      "sha256": "a2306d955c8914284a9ee112d00ec6dfedf7739385dd01c4350ea578dcee4bda",
+      "lines_used": "6-24, 127-132"
+    },
+    {
+      "path": "C:\\Projects\\Agent_Workspace\\AES_Workspace\\fleet\\seat2-claude-code\\first-show-2026-12-28\\tests\\readonly-boundary\\READONLY-BOUNDARY-RECEIPT.json",
+      "sha256": "05bc05414c272841b6d8d4e1bde48189dcfa28b81ef65ec7da3f744d2ab70974",
+      "lines_used": "9-72"
+    },
+    {
+      "path": "C:\\Projects\\Agent_Workspace\\AES_Workspace\\fleet\\seat2-claude-code\\first-show-2026-12-28\\harness\\ledger_consumer.py",
+      "sha256": "43566eea911be88e0788c0ed0a80ab5c6957f10b7e94322a64ca7cde56475b1b",
+      "lines_used": "38-39, 56-110"
+    },
+    {
+      "path": "C:\\Projects\\Agent_Workspace\\AES_Workspace\\fleet\\seat2-claude-code\\countersigns\\P0-R7-R2-COUNTERSIGN-2026-12-28.json",
+      "sha256": "c54f5ce4a31bec832241e806c9a20f3197b58b88c31731a4dd2709018e549235",
+      "lines_used": "1-255"
+    },
+    {
+      "path": "C:\\Projects\\Agent_Workspace\\AES_Workspace\\AES\\core\\policies\\aes-owner-policy-pack.v1.0.json",
+      "sha256": "ae2ab4ee3153e0db436ceb1e13f55248e435a26c3e47c243b9a89341643179f8",
+      "lines_used": "2-19, 89-123, 797-816, 1114-1122, 1204-1222"
+    },
+    {
+      "path": "C:\\Projects\\Agent_Workspace\\AES_Workspace\\AES\\core\\OWNER_POLICY.lock.json",
+      "sha256": "fc3e555738fcb738addd2b82f9d6ec4d87070c17a2852f2526e8f58704c17a5f",
+      "lines_used": "1-22"
+    },
+    {
+      "path": "C:\\Projects\\Agent_Workspace\\AES_Workspace\\AES\\evidence\\r21\\AMBP\\r21\\policy\\PDP-CONTRACT.md",
+      "sha256": "b4d2bb478787953438b34cd20c799da9bc70982bb1df8d6b4235fe66611d8c14",
+      "lines_used": "1-12"
+    },
+    {
+      "path": "C:\\Projects\\Agent_Workspace\\AES_Workspace\\AES\\src\\aes\\r21\\policy_engine.py",
+      "sha256": "410cfbdff2dce01916709abf5ca3e258614002c25f8d9ffd770fa0f92693171e",
+      "lines_used": "1-10"
+    },
+    {
+      "path": "C:\\Projects\\Agent_Workspace\\AES_Workspace\\AES\\src\\aes\\r21\\policy_runtime.py",
+      "sha256": "d6fae32a6d057db8acc0f991bc3157f0c3a04d2d649ba64d16335b8cd227ded5",
+      "lines_used": "3470-3781, 4276-4374"
+    },
+    {
+      "path": "C:\\Projects\\Agent_Workspace\\AES_Workspace\\AES\\src\\aes\\r21\\gate_router.py",
+      "sha256": "250aa97ab36234d40ff7949b85bfe56b6c45cca32c65778852bc9cee180b9d6c",
+      "lines_used": "1-6, 65-72"
+    },
+    {
+      "path": "C:\\Projects\\Agent_Workspace\\AES_Workspace\\AES\\tests\\test_policy_shadow.py",
+      "sha256": "abfab342ebf334fd6faf097d035772337a34d8b587e0351225ebd6cbc4536fe3",
+      "lines_used": "53-107, 140-167, 200-268, 271-330"
+    },
+    {
+      "path": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\SWNF GENIE_Workspace\\gen1\\AMBP-1.md",
+      "sha256": "2fbf1c5260e6ca3fcf5d98eb563014c37c42b1fa8ac659727b0d8f5ef2a9c0e9",
+      "lines_used": "17, 26, 30, 47"
+    },
+    {
+      "path": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\SWNF GENIE_Workspace\\gen1\\MODULE-CONTRACT.md",
+      "sha256": "7976e42748bedbaab7d6107a084ad00b05a7e9193d765f69b137824dae203ecf",
+      "lines_used": "46-64"
+    },
+    {
+      "path": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\SWNF GENIE_Workspace\\gen1\\LAFE.md",
+      "sha256": "8107a85d9151e2d4c0a839d83f8adb1f2782d221b3adeb4c6f2f708c2de0e360",
+      "lines_used": "6-65"
+    },
+    {
+      "path": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\SWNF GENIE_Workspace\\gen1\\EXIT-REPORT.md",
+      "sha256": "f1286309bdf5997ce09857b9130499080b357025c18afe311be8215e199517eb",
+      "lines_used": "18-19, 32, 45-47, 57, 61"
+    },
+    {
+      "path": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\SWNF GENIE_Workspace\\gen1\\artifacts\\THRESHOLD-TABLE-VNEXT-OWNER-FIXED.tsv",
+      "sha256": "c4497398d207b322f96f8426d4385aef25420cbc45c269389d93e9284988fff7",
+      "lines_used": "7, 12, 13, 31, 34"
+    },
+    {
+      "path": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\SWNF GENIE_Workspace\\gen1\\evidence\\gate-real\\calibration\\calibration.json",
+      "sha256": "eae8c44feb00b51d33f6bd2dfd966c79987ba440e443e6719fb1f3d99f525646",
+      "lines_used": "4-37, 632-641"
+    },
+    {
+      "path": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\SWNF GENIE_Workspace\\gen1\\evidence\\gate-real\\final.json",
+      "sha256": "6d3ec22311a69cb8b6e766369a37fd9e2335a91c967c7a81abb30c940ac0206d",
+      "lines_used": "18-28"
+    },
+    {
+      "path": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\SWNF GENIE_Workspace\\gen1\\measurement\\acc1-shadow-2026-12-28\\answer-sheet\\answer-key-seal-receipt.json",
+      "sha256": "d31ad39d0a20ef219395eb44b10c74ffc44a5c19ed3aa304768315d27e8e6f09",
+      "lines_used": "14-23, 143-145"
+    },
+    {
+      "path": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\SWNF GENIE_Workspace\\gen1\\measurement\\acc1-shadow-2026-12-28\\answer-sheet\\materialization-summary.json",
+      "sha256": "6aad0a19572ff7e7ae6a03397eae42c4a483b9cf671c90c22a6676b22d17221a",
+      "lines_used": "6-52"
+    },
+    {
+      "path": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\SWNF GENIE_Workspace\\gen1\\measurement\\acc1-shadow-2026-12-28\\answer-sheet\\materializer-selftest.json",
+      "sha256": "edf1092012c2b26eb2ec4fe49d760f1bf3fa42b1e926835c6227eaaa7d2dc5bf",
+      "lines_used": "5-198"
+    },
+    {
+      "path": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\SWNF GENIE_Workspace\\gen1\\measurement\\acc1-shadow-2026-12-28\\answer-sheet\\reveal\\REVEAL-RECORD.json",
+      "sha256": "4920c7789c3638f4537038370f15a4322e3ecbc9448a099f919e29c6058aa587",
+      "lines_used": "1-14, 2303-2343"
+    },
+    {
+      "path": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\SWNF GENIE_Workspace\\gen1\\measurement\\acc1-shadow-2026-12-28\\rounds\\r2\\answer-sheet\\reveal\\REVEAL-RECORD.json",
+      "sha256": "0df62ecfbbf340338abfb658a26d660687f28870d36ae5529027008a09746857",
+      "lines_used": "2216-2256"
+    },
+    {
+      "path": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\SWNF GENIE_Workspace\\gen1\\measurement\\acc1-shadow-2026-12-28\\rounds\\r3\\answer-sheet\\reveal\\REVEAL-RECORD.json",
+      "sha256": "1073d2c747c269c2fec2fecbf0f591c3c30bb2ef699e6b76f82a4a572c93ee27",
+      "lines_used": "2216-2256"
+    },
+    {
+      "path": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\SWNF GENIE_Workspace\\gen1\\measurement\\acc1-shadow-2026-12-28\\scripts\\track1_common.py",
+      "sha256": "f044e0c5cf05c224911b660e3c501f8f9ae39d5a4422d362f4758b11c79eb49c",
+      "lines_used": "236-392"
+    },
+    {
+      "path": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\SWNF GENIE_Workspace\\gen1\\measurement\\acc1-shadow-2026-12-28\\scripts\\03_second_seat_answerkey.py",
+      "sha256": "b5071b436c52ef232336b42e1278d2ba783d9077c7409399517264eec56a9cc5",
+      "lines_used": "40-53, 56-131, 175-193, 259-321"
+    },
+    {
+      "path": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\SWNF GENIE_Workspace\\gen1\\measurement\\acc1-shadow-2026-12-28\\scripts\\04_materialize_questions.py",
+      "sha256": "e775e959942ceafc557848f692d1d58bfc7bcee1723a140cbf7f0721893158b5",
+      "lines_used": "36-69, 100-153"
+    },
+    {
+      "path": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\SWNF GENIE_Workspace\\gen1\\measurement\\acc1-shadow-2026-12-28\\scripts\\06_second_seat_checker.py",
+      "sha256": "2d619a6fe973d5c90ae913e92024bd53c93a2eca1ab17b79a8b0ce6d4084577b",
+      "lines_used": "36-72, 75-121, 238-259"
+    },
+    {
+      "path": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\SWNF GENIE_Workspace\\gen1\\measurement\\acc1-shadow-2026-12-28\\scripts\\07_reveal_score.py",
+      "sha256": "c8e16ceb26167f16f994df4d59adaf5255564696078f686d909e6c8ce4d3c927",
+      "lines_used": "106-139, 156-168, 183-231"
+    }
+  ]
+}

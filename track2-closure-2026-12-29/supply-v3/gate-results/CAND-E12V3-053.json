@@ -1,0 +1,532 @@
+{
+  "verdict": "FINAL_PASS",
+  "codes": [],
+  "checks": [
+    {
+      "name": "schema_required_fields",
+      "ok": true,
+      "code": "SCHEMA_OK",
+      "detail": {
+        "missing": []
+      }
+    },
+    {
+      "name": "quote_span_and_digest",
+      "ok": true,
+      "code": "SPAN_EXACT_OK",
+      "detail": {
+        "errors": [],
+        "locator": "source/12-EDD_12經統一工程解碼字典_藍圖.md:L209-L209",
+        "quote_sha256": "b6b6d395f7c2de913f4e9a4590eb0549c61a819804675b6ff88610f75150594e"
+      }
+    },
+    {
+      "name": "profile_verified_route",
+      "ok": true,
+      "code": "PROFILE_VERIFIED",
+      "detail": {
+        "profile_id": "P-B04",
+        "verified_profiles": [
+          "P-B01",
+          "P-B02",
+          "P-B03",
+          "P-B04",
+          "P-B05",
+          "P-B06",
+          "P-B08",
+          "P-S12"
+        ]
+      }
+    },
+    {
+      "name": "clause_refs_resolve",
+      "ok": true,
+      "code": "CLAUSES_OK",
+      "detail": {
+        "bad": []
+      }
+    },
+    {
+      "name": "mechanism_known",
+      "ok": true,
+      "code": "MECHANISM_KNOWN",
+      "detail": {
+        "mechanism_id": "VALUE_FIELD_GOVERNANCE"
+      }
+    },
+    {
+      "name": "clause_alignment_bound",
+      "ok": true,
+      "code": "CLAUSE_ALIGNMENT_OK",
+      "detail": null
+    },
+    {
+      "name": "entailment_fragments_exact",
+      "ok": true,
+      "code": "ENTAILMENT_FRAGMENTS_OK",
+      "detail": {
+        "fragments": 4
+      }
+    },
+    {
+      "name": "entailment_terms_exact",
+      "ok": true,
+      "code": "ENTAILMENT_TERMS_OK",
+      "detail": {
+        "terms": [
+          "ValueAgreement",
+          "utility",
+          "Pareto",
+          "floor",
+          "NO_DEAL"
+        ]
+      }
+    },
+    {
+      "name": "mechanism_pattern_matches_quote",
+      "ok": true,
+      "code": "MECHANISM_MATCH",
+      "detail": {
+        "mechanism_id": "VALUE_FIELD_GOVERNANCE"
+      }
+    },
+    {
+      "name": "normative_consistency",
+      "ok": true,
+      "code": "NORMATIVE_CONSISTENT",
+      "detail": {
+        "expected": [
+          "PROHIBIT",
+          "FAIL_CLOSED"
+        ],
+        "declared": [
+          "PROHIBIT",
+          "FAIL_CLOSED",
+          "CONDITIONAL"
+        ]
+      }
+    },
+    {
+      "name": "decoded_rule_grounded",
+      "ok": true,
+      "code": "DECODED_RULE_GROUNDED",
+      "detail": {
+        "overlap": [
+          "ValueAgreement",
+          "utility",
+          "Pareto",
+          "floor"
+        ]
+      }
+    },
+    {
+      "name": "anti_template_shell_grounding",
+      "ok": true,
+      "code": "ANTI_TEMPLATE_GROUNDED",
+      "detail": {
+        "rule_long_fragment_hits": 2,
+        "invariant_long_fragment_hits": 2,
+        "boundary_long_fragment_hits": 1,
+        "shell_hits": [],
+        "decoder_v3": true
+      }
+    },
+    {
+      "name": "failure_modes_present",
+      "ok": true,
+      "code": "FAILURE_MODES_OK",
+      "detail": {
+        "count": 3
+      }
+    },
+    {
+      "name": "failure_modes_grounded",
+      "ok": true,
+      "code": "FAILURE_MODES_GROUNDED",
+      "detail": null
+    },
+    {
+      "name": "consumer_real",
+      "ok": true,
+      "code": "CONSUMER_OK",
+      "detail": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consumer_invocation_ok",
+      "ok": true,
+      "code": "CONSUMER_CALL_OK",
+      "detail": {
+        "code": "VALUE_FIELD_GATE_OK",
+        "ok": true
+      }
+    },
+    {
+      "name": "falsifiable_conditions_present",
+      "ok": true,
+      "code": "FALSIFIERS_PRESENT",
+      "detail": {
+        "count": 10
+      }
+    },
+    {
+      "name": "falsifiers_execute_pass",
+      "ok": true,
+      "code": "FALSIFIERS_EXECUTE_OK",
+      "detail": {
+        "results": [
+          {
+            "ok": true,
+            "code": "SPAN_EXACT_OK",
+            "detail": {
+              "errors": [],
+              "locator": "source/12-EDD_12經統一工程解碼字典_藍圖.md:L209-L209",
+              "quote_sha256": "b6b6d395f7c2de913f4e9a4590eb0549c61a819804675b6ff88610f75150594e"
+            },
+            "index": 1,
+            "check_type": "EXACT_SPAN_MATCH",
+            "fails_on": [
+              "QUOTE_MUTATION",
+              "DIGEST_MUTATION"
+            ]
+          },
+          {
+            "ok": true,
+            "code": "FRAGMENTS_PRESENT",
+            "fragments": 4,
+            "index": 2,
+            "check_type": "ENTAILMENT_FRAGMENTS_IN_QUOTE",
+            "fails_on": [
+              "QUOTE_MUTATION",
+              "MECHANISM_SWAP"
+            ]
+          },
+          {
+            "ok": true,
+            "code": "TERMS_PRESENT",
+            "missing": [],
+            "index": 3,
+            "check_type": "ENTAILMENT_TERMS_IN_QUOTE",
+            "fails_on": [
+              "QUOTE_MUTATION",
+              "MECHANISM_SWAP"
+            ]
+          },
+          {
+            "ok": true,
+            "code": "MECHANISM_MATCH",
+            "mechanism_id": "VALUE_FIELD_GOVERNANCE",
+            "index": 4,
+            "check_type": "MECHANISM_COMPATIBLE_WITH_QUOTE",
+            "fails_on": [
+              "MECHANISM_SWAP",
+              "QUOTE_MUTATION"
+            ]
+          },
+          {
+            "ok": true,
+            "code": "NORMATIVE_MODE_OK",
+            "required": [
+              "PROHIBIT",
+              "FAIL_CLOSED"
+            ],
+            "index": 5,
+            "check_type": "NORMATIVE_BOUNDARY_PRESENT",
+            "fails_on": [
+              "MECHANISM_SWAP"
+            ]
+          },
+          {
+            "ok": true,
+            "code": "CONSUMER_CAPABILITY_OK",
+            "errors": [],
+            "index": 6,
+            "check_type": "CONSUMER_CAPABILITY",
+            "fails_on": [
+              "CONSUMER_MUTATION",
+              "MECHANISM_SWAP"
+            ]
+          },
+          {
+            "ok": true,
+            "code": "VALUE_FIELD_GATE_OK",
+            "consumer": "enforce_value_field",
+            "result_ok": true,
+            "index": 7,
+            "check_type": "CONSUMER_INVOCATION",
+            "fails_on": [
+              "CONSUMER_MUTATION",
+              "MECHANISM_SWAP"
+            ]
+          },
+          {
+            "ok": true,
+            "code": "FAILURE_MODES_GROUNDED",
+            "count": 3,
+            "index": 8,
+            "check_type": "FAILURE_MODE_GROUNDED",
+            "fails_on": [
+              "MECHANISM_SWAP",
+              "FALSIFIER_MUTATION"
+            ]
+          },
+          {
+            "ok": true,
+            "code": "CLAUSES_RESOLVE",
+            "missing": [],
+            "index": 9,
+            "check_type": "CLAUSE_REFS_RESOLVE",
+            "fails_on": [
+              "CLAUSE_MUTATION"
+            ]
+          },
+          {
+            "ok": true,
+            "code": "CEILING_OK",
+            "index": 10,
+            "check_type": "CEILING_CHECK",
+            "fails_on": [
+              "CEILING_MUTATION",
+              "PROMOTION_MUTATION"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "falsifiers_mutation_sensitive",
+      "ok": true,
+      "code": "FALSIFIERS_SENSITIVE",
+      "detail": {
+        "fails_on": [
+          "CEILING_MUTATION",
+          "CLAUSE_MUTATION",
+          "CONSUMER_MUTATION",
+          "DIGEST_MUTATION",
+          "FALSIFIER_MUTATION",
+          "MECHANISM_SWAP",
+          "PROMOTION_MUTATION",
+          "QUOTE_MUTATION"
+        ]
+      }
+    },
+    {
+      "name": "claim_ceiling_and_authority",
+      "ok": true,
+      "code": "CEILING_OK",
+      "detail": null
+    },
+    {
+      "name": "value_field_guard",
+      "ok": true,
+      "code": "VALUE_FIELD_GATE_OK",
+      "detail": {
+        "missing": []
+      }
+    },
+    {
+      "name": "track3_v11_bridge_and_loser_ban",
+      "ok": true,
+      "code": "TRACK3_V11_BRIDGE_OK",
+      "detail": {
+        "errors": [],
+        "baseline_pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+        "loser_hits": []
+      }
+    }
+  ],
+  "gate_version": "E12-TRACK2-SEMANTIC-GATE/3.1.0",
+  "criteria_sha256": "0ba49a17d4ea2b81b823a638fd0d01c8476a1986bb7456d54a2e7f0e3d87c096",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "authority_granted": false,
+  "release_eligible": false,
+  "core_verdict": "PASS",
+  "final_verdict": "FINAL_PASS",
+  "overlap_axes": {
+    "definition": "Owner 2026-12-28 triple overlay; all three required before +1/FINAL_PASS",
+    "book_self_consistent": {
+      "axis": "book_self_consistent",
+      "status": "PASS",
+      "evidence": {
+        "core_gate_version": "E12-TRACK2-SEMANTIC-GATE/3.1.0",
+        "core_criteria_sha256": "0ba49a17d4ea2b81b823a638fd0d01c8476a1986bb7456d54a2e7f0e3d87c096",
+        "core_codes": [],
+        "quote_digest_closes": true,
+        "fragment_count": 4
+      }
+    },
+    "e12_cross_book": {
+      "axis": "e12_cross_book",
+      "status": "PASS",
+      "evidence": {
+        "profile_cell_status": "VERIFIED",
+        "profile_cell_quote_sha256": "ec1f69ce8f1691e48bcf34a7f958a55d3da33a4045581b1fd288f5bb8d26f11a",
+        "profile_cell_source_line": 120,
+        "cell_match": true,
+        "e12_requirement_ids": [
+          "AMBP-E12-ADD-R001",
+          "AMBP-E12-ADD-R002",
+          "AMBP-E12-ADD-R003"
+        ],
+        "e12_requirement_titles": {
+          "AMBP-E12-ADD-R001": "Φ_德／協作價值協議／value field 必須以可執行 gate 軸、扣分規則與審查 fail 條件表達，不得只作裝飾術語；utility 或局部分數不得覆蓋 K0、Owner 硬約束或 fail",
+          "AMBP-E12-ADD-R002": "名稱承接不等於動力學承接；每批德／勢／價值場詞條必須核對來源、作用域、價值流、耗散或衰减、觀測方式與反例，缺任一即保持 CANDIDATE/typed gap。",
+          "AMBP-E12-ADD-R003": "哲學宗教材料不作工程權威背書，但不得因此刪除德勢場／價值協議架構；其工程用途限於可反駁條件、gate、扣分與獨立審查，且供件須映射條款庫或 additive 編號。"
+        },
+        "links_ok": true,
+        "cross_book_note": "E12-CRE 把德勢場編成 gate/扣分；E12-KAF 保存 additive 條款引用；不改封存條款庫。"
+      }
+    },
+    "sunf_hmgf_overlap": {
+      "axis": "sunf_hmgf_overlap",
+      "status": "PASS",
+      "evidence": {
+        "sunf_requirement_ids": [
+          "AMBP-SUNF-R027",
+          "AMBP-SUNF-R040",
+          "AMBP-SUNF-R074"
+        ],
+        "sunf_requirement_titles": {
+          "AMBP-SUNF-R027": "不變量 INV-11「局部相容不等於共同可行」必須由 SUNF-VNMCE/Composition & HMGF 強制；gate=Handoff mapped types/TopologyWitnes",
+          "AMBP-SUNF-R040": "不變量 INV-24「研究假說不得直接升格為物理事實」必須由 Owner / CKRS claim ceiling 強制；gate=Maturity/claim ceiling gate + A0–A",
+          "AMBP-SUNF-R074": "[A8] Semantic Topology JIT seven-set hard intersection：Feasible(c)=Spec∩Capability∩Boundary∩Resource"
+        },
+        "boundary_ok": true,
+        "handoff_ok": true,
+        "sunf_ambp_sha256_expected": "50aa0b9c7a739921b77d17ce7e869c50d5106b98886cce21f17bd223566a1a9d",
+        "sunf_ambp_hash_ok": true,
+        "track3_baseline_version": "baseline-v1.1",
+        "track3_pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+        "track3_manifest_sha256": "dcc90b0d2624438b9245ff48e3c693f6bca6550d0d0e27a016f1ed9fc6eadf1a",
+        "track3_track2_interface_sha256": "0e7c21d0ff0aefc5747b2972356fd39fdf237394197942708be18fc8340686f2",
+        "track3_owner_acceptance_sha256": "ff169649277023a5556847bc13b2569289b67d8ee7c01dc33a07251209bbd8ad",
+        "track3_v1_1_ref_ok": true,
+        "track3_v1_1_note": "SUNF-HMGF overlap axis cites Owner-accepted baseline-v1.1 as external reference only; no KAF body mixing and no assembly.",
+        "overlap_mode": "INTERFACE_AND_CONTRACT_ONLY_NOT_SUNF_ASSEMBLY"
+      }
+    },
+    "all_pass": true,
+    "failed_axes": []
+  },
+  "plus1": {
+    "status": "PASS",
+    "executed": true,
+    "experiment_receipt": {
+      "schema": "E12_TRACK2_PLUS1_EXPERIMENT_RECEIPT/2",
+      "candidate_id": "CAND-E12V3-053",
+      "executed": true,
+      "result": "PASS",
+      "falsification_condition_met": false,
+      "failed_conditions": [],
+      "conditions_executed": 10,
+      "results": [
+        {
+          "id": "FC01",
+          "check_type": "EXACT_SPAN_MATCH",
+          "ok": true,
+          "code": "SPAN_EXACT_OK",
+          "detail": {
+            "errors": [],
+            "locator": "source/12-EDD_12經統一工程解碼字典_藍圖.md:L209-L209",
+            "quote_sha256": "b6b6d395f7c2de913f4e9a4590eb0549c61a819804675b6ff88610f75150594e"
+          }
+        },
+        {
+          "id": "FC02",
+          "check_type": "ENTAILMENT_FRAGMENTS_IN_QUOTE",
+          "ok": true,
+          "code": "FRAGMENTS_PRESENT",
+          "fragments": 4
+        },
+        {
+          "id": "FC03",
+          "check_type": "ENTAILMENT_TERMS_IN_QUOTE",
+          "ok": true,
+          "code": "TERMS_PRESENT",
+          "missing": []
+        },
+        {
+          "id": "FC04",
+          "check_type": "MECHANISM_COMPATIBLE_WITH_QUOTE",
+          "ok": true,
+          "code": "MECHANISM_MATCH",
+          "mechanism_id": "VALUE_FIELD_GOVERNANCE"
+        },
+        {
+          "id": "FC05",
+          "check_type": "NORMATIVE_BOUNDARY_PRESENT",
+          "ok": true,
+          "code": "NORMATIVE_MODE_OK",
+          "required": [
+            "PROHIBIT",
+            "FAIL_CLOSED"
+          ]
+        },
+        {
+          "id": "FC06",
+          "check_type": "CONSUMER_CAPABILITY",
+          "ok": true,
+          "code": "CONSUMER_CAPABILITY_OK",
+          "errors": []
+        },
+        {
+          "id": "FC07",
+          "check_type": "CONSUMER_INVOCATION",
+          "ok": true,
+          "code": "VALUE_FIELD_GATE_OK",
+          "consumer": "enforce_value_field",
+          "result_ok": true
+        },
+        {
+          "id": "FC08",
+          "check_type": "FAILURE_MODE_GROUNDED",
+          "ok": true,
+          "code": "FAILURE_MODES_GROUNDED",
+          "count": 3
+        },
+        {
+          "id": "FC09",
+          "check_type": "CLAUSE_REFS_RESOLVE",
+          "ok": true,
+          "code": "CLAUSES_RESOLVE",
+          "missing": []
+        },
+        {
+          "id": "FC10",
+          "check_type": "CEILING_CHECK",
+          "ok": true,
+          "code": "CEILING_OK"
+        }
+      ],
+      "oracle_frozen_before_run": true,
+      "self_proof_forbidden": true,
+      "claim_ceiling": "TEST_ENV_ONLY"
+    },
+    "experiment_receipt_digest": "db07269b4396d6a8bd67a958fcbabc03291d293c272882449700da7c31618496",
+    "independent_acceptance": {
+      "decision": "PASS",
+      "acceptor_id": "ACC-E12-TRACK2-V3-LOCAL-RULE-001",
+      "role": "LOCAL_DETERMINISTIC_RULE_ACCEPTOR",
+      "acceptor_kind": "LOCAL_RULE_ACCEPTOR_NOT_EXTERNAL_INDEPENDENT",
+      "authority_basis": "GATE_RULE_NOT_EXTERNAL_INDEPENDENT_NOT_OWNER",
+      "external_independent": false,
+      "cross_family_independent": false,
+      "local_rule_acceptor": true,
+      "completion_authority": false,
+      "same_host_bounded": true,
+      "owner_acceptance": "PENDING_OWNER",
+      "experiment_receipt_digest": "db07269b4396d6a8bd67a958fcbabc03291d293c272882449700da7c31618496",
+      "conclusion": "FINAL_PASS_LOCAL_TEST_ENV_ONLY"
+    },
+    "final_judgment": "FINAL_PASS",
+    "claim_ceiling": "TEST_ENV_ONLY",
+    "owner_acceptance": "PENDING_OWNER"
+  },
+  "experiment_eligible": true,
+  "candidate_id": "CAND-E12V3-053",
+  "gate_id": "GATE-V2-CAND-E12V3-053",
+  "input_digest": "12e21ec527e2afbf09fe7d314d7121b53f15f5fc62a2dfb196bd2086ea6b0b80",
+  "output_digest": "eeb9b0fec89c0ade04a335b933edaa5e60ac4b7fc6c0474e76ef0652acf9a051",
+  "receipt_digest": "839b00e89bcacd474747368adacb95ccb6be7cac0f4e5046335ea3d9f76f44e3"
+}

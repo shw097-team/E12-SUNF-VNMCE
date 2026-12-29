@@ -1,0 +1,103 @@
+{
+  "schema_version": 3,
+  "kind": "E12_TRACK2_TO_TRACK1_HANDOFF_ENVELOPE",
+  "envelope_id": "E12-TRACK2-CLOSURE-ENVELOPE-V3",
+  "ontology_version": "GEN2_ONTOLOGY_V3",
+  "adapter_id": "E12-TRACK2-FABRIC-ADAPTER/1",
+  "from_domain": "E12_TRACK2_CLOSURE",
+  "to_domain": "TRACK1_SHADOW_INTAKE",
+  "session": "track2-closure-2026-12-29",
+  "created_at_utc": "2026-12-29T00:53:11Z",
+  "supersedes_envelope": {
+    "ref": "track2-full-2026-12-28/supply-v2/TRACK1-HANDOFF-ENVELOPE.json",
+    "sha256": "e99f2e88ae8cc426b82349f38a3855cab39e011ddc622dd0c5c2405079a31bd4",
+    "subject_manifest_sha256": "f3e304067b339aaa6bbb5c031dfda36620bce154755aa24f0e38baab4099f1c1"
+  },
+  "supply_manifest_ref": "supply-v3/SUPPLY-MANIFEST.json",
+  "supply_manifest_sha256": "92db40b087a211d2bd62c2fd205212c8785fd89461c58aa0290e7f739d81ed53",
+  "manifest_sha256": "92db40b087a211d2bd62c2fd205212c8785fd89461c58aa0290e7f739d81ed53",
+  "subject_sha256": "92db40b087a211d2bd62c2fd205212c8785fd89461c58aa0290e7f739d81ed53",
+  "binding_status": "BOUND_TO_FINAL_SUPPLY_V3_MANIFEST",
+  "intake_ready": true,
+  "intake_blocked": false,
+  "intake_blocking_reason": "",
+  "item_count": 115,
+  "effective_count": 115,
+  "raw_valid_count": 115,
+  "effective_n": 83,
+  "manifest_entry_count": 115,
+  "mapped_types": [
+    "E12_DECODE_CANDIDATE",
+    "E12_SPAN_RECEIPT",
+    "E12_SEMANTIC_GATE_RECEIPT"
+  ],
+  "ttl_seconds": 86400,
+  "authority_granted": false,
+  "track2_does_not_run_shadow": true,
+  "track2_shadow_measurement": "NOT_RUN_BY_TRACK2",
+  "track2_interception": "NOT_RUN_BY_TRACK2",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "owner_acceptance": "PENDING_OWNER",
+  "dual_promotion_allowed": false,
+  "external_writes": 0,
+  "shadow_scope": "TRACK1_SHADOW_INTAKE_ONLY_NOT_MEASURED_BY_TRACK2",
+  "expected_backflow_schema": "E12_TRACK1_EXPERIMENT_REPORT/1",
+  "companion_documents": {
+    "backflow_receiver_spec": {
+      "ref": "shadow/BACKFLOW-RECEIVER-SPEC.json",
+      "sha256": "218571cf26a7beed2e1689eb3f5d4a048455d01f58a54e4d7013de88415d54ea"
+    },
+    "repair_translation_sop": {
+      "ref": "shadow/REPAIR-TRANSLATION-SOP.json",
+      "sha256": "785e335f0591cd640b3340f20462ddd94ec836714870340b7e83bb20bf274def"
+    },
+    "false_block_adjudication_boundary": {
+      "ref": "shadow/FALSE-BLOCK-ADJUDICATION-BOUNDARY.json",
+      "sha256": "c38b5f80986fab9712b5c0208462775a172895e518a4344c0f8e514fdb0b9641"
+    },
+    "backflow_scan_result": {
+      "ref": "shadow/BACKFLOW-SCAN-RESULT.json",
+      "sha256": "f9d8cdc648bd10e1d24ec4405c6923bb81a7354346338ebe1aeb3b2e3997fee8"
+    },
+    "handoff_to_track1": {
+      "ref": "shadow/HANDOFF-TO-TRACK1.md"
+    }
+  },
+  "adapter_digest": "db1ee4ebe6cc0b24f4e28b8483aef78e78ebf9f069be9f7b395b1ea515857377",
+  "pending_fill_fields": [],
+  "finalization": {
+    "finalized": true,
+    "required_before_track1_intake": true,
+    "fill_source": "supply-v3/SUPPLY-MANIFEST.json (raw bytes for sha256; JSON fields for counts)",
+    "steps": [
+      "FINALIZED: all binding fields were filled from supply-v3/SUPPLY-MANIFEST.json raw bytes and top-level counts.",
+      "Track1 intake must verify manifest_sha256 against raw manifest bytes and reject on mismatch."
+    ],
+    "recompute_formula": "adapter_digest = sha256_hex( utf8( subject_sha256 + ':' + str(item_count) ) )",
+    "reject_rule_for_track1": "If intake_ready != true OR any placeholder remains OR sha256(raw supply-v3/SUPPLY-MANIFEST.json) != manifest_sha256 => track1 intake must REJECT.",
+    "finalized_at_utc": "2026-12-29T01:58:55.152395Z"
+  },
+  "notes": [
+    "Final envelope bound to the finalized supply-v3 manifest; intake_ready=true and no placeholder remains.",
+    "This envelope binds delivery only; Track2 does not measure shadows, intercept, or self-adjudicate false_block."
+  ],
+  "supply_receipt_sha256": "6dc1a75c8e9e02d62a473f5217b66c0341c6b8e4bea069993e230fb5d24563f3",
+  "track3_baseline_reference": {
+    "baseline_version": "baseline-v1.1",
+    "pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+    "reference_only": true,
+    "provenance_only_172411_forbidden_as_spec": true
+  },
+  "concept_alignment_summary": {
+    "baseline_version": "baseline-v1.1",
+    "items_total": 115,
+    "items_matched": 29,
+    "items_no_concept_match": 86,
+    "concept_match_rate": 0.25217391304347825,
+    "all_subject_digests_verify": true,
+    "no_forced_match_policy": true
+  },
+  "shadow_only": true,
+  "intake_does_not_run_shadow_measurement": true
+}

@@ -1,0 +1,1453 @@
+{
+  "schema_version": 1,
+  "kind": "E12_TRACK2_CLOSURE_SCOPE_RECONCILIATION",
+  "as_of_utc": "2026-12-29T00:55:23Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_supply_claim_ceiling": "DESIGN_ONLY",
+  "owner_acceptance": "PENDING_OWNER",
+  "host_authenticity_verified": false,
+  "formal_qualification": false,
+  "production_release": false,
+  "purpose": "Read-only scope reconciliation of the ten-track2-closure workstreams against archived v2 GOAL/PLAN/HANDOFF/EXIT-GATE/MUST-PASS, sealed 390-clause library and v1.1 AMBP boundaries; proposes closure-specific must-pass candidates without modifying any archived evidence or control file.",
+  "field_legend": {
+    "raw_requirement": "本次使用者原始要求（逐字保留）",
+    "current_state": "封存現況（唯讀事實）",
+    "gap": "與本次要求之差距",
+    "remediation": "建議補救／執行方向",
+    "must_pass_candidate": "建議新增或硬化的 must-pass",
+    "status": "本 scope 對帳狀態（非執行結果）"
+  },
+  "archived_baseline": {
+    "archive_root": "C:/Projects/Agent_Workspace/E12 & SUNF-VNMCE_Workspace/AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/track2-full-2026-12-28",
+    "prior_decode_root": "C:/Projects/Agent_Workspace/E12 & SUNF-VNMCE_Workspace/AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/track2-e12-decode-2026-12-28",
+    "preflight_archive_check": {
+      "path": "C:/Projects/Agent_Workspace/E12 & SUNF-VNMCE_Workspace/AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/track2-closure-2026-12-29/preflight/ARCHIVE-HASH-VERIFICATION.json",
+      "sha256": "9d0acd9505900c1c22f84edcd6483f344bd495c403ed8140c7fb76dd28357b56",
+      "all_files_verified": true,
+      "file_count": 1032,
+      "total_bytes": 21427550,
+      "manifest_sha256": "3f4e3a7023b6103866450a1cfaa522e0eaabf89d3f9e8cf7e0fff0d3116e9f70",
+      "tree_sha256": "5fa4a94db2effcc811ea278d12e868c1adecd77744a03e19425f69dbc813db02",
+      "note": "Read from readiness artifact created before this scope-lane; this scope-lane did not rewrite archive or the preflight artifact. Closure still needs its own new manifest/seal/restore."
+    },
+    "v2_final_status": "TRACK2_V2_DELIVERED_DOWNGRADED_EFFECTIVE_N_UNKNOWN",
+    "v2_overall": "TRACK2_V2_SCOPE_DELIVERED_WITH_DECLARED_RESIDUALS",
+    "v2_claim_ceiling": "TEST_ENV_ONLY",
+    "v2_declared_claim_ceiling": "DESIGN_ONLY",
+    "v2_owner_acceptance": "PENDING_OWNER",
+    "v2_residual_count": 14,
+    "v2_supply": {
+      "raw_valid_count": 47,
+      "effective_n": 42,
+      "target_intake_threshold": 74,
+      "raw_74_met": false,
+      "effective_n_74_met": false,
+      "semantic_audit_of_74_pool": {
+        "pass": 47,
+        "flag": 27
+      },
+      "triple_axis_pass": "47/47",
+      "plus1_pass": "47/47",
+      "unique_quotes": 47,
+      "unique_source_spans": 47,
+      "unique_mechanisms": 19,
+      "unique_consumers": 19,
+      "clusters": 42,
+      "max_cluster_size": 4,
+      "max_cluster_share": 0.0851063829787234,
+      "mutation": "846/846 killed across 18 classes (rate 1.0)",
+      "shuffle": "v2 pass rate 0.0, all_rejected=true; v1 shuffle old-gate 74/74 PASS vs v2-gate 74/74 rejected"
+    },
+    "v2_coverage": {
+      "cells_total": 12,
+      "verified": 8,
+      "typed_deferral": 4,
+      "unprocessed": 0,
+      "verified_scope": "route-contract-only; every verified cell has 5/5 item fields",
+      "d2_no_mapping": "4/12 = 0.3333333333333333"
+    },
+    "v2_second_seat_spot": {
+      "first_pass": {
+        "real_passed": "20/20",
+        "bad_rejected": "8/10",
+        "missed_bad": [
+          "WRONG_QUOTE_DIGEST",
+          "FALSIFIER_UNKNOWN_TYPE"
+        ]
+      },
+      "recheck": {
+        "real_passed": "16/20",
+        "false_rejected_real": 4,
+        "bad_rejected": "10/10"
+      },
+      "sample_scope": "sealed pre-trim 74-pool sample, not final 47; same sample reused for first pass and recheck",
+      "model_observed": "deepseek-v4.1-flash in all 3 recorded calls; model hard gate passed",
+      "reported_cost_usd": 8.252693,
+      "clean_pass": false,
+      "residual": "R-T2V2-04"
+    },
+    "v2_hidden_set": {
+      "cases": 30,
+      "composition": "24 known-bad + 6 positive controls",
+      "hidden_set_sha256": "a9e6fe8e89b0341e49e86e43cb6fa269dba7c20472e81b23e8f1da7a813e7855",
+      "self_audit_ok": true,
+      "directly_run_on_final_gate": false,
+      "reason": "schema mismatch with final scaffold; separate evaluator used; residual R-T2V2-10"
+    },
+    "v2_g4": {
+      "mechanisms": [
+        "delegation_decay",
+        "permit_interception",
+        "effect_reconciliation",
+        "evolution_eligibility"
+      ],
+      "strong_anchor_candidate_count": 5,
+      "second_seat_anchor_quality_review": "PENDING",
+      "owner_countersign": "PENDING_OWNER",
+      "claim_ceiling_after": "DESIGN_ONLY",
+      "dual_promotion_allowed": false,
+      "strict_window_risks": [
+        "delegation_decay: Macaroons 2014 out-of-window; WIMSE draft not final",
+        "permit_interception: NIST 2020 old; OpenAI page undated",
+        "effect_reconciliation: AWS page has update-only date; preprint excluded",
+        "evolution_eligibility: MDPI 2026-11-30 in-window peer-reviewed"
+      ]
+    },
+    "v2_e1": {
+      "real_run_status": "NOT_RUN",
+      "groups_run": 0,
+      "groups_total": 12,
+      "drills_run": 0,
+      "drills_total": 4,
+      "local_simulation_used": false,
+      "shared_go_quota_used": 0,
+      "E1_PROMOTION_ELIGIBLE": false,
+      "blocked_preconditions": [
+        "track1_checker_calibration_current=false",
+        "answer_sheet_sealed_and_pre_reveal_freezed=false",
+        "shared_resource_priority_schedule_obtained=false"
+      ],
+      "note": "v1 local deterministic simulation 12+4 is not acceptable as real E1 run; v2 explicitly forbids simulation impersonation."
+    },
+    "v2_value_field": {
+      "applicable_items": 0,
+      "total_items": 47,
+      "additive_clauses_exist": true,
+      "residual": "R-T2V2-11"
+    },
+    "v2_terms": {
+      "aligned": 8,
+      "new_term_pending_review": 39,
+      "total": 47,
+      "residual": "R-T2V2-06"
+    },
+    "v2_v55": {
+      "declared_label": 360,
+      "actual_table_rows": 356,
+      "a1_increment": 56,
+      "v4_inherited": 300,
+      "declared_minus_actual": 4,
+      "unique_surface_terms": 335,
+      "residual": "R-T2V2-07"
+    },
+    "v2_review": {
+      "verdict": "ACCEPT",
+      "blocking_finding_count": 0,
+      "provenance": "SAME_SESSION_FRESH_CONTEXT_SUBAGENT",
+      "external_independent": false,
+      "residual": "R-T2V2-12"
+    },
+    "v2_acceptance": {
+      "original_166_status": "NOT_RUN",
+      "track2_scoped_applicable": 35,
+      "track2_scoped_local_checks_pass": 35,
+      "full_product_acceptance_claimed": false,
+      "open_holds_total": 12,
+      "open_holds_closed": 0
+    },
+    "v2_shadow": {
+      "interface_only": true,
+      "shadow_measurement_by_track2": "NOT_RUN_BY_TRACK2",
+      "v2_envelope_items": 47,
+      "backflow_received": false,
+      "repair_sop_implemented": false,
+      "false_block_adjudication_run": false
+    },
+    "v2_s3": {
+      "s3_prep_package_exists": false,
+      "track3_interface_defined": true,
+      "merged_canonical_created": false
+    }
+  },
+  "inputs": [
+    {
+      "path": "C:/Projects/Agent_Workspace/E12 & SUNF-VNMCE_Workspace/AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/track2-closure-2026-12-29/GOAL.md",
+      "sha256": "1c9abe51694545b609f043dbeb6cee69f9f6852950b5899a8ccb0b06df5f755b",
+      "role": "closure_goal"
+    },
+    {
+      "path": "C:/Projects/Agent_Workspace/E12 & SUNF-VNMCE_Workspace/AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/track2-closure-2026-12-29/PLAN.md",
+      "sha256": "9f08d34c26cce82729a121bea2a292a1fef0792c0ea832e2c39b6d96ea4f731e",
+      "role": "closure_plan"
+    },
+    {
+      "path": "C:/Projects/Agent_Workspace/E12 & SUNF-VNMCE_Workspace/AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/track2-closure-2026-12-29/TASKS.tsv",
+      "sha256": "1e51e62d949fdedb7a68e8998e2b72b347e1246ba0f404c368e299554068edf0",
+      "role": "closure_tasks"
+    },
+    {
+      "path": "C:/Projects/Agent_Workspace/E12 & SUNF-VNMCE_Workspace/AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/track2-closure-2026-12-29/preflight/ARCHIVE-HASH-VERIFICATION.json",
+      "sha256": "9d0acd9505900c1c22f84edcd6483f344bd495c403ed8140c7fb76dd28357b56",
+      "role": "preflight_archive_hash_verification"
+    },
+    {
+      "path": "C:/Projects/Agent_Workspace/E12 & SUNF-VNMCE_Workspace/AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/track2-full-2026-12-28/GOAL.md",
+      "sha256": "f339a50cc625ada7cb98dadfc183b42a776a495273bc117e912ed9a7ecf231cc",
+      "role": "v2_goal"
+    },
+    {
+      "path": "C:/Projects/Agent_Workspace/E12 & SUNF-VNMCE_Workspace/AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/track2-full-2026-12-28/PLAN.md",
+      "sha256": "58bc8987c7dd4928f9f0e1a8170830449d9d9d77d8c8d3a58028717a58d6dc21",
+      "role": "v2_plan"
+    },
+    {
+      "path": "C:/Projects/Agent_Workspace/E12 & SUNF-VNMCE_Workspace/AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/track2-full-2026-12-28/HANDOFF-S2-S3.md",
+      "sha256": "9dc222e3616799349b1db6fc3ed49c9ec1435fd8d5c89c841f073d17125067ef",
+      "role": "v2_handoff"
+    },
+    {
+      "path": "C:/Projects/Agent_Workspace/E12 & SUNF-VNMCE_Workspace/AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/track2-full-2026-12-28/EXIT-GATE.json",
+      "sha256": "aa776a83a9f42055079583be6cb2200eb82df06e136eaf20e87e0b4d0b2f8926",
+      "role": "v2_exit_gate"
+    },
+    {
+      "path": "C:/Projects/Agent_Workspace/E12 & SUNF-VNMCE_Workspace/AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/track2-full-2026-12-28/control/MUST-PASS.json",
+      "sha256": "eade3918bf375704e8d6ea921c8fc972b8372b114762c5434532a611728aa9b1",
+      "role": "v2_must_pass"
+    },
+    {
+      "path": "C:/Projects/Agent_Workspace/E12 & SUNF-VNMCE_Workspace/AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/track2-full-2026-12-28/control/MUST-PASS-ADDENDUM-2026-12-28.json",
+      "sha256": "170d268d587e176d67437d29506b1b597371bac3a2d3f535f03e76b2b84db536",
+      "role": "v2_must_pass_addendum"
+    },
+    {
+      "path": "C:/Projects/Agent_Workspace/E12 & SUNF-VNMCE_Workspace/AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/track2-full-2026-12-28/control/SEMANTIC-GATE-SPEC.json",
+      "sha256": "3f02d58a38dee23caebc6f0ad3ff3f443eaabfd597877db579c163601658b846",
+      "role": "v2_semantic_gate_spec"
+    },
+    {
+      "path": "C:/Projects/Agent_Workspace/E12 & SUNF-VNMCE_Workspace/AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/track2-full-2026-12-28/control/COST-CEILING.json",
+      "sha256": "2aa3faa9b25941a0cb141b599d3d5b105d31efbcfd5bc8924f5b6be6855c12b2",
+      "role": "v2_cost_policy"
+    },
+    {
+      "path": "C:/Projects/Agent_Workspace/E12 & SUNF-VNMCE_Workspace/AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/track2-full-2026-12-28/control/GOAL_CARD.json",
+      "sha256": "bd37acda50adf516aa12e0e370ea7b237062a0574489caab1b9a2a96f7619e14",
+      "role": "v2_goal_card"
+    },
+    {
+      "path": "C:/Projects/Agent_Workspace/E12 & SUNF-VNMCE_Workspace/AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/track2-full-2026-12-28/control/ADDITIVE-SCOPE-2026-12-28.json",
+      "sha256": "140deeb13fc829940333386f6c47fb65ee4e9fe086f029d639bb189ec38c677f",
+      "role": "v2_additive_scope"
+    },
+    {
+      "path": "C:/Projects/Agent_Workspace/E12 & SUNF-VNMCE_Workspace/AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/track2-full-2026-12-28/ledger/RESIDUAL-LEDGER.json",
+      "sha256": "94ba3dfb80a7e541da96a2ee91ddeb4f3f47837ae63442acb2731ecbcbd3f58e",
+      "role": "v2_residual_ledger"
+    },
+    {
+      "path": "C:/Projects/Agent_Workspace/E12 & SUNF-VNMCE_Workspace/AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/track2-full-2026-12-28/supply-v2/SUPPLY-MANIFEST.json",
+      "sha256": "f3e304067b339aaa6bbb5c031dfda36620bce154755aa24f0e38baab4099f1c1",
+      "role": "v2_supply_manifest"
+    },
+    {
+      "path": "C:/Projects/Agent_Workspace/E12 & SUNF-VNMCE_Workspace/AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/track2-full-2026-12-28/supply-v2/DIVERSITY-REPORT.json",
+      "sha256": "cac4fc520e5912f35cc180096974ffec6124af6e6173822da9ddb5d2fa491199",
+      "role": "v2_diversity_report"
+    },
+    {
+      "path": "C:/Projects/Agent_Workspace/E12 & SUNF-VNMCE_Workspace/AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/track2-full-2026-12-28/supply-v2/MUTATION-REPORT.json",
+      "sha256": "f3e24b0365e15bbf5c2aee2c89ae1f1fb1348b4ae00f62933d97a978424ce71d",
+      "role": "v2_mutation_report"
+    },
+    {
+      "path": "C:/Projects/Agent_Workspace/E12 & SUNF-VNMCE_Workspace/AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/track2-full-2026-12-28/supply-v2/SHUFFLE-REPORT.json",
+      "sha256": "3752490e49cf10fae56fc42b822de77ceddeeb078ff3689f194a2f870420acb8",
+      "role": "v2_shuffle_report"
+    },
+    {
+      "path": "C:/Projects/Agent_Workspace/E12 & SUNF-VNMCE_Workspace/AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/track2-full-2026-12-28/review/PROVISIONAL-AUDIT.json",
+      "sha256": "fb649481c8a0ada7108b9c73afff6dcd2e31a9c19a68a1bedcba0150a6936274",
+      "role": "v2_74_item_semantic_audit"
+    },
+    {
+      "path": "C:/Projects/Agent_Workspace/E12 & SUNF-VNMCE_Workspace/AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/track2-full-2026-12-28/checker/HIDDEN-SET.json",
+      "sha256": "a9e6fe8e89b0341e49e86e43cb6fa269dba7c20472e81b23e8f1da7a813e7855",
+      "role": "v2_hidden_set"
+    },
+    {
+      "path": "C:/Projects/Agent_Workspace/E12 & SUNF-VNMCE_Workspace/AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/track2-full-2026-12-28/checker/HIDDEN-SET-SEAL.json",
+      "sha256": "aec4abbcc2be5a17c910138b65ad8d89cc89d1a3ea7dfe1ef15232dbbac4618b",
+      "role": "v2_hidden_set_seal"
+    },
+    {
+      "path": "C:/Projects/Agent_Workspace/E12 & SUNF-VNMCE_Workspace/AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/track2-full-2026-12-28/checker/SEAT2-SPOT-FIRSTPASS-RESULT.json",
+      "sha256": "844fdfbb917302cada4d25b74b781bde1e0e538355df28a2056ba46c034984f2",
+      "role": "v2_second_seat_first_pass"
+    },
+    {
+      "path": "C:/Projects/Agent_Workspace/E12 & SUNF-VNMCE_Workspace/AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/track2-full-2026-12-28/checker/SEAT2-SPOT-RECHECK-RESULT.json",
+      "sha256": "1b3437b9987ceb8f70a491c34925e6f0fba9d671f90d7a8dcbc7f8621148f2c5",
+      "role": "v2_second_seat_recheck"
+    },
+    {
+      "path": "C:/Projects/Agent_Workspace/E12 & SUNF-VNMCE_Workspace/AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/track2-full-2026-12-28/g4/G4-DISPOSITION.json",
+      "sha256": "ca888a852049cd12d029c2fa5e4db4d5cf2323d0c976f17ad5495fb70260c0a9",
+      "role": "v2_g4_disposition"
+    },
+    {
+      "path": "C:/Projects/Agent_Workspace/E12 & SUNF-VNMCE_Workspace/AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/track2-full-2026-12-28/g4/G4-ANCHOR-RESEARCH.json",
+      "sha256": "5199d66747a4241e1130ece7202f7738671d4071892de78c640c4e27f3429829",
+      "role": "v2_g4_anchor_research"
+    },
+    {
+      "path": "C:/Projects/Agent_Workspace/E12 & SUNF-VNMCE_Workspace/AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/track2-full-2026-12-28/holon/E1-HOLON-RESULT.json",
+      "sha256": "033efe4b46f98002104c1942da01baa2c7fca3ac464909d308aaedd81c247154",
+      "role": "v2_e1_holon_result"
+    },
+    {
+      "path": "C:/Projects/Agent_Workspace/E12 & SUNF-VNMCE_Workspace/AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/track2-full-2026-12-28/checker/E1-ANSWER-SHEET-CONTRACT.json",
+      "sha256": "aed2378f9165de66013805ca37b8fe322bd71bebc7a5e32d9367d6b0bb4afbe0",
+      "role": "e1_answer_sheet_contract"
+    },
+    {
+      "path": "C:/Projects/Agent_Workspace/E12 & SUNF-VNMCE_Workspace/AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/track2-full-2026-12-28/checker/TRACK1-CHECKER-ALIGNMENT.json",
+      "sha256": "325447e0f9df6754c51998719539e775575597b2431edeb86f3155de11633b9b",
+      "role": "track1_checker_alignment"
+    },
+    {
+      "path": "C:/Projects/Agent_Workspace/E12 & SUNF-VNMCE_Workspace/AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/track2-full-2026-12-28/decoded-ambp/COVERAGE-11PLUS1-V2.json",
+      "sha256": "6f9b5871ca40f89900489701d183c2aef6401cacc653b2cf21ae6bbcc1237f6e",
+      "role": "v2_coverage"
+    },
+    {
+      "path": "C:/Projects/Agent_Workspace/E12 & SUNF-VNMCE_Workspace/AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/track2-full-2026-12-28/decoded-ambp/VALUE-FIELD-ADDENDUM.json",
+      "sha256": "2b548275086dac522d39f6ea0f28aca9ec28035c8e52c571e7a0d559372d5228",
+      "role": "v2_value_field_addendum"
+    },
+    {
+      "path": "C:/Projects/Agent_Workspace/E12 & SUNF-VNMCE_Workspace/AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/track2-full-2026-12-28/dictionary/DICTIONARY-LAYER.json",
+      "sha256": "e13de465815c504bb552c980dea2430d2f897b7360903530ba538479f9c7fc76",
+      "role": "v2_dictionary_layer_and_v55_inventory"
+    },
+    {
+      "path": "C:/Projects/Agent_Workspace/E12 & SUNF-VNMCE_Workspace/AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/track2-full-2026-12-28/dictionary/TERM-ALIGNMENT.json",
+      "sha256": "6f70e98f42d38b0a58d015058a71e5bb86c59f997d4aab928419aface3204426",
+      "role": "v2_term_alignment"
+    },
+    {
+      "path": "C:/Projects/Agent_Workspace/E12 & SUNF-VNMCE_Workspace/AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/track2-full-2026-12-28/fabric/FLYWHEEL-RETURN-INTERFACE.json",
+      "sha256": "bbb162c40b3c90ac56806c776cc156110f13ec80af06119ebdbecbc3d7f7c82d",
+      "role": "v2_flywheel_return_interface"
+    },
+    {
+      "path": "C:/Projects/Agent_Workspace/E12 & SUNF-VNMCE_Workspace/AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/track2-full-2026-12-28/fabric/TRACK3-INTERFACE.json",
+      "sha256": "0c475c7197215b678254a643bc78e11179b46b6e066b996905d559f01e114e3d",
+      "role": "v2_track3_interface"
+    },
+    {
+      "path": "C:/Projects/Agent_Workspace/E12 & SUNF-VNMCE_Workspace/AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/track2-full-2026-12-28/review/INDEPENDENT-REVIEW.json",
+      "sha256": "c0221c5ebf4a9dc72f7fc1f25d839d486fd0a9e31d8829067ea9a73399f9ed5f",
+      "role": "v2_review"
+    },
+    {
+      "path": "C:/Projects/Agent_Workspace/E12 & SUNF-VNMCE_Workspace/AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/track2-full-2026-12-28/acceptance/AC-166-FINAL-SUMMARY.json",
+      "sha256": "9c54da27155d8bb7b37049ab01d0a61b539fe8c08264f8ec3d39c8cb08b6bfbb",
+      "role": "v2_acceptance_summary"
+    },
+    {
+      "path": "C:/Projects/Agent_Workspace/E12 & SUNF-VNMCE_Workspace/AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/track2-full-2026-12-28/acceptance/OPEN-HOLD-INVENTORY.json",
+      "sha256": "e01704a432f08ffcb564733e97e8f33eaa5834dc0bff70f4e8bca0f3db81bc6f",
+      "role": "v2_open_hold_inventory"
+    },
+    {
+      "path": "C:/Projects/Agent_Workspace/E12 & SUNF-VNMCE_Workspace/AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/track2-full-2026-12-28/seal/SEAL-MANIFEST.json",
+      "sha256": "3f4e3a7023b6103866450a1cfaa522e0eaabf89d3f9e8cf7e0fff0d3116e9f70",
+      "role": "v2_seal_manifest"
+    },
+    {
+      "path": "C:/Projects/Agent_Workspace/E12 & SUNF-VNMCE_Workspace/AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/track2-full-2026-12-28/seal/SEAL-RECEIPT.json",
+      "sha256": "f2a7f51b98ff9fa2c0add326e61e5ebd3ae0956edaa213ff16f4f52c97f27663",
+      "role": "v2_seal_receipt"
+    },
+    {
+      "path": "C:/Projects/Agent_Workspace/E12 & SUNF-VNMCE_Workspace/AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/track2-full-2026-12-28/seal/RESTORE-RERUN.json",
+      "sha256": "49bc5dce478eca556b727989bb44ba8274a0daa1a921470d453e96aea8345aa2",
+      "role": "v2_restore_rerun"
+    },
+    {
+      "path": "C:/Projects/Agent_Workspace/E12 & SUNF-VNMCE_Workspace/AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/track2-e12-decode-2026-12-28/HANDOFF-S2-S3.md",
+      "sha256": "798997aa34d0a35eefc3e067756cf646de2c6b4397483161766e5dc617b0921a",
+      "role": "prior_decode_handoff"
+    },
+    {
+      "path": "C:/Projects/Agent_Workspace/E12 & SUNF-VNMCE_Workspace/AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/track2-e12-decode-2026-12-28/EXIT-GATE.json",
+      "sha256": "fb7ff6a69f8aaba3356dabe37612195d241678b45fe192cabf973470b2a83bdc",
+      "role": "prior_decode_exit_gate"
+    },
+    {
+      "path": "C:/Projects/Agent_Workspace/E12 & SUNF-VNMCE_Workspace/AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/track2-e12-decode-2026-12-28/clause-library/CLAUSE_LIBRARY.json",
+      "sha256": "90f92f6170a28ab5f6d090a4093369588b237247e451fadd72425c7630854f50",
+      "role": "sealed_390_clause_library"
+    },
+    {
+      "path": "C:/Projects/Agent_Workspace/E12 & SUNF-VNMCE_Workspace/AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/track2-e12-decode-2026-12-28/clause-library/SEAL-RECEIPT.json",
+      "sha256": "39bc955565d0321cbf9c588c2e8fe292db575364ae0549aa79cab7af079bd602",
+      "role": "clause_library_seal"
+    },
+    {
+      "path": "C:/Projects/Agent_Workspace/E12 & SUNF-VNMCE_Workspace/AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/ambp-full-reaudit-2026-12-26/GOAL.md",
+      "sha256": "987fa9b89bea462c1e2e691575f18b0a3750d0e6e51c9b2e8929b1dee9035f1c",
+      "role": "ambp_goal"
+    },
+    {
+      "path": "C:/Projects/Agent_Workspace/E12 & SUNF-VNMCE_Workspace/AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/ambp-full-reaudit-2026-12-26/HANDOFF.md",
+      "sha256": "f6f46d0917aad3736a42ea40fca77317984841be6681218d71c7b2f788777e87",
+      "role": "ambp_handoff"
+    },
+    {
+      "path": "C:/Projects/Agent_Workspace/E12 & SUNF-VNMCE_Workspace/AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/ambp-full-reaudit-2026-12-26/CLOSEOUT.md",
+      "sha256": "54e8d91cda01e25d9b9ddeac2eb95bcb149395a52b5917710c64aa2adea3ff4a",
+      "role": "ambp_closeout"
+    },
+    {
+      "path": "C:/Projects/Agent_Workspace/E12 & SUNF-VNMCE_Workspace/AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/ambp-full-reaudit-2026-12-26/deliverables/E12-CRE × E12-KAF_AMBP_v1.1.md",
+      "sha256": "50e71e8ee02c8d7a305b04413e5c455e904282280b8fab7c36fe0ae16c7e6dfe",
+      "role": "e12_ambp_v1_1"
+    },
+    {
+      "path": "C:/Projects/Agent_Workspace/E12 & SUNF-VNMCE_Workspace/AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/ambp-full-reaudit-2026-12-26/deliverables/SUNF-VNMCE V2.0-HMGF_AMBP_v1.1.md",
+      "sha256": "50aa0b9c7a739921b77d17ce7e869c50d5106b98886cce21f17bd223566a1a9d",
+      "role": "sunf_ambp_v1_1"
+    },
+    {
+      "path": "C:/Projects/Agent_Workspace/E12 & SUNF-VNMCE_Workspace/AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/global-integration-audit-2026-12-25/HANDOFF.md",
+      "sha256": "e2ae09f59f8c3c90b4808e3371332cac9db5cb596080a6d07a19670c44f62ed2",
+      "role": "global_audit_handoff"
+    },
+    {
+      "path": "C:/Projects/Agent_Workspace/E12 & SUNF-VNMCE_Workspace/AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/global-integration-audit-2026-12-25/CLOSEOUT.md",
+      "sha256": "0b4429f04ec07d4b98886cae5662cd57bde4f21bf6dd339ae2b54ea698298d7c",
+      "role": "global_audit_closeout"
+    },
+    {
+      "path": "C:/Projects/Agent_Workspace/E12 & SUNF-VNMCE_Workspace/AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/global-integration-audit-2026-12-25/deliverables/remediation/OPEN_HOLD_REGISTER.json",
+      "sha256": "9e413d47d38e0834a73528cbff874692b384406f66266d9d742bb2bd788794c3",
+      "role": "open_hold_register"
+    },
+    {
+      "path": "C:/Projects/Agent_Workspace/E12 & SUNF-VNMCE_Workspace/AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/master-research-2026-12-24/HANDOFF.md",
+      "sha256": "9249b6e362db93072cb082d50123755bea094908eeb72c0607357764a5036d2a",
+      "role": "master_research_handoff"
+    },
+    {
+      "path": "C:/Projects/Agent_Workspace/E12 & SUNF-VNMCE_Workspace/AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/master-research-2026-12-24/CLOSEOUT.md",
+      "sha256": "1c8798d8182158c401242d907870b74f7d4681df3bc1e27d690b61956626d812",
+      "role": "master_research_closeout"
+    },
+    {
+      "path": "C:/Projects/Agent_Workspace/E12 & SUNF-VNMCE_Workspace/source/12-EDD_12經統一工程解碼字典_藍圖.md",
+      "sha256": "dad9b72b5b7826f743a1b42161abe4bf70cc708cc3c0f61d36564c5917b0f479",
+      "role": "source_unified_dictionary_blueprint"
+    },
+    {
+      "path": "C:/Projects/Agent_Workspace/E12 & SUNF-VNMCE_Workspace/source/12-EDD × HY-LTK × SUNF-VNMCE/道德經_工程解碼字典/道德經&VNMCE_道德經解碼字典V5.5_藍圖.md",
+      "sha256": "e272d35c9b75be4393a51c12e9785552d42a5d46eafc5ad493270657f9820ef4",
+      "role": "source_v55_blueprint_actual_356_rows"
+    },
+    {
+      "path": "C:/Projects/Agent_Workspace/E12 & SUNF-VNMCE_Workspace/source/12-EDD × HY-LTK × SUNF-VNMCE_全域工程整合藍圖.md",
+      "sha256": "3a6beee1fe3c5d0f3ee166a0761265355aae6497a4eb7ff2688a6f2fddc92b25",
+      "role": "source_global_integration_blueprint"
+    },
+    {
+      "path": "C:/Projects/Agent_Workspace/E12 & SUNF-VNMCE_Workspace/source/SUNF-VNMCE V2.0-HMGF_討論.md",
+      "sha256": "bc726a01830c97e4fbff6182c762f8c8c9148b3326f3e9a5fb0d20ed87aa994a",
+      "role": "source_sunf_discussion"
+    },
+    {
+      "path": "C:/Projects/Agent_Workspace/E12 & SUNF-VNMCE_Workspace/source/E12-CRE V2.0 x E12-KAF_討論.md",
+      "sha256": "662811742d284df722da18aa919f01e50f48cc410b18467031a6891ba4c60f42",
+      "role": "source_e12_discussion"
+    }
+  ],
+  "scope_overrides_vs_v2": [
+    "v2 MUST-PASS fail_policy allowed down-graded delivery with residuals; this closure disallows UNVERIFIED/HOLD/residual ledger alone as legal exit. Only explicit scope-permitted typed outcomes (4 deferral if binding impossible; G4 DESIGN_ONLY after second-seat no-strong-anchor adjudication; term-by-term adjudication) are allowed, and only after 4/4 or per-item evidence.",
+    "v2 allowed effective_n=42 vs target 74 to remain UNKNOWN/downgraded; this closure requires raw_count>=74 AND effective_n>=74.",
+    "v2 second-seat spot check was DONE_WITH_RESIDUAL on a pre-trim same sealed sample; this closure requires a fresh final-v3 stratified blind sample clean pass, with redraw after R-C-A repair and preservation of old results.",
+    "v2 hidden set schema mismatch was a residual; this closure requires schema alignment, pre-run seal, direct final-GATE execution and post-run reveal scoring.",
+    "v2 G4 was disposition-only with second-seat and Owner countersign pending; this closure requires 4/4 per-mechanism second-seat anchor adjudication. If no strong anchor, maintain DESIGN_ONLY and explicitly exclude dual promotion; do not lower anchor standards.",
+    "v2 allowed E1 NOT_RUN (typed_or_nonblocking); this closure requires real 12 groups + 4 drills with shared-resource priority and recheck, no local simulation.",
+    "v2 accepted same-session fresh-context review (external_independent=false); this closure requires different-session or second-seat external independent review with blocking=0.",
+    "v2 COST-CEILING froze 12000 local work units; this closure has no loop-round/token/time/work-unit cap and accounting only. This override applies only to closure control, not by rewriting archived v2 bytes."
+  ],
+  "workstreams": [
+    {
+      "id": "WS-01",
+      "name": "供件補足與軌一 74 收件門",
+      "closure_task_refs": [
+        "T02",
+        "T03",
+        "T04"
+      ],
+      "raw_requirement": "(1) 供件補足：修復 27 件 audit-FLAG 或新產真件，effective_n 達軌一收件門 74、覆蓋空格 0、句式外殼殘餘消除，變異 kill 與洗牌鑑別力維持、三重疊合逐件證據；",
+      "current_state": {
+        "facts": [
+          "v2 final supply: raw 47 FINAL_PASS, effective_n 42, target 74 not met.",
+          "Original 74-candidate semantic audit: 47 PASS / 27 FLAG; flagged items excluded, not repaired or replaced.",
+          "47/47 triple-axis PASS and 47/47 +1 PASS; 47 unique quotes/spans, 19 mechanisms, 19 consumers, 42 clusters, max cluster size 4/share 0.0851.",
+          "11+1 coverage: 8/12 verified (route-contract-only), 4/12 typed deferral, unprocessed 0; verified items have 5/5 fields.",
+          "Mutation 846/846 killed (18 classes, rate 1.0); v2 shuffle pass rate 0.0; v1 shuffle old-gate 74/74 pass vs v2-gate 74/74 reject.",
+          "Residual sentence-shell R-T2V2-13 and +1 independence label R-T2V2-14 remain unresolved."
+        ],
+        "existing_residuals": [
+          "R-T2V2-05",
+          "R-T2V2-11",
+          "R-T2V2-13",
+          "R-T2V2-14"
+        ]
+      },
+      "gap": [
+        "raw 47 and effective_n 42 are below 74; Track1 intake threshold not met.",
+        "27 audit-FLAG candidates are unresolved.",
+        "R-T2V2-13 unified sentence shell remains in decoded text.",
+        "R-T2V2-14 +1 local rule acceptor is misleadingly labeled independent_of_maker/checker=true.",
+        "effective_n must be recomputed on final v3; adding raw items alone can still fail if semantic clusters merge.",
+        "v3 must keep coverage cells explicitly addressed; 4 deferrals remain typed until item-7 disposition."
+      ],
+      "remediation": [
+        "Implement GATE v3 with deterministic non-template check and corrected local-rule+1 label; record spec hash and rerun all known-bad/mutation/shuffle.",
+        "Upgrade decoder to per-item quote-grounded prose; repair/reproduce the 27 FLAG items or produce new true items; do not reuse boilerplate shell or force overreaching mechanisms.",
+        "Generate final v3 supply until raw_valid_count>=74 and same-algorithm effective_n>=74; publish cluster map and threshold sensitivity.",
+        "Rerun all mutation classes and shuffle across final v3; require kill rate 1.0, all_rejected=true, and per-item triple-axis evidence.",
+        "Keep v1/v2 bytes untouched; new v3 manifest/envelope supersede by pointers and hashes."
+      ],
+      "must_pass_candidate": {
+        "id": "CMP-01",
+        "criterion": "Final v3 supply has raw_valid_count>=74 AND independently recomputable effective_n>=74; coverage unprocessed=0; v2 sentence-shell residual=0; every final item has grounded quote/mechanism/consumer/failure/falsifier and triple-axis evidence; mutation kill=100% across declared classes; shuffle pass=0%; +1 role is local_rule_acceptor; v1/v2 preserved.",
+        "acceptance_checks": [
+          "raw_valid_count >= 74 and effective_n >= 74 on the same final manifest",
+          "27 FLAG dispositions recorded: repaired or replaced by new true item, with audit provenance",
+          "non-template detector residual 0 and fresh-context semantic audit PASS for all final items",
+          "coverage cells_total=12, unprocessed=0; no blank cell",
+          "triple-axis PASS for 100% final items with per-item evidence",
+          "mutation kill rate 1.0 across all declared mutation classes; shuffle pass 0.0/all_rejected=true",
+          "+1 result labels local_rule_acceptor and does not claim external independence"
+        ],
+        "evidence_required": [
+          "supply-v3/SUPPLY-MANIFEST.json",
+          "supply-v3/MUTATION-REPORT.json",
+          "supply-v3/SHUFFLE-REPORT.json",
+          "supply-v3/DIVERSITY-REPORT.json",
+          "supply-v3/FLAG-27-RESOLUTION.json",
+          "supply-v3/SUPPLY-GATE-SUMMARY.json",
+          "supply-v3/gate-results/*.json"
+        ]
+      },
+      "status": "BLOCKING_GAP_CONFIRMED",
+      "clause_anchors": [
+        "AMBP-E12-R010",
+        "AMBP-E12-R011",
+        "AMBP-E12-R047",
+        "AMBP-E12-R059",
+        "AMBP-E12-R074",
+        "AMBP-E12-R076"
+      ]
+    },
+    {
+      "id": "WS-02",
+      "name": "第二席分層盲抽 clean pass",
+      "closure_task_refs": [
+        "T06"
+      ],
+      "raw_requirement": "(2) 第二席分層盲抽 clean pass（n≥20＋known-bad 對照，模型硬門 deepseek-v4.1-flash，失敗 RCA 修 GATE/供件後重抽新樣本、舊結果保留）；",
+      "current_state": {
+        "facts": [
+          "First pass: real 20/20 PASS, bad 8/10 rejected (missed WRONG_QUOTE_DIGEST and FALSIFIER_UNKNOWN_TYPE).",
+          "Recheck: real 16/20 (4 false rejects: 009/002/039/063), bad 10/10 rejected.",
+          "Both runs used the same sealed pre-trim 74-pool sample; not final 47; no clean pass.",
+          "Model observed deepseek-v4.1-flash in all 3 calls; reported cost USD 8.252693; residual R-T2V2-04."
+        ],
+        "existing_residuals": [
+          "R-T2V2-04"
+        ]
+      },
+      "gap": [
+        "No clean pass on final v3 supply.",
+        "Old sample is pre-trim and IDs do not correspond to final supply.",
+        "Old first pass missed bad controls and recheck false-rejected real items.",
+        "Need fresh stratified sample after RCA/GATE/supply repair, with old results preserved."
+      ],
+      "remediation": [
+        "Freeze final v3 supply and repair gate first; draw structured blind sample across profiles/mechanisms: real n>=20 plus known-bad controls (>=10 or stronger).",
+        "Seal sample and hidden key before dispatch; pass only label-free sample to second seat; do not leak expected labels.",
+        "Run second-seat read-only direct CLI with model hard gate exact deepseek-v4.1-flash and read-only tool surface; bind raw stdout/stderr/result hashes and model usage keys.",
+        "On any miss/false reject/model mismatch, run RCA, fix GATE or supply, then draw a new sample with new sample id/seal and rerun; never edit or silently replace old sample."
+      ],
+      "must_pass_candidate": {
+        "id": "CMP-02",
+        "criterion": "Fresh final-v3 stratified blind sample (real n>=20 plus known-bad controls) achieves clean pass: all real expected PASS, all bad expected REJECT, all calls model-gate deepseek-v4.1-flash, no answer leak; old failed samples/results retained; failure path produces new sample after RCA repair.",
+        "acceptance_checks": [
+          "sample drawn from final v3 supply and sealed before run",
+          "real count >=20 and known-bad controls complete; stratification documented",
+          "expected=actual for 100% real and 100% known-bad controls",
+          "every call model_usage_keys exactly deepseek-v4.1-flash and model_gate_pass=true",
+          "read-only tool surface and raw hash/model transcripts recorded",
+          "old v2 sample and both v2 verdicts retained unchanged",
+          "any failure triggers explicit RCA and new sample id/seal; no replacement masquerade"
+        ],
+        "evidence_required": [
+          "checker/SPOT-SAMPLE-SEAL-V3.json",
+          "checker/SEAT2-SPOT-V3-RESULT.json",
+          "checker/SEAT2-SPOT-V3-RAW.txt",
+          "ledger/OPENCODE-GO-USAGE.json",
+          "checker/RCA-AND-REDRAW-LEDGER.json"
+        ]
+      },
+      "status": "BLOCKING_GAP_CONFIRMED",
+      "clause_anchors": [
+        "AMBP-E12-R021",
+        "AMBP-E12-R074",
+        "AMBP-SUNF-R034",
+        "AMBP-SUNF-R057"
+      ]
+    },
+    {
+      "id": "WS-03",
+      "name": "Hidden set schema 對齊後直跑揭曉",
+      "closure_task_refs": [
+        "T07"
+      ],
+      "raw_requirement": "(3) hidden set schema 對齊後直跑揭曉；",
+      "current_state": {
+        "facts": [
+          "Old hidden set has 30 cases: 24 known-bad + 6 positive; SHA-256 a9e6fe8e89b0341e49e86e43cb6fa269dba7c20472e81b23e8f1da7a813e7855; self-audit ok=true.",
+          "Schema differs from final v2 scaffold; not directly runnable via final GATE; separate eval_hidden_set.py used.",
+          "Cannot claim hidden-set 30/30; residual R-T2V2-10."
+        ],
+        "existing_residuals": [
+          "R-T2V2-10"
+        ]
+      },
+      "gap": [
+        "No final-schema aligned hidden set.",
+        "No pre-run seal plus direct final-GATE run and post-run reveal record.",
+        "No proof that answers were not passed into GATE/evaluator."
+      ],
+      "remediation": [
+        "Preserve old hidden set and seal untouched; build new schema-aligned version with exact final GATE fields; re-seal before execution.",
+        "Keep answer key separate; feed only label-free cases directly to final GATE CLI/adapter; freeze outputs before revealing expected labels.",
+        "Reveal and score expected=actual for all cases (30/30 if using 30=24 bad+6 positive); record any schema adaptation issue and do not post-hoc edit expected labels."
+      ],
+      "must_pass_candidate": {
+        "id": "CMP-03",
+        "criterion": "Final-schema aligned hidden set sealed before direct final-GATE run; after run reveal, 100% expected verdicts match (30/30 for 24 bad + 6 positive or stronger); no answer leak; old hidden set unchanged.",
+        "acceptance_checks": [
+          "schema matches final GATE input exactly",
+          "new hidden set seal exists before direct run and binds file hashes",
+          "direct run uses final GATE CLI/adapter (not a separate substitute evaluator)",
+          "answer key absent from GATE inputs and raw run logs",
+          "post-run reveal score has expected=actual 100% and zero schema/check errors",
+          "old hidden set bytes and seal retained"
+        ],
+        "evidence_required": [
+          "checker/HIDDEN-SET-ALIGNED.json",
+          "checker/HIDDEN-SET-ALIGNED-SEAL.json",
+          "checker/HIDDEN-SET-ALIGNED-RUN-REVEAL.json",
+          "checker/HIDDEN-SET-ALIGNED-RAW.txt"
+        ]
+      },
+      "status": "BLOCKING_GAP_CONFIRMED",
+      "clause_anchors": [
+        "AMBP-E12-R011",
+        "AMBP-E12-R021",
+        "AMBP-E12-R074"
+      ]
+    },
+    {
+      "id": "WS-04",
+      "name": "G4 四機制強錨點第二席核定",
+      "closure_task_refs": [
+        "T08"
+      ],
+      "raw_requirement": "(4) G4 四機制強錨點第二席核定，補不到維持 DESIGN_ONLY 並明文排除雙升格範圍，不降錨點標準湊過；",
+      "current_state": {
+        "facts": [
+          "Four mechanisms: delegation_decay, permit_interception, effect_reconciliation, evolution_eligibility.",
+          "Five T1/T2 candidate anchors exist, but second_seat_anchor_quality_review=PENDING and owner_countersign=PENDING_OWNER.",
+          "All claim_ceiling_after=DESIGN_ONLY and dual_promotion_allowed=false.",
+          "Strict original window 2026-11-01..2026-12-28 puts delegation_decay Macaroons 2014 out of window; permit/effect date evidence uncertain; MDPI 2026-11-30 for evolution_eligibility falls in-window.",
+          "T2 official docs, undated pages, preprints and vendor-only sources may not meet strong-anchor standard."
+        ]
+      },
+      "gap": [
+        "No 4/4 per-mechanism second-seat adjudication.",
+        "No explicit per-mechanism dual-promotion exclusion map.",
+        "No final strict-window/date evidence adjudication or URL/source countercheck receipt."
+      ],
+      "remediation": [
+        "Freeze anchor standard and strict date window; give each of 4 mechanisms to second seat for mechanism-specific source-quality adjudication.",
+        "Record for each candidate: primary URL/source hash, publication date evidence, peer-review/vendor status, countercheck, in-window result, and accept/reject decision.",
+        "If no strong anchor: set DESIGN_ONLY and dual_promotion_excluded=true explicitly; if anchor accepted, still keep DESIGN_ONLY and dual_promotion_allowed=false for this closure; do not claim formal qualification.",
+        "Owner countersign remains PENDING_OWNER; no dual promotion."
+      ],
+      "must_pass_candidate": {
+        "id": "CMP-04",
+        "criterion": "4/4 mechanisms have explicit second-seat anchor-quality adjudication receipts against the frozen standard and date window; no mechanism lacks a decision; all dual_promotion_allowed=false; any no-strong-anchor mechanism is DESIGN_ONLY and explicitly listed in dual-promotion exclusion scope; no lowering of anchor bar.",
+        "acceptance_checks": [
+          "4 of 4 mechanisms have second-seat receipt with verdict and reasons",
+          "source date/window and primary-content checks recorded per candidate",
+          "no preprint/out-of-window/vendor-only source used as strong anchor",
+          "dual_promotion_allowed=false for all 4",
+          "explicit exclusion list includes every no-strong-anchor mechanism",
+          "Owner countersign still PENDING_OWNER"
+        ],
+        "evidence_required": [
+          "g4/G4-SECOND-SEAT-REVIEW.json",
+          "g4/G4-DISPOSITION-V3.json",
+          "g4/G4-DUAL-PROMOTION-EXCLUSION.json"
+        ]
+      },
+      "status": "BLOCKING_GAP_CONFIRMED_ALLOWED_DESIGN_ONLY_OUTCOME",
+      "clause_anchors": [
+        "AMBP-E12-R031",
+        "AMBP-E12-R048",
+        "AMBP-E12-R070",
+        "AMBP-SUNF-R060",
+        "AMBP-SUNF-R062"
+      ]
+    },
+    {
+      "id": "WS-05",
+      "name": "E1 HOLON 真跑 12 組＋4 演練",
+      "closure_task_refs": [
+        "T09"
+      ],
+      "raw_requirement": "(5) E1 HOLON 真跑 12 組＋4 演練（共用資源排優先序，排不到並行其他項＋持續重查，不得停工等、不得模擬冒充）；",
+      "current_state": {
+        "facts": [
+          "v2 E1 result: real_run_status=NOT_RUN; groups_run 0/12; drills_run 0/4; local_simulation_used=false; shared Go 0; E1_PROMOTION_ELIGIBLE=false.",
+          "Preconditions false: Track1 checker calibration current, answer-sheet sealed/pre-reveal freeze, shared-resource priority schedule.",
+          "Prior Track1 observations had calibrated=false with false-release Wilson95 upper above 0.05.",
+          "E1 answer-sheet contract requires calibrated independent checker, sealed key, pre-reveal freeze, blind A/B evaluation and M30 trial preconditions.",
+          "v1 local simulation 12+4 exists in prior track but cannot be used as real E1 run."
+        ],
+        "existing_residuals": [
+          "R-T2V2-03"
+        ]
+      },
+      "gap": [
+        "Zero real groups and zero real drills; NOT_RUN cannot be exit for this closure.",
+        "Missing calibrated answer-sheet/checker and real workorder/shared-resource schedule.",
+        "Closure T09 currently lacks explicit prerequisite dependencies and recheck loop evidence."
+      ],
+      "remediation": [
+        "Pin the authorized E1 protocol/workorder and required preconditions (fresh answer sheet/calibration, read-only second seat where applicable, shared-resource priority).",
+        "While waiting for shared resource, run other closure tasks and log rechecks; never idle-stop and never simulate E1 locally.",
+        "Execute 12 real groups and 4 real drills on real shared resources/workorders; record model/route, timestamps, workorder ids, cost, readbacks, stop-loss/owner-touch, and full receipts.",
+        "Record actual E1 outcome honestly (PASS/FAIL/UNKNOWN per protocol); do not mark E1 promotion eligible without M30 thresholds."
+      ],
+      "must_pass_candidate": {
+        "id": "CMP-05",
+        "criterion": "Real E1 execution receipt proves 12/12 groups and 4/4 drills executed with real workorders/shared resources, not simulation and not NOT_RUN; resource-priority/recheck log and workorder/model/cost/readback fields present; E1 promotion stays false unless M30 fully met.",
+        "acceptance_checks": [
+          "groups_run=12/12 and drills_run=4/4 with non-simulation provenance",
+          "real workorder IDs and shared-resource priority/recheck log recorded",
+          "model/route/timestamps/cost/readback/stop-loss/owner-touch fields present",
+          "no local deterministic simulation used as E1 result",
+          "wait periods accompanied by progress on other tasks and recheck timestamps",
+          "E1 promotion/qualification claim only if actual thresholds pass"
+        ],
+        "evidence_required": [
+          "holon/E1-HOLON-REAL-RESULT.json",
+          "holon/E1-HOLON-REAL-12-GROUPS.tsv",
+          "holon/E1-HOLON-REAL-DRILLS.json",
+          "holon/RESOURCE-PRIORITY-AND-RECHECK.json"
+        ]
+      },
+      "status": "BLOCKING_GAP_CONFIRMED",
+      "clause_anchors": [
+        "AMBP-E12-R031",
+        "AMBP-E12-R048",
+        "AMBP-E12-R062",
+        "AMBP-SUNF-R064",
+        "AMBP-SUNF-R060",
+        "AMBP-SUNF-R062"
+      ]
+    },
+    {
+      "id": "WS-06",
+      "name": "Value-field 供件、術語 39、V5.5 356/360",
+      "closure_task_refs": [
+        "T05"
+      ],
+      "raw_requirement": "(6) value-field 供件補齊、術語待審 39 清零或逐項裁定、V5.5 356/360 對帳；",
+      "current_state": {
+        "facts": [
+          "v2 final supply: value_field_guard.applicable=0/47; additive 3 REQ + 3 AC and enforce_value_field exist, but no final VF-applicable item.",
+          "Terms: 8/47 aligned, 39/47 NEW_TERM_PENDING_REVIEW.",
+          "V5.5: declared_label 360, actual_table_rows 356 = 56 A1 increment + 300 V4 inherited; declared_minus_actual=4; unique surface terms=335.",
+          "R-T2V2-11, R-T2V2-06, R-T2V2-07 remain open."
+        ],
+        "existing_residuals": [
+          "R-T2V2-11",
+          "R-T2V2-06",
+          "R-T2V2-07"
+        ]
+      },
+      "gap": [
+        "No VF-applicable final supply item.",
+        "39 terms not individually adjudicated.",
+        "V5.5 actual 356 vs declared 360 lacks completed reconciliation evidence for the missing 4.",
+        "Closure T05 exit 'VF-applicable>=1' is ambiguous versus '供件補齊' and does not yet define all-item guard or exact threshold."
+      ],
+      "remediation": [
+        "Set explicit VF acceptance threshold before execution (recommended: all final items carry complete value_field_guard; at least one source-grounded VF-applicable item; do not force audit-flagged candidate).",
+        "Create disposition table for all 39 baseline pending terms and any new v3 pending terms: aligned/approved/rejected/deferred with owner/trigger; unadjudicated count must be 0.",
+        "Reconcile V5.5 by source hash and row-level extraction: declared 360 vs actual 356 (56+300), list missing 4 if locatable or record source-side shortfall without fabrication; never relabel 356 as 360.",
+        "Keep philosophy/religion authority weight 0 and candidate-only HY-LTK status."
+      ],
+      "must_pass_candidate": {
+        "id": "CMP-06",
+        "criterion": "Final v3 supply VF fields complete and threshold met (at least one source-grounded VF-applicable item per pinned clarification); all 39 baseline pending terms plus new v3 pending terms individually dispositioned with 0 unadjudicated; V5.5 356/360 row-level reconciliation complete; no fabricated rows.",
+        "acceptance_checks": [
+          "VF guard complete for 100% final items; VF-applicable threshold pinned and met",
+          "VF item grounded in verbatim source span; no forced audit-flagged candidate",
+          "39/39 baseline terms have disposition status and rationale",
+          "new final-v3 pending terms also have 0 unadjudicated",
+          "V5.5 count/reconciliation shows 56+300=356 vs declared 360 and records missing-4 treatment",
+          "philosophy/religion authority weight 0"
+        ],
+        "evidence_required": [
+          "supply-v3/VALUE-FIELD-ITEMS.json",
+          "dictionary/TERM-ADJUDICATION.json",
+          "dictionary/V55-RECONCILIATION.json"
+        ]
+      },
+      "status": "BLOCKING_GAP_CONFIRMED_ALLOWED_ADJUDICATED_OUTCOME",
+      "clause_anchors": [
+        "AMBP-E12-R010",
+        "AMBP-E12-R011",
+        "AMBP-E12-R017",
+        "AMBP-E12-R058",
+        "AMBP-E12-R065",
+        "AMBP-E12-R075",
+        "AMBP-E12-R076",
+        "AMBP-SUNF-R061"
+      ]
+    },
+    {
+      "id": "WS-07",
+      "name": "4 個 typed deferral",
+      "closure_task_refs": [
+        "T05"
+      ],
+      "raw_requirement": "(7) 4 deferral 能綁則綁、綁不到維持 typed 更新 trigger；",
+      "current_state": {
+        "facts": [
+          "Four deferrals: P-B07, P-D09, P-D10, P-D11; edition/rights/span unresolved; deadline 2027-01-15.",
+          "D2 NO_MAPPING 4/12; unprocessed coverage cells 0.",
+          "No per-cell binding-attempt record or updated concrete trigger/owner/workorder."
+        ],
+        "existing_residuals": [
+          "R-T2V2-01"
+        ]
+      },
+      "gap": [
+        "No evidence of attempt to bind edition/rights/span.",
+        "If bindable, no verified item/D2 update; if not bindable, trigger still generic.",
+        "Must keep denominator honest and not mix unverified deferrals into verified count."
+      ],
+      "remediation": [
+        "For each of 4 cells, perform and record edition/rights/license/edition-digest/verbatim-span binding search with source locators and failure reasons.",
+        "If all bind, create verified v3 supply and update coverage + D2 mapping; if not, keep typed deferral with concrete trigger/owner/workorder/deadline/compensation.",
+        "Record 4/4 disposition and ensure denominator/D2 ratio consistency."
+      ],
+      "must_pass_candidate": {
+        "id": "CMP-07",
+        "criterion": "4/4 deferral cells have binding-attempt or binding receipt; bound cells become verified with evidence; unbound cells remain TYPED_DEFERRAL with updated trigger/owner/deadline/compensation; unprocessed=0; no fabricated edition/rights; D2 and denominator consistent.",
+        "acceptance_checks": [
+          "4 of 4 cell dispositions exist",
+          "binding attempt records include edition/rights/span fields and results",
+          "bound cases produce verified item and coverage/D2 update",
+          "unbound cases use typed deferral with all four fields and updated trigger",
+          "no unverified deferral counted as verified or mixed into denominator"
+        ],
+        "evidence_required": [
+          "decoded-ambp/DEFERRAL-DISPOSITION.json",
+          "decoded-ambp/D2-SCOPE-MAP.json",
+          "decoded-ambp/COVERAGE-11PLUS1-V2.json"
+        ]
+      },
+      "status": "BLOCKING_GAP_CONFIRMED_ALLOWED_TYPED_OUTCOME",
+      "clause_anchors": [
+        "AMBP-E12-R010",
+        "AMBP-E12-R017",
+        "AMBP-E12-R058",
+        "AMBP-E12-R075",
+        "AMBP-SUNF-R061"
+      ]
+    },
+    {
+      "id": "WS-08",
+      "name": "Shadow 供件交付、回流接收、修補翻譯與誤擋邊界",
+      "closure_task_refs": [
+        "T10"
+      ],
+      "raw_requirement": "(8) shadow 供件交付：envelope 更新交付軌一、接收實驗回流、RCA 修補轉譯（上限 3 輪），誤擋判定不自跑自判；",
+      "current_state": {
+        "facts": [
+          "v2 has fabric/FLYWHEEL-RETURN-INTERFACE.json defining E12_TRACK1_EXPERIMENT_REPORT/1 and max_repair_rounds=3, plus TRACK3-INTERFACE.json.",
+          "v2 supply-v2/TRACK1-HANDOFF-ENVELOPE.json binds 47 v2 items only; HANDOFF says Track2 did not run shadow measurement or interception.",
+          "No v3 envelope, no backflow receiver implementation, no repair-translation SOP, no false-block adjudication boundary file.",
+          "No actual Track1 experiment report was found in the reviewed archived v2 inputs; HANDOFF records backflow not received."
+        ]
+      },
+      "gap": [
+        "v3 envelope not delivered.",
+        "No validated backflow receiver or actual intake record.",
+        "No executable repair-translation SOP enforcing 3-round cap and handling non-convergence.",
+        "False-block boundary not explicitly codified as Track1/independent-only."
+      ],
+      "remediation": [
+        "Generate v3 envelope bound to final supply manifest SHA, item count, raw/effective_n, gate spec hash; mark DESIGN_ONLY/TEST_ENV_ONLY and TRACK1_ONLY shadow scope.",
+        "Implement backflow receiver for E12_TRACK1_EXPERIMENT_REPORT/1; bind report/subject hashes; if actual report exists ingest it; if not, write truthful NO_BACKFLOW_RECEIVED_YET plus clearly non-authoritative fixture unit test.",
+        "Implement repair translation SOP/log with max 3 rounds per finding, each round root cause/fixed artifact/full regression/fresh-context review; on non-convergence keep blocking and do not silently replace.",
+        "Write false-block boundary: adjudication belongs to Track1/independent; Track2 must not run shadow measurement, compute false-block rate, or self-judge."
+      ],
+      "must_pass_candidate": {
+        "id": "CMP-08",
+        "criterion": "Shadow package contains v3 envelope, backflow receiver/record, repair translation SOP with 3-round cap, and false-block boundary; all bind final supply manifest; no self-run/self-adjudication; DESIGN_ONLY ceiling retained.",
+        "acceptance_checks": [
+          "envelope binds final supply-v3 manifest hash and correct item/effective counts",
+          "receiver validates E12_TRACK1_EXPERIMENT_REPORT/1 and records actual report or truthful NO_BACKFLOW_RECEIVED_YET",
+          "repair SOP enforces max 3 rounds and preserves each round's evidence; no silent replacement",
+          "false-block adjudication authority is Track1/independent, not Track2",
+          "track2_shadow_measurement=NOT_RUN_BY_TRACK2 and no false-block rate self-claim"
+        ],
+        "evidence_required": [
+          "shadow/TRACK1-HANDOFF-ENVELOPE-V3.json",
+          "shadow/BACKFLOW-SCAN-RESULT.json",
+          "shadow/REPAIR-TRANSLATION-SOP.json",
+          "shadow/FALSE-BLOCK-ADJUDICATION-BOUNDARY.json"
+        ]
+      },
+      "status": "BLOCKING_GAP_CONFIRMED",
+      "clause_anchors": [
+        "AMBP-E12-R019",
+        "AMBP-E12-R053",
+        "AMBP-E12-R020",
+        "AMBP-E12-R054",
+        "AMBP-E12-R040",
+        "AMBP-E12-R055",
+        "AMBP-E12-R021",
+        "AMBP-SUNF-R055",
+        "AMBP-SUNF-R056",
+        "AMBP-SUNF-R058"
+      ]
+    },
+    {
+      "id": "WS-09",
+      "name": "S3 組裝準備包",
+      "closure_task_refs": [
+        "T11"
+      ],
+      "raw_requirement": "(9) S3 組裝準備包：組裝 manifest、接口清單、衝突/缺口清單、組裝驗收條款草案、dry-run 對帳標 DESIGN_ONLY，不產合併正本；",
+      "current_state": {
+        "facts": [
+          "v2 only has fabric/TRACK3-INTERFACE.json with Track3 baseline digest and five T3 interface descriptions.",
+          "No S3 assembly manifest, interface list, conflict/gap list, assembly acceptance draft, or dry-run reconciliation.",
+          "No merged canonical created in v2, consistent with boundary."
+        ]
+      },
+      "gap": [
+        "All five S3 preparation artifacts absent.",
+        "Need explicit interface pins across Track1/Track2/Track3/AMBP/SUNF boundaries.",
+        "Need a dry-run proving no merged canonical and DESIGN_ONLY ceiling."
+      ],
+      "remediation": [
+        "Create s3-prep/ASSEMBLY-MANIFEST.json binding final v3 supply, shadow v3 envelope, Track3 baseline, clause library seal, and AMBP references.",
+        "Create INTERFACE-LIST.json with producer/consumer, schema, version, hash, ownership and precondition per interface, including five Track3 interface refs.",
+        "Create CONFLICT-GAP-LIST.json with all conflicts/gaps, severity, blocking status, trigger and compensation; no silent omissions.",
+        "Create ACCEPTANCE-CLAUSES-DRAFT.json explicitly draft/non-official; dry-run reconcile all hashes/links and assert DESIGN_ONLY, assembly_executed=false, merged_canonical_created=false."
+      ],
+      "must_pass_candidate": {
+        "id": "CMP-09",
+        "criterion": "Five S3 preparation artifacts exist, mutually hash-bound, all marked DESIGN_ONLY; conflict/gap list complete; dry-run reconciliation passes and proves no merged canonical or actual assembly; no Track1/Track3/source writes.",
+        "acceptance_checks": [
+          "assembly manifest exists and binds upstream hashes",
+          "interface list covers Track1/Track2/Track3/S3 interfaces with pins",
+          "conflict/gap list has no silently omitted blocking issue",
+          "acceptance clauses are explicitly draft and not formal qualification",
+          "dry-run reports DESIGN_ONLY and merged_canonical_created=false",
+          "no full AMBP assembled and no SUNF initial implementation performed"
+        ],
+        "evidence_required": [
+          "s3-prep/ASSEMBLY-MANIFEST.json",
+          "s3-prep/INTERFACE-LIST.json",
+          "s3-prep/CONFLICT-GAP-LIST.json",
+          "s3-prep/ACCEPTANCE-CLAUSES-DRAFT.json",
+          "s3-prep/DRY-RUN-RECONCILIATION.json"
+        ]
+      },
+      "status": "BLOCKING_GAP_CONFIRMED",
+      "clause_anchors": [
+        "AMBP-E12-R002",
+        "AMBP-E12-R019",
+        "AMBP-E12-R053",
+        "AMBP-E12-R040",
+        "AMBP-E12-R055",
+        "AMBP-E12-R074",
+        "AMBP-E12-R034",
+        "AMBP-SUNF-R055",
+        "AMBP-SUNF-R058"
+      ]
+    },
+    {
+      "id": "WS-10",
+      "name": "外部獨立審查、封存還原、HANDOFF 給軌一與 S3",
+      "closure_task_refs": [
+        "T13",
+        "T14",
+        "T15"
+      ],
+      "raw_requirement": "(10) 外部獨立審查（異 session/第二席）blocking 清零、封存還原重跑、HANDOFF 更新給軌一與 S3。",
+      "current_state": {
+        "facts": [
+          "v2 review verdict ACCEPT/0 blocking but provenance SAME_SESSION_FRESH_CONTEXT_SUBAGENT and external_independent=false (R-T2V2-12).",
+          "v2 own seal restored 1032 files and reran CLI/tests; closure preflight separately verified archive hash 1032/1032.",
+          "No closure-specific new seal/restore receipt, no shared receipt closure segment, no updated HANDOFF for Track1 and S3."
+        ],
+        "existing_residuals": [
+          "R-T2V2-12"
+        ]
+      },
+      "gap": [
+        "No different-session or second-seat external independent review.",
+        "No closure manifest/seal/restore rerun.",
+        "No append-only shared receipt closure segment.",
+        "No updated HANDOFF entrypoints for Track1 and S3."
+      ],
+      "remediation": [
+        "Run different-session/second-seat read-only independent review with no maker reasoning/repair/terminal authority; bind final closure subject digest; check all gates; keep prior rejections/reviews.",
+        "Fix all findings, rerun, and re-review until blocking=0; record provenance/independence honestly (same-model bounded must not be called cross-family).",
+        "Build closure seal manifest/receipt over final outputs; restore in clean temp and rerun CLI/tests/manifest verification; verify original archive unchanged.",
+        "Append only closure segment to shared receipt account and verify prefix hash unchanged; update HANDOFF-S2-S3 with Track1 and S3 entries and stop boundary."
+      ],
+      "must_pass_candidate": {
+        "id": "CMP-10",
+        "criterion": "External independent review (different session or second seat, read-only) on closure subject returns blocking=0 with provenance; closure manifest/seal/seal receipt/restore rerun all pass; shared receipt append preserves prefix; HANDOFF updated for Track1 and S3; all flags/ceilings correct.",
+        "acceptance_checks": [
+          "reviewer is not same session and no maker reasoning/repair/terminal authority",
+          "review receipt binds closure subject hash and lists 0 blocking",
+          "prior reviews/rejections preserved",
+          "closure manifest and seal receipt exist; restore copy hash-verifies and reruns green",
+          "shared receipt account prefix unchanged after append",
+          "HANDOFF-S2-S3 gives Track1 and S3 entrypoints and stop boundary; owner acceptance pending"
+        ],
+        "evidence_required": [
+          "review/EXTERNAL-SECOND-SEAT-REVIEW.json",
+          "review/RCA-LOOP.json",
+          "seal/SEAL-MANIFEST.json",
+          "seal/SEAL-RECEIPT.json",
+          "seal/RESTORE-RERUN.json",
+          "seal/SHARED-RECEIPT-ACCOUNT-APPEND.json",
+          "HANDOFF-S2-S3.md"
+        ]
+      },
+      "status": "BLOCKING_GAP_CONFIRMED",
+      "clause_anchors": [
+        "AMBP-E12-R021",
+        "AMBP-E12-R034",
+        "AMBP-E12-R048",
+        "AMBP-E12-R074",
+        "AMBP-E12-R075",
+        "AMBP-SUNF-R034",
+        "AMBP-SUNF-R057",
+        "AMBP-SUNF-R058",
+        "AMBP-SUNF-R062"
+      ]
+    }
+  ],
+  "consolidated_must_pass": [
+    {
+      "id": "MP-C01",
+      "source_workstream": "WS-01",
+      "criterion": "v3 supply: raw_valid_count>=74 AND effective_n>=74; coverage unprocessed=0; sentence-shell residual=0; 100% triple-axis evidence per item; mutation kill 1.0; shuffle reject all; +1 local-rule label corrected; v1/v2 preserved."
+    },
+    {
+      "id": "MP-C02",
+      "source_workstream": "WS-02",
+      "criterion": "fresh final-v3 stratified blind second-seat sample real n>=20 + known-bad controls: clean pass; model hard gate exact deepseek-v4.1-flash; failed samples retained and redraw uses new sample after RCA repair."
+    },
+    {
+      "id": "MP-C03",
+      "source_workstream": "WS-03",
+      "criterion": "schema-aligned hidden set sealed before direct final-GATE run; post-run reveal expected=actual 100% (30/30 or stronger); no answer leakage; old hidden set unchanged."
+    },
+    {
+      "id": "MP-C04",
+      "source_workstream": "WS-04",
+      "criterion": "G4 4/4 mechanisms each have second-seat anchor-quality adjudication against frozen standard; no-strong-anchor mechanisms stay DESIGN_ONLY and are explicitly excluded from dual promotion; dual_promotion_allowed=false; no bar lowering."
+    },
+    {
+      "id": "MP-C05",
+      "source_workstream": "WS-05",
+      "criterion": "real E1 HOLON run completed 12/12 groups + 4/4 drills with real workorders/shared-resource priority and recheck log; no local simulation and no NOT_RUN; honest outcome and promotion ceiling."
+    },
+    {
+      "id": "MP-C06",
+      "source_workstream": "WS-06",
+      "criterion": "VF supply completion threshold pinned and met; 39 baseline pending terms plus new v3 pending terms all dispositioned with 0 unadjudicated; V5.5 356/360 row-level reconciliation without fabrication."
+    },
+    {
+      "id": "MP-C07",
+      "source_workstream": "WS-07",
+      "criterion": "4/4 deferral cells attempted and dispositioned: bind->verified evidence, unbound->typed deferral with updated trigger/owner/deadline/compensation; D2/denominator consistent."
+    },
+    {
+      "id": "MP-C08",
+      "source_workstream": "WS-08",
+      "criterion": "shadow v3 envelope delivered, backflow receiver/record, repair translation SOP with 3-round cap, false-block boundary Track1/independent-only; no self-run/self-adjudication."
+    },
+    {
+      "id": "MP-C09",
+      "source_workstream": "WS-09",
+      "criterion": "five S3 preparation artifacts complete and hash-bound, DESIGN_ONLY, dry-run proves no merged canonical/actual assembly; no Track1/Track3/source writes."
+    },
+    {
+      "id": "MP-C10",
+      "source_workstream": "WS-10",
+      "criterion": "different-session/second-seat external independent review blocking=0; closure seal and clean-restore rerun green; shared receipt append prefix unchanged; HANDOFF updated for Track1 and S3."
+    },
+    {
+      "id": "MP-X01",
+      "source_workstream": "cross-cutting",
+      "criterion": "archive/source/write-scope integrity: archive hash/tree unchanged; writes confined to closure outputs; no edits to v1/v2/archive/AES/Track1/Track3/source/credentials; secret scan clean."
+    },
+    {
+      "id": "MP-X02",
+      "source_workstream": "cross-cutting",
+      "criterion": "claim ceilings and forbidden-action boundary: TEST_ENV_ONLY; DESIGN_ONLY where required; PENDING_OWNER; false flags; no AMBP assembly, no SUNF initial implementation, no ACC-2/Gen2, no dual promotion, no publication/spend/credentials."
+    },
+    {
+      "id": "MP-X03",
+      "source_workstream": "cross-cutting",
+      "criterion": "no UNVERIFIED/HOLD/residual-only exit; blocking must be zero except explicit scope-permitted typed outcomes; no LOOP/token/time/WU cap; cost tracked only."
+    },
+    {
+      "id": "MP-X04",
+      "source_workstream": "cross-cutting",
+      "criterion": "166 AC trace updated without claiming formal acceptance; 35 local scope checks not product qualification; 12/12 OPEN_HOLD remain open."
+    },
+    {
+      "id": "MP-X05",
+      "source_workstream": "cross-cutting",
+      "criterion": "GATE version bumped with full rerun; +1 acceptor labels corrected to local_rule_acceptor; no independent_of_maker/checker=true overclaim."
+    }
+  ],
+  "omitted_items": [
+    {
+      "id": "O-01",
+      "item": "Residual-as-exit policy conflict",
+      "prior_v2_weakness": "v2 MUST-PASS fail_policy allowed down-graded delivery when must-pass not met; users now forbid UNVERIFIED/HOLD/residual as legal exit.",
+      "current_closure_coverage": "GOAL says stop only when gates pass, but CONTROL must explicitly encode non-exit rule.",
+      "must_pass_ref": "MP-X03",
+      "severity": "BLOCKING"
+    },
+    {
+      "id": "O-02",
+      "item": "effective_n>=74 not a v2 hard gate",
+      "prior_v2_weakness": "v2 MP-05 treated effective_n 42 vs 74 as downgraded UNKNOWN; MP-06 only recorded diversity.",
+      "current_closure_coverage": "TASKS T04 exit includes raw>=74/effective_n>=74; must retain both and define recomputation.",
+      "must_pass_ref": "MP-C01",
+      "severity": "BLOCKING"
+    },
+    {
+      "id": "O-03",
+      "item": "Sentence-shell residual not must-pass in v2",
+      "prior_v2_weakness": "v2 treated R-T2V2-13 as residual; 47 items shared generated shell.",
+      "current_closure_coverage": "T02/T03 mention non-template check; needs explicit zero-residual criterion and independent semantic audit.",
+      "must_pass_ref": "MP-C01",
+      "severity": "BLOCKING"
+    },
+    {
+      "id": "O-04",
+      "item": "Second-seat clean pass and fresh redraw",
+      "prior_v2_weakness": "v2 T14 was DONE_WITH_RESIDUAL; sample came from pre-trim pool, no clean pass; old residual argued no replacement.",
+      "current_closure_coverage": "T06 title/exit includes clean pass and redraw; must specify post-repair final-v3 sample, old-result retention, and exact clean-pass criteria.",
+      "must_pass_ref": "MP-C02",
+      "severity": "BLOCKING"
+    },
+    {
+      "id": "O-05",
+      "item": "Hidden set schema alignment and direct run",
+      "prior_v2_weakness": "v2 R-T2V2-10 was schema mismatch; hidden set not directly run; no reveal scoring.",
+      "current_closure_coverage": "T07 includes schema alignment/seal/direct run/reveal.",
+      "must_pass_ref": "MP-C03",
+      "severity": "BLOCKING"
+    },
+    {
+      "id": "O-06",
+      "item": "G4 per-mechanism second-seat adjudication and exclusion map",
+      "prior_v2_weakness": "v2 MP-07 only declared disposition; second-seat/Owner countersign pending; no explicit dual-promotion exclusion per mechanism.",
+      "current_closure_coverage": "T08 mentions second-seat per-mechanism adjudication and DESIGN_ONLY boundary; needs explicit receipt and exclusion list.",
+      "must_pass_ref": "MP-C04",
+      "severity": "BLOCKING"
+    },
+    {
+      "id": "O-07",
+      "item": "E1 real run and prerequisite DAG",
+      "prior_v2_weakness": "v2 typed_or_nonblocking allowed E1 NOT_RUN; calibration/answer-sheet/resource prerequisites missing.",
+      "current_closure_coverage": "T09 includes real 12+4, resource priority/recheck; must add prerequisite dependencies and forbid simulation/NOT_RUN exit.",
+      "must_pass_ref": "MP-C05",
+      "severity": "BLOCKING"
+    },
+    {
+      "id": "O-08",
+      "item": "Value-field supply, 39 terms, V5.5 reconciliation",
+      "prior_v2_weakness": "v2 accepted VF 0/47, 39 pending, V5.5 shortfall as residuals; T05 exit currently says only VF-applicable>=1.",
+      "current_closure_coverage": "T05 exists but must pin VF completion threshold, term adjudication table, and 356/360 evidence.",
+      "must_pass_ref": "MP-C06",
+      "severity": "BLOCKING_OR_CLARIFICATION"
+    },
+    {
+      "id": "O-09",
+      "item": "4 deferral binding attempts",
+      "prior_v2_weakness": "v2 kept typed deferrals without per-cell binding attempt record or concrete updated trigger.",
+      "current_closure_coverage": "T05 exit says 4/4 disposition; needs attempt evidence and typed four fields.",
+      "must_pass_ref": "MP-C07",
+      "severity": "BLOCKING"
+    },
+    {
+      "id": "O-10",
+      "item": "Shadow delivery/backflow/repair SOP/false-block boundary",
+      "prior_v2_weakness": "v2 had only interface and said Track2 did not run shadow measurement; no v3 envelope/receiver/SOP/boundary.",
+      "current_closure_coverage": "T10 covers four files and 3-round cap; must require truthful backflow receipt and no self-judgment.",
+      "must_pass_ref": "MP-C08",
+      "severity": "BLOCKING_OR_CLARIFICATION"
+    },
+    {
+      "id": "O-11",
+      "item": "S3 assembly preparation package",
+      "prior_v2_weakness": "v2 only defined TRACK3-INTERFACE; no S3 five artifacts or dry-run.",
+      "current_closure_coverage": "T11 lists five required outputs and DESIGN_ONLY/no canonical.",
+      "must_pass_ref": "MP-C09",
+      "severity": "BLOCKING"
+    },
+    {
+      "id": "O-12",
+      "item": "External independent review",
+      "prior_v2_weakness": "v2 accepted same-session fresh-context reviewer with external_independent=false.",
+      "current_closure_coverage": "T13 says external independent review; must add different-session/second-seat and provenance constraints.",
+      "must_pass_ref": "MP-C10",
+      "severity": "BLOCKING"
+    },
+    {
+      "id": "O-13",
+      "item": "R-T2V2-14 +1 local acceptor label",
+      "prior_v2_weakness": "Not in the ten-item user summary but present in v2 residual: independent_of_maker/checker=true labels local deterministic rule acceptor as independent.",
+      "current_closure_coverage": "Current T02 explicitly mentions +1 label correction; must gate all final gate results and not claim external acceptance.",
+      "must_pass_ref": "MP-X05",
+      "severity": "BLOCKING"
+    },
+    {
+      "id": "O-14",
+      "item": "166 AC and 12 OPEN_HOLD honesty",
+      "prior_v2_weakness": "v2 only had 35 local aggregate checks and preserved 166 NOT_RUN/12 holds; ten-item summary did not mention it.",
+      "current_closure_coverage": "T12 covers update; must forbid claiming formal acceptance and preserve 12/12 holds open.",
+      "must_pass_ref": "MP-X04",
+      "severity": "BLOCKING"
+    },
+    {
+      "id": "O-15",
+      "item": "Cost cap/loop cap conflict",
+      "prior_v2_weakness": "v2 COST-CEILING froze 12000 WU; current instruction says no token/time/WU cap and cost accounting only.",
+      "current_closure_coverage": "Current GOAL/PLAN mention no cap; closure control still needs explicit new policy/supersession record.",
+      "must_pass_ref": "MP-X03",
+      "severity": "BLOCKING"
+    },
+    {
+      "id": "O-16",
+      "item": "Closure seal/restore/shared receipt and HANDOFF",
+      "prior_v2_weakness": "v2 own seal/restore cannot be reused as closure evidence; ten-item summary mentions restore/HANDOFF but not shared receipt append.",
+      "current_closure_coverage": "T14 includes seal/restore/append; must require closure-specific manifest and prefix-unchanged proof.",
+      "must_pass_ref": "MP-C10/MP-X01",
+      "severity": "BLOCKING"
+    }
+  ],
+  "clarifications_needed": [
+    {
+      "id": "Q-01",
+      "question": "Does 'value-field 供件補齊' mean at least one source-grounded VF-applicable item (current T05 exit) or every final item must be VF-applicable? What exact count is required?",
+      "recommended_pin": "All final items carry complete value_field_guard; at least one source-grounded VF-applicable item; do not force audit-flagged candidate; any stricter count must be pinned before execution.",
+      "affects": [
+        "WS-06",
+        "MP-C06",
+        "T05"
+      ],
+      "blocking_start": false
+    },
+    {
+      "id": "Q-02",
+      "question": "How do the requested E1 12 groups + 4 drills map to the E1 answer-sheet contract's 90-case/74-clean/16-defect and M30 30-day/independent-checker requirements?",
+      "recommended_pin": "Pin the actual authorized E1 protocol/workorder and prerequisite calibration first; the 12 groups + 4 drills must be real executions, even if broader M30 gates remain HOLD; never simulate.",
+      "affects": [
+        "WS-05",
+        "MP-C05",
+        "T09"
+      ],
+      "blocking_start": false
+    },
+    {
+      "id": "Q-03",
+      "question": "Does G4 second-seat adjudication alone change anchor status, or is Owner countersign required before any later promotion?",
+      "recommended_pin": "This closure records second-seat per-mechanism adjudication only; all mechanisms remain DESIGN_ONLY in this run; dual_promotion_allowed=false; Owner countersign stays PENDING_OWNER.",
+      "affects": [
+        "WS-04",
+        "MP-C04",
+        "T08"
+      ],
+      "blocking_start": false
+    },
+    {
+      "id": "Q-04",
+      "question": "May the new schema-aligned hidden set reuse the old 30 cases (24 bad + 6 positive) or must a new 30-case sample be built?",
+      "recommended_pin": "Reuse source cases only through a new aligned artifact and new pre-run seal; preserve old hidden set; retain at least 24 known-bad + 6 positive (or stronger).",
+      "affects": [
+        "WS-03",
+        "MP-C03",
+        "T07"
+      ],
+      "blocking_start": false
+    },
+    {
+      "id": "Q-05",
+      "question": "If no actual Track1 experiment report exists yet, is receiver-ready plus truthful NO_BACKFLOW_RECEIVED_YET enough for WS-08, or must an actual verified report be ingested?",
+      "recommended_pin": "Receiver/SOP plus truthful status is the minimum; if main requires actual report, mark ingest as blocking and do not fabricate a report or use a self-made fixture as real backflow.",
+      "affects": [
+        "WS-08",
+        "MP-C08",
+        "T10"
+      ],
+      "blocking_start": false
+    },
+    {
+      "id": "Q-06",
+      "question": "How should 'residual is not exit' interact with explicitly allowed typed outcomes (4 deferral typed, G4 DESIGN_ONLY, term-by-term adjudication)?",
+      "recommended_pin": "Only those explicit, fully evidenced typed dispositions are allowed terminal states; all other UNVERIFIED/HOLD/PENDING/NOT_RUN/BLOCKED states remain blocking; DONE_WITH_DECLARED_TYPED_LIMIT cannot waive them.",
+      "affects": [
+        "WS-04",
+        "WS-06",
+        "WS-07",
+        "MP-X03"
+      ],
+      "blocking_start": true
+    },
+    {
+      "id": "Q-07",
+      "question": "What happens if a shadow finding is not repaired after the 3-round hard cap?",
+      "recommended_pin": "Do not start a 4th round and do not silently replace; keep as blocking, continue RCA/GATE/supply rework, and record an Owner escalation only if an intent contradiction exists.",
+      "affects": [
+        "WS-08",
+        "MP-C08"
+      ],
+      "blocking_start": false
+    },
+    {
+      "id": "Q-08",
+      "question": "Confirm supersession of the archived v2 12000 WU cap for this closure.",
+      "recommended_pin": "Create a new closure cost policy stating no loop/token/time/WU cap, accounting only; do not modify archived v2 COST-CEILING bytes.",
+      "affects": [
+        "MP-X03",
+        "T14",
+        "T15"
+      ],
+      "blocking_start": false
+    }
+  ],
+  "clause_library_reconciliation": {
+    "path": "C:/Projects/Agent_Workspace/E12 & SUNF-VNMCE_Workspace/AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/track2-e12-decode-2026-12-28/clause-library/CLAUSE_LIBRARY.json",
+    "sha256": "90f92f6170a28ab5f6d090a4093369588b237247e451fadd72425c7630854f50",
+    "counts": {
+      "requirements": 166,
+      "acceptance_cases": 166,
+      "work_packages": 46,
+      "open_holds": 12,
+      "total_clause_entries": 390
+    },
+    "keyword_scan_finding": "No explicit clause titles for shadow, second seat, G4, V5.5, deferral, S3, assembly, hidden set, effective_n, or external independent were found in the 390 entries. These are Track2 operational closure gates to add in closure control; the sealed clause library must not be rewritten.",
+    "applicable_anchor_refs": [
+      "AMBP-E12-R010",
+      "AMBP-E12-R011",
+      "AMBP-E12-R017",
+      "AMBP-E12-R019",
+      "AMBP-E12-R020",
+      "AMBP-E12-R021",
+      "AMBP-E12-R031",
+      "AMBP-E12-R034",
+      "AMBP-E12-R040",
+      "AMBP-E12-R045",
+      "AMBP-E12-R047",
+      "AMBP-E12-R048",
+      "AMBP-E12-R053",
+      "AMBP-E12-R054",
+      "AMBP-E12-R055",
+      "AMBP-E12-R058",
+      "AMBP-E12-R062",
+      "AMBP-E12-R065",
+      "AMBP-E12-R070",
+      "AMBP-E12-R074",
+      "AMBP-E12-R075",
+      "AMBP-E12-R076",
+      "AMBP-SUNF-R034",
+      "AMBP-SUNF-R055",
+      "AMBP-SUNF-R056",
+      "AMBP-SUNF-R057",
+      "AMBP-SUNF-R058",
+      "AMBP-SUNF-R060",
+      "AMBP-SUNF-R061",
+      "AMBP-SUNF-R062",
+      "AMBP-SUNF-R064"
+    ],
+    "open_holds_relevant": [
+      "OH-05 source editions/rights/11+1 roster/PRIOR namespace",
+      "OH-07 HQMCF gates/IR4/4-mechanism anchors",
+      "OH-08 A0-A4/B0-B4 evaluation",
+      "OH-09 AAT-07/08",
+      "OH-10 external tools/TRC",
+      "OH-11 signatures/trust anchor",
+      "OH-12 external drift/re-snapshot"
+    ],
+    "note": "All 12 OPEN_HOLD remain open and MUST NOT be silently closed by this closure."
+  },
+  "non_exit_conditions": [
+    "UNVERIFIED, HOLD, PENDING, NOT_RUN, UNKNOWN or BLOCKED written to a residual ledger alone is not a legal exit (except explicit per-item/per-mechanism typed outcomes permitted by the user's scope and fully evidenced).",
+    "Second-seat spot check still has any missed bad control, false reject, or model mismatch.",
+    "Hidden set is not schema-aligned, not pre-sealed, not run through final GATE, or reveal not scored.",
+    "G4 lacks 4/4 second-seat per-mechanism decisions, or lacks explicit DESIGN_ONLY/dual-promotion exclusion for weak anchors.",
+    "E1 is simulated, NOT_RUN, skipped due resource wait without recheck, or has fewer than 12 groups or 4 drills real executions.",
+    "raw supply <74 or effective_n <74; coverage has unprocessed cells; sentence shell remains; mutation kill <1.0; shuffle pass >0; per-item triple-axis evidence missing.",
+    "Any of the 39 terms or new v3 pending terms remains unadjudicated; V5.5 356/360 reconciliation missing; VF threshold unmet.",
+    "Any of 4 deferrals lacks 4/4 disposition (no binding attempt or no updated typed four fields).",
+    "Shadow v3 envelope, backflow receiver/record, 3-round repair SOP, or false-block boundary missing; Track2 self-adjudicates false block.",
+    "Any of the five S3 prep artifacts missing; any merged canonical or SUNF initial implementation produced.",
+    "External review is same-session, untrusted provenance, or has blocking >0; closure seal/restore rerun incomplete; shared receipt prefix changed; HANDOFF not updated.",
+    "Archive/source/credential/read-only write boundary breached; secret scan or forbidden-path check fails; publication/spend/UAC occurs without authorization."
+  ],
+  "recommended_exit_statement": "STOP only when MP-C01..MP-C10 and MP-X01..MP-X05 are all PASS with zero blocking, with only scope-permitted typed dispositions evidenced item-by-item, and when closure seal/restore/HANDOFF are complete. All outputs remain TEST_ENV_ONLY/DESIGN_ONLY; owner_acceptance=PENDING_OWNER; no assembly, promotion, ACC-2/Gen2, publication, spend or credential access.",
+  "files_written_by_this_lane": [
+    "C:/Projects/Agent_Workspace/E12 & SUNF-VNMCE_Workspace/AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/track2-closure-2026-12-29/preflight/SCOPE-RECONCILIATION.md",
+    "C:/Projects/Agent_Workspace/E12 & SUNF-VNMCE_Workspace/AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/track2-closure-2026-12-29/preflight/SCOPE-RECONCILIATION.json"
+  ]
+}

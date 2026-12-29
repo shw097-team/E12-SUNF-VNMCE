@@ -1,0 +1,117 @@
+{
+  "schema_version": 3,
+  "kind": "E12_TRACK2_TRACK3_INTERFACE",
+  "interface_version": "TRACK3-INTERFACE/V1.1",
+  "recorded_at_utc": "2026-12-29T01:14:35.077592Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "interface_only": true,
+  "track2_does_not_own_track3_baseline": true,
+  "baseline_update_before_after": {
+    "before_v1": {
+      "version": "baseline-v1",
+      "status": "OWNER_ACCEPTED/FROZEN",
+      "pack_digest": "sha256:739405603b835538a87647b9bafab5b027e8522b59e428a4de769189879a12f5",
+      "manifest_sha256": "522484a20ca53c2e00b70c6ac945d363432a3b171ff1dc5aa0b1e51f77581041",
+      "handoff_sha256": "e108a5093b676f84907924e100fab14ee657c5dbf4d5957e02c620d00a8cc560",
+      "owner_acceptance_receipt_sha256": "8f5faa8093a4bf068b313383e8ba50870ded56f411cbd4b96addd9d93d7deaf1",
+      "conflicts_total": 16,
+      "conflicts_resolved": 16,
+      "adoption_rule": "track3 concept cannot become Track2 specification before spot-check gate; baseline freeze as E12 enforce precondition",
+      "provenance_only_count": 172414
+    },
+    "after_v1_1": {
+      "version": "baseline-v1.1",
+      "status": "OWNER_ACCEPTED",
+      "owner_acceptance": "ACCEPTED",
+      "owner_acceptance_time_utc": "2026-12-29T00:47:57Z",
+      "pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+      "manifest_sha256": "dcc90b0d2624438b9245ff48e3c693f6bca6550d0d0e27a016f1ed9fc6eadf1a",
+      "handoff_sha256": "b095b33fa25e297dad0986bbaaf16bc947b4a07697c85074fbf6b843b22c3d5d",
+      "owner_acceptance_receipt_sha256": "ff169649277023a5556847bc13b2569289b67d8ee7c01dc33a07251209bbd8ad",
+      "track2_interface_path": "SWNF_Workspace/TRACK3-BASELINE-V1.1-2026-12-28/interfaces/TRACK2.md",
+      "track2_interface_sha256": "0e7c21d0ff0aefc5747b2972356fd39fdf237394197942708be18fc8340686f2",
+      "conflicts_total": 21,
+      "conflicts_resolved": 21,
+      "adopted_concepts": 306,
+      "provenance_only_count": 172411,
+      "adoption_rule": "baseline-v1.1 adopted concepts (306) may be cited as reference specification after the v1.1 Owner acceptance; the 172,411 PROVENANCE_ONLY concepts are explicitly forbidden as specification; reference never transfers KAF body ownership or assembly authority."
+    }
+  },
+  "track3_baseline_location": {
+    "root": "SWNF_Workspace/TRACK3-BASELINE-V1.1-2026-12-28",
+    "baseline_version": "baseline-v1.1",
+    "status": "OWNER_ACCEPTED",
+    "baseline_dir": "SWNF_Workspace/TRACK3-BASELINE-V1.1-2026-12-28",
+    "pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+    "manifest_sha256": "dcc90b0d2624438b9245ff48e3c693f6bca6550d0d0e27a016f1ed9fc6eadf1a",
+    "handoff_sha256": "b095b33fa25e297dad0986bbaaf16bc947b4a07697c85074fbf6b843b22c3d5d",
+    "owner_acceptance_receipt_path": "SWNF_Workspace/TRACK3-BASELINE-V1.1-2026-12-28/evidence/post-acceptance/OWNER-ACCEPTANCE-RECEIPT.json",
+    "owner_acceptance_receipt_sha256": "ff169649277023a5556847bc13b2569289b67d8ee7c01dc33a07251209bbd8ad",
+    "track2_interface_path": "SWNF_Workspace/TRACK3-BASELINE-V1.1-2026-12-28/interfaces/TRACK2.md",
+    "track2_interface_sha256": "0e7c21d0ff0aefc5747b2972356fd39fdf237394197942708be18fc8340686f2"
+  },
+  "conflict_rulings": {
+    "source": "SWNF_Workspace/TRACK3-BASELINE-V1.1-2026-12-28/baseline-v1.1/conflicts-v1.1.tsv",
+    "sha256": "bcea88785c17d912b7f8082bb132de560e8ddf1a7dcafcb7f1be0216f641ba42",
+    "total": 21,
+    "resolved": 21,
+    "undecided": 0,
+    "before_total": 16,
+    "new_in_v1_1": 5
+  },
+  "adoption_rule": {
+    "v1_1_adopted_concepts_may_be_reference_spec": true,
+    "adopted_concepts": 306,
+    "provenance_only_count": 172411,
+    "provenance_only_forbidden_as_spec": true,
+    "no_kaf_body_mixing": true,
+    "no_assembly_or_promotion": true,
+    "owner_acceptance": "ACCEPTED",
+    "note": "baseline-v1.1 adopted concepts may be cited as reference specification; 172,411 PROVENANCE_ONLY concepts are forbidden as specification; no assembly is performed by Track2."
+  },
+  "interface_list_for_s3_assembly": [
+    {
+      "id": "T3-IF-01",
+      "name": "concept_provenance_reference",
+      "input": "baseline-v1.1/concept-registry-v1.1.tsv + concept-map-v1-to-v1.1.tsv",
+      "output_for_s3": "concept_id, locator, baseline_version=baseline-v1.1, pack_digest, concept_match_status",
+      "precondition": "Owner accepted baseline-v1.1; 306 adopted only; 172,411 PROVENANCE_ONLY forbidden as spec"
+    },
+    {
+      "id": "T3-IF-02",
+      "name": "conflict_resolution_citation",
+      "input": "baseline-v1.1/conflicts-v1.1.tsv",
+      "output_for_s3": "conflict_id, winner_terms, loser_terms, status=RESOLVED; 21 total",
+      "precondition": "21/21 RESOLVED, 0 undecided; loser terms are negative oracle only"
+    },
+    {
+      "id": "T3-IF-03",
+      "name": "contract_mapping_reference",
+      "input": "baseline-v1.1/contract-mapping-v1.1.tsv + contract-matrix-v1.1.tsv",
+      "output_for_s3": "kernel×contract mapping rows (DIRECT/PARTIAL/N/A) as references only",
+      "precondition": "v1.1 binding; no KAF body mixing"
+    },
+    {
+      "id": "T3-IF-04",
+      "name": "extraction_denominator_and_source_boundary",
+      "input": "baseline-v1.1/denominator-freeze-v1.1.json + provenance-v1.1.json",
+      "output_for_s3": "L0=7190/L1=6918 denominators; v1.1 provenance and read-only source boundary",
+      "precondition": "source tree unchanged; no SWOF extraction run by Track2"
+    },
+    {
+      "id": "T3-IF-05",
+      "name": "enforce_precondition_gate",
+      "input": "baseline-v1.1 freeze+Owner acceptance receipt + delta trigger",
+      "output_for_s3": "E12 enforce remains HOLD until S3 consumes frozen baseline-v1.1 and passes assembly acceptance",
+      "precondition": "baseline-v1.1 verified; S3 owns assembly; Track2 does not assemble"
+    }
+  ],
+  "what_track2_does_not_do": [
+    "no SWOF extraction integration",
+    "no KAF body mixing of Track3 concepts",
+    "no assembly of SUNF initial implementation or merged master",
+    "no modification of Track3 baseline-v1.1 bytes",
+    "no external publication, spend, or credential access"
+  ]
+}

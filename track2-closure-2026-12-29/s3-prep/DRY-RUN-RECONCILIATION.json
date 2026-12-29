@@ -1,0 +1,131 @@
+{
+  "schema_version": 2,
+  "kind": "E12_TRACK2_S3_DRY_RUN_RECONCILIATION",
+  "package_id": "E12-T2-S3-PREP-CLOSURE-2026-12-29",
+  "generated_at_utc": "2026-12-29T02:25:29.227039Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "owner_acceptance": "PENDING_OWNER",
+  "dry_run_mode": "READ_ONLY_INPUT_HASH_AND_CONTRACT_RECONCILIATION",
+  "assembly_executed": false,
+  "merged_master_produced": false,
+  "sunf_initial_implementation_executed": false,
+  "dual_promotion_allowed": false,
+  "dry_run_verdict": "COMPLETE_WITH_DECLARED_TYPED_GAPS_DESIGN_ONLY",
+  "summary": {
+    "checks_total": 17,
+    "checks_passed": 17,
+    "checks_failed": 0,
+    "all_checks_pass": true,
+    "declared_gaps_preserved": 10,
+    "merged_master_produced": false
+  },
+  "checks": [
+    {
+      "id": "DR-01",
+      "name": "all assembly manifest inputs exist and are read-only",
+      "pass": true
+    },
+    {
+      "id": "DR-02",
+      "name": "supply raw>=74 and effective_n>=74",
+      "pass": true
+    },
+    {
+      "id": "DR-03",
+      "name": "all supply items FINAL_PASS",
+      "pass": true
+    },
+    {
+      "id": "DR-04",
+      "name": "mutation kill 1.0 and shuffle all rejected",
+      "pass": true
+    },
+    {
+      "id": "DR-05",
+      "name": "second-seat spot clean pass (20 real + 12 bad)",
+      "pass": true
+    },
+    {
+      "id": "DR-06",
+      "name": "hidden aligned direct run 30/30",
+      "pass": true
+    },
+    {
+      "id": "DR-07",
+      "name": "G4 four mechanisms adjudicated, dual promotion false",
+      "pass": true
+    },
+    {
+      "id": "DR-08",
+      "name": "E1 real 12 groups + 4 drills, not simulated",
+      "pass": true
+    },
+    {
+      "id": "DR-09",
+      "name": "value-field applicable supply items >=1 with guards pass",
+      "pass": true
+    },
+    {
+      "id": "DR-10",
+      "name": "prior 39 term items adjudicated, 0 unadjudicated",
+      "pass": true
+    },
+    {
+      "id": "DR-11",
+      "name": "V5.5 356/360 reconciliation honest 4-row delta",
+      "pass": true
+    },
+    {
+      "id": "DR-12",
+      "name": "four deferrals dispositioned, zero forced verified",
+      "pass": true
+    },
+    {
+      "id": "DR-13",
+      "name": "shadow envelope bound and intake_ready true",
+      "pass": true
+    },
+    {
+      "id": "DR-14",
+      "name": "Track1 backflow scan truthful (0 reports = NO_TRACK2_TARGET_BACKFLOW_OBSERVED)",
+      "pass": true
+    },
+    {
+      "id": "DR-15",
+      "name": "166 baseline NOT_RUN preserved and 12 OPEN_HOLD open",
+      "pass": true
+    },
+    {
+      "id": "DR-16",
+      "name": "no merged master, assembly not executed, dual promotion false, owner pending",
+      "pass": true
+    },
+    {
+      "id": "DR-17",
+      "name": "external review blocking 0 (if present; otherwise pending-not-claimed)",
+      "pass": true
+    }
+  ],
+  "gaps_preserved": [
+    "CG-01",
+    "CG-02",
+    "CG-03",
+    "CG-04",
+    "CG-05",
+    "CG-06",
+    "CG-07",
+    "CG-08",
+    "CG-09",
+    "CG-10"
+  ],
+  "external_review_status": "ACCEPT_BLOCKING_0",
+  "not_produced": [
+    "MERGED_AMBP_MASTER",
+    "SUNF_INITIAL_IMPLEMENTATION",
+    "ACC2_GEN2",
+    "PRODUCTION_RUNTIME",
+    "PUBLIC_RELEASE"
+  ],
+  "boundary": "Dry-run only; no assembly, merged master, SUNF initial implementation, ACC2/Gen2, promotion, publication, spend, or credential access."
+}

@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "kind": "E12_TRACK2_E1_REAL_RESOURCE_SCHEDULER",
+  "generated_at_utc": "2026-12-29T01:04:58.027519Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "shared_resource": "native_subagent_concurrency_slots",
+  "max_concurrent_slots": 6,
+  "priority_order": [
+    {
+      "rank": 1,
+      "kind": "decomposable_medium",
+      "why": "highest dependency depth and shared checks"
+    },
+    {
+      "rank": 2,
+      "kind": "unknown_debug",
+      "why": "blocking failure diagnosis"
+    },
+    {
+      "rank": 3,
+      "kind": "maintenance_drift",
+      "why": "regression-sensitive"
+    },
+    {
+      "rank": 4,
+      "kind": "small_bugfix",
+      "why": "lowest cost, fills remaining slots"
+    }
+  ],
+  "queue_entries": [
+    {
+      "task_id": "E1-SB-01",
+      "arm_a": "E1-SB-01-A-PLAIN",
+      "arm_b": "E1-SB-01-B-HOLON",
+      "status": "QUEUED"
+    },
+    {
+      "task_id": "E1-SB-02",
+      "arm_a": "E1-SB-02-A-PLAIN",
+      "arm_b": "E1-SB-02-B-HOLON",
+      "status": "QUEUED"
+    },
+    {
+      "task_id": "E1-SB-03",
+      "arm_a": "E1-SB-03-A-PLAIN",
+      "arm_b": "E1-SB-03-B-HOLON",
+      "status": "QUEUED"
+    },
+    {
+      "task_id": "E1-SB-04",
+      "arm_a": "E1-SB-04-A-PLAIN",
+      "arm_b": "E1-SB-04-B-HOLON",
+      "status": "QUEUED"
+    },
+    {
+      "task_id": "E1-DM-01",
+      "arm_a": "E1-DM-01-A-PLAIN",
+      "arm_b": "E1-DM-01-B-HOLON",
+      "status": "QUEUED"
+    },
+    {
+      "task_id": "E1-DM-02",
+      "arm_a": "E1-DM-02-A-PLAIN",
+      "arm_b": "E1-DM-02-B-HOLON",
+      "status": "QUEUED"
+    },
+    {
+      "task_id": "E1-DM-03",
+      "arm_a": "E1-DM-03-A-PLAIN",
+      "arm_b": "E1-DM-03-B-HOLON",
+      "status": "QUEUED"
+    },
+    {
+      "task_id": "E1-DM-04",
+      "arm_a": "E1-DM-04-A-PLAIN",
+      "arm_b": "E1-DM-04-B-HOLON",
+      "status": "QUEUED"
+    },
+    {
+      "task_id": "E1-UD-01",
+      "arm_a": "E1-UD-01-A-PLAIN",
+      "arm_b": "E1-UD-01-B-HOLON",
+      "status": "QUEUED"
+    },
+    {
+      "task_id": "E1-UD-02",
+      "arm_a": "E1-UD-02-A-PLAIN",
+      "arm_b": "E1-UD-02-B-HOLON",
+      "status": "QUEUED"
+    },
+    {
+      "task_id": "E1-MD-01",
+      "arm_a": "E1-MD-01-A-PLAIN",
+      "arm_b": "E1-MD-01-B-HOLON",
+      "status": "QUEUED"
+    },
+    {
+      "task_id": "E1-MD-02",
+      "arm_a": "E1-MD-02-A-PLAIN",
+      "arm_b": "E1-MD-02-B-HOLON",
+      "status": "QUEUED"
+    }
+  ],
+  "contention_policy": "if a slot is unavailable: enqueue, continue other closure work, and recheck; never idle-wait and never simulate a slot"
+}

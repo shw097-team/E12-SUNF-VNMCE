@@ -1,0 +1,11 @@
+id	phase	title	depends_on	owner_lane	status	evidence	exit_condition
+A00	P0	建接受層 Goal/Plan/TASKS/TASK LIST/DAG/JIT/Must-pass/Cost；釘版 closure 現況	-	main	DONE	GOAL.md;PLAN.md;TASKS.tsv;TASK-LIST.md;control/GOAL_CARD.json;control/DAG.tsv;control/JIT_STATE.json;control/MUST-PASS.json	scaffold 齊；closure manifest sha/tree/file_count 已釘版
+A01	P0	Owner 接受入帳：OWNER-ACCEPTANCE-RECEIPT + ACCEPTANCE-ADDENDUM；核對原封存未變	A00	main	DONE	OWNER-ACCEPTANCE-RECEIPT.json;ACCEPTANCE-ADDENDUM.md;control/CLOSURE-SEAL-REFERENCE.json	owner_acceptance=ACCEPTED_2026-12-29；closure 698 檔 manifest 原樣
+A02	P0	狀態行同步：HANDOFF/CLOSEOUT/EXIT-GATE/README 的 accepted 副本（原封存不動）	A00	main	DONE	status-sync/HANDOFF-S2-S3.md;status-sync/CLOSEOUT.md;status-sync/EXIT-GATE.json;status-sync/EXIT-GATE.md;status-sync/README.md;STATUS-SYNC.json	狀態行更新且 typed 限制與 claim ceiling 不變
+A03	P1	上推前全量 secret scan 與內容邊界檢查（來源樹）	A00	scan-lane	IN_PROGRESS	scan/PRE-PUSH-SECRET-SCAN.json;scan/PUSH-CONTENT-BOUNDARY.json	0 真 secret；憑證/token/key/source 原文不入 push
+A04	P1	獨立讀取稽核接受層與封存不變性（含修正後最終驗收）	A01,A02	audit-lane	IN_PROGRESS	review/ACCEPTANCE-INDEPENDENT-CHECK.json;review/ACCEPTANCE-INDEPENDENT-CHECK.md	接受層一致、原封存未改、typed 限制保留、blocking 0
+A05	P2	建乾淨 staging、root README、PUSH-MANIFEST（不 push）	A01,A02,A03	main	PLANNED	push/README.md;push/STAGE-BUILD-REPORT.json;PUSH-MANIFEST(stage)	payload 檔數/bytes/tree/manifest 釘版且 stage 校驗一致
+A03F	P1	最終 pre-push 掃描閘：掃 staging 全部 payload（含 root README 與 PUSH-MANIFEST.json），綁定 count/manifest/tree	A03,A05	scan-lane	PLANNED	scan/FINAL-PRE-PUSH-SECRET-SCAN.json	最終掃描集合=推送集合；0 secret；push_allowed=true；digest 與 manifest 一致
+A05P	P2	建立／核對公開 repo E12-SUNF-VNMCE；憑證只用本次 push	A04,A03F	main	PLANNED	REMOTE-REPO-METADATA.json;PUSH-RECEIPT.json	repo public、push 成功、commit/檔案數正確
+A06	P2	遠端公開 clone 讀回核對：檔案數、manifest digest、README 狀態行	A05P	main	PLANNED	PUSH-READBACK-RECEIPT.json	readback_ok=true；三項一致；憑證/source 原文不在 repo
+A07	P2	更新 TASKS/JIT/cost、最終 must-pass、封存增補 receipt、停點	A06	main	PLANNED	ACCEPTANCE-MUST-PASS-RESULTS.json;ACCEPTANCE-SEAL-ADDENDUM.json;CLOSEOUT-ACCEPTED.md;control/COST-LEDGER.json;control/JIT_STATE.json	must-pass 全 PASS；接受上推讀回全達即停

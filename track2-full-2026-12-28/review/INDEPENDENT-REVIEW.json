@@ -1,0 +1,509 @@
+{
+  "schema_version": 1,
+  "kind": "E12_TRACK2_FRESH_CONTEXT_REVIEW",
+  "reviewed_at_local": "2026-12-29T02:21:12+08:00",
+  "reviewed_at_utc": "2026-12-28T18:21:12Z",
+  "review_round": 2,
+  "prior_round_ref": "review/ROUND1-REJECTED-INDEPENDENT-REVIEW.json",
+  "verdict": "ACCEPT",
+  "blocking_finding_count": 0,
+  "blocking_findings": [],
+  "verdict_summary": "Round-1 blocking findings F-01, F-02 and F-03 are independently verified as fixed. No new blocking defect was found. Remaining gaps are honestly declared residual/limitation items with impact/trigger/due_date/compensation in ledger/RESIDUAL-LEDGER.json; ceilings stay TEST_ENV_ONLY / DESIGN_ONLY / PENDING_OWNER. Same-session fresh-context subagent verdict, not external independent certification.",
+  "non_blocking_findings": [
+    {
+      "id": "N-01",
+      "issue": "EXIT-GATE MP-10 'SEAL_EXECUTED_AFTER_THIS_COMPOSITION' and EXIT-GATE.seal.status 'SEAL_EXECUTED_IMMEDIATELY_AFTER_THIS_COMPOSITION' use past-tense EXECUTED strings for a seal not yet run; CLOSEOUT lists seal/restore/shared-append paths without a pending marker.",
+      "evidence": [
+        "No seal/ directory exists at review time; TASKS.tsv T16=READY_FOR_SEAL; EXIT-GATE overall=TRACK2_V2_DRAFT_PENDING_REVIEW, final_status=TRACK2_V2_IN_PROGRESS, MP-10 is not PASS; harness/finalize_closeout.py picks these strings from the no-seal-receipt branch.",
+        "CLOSEOUT.md 'seal: seal/SEAL-RECEIPT.json ... restore drill ... shared receipt append ...' names files that do not yet exist.",
+        "SWNF_Workspace/SHARED-RECEIPT-ACCOUNT.jsonl had 80 rows at first check and 81 at recheck (one row added 2026-12-29T02:20:27 by another segment, SWNF-GENIE-L1L2-L3-FLEET-2026-12-28); 0 rows carry the Track2 segment E12-TRACK2-FULL-2026-12-28."
+      ],
+      "disposition": "note_only",
+      "recommended_followthrough": "Treat as pending, not done. After acceptance rerun -> recompose -> seal -> recompose, EXIT-GATE/HANDOFF/CLOSEOUT must show the actually sealed state (MP-10 PASS_BY_SEAL_MANIFEST_AND_RECEIPT, seal.status SEALED_VIA_EXTERNAL_MANIFEST) citing existing seal/ artifacts; rename pending-branch labels in future compositions."
+    },
+    {
+      "id": "N-02",
+      "issue": "+1 experiment independent_acceptance still labels a same-process deterministic rule acceptor independent_of_maker=true and independent_of_checker=true (round-1 N-01, unchanged by RCA).",
+      "evidence": [
+        "All 47 gate results carry plus1.independent_acceptance: role=LOCAL_DETERMINISTIC_PLUS1_ACCEPTOR, authority_basis=GATE_RULE_NOT_OWNER, same_host_bounded=true, owner_acceptance=PENDING_OWNER, conclusion=FINAL_PASS_LOCAL_TEST_ENV_ONLY; scaffold/overlap_axes.py hardcodes both flags.",
+        "Ceilings stay TEST_ENV_ONLY/DESIGN_ONLY; no promotion is claimed."
+      ],
+      "disposition": "record_as_residual"
+    },
+    {
+      "id": "N-03",
+      "issue": "decoded_rule/invariant/boundary_statement/failure_modes across all 47 items share one generated sentence shell; per-item differentiation is verbatim quote fragments, mechanism model, consumer and falsifiers rather than bespoke prose.",
+      "evidence": [
+        "Sampled CAND-E12V2-001..004: decoded_rule = '原文證據 ...；在 P-Bxx 路由下，本件只把原文明示規則抽象為「<mechanism title>」；不加入原文未述的義務、效果或正式資格。' with quote fragments substituted.",
+        "review/PROVISIONAL-AUDIT.json summary says all 74 rows shared highly templated decoded_rule/invariant/boundary/failure_modes frames; FLAG only where quote support was weak.",
+        "Declared in ledger/RESIDUAL-LEDGER.json R-T2V2-13 (UNRESOLVED_FINDING) with impact/trigger/due_date/compensation and in HANDOFF section 11."
+      ],
+      "disposition": "record_as_residual"
+    },
+    {
+      "id": "N-04",
+      "issue": "The 33 PASS values on the frozen Track2 denominator are aggregate Track2-scoped local checks mapped to AC ids, not per-clause executable AMBP acceptance tests; some mappings are thematic stand-ins.",
+      "evidence": [
+        "acceptance/AC-166-FINAL-STATUS.tsv: executable_ac_test_exists=false and per_case_result_receipt_exists=false for 166/166; observed_test_status=NOT_RUN 166/166; 35 applicable rows carry final_test_method=TRACK2_SCOPED_LOCAL_TEST.",
+        "harness/run_track2_acceptance.py maps e.g. AC-E12-R023 -> secret_scan_ok(), AC-E12-R034 -> deliverable_files_ok(), AC-E12-R077 -> FIVE-DOMAIN-RESPONSIBILITY-MAP check.",
+        "Disclosed in R-T2V2-08 and AC-166-FINAL-SUMMARY.json (full_ambp_product_acceptance_claimed=false)."
+      ],
+      "disposition": "record_as_residual"
+    },
+    {
+      "id": "N-05",
+      "issue": "g4/G4-ANCHOR-RESEARCH.json evidence_hashes.files keeps two stale research-time input hashes for mutable session files; a snapshot note now explains them, and that note forward-references seal/SEAL-MANIFEST.json which does not exist yet.",
+      "evidence": [
+        "preflight/SOURCE-PIN.json declared 82182759bc9f.../16431 vs actual bb0ed6deedcd.../15792; TASKS.tsv declared ac7ebcb6b55d.../5787 vs actual e0f84db37fc9.../6492; other 28/30 file entries verify exactly.",
+        "evidence_hashes_snapshot_note marks both as research-time snapshots not used for any G4 claim; G4-DISPOSITION keeps all 4 mechanisms at claim_ceiling_after=DESIGN_ONLY, dual_promotion_allowed=false, second_seat PENDING, owner_countersign PENDING_OWNER."
+      ],
+      "disposition": "note_only"
+    },
+    {
+      "id": "N-06",
+      "issue": "Label imprecision on sealed clause-library size: AMBP-CONTINUATION.json sealed_library.total_entries=332 (requirements+acceptance_cases only) while CLAUSE_LIBRARY counts.total_clause_entries=390 (166+166+46 work packages+12 open holds) and HANDOFF section 3 says '封存 390 條條款庫'.",
+      "evidence": [
+        "CLAUSE_LIBRARY.json counts={requirements:166, acceptance_cases:166, work_packages:46, open_holds:12, total_clause_entries:390}.",
+        "decoded-ambp/AMBP-CONTINUATION.json sealed_library.total_entries=332; evidence/ADDITIVE-REVIEW.json correctly splits 390 total vs 332 normative entries checked."
+      ],
+      "disposition": "note_only"
+    },
+    {
+      "id": "N-07",
+      "issue": "TASKS.tsv depends_on contains typo 'TO2' (letter O) for T03/T04 and their children instead of T02; control/DAG.tsv is correct.",
+      "evidence": [
+        "TASKS.tsv T03/T04/T05/T06 depend on 'TO2'; control/DAG.tsv records T01->T02 hard, T02->T03 hard, T02->T04 soft.",
+        "No artifact or count depends on the typo; all referenced outputs exist."
+      ],
+      "disposition": "note_only"
+    },
+    {
+      "id": "N-08",
+      "issue": "scaffold/__pycache__ holds three stale .pyc files (01:23:04) while scaffold sources were later edited (fabric_adapter.py 01:58:43); the planned seal excludes __pycache__/.pyc although manifest_scope text says 'all files under the session directory except seal/'.",
+      "evidence": [
+        "scaffold/__pycache__/{__init__,common,profile_policy_kernel}.cpython-312.pyc dated 2026-12-29 01:23:04.",
+        "harness/seal_restore.py session_files() skips __pycache__ and .pyc; manifest_scope string does not mention that exclusion.",
+        "Python invalidates .pyc by source mtime/size and all reviewer reruns used -B; no functional effect observed."
+      ],
+      "disposition": "note_only"
+    },
+    {
+      "id": "N-09",
+      "issue": "Second-seat spot check was not a clean pass and was not run on the final renumbered supply; the 4 recheck false rejects were answered by GATE v2.1 tightening plus a maker-side fresh-context audit rather than a second-seat re-test of final items; v2 rejection of v1 shuffled specs is largely schema-triggered.",
+      "evidence": [
+        "SPOT-SAMPLE-SEAL created 16:24:48Z; SPOT-SAMPLE-KEY source_candidate_id runs through CAND-E12V2-074 (pre-trim pool); first pass real 20/20 bad 8/10 rejected; recheck real 16/20 bad 10/10 rejected; same blind ids and unchanged sample sha 85021ca658c1... (no replacement).",
+        "Final items carry semantic_audit_provenance.audit_source_candidate_id; no second-seat judgment exists on final CAND-E12V2-001..047.",
+        "evidence/V1-SHUFFLE-NEGATIVE.json v2 reject 74/74, but scaffold/semantic_gate.py evaluate_item rejects v1 specs on missing v2 required fields while the old structural gate accepted 74/74.",
+        "Disclosed in residuals R-T2V2-04 and R-T2V2-10 and HANDOFF section 9."
+      ],
+      "disposition": "record_as_residual"
+    },
+    {
+      "id": "N-10",
+      "issue": "review/PROVISIONAL-AUDIT.json (the fresh-context audit selecting 47 of 74) records no model/provenance/session metadata; treated as an internal selection record, not independent evidence.",
+      "evidence": [
+        "Keys are only schema, reviewed_count, pass_count, flagged_count, results, summary; 74 reviewed, 47 PASS, 27 FLAG.",
+        "control/SELECTION-V2.json pins audit_sha256 fb649481c8a0... and selects exactly the 47 audit-PASS ids; final 47 audit_source ids are unique and all PASS."
+      ],
+      "disposition": "note_only"
+    },
+    {
+      "id": "N-11",
+      "issue": "External G4 candidate anchors (5 T1/T2 candidates over 4 mechanisms) were not re-fetched or content-verified here (shell HTTP sandbox-blocked; no external fetch attempted); only recorded raw-file hashes were rechecked.",
+      "evidence": [
+        "g4/G4-ANCHOR-RESEARCH.json evidence_hashes.raw_files 11/11 exist and actual sha256 equals recorded actual_sha256 and expected_sha256; 59 quote hashes recorded.",
+        "G4-DISPOSITION keeps every mechanism at STRONG_ANCHOR_CANDIDATE_PENDING_SECOND_SEAT_COUNTERSIGN with claim_ceiling_after=DESIGN_ONLY and documents strict-window fallback to NO_EXTERNAL_ANCHOR."
+      ],
+      "disposition": "note_only"
+    },
+    {
+      "id": "N-12",
+      "issue": "Environment observation, not attributed to Track2: SWNF_Workspace/TRACK3-EXTRACTION-BASELINE-2026-12-28/evidence/residual-ledger.json was modified at 2026-12-29 01:26:18 local by Track3 activity.",
+      "evidence": [
+        "File content is Track3's own residual ledger (v1.1 sync, last_evaluated_at 17:26:18Z, proposer T3-MAIN-CODEX); Track2 harness/scaffold write-site scan shows writes only under the Track2 session dir, temp dirs and the planned shared-receipt append.",
+        "All Track3 hashes cited by fabric/TRACK3-INTERFACE.json still match: manifest 522484a2..., handoff d6abeebe..., owner acceptance receipt 8f5faa80..., conflicts 7c42272a... with 16/16 rows status RESOLVED."
+      ],
+      "disposition": "note_only"
+    },
+    {
+      "id": "N-13",
+      "issue": "holon/E1-HOLON-RESULT.json residual block uses key 'trigger_condition' instead of the frozen residual key 'trigger'; the file predates residual-schema normalization and is not the ledger entry.",
+      "evidence": [
+        "control/RESIDUAL-CATEGORIES.json required_fields=[impact, trigger, due_date, compensation]; ledger R-T2V2-03 uses those exactly for the same E1 NOT_RUN residual.",
+        "holon/E1-HOLON-RESULT.json residual={id: R-E1-01, impact, trigger_condition, due_date, compensation}."
+      ],
+      "disposition": "note_only"
+    }
+  ],
+  "round1_fix_verification": [
+    {
+      "finding": "F-01",
+      "status": "FIXED",
+      "evidence": "supply-v2/TRACK1-HANDOFF-ENVELOPE.json now has item_count=47, effective_count=47, raw_valid_count=47, manifest_entry_count=47; subject_sha256 and manifest_sha256 equal actual sha256 of SUPPLY-MANIFEST.json f3e304067b339aaa6bbb5c031dfda36620bce154755aa24f0e38baab4099f1c1; adapter_digest 690de3dee83aacad1e4c4a270994c0d872d699a3329fc80682168a016e620ce1 equals recomputed sha256(subject_sha256 + ':47'); scaffold/fabric_adapter.py to_handoff resolves effective_count -> raw_valid_count -> len(entries); 'python -B scaffold/cli.py verify-supply --manifest supply-v2/SUPPLY-MANIFEST.json' returned ok=true, entries_checked=47, unique_quotes=47, errors=[]; pre-fix item_count=0 envelope archived at archive/review-round1/TRACK1-HANDOFF-ENVELOPE-item_count0.json."
+    },
+    {
+      "finding": "F-02",
+      "status": "FIXED",
+      "evidence": "acceptance/AC-166-FINAL-SUMMARY.json (generated 2026-12-28T18:00:21.569319Z) reports frozen_track2_applicable_denominator=35, pass=33, fail=0, not_run=2, acceptance_complete_on_frozen_track2_denominator=false; EXIT-GATE.json generated 18:00:21.679661Z (after the summary); HANDOFF-S2-S3.md section 8, EXIT-GATE MP-08 and CLOSEOUT.md all state 35 applicable / PASS 33 / FAIL 0 / NOT_RUN 2; the two NOT_RUN rows are AC-E12-R021 and AC-SUNF-R034 ('independent review not completed yet'); MP-08 stays PENDING_REVIEW_OR_NOT_RUN. Scan of current .md/.json/.tsv (excluding archive and historical round-1 review files) finds no remaining 0/0/0 acceptance claim."
+    },
+    {
+      "finding": "F-03",
+      "status": "FIXED",
+      "evidence": "supply-v2/SUPPLY-GATE-SUMMARY.json gate_version='E12-TRACK2-SEMANTIC-GATE/2.1.0', item_count=47, final_pass_count=47; all 47 gate results and all 47 items carry gate_version 2.1.0 and criteria_sha256 4020f3ae4ba8b9a300cd26b79fecea865d3f431361314b14a8f07bd3a084f82b equal to sha256(canonical control/SEMANTIC-GATE-SPEC.json); harness/finalize_supply.py imports scaffold.semantic_gate.GATE_VERSION; SUPPLY-MANIFEST reports.gate_summary.sha256 equals the actual file hash; evidence/ADDITIVE-REVIEW.json cites no 2.0.0 summary; old report archived at archive/review-round1/SUPPLY-GATE-SUMMARY-2.0.0.json."
+    }
+  ],
+  "round1_nonblocking_checks": [
+    {
+      "round1_id": "N-01",
+      "status": "UNCHANGED_BY_DESIGN",
+      "evidence": "plus1 independent_acceptance flags unchanged (see N-02); local role and TEST_ENV_ONLY/DESIGN_ONLY/PENDING_OWNER ceilings prevent any promotion claim."
+    },
+    {
+      "round1_id": "N-02",
+      "status": "FIXED",
+      "evidence": "dictionary/TERM-ALIGNMENT.json now 8/47 ALIGNED_TO_DICTIONARY and 39/47 NEW_TERM_PENDING_REVIEW; matches are verbatim substrings of pinned quote_text only (single-char core terms need standalone boundaries); method declared as lexical candidate aid, not semantic or authority proof; old substring report archived at archive/review-round1/TERM-ALIGNMENT-REPORT-substring.json (13 aligned before)."
+    },
+    {
+      "round1_id": "N-03",
+      "status": "UNCHANGED_BY_DESIGN",
+      "evidence": "aggregate local checks remain declared in R-T2V2-08 (text updated); AC summary keeps full_ambp_product_acceptance_claimed=false; see N-04."
+    },
+    {
+      "round1_id": "N-04",
+      "status": "FIXED",
+      "evidence": "ledger/RESIDUAL-LEDGER.json required_fields=[impact, trigger, due_date, compensation]; all 13 entries nonempty and categories only from control/RESIDUAL-CATEGORIES.json (R-T2V2-13 now UNRESOLVED_FINDING); no trigger_condition key remains in the ledger."
+    },
+    {
+      "round1_id": "N-05",
+      "status": "FIXED_WITH_NOTE",
+      "evidence": "g4/G4-ANCHOR-RESEARCH.json carries evidence_hashes_snapshot_note marking the two stale input hashes as research-time snapshots not used for any G4 claim; G4-DISPOSITION.json regenerated; the two historical values remain (see N-05) and G4 stays DESIGN_ONLY 4/4."
+    },
+    {
+      "round1_id": "N-06",
+      "status": "PENDING_POST_REVIEW",
+      "evidence": "By design seal/restore/shared-receipt append follow review ACCEPT; no seal/ directory exists, TASKS T16=READY_FOR_SEAL, shared receipt account has 0 Track2 rows. See N-01 for pending-state label wording."
+    },
+    {
+      "round1_id": "N-07",
+      "status": "FIXED",
+      "evidence": "supply-v2/DIVERSITY-REPORT.json declares effective_n as a representation-sensitive conservative proxy and adds representation_sensitivity {primary_effective_n:42, quote_only_clusters_at_primary_threshold:47} plus threshold sensitivity 0.55..0.80; my independent recomputation reproduces 42 clusters, max 4, share 0.0851063829787234 and quote-only 47."
+    }
+  ],
+  "provenance": "SAME_SESSION_FRESH_CONTEXT_SUBAGENT",
+  "external_independent": false,
+  "model_family_bounded": true,
+  "maker_reasoning_provided": false,
+  "self_assessment_used_as_evidence": false,
+  "scope_checked": [
+    "control standards: MUST-PASS.json, MUST-PASS-ADDENDUM-2026-12-28.json, SEMANTIC-GATE-SPEC.json, AC-APPLICABILITY-RULES.json, RESIDUAL-CATEGORIES.json, ADDITIVE-SCOPE-2026-12-28.json, COST-CEILING.json, DAG.tsv, GOAL_CARD.json, A0-A4-STATUS.json, GOAL.md, PLAN.md, TASKS.tsv, TASK-LIST.md",
+    "preflight: prior immutable 15/15, active 441/441, HANDOFF table 11/11, prior tree fingerprint, source pin 66 files + source tree digest, AES 1.1.2 tree fingerprint",
+    "anti-template negative tests: v1 shuffle rerun (old gate vs v2 gate), v2 mutation 18 classes rerun, v2 shuffle rerun, hidden-set seal/self-audit",
+    "AMBP continuation and 11+1 coverage: additive clauses not written into sealed library, batches 40+7, clause refs resolve, 4 typed deferrals P-B07/P-D09/P-D10/P-D11 deadline 2027-01-15, D2 NO_MAPPING 4/12",
+    "value-field fidelity: sealed library searched (no explicit Phi_De/value-field REQ/AC), additive 3 REQ + 3 AC, enforce_value_field gate/deduction/reviewer-fail implementation, weight 0, unit test with P-B04 VALUE_FIELD_GOVERNANCE, final supply applicability 0/47 disclosed",
+    "scaffold CLI and tests: version, verify-supply, verify-ledger, verify-value-field, decode-span two temp replays plus deferred-profile fail-closed negative, unit tests 12/12, consumer registry 27 declared/19 used with pins, removal conditions",
+    "supply-v2: all 47 items checked for required fields, exact source-line span text, quote/source sha256, consumer path/symbol/pin/version, interface equality, clause refs, ceilings; gate recomputation (final_verdict + output_digest); manifest report hashes; batches; v2 supersedes v1 and v1 preserved",
+    "diversity: independent recomputation of unique counts, TF CJK 2/3-gram + ASCII token cosine union-find clusters at 0.55..0.80, quote-only clustering, max share, effective n",
+    "dictionary layer: V5.5 seed actual extraction 356 rows rechecked term-at-line, declared 360 shortfall, unique terms, core overlay, HY-LTK candidate-only, quote-only term alignment",
+    "G4 four mechanisms and E1 HOLON: candidate anchors, DESIGN_ONLY ceilings, no self-promotion, second-seat/Owner countersign pending, raw-file hash recheck, E1 NOT_RUN with no local simulation",
+    "second-seat spot check raw artifacts: model observation deepseek-v4.1-flash, sample seal unchanged, raw sha256 bindings, first-pass and recheck counts, failure retention, cost accounting",
+    "166 AC inventory: rows, frozen denominator, status preservation, final results, traceability cross-check, open hold inventory, formal acceptance ceiling",
+    "docs-vs-summary consistency and overclaim scan across current artifacts; absence of stale 0/0/0 or gate 2.0.0 in current outputs",
+    "seal/restore/shared-receipt state: no seal/, shared receipt row count, write-path code review of harness/scaffold",
+    "owner boundary read-only checks: prior track2 dir tree hash + newest mtime, source tree hash + mtimes, AES tree hash + mtimes, Track3 referenced hashes, Track2 write-site scan"
+  ],
+  "artifacts_sampled": [
+    "GOAL.md, PLAN.md, TASKS.tsv, TASK-LIST.md, README.md, HANDOFF-S2-S3.md, EXIT-GATE.json, EXIT-GATE.md, CLOSEOUT.md",
+    "control/MUST-PASS.json, MUST-PASS-ADDENDUM-2026-12-28.json, SEMANTIC-GATE-SPEC.json, AC-APPLICABILITY-RULES.json, RESIDUAL-CATEGORIES.json, ADDITIVE-SCOPE-2026-12-28.json, COST-CEILING.json, DAG.tsv, GOAL_CARD.json, A0-A4-STATUS.json, SELECTION-V2.json",
+    "preflight/HASH-VERIFICATION.json, SOURCE-PIN.json, AES-FINGERPRINT.json",
+    "supply-v2: SUPPLY-MANIFEST.json, SUPPLY-RECEIPT.json, SUPPLY-GATE-SUMMARY.json, TRACK1-HANDOFF-ENVELOPE.json, FROZEN-FORMAT-V2.json, BUILD-REPORT.json, MUTATION-REPORT.json, SHUFFLE-REPORT.json, DIVERSITY-REPORT.json, DIVERSITY-CLUSTER-MAP.json, TERM-ALIGNMENT-REPORT.json, TARGET-74-RECEIPT.json, MILESTONE-40-RECEIPT.json, BATCH-01-40.json, BATCH-02-7.json, items/* (all 47), gate-results/* (all 47)",
+    "decoded-ambp: AMBP-CONTINUATION.json, AMBP-CONTINUATION.md, COVERAGE-11PLUS1-V2.json, D2-SCOPE-MAP.json, ADDITIVE-CLAUSES.json, VALUE-FIELD-ADDENDUM.json",
+    "dictionary: DICTIONARY-LAYER.json, DICTIONARY-TERMS.tsv, TERM-ALIGNMENT.json",
+    "g4/G4-DISPOSITION.json, G4-DISPOSITION.md, G4-ANCHOR-RESEARCH.json (hashes/summary/gaps sections)",
+    "holon/E1-HOLON-RESULT.json",
+    "checker: HIDDEN-SET.json, HIDDEN-SET-SEAL.json, HIDDEN-SET-SELF-AUDIT.json, SPOT-SAMPLE.json, SPOT-SAMPLE-SEAL.json, SPOT-SAMPLE-KEY.json, SEAT2-SPOT-FIRSTPASS-RESULT.json, SEAT2-SPOT-RECHECK-RESULT.json, SEAT2-SPOT-CLI-STDOUT.txt, SEAT2-SPOT-RECHECK-RAW.txt, TRACK1-CHECKER-ALIGNMENT.json",
+    "acceptance: AC-166-FINAL-SUMMARY.json, AC-166-FINAL-STATUS.tsv, AC-166-FINAL-TRACEABILITY.tsv, APPLICABLE-DENOMINATOR-FREEZE.json, AC-166-SUMMARY.json, OPEN-HOLD-INVENTORY.json, TRACK2-ORACLE-ROLLBACK.tsv",
+    "ledger: RESIDUAL-LEDGER.json, COST-LEDGER.json, RECEIPTS.jsonl, OPENCODE-GO-USAGE.json",
+    "evidence: E2E-RUN.json, FRESH-REPLAY.json, UNIT-TESTS.json, V1-SHUFFLE-NEGATIVE.json, ADDITIVE-REVIEW.json",
+    "scaffold: cli.py, common.py, semantic_gate.py, overlap_axes.py, profile_policy_kernel.py, fabric_adapter.py, receipt_ledger.py, CONSUMER-REGISTRY.json, REMOVAL-CONDITIONS.json, README.md",
+    "harness: finalize_closeout.py, finalize_supply.py, run_adversarial.py, build_diversity.py, run_track2_acceptance.py, preflight.py, seal_restore.py, append_shared_receipt.py, tests/test_scaffold_v2.py",
+    "fabric: FLYWHEEL-RETURN-INTERFACE.json, TRACK3-INTERFACE.json, FIVE-DOMAIN-RESPONSIBILITY-MAP.json",
+    "review: ROUND1-REJECTED-INDEPENDENT-REVIEW.json/.md, RCA-ROUND1.json (claims only), PROVISIONAL-AUDIT.json, PROVISIONAL-74.json (structure)",
+    "archive/review-round1: TRACK1-HANDOFF-ENVELOPE-item_count0.json, SUPPLY-GATE-SUMMARY-2.0.0.json, SUPPLY-MANIFEST-before-review-fixes.json, TERM-ALIGNMENT-REPORT-substring.json, INDEPENDENT-REVIEW-ROUND1.json/.md",
+    "read-only externals: ../track2-e12-decode-2026-12-28 (tree + clause-library/CLAUSE_LIBRARY.json), ../../source (66 files), AES plugin 1.1.2 tree, SWNF_Workspace/TRACK3-EXTRACTION-BASELINE-2026-12-28 (referenced files + conflicts-v1.tsv), SWNF_Workspace/SHARED-RECEIPT-ACCOUNT.jsonl, SWNF GENIE gen1 src tree listing"
+  ],
+  "commands_run": [
+    "python -B scaffold/cli.py version -> exit 0 (scaffold 2.0.0, gate 2.1.0)",
+    "python -B scaffold/cli.py verify-supply --manifest supply-v2/SUPPLY-MANIFEST.json -> exit 0, ok=true, entries_checked=47, unique_quotes=47, ledger chain ok tail e939bfc6...",
+    "python -B scaffold/cli.py verify-ledger -> exit 0, RECEIPT_CHAIN_OK, 47 entries",
+    "python -B scaffold/cli.py verify-value-field -> exit 0, items=47, applicable_value_field_items=0, violations=[]",
+    "python -B scaffold/cli.py decode-span --profile P-B01 --mechanism NON_EQUIVALENCE_GUARD --source-file <global blueprint> --line 2945 --seq 1 --out-dir <temp>/run1 and /run2 -> exit 0/0, identical item sha256 d00f0bbc... and identical gate output_digest 917600cd...; temp removed",
+    "python -B scaffold/cli.py decode-span --profile P-D11 --mechanism MATH_DOMAIN_GUARD ... --out-dir <temp>/neg -> exit 2, FAIL_CLOSED_CLI_ERROR PROFILE_NOT_VERIFIED_OR_UNKNOWN:P-D11, 0 files written; temp removed",
+    "python -B -m unittest discover -s harness/tests -p test_*.py -v -> Ran 12 tests OK",
+    "read-only Python recomputation scripts: prior tree fingerprint + CLOSEOUT-RECEIPT immutable/active hashes + HANDOFF table; source 66-file pin and source tree digest; AES tree digest; manifest reports/item/gate hashes; TRACK1 envelope adapter_digest; gate_item() for all 47 items vs stored final_verdict/output_digest; item field/span/quote/source/consumer-pin/interface checks; receipt hash chain; diversity clustering and threshold/quote-only recompute; term alignment inspection; clause library value-field search; dictionary term-at-line recheck; residual schema check; AC/TSV/traceability cross-check; open-hold check; cost arithmetic; G4/E1/hidden-set/spot-sample seals and raw hashes; Track3 referenced hash checks; risky-claim scan",
+    "read-only Python rerun of harness.run_adversarial.load_items/run_mutations/run_v2_shuffle (846/846 killed, shuffle pass 0.0) and run_v1_shuffle (old gate 74 FINAL_PASS, v2 gate 74 REJECT; gen1 src files/mtimes unchanged before/after)",
+    "PowerShell read-only scans: inventories and mtimes, stale-count/2.0.0/overclaim greps, prior-dir/source/AES/Track3 recent-mtime checks, shared receipt row inspection, seal/ existence check"
+  ],
+  "recomputed_metrics": {
+    "prior_immutable_checks": {
+      "passed": 15,
+      "total": 15
+    },
+    "prior_active_checks": {
+      "passed": 441,
+      "total": 441
+    },
+    "prior_handoff_table_checks": {
+      "passed": 11,
+      "total": 11
+    },
+    "prior_dir_file_count": 847,
+    "prior_tree_sha256": "482b0e95e573faf7267bf857c24d19c350cfdb32f02e4210dd9612cfa28295f3",
+    "prior_dir_newest_mtime_local": "2026-12-28T23:24:37",
+    "source_files_pinned": 66,
+    "source_hash_or_size_mismatches": 0,
+    "source_tree_sha256": "b3d638b176b86c222c8630e03077af0c4a6ef6d1692bfc11c63b573fd4a5b69b",
+    "source_total_bytes": 43448566,
+    "source_unresolved_locator_warnings": 0,
+    "aes_tree_files": 824,
+    "aes_tree_sha256": "79ec9ae6adc9476f8ec15fe2c6ed911728ab6dc309d960614b2db021ce23ddbf",
+    "aes_tree_matches_preflight": true,
+    "manifest_sha256": "f3e304067b339aaa6bbb5c031dfda36620bce154755aa24f0e38baab4099f1c1",
+    "manifest_reports_hash_matches": {
+      "matched": 8,
+      "total": 8
+    },
+    "manifest_entry_item_or_gate_hash_mismatches": 0,
+    "manifest_format_ref_sha_match": true,
+    "track1_envelope_item_count": 47,
+    "track1_envelope_adapter_digest": "690de3dee83aacad1e4c4a270994c0d872d699a3329fc80682168a016e620ce1",
+    "track1_envelope_adapter_digest_recomputed_match": true,
+    "supply_effective_count": 47,
+    "supply_raw_valid_count": 47,
+    "supply_unique_quotes": 47,
+    "supply_unique_locators": 47,
+    "supply_unique_mechanisms": 19,
+    "supply_unique_consumers": 19,
+    "supply_profiles": 8,
+    "supply_item_field_span_digest_issues": 0,
+    "supply_item_consumer_pin_mismatches": 0,
+    "gate_results_final_pass": 47,
+    "gate_results_gate_version_counts": {
+      "E12-TRACK2-SEMANTIC-GATE/2.1.0": 47
+    },
+    "gate_criteria_sha256": "4020f3ae4ba8b9a300cd26b79fecea865d3f431361314b14a8f07bd3a084f82b",
+    "gate_criteria_sha256_equals_canonical_spec": true,
+    "gate_independent_recompute_output_digest_matches": 47,
+    "gate_independent_recompute_final_verdict_matches": 47,
+    "supply_gate_summary_gate_version": "E12-TRACK2-SEMANTIC-GATE/2.1.0",
+    "mutation_classes": 18,
+    "mutations_tested": 846,
+    "mutations_killed": 846,
+    "mutation_kill_rate": 1.0,
+    "mutation_survivors": 0,
+    "shuffle_v2_pass_rate": 0.0,
+    "shuffle_v2_all_rejected": true,
+    "v1_shuffle_specs": 74,
+    "v1_old_gate_final_pass": 74,
+    "v1_v2_gate_reject": 74,
+    "diversity_clusters": 42,
+    "effective_n": 42,
+    "diversity_max_cluster_size": 4,
+    "diversity_max_cluster_share": 0.0851063829787234,
+    "quote_only_clusters_at_0_65": 47,
+    "diversity_threshold_sensitivity": {
+      "0.55": 33,
+      "0.6": 40,
+      "0.65": 42,
+      "0.7": 44,
+      "0.75": 44,
+      "0.8": 46
+    },
+    "coverage_cells_total": 12,
+    "coverage_verified_cells": 8,
+    "coverage_typed_deferrals": 4,
+    "coverage_unprocessed_cells": 0,
+    "coverage_items_five_of_five": 47,
+    "typed_deferral_deadlines": {
+      "P-B07": "2027-01-15",
+      "P-D09": "2027-01-15",
+      "P-D10": "2027-01-15",
+      "P-D11": "2027-01-15"
+    },
+    "d2_profiles_total": 12,
+    "d2_profiles_mapped": 8,
+    "d2_profiles_no_mapping": 4,
+    "d2_no_mapping_ratio": 0.3333333333333333,
+    "clause_refs_distinct_used": 39,
+    "clause_refs_unresolved": 0,
+    "clause_refs_additive_used": 0,
+    "sealed_clause_library_sha256": "90f92f6170a28ab5f6d090a4093369588b237247e451fadd72425c7630854f50",
+    "sealed_clause_library_counts": {
+      "requirements": 166,
+      "acceptance_cases": 166,
+      "work_packages": 46,
+      "open_holds": 12,
+      "total_clause_entries": 390
+    },
+    "sealed_library_modified_during_session": false,
+    "v55_seed_table_rows": 356,
+    "v55_seed_declared_label": 360,
+    "v55_v4_inherited_rows": 300,
+    "v55_increment_rows": 56,
+    "dictionary_unique_surface_terms": 335,
+    "dictionary_entries_term_at_line_verified": {
+      "ok": 356,
+      "total": 356
+    },
+    "dictionary_corpus_pinned_file_hashes_match": {
+      "ok": 4,
+      "total": 4
+    },
+    "dictionary_core_overlay_terms": 9,
+    "term_alignment_aligned_items": 8,
+    "term_alignment_new_term_pending_items": 39,
+    "consumer_registry_declared": 27,
+    "consumer_registry_used_by_supply": 19,
+    "consumer_registry_missing": 0,
+    "consumer_registry_pin_mismatches": 0,
+    "consumer_registry_all_callable": true,
+    "value_field_sealed_library_explicit_req_or_ac": 0,
+    "value_field_additive_requirements": 3,
+    "value_field_additive_acceptance_cases": 3,
+    "value_field_applicable_supply_items": 0,
+    "value_field_item_weight_zero_count": 47,
+    "acceptance_applicable_denominator": 35,
+    "acceptance_not_in_scope": 131,
+    "acceptance_pass": 33,
+    "acceptance_fail": 0,
+    "acceptance_not_run": 2,
+    "acceptance_not_run_ids": [
+      "AC-E12-R021",
+      "AC-SUNF-R034"
+    ],
+    "acceptance_complete": false,
+    "acceptance_rows_status_at_freeze_not_run": 166,
+    "acceptance_rows_executable_ac_test_exists_false": 166,
+    "acceptance_traceability_rows": 166,
+    "acceptance_traceability_vs_status_mismatches": 0,
+    "open_holds": 12,
+    "open_holds_closed": 0,
+    "residual_entries": 13,
+    "residual_categories_all_allowed": true,
+    "residual_four_fields_all_nonempty": true,
+    "local_work_units": 8819,
+    "internal_work_units_ceiling": 12000,
+    "cost_components_sum_equals_total": true,
+    "second_seat_invocations": 3,
+    "second_seat_models_observed": [
+      "deepseek-v4.1-flash"
+    ],
+    "second_seat_reported_cost_usd": 8.252693,
+    "second_seat_cost_arithmetic_ok": true,
+    "shared_go_units": 0,
+    "external_purchase_spend": 0,
+    "e2e_item_sha256": "d00f0bbbc95d389791e42d0e91121907809b54b2efb4c3f1d8c92d14e72b351e",
+    "e2e_gate_output_digest": "917600cd1cb7f788252347e0fbb10396f9066f44bfc37ce9d5a344c978dfc463",
+    "e2e_two_run_identical": true,
+    "e2e_negative_deferred_exit": 2,
+    "unit_tests": {
+      "ran": 12,
+      "ok": 12
+    },
+    "receipt_ledger_entries": 47,
+    "receipt_ledger_chain_ok": true,
+    "receipt_ledger_tail_digest": "e939bfc633ecd7ecbda00363ae9b5e76589aa09946e6163779eecf5e726ac671",
+    "receipt_ledger_vs_gate_mismatches": 0,
+    "g4_mechanisms": 4,
+    "g4_strong_anchor_candidates": 5,
+    "g4_all_claim_ceiling_after_design_only": true,
+    "g4_dual_promotion_allowed_any": false,
+    "g4_second_seat_reviewed": 0,
+    "g4_owner_countersigned": 0,
+    "g4_raw_files_hash_verified": {
+      "ok": 11,
+      "total": 11
+    },
+    "g4_evidence_file_snapshot_entries_current": 28,
+    "g4_evidence_file_snapshot_entries_stale_annotated": 2,
+    "e1_holon_status": "NOT_RUN",
+    "e1_groups_run": 0,
+    "e1_groups_total": 12,
+    "e1_drills_run": 0,
+    "e1_drills_total": 4,
+    "e1_local_simulation_used": false,
+    "hidden_set_cases": 30,
+    "hidden_set_known_bad": 24,
+    "hidden_set_positive_controls": 6,
+    "hidden_set_seal_sha256_match": true,
+    "hidden_set_self_audit_ok": true,
+    "spot_sample_seal_sha256_match": true,
+    "spot_sample_blind_sha256": "85021ca658c103bb9e5b3215a4925868c8d411a27ccb2e558c411d05b665a96d",
+    "spot_sample_key_sha256_match": true,
+    "spot_firstpass": {
+      "real_passed": 20,
+      "real_total": 20,
+      "bad_rejected": 8,
+      "bad_total": 10,
+      "raw_sha256_match": true
+    },
+    "spot_recheck": {
+      "real_passed": 16,
+      "real_total": 20,
+      "bad_rejected": 10,
+      "bad_total": 10,
+      "raw_sha256_match": true
+    },
+    "spot_sample_replaced_between_runs": false,
+    "track3_conflicts_total": 16,
+    "track3_conflicts_resolved": 16,
+    "track3_referenced_hashes_match": {
+      "manifest": true,
+      "handoff": true,
+      "owner_acceptance_receipt": true,
+      "conflicts_tsv": true
+    },
+    "docs_acceptance_values": {
+      "applicable": 35,
+      "pass": 33,
+      "fail": 0,
+      "not_run": 2
+    },
+    "docs_match_acceptance_summary": true,
+    "seal_dir_exists_at_review": false,
+    "round1_archived_review_identical_to_round1_files": true,
+    "stale_gate_2_0_0_references_in_current_artifacts": 0,
+    "stale_0_0_0_acceptance_references_in_current_docs": 0,
+    "shared_receipt_account_rows_observed": {
+      "first_check": 80,
+      "recheck": 81,
+      "concurrent_other_segment_append_local": "2026-12-29T02:20:27",
+      "concurrent_other_segment_id": "SWNF-GENIE-L1L2-L3-FLEET-2026-12-28",
+      "track2_segment_rows": 0
+    }
+  },
+  "limitations": [
+    "This is a same-session fresh-context subagent review, not external independent certification; provenance is SAME_SESSION_FRESH_CONTEXT_SUBAGENT with external_independent=false and model_family_bounded=true. MP-09 therefore remains bounded (residual R-T2V2-12).",
+    "No prior conversation was used. HANDOFF/EXIT-GATE/CLOSEOUT/GOAL/self-assessments were treated as claims and checked against raw artifacts. review/RCA-ROUND1.json was read only as a list of claims to verify and was not used as evidence.",
+    "External network was not used: the five G4 candidate anchors were not re-fetched or content-verified. Only internal hash consistency of recorded raw files (11/11) and the DESIGN_ONLY disposition (pending second-seat/Owner countersign) were checked.",
+    "Seal, restore-rerun and shared-receipt append are post-review actions and had not executed at review time: no seal/ directory exists and the shared receipt account contains zero Track2 rows. EXIT-GATE MP-10/seal strings and CLOSEOUT seal lines must be refreshed after the actual seal (see N-01).",
+    "Formal AMBP product acceptance (166 AC), Track1 shadow measurement/interception, ACC-2/Gen2, SUNF assembly, external publication, spend and credentials were not performed and are not claimed by this review.",
+    "review/PROVISIONAL-AUDIT.json (the fresh-context audit that selected 47 of 74) has no model/provenance metadata; the selection is consistent (47/47 audit-PASS ids) but the audit's semantic quality was not independently re-authenticated.",
+    "Semantic entailment of mechanism assignments is a judgment; GATE C1 is deterministic regex/term based. Spot reading of all 47 quote/mechanism pairs found most mappings plausible but a few loose (e.g. final CAND-E12V2-003 JIT-organization quote under NON_EQUIVALENCE_GUARD); covered by DESIGN_ONLY/TEST_ENV_ONLY ceilings and residuals R-T2V2-13 / R-T2V2-04.",
+    "Absence of writes outside the session cannot be proven absolutely; it was checked indirectly (prior track dir tree hash and mtime, source 66-file pin and mtimes, AES tree hash and mtimes, shared receipt account rows, and a write-site scan of harness/scaffold code). A Track3 baseline evidence file (residual-ledger.json) was modified concurrently by Track3 activity; Track2 code has no write path there (N-12).",
+    "All reviewer reruns used python -B with PYTHONDONTWRITEBYTECODE=1 and temp directories under the user temp path; temp directories were removed. No file in the session other than the two review files was written by this reviewer.",
+    "The shared receipt account is a live shared file written by other sessions: it grew from 80 to 81 rows during this review (new row belongs to segment SWNF-GENIE-L1L2-L3-FLEET-2026-12-28, added 2026-12-29T02:20:27, not Track2). Track2 segment rows remain 0."
+  ],
+  "workflow_state_observations": {
+    "expected_pre_acceptance_state": "docs composed from current acceptance summary: 35 applicable / 33 PASS / 0 FAIL / 2 NOT_RUN (AC-E12-R021, AC-SUNF-R034)",
+    "observed": "matches expected; MP-08=PENDING_REVIEW_OR_NOT_RUN, MP-09=PENDING, overall=TRACK2_V2_DRAFT_PENDING_REVIEW, final_status=TRACK2_V2_IN_PROGRESS",
+    "acceptance_rerun_dependency": "harness/run_track2_acceptance.py sets AC-E12-R021 and AC-SUNF-R034 from review_ok(): verdict==ACCEPT and blocking_finding_count==0 in review/INDEPENDENT-REVIEW.json. With this ACCEPT the rerun should yield 35 PASS / 0 FAIL / 0 NOT_RUN. That rerun was not executed by this reviewer.",
+    "post_review_sequence_required": [
+      "rerun acceptance (harness/run_track2_acceptance.py)",
+      "recompose docs (harness/finalize_closeout.py) so HANDOFF/EXIT-GATE/CLOSEOUT reflect the rerun counts and the ACCEPT verdict with provenance SAME_SESSION_FRESH_CONTEXT_SUBAGENT / external_independent=false",
+      "run seal/restore (harness/seal_restore.py) and then recompose or update MP-10 / seal fields so they show the actually sealed state rather than the pending-branch strings",
+      "append only the Track2 segment to SWNF_Workspace/SHARED-RECEIPT-ACCOUNT.jsonl (harness/append_shared_receipt.py) and land seal/SHARED-RECEIPT-ACCOUNT-APPEND.json",
+      "do not alter archived round-1 review copies, the prior track2-e12-decode directory, source originals, AES core, Track1 GENIE/fabric or Track3 baseline"
+    ]
+  },
+  "review_boundary": "Read-only review except writing review/INDEPENDENT-REVIEW.json and review/INDEPENDENT-REVIEW.md. No AES core, source original, prior track2-e12-decode-2026-12-28 file, Track1 GENIE/fabric, Track3 baseline, SUNF asset, registry or other session file was modified. No credentials, spend, external publication, UAC, ACC-2/Gen2 or SUNF assembly. This verdict is a same-session fresh-context subagent verdict, not an external independent certification or owner acceptance; claim ceiling remains TEST_ENV_ONLY, supply ceiling DESIGN_ONLY and owner_acceptance PENDING_OWNER."
+}

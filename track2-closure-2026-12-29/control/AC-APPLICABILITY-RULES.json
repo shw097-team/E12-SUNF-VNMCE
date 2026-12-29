@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "kind": "E12_TRACK2_V2_AC_APPLICABILITY_RULES",
+  "frozen_at_local": "2026-12-28T23:35:00+08:00",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "rule_order": [
+    "If acceptance case tests formal product Runtime, SUNF assembly, ACC-2/Gen2, external publication, credentials, L3-L5/HY private corpus, or production qualification/release -> NOT_IN_TRACK2_SCOPE; preserve HOLD/FAIL-CLOSED.",
+    "If acceptance case tests E12 decode AMBP continuation, clause library reference, span/digest binding, 11+1 coverage, semantic GATE, supply v2, diversity/mutation, G4 anchor/disposition, E1 HOLON track2, receipt ledger or handoff -> TRACK2_APPLICABLE and must have an executed track2 test/result or explicit residual.",
+    "If scope is ambiguous -> UNKNOWN_DEFAULT_NOT_CLAIMED and independent reviewer decides; disputed defaults to false-completion grade."
+  ],
+  "completion_policy": "Applicable AC with NOT_RUN means acceptance is not complete; report denominator and counts honestly. 166 baseline all-NOT_RUN is preserved separately.",
+  "independent_final_authority": "fresh-context reviewer or second seat; maker cannot self-promote"
+}

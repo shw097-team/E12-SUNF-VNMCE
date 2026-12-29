@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "kind": "E12_TRACK2_EXTERNAL_REVIEW_RCA_LOOP",
+  "generated_at_utc": "2026-12-29T02:25:16.216926Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "review_ref": {
+    "path": "review/EXTERNAL-SECOND-SEAT-REVIEW.json",
+    "sha256": "bf38691d25cc923f0b7f5929570b9ddd17d1221439a9c58a92f68acd935f9665"
+  },
+  "rounds": 3,
+  "max_rounds": null,
+  "blocking_finding_count": 0,
+  "prior_blocking_finding_ids": [
+    "F-01",
+    "F-01"
+  ],
+  "blocking_findings_resolved": 2,
+  "all_blocking_resolved": true,
+  "history": [
+    {
+      "round": 1,
+      "attempt_label": "ATTEMPT-01",
+      "verdict": "REJECT",
+      "blocking_finding_count": 1,
+      "non_blocking_finding_count": 0,
+      "finding_ids": [
+        "F-01"
+      ],
+      "action": "REJECTED_BLOCKING_REPAIRED_AND_FRESH_REVERIFIED",
+      "attempt_metadata_ref": "review/attempts/ATTEMPT-01/ATTEMPT-METADATA.json"
+    },
+    {
+      "round": 2,
+      "attempt_label": "ATTEMPT-02",
+      "verdict": "REJECT",
+      "blocking_finding_count": 1,
+      "non_blocking_finding_count": 0,
+      "finding_ids": [
+        "F-01"
+      ],
+      "action": "REJECTED_BLOCKING_REPAIRED_AND_FRESH_REVERIFIED",
+      "attempt_metadata_ref": "review/attempts/ATTEMPT-02/ATTEMPT-METADATA.json"
+    },
+    {
+      "round": 3,
+      "attempt_label": "ATTEMPT-03",
+      "verdict": "ACCEPT",
+      "blocking_finding_count": 0,
+      "non_blocking_finding_count": 1,
+      "finding_ids": [
+        "F-01"
+      ],
+      "action": "NO_REPAIR_REQUIRED",
+      "raw_ref": "review/EXTERNAL-SECOND-SEAT-RAW.txt"
+    }
+  ],
+  "repairs": [
+    {
+      "finding_id": "F-01",
+      "prior_attempt": "ATTEMPT-01",
+      "prior_finding": "The already-produced closure narrative artifacts carry stale pre-refresh metrics that contradict the current raw artifacts and include a false exit-gate completion statement. EXIT-GATE.json, HANDOFF-S2-S3.md, and CLOSEOUT.md report the S3 dry-run as 22/22 checks with 20 declared gaps and 175 assembly-manifest files, Track2 acceptance as 30 PASS / 3 FAIL / 2 NOT_RUN, and MUST-PASS as 0/33 PASS; HANDOFF-S2-S3.md section 14 additionally states 'all exit gates passed' ('全部出口門已過'). The current raw artifacts instead report dry-run 17/17 checks with 10 declared gaps and 36 manifest inputs, acceptance 33 PASS / 0 FAIL / 2 expected NOT_RUN on denominator 35, MUST-PASS 26 PASS / 7 FAIL with all_pass=false, and EXIT-GATE.json itself sets all_exit_gates_pass=false and final_status=TRACK2_CLOSURE_NOT_CLOSED.",
+      "remediation": "Narrative generator made conditional and top-level docs regenerated from current raw artifacts; prior attempt retained; fresh review re-verified.",
+      "verified_by_fresh_review": true,
+      "verification_attempt": "ATTEMPT-03"
+    },
+    {
+      "finding_id": "F-01",
+      "prior_attempt": "ATTEMPT-02",
+      "prior_finding": "The current exit gate reports the combined archive preflight-plus-final-hash check as PASS, and HANDOFF-S2-S3.md section 1 says the start and closing checks both matched, even though the final archive hash has not run: final_tree is null, archive_final_tree_sha256 is null, the cited preflight/ARCHIVE-HASH-FINAL.json does not exist, and section 14 of the same handoff records the closing tree as None. This is a false completion status for a mandatory gate in an already-produced artifact. Final-hash verification is an expected post-review step and must remain FAIL/pending rather than PASS.",
+      "remediation": "Narrative generator made conditional and top-level docs regenerated from current raw artifacts; prior attempt retained; fresh review re-verified.",
+      "verified_by_fresh_review": true,
+      "verification_attempt": "ATTEMPT-03"
+    }
+  ],
+  "non_blocking_dispositions": [
+    {
+      "id": "F-01",
+      "severity": "NON_BLOCKING",
+      "area": "handoff rendering / supply receipt field name",
+      "disposition": "ACKNOWLEDGED_NON_BLOCKING_FIXED_IN_FINAL_DOCS",
+      "note": "HANDOFF-S2-S3.md line 8 renders the supply receipt's mutation status as 'mutation `None`/`True`'. The generator reads SUPPLY-RECEIPT key 'mutation_killed', which the receipt does not contain, so the first value renders None. This is a cosmetic template-field mismatch, not a false completion claim: the raw receipt has mutation_kill_rate 1.0 and mutation_all_killed true, and HANDOFF section 2 / MUST-PASS report 2760/2760 killed.",
+      "final_docs_fix": "HANDOFF-S2-S3.md now renders SUPPLY-RECEIPT mutation_kill_rate and mutation_all_killed instead of the nonexistent mutation_killed key."
+    }
+  ],
+  "owner_acceptance": "PENDING_OWNER",
+  "boundary": "RCA loop records external-review findings and dispositions; it does not itself promote, assemble, or accept on behalf of Owner."
+}

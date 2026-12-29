@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "kind": "E12_TRACK2_EXTERNAL_REVIEW_ATTEMPT_RECORD",
+  "attempt_label": "ATTEMPT-02",
+  "archived_at_utc": "2026-12-29T02:18:17.319906Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "verdict": "REJECT",
+  "blocking_finding_count": 1,
+  "non_blocking_finding_count": 0,
+  "findings": [
+    {
+      "id": "F-01",
+      "severity": "BLOCKING",
+      "area": "archive final-hash gate / exit-gate-handoff consistency",
+      "finding": "The current exit gate reports the combined archive preflight-plus-final-hash check as PASS, and HANDOFF-S2-S3.md section 1 says the start and closing checks both matched, even though the final archive hash has not run: final_tree is null, archive_final_tree_sha256 is null, the cited preflight/ARCHIVE-HASH-FINAL.json does not exist, and section 14 of the same handoff records the closing tree as None. This is a false completion status for a mandatory gate in an already-produced artifact. Final-hash verification is an expected post-review step and must remain FAIL/pending rather than PASS.",
+      "evidence": "EXIT-GATE.json:27-30,209-210; HANDOFF-S2-S3.md:18,158; preflight/ARCHIVE-HASH-FINAL.json absent (Glob); preflight/ARCHIVE-HASH-VERIFICATION.json verifies only the preflight snapshot. harness/build_docs_v3.py:88 uses an OR that lets preflight=true make archive_ok true while the final hash is absent."
+    }
+  ],
+  "required_fixes": [
+    "Set EG-01 to FAIL/pending and do not cite preflight/ARCHIVE-HASH-FINAL.json while it is absent; pass EG-01 only after the post-review final archive hash file exists and matches the 1032-file tree.",
+    "Regenerate HANDOFF-S2-S3.md section 1 from final-verification state, removing the 'start and close both match' sentence until the closing tree is non-null, so section 1 agrees with section 14 and EXIT-GATE."
+  ],
+  "reviewed_claims": {
+    "archive": "PASS",
+    "supply": "PASS",
+    "spot_check": "PASS",
+    "hidden_set": "PASS",
+    "g4": "PASS",
+    "e1": "PASS",
+    "value_field_terms_v55_deferral": "PASS",
+    "shadow": "PASS",
+    "s3_prep": "PASS",
+    "acceptance_holds": "PASS"
+  },
+  "raw_path": "review/attempts/ATTEMPT-02/EXTERNAL-SECOND-SEAT-RAW.txt",
+  "raw_sha256": "bb05b261e177e8d29715b14f1d8c7270e7866e5a926f031b68f00dde292a69ae",
+  "retained_not_deleted": true,
+  "copied_files": [
+    "EXTERNAL-SECOND-SEAT-RAW.txt",
+    "EXTERNAL-SECOND-SEAT-STDERR.txt",
+    "EXTERNAL-SECOND-SEAT-EXIT.txt",
+    "EXTERNAL-SECOND-SEAT-REVIEW.json",
+    "INDEPENDENT-REVIEW.json",
+    "RCA-LOOP.json"
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "kind": "E12_TRACK2_HIDDEN_SET_ALIGNED_SEAL",
+  "aligned_set_path": "HIDDEN-SET-ALIGNED.json",
+  "hidden_set_path": "HIDDEN-SET-ALIGNED.json",
+  "aligned_set_sha256": "8ed2b2dd089ab26399cbe4e242ac5ecc83fdf6274cf3fa6af81f835b9a6f5692",
+  "aligned_set_bytes": 716809,
+  "hidden_set_sha256": "8ed2b2dd089ab26399cbe4e242ac5ecc83fdf6274cf3fa6af81f835b9a6f5692",
+  "hidden_set_bytes": 716809,
+  "created_at": "2026-12-29T01:04:16Z",
+  "sealed_before_gate_run": true,
+  "sealed_before_supply": true,
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "owner_acceptance": "PENDING_OWNER",
+  "authority_granted": false,
+  "release_eligible": false,
+  "gate_version_at_seal": "E12-TRACK2-SEMANTIC-GATE/3.0.0",
+  "model_version_at_seal": "E12-SEMANTIC-DECODER/3.0.0",
+  "purpose": "Schema-aligned hidden known-bad and positive-control answer set for Semantic GATE direct evaluation; independent of the maker pipeline.",
+  "counts": {
+    "total": 30,
+    "known_bad": 24,
+    "positive_controls": 6,
+    "failure_class_counts": {
+      "CONDITION_MANUAL_NO_ORACLE": 1,
+      "CONDITION_MISSING_PARAMS": 1,
+      "CONDITION_TAUTOLOGY": 1,
+      "CONDITION_UNKNOWN_CHECK_TYPE": 1,
+      "CONSUMER_PATH_MISSING": 2,
+      "CONSUMER_SYMBOL_MISSING": 2,
+      "MECHANISM_CONTRADICTS_QUOTE": 4,
+      "POSITIVE_CONTROL": 6,
+      "SHUFFLE_MECHANISM_MISMATCH": 1,
+      "SHUFFLE_PROFILE_MISMATCH": 1,
+      "TEMPLATE_BOILERPLATE": 1,
+      "TEMPLATE_GENERIC_BLOCK": 2,
+      "TEMPLATE_PLACEHOLDER": 1,
+      "WRONG_QUOTE_DIGEST": 1,
+      "WRONG_QUOTE_DIGEST_SWAPPED": 1,
+      "WRONG_QUOTE_SOURCE_FILE": 1,
+      "WRONG_QUOTE_SPAN_SHIFT": 1,
+      "WRONG_QUOTE_TEXT_PARAPHRASED": 1,
+      "WRONG_QUOTE_TEXT_TRUNCATED": 1
+    }
+  },
+  "prior_provenance": {
+    "prior_hidden_set_path": "archive/prior-hidden/HIDDEN-SET.json",
+    "prior_hidden_set_sha256": "a9e6fe8e89b0341e49e86e43cb6fa269dba7c20472e81b23e8f1da7a813e7855",
+    "prior_hidden_set_bytes": 72916,
+    "prior_hidden_seal_sha256": "aec4abbcc2be5a17c910138b65ad8d89cc89d1a3ea7dfe1ef15232dbbac4618b",
+    "prior_eval_script_sha256": "8ee98938abb12b3091c21cf24701841ea3e667484e933678946c6e1996f268a4"
+  },
+  "builder": {
+    "path": "build_aligned_hidden_set.py",
+    "sha256": "9232c209607b0e9f5e4e45e55a5a4380938c096004f123eeb41c15ed052c995d"
+  },
+  "integrity_contract": {
+    "workspace_root": "C:/Projects/Agent_Workspace/E12 & SUNF-VNMCE_Workspace",
+    "path_resolution": "quote.source_file resolves under workspace/source; consumer.path resolves under track2-closure-2026-12-29.",
+    "quote_sha256_algorithm": "sha256(quote_text.encode('utf-8')).hexdigest()",
+    "quote_line_slicing": "read_text(encoding='utf-8-sig').splitlines()[start_line-1:end_line] joined by '\\n' with no trailing newline",
+    "expected_verdict_values": [
+      "PASS",
+      "REJECT"
+    ],
+    "gate_known_check_types": [
+      "CEILING_CHECK",
+      "CLAUSE_REFS_RESOLVE",
+      "CONSUMER_CAPABILITY",
+      "CONSUMER_INVOCATION",
+      "ENTAILMENT_FRAGMENTS_IN_QUOTE",
+      "ENTAILMENT_TERMS_IN_QUOTE",
+      "EXACT_SPAN_MATCH",
+      "FAILURE_MODE_GROUNDED",
+      "MECHANISM_COMPATIBLE_WITH_QUOTE",
+      "NORMATIVE_BOUNDARY_PRESENT"
+    ],
+    "evaluator_strips_answers_before_gate_call": true,
+    "evaluator_does_not_modify_hidden_set_or_seal": true
+  }
+}

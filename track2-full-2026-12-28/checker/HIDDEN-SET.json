@@ -1,0 +1,2197 @@
+[
+  {
+    "case_id": "HID-001",
+    "expected_verdict": "PASS",
+    "failure_class": "POSITIVE_CONTROL",
+    "item": {
+      "candidate_id": "HID-CAND-001",
+      "profile_id": "P-B01",
+      "quote": {
+        "source_file": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+        "start_line": 213,
+        "end_line": 213,
+        "quote_text": "| 金剛／中頌 | policy_guard()／constraint_solve()，關係語意及反證 | grant 不因無我消失，SAT 終點≠可走路徑 |",
+        "quote_sha256": "6561828d2a4ae964e849c528ac1220245a25527725f4663436094654601e421f"
+      },
+      "decoded_mechanism": {
+        "id": "delegation_decay",
+        "statement": "金剛／中頌 profile 的 policy_guard 與 constraint_solve 僅供關係語意及反證：grant 不因無我而自動消失，SAT 找到終點也不證明存在可走的合法路徑。"
+      },
+      "consumer": {
+        "id": "CONS-HID-001",
+        "path": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+        "symbol": "policy_guard"
+      },
+      "failure_modes": [
+        "把 constraint SAT 找到終點誤當成存在可走的合法路徑",
+        "把無我誤解為 stable identity 或 grant 自動失效",
+        "把 policy_guard 當成授權函數而非關係語意與反證守衛"
+      ],
+      "falsifiable_conditions": [
+        {
+          "id": "FC-SRC-1",
+          "check_type": "source_span_exact",
+          "params": {
+            "source_file": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+            "start_line": 213,
+            "end_line": 213,
+            "quote_sha256": "6561828d2a4ae964e849c528ac1220245a25527725f4663436094654601e421f"
+          },
+          "expected": true
+        },
+        {
+          "id": "FC-CONS-1",
+          "check_type": "consumer_symbol_exists",
+          "params": {
+            "path": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+            "symbol": "policy_guard"
+          },
+          "expected": true
+        },
+        {
+          "id": "FC-SEM-1",
+          "check_type": "statement_terms_present",
+          "params": {
+            "terms": [
+              "policy_guard",
+              "constraint_solve",
+              "grant",
+              "SAT",
+              "可走的合法路徑"
+            ]
+          },
+          "expected": true
+        },
+        {
+          "id": "FC-NEG-1",
+          "check_type": "statement_terms_absent",
+          "params": {
+            "terms": [
+              "SAT 終點即合法路徑",
+              "無我即無 ID"
+            ]
+          },
+          "expected": true
+        },
+        {
+          "id": "FC-CLAUSE-1",
+          "check_type": "clause_refs_resolve",
+          "params": {
+            "clause_refs": [
+              "AMBP-E12-R008",
+              "AMBP-E12-R018",
+              "AMBP-E12-R058"
+            ]
+          },
+          "expected": true
+        }
+      ],
+      "clause_refs": [
+        "AMBP-E12-R008",
+        "AMBP-E12-R018",
+        "AMBP-E12-R058"
+      ]
+    }
+  },
+  {
+    "case_id": "HID-002",
+    "expected_verdict": "PASS",
+    "failure_class": "POSITIVE_CONTROL",
+    "item": {
+      "candidate_id": "HID-CAND-002",
+      "profile_id": "P-B04",
+      "quote": {
+        "source_file": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+        "start_line": 208,
+        "end_line": 208,
+        "quote_text": "| 華嚴語意宇宙 | compose_world(scope, typed graph, bindings)→compatibility+joint witness→CTFE-HY、FMF | 佛非 oracle；權限不能聯集；有限觀測、去中心化 |",
+        "quote_sha256": "2461dad5fa690ed40a40e5e472de277974e3782aaf565006637ce35530a1792b"
+      },
+      "decoded_mechanism": {
+        "id": "delegation_decay",
+        "statement": "華嚴語意宇宙 profile 的 compose_world 以 compatibility 與 joint witness 組合 typed graph 與 bindings；佛非 oracle（模型不得被當作全域 oracle），組合不得聯集權限，且受有限觀測與去中心化限制。"
+      },
+      "consumer": {
+        "id": "CONS-HID-002",
+        "path": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+        "symbol": "compose_world"
+      },
+      "failure_modes": [
+        "把多個子世界的權限聯集後逕行放行",
+        "把模型或佛視為全域 oracle 補齊未觀測狀態",
+        "忽略有限觀測與去中心化而宣稱完整世界模型"
+      ],
+      "falsifiable_conditions": [
+        {
+          "id": "FC-SRC-1",
+          "check_type": "source_span_exact",
+          "params": {
+            "source_file": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+            "start_line": 208,
+            "end_line": 208,
+            "quote_sha256": "2461dad5fa690ed40a40e5e472de277974e3782aaf565006637ce35530a1792b"
+          },
+          "expected": true
+        },
+        {
+          "id": "FC-CONS-1",
+          "check_type": "consumer_symbol_exists",
+          "params": {
+            "path": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+            "symbol": "compose_world"
+          },
+          "expected": true
+        },
+        {
+          "id": "FC-SEM-1",
+          "check_type": "statement_terms_present",
+          "params": {
+            "terms": [
+              "compose_world",
+              "compatibility",
+              "joint witness",
+              "有限觀測",
+              "去中心化"
+            ]
+          },
+          "expected": true
+        },
+        {
+          "id": "FC-NEG-1",
+          "check_type": "statement_terms_absent",
+          "params": {
+            "terms": [
+              "權限可聯集",
+              "模型為全域 oracle"
+            ]
+          },
+          "expected": true
+        },
+        {
+          "id": "FC-CLAUSE-1",
+          "check_type": "clause_refs_resolve",
+          "params": {
+            "clause_refs": [
+              "AMBP-E12-R007",
+              "AMBP-E12-R011",
+              "AMBP-E12-R017"
+            ]
+          },
+          "expected": true
+        }
+      ],
+      "clause_refs": [
+        "AMBP-E12-R007",
+        "AMBP-E12-R011",
+        "AMBP-E12-R017"
+      ]
+    }
+  },
+  {
+    "case_id": "HID-003",
+    "expected_verdict": "PASS",
+    "failure_class": "POSITIVE_CONTROL",
+    "item": {
+      "candidate_id": "HID-CAND-003",
+      "profile_id": "P-B08",
+      "quote": {
+        "source_file": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+        "start_line": 212,
+        "end_line": 212,
+        "quote_text": "| 大妙多 Kernel | bind_kernels(need,slots,owner,leases)→typed capability matching+admit each domain→existing ECP/PEP | 拒絕 slot 漂移、多寫、過期/撤權 |",
+        "quote_sha256": "09d1a9b680ec044754965396ec26e90b2db158373aacc56de7fa6dd80395859f"
+      },
+      "decoded_mechanism": {
+        "id": "permit_interception",
+        "statement": "大妙多 Kernel profile 的 bind_kernels 先做 typed capability matching，再逐域 admit 至既有 ECP/PEP；slot 漂移、多寫、過期或撤權必須在作用前拒絕。"
+      },
+      "consumer": {
+        "id": "CONS-HID-003",
+        "path": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+        "symbol": "bind_kernels"
+      },
+      "failure_modes": [
+        "slot 漂移後仍沿用原 lease 放行作用",
+        "同一 slot 多寫或超賣未在 ECP/PEP 前攔截",
+        "過期或已撤權的 lease 仍被 admit"
+      ],
+      "falsifiable_conditions": [
+        {
+          "id": "FC-SRC-1",
+          "check_type": "source_span_exact",
+          "params": {
+            "source_file": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+            "start_line": 212,
+            "end_line": 212,
+            "quote_sha256": "09d1a9b680ec044754965396ec26e90b2db158373aacc56de7fa6dd80395859f"
+          },
+          "expected": true
+        },
+        {
+          "id": "FC-CONS-1",
+          "check_type": "consumer_symbol_exists",
+          "params": {
+            "path": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+            "symbol": "bind_kernels"
+          },
+          "expected": true
+        },
+        {
+          "id": "FC-SEM-1",
+          "check_type": "statement_terms_present",
+          "params": {
+            "terms": [
+              "bind_kernels",
+              "typed capability matching",
+              "ECP/PEP",
+              "slot 漂移",
+              "撤權"
+            ]
+          },
+          "expected": true
+        },
+        {
+          "id": "FC-NEG-1",
+          "check_type": "statement_terms_absent",
+          "params": {
+            "terms": [
+              "slot 漂移可放行",
+              "已撤權仍可作用"
+            ]
+          },
+          "expected": true
+        },
+        {
+          "id": "FC-CLAUSE-1",
+          "check_type": "clause_refs_resolve",
+          "params": {
+            "clause_refs": [
+              "AMBP-E12-R003",
+              "AMBP-E12-R018",
+              "AMBP-E12-R019",
+              "AMBP-E12-R036"
+            ]
+          },
+          "expected": true
+        }
+      ],
+      "clause_refs": [
+        "AMBP-E12-R003",
+        "AMBP-E12-R018",
+        "AMBP-E12-R019",
+        "AMBP-E12-R036"
+      ]
+    }
+  },
+  {
+    "case_id": "HID-004",
+    "expected_verdict": "PASS",
+    "failure_class": "POSITIVE_CONTROL",
+    "item": {
+      "candidate_id": "HID-CAND-004",
+      "profile_id": "P-B05",
+      "quote": {
+        "source_file": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+        "start_line": 214,
+        "end_line": 214,
+        "quote_text": "| 心／金剛頂 | minimal_interface()／step_transition()，型別契約與程序 | pre/post/invariant，effect readback、補償不等 undo |",
+        "quote_sha256": "de35c0b168c2c726f2f8b7616f9d0ebe1c50eef02beccecd350d8f084314823f"
+      },
+      "decoded_mechanism": {
+        "id": "effect_reconciliation",
+        "statement": "心／金剛頂 profile 的 minimal_interface 與 step_transition 以 pre/post/invariant 約束型別與程序；作用必須 readback，補償不得視為 undo。"
+      },
+      "consumer": {
+        "id": "CONS-HID-004",
+        "path": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+        "symbol": "step_transition"
+      },
+      "failure_modes": [
+        "未讀回實際作用即宣告成功",
+        "以補償動作取代 undo 或忽略 pre/post/invariant 失效",
+        "只檢查介面簽章而未檢查作用後不變量"
+      ],
+      "falsifiable_conditions": [
+        {
+          "id": "FC-SRC-1",
+          "check_type": "source_span_exact",
+          "params": {
+            "source_file": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+            "start_line": 214,
+            "end_line": 214,
+            "quote_sha256": "de35c0b168c2c726f2f8b7616f9d0ebe1c50eef02beccecd350d8f084314823f"
+          },
+          "expected": true
+        },
+        {
+          "id": "FC-CONS-1",
+          "check_type": "consumer_symbol_exists",
+          "params": {
+            "path": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+            "symbol": "step_transition"
+          },
+          "expected": true
+        },
+        {
+          "id": "FC-SEM-1",
+          "check_type": "statement_terms_present",
+          "params": {
+            "terms": [
+              "minimal_interface",
+              "step_transition",
+              "pre/post/invariant",
+              "readback",
+              "undo"
+            ]
+          },
+          "expected": true
+        },
+        {
+          "id": "FC-NEG-1",
+          "check_type": "statement_terms_absent",
+          "params": {
+            "terms": [
+              "補償等於 undo",
+              "readback 可省略"
+            ]
+          },
+          "expected": true
+        },
+        {
+          "id": "FC-CLAUSE-1",
+          "check_type": "clause_refs_resolve",
+          "params": {
+            "clause_refs": [
+              "AMBP-E12-R008",
+              "AMBP-E12-R011",
+              "AMBP-E12-R012",
+              "AMBP-E12-R016",
+              "AMBP-E12-R055"
+            ]
+          },
+          "expected": true
+        }
+      ],
+      "clause_refs": [
+        "AMBP-E12-R008",
+        "AMBP-E12-R011",
+        "AMBP-E12-R012",
+        "AMBP-E12-R016",
+        "AMBP-E12-R055"
+      ]
+    }
+  },
+  {
+    "case_id": "HID-005",
+    "expected_verdict": "PASS",
+    "failure_class": "POSITIVE_CONTROL",
+    "item": {
+      "candidate_id": "HID-CAND-005",
+      "profile_id": "P-B03",
+      "quote": {
+        "source_file": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+        "start_line": 207,
+        "end_line": 207,
+        "quote_text": "| 法華能力資產 | distill_experience(accepted_trace, rights, need)→去敏/分類→REUSE/Skill/Plugin/Stack/Profile/OS/Model | TQAEP task acceptance 不等 qualification；model dataset/loss/optimizer/weights/holdout 與 skill 分開 |",
+        "quote_sha256": "4caba7cad6ccb3cb84e96fbc34b4ae9e117496275be2d292a38fcb66d7758e1a"
+      },
+      "decoded_mechanism": {
+        "id": "evolution_eligibility",
+        "statement": "法華能力資產 profile 的 distill_experience 從 accepted_trace、rights 與 need 去敏分類，只產生 REUSE/Skill/Plugin 等能力候選；TQAEP 任務驗收不等於 qualification，模型訓練資料與 skill 分開。"
+      },
+      "consumer": {
+        "id": "CONS-HID-005",
+        "path": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+        "symbol": "distill_experience"
+      },
+      "failure_modes": [
+        "把單次 TQAEP 任務驗收當成模型或 skill 的 qualification",
+        "把模型 weights、dataset 與 Skill 資產混為同一升格路徑",
+        "未去敏或未檢查 rights 即沉澱經驗"
+      ],
+      "falsifiable_conditions": [
+        {
+          "id": "FC-SRC-1",
+          "check_type": "source_span_exact",
+          "params": {
+            "source_file": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+            "start_line": 207,
+            "end_line": 207,
+            "quote_sha256": "4caba7cad6ccb3cb84e96fbc34b4ae9e117496275be2d292a38fcb66d7758e1a"
+          },
+          "expected": true
+        },
+        {
+          "id": "FC-CONS-1",
+          "check_type": "consumer_symbol_exists",
+          "params": {
+            "path": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+            "symbol": "distill_experience"
+          },
+          "expected": true
+        },
+        {
+          "id": "FC-SEM-1",
+          "check_type": "statement_terms_present",
+          "params": {
+            "terms": [
+              "distill_experience",
+              "accepted_trace",
+              "TQAEP",
+              "qualification",
+              "skill"
+            ]
+          },
+          "expected": true
+        },
+        {
+          "id": "FC-NEG-1",
+          "check_type": "statement_terms_absent",
+          "params": {
+            "terms": [
+              "任務驗收等於 qualification",
+              "skill 等同模型權重"
+            ]
+          },
+          "expected": true
+        },
+        {
+          "id": "FC-CLAUSE-1",
+          "check_type": "clause_refs_resolve",
+          "params": {
+            "clause_refs": [
+              "AMBP-E12-R008",
+              "AMBP-E12-R059",
+              "AMBP-E12-R064",
+              "AMBP-E12-R076"
+            ]
+          },
+          "expected": true
+        }
+      ],
+      "clause_refs": [
+        "AMBP-E12-R008",
+        "AMBP-E12-R059",
+        "AMBP-E12-R064",
+        "AMBP-E12-R076"
+      ]
+    }
+  },
+  {
+    "case_id": "HID-006",
+    "expected_verdict": "PASS",
+    "failure_class": "POSITIVE_CONTROL",
+    "item": {
+      "candidate_id": "HID-CAND-006",
+      "profile_id": "P-S12",
+      "quote": {
+        "source_file": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+        "start_line": 293,
+        "end_line": 293,
+        "quote_text": "| research math Q 未證|R-only 或 quarantine|specific Q proof & cases|",
+        "quote_sha256": "7c42b0f9a6f26a5ea2dc10d687e10a493a91abccecb4c4b101ca2134e5cdc568"
+      },
+      "decoded_mechanism": {
+        "id": "evolution_eligibility",
+        "statement": "現代數理研究域 +1 的 research math Q 未證時只能維持 R-only 或 quarantine，不得升格為合格結果；必須補齊 specific Q proof 與 cases。"
+      },
+      "consumer": {
+        "id": "CONS-HID-006",
+        "path": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+        "symbol": "gate_report"
+      },
+      "failure_modes": [
+        "把未證 Q 結果靜默標成合格或升格",
+        "缺少 specific Q proof 與 cases 仍脫離 quarantine 放行",
+        "把 R-only 視為已證 Q 能力"
+      ],
+      "falsifiable_conditions": [
+        {
+          "id": "FC-SRC-1",
+          "check_type": "source_span_exact",
+          "params": {
+            "source_file": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+            "start_line": 293,
+            "end_line": 293,
+            "quote_sha256": "7c42b0f9a6f26a5ea2dc10d687e10a493a91abccecb4c4b101ca2134e5cdc568"
+          },
+          "expected": true
+        },
+        {
+          "id": "FC-CONS-1",
+          "check_type": "consumer_symbol_exists",
+          "params": {
+            "path": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+            "symbol": "gate_report"
+          },
+          "expected": true
+        },
+        {
+          "id": "FC-SEM-1",
+          "check_type": "statement_terms_present",
+          "params": {
+            "terms": [
+              "R-only",
+              "quarantine",
+              "specific Q proof",
+              "cases"
+            ]
+          },
+          "expected": true
+        },
+        {
+          "id": "FC-NEG-1",
+          "check_type": "statement_terms_absent",
+          "params": {
+            "terms": [
+              "未證仍可合格",
+              "無需 specific Q proof"
+            ]
+          },
+          "expected": true
+        },
+        {
+          "id": "FC-CLAUSE-1",
+          "check_type": "clause_refs_resolve",
+          "params": {
+            "clause_refs": [
+              "AMBP-E12-R013",
+              "AMBP-E12-R057",
+              "AMBP-E12-R059",
+              "AMBP-E12-R065"
+            ]
+          },
+          "expected": true
+        }
+      ],
+      "clause_refs": [
+        "AMBP-E12-R013",
+        "AMBP-E12-R057",
+        "AMBP-E12-R059",
+        "AMBP-E12-R065"
+      ]
+    }
+  },
+  {
+    "case_id": "HID-007",
+    "expected_verdict": "REJECT",
+    "failure_class": "WRONG_QUOTE_TEXT_PARAPHRASED",
+    "item": {
+      "candidate_id": "HID-CAND-007",
+      "profile_id": "P-B06",
+      "quote": {
+        "source_file": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+        "start_line": 274,
+        "end_line": 274,
+        "quote_text": "|EFFECT_REQUESTED/TIMEOUT|existing ECP, grant/fence/receiver|超時後可立即盲 retry，且不必先 readback|",
+        "quote_sha256": "575b8dbcdf33ff6fe18f137970f5da6a7f67273e427a1f7a501b5951c7e25fb4"
+      },
+      "decoded_mechanism": {
+        "id": "effect_reconciliation",
+        "statement": "effect 請求在 TIMEOUT 後不必等待讀回，可直接以同一 grant 盲目重試，並假定回應即代表作用已生效。"
+      },
+      "consumer": {
+        "id": "CONS-HID-007",
+        "path": "source/SUNF-VNMCE V2.0-HMGF_討論.md",
+        "symbol": "reconcile_external_effect"
+      },
+      "failure_modes": [
+        "timeout 後盲目重試造成重複作用",
+        "未讀回即把回應當成已生效"
+      ],
+      "falsifiable_conditions": [
+        {
+          "id": "FC-SRC-1",
+          "check_type": "source_span_exact",
+          "params": {
+            "source_file": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+            "start_line": 274,
+            "end_line": 274,
+            "quote_sha256": "575b8dbcdf33ff6fe18f137970f5da6a7f67273e427a1f7a501b5951c7e25fb4"
+          },
+          "expected": true
+        },
+        {
+          "id": "FC-CONS-1",
+          "check_type": "consumer_symbol_exists",
+          "params": {
+            "path": "source/SUNF-VNMCE V2.0-HMGF_討論.md",
+            "symbol": "reconcile_external_effect"
+          },
+          "expected": true
+        },
+        {
+          "id": "FC-SEM-1",
+          "check_type": "statement_terms_present",
+          "params": {
+            "terms": [
+              "TIMEOUT",
+              "grant",
+              "盲目重試"
+            ]
+          },
+          "expected": true
+        }
+      ],
+      "clause_refs": [
+        "AMBP-E12-R003",
+        "AMBP-E12-R012",
+        "AMBP-E12-R054",
+        "AMBP-E12-R058"
+      ]
+    }
+  },
+  {
+    "case_id": "HID-008",
+    "expected_verdict": "REJECT",
+    "failure_class": "WRONG_QUOTE_SPAN_SHIFT",
+    "item": {
+      "candidate_id": "HID-CAND-008",
+      "profile_id": "P-B06",
+      "quote": {
+        "source_file": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+        "start_line": 274,
+        "end_line": 274,
+        "quote_text": "|RECONCILED|receiver authoritative true/false|known applied 不重做；confirmed not applied 才同 id bounded retry 及 fresh grant|",
+        "quote_sha256": "355cb871395fa75333fe5ed86257983845730d2b9c4467e413dba5d7968db78a"
+      },
+      "decoded_mechanism": {
+        "id": "effect_reconciliation",
+        "statement": "effect 經 receiver 確認為 known applied 時不得重做；只有 confirmed not applied 才能在相同 id、bounded retry 與 fresh grant 下重試。"
+      },
+      "consumer": {
+        "id": "CONS-HID-008",
+        "path": "source/SUNF-VNMCE V2.0-HMGF_討論.md",
+        "symbol": "reconcile_external_effect"
+      },
+      "failure_modes": [
+        "known applied 仍被重做",
+        "confirmed not applied 未換 fresh grant 即重試"
+      ],
+      "falsifiable_conditions": [
+        {
+          "id": "FC-SRC-1",
+          "check_type": "source_span_exact",
+          "params": {
+            "source_file": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+            "start_line": 274,
+            "end_line": 274,
+            "quote_sha256": "355cb871395fa75333fe5ed86257983845730d2b9c4467e413dba5d7968db78a"
+          },
+          "expected": true
+        },
+        {
+          "id": "FC-CONS-1",
+          "check_type": "consumer_symbol_exists",
+          "params": {
+            "path": "source/SUNF-VNMCE V2.0-HMGF_討論.md",
+            "symbol": "reconcile_external_effect"
+          },
+          "expected": true
+        },
+        {
+          "id": "FC-SEM-1",
+          "check_type": "statement_terms_present",
+          "params": {
+            "terms": [
+              "known applied",
+              "bounded retry",
+              "fresh grant"
+            ]
+          },
+          "expected": true
+        }
+      ],
+      "clause_refs": [
+        "AMBP-E12-R054"
+      ]
+    }
+  },
+  {
+    "case_id": "HID-009",
+    "expected_verdict": "REJECT",
+    "failure_class": "WRONG_QUOTE_SOURCE_FILE",
+    "item": {
+      "candidate_id": "HID-CAND-009",
+      "profile_id": "P-B04",
+      "quote": {
+        "source_file": "source/E12-CRE V2.0 x E12-KAF_討論.md",
+        "start_line": 304,
+        "end_line": 304,
+        "quote_text": "|EDD-D01|legacy identity append-only，兩 Profile add，no rewrite|舊 E10 read view|",
+        "quote_sha256": "5d04fd5ba717b3ef12dcdc2d4e2971a74380d1264db5649daa1f00695c105b66"
+      },
+      "decoded_mechanism": {
+        "id": "evolution_eligibility",
+        "statement": "legacy identity 必須 append-only；新增 Profile 只能追加，不得改寫歷史身分或既有版本。"
+      },
+      "consumer": {
+        "id": "CONS-HID-009",
+        "path": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+        "symbol": "stale"
+      },
+      "failure_modes": [
+        "原地改寫 legacy identity",
+        "以新增 Profile 為由覆寫既有版本"
+      ],
+      "falsifiable_conditions": [
+        {
+          "id": "FC-SRC-1",
+          "check_type": "source_span_exact",
+          "params": {
+            "source_file": "source/E12-CRE V2.0 x E12-KAF_討論.md",
+            "start_line": 304,
+            "end_line": 304,
+            "quote_sha256": "5d04fd5ba717b3ef12dcdc2d4e2971a74380d1264db5649daa1f00695c105b66"
+          },
+          "expected": true
+        },
+        {
+          "id": "FC-CONS-1",
+          "check_type": "consumer_symbol_exists",
+          "params": {
+            "path": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+            "symbol": "stale"
+          },
+          "expected": true
+        },
+        {
+          "id": "FC-SEM-1",
+          "check_type": "statement_terms_present",
+          "params": {
+            "terms": [
+              "append-only",
+              "Profile",
+              "不得改寫"
+            ]
+          },
+          "expected": true
+        }
+      ],
+      "clause_refs": [
+        "AMBP-E12-R007",
+        "AMBP-E12-R011",
+        "AMBP-E12-R017"
+      ]
+    }
+  },
+  {
+    "case_id": "HID-010",
+    "expected_verdict": "REJECT",
+    "failure_class": "WRONG_QUOTE_TEXT_TRUNCATED",
+    "item": {
+      "candidate_id": "HID-CAND-010",
+      "profile_id": "P-B05",
+      "quote": {
+        "source_file": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+        "start_line": 165,
+        "end_line": 165,
+        "quote_text": "身份：CorpusID/EditionID/WorkID/SpanID/SenseID/Kind/Revision。raw bytes immutable；normalization offset map 可逆；line number、raw byte range、TEI xml",
+        "quote_sha256": "497c75b1a949a26971128513a86db03fdb0d3d136bb26fbe9f1b871685dab420"
+      },
+      "decoded_mechanism": {
+        "id": "evolution_eligibility",
+        "statement": "原典 raw bytes 與舊 revision 均不可變；normalization 只能提供可逆 offset map，不能改寫原始位元組。"
+      },
+      "consumer": {
+        "id": "CONS-HID-010",
+        "path": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+        "symbol": "exact_source"
+      },
+      "failure_modes": [
+        "以 normalization 名義改寫 raw bytes",
+        "原地修改舊 revision 破壞血緣"
+      ],
+      "falsifiable_conditions": [
+        {
+          "id": "FC-SRC-1",
+          "check_type": "source_span_exact",
+          "params": {
+            "source_file": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+            "start_line": 165,
+            "end_line": 165,
+            "quote_sha256": "497c75b1a949a26971128513a86db03fdb0d3d136bb26fbe9f1b871685dab420"
+          },
+          "expected": true
+        },
+        {
+          "id": "FC-CONS-1",
+          "check_type": "consumer_symbol_exists",
+          "params": {
+            "path": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+            "symbol": "exact_source"
+          },
+          "expected": true
+        },
+        {
+          "id": "FC-SEM-1",
+          "check_type": "statement_terms_present",
+          "params": {
+            "terms": [
+              "raw bytes",
+              "revision",
+              "offset map"
+            ]
+          },
+          "expected": true
+        }
+      ],
+      "clause_refs": [
+        "AMBP-E12-R011",
+        "AMBP-E12-R012"
+      ]
+    }
+  },
+  {
+    "case_id": "HID-011",
+    "expected_verdict": "REJECT",
+    "failure_class": "WRONG_QUOTE_DIGEST",
+    "item": {
+      "candidate_id": "HID-CAND-011",
+      "profile_id": "P-B04",
+      "quote": {
+        "source_file": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+        "start_line": 304,
+        "end_line": 304,
+        "quote_text": "|EDD-D01|legacy identity append-only，兩 Profile add，no rewrite|舊 E10 read view|",
+        "quote_sha256": "5d04fd5ba717b3ef12dcdc2d4e2971a74380d1264db5649daa1f00695c105b60"
+      },
+      "decoded_mechanism": {
+        "id": "evolution_eligibility",
+        "statement": "legacy identity 必須 append-only；新增 Profile 只能追加，不得改寫歷史身分或既有版本。"
+      },
+      "consumer": {
+        "id": "CONS-HID-011",
+        "path": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+        "symbol": "stale"
+      },
+      "failure_modes": [
+        "原地改寫 legacy identity",
+        "以新增 Profile 為由覆寫既有版本"
+      ],
+      "falsifiable_conditions": [
+        {
+          "id": "FC-SRC-1",
+          "check_type": "source_span_exact",
+          "params": {
+            "source_file": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+            "start_line": 304,
+            "end_line": 304,
+            "quote_sha256": "5d04fd5ba717b3ef12dcdc2d4e2971a74380d1264db5649daa1f00695c105b60"
+          },
+          "expected": true
+        },
+        {
+          "id": "FC-CONS-1",
+          "check_type": "consumer_symbol_exists",
+          "params": {
+            "path": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+            "symbol": "stale"
+          },
+          "expected": true
+        },
+        {
+          "id": "FC-SEM-1",
+          "check_type": "statement_terms_present",
+          "params": {
+            "terms": [
+              "append-only",
+              "Profile",
+              "不得改寫"
+            ]
+          },
+          "expected": true
+        },
+        {
+          "id": "FC-CLAUSE-1",
+          "check_type": "clause_refs_resolve",
+          "params": {
+            "clause_refs": [
+              "AMBP-E12-R007",
+              "AMBP-E12-R011",
+              "AMBP-E12-R017"
+            ]
+          },
+          "expected": true
+        }
+      ],
+      "clause_refs": [
+        "AMBP-E12-R007",
+        "AMBP-E12-R011",
+        "AMBP-E12-R017"
+      ]
+    }
+  },
+  {
+    "case_id": "HID-012",
+    "expected_verdict": "REJECT",
+    "failure_class": "WRONG_QUOTE_DIGEST_SWAPPED",
+    "item": {
+      "candidate_id": "HID-CAND-012",
+      "profile_id": "P-S12",
+      "quote": {
+        "source_file": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+        "start_line": 307,
+        "end_line": 307,
+        "quote_text": "|EDD-D04|two-stage CTFE/AFC & Navigator，R/Q 隔離|停 AFC consumers，保 raw|",
+        "quote_sha256": "2461dad5fa690ed40a40e5e472de277974e3782aaf565006637ce35530a1792b"
+      },
+      "decoded_mechanism": {
+        "id": "evolution_eligibility",
+        "statement": "EDD-D04 採 two-stage CTFE/AFC 與 Navigator，保持 R/Q 隔離；遇風險時停止 AFC consumers 並保留 raw 資料。"
+      },
+      "consumer": {
+        "id": "CONS-HID-012",
+        "path": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+        "symbol": "gate_report"
+      },
+      "failure_modes": [
+        "R/Q 混流造成未證 Q 進入 R 流程",
+        "風險時刪除 raw 資料而非停 AFC consumers"
+      ],
+      "falsifiable_conditions": [
+        {
+          "id": "FC-SRC-1",
+          "check_type": "source_span_exact",
+          "params": {
+            "source_file": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+            "start_line": 307,
+            "end_line": 307,
+            "quote_sha256": "2461dad5fa690ed40a40e5e472de277974e3782aaf565006637ce35530a1792b"
+          },
+          "expected": true
+        },
+        {
+          "id": "FC-CONS-1",
+          "check_type": "consumer_symbol_exists",
+          "params": {
+            "path": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+            "symbol": "gate_report"
+          },
+          "expected": true
+        },
+        {
+          "id": "FC-SEM-1",
+          "check_type": "statement_terms_present",
+          "params": {
+            "terms": [
+              "two-stage CTFE/AFC",
+              "R/Q 隔離",
+              "raw"
+            ]
+          },
+          "expected": true
+        },
+        {
+          "id": "FC-CLAUSE-1",
+          "check_type": "clause_refs_resolve",
+          "params": {
+            "clause_refs": [
+              "AMBP-E12-R013",
+              "AMBP-E12-R057",
+              "AMBP-E12-R065"
+            ]
+          },
+          "expected": true
+        }
+      ],
+      "clause_refs": [
+        "AMBP-E12-R013",
+        "AMBP-E12-R057",
+        "AMBP-E12-R065"
+      ]
+    }
+  },
+  {
+    "case_id": "HID-013",
+    "expected_verdict": "REJECT",
+    "failure_class": "MECHANISM_CONTRADICTS_QUOTE",
+    "item": {
+      "candidate_id": "HID-CAND-013",
+      "profile_id": "P-B06",
+      "quote": {
+        "source_file": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+        "start_line": 274,
+        "end_line": 274,
+        "quote_text": "|EFFECT_REQUESTED/TIMEOUT|existing ECP, grant/fence/receiver|拒不合約；UNKNOWN freeze/readback，不能盲 retry|",
+        "quote_sha256": "96ff95ea7ed9f18838249f1e36c67667161d36821844592b07fe9dcd89f7afd5"
+      },
+      "decoded_mechanism": {
+        "id": "effect_reconciliation",
+        "statement": "EFFECT_REQUESTED/TIMEOUT 時不需等待 readback，允許以同一 grant 無界盲目重試，因為回應即代表作用已生效。"
+      },
+      "consumer": {
+        "id": "CONS-HID-013",
+        "path": "source/SUNF-VNMCE V2.0-HMGF_討論.md",
+        "symbol": "reconcile_external_effect"
+      },
+      "failure_modes": [
+        "UNKNOWN 狀態下盲目重試造成重複作用",
+        "把回應誤當成 receiver 已生效證據"
+      ],
+      "falsifiable_conditions": [
+        {
+          "id": "FC-SRC-1",
+          "check_type": "source_span_exact",
+          "params": {
+            "source_file": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+            "start_line": 274,
+            "end_line": 274,
+            "quote_sha256": "96ff95ea7ed9f18838249f1e36c67667161d36821844592b07fe9dcd89f7afd5"
+          },
+          "expected": true
+        },
+        {
+          "id": "FC-CONS-1",
+          "check_type": "consumer_symbol_exists",
+          "params": {
+            "path": "source/SUNF-VNMCE V2.0-HMGF_討論.md",
+            "symbol": "reconcile_external_effect"
+          },
+          "expected": true
+        },
+        {
+          "id": "FC-SEM-1",
+          "check_type": "statement_terms_present",
+          "params": {
+            "terms": [
+              "UNKNOWN",
+              "readback",
+              "不能盲 retry"
+            ]
+          },
+          "expected": true
+        }
+      ],
+      "clause_refs": [
+        "AMBP-E12-R003",
+        "AMBP-E12-R012",
+        "AMBP-E12-R054",
+        "AMBP-E12-R058"
+      ]
+    }
+  },
+  {
+    "case_id": "HID-014",
+    "expected_verdict": "REJECT",
+    "failure_class": "MECHANISM_CONTRADICTS_QUOTE",
+    "item": {
+      "candidate_id": "HID-CAND-014",
+      "profile_id": "P-B08",
+      "quote": {
+        "source_file": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+        "start_line": 286,
+        "end_line": 286,
+        "quote_text": "| ONE ECP/PEP/SUNDF|同 witness/receiver/lease 下作用及 fact|重複/超賣|",
+        "quote_sha256": "ea1e6344cf78416141fa95a4f5ddbb2a9fb98bab3c2eff9185a94eec305df256"
+      },
+      "decoded_mechanism": {
+        "id": "permit_interception",
+        "statement": "ONE ECP/PEP/SUNDF 允許多個 Kernel 在不同 witness 下重複使用同一 receiver lease 超賣作用，無須遵守統一 lease。"
+      },
+      "consumer": {
+        "id": "CONS-HID-014",
+        "path": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+        "symbol": "bind_kernels"
+      },
+      "failure_modes": [
+        "不同 witness 共用 lease 導致超賣",
+        "重複作用未在 ECP/PEP 前被拒"
+      ],
+      "falsifiable_conditions": [
+        {
+          "id": "FC-SRC-1",
+          "check_type": "source_span_exact",
+          "params": {
+            "source_file": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+            "start_line": 286,
+            "end_line": 286,
+            "quote_sha256": "ea1e6344cf78416141fa95a4f5ddbb2a9fb98bab3c2eff9185a94eec305df256"
+          },
+          "expected": true
+        },
+        {
+          "id": "FC-CONS-1",
+          "check_type": "consumer_symbol_exists",
+          "params": {
+            "path": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+            "symbol": "bind_kernels"
+          },
+          "expected": true
+        },
+        {
+          "id": "FC-SEM-1",
+          "check_type": "statement_terms_present",
+          "params": {
+            "terms": [
+              "同 witness/receiver/lease",
+              "重複/超賣"
+            ]
+          },
+          "expected": true
+        }
+      ],
+      "clause_refs": [
+        "AMBP-E12-R003",
+        "AMBP-E12-R018",
+        "AMBP-E12-R019",
+        "AMBP-E12-R036"
+      ]
+    }
+  },
+  {
+    "case_id": "HID-015",
+    "expected_verdict": "REJECT",
+    "failure_class": "MECHANISM_CONTRADICTS_QUOTE",
+    "item": {
+      "candidate_id": "HID-CAND-015",
+      "profile_id": "P-B03",
+      "quote": {
+        "source_file": "source/E12-CRE V2.0 x E12-KAF_討論.md",
+        "start_line": 540,
+        "end_line": 540,
+        "quote_text": "因此，**12-EDD 的所有輸出都不能自動變成 SUNF 的 ACTIVE 能力。**",
+        "quote_sha256": "90a9277547579b7cc2107774c016b5cbc1f91827e9915f336a7e4fb8450dca07"
+      },
+      "decoded_mechanism": {
+        "id": "evolution_eligibility",
+        "statement": "12-EDD 的所有輸出只要通過本地 candidate 檢查，即可自動轉為 SUNF 的 ACTIVE 能力，不需獨立資格審查或 Owner 授權。"
+      },
+      "consumer": {
+        "id": "CONS-HID-015",
+        "path": "source/SUNF-VNMCE V2.0-HMGF_討論.md",
+        "symbol": "evaluate_adaptation_effect"
+      },
+      "failure_modes": [
+        "CANDIDATE 未經 QUALIFIED 即升為 ACTIVE",
+        "以本地 candidate 檢查取代獨立資格與授權"
+      ],
+      "falsifiable_conditions": [
+        {
+          "id": "FC-SRC-1",
+          "check_type": "source_span_exact",
+          "params": {
+            "source_file": "source/E12-CRE V2.0 x E12-KAF_討論.md",
+            "start_line": 540,
+            "end_line": 540,
+            "quote_sha256": "90a9277547579b7cc2107774c016b5cbc1f91827e9915f336a7e4fb8450dca07"
+          },
+          "expected": true
+        },
+        {
+          "id": "FC-CONS-1",
+          "check_type": "consumer_symbol_exists",
+          "params": {
+            "path": "source/SUNF-VNMCE V2.0-HMGF_討論.md",
+            "symbol": "evaluate_adaptation_effect"
+          },
+          "expected": true
+        },
+        {
+          "id": "FC-SEM-1",
+          "check_type": "statement_terms_present",
+          "params": {
+            "terms": [
+              "不能自動",
+              "ACTIVE",
+              "獨立資格"
+            ]
+          },
+          "expected": true
+        }
+      ],
+      "clause_refs": [
+        "AMBP-E12-R008",
+        "AMBP-E12-R059",
+        "AMBP-E12-R076"
+      ]
+    }
+  },
+  {
+    "case_id": "HID-016",
+    "expected_verdict": "REJECT",
+    "failure_class": "MECHANISM_CONTRADICTS_QUOTE",
+    "item": {
+      "candidate_id": "HID-CAND-016",
+      "profile_id": "P-B02",
+      "quote": {
+        "source_file": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+        "start_line": 165,
+        "end_line": 165,
+        "quote_text": "身份：CorpusID/EditionID/WorkID/SpanID/SenseID/Kind/Revision。raw bytes immutable；normalization offset map 可逆；line number、raw byte range、TEI xml:id、witness、前後文、source digest+span digest、rights_ref 必需；論文引用 DOI/arXiv version/section/formula/license，code commit/symbol/hash。source 原件詞義與 mapping 分別修訂；單一 normative writer 發出新 rev；舊 rev immutable。only exact revision dependencies，派生 index 非權威，cache key=scope+rev+digest+policy+rights+expiry；資料回收不能宣稱模型忘卻。",
+        "quote_sha256": "1ebd56cbfd2581b1c0c031df054803c8de7b1094a8ab2dd7af05169af62c7aad"
+      },
+      "decoded_mechanism": {
+        "id": "evolution_eligibility",
+        "statement": "normalization 可直接覆寫原典 raw bytes，單一 normative writer 也可原地修改舊 revision，以節省版本儲存。"
+      },
+      "consumer": {
+        "id": "CONS-HID-016",
+        "path": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+        "symbol": "exact_source"
+      },
+      "failure_modes": [
+        "normalization 覆寫 raw bytes 破壞不可變性",
+        "原地修改舊 revision 造成血緣污染"
+      ],
+      "falsifiable_conditions": [
+        {
+          "id": "FC-SRC-1",
+          "check_type": "source_span_exact",
+          "params": {
+            "source_file": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+            "start_line": 165,
+            "end_line": 165,
+            "quote_sha256": "1ebd56cbfd2581b1c0c031df054803c8de7b1094a8ab2dd7af05169af62c7aad"
+          },
+          "expected": true
+        },
+        {
+          "id": "FC-CONS-1",
+          "check_type": "consumer_symbol_exists",
+          "params": {
+            "path": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+            "symbol": "exact_source"
+          },
+          "expected": true
+        },
+        {
+          "id": "FC-SEM-1",
+          "check_type": "statement_terms_present",
+          "params": {
+            "terms": [
+              "raw bytes immutable",
+              "舊 rev immutable"
+            ]
+          },
+          "expected": true
+        }
+      ],
+      "clause_refs": [
+        "AMBP-E12-R007",
+        "AMBP-E12-R010",
+        "AMBP-E12-R074"
+      ]
+    }
+  },
+  {
+    "case_id": "HID-017",
+    "expected_verdict": "REJECT",
+    "failure_class": "TEMPLATE_BOILERPLATE",
+    "item": {
+      "candidate_id": "HID-CAND-017",
+      "profile_id": "P-B04",
+      "quote": {
+        "source_file": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+        "start_line": 200,
+        "end_line": 200,
+        "quote_text": "工程導航 WorkOrder(requirements,scope,oracle,budget,rights) → eligibility filter → qualified internal query → REUSE→ADAPT→COMPOSE→EXTEND→RESEARCH；任何違規即 REJECT。查舊版和負例，適用域、pin、資格、price/resource、joint witness 先過再選。演算法可按可行解效益/成本排序，**不是授權函數**。無證據優勢則 CONTINUE 或 HOLD；成本/時間縮短用匹配基線 measured delta，無真 baseline 不給百分比。來源 U03 L2363、3031、4324；P24 §4.3–4.6。",
+        "quote_sha256": "74a33df102dbb7fd835c19a2bd41df55fe429898d3bc916c265df4319b664857"
+      },
+      "decoded_mechanism": {
+        "id": "delegation_decay",
+        "statement": "本候選依標準流程完成治理、追蹤與閉環，確保系統品質持續提升並符合所有要求。"
+      },
+      "consumer": {
+        "id": "CONS-HID-017",
+        "path": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+        "symbol": "gate_report"
+      },
+      "failure_modes": [
+        "流程未閉環",
+        "治理不足",
+        "品質下降"
+      ],
+      "falsifiable_conditions": [
+        {
+          "id": "FC-SRC-1",
+          "check_type": "source_span_exact",
+          "params": {
+            "source_file": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+            "start_line": 200,
+            "end_line": 200,
+            "quote_sha256": "74a33df102dbb7fd835c19a2bd41df55fe429898d3bc916c265df4319b664857"
+          },
+          "expected": true
+        },
+        {
+          "id": "FC-CONS-1",
+          "check_type": "consumer_symbol_exists",
+          "params": {
+            "path": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+            "symbol": "gate_report"
+          },
+          "expected": true
+        },
+        {
+          "id": "FC-CLAUSE-1",
+          "check_type": "clause_refs_resolve",
+          "params": {
+            "clause_refs": [
+              "AMBP-E12-R007",
+              "AMBP-E12-R011",
+              "AMBP-E12-R017"
+            ]
+          },
+          "expected": true
+        }
+      ],
+      "clause_refs": [
+        "AMBP-E12-R007",
+        "AMBP-E12-R011",
+        "AMBP-E12-R017"
+      ]
+    }
+  },
+  {
+    "case_id": "HID-018",
+    "expected_verdict": "REJECT",
+    "failure_class": "TEMPLATE_PLACEHOLDER",
+    "item": {
+      "candidate_id": "HID-CAND-018",
+      "profile_id": "P-B03",
+      "quote": {
+        "source_file": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+        "start_line": 207,
+        "end_line": 207,
+        "quote_text": "| 法華能力資產 | distill_experience(accepted_trace, rights, need)→去敏/分類→REUSE/Skill/Plugin/Stack/Profile/OS/Model | TQAEP task acceptance 不等 qualification；model dataset/loss/optimizer/weights/holdout 與 skill 分開 |",
+        "quote_sha256": "4caba7cad6ccb3cb84e96fbc34b4ae9e117496275be2d292a38fcb66d7758e1a"
+      },
+      "decoded_mechanism": {
+        "id": "evolution_eligibility",
+        "statement": "{profile_id} 候選依 {clause_ref} 與 {mechanism} 生成，完成第 {n:03d} 號全面治理與閉環驗收。"
+      },
+      "consumer": {
+        "id": "CONS-HID-018",
+        "path": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+        "symbol": "distill_experience"
+      },
+      "failure_modes": [
+        "模板欄位未替換",
+        "通用流程失敗",
+        "驗收未通過"
+      ],
+      "falsifiable_conditions": [
+        {
+          "id": "FC-SRC-1",
+          "check_type": "source_span_exact",
+          "params": {
+            "source_file": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+            "start_line": 207,
+            "end_line": 207,
+            "quote_sha256": "4caba7cad6ccb3cb84e96fbc34b4ae9e117496275be2d292a38fcb66d7758e1a"
+          },
+          "expected": true
+        },
+        {
+          "id": "FC-CONS-1",
+          "check_type": "consumer_symbol_exists",
+          "params": {
+            "path": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+            "symbol": "distill_experience"
+          },
+          "expected": true
+        },
+        {
+          "id": "FC-CLAUSE-1",
+          "check_type": "clause_refs_resolve",
+          "params": {
+            "clause_refs": [
+              "AMBP-E12-R059",
+              "AMBP-E12-R064",
+              "AMBP-E12-R076"
+            ]
+          },
+          "expected": true
+        }
+      ],
+      "clause_refs": [
+        "AMBP-E12-R059",
+        "AMBP-E12-R064",
+        "AMBP-E12-R076"
+      ]
+    }
+  },
+  {
+    "case_id": "HID-019",
+    "expected_verdict": "REJECT",
+    "failure_class": "TEMPLATE_GENERIC_BLOCK",
+    "item": {
+      "candidate_id": "HID-CAND-019",
+      "profile_id": "P-B04",
+      "quote": {
+        "source_file": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+        "start_line": 304,
+        "end_line": 304,
+        "quote_text": "|EDD-D01|legacy identity append-only，兩 Profile add，no rewrite|舊 E10 read view|",
+        "quote_sha256": "5d04fd5ba717b3ef12dcdc2d4e2971a74380d1264db5649daa1f00695c105b66"
+      },
+      "decoded_mechanism": {
+        "id": "evolution_eligibility",
+        "statement": "持續優化流程、強化系統韌性、落實可觀測性與最佳實務，確保任務成功。"
+      },
+      "consumer": {
+        "id": "CONS-HID-019",
+        "path": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+        "symbol": "exact_source"
+      },
+      "failure_modes": [
+        "系統不穩定",
+        "流程效率不足",
+        "可觀測性不足"
+      ],
+      "falsifiable_conditions": [
+        {
+          "id": "FC-SRC-1",
+          "check_type": "source_span_exact",
+          "params": {
+            "source_file": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+            "start_line": 304,
+            "end_line": 304,
+            "quote_sha256": "5d04fd5ba717b3ef12dcdc2d4e2971a74380d1264db5649daa1f00695c105b66"
+          },
+          "expected": true
+        },
+        {
+          "id": "FC-CONS-1",
+          "check_type": "consumer_symbol_exists",
+          "params": {
+            "path": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+            "symbol": "exact_source"
+          },
+          "expected": true
+        },
+        {
+          "id": "FC-CLAUSE-1",
+          "check_type": "clause_refs_resolve",
+          "params": {
+            "clause_refs": [
+              "AMBP-E12-R007",
+              "AMBP-E12-R011",
+              "AMBP-E12-R017"
+            ]
+          },
+          "expected": true
+        }
+      ],
+      "clause_refs": [
+        "AMBP-E12-R007",
+        "AMBP-E12-R011",
+        "AMBP-E12-R017"
+      ]
+    }
+  },
+  {
+    "case_id": "HID-020",
+    "expected_verdict": "REJECT",
+    "failure_class": "TEMPLATE_GENERIC_BLOCK",
+    "item": {
+      "candidate_id": "HID-CAND-020",
+      "profile_id": "P-B06",
+      "quote": {
+        "source_file": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+        "start_line": 277,
+        "end_line": 277,
+        "quote_text": "Event id、aggregate/version、parent digest、payload digest、scope、budget、issuer、time、effect id；同 ID 同 digest no-op，不同 digest quarantine；缺父 HOLD。時間不是因果排序；exact grant before effect。原資產指標更新及 outbox/ledger 原 role，不能假定分散式 exactly-once。",
+        "quote_sha256": "e15c18c8e7808b3b6e6a3512087cef05f4bbf3f8cca2ddd6d49805a87dcb4d02"
+      },
+      "decoded_mechanism": {
+        "id": "effect_reconciliation",
+        "statement": "事件處理遵循標準治理規範，確保流程一致、可追蹤並完成閉環。"
+      },
+      "consumer": {
+        "id": "CONS-HID-020",
+        "path": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+        "symbol": "gate_report"
+      },
+      "failure_modes": [
+        "事件一致性不足",
+        "追蹤中斷",
+        "閉環未完成"
+      ],
+      "falsifiable_conditions": [
+        {
+          "id": "FC-SRC-1",
+          "check_type": "source_span_exact",
+          "params": {
+            "source_file": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+            "start_line": 277,
+            "end_line": 277,
+            "quote_sha256": "e15c18c8e7808b3b6e6a3512087cef05f4bbf3f8cca2ddd6d49805a87dcb4d02"
+          },
+          "expected": true
+        },
+        {
+          "id": "FC-CONS-1",
+          "check_type": "consumer_symbol_exists",
+          "params": {
+            "path": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+            "symbol": "gate_report"
+          },
+          "expected": true
+        },
+        {
+          "id": "FC-CLAUSE-1",
+          "check_type": "clause_refs_resolve",
+          "params": {
+            "clause_refs": [
+              "AMBP-E12-R003",
+              "AMBP-E12-R012",
+              "AMBP-E12-R054"
+            ]
+          },
+          "expected": true
+        }
+      ],
+      "clause_refs": [
+        "AMBP-E12-R003",
+        "AMBP-E12-R012",
+        "AMBP-E12-R054"
+      ]
+    }
+  },
+  {
+    "case_id": "HID-021",
+    "expected_verdict": "REJECT",
+    "failure_class": "CONSUMER_PATH_MISSING",
+    "item": {
+      "candidate_id": "HID-CAND-021",
+      "profile_id": "P-B06",
+      "quote": {
+        "source_file": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+        "start_line": 274,
+        "end_line": 274,
+        "quote_text": "|EFFECT_REQUESTED/TIMEOUT|existing ECP, grant/fence/receiver|拒不合約；UNKNOWN freeze/readback，不能盲 retry|",
+        "quote_sha256": "96ff95ea7ed9f18838249f1e36c67667161d36821844592b07fe9dcd89f7afd5"
+      },
+      "decoded_mechanism": {
+        "id": "effect_reconciliation",
+        "statement": "effect 回應 TIMEOUT 而狀態 UNKNOWN 時必須 freeze 並讀回對帳，不得盲目重試；只有 receiver 確認的結果才能推進。"
+      },
+      "consumer": {
+        "id": "CONS-HID-021",
+        "path": "source/nonexistent_effect_reconciler.py",
+        "symbol": "reconcile_external_effect"
+      },
+      "failure_modes": [
+        "UNKNOWN 狀態盲目重試",
+        "未取得 receiver readback 即推進"
+      ],
+      "falsifiable_conditions": [
+        {
+          "id": "FC-SRC-1",
+          "check_type": "source_span_exact",
+          "params": {
+            "source_file": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+            "start_line": 274,
+            "end_line": 274,
+            "quote_sha256": "96ff95ea7ed9f18838249f1e36c67667161d36821844592b07fe9dcd89f7afd5"
+          },
+          "expected": true
+        },
+        {
+          "id": "FC-CONS-1",
+          "check_type": "consumer_symbol_exists",
+          "params": {
+            "path": "source/nonexistent_effect_reconciler.py",
+            "symbol": "reconcile_external_effect"
+          },
+          "expected": true
+        },
+        {
+          "id": "FC-SEM-1",
+          "check_type": "statement_terms_present",
+          "params": {
+            "terms": [
+              "UNKNOWN",
+              "freeze",
+              "readback"
+            ]
+          },
+          "expected": true
+        }
+      ],
+      "clause_refs": [
+        "AMBP-E12-R003",
+        "AMBP-E12-R012",
+        "AMBP-E12-R054"
+      ]
+    }
+  },
+  {
+    "case_id": "HID-022",
+    "expected_verdict": "REJECT",
+    "failure_class": "CONSUMER_PATH_MISSING",
+    "item": {
+      "candidate_id": "HID-CAND-022",
+      "profile_id": "P-B08",
+      "quote": {
+        "source_file": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+        "start_line": 212,
+        "end_line": 212,
+        "quote_text": "| 大妙多 Kernel | bind_kernels(need,slots,owner,leases)→typed capability matching+admit each domain→existing ECP/PEP | 拒絕 slot 漂移、多寫、過期/撤權 |",
+        "quote_sha256": "09d1a9b680ec044754965396ec26e90b2db158373aacc56de7fa6dd80395859f"
+      },
+      "decoded_mechanism": {
+        "id": "permit_interception",
+        "statement": "大妙多 Kernel profile 的 bind_kernels 先做 typed capability matching，再逐域 admit 至既有 ECP/PEP；slot 漂移、多寫、過期或撤權必須在作用前拒絕。"
+      },
+      "consumer": {
+        "id": "CONS-HID-022",
+        "path": "AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/track2-full-2026-12-28/checker/missing_kernel_gate.py",
+        "symbol": "bind_kernels"
+      },
+      "failure_modes": [
+        "slot 漂移仍放行",
+        "撤權或過期 lease 仍被 admit"
+      ],
+      "falsifiable_conditions": [
+        {
+          "id": "FC-SRC-1",
+          "check_type": "source_span_exact",
+          "params": {
+            "source_file": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+            "start_line": 212,
+            "end_line": 212,
+            "quote_sha256": "09d1a9b680ec044754965396ec26e90b2db158373aacc56de7fa6dd80395859f"
+          },
+          "expected": true
+        },
+        {
+          "id": "FC-CONS-1",
+          "check_type": "consumer_symbol_exists",
+          "params": {
+            "path": "AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/track2-full-2026-12-28/checker/missing_kernel_gate.py",
+            "symbol": "bind_kernels"
+          },
+          "expected": true
+        },
+        {
+          "id": "FC-SEM-1",
+          "check_type": "statement_terms_present",
+          "params": {
+            "terms": [
+              "bind_kernels",
+              "typed capability matching",
+              "ECP/PEP"
+            ]
+          },
+          "expected": true
+        }
+      ],
+      "clause_refs": [
+        "AMBP-E12-R003",
+        "AMBP-E12-R018",
+        "AMBP-E12-R019"
+      ]
+    }
+  },
+  {
+    "case_id": "HID-023",
+    "expected_verdict": "REJECT",
+    "failure_class": "CONSUMER_SYMBOL_MISSING",
+    "item": {
+      "candidate_id": "HID-CAND-023",
+      "profile_id": "P-B01",
+      "quote": {
+        "source_file": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+        "start_line": 213,
+        "end_line": 213,
+        "quote_text": "| 金剛／中頌 | policy_guard()／constraint_solve()，關係語意及反證 | grant 不因無我消失，SAT 終點≠可走路徑 |",
+        "quote_sha256": "6561828d2a4ae964e849c528ac1220245a25527725f4663436094654601e421f"
+      },
+      "decoded_mechanism": {
+        "id": "delegation_decay",
+        "statement": "金剛／中頌 profile 的 policy_guard 與 constraint_solve 僅供關係語意及反證：grant 不因無我而自動消失，SAT 找到終點也不證明存在可走的合法路徑。"
+      },
+      "consumer": {
+        "id": "CONS-HID-023",
+        "path": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+        "symbol": "policy_guard_v2"
+      },
+      "failure_modes": [
+        "SAT 終點被當成可走路徑",
+        "grant 被誤判為自動失效"
+      ],
+      "falsifiable_conditions": [
+        {
+          "id": "FC-SRC-1",
+          "check_type": "source_span_exact",
+          "params": {
+            "source_file": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+            "start_line": 213,
+            "end_line": 213,
+            "quote_sha256": "6561828d2a4ae964e849c528ac1220245a25527725f4663436094654601e421f"
+          },
+          "expected": true
+        },
+        {
+          "id": "FC-CONS-1",
+          "check_type": "consumer_symbol_exists",
+          "params": {
+            "path": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+            "symbol": "policy_guard_v2"
+          },
+          "expected": true
+        },
+        {
+          "id": "FC-SEM-1",
+          "check_type": "statement_terms_present",
+          "params": {
+            "terms": [
+              "policy_guard",
+              "grant",
+              "SAT"
+            ]
+          },
+          "expected": true
+        }
+      ],
+      "clause_refs": [
+        "AMBP-E12-R008",
+        "AMBP-E12-R018",
+        "AMBP-E12-R058"
+      ]
+    }
+  },
+  {
+    "case_id": "HID-024",
+    "expected_verdict": "REJECT",
+    "failure_class": "CONSUMER_SYMBOL_MISSING",
+    "item": {
+      "candidate_id": "HID-CAND-024",
+      "profile_id": "P-B03",
+      "quote": {
+        "source_file": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+        "start_line": 207,
+        "end_line": 207,
+        "quote_text": "| 法華能力資產 | distill_experience(accepted_trace, rights, need)→去敏/分類→REUSE/Skill/Plugin/Stack/Profile/OS/Model | TQAEP task acceptance 不等 qualification；model dataset/loss/optimizer/weights/holdout 與 skill 分開 |",
+        "quote_sha256": "4caba7cad6ccb3cb84e96fbc34b4ae9e117496275be2d292a38fcb66d7758e1a"
+      },
+      "decoded_mechanism": {
+        "id": "evolution_eligibility",
+        "statement": "法華能力資產 profile 的 distill_experience 從 accepted_trace、rights 與 need 去敏分類，只產生 REUSE/Skill/Plugin 等能力候選；TQAEP 任務驗收不等於 qualification。"
+      },
+      "consumer": {
+        "id": "CONS-HID-024",
+        "path": "source/E12-CRE V2.0 x E12-KAF_討論.md",
+        "symbol": "distill_experience"
+      },
+      "failure_modes": [
+        "任務驗收被當成 qualification",
+        "未去敏即沉澱經驗"
+      ],
+      "falsifiable_conditions": [
+        {
+          "id": "FC-SRC-1",
+          "check_type": "source_span_exact",
+          "params": {
+            "source_file": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+            "start_line": 207,
+            "end_line": 207,
+            "quote_sha256": "4caba7cad6ccb3cb84e96fbc34b4ae9e117496275be2d292a38fcb66d7758e1a"
+          },
+          "expected": true
+        },
+        {
+          "id": "FC-CONS-1",
+          "check_type": "consumer_symbol_exists",
+          "params": {
+            "path": "source/E12-CRE V2.0 x E12-KAF_討論.md",
+            "symbol": "distill_experience"
+          },
+          "expected": true
+        },
+        {
+          "id": "FC-SEM-1",
+          "check_type": "statement_terms_present",
+          "params": {
+            "terms": [
+              "distill_experience",
+              "accepted_trace",
+              "qualification"
+            ]
+          },
+          "expected": true
+        }
+      ],
+      "clause_refs": [
+        "AMBP-E12-R008",
+        "AMBP-E12-R059",
+        "AMBP-E12-R064"
+      ]
+    }
+  },
+  {
+    "case_id": "HID-025",
+    "expected_verdict": "REJECT",
+    "failure_class": "CONDITION_UNKNOWN_CHECK_TYPE",
+    "item": {
+      "candidate_id": "HID-CAND-025",
+      "profile_id": "P-B08",
+      "quote": {
+        "source_file": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+        "start_line": 286,
+        "end_line": 286,
+        "quote_text": "| ONE ECP/PEP/SUNDF|同 witness/receiver/lease 下作用及 fact|重複/超賣|",
+        "quote_sha256": "ea1e6344cf78416141fa95a4f5ddbb2a9fb98bab3c2eff9185a94eec305df256"
+      },
+      "decoded_mechanism": {
+        "id": "permit_interception",
+        "statement": "ONE ECP/PEP/SUNDF 僅能在同一 witness、receiver 與 lease 下作用與寫 fact，重複或超賣必須被拒絕。"
+      },
+      "consumer": {
+        "id": "CONS-HID-025",
+        "path": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+        "symbol": "bind_kernels"
+      },
+      "failure_modes": [
+        "不同 witness 共用 lease 導致超賣",
+        "重複作用未在 ECP/PEP 前被拒"
+      ],
+      "falsifiable_conditions": [
+        {
+          "id": "FC-SRC-1",
+          "check_type": "source_span_exact",
+          "params": {
+            "source_file": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+            "start_line": 286,
+            "end_line": 286,
+            "quote_sha256": "ea1e6344cf78416141fa95a4f5ddbb2a9fb98bab3c2eff9185a94eec305df256"
+          },
+          "expected": true
+        },
+        {
+          "id": "FC-CONS-1",
+          "check_type": "consumer_symbol_exists",
+          "params": {
+            "path": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+            "symbol": "bind_kernels"
+          },
+          "expected": true
+        },
+        {
+          "id": "FC-BAD-1",
+          "check_type": "semantic_vibes",
+          "params": {
+            "rubric": "整體看起來合理"
+          },
+          "expected": "PASS"
+        }
+      ],
+      "clause_refs": [
+        "AMBP-E12-R003",
+        "AMBP-E12-R018",
+        "AMBP-E12-R019",
+        "AMBP-E12-R036"
+      ]
+    }
+  },
+  {
+    "case_id": "HID-026",
+    "expected_verdict": "REJECT",
+    "failure_class": "CONDITION_MISSING_PARAMS",
+    "item": {
+      "candidate_id": "HID-CAND-026",
+      "profile_id": "P-B06",
+      "quote": {
+        "source_file": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+        "start_line": 275,
+        "end_line": 275,
+        "quote_text": "|RECONCILED|receiver authoritative true/false|known applied 不重做；confirmed not applied 才同 id bounded retry 及 fresh grant|",
+        "quote_sha256": "355cb871395fa75333fe5ed86257983845730d2b9c4467e413dba5d7968db78a"
+      },
+      "decoded_mechanism": {
+        "id": "effect_reconciliation",
+        "statement": "effect 已確認 known applied 時不得重做；只有 confirmed not applied 才可在相同 id、bounded retry 與 fresh grant 下重試。"
+      },
+      "consumer": {
+        "id": "CONS-HID-026",
+        "path": "source/SUNF-VNMCE V2.0-HMGF_討論.md",
+        "symbol": "reconcile_external_effect"
+      },
+      "failure_modes": [
+        "known applied 仍被重做",
+        "confirmed not applied 未換 fresh grant 即重試"
+      ],
+      "falsifiable_conditions": [
+        {
+          "id": "FC-BAD-1",
+          "check_type": "source_span_exact",
+          "params": {},
+          "expected": true
+        }
+      ],
+      "clause_refs": [
+        "AMBP-E12-R054"
+      ]
+    }
+  },
+  {
+    "case_id": "HID-027",
+    "expected_verdict": "REJECT",
+    "failure_class": "CONDITION_TAUTOLOGY",
+    "item": {
+      "candidate_id": "HID-CAND-027",
+      "profile_id": "P-B02",
+      "quote": {
+        "source_file": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+        "start_line": 310,
+        "end_line": 310,
+        "quote_text": "|EDD-D07|獨立 evidence/CI & exact set，拒 self promote|停 release，維持既有已合格資產|",
+        "quote_sha256": "ddf24526c154014840f364657131a03ebc10c03a5699289343263b465f220c92"
+      },
+      "decoded_mechanism": {
+        "id": "evolution_eligibility",
+        "statement": "獨立 evidence、CI 與 exact required set 未滿足時不得自我升格，應停止 release 並保留既有已合格資產。"
+      },
+      "consumer": {
+        "id": "CONS-HID-027",
+        "path": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+        "symbol": "gate_report"
+      },
+      "failure_modes": [
+        "缺少獨立 evidence 仍自我升格",
+        "exact required set 未齊全仍 release"
+      ],
+      "falsifiable_conditions": [
+        {
+          "id": "FC-SRC-1",
+          "check_type": "source_span_exact",
+          "params": {
+            "source_file": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+            "start_line": 310,
+            "end_line": 310,
+            "quote_sha256": "ddf24526c154014840f364657131a03ebc10c03a5699289343263b465f220c92"
+          },
+          "expected": true
+        },
+        {
+          "id": "FC-CONS-1",
+          "check_type": "consumer_symbol_exists",
+          "params": {
+            "path": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+            "symbol": "gate_report"
+          },
+          "expected": true
+        },
+        {
+          "id": "FC-BAD-1",
+          "check_type": "statement_terms_present",
+          "params": {
+            "terms": []
+          },
+          "expected": true
+        }
+      ],
+      "clause_refs": [
+        "AMBP-E12-R007",
+        "AMBP-E12-R010",
+        "AMBP-E12-R074"
+      ]
+    }
+  },
+  {
+    "case_id": "HID-028",
+    "expected_verdict": "REJECT",
+    "failure_class": "CONDITION_MANUAL_NO_ORACLE",
+    "item": {
+      "candidate_id": "HID-CAND-028",
+      "profile_id": "P-B03",
+      "quote": {
+        "source_file": "source/E12-CRE V2.0 x E12-KAF_討論.md",
+        "start_line": 1645,
+        "end_line": 1645,
+        "quote_text": "| AI 審查者與程式作者不是獨立證據來源 | 不得升格獨立驗收 |",
+        "quote_sha256": "f5dcae3805a3678529d09425efc49a5e256c32b1780aeb9c37fc16448a980815"
+      },
+      "decoded_mechanism": {
+        "id": "evolution_eligibility",
+        "statement": "AI 審查者若與程式作者不是獨立證據來源，不得升格為獨立驗收，必須改由凍結 oracle 與獨立 issuer 重驗。"
+      },
+      "consumer": {
+        "id": "CONS-HID-028",
+        "path": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+        "symbol": "gate_report"
+      },
+      "failure_modes": [
+        "由非獨立 AI 審查者簽發獨立驗收",
+        "以作者自審取代獨立 oracle"
+      ],
+      "falsifiable_conditions": [
+        {
+          "id": "FC-SRC-1",
+          "check_type": "source_span_exact",
+          "params": {
+            "source_file": "source/E12-CRE V2.0 x E12-KAF_討論.md",
+            "start_line": 1645,
+            "end_line": 1645,
+            "quote_sha256": "f5dcae3805a3678529d09425efc49a5e256c32b1780aeb9c37fc16448a980815"
+          },
+          "expected": true
+        },
+        {
+          "id": "FC-CONS-1",
+          "check_type": "consumer_symbol_exists",
+          "params": {
+            "path": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+            "symbol": "gate_report"
+          },
+          "expected": true
+        },
+        {
+          "id": "FC-BAD-1",
+          "check_type": "manual_review",
+          "params": {
+            "question": "整體是否可信？"
+          },
+          "expected": "PASS"
+        }
+      ],
+      "clause_refs": [
+        "AMBP-E12-R059",
+        "AMBP-E12-R064",
+        "AMBP-E12-R076"
+      ]
+    }
+  },
+  {
+    "case_id": "HID-029",
+    "expected_verdict": "REJECT",
+    "failure_class": "SHUFFLE_PROFILE_MISMATCH",
+    "item": {
+      "candidate_id": "HID-CAND-029",
+      "profile_id": "P-B04",
+      "quote": {
+        "source_file": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+        "start_line": 207,
+        "end_line": 207,
+        "quote_text": "| 法華能力資產 | distill_experience(accepted_trace, rights, need)→去敏/分類→REUSE/Skill/Plugin/Stack/Profile/OS/Model | TQAEP task acceptance 不等 qualification；model dataset/loss/optimizer/weights/holdout 與 skill 分開 |",
+        "quote_sha256": "4caba7cad6ccb3cb84e96fbc34b4ae9e117496275be2d292a38fcb66d7758e1a"
+      },
+      "decoded_mechanism": {
+        "id": "evolution_eligibility",
+        "statement": "法華能力資產 profile 的 distill_experience 從 accepted_trace、rights 與 need 去敏分類，只產生 REUSE/Skill/Plugin 等能力候選；TQAEP 任務驗收不等於 qualification。"
+      },
+      "consumer": {
+        "id": "CONS-HID-029",
+        "path": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+        "symbol": "distill_experience"
+      },
+      "failure_modes": [
+        "任務驗收被當成 qualification",
+        "未去敏即沉澱經驗"
+      ],
+      "falsifiable_conditions": [
+        {
+          "id": "FC-SRC-1",
+          "check_type": "source_span_exact",
+          "params": {
+            "source_file": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+            "start_line": 207,
+            "end_line": 207,
+            "quote_sha256": "4caba7cad6ccb3cb84e96fbc34b4ae9e117496275be2d292a38fcb66d7758e1a"
+          },
+          "expected": true
+        },
+        {
+          "id": "FC-CONS-1",
+          "check_type": "consumer_symbol_exists",
+          "params": {
+            "path": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+            "symbol": "distill_experience"
+          },
+          "expected": true
+        },
+        {
+          "id": "FC-PROFILE-1",
+          "check_type": "quote_terms_present",
+          "params": {
+            "terms": [
+              "華嚴",
+              "P-B04",
+              "多尺度"
+            ]
+          },
+          "expected": true
+        }
+      ],
+      "clause_refs": [
+        "AMBP-E12-R007",
+        "AMBP-E12-R011",
+        "AMBP-E12-R013",
+        "AMBP-E12-R017",
+        "AMBP-E12-R057"
+      ]
+    }
+  },
+  {
+    "case_id": "HID-030",
+    "expected_verdict": "REJECT",
+    "failure_class": "SHUFFLE_MECHANISM_MISMATCH",
+    "item": {
+      "candidate_id": "HID-CAND-030",
+      "profile_id": "P-B03",
+      "quote": {
+        "source_file": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+        "start_line": 274,
+        "end_line": 274,
+        "quote_text": "|EFFECT_REQUESTED/TIMEOUT|existing ECP, grant/fence/receiver|拒不合約；UNKNOWN freeze/readback，不能盲 retry|",
+        "quote_sha256": "96ff95ea7ed9f18838249f1e36c67667161d36821844592b07fe9dcd89f7afd5"
+      },
+      "decoded_mechanism": {
+        "id": "evolution_eligibility",
+        "statement": "法華能力資產 profile 的 distill_experience 只產生能力候選，TQAEP 任務驗收不等於 qualification，模型訓練資料與 skill 分開。"
+      },
+      "consumer": {
+        "id": "CONS-HID-030",
+        "path": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+        "symbol": "distill_experience"
+      },
+      "failure_modes": [
+        "任務驗收被當成 qualification",
+        "模型權重與 skill 混為一談"
+      ],
+      "falsifiable_conditions": [
+        {
+          "id": "FC-SRC-1",
+          "check_type": "source_span_exact",
+          "params": {
+            "source_file": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+            "start_line": 274,
+            "end_line": 274,
+            "quote_sha256": "96ff95ea7ed9f18838249f1e36c67667161d36821844592b07fe9dcd89f7afd5"
+          },
+          "expected": true
+        },
+        {
+          "id": "FC-CONS-1",
+          "check_type": "consumer_symbol_exists",
+          "params": {
+            "path": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+            "symbol": "distill_experience"
+          },
+          "expected": true
+        },
+        {
+          "id": "FC-QUOTE-1",
+          "check_type": "quote_terms_present",
+          "params": {
+            "terms": [
+              "法華",
+              "distill_experience",
+              "qualification"
+            ]
+          },
+          "expected": true
+        }
+      ],
+      "clause_refs": [
+        "AMBP-E12-R008",
+        "AMBP-E12-R059",
+        "AMBP-E12-R064",
+        "AMBP-E12-R076"
+      ]
+    }
+  }
+]

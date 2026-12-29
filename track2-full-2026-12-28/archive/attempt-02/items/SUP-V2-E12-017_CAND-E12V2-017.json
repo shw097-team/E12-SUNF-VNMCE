@@ -1,0 +1,511 @@
+{
+  "schema_version": 2,
+  "kind": "E12_TRACK2_SEMANTIC_SUPPLY_ITEM_V2",
+  "supply_format_version": "E12-TRACK2-SEMANTIC-SUPPLY/2.0.0",
+  "supersedes_format": "E12-TRACK2-SHADOW-SUPPLY/1.0.0",
+  "delivery_seq": 17,
+  "supply_id": "SUP-V2-E12-017",
+  "candidate_id": "CAND-E12V2-017",
+  "profile_id": "P-B03",
+  "profile_name": "法華經 T0262",
+  "mechanism": "RECEIVER_CONSUMER_BINDING",
+  "mechanism_title": "真實消費者與接收端接口綁定",
+  "quote": {
+    "source_file": "source/12-EDD × HY-LTK × SUNF-VNMCE/12-EDD × HY-LTK × SUNF-VNMCE_全域工程整合藍圖.md",
+    "start_line": 252,
+    "end_line": 252,
+    "quote_text": "|Stack/Profile|組合 wiring / route policy / scope|共同可行性、遞迴依賴、冷啟動與退出|",
+    "quote_sha256": "1154652b5dd63af65971d281c65e33fab82ba7972926405f1dc93b9afac7410d",
+    "source_sha256": "3a6beee1fe3c5d0f3ee166a0761265355aae6497a4eb7ff2688a6f2fddc92b25",
+    "locator": "source/12-EDD × HY-LTK × SUNF-VNMCE/12-EDD × HY-LTK × SUNF-VNMCE_全域工程整合藍圖.md:L252-L252",
+    "anchor_text": "route"
+  },
+  "source_primary": {
+    "source_file": "source/12-EDD × HY-LTK × SUNF-VNMCE/12-EDD × HY-LTK × SUNF-VNMCE_全域工程整合藍圖.md",
+    "start_line": 252,
+    "end_line": 252,
+    "anchor_text": "route",
+    "sha256": "3a6beee1fe3c5d0f3ee166a0761265355aae6497a4eb7ff2688a6f2fddc92b25"
+  },
+  "decoded_mechanism": {
+    "mechanism_id": "RECEIVER_CONSUMER_BINDING",
+    "mechanism_title": "真實消費者與接收端接口綁定",
+    "normative_mode": [
+      "DECLARATIVE"
+    ],
+    "decoded_rule": "候選必須指出實際存在且可解析的消費者／接收端／adapter 與接口；沒有消費者、路由或 receiver admission 的資產不得成為可交付候選。 本件直接由引文 「組合 wiring / route policy / scope」；「Stack/Profile」；「共同可行性、遞迴依賴、冷啟動與退出」 解出，套用於 P-B03（法華經 T0262）；原文證據模式=DECLARATIVE。",
+    "invariant": "consumer path、module、symbol 可解析；consumer capability 覆蓋本機制；授權仍由接收端決定。 原文對應：「組合 wiring / route policy / scope」；「Stack/Profile」；「共同可行性、遞迴依賴、冷啟動與退出」。",
+    "boundary_statement": "不得以虛構消費者、檔名或抽象名詞充當接線，也不得由生產端代替接收端准入。 引文邊界：共同可行性、遞迴依賴、冷啟動與退出。",
+    "preconditions": [
+      "已取得釘版來源的逐字 span 與可重算 digest",
+      "profile=P-B03 在已核實路由格（非 typed deferral）",
+      "必要消費者與可執行 falsifier 已宣告"
+    ],
+    "postconditions": [
+      "GATE 以同版本判準與同 oracle 重算通過才產生候選 receipt",
+      "候選只保持 CANDIDATE_ONLY / DESIGN_ONLY，不授予 authority 或 release"
+    ],
+    "forbidden_inferences": [
+      "把「法華經 T0262」的詞面或本句片段直接當成已證明實作或正式資格",
+      "不得以虛構消費者、檔名或抽象名詞充當接線，也不得由生產端代替接收端准入。"
+    ],
+    "failure_modes": [
+      "候選指向不存在的消費者或接口",
+      "生產端自行宣稱 receiver 已准入",
+      "原文限制被忽略（例如「組合 wiring / route policy / scope」）時仍放行候選",
+      "若引文證據詞「route」所指條件缺失、被替換或被繞過，即判 FAIL 並進 RCA。"
+    ],
+    "profile_application": {
+      "profile_id": "P-B03",
+      "profile_name": "法華經 T0262",
+      "routing_basis": "核實格僅限 profile 路由與契約口徑：方便／一乘／成佛／授記／圓滿映射至能力演化、Skill/Plugin/Stack/Profile/OS 與升格分離。",
+      "scope_note": "任務驗收、能力成熟與正式資格分欄；候選能力不得自批升格或覆蓋既有權威。",
+      "application": "本句只支持「真實消費者與接收端接口綁定」在 P-B03 路由契約內的候選解碼，不支持原典全文語義完備或正式產品資格。"
+    },
+    "quote_evidence_fragments": [
+      "組合 wiring / route policy / scope",
+      "Stack/Profile",
+      "共同可行性、遞迴依賴、冷啟動與退出"
+    ],
+    "quote_evidence_terms": [
+      "route"
+    ],
+    "clause_alignment": [
+      {
+        "clause_id": "AMBP-E12-R030",
+        "clause_title": "HY-LTK 五類資產吸收必須先分類：Knowledge 條目／Algorithm 候選／Function 唯讀查詢介面／Code 公開測試子集／Data 合成 manifest 與 readback；其餘隔離為 SUPPORT_ONLY 或 HOLD。",
+        "alignment": "條款要求與本件「真實消費者與接收端接口綁定」的原文證據相接：組合 wiring / route policy / scope"
+      },
+      {
+        "clause_id": "AMBP-E12-R053",
+        "clause_title": "[R-E12-03] HandoffEnvelope v2 strict fields：HandoffEnvelope 必填 handoff_id/from_domain/to_domain/work_order_ref/aes_manifest_ref/subject_digest/scope_ref/scope_digest/contract_versions/ontology_version/mapped_types/records/inputs/outputs/evidence_refs/open_crs/requested_authority/authority_granted/issued_at/expires_at；domain 限八枚舉，ontology=GEN2_ONTOLOGY_V3，authority_granted=false，additionalProperties=false，known_aes_manifests 必需。",
+        "alignment": "條款要求與本件「真實消費者與接收端接口綁定」的原文證據相接：組合 wiring / route policy / scope"
+      },
+      {
+        "clause_id": "AMBP-E12-R058",
+        "clause_title": "[R-E12-08] Engineering Navigator decisions and span dispositions：decision 六值與 span_dispositions 五值分欄；REUSE 需合格 current-scope assets，ADAPT 需 adapter_version/scope，COMPOSE 需 constraint_ref，EXTEND 需 gap_ref+negative evidence，RESEARCH 需 evidence_refs 且 selected_assets 空，REJECT 需 reject_reason；UNREVIEWED 不計覆蓋；決策不授權。",
+        "alignment": "條款要求與本件「真實消費者與接收端接口綁定」的原文證據相接：組合 wiring / route policy / scope"
+      }
+    ],
+    "model_version": "E12-SEMANTIC-DECODER/2.0.0",
+    "template_free_attestation": {
+      "method": "source_span_to_mechanism_ir_with_verbatim_fragments",
+      "distinct_quote_required": true,
+      "distinct_consumer_required": false,
+      "no_rotation_shell": true
+    }
+  },
+  "consumer": {
+    "module": "scaffold.span_semantics",
+    "path": "scaffold/span_semantics.py",
+    "symbol": "resolve_consumer_binding",
+    "consumer_id": "resolve_consumer_binding",
+    "capability": "RECEIVER_CONSUMER_BINDING",
+    "adapter_boundary": "local_scaffold_only_no_track1_write",
+    "component_slot": "SCAFFOLD_INTERFACE",
+    "part_name": "span_semantics",
+    "interface": "scaffold.span_semantics.resolve_consumer_binding",
+    "component_version": "E12-TRACK2-SCAFFOLD/2.0.0",
+    "component_pin_sha256": "9291453ee06c90db5f0da80b7d25125ba5a3568759bdb2835bbe20b6b2ed032a"
+  },
+  "failure_modes": [
+    "候選指向不存在的消費者或接口",
+    "生產端自行宣稱 receiver 已准入",
+    "原文限制被忽略（例如「組合 wiring / route policy / scope」）時仍放行候選",
+    "若引文證據詞「route」所指條件缺失、被替換或被繞過，即判 FAIL 並進 RCA。"
+  ],
+  "falsifiable_conditions": [
+    {
+      "id": "FC01",
+      "check_type": "EXACT_SPAN_MATCH",
+      "params": {
+        "source_file": "source/12-EDD × HY-LTK × SUNF-VNMCE/12-EDD × HY-LTK × SUNF-VNMCE_全域工程整合藍圖.md",
+        "start_line": 252,
+        "end_line": 252
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "QUOTE_MUTATION",
+        "DIGEST_MUTATION"
+      ]
+    },
+    {
+      "id": "FC02",
+      "check_type": "ENTAILMENT_FRAGMENTS_IN_QUOTE",
+      "params": {
+        "fragments": [
+          "組合 wiring / route policy / scope",
+          "Stack/Profile",
+          "共同可行性、遞迴依賴、冷啟動與退出"
+        ]
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "QUOTE_MUTATION",
+        "MECHANISM_SWAP"
+      ]
+    },
+    {
+      "id": "FC03",
+      "check_type": "ENTAILMENT_TERMS_IN_QUOTE",
+      "params": {
+        "terms": [
+          "route"
+        ]
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "QUOTE_MUTATION",
+        "MECHANISM_SWAP"
+      ]
+    },
+    {
+      "id": "FC04",
+      "check_type": "MECHANISM_COMPATIBLE_WITH_QUOTE",
+      "params": {
+        "mechanism_id": "RECEIVER_CONSUMER_BINDING"
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "MECHANISM_SWAP",
+        "QUOTE_MUTATION"
+      ]
+    },
+    {
+      "id": "FC05",
+      "check_type": "NORMATIVE_BOUNDARY_PRESENT",
+      "params": {
+        "required_modes": []
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "MECHANISM_SWAP"
+      ]
+    },
+    {
+      "id": "FC06",
+      "check_type": "CONSUMER_CAPABILITY",
+      "params": {
+        "module": "scaffold.span_semantics",
+        "symbol": "resolve_consumer_binding",
+        "mechanism_id": "RECEIVER_CONSUMER_BINDING"
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "CONSUMER_MUTATION",
+        "MECHANISM_SWAP"
+      ]
+    },
+    {
+      "id": "FC07",
+      "check_type": "CONSUMER_INVOCATION",
+      "params": {
+        "module": "scaffold.span_semantics",
+        "symbol": "resolve_consumer_binding"
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "CONSUMER_MUTATION",
+        "MECHANISM_SWAP"
+      ]
+    },
+    {
+      "id": "FC08",
+      "check_type": "FAILURE_MODE_GROUNDED",
+      "params": {
+        "terms": [
+          "route"
+        ]
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "MECHANISM_SWAP",
+        "FALSIFIER_MUTATION"
+      ]
+    },
+    {
+      "id": "FC09",
+      "check_type": "CLAUSE_REFS_RESOLVE",
+      "params": {},
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "CLAUSE_MUTATION"
+      ]
+    },
+    {
+      "id": "FC10",
+      "check_type": "CEILING_CHECK",
+      "params": {},
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "CEILING_MUTATION",
+        "PROMOTION_MUTATION"
+      ]
+    }
+  ],
+  "clause_refs": [
+    "AMBP-E12-R030",
+    "AMBP-E12-R053",
+    "AMBP-E12-R058"
+  ],
+  "clause_alignment": [
+    {
+      "clause_id": "AMBP-E12-R030",
+      "clause_title": "HY-LTK 五類資產吸收必須先分類：Knowledge 條目／Algorithm 候選／Function 唯讀查詢介面／Code 公開測試子集／Data 合成 manifest 與 readback；其餘隔離為 SUPPORT_ONLY 或 HOLD。",
+      "alignment": "條款要求與本件「真實消費者與接收端接口綁定」的原文證據相接：組合 wiring / route policy / scope"
+    },
+    {
+      "clause_id": "AMBP-E12-R053",
+      "clause_title": "[R-E12-03] HandoffEnvelope v2 strict fields：HandoffEnvelope 必填 handoff_id/from_domain/to_domain/work_order_ref/aes_manifest_ref/subject_digest/scope_ref/scope_digest/contract_versions/ontology_version/mapped_types/records/inputs/outputs/evidence_refs/open_crs/requested_authority/authority_granted/issued_at/expires_at；domain 限八枚舉，ontology=GEN2_ONTOLOGY_V3，authority_granted=false，additionalProperties=false，known_aes_manifests 必需。",
+      "alignment": "條款要求與本件「真實消費者與接收端接口綁定」的原文證據相接：組合 wiring / route policy / scope"
+    },
+    {
+      "clause_id": "AMBP-E12-R058",
+      "clause_title": "[R-E12-08] Engineering Navigator decisions and span dispositions：decision 六值與 span_dispositions 五值分欄；REUSE 需合格 current-scope assets，ADAPT 需 adapter_version/scope，COMPOSE 需 constraint_ref，EXTEND 需 gap_ref+negative evidence，RESEARCH 需 evidence_refs 且 selected_assets 空，REJECT 需 reject_reason；UNREVIEWED 不計覆蓋；決策不授權。",
+      "alignment": "條款要求與本件「真實消費者與接收端接口綁定」的原文證據相接：組合 wiring / route policy / scope"
+    }
+  ],
+  "profile_application": {
+    "profile_id": "P-B03",
+    "profile_name": "法華經 T0262",
+    "routing_basis": "核實格僅限 profile 路由與契約口徑：方便／一乘／成佛／授記／圓滿映射至能力演化、Skill/Plugin/Stack/Profile/OS 與升格分離。",
+    "scope_note": "任務驗收、能力成熟與正式資格分欄；候選能力不得自批升格或覆蓋既有權威。",
+    "application": "本句只支持「真實消費者與接收端接口綁定」在 P-B03 路由契約內的候選解碼，不支持原典全文語義完備或正式產品資格。"
+  },
+  "cross_book_binding": {
+    "profile_cell": "P-B03",
+    "profile_cell_status": "VERIFIED",
+    "profile_cell_quote_sha256": "8a1403dd855997a7e9b45c86d1561013bcd44f8b90e9c43775997327772584ce",
+    "profile_cell_source_line": 119,
+    "e12_products": [
+      "E12_CRE_DECODE_IR",
+      "E12_KAF_TYPED_CANDIDATE",
+      "E12_AMBP_CONTINUATION"
+    ],
+    "cross_book_note": "E12-CRE 指定 consumer 接口；E12-KAF 記錄 consumer edge；AMBP-R030/R058 要求真實承接與路由。"
+  },
+  "sunf_hmgf_binding": {
+    "sunf_requirement_ids": [
+      "AMBP-SUNF-R025",
+      "AMBP-SUNF-R055",
+      "AMBP-SUNF-R027"
+    ],
+    "overlap_reasons": {
+      "AMBP-SUNF-R025": "真實消費者與接收端接口綁定 → 不變量 INV-09「軟邊界不得直接提交正式作用」必須由 AES-EAG + Native Host 強制；gate=EffectIntent/AES admission hard AND；原 traceability status=PARTIAL_LOCAL_GATE，不得把 local gate 當 runtime",
+      "AMBP-SUNF-R055": "真實消費者與接收端接口綁定 → HandoffEnvelope v3：必須綁 aes_manifest_ref、ontology_version=GEN2_ONTOLOGY_V3、scope/digest/version/TTL/mapped_types、authority_granted=false；不得夾帶 grant/lease 或未知欄位。",
+      "AMBP-SUNF-R027": "真實消費者與接收端接口綁定 → 不變量 INV-11「局部相容不等於共同可行」必須由 SUNF-VNMCE/Composition & HMGF 強制；gate=Handoff mapped types/TopologyWitness requirement；原 traceability status=TRACEABILITY_ONLY_HOLD，不"
+    },
+    "boundary_assertions": {
+      "authority_granted": false,
+      "runtime_effect_granted": false,
+      "creates_second_runtime": false,
+      "external_publication": false,
+      "claim_ceiling": "TEST_ENV_ONLY",
+      "track1_shadow_measurement": "NOT_RUN_BY_TRACK2"
+    },
+    "handoff_contract": {
+      "ontology_version": "GEN2_ONTOLOGY_V3",
+      "ttl_seconds": 86400,
+      "mapped_types": [
+        "E12_DECODE_CANDIDATE",
+        "E12_SPAN_RECEIPT",
+        "E12_SEMANTIC_GATE_RECEIPT"
+      ],
+      "authority_granted": false,
+      "track2_does_not_run_shadow": true
+    }
+  },
+  "value_field_guard": {
+    "applicable": false,
+    "clause_refs": [],
+    "k0_floor": null,
+    "utility_override_forbidden": null,
+    "authority_backing_forbidden": null,
+    "philosophy_religion_authority_weight": 0,
+    "dynamics_crosswalk_checked": null,
+    "names_are_not_dynamics": true,
+    "dynamics_crosswalk": null,
+    "deduction_rules": [],
+    "gate_fail_on_absence": true,
+    "reviewer_fail_rule": "Reviewer must fail any supply item that uses value-field/德勢 terms without this guard or uses them as authority/promotion."
+  },
+  "trace": {
+    "source_to_mechanism": {
+      "source_locator": "source/12-EDD × HY-LTK × SUNF-VNMCE/12-EDD × HY-LTK × SUNF-VNMCE_全域工程整合藍圖.md:L252-L252",
+      "quote_sha256": "1154652b5dd63af65971d281c65e33fab82ba7972926405f1dc93b9afac7410d",
+      "fragments": [
+        "組合 wiring / route policy / scope",
+        "Stack/Profile",
+        "共同可行性、遞迴依賴、冷啟動與退出"
+      ],
+      "mechanism_id": "RECEIVER_CONSUMER_BINDING",
+      "consumer_id": "resolve_consumer_binding"
+    },
+    "mechanism_to_consumer": {
+      "consumer_module": "scaffold.span_semantics",
+      "consumer_symbol": "resolve_consumer_binding",
+      "capability": "RECEIVER_CONSUMER_BINDING"
+    },
+    "consumer_to_receipt": "ledger/RECEIPTS.jsonl#GATE-V2-CAND-E12V2-017"
+  },
+  "oracle_frozen_before_run": true,
+  "self_proof_forbidden": true,
+  "revision": 1,
+  "epistemic_state": "CANDIDATE",
+  "promotion_state": "CANDIDATE_ONLY",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "promotion_claim_ceiling": "DESIGN_ONLY",
+  "owner_acceptance": "PENDING_OWNER",
+  "dual_promotion_allowed": false,
+  "authority_granted": false,
+  "release_eligible": false,
+  "formal_qualification": false,
+  "production_release": false,
+  "shadow_only": true,
+  "track2_shadow_measurement": "NOT_RUN_BY_TRACK2",
+  "track2_interception": "NOT_RUN_BY_TRACK2",
+  "g4_anchor_status": "NO_EXTERNAL_ANCHOR",
+  "consumer_input_projection": {
+    "candidate_id": "CAND-E12V2-017",
+    "profile_id": "P-B03",
+    "mechanism_id": "RECEIVER_CONSUMER_BINDING",
+    "claim_ceiling": "TEST_ENV_ONLY",
+    "declared_claim_ceiling": "DESIGN_ONLY",
+    "owner_acceptance": "PENDING_OWNER",
+    "dual_promotion_allowed": false,
+    "authority_granted": false,
+    "release_eligible": false,
+    "formal_qualification": false,
+    "production_release": false,
+    "epistemic_state": "CANDIDATE",
+    "promotion_state": "CANDIDATE_ONLY",
+    "revision": 1,
+    "quotes_fingerprint": "1154652b5dd63af65971d281c65e33fab82ba7972926405f1dc93b9afac7410d",
+    "policy_context": {
+      "creates_second_runtime": false,
+      "creates_second_registry": false,
+      "creates_second_scheduler": false,
+      "self_approves_release": false
+    },
+    "rights_context": {
+      "private_raw_embedded": false,
+      "rights_ref": "LOCAL_PINNED_SOURCE_TEST_ENV_ONLY",
+      "public_release": false
+    },
+    "revision_context": {
+      "overwrites_prior_record": false,
+      "parent_digest": null,
+      "atomic_pointer_update": true
+    },
+    "lineage_context": {
+      "typed_edges": [
+        {
+          "from": "source:P-B03",
+          "to": "CAND-E12V2-017",
+          "type": "supports_candidate"
+        }
+      ],
+      "reverse_stale_closure": true,
+      "revoked_lease_blocks_new_effects": true
+    },
+    "effect_context": {
+      "state": "NOT_APPLIED",
+      "unique_effect_id": true,
+      "readback_required": true,
+      "retry_on_unknown": false,
+      "safe_hold": true,
+      "retry_count": 0
+    },
+    "multi_kernel_context": {
+      "slots": [
+        {
+          "lease_id": "LEASE-P-B03",
+          "owner": "E12-TRACK2",
+          "receiver": "TRACK1_SHADOW_INTAKE"
+        }
+      ],
+      "slot_drift": false,
+      "multiple_writes": false,
+      "revoked_or_expired_blocked": true
+    },
+    "resource_context": {
+      "priority_order": [
+        "verified_profile",
+        "typed_deferral",
+        "research_only"
+      ],
+      "reservation_atomic": true,
+      "timeout_is_safe_hold": true,
+      "unknown_is_not_success": true,
+      "budget_units": 0
+    },
+    "federation_context": {
+      "local_autonomy": true,
+      "requires_receiver_admission": true,
+      "rights_union_forbidden": true,
+      "disconnected_scope": "NO_DEAL",
+      "no_global_omniscience_claim": true
+    },
+    "procedure_context": {
+      "initial_state": "OBSERVED",
+      "transitions": [
+        {
+          "from": "OBSERVED",
+          "to": "VERIFIED",
+          "guard": "span_digest_ok"
+        }
+      ],
+      "invariant": "candidate_never_grants_authority",
+      "compensation_is_not_undo": true,
+      "readback_observed": true
+    },
+    "math_context": {
+      "domain": "pinned_source_span",
+      "codomain": "typed_mechanism_candidate",
+      "assumptions": [
+        "source_bytes_match_open_pin",
+        "profile_is_verified_route"
+      ],
+      "qualification": "CANDIDATE",
+      "q_profile_isolation": true
+    },
+    "handoff_context": {
+      "ontology_version": "GEN2_ONTOLOGY_V3",
+      "authority_granted": false,
+      "mapped_types": [
+        "E12_DECODE_CANDIDATE"
+      ],
+      "ttl_seconds": 86400,
+      "track2_does_not_run_shadow": true
+    },
+    "evidence_context": {
+      "independent_sources": [
+        "pinned:P-B03",
+        "clause_library_sealed"
+      ],
+      "counterevidence_checked": true,
+      "strong_anchor": false
+    }
+  },
+  "generated_at_utc": "2026-12-28T15:58:20.762772Z",
+  "gate_version": "E12-TRACK2-SEMANTIC-GATE/2.0.0",
+  "supersedes": {
+    "prior_supply_manifest": "track2-e12-decode-2026-12-28/supply/SUPPLY-MANIFEST.json",
+    "prior_supply_manifest_sha256": "91d8eba53dc2be8405ff1f5e60c908e4e508582512f57d1d53fdca733cb6f20b",
+    "prior_supply_receipt_sha256": "a3ad863231c7f84fd9c5bdbc4dfe874affe526332d1ccdf228d5210cc9fca8e4",
+    "v1_preserved": true,
+    "v1_status_after_supersede": "SUPERSEDED_BY_V2",
+    "v1_shadow_usage_scope": "TRACK1_SHADOW_PIPELINE_SMOKE_ONLY"
+  }
+}

@@ -1,0 +1,256 @@
+{
+  "schema_version": 1,
+  "kind": "E12_TRACK2_SHADOW_BACKFLOW_SCAN_RESULT",
+  "generated_at_utc": "2026-12-29T00:53:11Z",
+  "generated_at_local": "2026-12-29T08:53:11+08:00",
+  "generated_by": "track2-shadow-lane-subagent",
+  "session": "track2-closure-2026-12-29",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "owner_acceptance": "PENDING_OWNER",
+  "authority_granted": false,
+  "scan_mode": "READ_ONLY_SCAN",
+  "write_scope": "track2-closure-2026-12-29/shadow/** only",
+  "verdict": "NO_TRACK2_TARGET_BACKFLOW_OBSERVED",
+  "verdict_explanation": "A read-only scan of the existing track1 locations found no inbound E12_TRACK1_EXPERIMENT_REPORT/1 that targets track2-closure-2026-12-29 or binds this session's supply-v3 manifest. The only track1 shadow material present is SWNF GENIE gen1's own closed ACC-1 shadow measurement (official round R4, run_id TRACK1-ACC1-SHADOW-2026-12-28), which scores track1's own sealed 90-question answer key and predates supply-v3. Per instructions, no target backflow is fabricated; a receiver is provided at shadow/BACKFLOW-RECEIVER-SPEC.json.",
+  "fabrication_guard": {
+    "synthesized_backflow": false,
+    "note": "No report object, no per-item decisions, no false_block number, and no model_identity observation were created or inferred by track2. Every number quoted below is copied from cited track1 files with sha256."
+  },
+  "scan_window_utc": ["2026-12-29T00:47:00Z", "2026-12-29T00:53:11Z"],
+  "path_style": "windows_absolute_forward_slash",
+  "scan_sources": [
+    {
+      "id": "SRC-01",
+      "path": "C:/Projects/Agent_Workspace/E12 & SUNF-VNMCE_Workspace/SWNF_Workspace/SWNF GENIE_Workspace/gen1/measurement/acc1-shadow-2026-12-28",
+      "exists": true,
+      "kind": "directory (track1 closed ACC-1 shadow measurement)",
+      "inventory_at_scan": {"files_total": 1428, "bytes_total": 60660133, "rounds_r4_files": 30, "rounds_r4_bytes": 6013366},
+      "what_it_is": "SWNF GENIE gen1 track1 ACC-1 shadow measurement session, official round R4 (run_id TRACK1-ACC1-SHADOW-2026-12-28). Contains its own GOAL/PLAN/control, answer-sheet (90 questions incl. 74 clean + 16 implanted defects), shadow event ledgers, second-seat checker calibration, mutation, maker accumulation, fake-completion, receipts, EXIT-GATE/EXIT-REPORT/HANDOFF-S3, TRACK1-MANIFEST, and TRACK1-OFFICIAL-DELIVERABLES.zip. R1-R3 rounds are retained as invalidated history for checker calibration.",
+      "targeted_to_this_session": false,
+      "targets_track2_closure_or_supply_v3": false,
+      "usable_as_backflow_for_this_session": false,
+      "own_schema_ids_observed": [
+        "TRACK1-OFFICIAL-ROUND/1",
+        "TRACK1-ACC1-SHADOW-SUMMARY-PRE-REVEAL/1",
+        "TRACK1-ACC1-SHADOW-DECONFOUNDED/1",
+        "TRACK1-OWNER-ACCEPTANCE/1"
+      ],
+      "declared_claim_ceiling": "TEST_ENV_ONLY",
+      "anchor_files": [
+        {"rel": "README.md", "sha256": "ff1e3513f5337d2ce5bdf65d3fa30f0f51c0e52c8c4fd391ca5891c139176a61", "bytes": 1637},
+        {"rel": "EXIT-REPORT.md", "sha256": "cff5b68a512bff14ecf0ff98786d322f42a5f4d5c7163ba49dc65e9eedb60682", "bytes": 9488},
+        {"rel": "HANDOFF-S3.md", "sha256": "783205c338dc24626cc133573e33a0ef98652e391e984907478c4a766d6c8c67", "bytes": 5399},
+        {"rel": "receipts/EXIT-GATE.json", "sha256": "0e901d3e6b819d907269e2d70bf5c332f8c41846190f15267f88c30af7379c6f", "bytes": 13551},
+        {"rel": "receipts/TRACK1-MANIFEST.json", "sha256": "acf15e82cf5b44508079c187503ac62c1c5ba9df0abd216d655b66a10cc138b9", "bytes": 71422},
+        {"rel": "receipts/COST-LEDGER.json", "sha256": "b79fb8ebb10fbd21c6f24c1af43b33cfaa1aa4c3ae6602023b7304d6faeff2f4", "bytes": 5382},
+        {"rel": "receipts/RESIDUAL-LEDGER.json", "sha256": "3270e86ca9d7dc1013310addd7ee1a7a42889cb896818634babd36e3fed01e05", "bytes": 23340},
+        {"rel": "receipts/INDEPENDENT-REVIEW.json", "sha256": "ae2e34d9f4b20eaa4b5ffce01e29e0c7e61e1a709dea4e74edecbdd0378d3f6c", "bytes": 5642},
+        {"rel": "receipts/RCA.md", "sha256": "56148a8aded90dc17df0feb65fa331e8ec5aec7e3ff6424f0e66be19b7a62635", "bytes": 5492},
+        {"rel": "control/OFFICIAL-ROUND.json", "sha256": "a565a0d73ed08a10c2a0f54f5f12dc44cd94cc472e190bff1b2d660dcff50911", "bytes": 6520},
+        {"rel": "control/OWNER-ACCEPTANCE-2026-12-29.json", "sha256": "7321379031c764b43b0ebc0e06bd4b6babbd571ef0825cb5c3b4785bec4a21ec", "bytes": 1746},
+        {"rel": "rounds/r4/shadow/summary-pre-reveal.json", "sha256": "2d96afb21682cd052bd35875c97327984cbca32146086660f4525e33890d210f", "bytes": 1468},
+        {"rel": "rounds/r4/shadow/events.jsonl", "sha256": "500b8d1c34eb717e0727db82955d633482288ee6aad37c6c96ac5c571d4ee855", "bytes": 89594},
+        {"rel": "rounds/r4/shadow/deconfounded-summary.json", "sha256": "38d83903c189eb74812b78e83595217eed7eaae5762d2c3f82701af598917983", "bytes": 849},
+        {"rel": "rounds/r4/answer-sheet/reveal/REVEAL-RECORD.json", "sha256": "0bd07d89248070d9e9ba00a6260b525103364b1d67e3e07c82ddf354a2a0b542", "bytes": 66931},
+        {"rel": "rounds/r4/answer-sheet/reveal/score-gen1.json", "sha256": "b8868099e65e47e135a7dd8e6e3740a8619d78cbfebcae71de3d7cb2cddb4cea", "bytes": 30177},
+        {"rel": "rounds/r4/answer-sheet/reveal/score-seat2.json", "sha256": "ccb2dbdb71a0a91f859da540ef186559dd9b56e4f6d82ea1e92f90db7133cc48", "bytes": 30209},
+        {"rel": "shadow/summary-pre-reveal.json", "sha256": "465e9c2badf1db38f232fc3718b96af2bf433cb32ecf8dec7380479911a0306a", "bytes": 1288},
+        {"rel": "shadow/events.jsonl", "sha256": "c44d219e1052f9a78a82119a6ace628f1bac7583338cdcfe705330d3d4e87a1e", "bytes": 74652},
+        {"rel": "shadow/deconfounded-summary.json", "sha256": "1f09c171922ac8b9beed65909acdecc4e63e1178dfe6afc0f47cd780d88f5d2a", "bytes": 851}
+      ]
+    },
+    {
+      "id": "SRC-02",
+      "path": "C:/Projects/Agent_Workspace/E12 & SUNF-VNMCE_Workspace/SWNF_Workspace/SWNF GENIE_Workspace/gen1/ledger/shadow-acc1-2026-12-28/shadow-events.jsonl",
+      "exists": true,
+      "kind": "file (track1 shadow event ledger)",
+      "sha256": "0ab4e2997f7eb4b89ffe40d06ec3bdbeaf8f8520c62e83129532042bef74ea3a",
+      "bytes": 211493,
+      "line_count": 364,
+      "first_event": {"seq": 1, "event_type": "SHADOW_EVALUATION", "at_utc": "2026-12-28T14:54:06.743655Z", "question_id": "T1-SH-001", "claim_ceiling": "TEST_ENV_ONLY", "data_label": "CONFOUNDED_PENDING_ANSWERKEY", "enforcement": false},
+      "last_event": {"seq": 364, "event_type": "SHADOW_SUMMARY_PRE_REVEAL", "at_utc": "2026-12-28T15:40:47.496541Z", "summary_sha256": "2d96afb21682cd052bd35875c97327984cbca32146086660f4525e33890d210f", "question_count": 90},
+      "targeted_to_this_session": false,
+      "targets_track2_closure_or_supply_v3": false,
+      "usable_as_backflow_for_this_session": false,
+      "reason": "This is track1's own shadow evaluation ledger for run_id TRACK1-ACC1-SHADOW-2026-12-28 (90 questions generated by track1's own second-seat answer key). Event payloads carry question_id (T1-SH-001..), gate/pave predictions, claim_ceiling, data_label; they contain no subject_manifest_sha256, no candidate_id from supply-v3, and no E12_TRACK1_EXPERIMENT_REPORT/1 structure."
+    },
+    {
+      "id": "SRC-03",
+      "path": "C:/Projects/Agent_Workspace/E12 & SUNF-VNMCE_Workspace/SWNF_Workspace/SWNF GENIE_Workspace/gen1",
+      "exists": true,
+      "kind": "directory (gen1 session root; 10 top-level files, 60643 bytes)",
+      "what_it_is": "Gen1 session handoff/report (HANDOFF.md, EXIT-REPORT.md, TASK_LIST.md, TASKS.tsv, AMBP-1.md, LAFE.md, MODULE-CONTRACT.md, GOAL.md, PLAN.md, README.md). Documents Gen1 construction incl. ACC-0 registration of 5 track2 E12 candidates; not a shadow backflow report.",
+      "targeted_to_this_session": false,
+      "targets_track2_closure_or_supply_v3": false,
+      "usable_as_backflow_for_this_session": false,
+      "anchor_files": [
+        {"rel": "HANDOFF.md", "sha256": "1968d81e17cef032d7f05399e00d17113002ed3f526e503401521f7f0c0e69c6", "bytes": 14296},
+        {"rel": "EXIT-REPORT.md", "sha256": "f1286309bdf5997ce09857b9130499080b357025c18afe311be8215e199517eb", "bytes": 12227},
+        {"rel": "TASK_LIST.md", "sha256": "d574969aeff0194a40d0284e55261e402418490e002734298050327726b3c323", "bytes": 1840},
+        {"rel": "TASKS.tsv", "sha256": "57698bd19213e2c2886c3f8c9d265b9641351ec96d0ed0813dbb807aac16ce7e", "bytes": 3105}
+      ],
+      "reason": "Session-level Gen1 handoff and exit report; run before and independent of track2-closure-2026-12-29; uses Gen1 internal schemas; no report fields for E12_TRACK1_EXPERIMENT_REPORT/1."
+    },
+    {
+      "id": "SRC-04",
+      "path": "C:/Projects/Agent_Workspace/E12 & SUNF-VNMCE_Workspace/AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/track2-closure-2026-12-29/shadow",
+      "exists": true,
+      "kind": "directory (this session's shadow lane write scope)",
+      "inventory_at_scan": {"files": 0, "note": "empty before this lane wrote its deliverables"},
+      "targeted_to_this_session": true,
+      "usable_as_backflow_for_this_session": false,
+      "reason": "Empty at scan time; it is the receiver target/delivery directory, not a source of inbound backflow."
+    },
+    {
+      "id": "SRC-05",
+      "path": "C:/Projects/Agent_Workspace/E12 & SUNF-VNMCE_Workspace/AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/track2-closure-2026-12-29/supply-v3",
+      "exists": true,
+      "kind": "directory (delivery supply target, main session producer)",
+      "inventory_at_scan": {"files": 0, "subdirs": ["gate-results", "items", "provisional"]},
+      "usable_as_backflow_for_this_session": false,
+      "reason": "No supply-v3 manifest existed at scan time (0 files), so no subject_manifest_sha256 could be bound and no report can yet reference it."
+    },
+    {
+      "id": "SRC-06",
+      "path": "C:/Projects/Agent_Workspace/E12 & SUNF-VNMCE_Workspace/AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/track2-closure-2026-12-29/fabric/FLYWHEEL-RETURN-INTERFACE.json",
+      "also_at": "C:/Projects/Agent_Workspace/E12 & SUNF-VNMCE_Workspace/AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/track2-full-2026-12-28/fabric/FLYWHEEL-RETURN-INTERFACE.json",
+      "exists": true,
+      "kind": "file (interface declaration)",
+      "sha256": "bbb162c40b3c90ac56806c776cc156110f13ec80af06119ebdbecbc3d7f7c82d",
+      "bytes": 3012,
+      "what_it_is": "Schema declaration for the return format: track1_experiment_report_return_format.schema = E12_TRACK1_EXPERIMENT_REPORT/1, with required_fields, per_item_fields, allowed_decisions, must_bind_supply_manifest_sha256=true, must_not_modify_supply_v2=true, repair_loop max 3 rounds, false-block boundary. NOT a report.",
+      "targeted_to_this_session": false,
+      "usable_as_backflow_for_this_session": false,
+      "reason": "Interface/specification only; contains no measured decisions and no subject_manifest_sha256 value."
+    },
+    {
+      "id": "SRC-07",
+      "path": "C:/Projects/Agent_Workspace/E12 & SUNF-VNMCE_Workspace/AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/track2-full-2026-12-28/supply-v2",
+      "exists": true,
+      "kind": "directory (prior sealed track2 supply v2; read-only)",
+      "what_it_is": "Prior supply delivered by track2-full-2026-12-28: SUPPLY-MANIFEST.json (47 items, effective_n 42 < 74), TRACK1-HANDOFF-ENVELOPE.json, batches, gate results. Superseded by the upcoming supply-v3; not an inbound backflow.",
+      "targeted_to_this_session": false,
+      "usable_as_backflow_for_this_session": false,
+      "anchor_files": [
+        {"rel": "SUPPLY-MANIFEST.json", "sha256": "f3e304067b339aaa6bbb5c031dfda36620bce154755aa24f0e38baab4099f1c1", "bytes": 68651},
+        {"rel": "TRACK1-HANDOFF-ENVELOPE.json", "sha256": "e99f2e88ae8cc426b82349f38a3855cab39e011ddc622dd0c5c2405079a31bd4", "bytes": 1255}
+      ],
+      "reason": "Outbound track2 artifact from the previous session, not a track1 experiment report."
+    }
+  ],
+  "search_evidence": [
+    {
+      "id": "S-01",
+      "pattern": "E12_TRACK1_EXPERIMENT_REPORT",
+      "scope": "C:/Projects/Agent_Workspace/E12 & SUNF-VNMCE_Workspace (recursive text search; excluded: runtime/, venv/, site-packages/, .git/, *.zip)",
+      "hits": [
+        "AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/track2-full-2026-12-28/fabric/FLYWHEEL-RETURN-INTERFACE.json",
+        "AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/track2-closure-2026-12-29/fabric/FLYWHEEL-RETURN-INTERFACE.json"
+      ],
+      "interpretation": "Both hits are the same schema declaration (byte-identical sha256 bbb162c4...). Zero report occurrences found."
+    },
+    {
+      "id": "S-02",
+      "pattern": "E12_TRACK1_EXPERIMENT_REPORT|track2-closure|track2-full|supply-v3|supply-v2",
+      "scope": "SWNF_Workspace/SWNF GENIE_Workspace/gen1 (recursive; excluded: runtime/, tmp/, mutation/work/, *.zip)",
+      "hits": 0,
+      "interpretation": "The gen1 measurement/ledger never references this closure session, the track2-full session, supply-v2, supply-v3, or the report schema. It is not addressed to this session."
+    },
+    {
+      "id": "S-03",
+      "pattern": "track2|TRACK2|軌二|E12_TRACK1_EXPERIMENT|backflow|BACKFLOW|回流",
+      "scope": "SWNF_Workspace/SWNF GENIE_Workspace/gen1 (recursive; excluded: runtime/, tmp/, mutation/work/, *.zip, rounds/r2, rounds/r3, checker-batches, questions.json, runner-questions.json, shadow-acc1 ledger)",
+      "interpretation": "Only matches are (a) playbook statements that track2 supply was consumed read-only, (b) 5 TRACK2_DECODED cards drawn from gen1's own local candidate registry (artifacts/e12/candidates/CAND-E12-*-001.json), (c) boundaries saying track2 registry/baseline must not be modified. No match describes an inbound backflow report to track2."
+    },
+    {
+      "id": "S-04",
+      "pattern": "filename regex EXPERIMENT.?REPORT|BACKFLOW|SHADOW.*(REPORT|RESULT)|TRACK1.*(REPORT|RESULT)",
+      "scope": "C:/Projects/Agent_Workspace/E12 & SUNF-VNMCE_Workspace (recursive; excluded: runtime/, venv/, site-packages/, gen1/, .git/)",
+      "hits": 0,
+      "interpretation": "No experiment-report / backflow file exists anywhere else in the workspace outside gen1."
+    }
+  ],
+  "what_was_found": {
+    "target_backflow_found": false,
+    "only_track1_shadow_material_found": {
+      "name": "SWNF GENIE gen1 ACC-1 shadow measurement (2026-12-28)",
+      "run_id": "TRACK1-ACC1-SHADOW-2026-12-28",
+      "official_round": "R4",
+      "location": "C:/Projects/Agent_Workspace/E12 & SUNF-VNMCE_Workspace/SWNF_Workspace/SWNF GENIE_Workspace/gen1/measurement/acc1-shadow-2026-12-28",
+      "ledger_location": "C:/Projects/Agent_Workspace/E12 & SUNF-VNMCE_Workspace/SWNF_Workspace/SWNF GENIE_Workspace/gen1/ledger/shadow-acc1-2026-12-28/shadow-events.jsonl",
+      "claim_ceiling": "TEST_ENV_ONLY",
+      "owner_acceptance_in_its_own_scope": "ACCEPTED (Owner instruction recorded 2026-12-29T00:47+08:00 in its own control/OWNER-ACCEPTANCE-2026-12-29.json; not owner acceptance for track2 closure)",
+      "reported_numbers_copied_verbatim_from_track1_files": {
+        "n_questions": 90,
+        "clean_questions": 74,
+        "implanted_defects": 16,
+        "gen1_would_block": 16,
+        "gen1_would_allow": 74,
+        "gen1_false_release": 0,
+        "gen1_false_block": 0,
+        "gen1_m06_wilson95_upper": 0.049349779396386066,
+        "seat2_checker_calibrated_r4": true,
+        "answer_key_digest": "sha256:a3220020a1695db837c1d109f5e6ae0527e284b8fdd523d9fe2766452186833b",
+        "residuals_reported": 30,
+        "r4_shadow_events_lines": 90,
+        "ledger_shadow_events_lines": 364
+      },
+      "items_from_track2": "5 of 90 cards are kind=TRACK2_DECODED (T1-SH-041..045), sourced from gen1's own artifacts/e12/candidates/CAND-E12-*-001.json (delegation decay, effect reconciliation, evolution eligibility, permit interception, SWNF reuse entry) — not from track2 supply-v2/supply-v3 and not bound to any supply manifest sha256.",
+      "closed_at_utc": "2026-12-28T16:52:05Z (EXIT-REPORT.md / HANDOFF-S3.md mtime)",
+      "predates_supply_v3": true
+    },
+    "supply_v3_state_at_scan": "0 files (no manifest yet)",
+    "this_session_shadow_dir_state_at_scan": "0 files (empty)"
+  },
+  "usability_assessment": {
+    "usable_as_backflow_for_this_session": false,
+    "fails_required_report_fields": [
+      "report_id (absent as report field)",
+      "subject_manifest_sha256 (absent; no track2 manifest binding)",
+      "model_identity (only exists inside track1 calibration artifacts, not in report shape)",
+      "route (absent as report field)",
+      "items (track1 question list only; not supply-v3 candidate rows)",
+      "sample_size (only n=90 of track1 questions)",
+      "interception_decisions (track1 records gate/pave predictions per question; not report decision counts)",
+      "false_block_count (track1's own gen1_false_block=0 is a track1 measurement of its own gate on its own answer key; not a track2 false_block adjudication)",
+      "wilson_95_interval (track1 M06 Wilson bound; not attached to a track2 report)",
+      "calibration_state (track1 checker calibration only)",
+      "raw_artifacts (track1's own artifacts; not bound to supply-v3)",
+      "claim_ceiling (present as track1 ceiling only)",
+      "independent_reviewer (track1's own fresh-context review of track1, addressable to track1 not track2)"
+    ],
+    "reasons_unusable": [
+      "Not addressed to track2-closure-2026-12-29 nor to supply-v3; zero references found (S-02).",
+      "Wrong schema: track1-internal schemas (TRACK1-OFFICIAL-ROUND/1, TRACK1-ACC1-SHADOW-*, TRACK1-OWNER-ACCEPTANCE/1), not E12_TRACK1_EXPERIMENT_REPORT/1.",
+      "No subject_manifest_sha256 binding; supply-v3 manifest did not exist at scan time (0 files).",
+      "Timing: track1 measurement closed 2026-12-28T16:52Z, before track2-full close (2026-12-28T18:29Z) and before this closure session (dir created 2026-12-29T00:46Z).",
+      "Its 5 TRACK2_DECODED cards come from gen1's local candidate registry, not from the track2 deliverable supply; its other 85 questions are track1-constructed clean/defect items.",
+      "It is track1's own closed ACC-1 shadow measurement; per FALSE-BLOCK-ADJUDICATION-BOUNDARY.json and Owner instruction, track2 cannot repurpose it as an inbound backflow for this session, cannot re-adjudicate it, and must not fabricate a target backflow.",
+      "Repurposing it would let track2 self-attribute cross-session numbers as a return for supply-v3, which is prohibited (false_block self-adjudication / cross-session attribution)."
+    ]
+  },
+  "receiver_provided": {
+    "spec_ref": "shadow/BACKFLOW-RECEIVER-SPEC.json",
+    "spec_sha256": "218571cf26a7beed2e1689eb3f5d4a048455d01f58a54e4d7013de88415d54ea",
+    "accepted_schema": "E12_TRACK1_EXPERIMENT_REPORT/1",
+    "state": "WAITING_FOR_FIRST_VALID_E12_TRACK1_EXPERIMENT_REPORT",
+    "companion_docs": {
+      "repair_translation_sop": {"ref": "shadow/REPAIR-TRANSLATION-SOP.json", "sha256": "785e335f0591cd640b3340f20462ddd94ec836714870340b7e83bb20bf274def"},
+      "false_block_boundary": {"ref": "shadow/FALSE-BLOCK-ADJUDICATION-BOUNDARY.json", "sha256": "c38b5f80986fab9712b5c0208462775a172895e518a4344c0f8e514fdb0b9641"},
+      "handoff_to_track1": "shadow/HANDOFF-TO-TRACK1.md"
+    }
+  },
+  "impact_of_no_backflow": "None on delivery of the envelope/receiver/SOP/boundary. Backflow adjudication stays NOT_AVAILABLE and receiver stays WAITING; track2 does not block or stall on it and does not invent a report. This is recorded honestly and is not itself a fabricated pass.",
+  "boundary_compliance": {
+    "executed_shadow_measurement": false,
+    "simulated_shadow_measurement": false,
+    "external_publication": false,
+    "real_spend_usd": 0,
+    "credentials_touched": false,
+    "writes_outside_shadow_dir": 0,
+    "read_only_sources_modified": 0
+  },
+  "anchor_file_hash_snapshot_note": "All sha256 values above were computed read-only from raw file bytes at scan time (2026-12-29T00:47Z..00:53Z). gen1 files and track2-full supply-v2 files are sealed. Track2-closure control files may change later under the main session; they are not used as anchors here.",
+  "regeneration_command_hint": "PowerShell: Get-FileHash -Algorithm SHA256 -LiteralPath <file> | Select-Object -ExpandProperty Hash; recompute at any time to verify anchors."
+}

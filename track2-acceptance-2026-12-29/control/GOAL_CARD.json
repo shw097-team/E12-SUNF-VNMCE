@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "kind": "E12_TRACK2_ACCEPTANCE_GOAL_CARD",
+  "goal_id": "G-E12-TRACK2-ACCEPTANCE-2026-12-29",
+  "owner_decision": "ACCEPT",
+  "owner_acceptance": "ACCEPTED_2026-12-29",
+  "owner_acceptance_date": "2026-12-29",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "authority_scope": [
+    "owner_acceptance_accounting",
+    "public_repo_push_E12-SUNF-VNMCE",
+    "remote_readback_verification"
+  ],
+  "not_authorized": [
+    "AMBP_ASSEMBLY",
+    "SUNF_INITIAL_IMPLEMENTATION",
+    "ACC2_GEN2",
+    "DUAL_PROMOTION",
+    "FORMAL_QUALIFICATION_OR_RELEASE",
+    "SEALED_EVIDENCE_BODY_MODIFICATION",
+    "NEW_SPEND",
+    "OTHER_CREDENTIAL_USE"
+  ],
+  "stop_condition": "acceptance_accounted + public_repo_pushed + remote_readback_verified; then stop"
+}

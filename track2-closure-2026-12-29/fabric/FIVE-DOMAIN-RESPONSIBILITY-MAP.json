@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "kind": "E12_TRACK2_FIVE_DOMAIN_RESPONSIBILITY_MAP",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "five_asset_domains": {
+    "Knowledge": [
+      "resolved sealed clause library (read-only)",
+      "dictionary/DICTIONARY-LAYER.json (candidate knowledge)",
+      "decoded-ambp/AMBP-CONTINUATION.json",
+      "decoded-ambp/VALUE-FIELD-ADDENDUM.json"
+    ],
+    "Algorithm": [
+      "scaffold/corpus_selector.py",
+      "scaffold/semantic_decoder.py",
+      "scaffold/semantic_gate.py",
+      "harness/build_diversity.py",
+      "harness/run_adversarial.py"
+    ],
+    "Function": [
+      "scaffold/profile_policy_kernel.py consumers",
+      "scaffold/span_semantics.py consumers",
+      "scaffold/governance_kernels.py consumers"
+    ],
+    "Code": [
+      "scaffold/cli.py single entrypoint",
+      "scaffold/decode_pipeline.py",
+      "scaffold/receipt_ledger.py",
+      "scaffold/fabric_adapter.py"
+    ],
+    "Data": [
+      "supply-v2/items/*.json",
+      "supply-v2/SUPPLY-MANIFEST.json",
+      "supply-v2/gate-results/*.json",
+      "ledger/RECEIPTS.jsonl",
+      "ledger/RESIDUAL-LEDGER.json",
+      "ledger/COST-LEDGER.json"
+    ]
+  },
+  "explicitly_not_built": [
+    "generic research platform",
+    "new agent OS or multi-agent framework",
+    "second scheduler, runtime, registry, ECP or TQAEP",
+    "GraphRAG or large vector platform",
+    "SUNF initial implementation"
+  ],
+  "no_new_general_agent_platform": true,
+  "consumer_registry_ref": "scaffold/CONSUMER-REGISTRY.json",
+  "scope_note": "All custom code is minimal task-driven scaffolding with removal conditions; mature stdlib/JSON/CLI wheels are reused."
+}

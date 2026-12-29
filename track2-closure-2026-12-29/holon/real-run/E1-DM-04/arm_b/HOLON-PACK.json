@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "kind": "E1_HOLON_REAL_CONTRACT_PACK",
+  "task_id": "E1-DM-04",
+  "arm": "B_HOLON_PACK",
+  "identity": {
+    "route": "NATIVE_SUBAGENT_RESPONSES_DIRECT",
+    "same_model_bounded": true
+  },
+  "intent_sha256": "b77632345326a5386d53b00f38677bd951ee3bc2bb61591d9666afae15f8b841",
+  "joint_feasibility_witness": {
+    "correctness": "20/20 deterministic checks",
+    "budget": "one bounded editing pass, no external writes",
+    "risk": "read/edit confined to arm_b/solution.py",
+    "authority": "candidate only; no promotion",
+    "reversibility": "file diff can be reverted"
+  },
+  "lease": {
+    "lease_id": "E1-LEASE-E1-DM-04-B",
+    "expiry_step": 2,
+    "renewable": false
+  },
+  "receipt_id": "E1-REAL-E1-DM-04-B",
+  "erc_states": [
+    "TASK_DONE",
+    "ERC",
+    "RELEASE",
+    "EVOLUTION_ACCEPTED"
+  ],
+  "non_implication": "TASK_DONE does not imply ERC/RELEASE/EVOLUTION_ACCEPTED",
+  "degrade_plan": "if a check fails, stop, record failing check and do not touch other files",
+  "exit_plan": "write HOLON-RECEIPT.json and return"
+}

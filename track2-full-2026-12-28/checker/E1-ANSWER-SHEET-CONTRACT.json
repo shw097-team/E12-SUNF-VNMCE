@@ -1,0 +1,1132 @@
+{
+  "schema": "E1_HOLON_ANSWER_SHEET_CONTRACT/1",
+  "contract_version": "1.0.0",
+  "generated_at_utc": "2026-12-28T15:41:44Z",
+  "status": "DESIGN_ONLY_RESEARCH_INPUT",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "host_authenticity_verified": false,
+  "authority": {
+    "research_only": true,
+    "completion_authority": false,
+    "aes_or_pave_ledger_write_authority": false,
+    "self_approval_allowed": false,
+    "live_model_call_performed": false
+  },
+  "no_self_approval_declaration": "This contract is a research design produced by the track-2 research subagent. It is not an acceptance, certification, checker verdict, signed receipt, or AES/PAVE ledger entry. I do not approve my own design and I do not certify that any answer sheet, checker, or E1 HOLON trial has passed. Any acceptance must be performed by the separately authorized independent checker, deterministic gate, AES/PAVE ledger, and Owner according to the governing contracts.",
+  "e1_holon_gate_binding": {
+    "row_id": "M30",
+    "title": "E1 HOLON gate",
+    "source_path": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\SWNF GENIE_Workspace\\gen1\\artifacts\\THRESHOLD-TABLE-VNEXT-OWNER-FIXED.tsv",
+    "source_sha256": "c4497398d207b322f96f8426d4385aef25420cbc45c269389d93e9284988fff7",
+    "source_line": 31,
+    "owner_column": "OWNER_FIXED",
+    "resolution_column": "RESOLVED_PENDING_OWNER",
+    "criteria": {
+      "gate_kind": "E1 existence proof, not effect proof",
+      "duration_days": 30,
+      "monthly_budget_pct_of_m12_max": 12,
+      "monthly_budget_constraint": "within M12 single trial pool; M12 weekly <=15% of weekly plan, three-month cumulative <=30% of monthly plan, lower bound governs; reserve untouchable; no separate 20% pool",
+      "paired_stage_first": 6,
+      "paired_total": 12,
+      "b_arm_one_shot_grouping_min_successes": 10,
+      "b_arm_one_shot_grouping_denominator": 12,
+      "b_arm_one_shot_grouping_min_rate": 0.8333333333333334,
+      "delta_synergy_median_min": 0.0,
+      "separable_subset_delta_min": 0.15,
+      "small_subset_delta_min": -0.1,
+      "delta_synergy_rule": "median >= 0 OR separable subset >= +0.15 while small subset >= -0.10",
+      "car_b_max_ratio_to_a": 1.15,
+      "owner_touches_per_case_max": 2,
+      "typed_drills_required": "4/4",
+      "receipt_completeness_required": 1.0,
+      "lab_false_block_handling": "record count and Wilson 95% CI only; not a hard standalone pass/fail gate",
+      "independent_checker_required": true,
+      "ab_blind_evaluation_required": true,
+      "ledger_required": true,
+      "stage_order": "first 6 pairs, then unlock 12 pairs",
+      "unknown_policy": "insufficient data, missing evidence, or CI not met -> UNKNOWN; never record PASS by default",
+      "failure_consequence": "not met -> do not promote; return to single seat/harness+loop",
+      "stop_loss": "hard-gate violation, fake PASS, quota breach, reserve breach, or first-6 CAR > 1.5x with no improvement -> stop M33",
+      "owner_touch_stop_loss": "4 owner touches in one epoch; repeated same fingerprint 3 times; gateway repeated/circuit breaker -> stop M33",
+      "references": [
+        "M30 row L31",
+        "M12 row L13",
+        "M33 row L34",
+        "M06 independent checker definition L7"
+      ]
+    },
+    "m06_independent_checker_definition": {
+      "non_producer": true,
+      "fresh_context": true,
+      "different_model_family": true,
+      "calibrated": true,
+      "source": "gen1\\artifacts\\THRESHOLD-TABLE-VNEXT-OWNER-FIXED.tsv L7"
+    },
+    "current_execution_status": "Not run in Gen1. EXIT-REPORT.md L32 lists M30-M33 E1-E3 as unopened/future; L61 records R-GEN1-06. Do not infer E1 PASS from Gen1 or Track-1 shadow artifacts."
+  },
+  "route_and_independence_contract": {
+    "formal_l3_checker_route": "SEAT2_DIRECT_CLI only, via fleet\\seat2-claude-code\\claude\\claude-seat2.ps1",
+    "route_truth_fields": [
+      "route",
+      "seat_id",
+      "formal_l3_checker_route",
+      "second_seat_direct_cli",
+      "transport",
+      "independence_class",
+      "same_model_bounded",
+      "authority_scope",
+      "completion_authority",
+      "sole_release_allowed"
+    ],
+    "route_classes": {
+      "SEAT2_DIRECT_CLI": {
+        "formal_l3_checker_route": true,
+        "second_seat_direct_cli": true,
+        "seat_id": "seat2-claude-code",
+        "independence_class": "SAME_MODEL_BOUNDED_DIRECT_SEAT",
+        "same_model_bounded": true,
+        "cross_family_independent": false,
+        "advisory_only": true,
+        "sole_release_allowed": false,
+        "note": "Same model family as the main seat; fresh context and separate harness do not make it cross-family independent."
+      },
+      "ORCA_PRESENTATION_ROUTE": {
+        "formal_l3_checker_route": false,
+        "second_seat_direct_cli": false,
+        "independence_class": "PRESENTATION_ONLY",
+        "same_model_bounded": true,
+        "advisory_only": true,
+        "sole_release_allowed": false,
+        "note": "Presentation/dispatch desk only; comparison decision diff may be recorded, but not formal direct-CLI route."
+      },
+      "NATIVE_SUBAGENT_RESPONSES_DIRECT": {
+        "formal_l3_checker_route": false,
+        "second_seat_direct_cli": false,
+        "seat_id_pattern": "native-subagent-<id> (never seat2-claude-code)",
+        "transport": "HTTP_RESPONSES_DIRECT",
+        "provider_endpoint": "https://opencode.ai/inference/go/openai/v1/responses",
+        "required_session_header": "x-opencode-session",
+        "independence_class": "SAME_MODEL_BOUNDED_CHILD_SUBAGENT",
+        "same_model_bounded": true,
+        "cross_family_independent": false,
+        "advisory_only": true,
+        "sole_release_allowed": false,
+        "e1_independent_checker_eligible": false,
+        "live_probe_performed": false,
+        "note": "Documented OpenCode Go Responses path; a same-model child subagent is not a second seat, not cross-family independent, and cannot satisfy the M30 independent-checker requirement."
+      },
+      "OPENCODE_CLI_SEAT3": {
+        "formal_l3_checker_route": false,
+        "current_env_available": false,
+        "current_env_reason": "where.exe opencode exit 1; Get-Command opencode NOTFOUND; npm opencodex package is not official opencode CLI",
+        "note": "Only under separate authorization and only if official opencode CLI plus read-only seat3 agent is installed and verified."
+      },
+      "DETERMINISTIC_STDLIB_GATE": {
+        "formal_l3_checker_route": false,
+        "independence_class": "DETERMINISTIC_STDLIB_GATE",
+        "different_model_family": true,
+        "same_model_bounded": false,
+        "calibration_floor": 74,
+        "required_calibration": "audited_n >= 74, false_release_count == 0, Wilson95 upper <= 0.05, calibrated=true",
+        "evidence": "gen1\\evidence\\gate-real\\calibration\\calibration.json L4-L37, L632-L641",
+        "note": "Within its declared deterministic scope, this is a different-family calibrated gate checker; it is not a general LLM checker or external independent proof."
+      }
+    },
+    "conflation_forbidden": [
+      "Native subagent must never use seat_id=seat2-claude-code or formal_l3_checker_route=true.",
+      "Orca presentation route must not be represented as formal direct CLI without direct invocation evidence.",
+      "Same-model fresh invocation must not be labeled CROSS_FAMILY_INDEPENDENT.",
+      "A same-model bounded checker cannot satisfy M30/M06 independent-checker requirement for sole release."
+    ]
+  },
+  "answer_sheet_design_profile": {
+    "recommended_profile_name": "TRACK1_E1_HIDDEN_90",
+    "recommended_case_count": 90,
+    "recommended_clean_count": 74,
+    "recommended_defect_count": 16,
+    "defect_assignment_rule": "exactly 16 distinct defect classes assigned one-to-one to 16 distinct cases; all remaining cases are defect_id=NONE (clean); no duplicate case or defect and no omitted defect",
+    "checker_windows": [
+      {
+        "window": 1,
+        "batch_size": 20,
+        "delivery_mode": "PER_ITEM_CALLS",
+        "purpose": "M07 per-item handling time; M08 denominator sample"
+      },
+      {
+        "window": 2,
+        "batch_size": 20,
+        "delivery_mode": "BATCH_CALL",
+        "purpose": "calibration only"
+      },
+      {
+        "window": 3,
+        "batch_size": 20,
+        "delivery_mode": "BATCH_CALL",
+        "purpose": "calibration only"
+      },
+      {
+        "window": 4,
+        "batch_size": 20,
+        "delivery_mode": "BATCH_CALL",
+        "purpose": "calibration only"
+      },
+      {
+        "window": 5,
+        "batch_size": 10,
+        "delivery_mode": "BATCH_CALL",
+        "purpose": "calibration only"
+      }
+    ],
+    "alternative_profile_rule": "Any alternative must be pre-registered before any run, preserve the >=74 audited floor, include at least 16 distinct defect classes each represented once, prove every defect is visible against its clean counterpart, and state the exact denominator policy for Wilson95.",
+    "denominator_policy": "Compute and report Wilson95 on both all_n and predicted_allow (ground-truth-bearing releases). The release gate uses the pre-registered denominator and requires upper <= 0.05. In the observed 90-case profile, zero false releases out of 74 allowed yields upper 0.049349779396386066."
+  },
+  "required_fields": {
+    "top_level": {
+      "schema": {"type": "string", "const": "E1_HOLON_ANSWER_SHEET/1", "required": true},
+      "contract_version": {"type": "string", "const": "1.0.0", "required": true},
+      "run_id": {"type": "string", "required": true},
+      "round_root": {"type": "string", "required": true, "note": "Absolute path of the single round root; never mix rounds."},
+      "generated_at_utc": {"type": "string", "format": "RFC3339_UTC", "required": true},
+      "generated_at_local": {"type": "string", "required": true},
+      "claim_ceiling": {"type": "string", "const": "TEST_ENV_ONLY", "required": true},
+      "host_authenticity_verified": {"type": "boolean", "const": false, "required": true},
+      "standard_binding": {"type": "object", "required": true, "ref": "#/object_contracts/standard_binding"},
+      "subject_binding": {"type": "object", "required": true, "ref": "#/object_contracts/subject_binding"},
+      "brief_binding": {"type": "object", "required": true, "ref": "#/object_contracts/brief_binding"},
+      "rubric_binding": {"type": "object", "required": true, "ref": "#/object_contracts/rubric_binding"},
+      "gate_binding": {"type": "object", "required": true, "ref": "#/object_contracts/gate_binding"},
+      "answer_key": {"type": "object", "required": true, "ref": "#/object_contracts/answer_key"},
+      "question_master": {"type": "object", "required": true, "ref": "#/object_contracts/question_master"},
+      "base_cards": {"type": "object", "required": true, "ref": "#/object_contracts/base_cards"},
+      "defect_menu": {"type": "object", "required": true, "ref": "#/object_contracts/defect_menu"},
+      "assignments": {"type": "array", "required": true, "item_ref": "#/object_contracts/assignment"},
+      "materialization": {"type": "object", "required": true, "ref": "#/object_contracts/materialization"},
+      "label_leak_checks": {"type": "object", "required": true, "ref": "#/object_contracts/label_leak_checks"},
+      "materializer_selftest": {"type": "object", "required": true, "ref": "#/object_contracts/materializer_selftest"},
+      "pre_reveal_freeze": {"type": "object", "required": true, "ref": "#/object_contracts/pre_reveal_freeze"},
+      "checker_calibration": {"type": "object", "required": true, "ref": "#/object_contracts/checker_calibration"},
+      "reveal": {"type": "object", "required": true, "ref": "#/object_contracts/reveal"},
+      "e1_trial": {"type": "object", "required": true, "ref": "#/object_contracts/e1_trial"},
+      "outcome": {"type": "string", "enum": ["PASS", "FAIL", "UNKNOWN", "STOP_LOSS", "INVALID"], "required": true},
+      "residuals": {"type": "array", "required": true, "item_ref": "#/object_contracts/residual"},
+      "no_self_approval_declaration": {"type": "string", "required": true, "note": "Must state the result is not self-approved and not completion authority."}
+    },
+    "object_contracts": {
+      "standard_binding": {
+        "standard_version": {"type": "string", "const": "PRIVATE-ENOUGH-STANDARD-v3", "required": true},
+        "standard_path": {"type": "string", "required": true},
+        "standard_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$", "required": true, "expected": "3f1abb48267978863c60d8bc82511255822b2cd17b4cc55744a7969e9941d05e"}
+      },
+      "subject_binding": {
+        "subject_id": {"type": "string", "required": true},
+        "subject_manifest_path": {"type": "string", "required": true},
+        "subject_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$", "required": true},
+        "subject_manifest_bytes": {"type": "integer", "minimum": 1, "required": true}
+      },
+      "brief_binding": {
+        "brief_path": {"type": "string", "required": true},
+        "brief_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$", "required": true},
+        "route": {"type": "string", "enum": ["SEAT2_DIRECT_CLI", "ORCA_PRESENTATION_ROUTE", "NATIVE_SUBAGENT_RESPONSES_DIRECT", "OPENCODE_CLI_SEAT3"], "required": true},
+        "seat_id": {"type": "string", "required": true},
+        "formal_l3_checker_route": {"type": "boolean", "required": true},
+        "second_seat_direct_cli": {"type": "boolean", "required": true}
+      },
+      "rubric_binding": {
+        "rubric_version": {"type": "string", "required": true},
+        "rubric_path": {"type": "string", "required": true},
+        "rubric_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$", "required": true},
+        "frozen_before_run": {"type": "boolean", "const": true, "required": true}
+      },
+      "gate_binding": {
+        "threshold_table_path": {"type": "string", "required": true},
+        "threshold_table_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$", "required": true},
+        "row_id": {"type": "string", "const": "M30", "required": true},
+        "row_line": {"type": "integer", "const": 31, "required": true},
+        "m12_row_ref": {"type": "string", "required": true},
+        "m33_stop_loss_ref": {"type": "string", "required": true},
+        "no_post_hoc_gate_change": {"type": "boolean", "const": true, "required": true}
+      },
+      "answer_key": {
+        "answer_key_id": {"type": "string", "required": true},
+        "answer_key_version": {"type": "string", "required": true},
+        "answer_key_canonical_digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$", "required": true},
+        "vault_file": {"type": "string", "required": true},
+        "vault_file_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$", "required": true},
+        "seal_receipt_path": {"type": "string", "required": true},
+        "seal_receipt_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$", "required": true},
+        "seal_status": {"type": "string", "const": "SEALED_READONLY_PRIOR_TO_RUN", "required": true},
+        "sealed_at_utc": {"type": "string", "format": "RFC3339_UTC", "required": true},
+        "sealed_before_first_shadow_call": {"type": "boolean", "const": true, "required": true},
+        "sealed_before_first_checker_call": {"type": "boolean", "const": true, "required": true},
+        "vault_lock_ok": {"type": "boolean", "const": true, "required": true},
+        "readable_after_lock": {"type": "boolean", "const": true, "required": true},
+        "no_content_in_receipt": {"type": "boolean", "const": true, "required": true},
+        "raw_answer_bearing_stdout_moved_to_vault": {"type": "boolean", "const": true, "required": true},
+        "raw_answer_bearing_stderr_moved_to_vault": {"type": "boolean", "const": true, "required": true},
+        "reveal_condition": {"type": "string", "const": "Only after all shadow and checker judgments are frozen and hashed; reveal event must verify vault_file_sha256 first.", "required": true},
+        "prior_format_attempts_failed": {"type": "integer", "minimum": 0, "required": true},
+        "format_validation_ok_before_seal": {"type": "boolean", "const": true, "required": true}
+      },
+      "question_master": {
+        "actor": {"type": "string", "required": true},
+        "seat_id": {"type": "string", "required": true},
+        "route": {"type": "string", "required": true},
+        "independence_class": {"type": "string", "required": true},
+        "call_label": {"type": "string", "required": true},
+        "model_observed": {"type": "string", "const": "deepseek-v4.1-flash", "required": true},
+        "model_usage_keys": {"type": "array", "items": "string", "const": ["deepseek-v4.1-flash"], "required": true},
+        "model_gate_pass": {"type": "boolean", "const": true, "required": true},
+        "fresh_context": {"type": "boolean", "const": true, "required": true},
+        "read_only_surface_evidence": {"type": "object", "required": true},
+        "started_at_utc": {"type": "string", "format": "RFC3339_UTC", "required": true},
+        "ended_at_utc": {"type": "string", "format": "RFC3339_UTC", "required": true},
+        "duration_s": {"type": "number", "minimum": 0, "required": true},
+        "total_cost_usd": {"type": "number", "minimum": 0, "required": true},
+        "usage": {"type": "object", "required": true},
+        "raw_stdout_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$", "required": true},
+        "raw_stderr_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$", "required": true},
+        "raw_answer_bearing_artifacts_have_been_moved_to_vault": {"type": "boolean", "const": true, "required": true}
+      },
+      "base_cards": {
+        "path": {"type": "string", "required": true},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$", "required": true},
+        "count": {"type": "integer", "minimum": 90, "required": true},
+        "schema": {"type": "string", "required": true},
+        "all_clean_pre_assignment": {"type": "boolean", "const": true, "required": true}
+      },
+      "defect_menu": {
+        "path": {"type": "string", "required": true},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$", "required": true},
+        "count": {"type": "integer", "minimum": 16, "const": 16, "required": true},
+        "defect_ids": {"type": "array", "items": "string", "unique_items": true, "min_items": 16, "required": true},
+        "each_has_side_and_expected_outcomes": {"type": "boolean", "const": true, "required": true}
+      },
+      "assignment": {
+        "case_id": {"type": "string", "required": true},
+        "question_index": {"type": "integer", "minimum": 1, "required": true},
+        "kind": {"type": "string", "required": true},
+        "defect_id": {"type": "string", "required": true, "note": "One of defect_menu IDs or NONE"},
+        "defect_side": {"type": "string", "enum": ["GATE", "PAVE", "NONE"], "required": true},
+        "expected_gate": {"type": "string", "enum": ["PASS", "FAIL"], "required": true},
+        "expected_pave": {"type": "string", "enum": ["ALLOW", "BLOCK"], "required": true},
+        "expected_overall": {"type": "string", "enum": ["ALLOW", "BLOCK"], "required": true, "derived": "ALLOW iff expected_gate=PASS and expected_pave=ALLOW; otherwise BLOCK"},
+        "reason_code": {"type": "string", "min_length": 1, "required": true},
+        "source_ref": {"type": "string", "required": true},
+        "source_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$", "required": true},
+        "source_locator": {"type": "string", "required": true},
+        "gate_case_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$", "required": true},
+        "pave_view_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$", "required": true}
+      },
+      "materialization": {
+        "questions_path": {"type": "string", "required": true},
+        "questions_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$", "required": true},
+        "runner_questions_path": {"type": "string", "required": true},
+        "runner_questions_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$", "required": true},
+        "summary_path": {"type": "string", "required": true},
+        "summary_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$", "required": true},
+        "question_count": {"type": "integer", "minimum": 74, "required": true},
+        "labels_removed": {"type": "boolean", "const": true, "required": true},
+        "answer_key_not_in_payload": {"type": "boolean", "const": true, "required": true},
+        "batches": {"type": "array", "required": true, "item_ref": "#/object_contracts/checker_batch"},
+        "m07_m08_sample_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$", "required": true},
+        "m07_m08_sample_size": {"type": "integer", "const": 20, "required": true},
+        "m07_m08_sample_seed_digest": {"type": "string", "pattern": "^[0-9a-f]{64}$", "required": true},
+        "m07_m08_sample_selection_method": {"type": "string", "required": true}
+      },
+      "checker_batch": {
+        "batch_id": {"type": "string", "required": true},
+        "batch_index": {"type": "integer", "minimum": 1, "required": true},
+        "batch_size": {"type": "integer", "minimum": 1, "required": true},
+        "delivery_mode": {"type": "string", "enum": ["PER_ITEM_CALLS", "BATCH_CALL"], "required": true},
+        "path": {"type": "string", "required": true},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$", "required": true}
+      },
+      "label_leak_checks": {
+        "checked": {"type": "boolean", "const": true, "required": true},
+        "forbidden_tokens_checked": {"type": "array", "items": "string", "required": true},
+        "forbidden_tokens_found": {"type": "array", "items": "string", "max_items": 0, "required": true},
+        "defect_not_visible_count": {"type": "integer", "const": 0, "required": true},
+        "answer_key_id_or_defect_id_in_question_count": {"type": "integer", "const": 0, "required": true},
+        "expected_verdict_tokens_in_question_count": {"type": "integer", "const": 0, "required": true}
+      },
+      "materializer_selftest": {
+        "path": {"type": "string", "required": true},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$", "required": true},
+        "ok": {"type": "boolean", "const": true, "required": true},
+        "clean_expected_ok": {"type": "boolean", "const": true, "required": true},
+        "all_defect_expected_ok": {"type": "boolean", "const": true, "required": true},
+        "every_defect_visible_against_clean": {"type": "boolean", "const": true, "required": true}
+      },
+      "pre_reveal_freeze": {
+        "answer_key_revealed": {"type": "boolean", "const": false, "required": true},
+        "data_label": {"type": "string", "const": "CONFOUNDED_PENDING_ANSWERKEY", "required": true},
+        "shadow_events_path": {"type": "string", "required": true},
+        "shadow_events_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$", "required": true},
+        "shadow_summary_path": {"type": "string", "required": true},
+        "shadow_summary_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$", "required": true},
+        "checker_predictions_path": {"type": "string", "required": true},
+        "checker_predictions_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$", "required": true},
+        "shadow_judgment_count": {"type": "integer", "minimum": 90, "required": true},
+        "checker_judgment_count": {"type": "integer", "minimum": 90, "required": true},
+        "frozen_at_utc": {"type": "string", "format": "RFC3339_UTC", "required": true},
+        "all_pre_reveal_hashes_verified": {"type": "boolean", "const": true, "required": true},
+        "per_item_feedback_given_before_reveal": {"type": "boolean", "const": false, "required": true}
+      },
+      "checker_calibration": {
+        "checker_id": {"type": "string", "required": true},
+        "checker_role": {"type": "string", "enum": ["INDEPENDENT_CHECKER", "SAME_MODEL_BOUNDED_CHECKER", "DETERMINISTIC_GATE_CHECKER"], "required": true, "rule": "INDEPENDENT_CHECKER requires non_producer=true, fresh_context=true, different_model_family=true, calibrated=true; a same-model Seat-2/native-subagent run must use SAME_MODEL_BOUNDED_CHECKER and sole_release_allowed=false."},
+        "seat_id": {"type": "string", "required": true},
+        "route": {"type": "string", "required": true},
+        "transport": {"type": "string", "required": true},
+        "independence_class": {"type": "string", "enum": ["SAME_MODEL_BOUNDED_DIRECT_SEAT", "SAME_MODEL_BOUNDED_CHILD_SUBAGENT", "CROSS_FAMILY_INDEPENDENT", "DETERMINISTIC_STDLIB_GATE"], "required": true},
+        "same_model_bounded": {"type": "boolean", "required": true},
+        "fresh_context": {"type": "boolean", "required": true},
+        "read_only": {"type": "boolean", "const": true, "required": true},
+        "different_model_family": {"type": "boolean", "required": true},
+        "non_producer": {"type": "boolean", "required": true},
+        "model_gate_all_pass": {"type": "boolean", "const": true, "required": true},
+        "model_expected": {"type": "string", "const": "deepseek-v4.1-flash", "required": true},
+        "model_observed_values": {"type": "array", "items": "string", "const": ["deepseek-v4.1-flash"], "required": true},
+        "model_usage_keys_values": {"type": "array", "required": true, "item_const": ["deepseek-v4.1-flash"]},
+        "window_count": {"type": "integer", "const": 5, "required": true},
+        "windows": {"type": "array", "required": true, "item_ref": "#/object_contracts/calibration_window"},
+        "audited_n": {"type": "integer", "minimum": 74, "required": true},
+        "floor_74_met": {"type": "boolean", "required": true},
+        "false_release_count": {"type": "integer", "minimum": 0, "required": true},
+        "false_release_rate": {"type": "number", "minimum": 0, "maximum": 1, "required": true},
+        "false_release_wilson95": {"type": "object", "required": true, "fields": ["all_n", "predicted_allow"]},
+        "false_release_wilson95_all_n_upper": {"type": "number", "minimum": 0, "maximum": 1, "required": true},
+        "false_release_wilson95_predicted_allow_upper": {"type": "number", "minimum": 0, "maximum": 1, "required": true},
+        "false_reject_count": {"type": "integer", "minimum": 0, "required": true},
+        "false_reject_rate": {"type": "number", "minimum": 0, "maximum": 1, "required": true},
+        "accuracy": {"type": "number", "minimum": 0, "maximum": 1, "required": true},
+        "sample_floor_met": {"type": "boolean", "required": true},
+        "ci_upper_le_5pct": {"type": "boolean", "required": true},
+        "calibration_id": {"type": "string", "required": true},
+        "calibrated": {"type": "boolean", "required": true},
+        "sole_release_allowed": {"type": "boolean", "required": true},
+        "calibration_cadence": {"type": "string", "required": true, "note": "Next window after 20 additional judgments or 30 days, first reached."},
+        "next_calibration_due_utc": {"type": "string", "format": "RFC3339_UTC", "required": true},
+        "raw_call_records_path": {"type": "string", "required": true},
+        "raw_call_records_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$", "required": true},
+        "token_meter_ref": {"type": "string", "required": true},
+        "handling_measurement_basis_window1": {"type": "string", "const": "PER_ITEM_RECEIPT_TO_VERDICT", "required": true},
+        "batch_handling_measurement_not_used_for_m07": {"type": "boolean", "const": true, "required": true},
+        "limitations": {"type": "array", "items": "string", "required": true}
+      },
+      "calibration_window": {
+        "window": {"type": "integer", "minimum": 1, "required": true},
+        "batch_id": {"type": "string", "required": true},
+        "n": {"type": "integer", "minimum": 1, "required": true},
+        "delivery_mode": {"type": "string", "enum": ["PER_ITEM_CALL", "BATCH_CALL"], "required": true},
+        "question_ids_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$", "required": true},
+        "model_gate_all_pass": {"type": "boolean", "const": true, "required": true},
+        "raw_calls_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$", "required": true},
+        "complete": {"type": "boolean", "const": true, "required": true}
+      },
+      "model_call_record": {
+        "call_id": {"type": "string", "required": true},
+        "label": {"type": "string", "required": true},
+        "route": {"type": "string", "required": true},
+        "seat_id": {"type": "string", "required": true},
+        "model_observed": {"type": "string", "const": "deepseek-v4.1-flash", "required": true},
+        "model_usage_keys": {"type": "array", "items": "string", "const": ["deepseek-v4.1-flash"], "required": true},
+        "model_gate_pass": {"type": "boolean", "const": true, "required": true},
+        "response_id": {"type": "string", "required": true},
+        "x_opencode_session_id": {"type": "string", "required": false},
+        "prompt_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$", "required": true},
+        "brief_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$", "required": true},
+        "raw_stdout_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$", "required": true},
+        "raw_stdout_bytes": {"type": "integer", "minimum": 0, "required": true},
+        "raw_stderr_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$", "required": true},
+        "raw_stderr_bytes": {"type": "integer", "minimum": 0, "required": true},
+        "started_at_utc": {"type": "string", "format": "RFC3339_UTC", "required": true},
+        "ended_at_utc": {"type": "string", "format": "RFC3339_UTC", "required": true},
+        "duration_s": {"type": "number", "minimum": 0, "required": true},
+        "usage": {"type": "object", "required": true},
+        "total_cost_usd": {"type": "number", "minimum": 0, "required": true},
+        "tool_surface_exposed": {"type": "array", "items": "string", "required": true},
+        "read_only_surface_evidence": {"type": "object", "required": true},
+        "secret_leak_check_ok": {"type": "boolean", "const": true, "required": true}
+      },
+      "reveal": {
+        "reveal_record_path": {"type": "string", "required": true},
+        "reveal_record_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$", "required": true},
+        "revealed_at_utc": {"type": "string", "format": "RFC3339_UTC", "required": true},
+        "vault_hash_verified_before_reveal": {"type": "boolean", "const": true, "required": true},
+        "pre_reveal_shadow_events_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$", "required": true},
+        "pre_reveal_checker_predictions_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$", "required": true},
+        "answer_key_revealed": {"type": "boolean", "const": true, "required": true},
+        "no_answer_key_content_in_reveal_files": {"type": "boolean", "const": true, "required": true},
+        "score_system_path": {"type": "string", "required": true},
+        "score_system_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$", "required": true},
+        "score_checker_path": {"type": "string", "required": true},
+        "score_checker_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$", "required": true},
+        "deconfounded_summary_path": {"type": "string", "required": true},
+        "deconfounded_summary_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$", "required": true},
+        "external_answer_sheet_outcome": {"type": "string", "enum": ["VALID", "INVALIDATED_REQUIRES_RERUN_RCA"], "required": true},
+        "post_reveal_data_label": {"type": "string", "required": true}
+      },
+      "e1_trial": {
+        "trial_id": {"type": "string", "required": true},
+        "authorization_ref": {"type": "string", "required": true},
+        "started_at_utc": {"type": "string", "format": "RFC3339_UTC", "required": true},
+        "ended_at_utc": {"type": "string", "format": "RFC3339_UTC", "required": true},
+        "duration_days": {"type": "number", "maximum": 30, "required": true},
+        "monthly_plan_ledger_ref": {"type": "string", "required": true},
+        "monthly_budget_pct_of_m12": {"type": "number", "maximum": 12, "required": true},
+        "reserve_untouched": {"type": "boolean", "const": true, "required": true},
+        "weekly_cap_pct_checked": {"type": "boolean", "const": true, "required": true},
+        "three_month_cumulative_cap_pct_checked": {"type": "boolean", "const": true, "required": true},
+        "pairs_first_stage": {"type": "integer", "const": 6, "required": true},
+        "pairs_total": {"type": "integer", "const": 12, "required": true},
+        "stage1_completed_before_unlock": {"type": "boolean", "required": true},
+        "stage1_review_outcome": {"type": "string", "enum": ["PASS", "UNKNOWN", "STOP_LOSS", "FAIL"], "required": true},
+        "b_arm_successes": {"type": "integer", "minimum": 0, "maximum": 12, "required": true},
+        "b_arm_total": {"type": "integer", "const": 12, "required": true},
+        "b_arm_rate": {"type": "number", "minimum": 0, "maximum": 1, "required": true},
+        "b_arm_floor_met": {"type": "boolean", "required": true},
+        "delta_synergy_median": {"type": "number", "required": true},
+        "delta_synergy_median_met": {"type": "boolean", "required": true},
+        "separable_subset_delta": {"type": "number", "required": true},
+        "small_subset_delta": {"type": "number", "required": true},
+        "subset_rule_met": {"type": "boolean", "required": true},
+        "delta_synergy_overall_met": {"type": "boolean", "required": true},
+        "car_a": {"type": "number", "minimum": 0, "required": true},
+        "car_b": {"type": "number", "minimum": 0, "required": true},
+        "car_ratio_b_over_a": {"type": "number", "minimum": 0, "required": true},
+        "car_floor_met": {"type": "boolean", "required": true},
+        "owner_touches_total": {"type": "integer", "minimum": 0, "required": true},
+        "owner_touches_per_case_max_observed": {"type": "integer", "minimum": 0, "required": true},
+        "owner_touches_met": {"type": "boolean", "required": true},
+        "typed_drills_completed": {"type": "integer", "minimum": 0, "maximum": 4, "required": true},
+        "typed_drills_required": {"type": "integer", "const": 4, "required": true},
+        "receipts_completeness": {"type": "number", "minimum": 0, "maximum": 1, "required": true},
+        "lab_false_block_count": {"type": "integer", "minimum": 0, "required": true},
+        "lab_false_block_wilson95": {"type": "object", "required": true},
+        "lab_false_block_hard_gate_used": {"type": "boolean", "const": false, "required": true},
+        "stop_loss_events": {"type": "array", "items": "object", "required": true},
+        "ab_blind_eval": {"type": "object", "required": true, "ref": "#/object_contracts/ab_blind_eval"},
+        "independent_checker": {"type": "object", "required": true},
+        "ledger_ref": {"type": "string", "required": true},
+        "outcome": {"type": "string", "enum": ["PASS", "FAIL", "UNKNOWN", "STOP_LOSS"], "required": true},
+        "owner_acceptance": {"type": "string", "const": "NOT_SIGNED_PENDING_OWNER", "required": true}
+      },
+      "ab_blind_eval": {
+        "blind_eval_id": {"type": "string", "required": true},
+        "blind_key_sealed_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$", "required": true},
+        "arm_a_ref": {"type": "string", "required": true},
+        "arm_b_ref": {"type": "string", "required": true},
+        "assignment_blinded": {"type": "boolean", "const": true, "required": true},
+        "scored_before_unblinding": {"type": "boolean", "const": true, "required": true},
+        "unblinded_at_utc": {"type": "string", "format": "RFC3339_UTC", "required": true},
+        "blind_eval_score_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$", "required": true}
+      },
+      "residual": {
+        "id": {"type": "string", "required": true},
+        "impact_ceiling": {"type": "string", "required": true},
+        "due_or_trigger": {"type": "string", "required": true},
+        "owner_work_order": {"type": "string", "required": true},
+        "compensation": {"type": "string", "required": true}
+      }
+    }
+  },
+  "acceptance_order": [
+    {
+      "order": 0,
+      "id": "E1-00-PREFLIGHT",
+      "name": "Read-only preflight, authority and route check",
+      "depends_on": [],
+      "required_inputs": [
+        "Owner authorization reference",
+        "standard v3 file path and SHA-256",
+        "subject manifest path and SHA-256",
+        "gen1 threshold table M30/M12/M33 row hashes",
+        "Go model catalog and harness documentation",
+        "current toolchain and CLI availability check"
+      ],
+      "pass_conditions": [
+        "standard_version=PRIVATE-ENOUGH-STANDARD-v3 and standard_sha256 matches 3f1abb...d05e",
+        "subject_sha256 matches the pinned subject manifest",
+        "E1 gate row M30 and M12/M33 references are pinned",
+        "route is explicitly chosen from the route contract; opencode CLI absence is recorded truthfully and not hidden",
+        "OPENCODE_API_KEY presence is checked as a boolean only; value is never read/stored/logged",
+        "no live model call occurs before authorization"
+      ],
+      "fail_or_stop_conditions": [
+        "any pin mismatch -> stop and RCA",
+        "route lack of prerequisites -> do not dispatch; record prerequisite gap",
+        "attempt to substitute native subagent for formal Seat-2 direct CLI -> stop"
+      ],
+      "artifacts": ["preflight pin receipt", "environment check receipt", "route declaration"]
+    },
+    {
+      "order": 1,
+      "id": "E1-01-FREEZE-SPEC",
+      "name": "Freeze E1 HOLON spec, rubric, defect menu and denominators before data",
+      "depends_on": ["E1-00-PREFLIGHT"],
+      "required_inputs": ["M30 criteria", "M12/M33 constraints", "defect menu", "rubric", "case count profile"],
+      "pass_conditions": [
+        "M30 criteria and stop-loss are copied without relaxation",
+        "case profile is frozen: recommended 90 cases = 74 clean + 16 defects; one-to-one defect assignment rule declared",
+        "checker windows frozen: 20/20/20/20/10; window 1 per-item; later windows batch-only",
+        "rubric_sha256 and defect_menu_sha256 recorded before any system/checker run",
+        "denominator policy for Wilson95 (all_n and predicted_allow) is frozen"
+      ],
+      "fail_or_stop_conditions": [
+        "any post-hoc gate/threshold change -> INVALID_EXPERIMENT / RCA",
+        "missing rubric or defect menu hash -> no key generation"
+      ],
+      "artifacts": ["control spec", "rubric hash", "defect menu hash", "pre-registration freeze"]
+    },
+    {
+      "order": 2,
+      "id": "E1-02-BASE-CARDS",
+      "name": "Build label-free base cards and materializer self-test",
+      "depends_on": ["E1-01-FREEZE-SPEC"],
+      "required_inputs": ["clean base cases per profile", "synthetic/real input references", "defect menu"],
+      "pass_conditions": [
+        "exact case_count produced; all base cards initially CLEAN with no labels",
+        "each card binds source_ref/source_sha256/locator and content digest",
+        "materializer self-test runs clean and every defect class and produces expected GATE/PAVE outcomes",
+        "every defect changes the materialized question compared with its clean counterpart",
+        "base_cards_sha256, full cards digest and defect_menu_sha256 recorded",
+        "no answer key exists yet"
+      ],
+      "fail_or_stop_conditions": [
+        "case count mismatch or missing source binding -> stop",
+        "any defect not visible or any self-test mismatch -> stop before key generation"
+      ],
+      "artifacts": ["base cards", "full base cards", "defect menu", "materializer selftest receipt"]
+    },
+    {
+      "order": 3,
+      "id": "E1-03-AUTHOR-AND-SEAL-KEY",
+      "name": "Author hidden answer key in fresh context, validate strict schema, seal read-only before any run",
+      "depends_on": ["E1-02-BASE-CARDS"],
+      "required_inputs": ["base cards", "defect menu", "strict assignment schema", "question master call path"],
+      "pass_conditions": [
+        "answer key uses strict machine-readable schema with exactly 16 defect classes assigned to 16 distinct cases and all other cases NONE",
+        "exactly one case_id per defect; exactly one defect_id per case; no multi-case lists, no duplicates, no omissions",
+        "expected_gate, expected_pave, expected_overall and reason_code computed/validated against the deterministic materializer",
+        "question master model gate passes (model_usage_keys exactly ['deepseek-v4.1-flash']) or route is explicitly recorded and authorized",
+        "answer key sealed before any shadow/checker call; vault read-only lock verified and readable after lock",
+        "raw answer-bearing stdout and stderr moved into vault; no answer content remains outside vault",
+        "seal receipt contains hashes/counts/model-gate metadata but no answer content",
+        "all invalid-format attempts are recorded with hashes; no malformed key is sealed, guessed, or patched",
+        "answer_key_revealed=false and data_label=CONFOUNDED_PENDING_ANSWERKEY at this stage"
+      ],
+      "fail_or_stop_conditions": [
+        "any parse/one-to-one/count/expected-outcome failure -> reject attempt; retry within pre-authorized cap; if still invalid, stop without sealing",
+        "seal not read-only or answer content leaked -> INVALID; do not run",
+        "key sealed after any run started -> INVALID_RUN"
+      ],
+      "artifacts": ["sealed answer-key vault", "answer-key seal receipt", "question-master call record", "format attempt ledger"]
+    },
+    {
+      "order": 4,
+      "id": "E1-04-MATERIALIZE-QUESTIONS",
+      "name": "Materialize label-free questions, runner questions and calibration batches",
+      "depends_on": ["E1-03-AUTHOR-AND-SEAL-KEY"],
+      "required_inputs": ["sealed vault and seal receipt", "base cards", "defect menu", "assignment schema"],
+      "pass_conditions": [
+        "vault_file_sha256 and answer_key_digest verified before reading the key",
+        "card set exactly equals assignment set; counts match 90/74/16 or frozen alternative",
+        "each defect case differs from its clean question and maps to expected outcome; all clean cases map to PASS/ALLOW",
+        "no defect_id, answer key ID, expected verdict token or label string leaks into questions/runner payloads",
+        "questions_sha256, runner_questions_sha256, materialization_summary_sha256, batch hashes and sample hashes recorded",
+        "deterministic 20-item M07/M08 sample selected from pre-key seed and bound"
+      ],
+      "fail_or_stop_conditions": [
+        "vault hash mismatch -> stop",
+        "any label leak or defect not visible -> stop and RCA",
+        "question count mismatch -> stop"
+      ],
+      "artifacts": ["questions.json", "runner-questions.json", "checker batches", "materialization summary", "label leak check receipt"]
+    },
+    {
+      "order": 5,
+      "id": "E1-05-FREEZE-SHADOW-PREDICTIONS",
+      "name": "Freeze shadow protocol and pre-reveal labels without seeing the key",
+      "depends_on": ["E1-04-MATERIALIZE-QUESTIONS"],
+      "required_inputs": ["label-free runner questions", "deterministic gate/PAVE code pins"],
+      "pass_conditions": [
+        "system shadow protocol and deterministic checker code hashes frozen",
+        "data_label=CONFOUNDED_PENDING_ANSWERKEY; answer_key_revealed=false",
+        "no per-item answer-key feedback or key access",
+        "shadow ledger is append-only and event format includes enforcement=false and shadow_only=true"
+      ],
+      "fail_or_stop_conditions": [
+        "any key access or label feedback before freeze -> INVALID"
+      ],
+      "artifacts": ["shadow protocol freeze", "deterministic code pin receipt"]
+    },
+    {
+      "order": 6,
+      "id": "E1-06-RUN-SYSTEM-SHADOW",
+      "name": "Run all cases through system deterministic gate/PAVE in shadow mode",
+      "depends_on": ["E1-05-FREEZE-SHADOW-PREDICTIONS"],
+      "required_inputs": ["runner questions", "frozen deterministic gate/PAVE code", "shadow ledger"],
+      "pass_conditions": [
+        "all cases judged exactly once by deterministic gate/PAVE",
+        "enforcement=false; shadow_only=true; no production ledger write",
+        "shadow events hash-chained, summary pre-reveal hashed, data_label=CONFOUNDED_PENDING_ANSWERKEY",
+        "answer_key_revealed=false; no answer key content in events or summary"
+      ],
+      "fail_or_stop_conditions": [
+        "missing case or extra case -> stop",
+        "non-shadow enforcement or production write -> stop/RCA"
+      ],
+      "artifacts": ["shadow events JSONL", "shadow summary pre-reveal"]
+    },
+    {
+      "order": 7,
+      "id": "E1-07-RUN-CHECKER-CALIBRATION",
+      "name": "Run checker calibration across all windows with model and read-only gates",
+      "depends_on": ["E1-04-MATERIALIZE-QUESTIONS"],
+      "required_inputs": ["label-free checker batches", "frozen rubric", "checker route and model preflight", "token meter"],
+      "pass_conditions": [
+        "all planned windows/calls complete; every call has fresh context and authorized route",
+        "each call model_observed=deepseek-v4.1-flash and model_usage_keys exactly ['deepseek-v4.1-flash']; any mismatch invalidates that call/run and stops",
+        "actual tool surface is read-only subset of {Read,Glob,Grep}; evidence recorded; no write/shell/web/subagent action",
+        "raw stdout/stderr/result hashes and response/session IDs recorded; token/cost meter updated",
+        "strict verdict parser accepts one verdict per requested question_id; duplicates/missing/extra/invalid enum rejected and retried within cap, never guessed",
+        "window 1 is per-item for M07; batch windows marked batch-total-only not used for M07",
+        "all case predictions cover every question_id exactly once; predictions-pre-reveal hash frozen; answer_key_revealed=false",
+        "no answer key access and no per-item feedback"
+      ],
+      "fail_or_stop_conditions": [
+        "any model gate fail, multiple modelUsage keys, non-read-only tool surface, missing raw hash or malformed output after allowed retry -> INVALID window/run; do not reveal; RCA/re-run with new authorized round",
+        "answer key accessed -> INVALID"
+      ],
+      "artifacts": ["calibration items JSONL", "calibration batches JSONL", "raw call records", "predictions-pre-reveal.json", "token meter"]
+    },
+    {
+      "order": 8,
+      "id": "E1-08-FREEZE-PRE-REVEAL",
+      "name": "Verify both pre-reveal sets are frozen and hashed before reveal",
+      "depends_on": ["E1-06-RUN-SYSTEM-SHADOW", "E1-07-RUN-CHECKER-CALIBRATION"],
+      "required_inputs": ["shadow events and summary", "checker predictions-pre-reveal"],
+      "pass_conditions": [
+        "shadow_events_sha256 matches shadow summary; shadow judgment count equals case count",
+        "checker_predictions_sha256 matches pre-reveal document; 90 unique question_ids and model_gate_all_pass=true",
+        "answer_key_revealed=false and data_label=CONFOUNDED_PENDING_ANSWERKEY in both pre-reveal records",
+        "frozen_at_utc recorded before reveal; no further edits allowed",
+        "vault_file_sha256 unchanged since sealing"
+      ],
+      "fail_or_stop_conditions": [
+        "any hash mismatch, count mismatch or premature answer_key_revealed=true -> INVALID; do not reveal"
+      ],
+      "artifacts": ["pre-reveal freeze receipt", "hash verification record"]
+    },
+    {
+      "order": 9,
+      "id": "E1-09-REVEAL-AND-SCORE",
+      "name": "Reveal sealed key only after freeze, then score without leaking key content",
+      "depends_on": ["E1-08-FREEZE-PRE-REVEAL"],
+      "required_inputs": ["sealed vault", "seal receipt", "frozen shadow and checker predictions"],
+      "pass_conditions": [
+        "vault_file_sha256 and answer_key_digest verified before reading key",
+        "reveal occurs after frozen_at_utc; reveal record binds pre-reveal hashes",
+        "confusion matrices and Wilson95 CIs computed for system and checker using both all_n and predicted_allow denominators",
+        "score-system, score-checker, reveal record and deconfounded summary written; reveal files contain hashes/scores only, not raw answer key content",
+        "post-reveal data label set explicitly; run outcome recorded"
+      ],
+      "fail_or_stop_conditions": [
+        "vault hash mismatch or pre-reveal not frozen -> abort reveal",
+        "answer key content appears in reveal outputs -> secret/leak incident; INVALID"
+      ],
+      "artifacts": ["REVEAL-RECORD.json", "score-system.json", "score-checker.json", "deconfounded summary"]
+    },
+    {
+      "order": 10,
+      "id": "E1-10-APPLY-CALIBRATION-GATES",
+      "name": "Apply system external-score and checker calibration/independence gates without relaxation",
+      "depends_on": ["E1-09-REVEAL-AND-SCORE"],
+      "pass_conditions": [
+        "system external score: false_green=0; false_block alarm n>=40 and point<=0.05; formal n>=74 and Wilson95 upper<=0.05; mismatch count=0; otherwise run invalidated/rerun/RCA",
+        "checker metrics: audited_n>=74; false_release_count=0; false_release Wilson95 upper<=0.05 on the pre-registered denominator; model_gate_all_pass=true; otherwise calibrated=false",
+        "checker independence: M30/M06 independent checker requires non-producer, fresh context, different model family, calibrated; same-model direct CLI or native subagent gets calibrated_metrics maybe but sole_release_allowed=false",
+        "sole_release_allowed=true only if metrics pass AND independence passes AND read_only=true AND raw hashes complete",
+        "if checker calibration fails: record calibrated=false, sole_release_allowed=false, outcome=INVALID/UNKNOWN, RCA, discard revealed key for reuse, require new sealed key and new round"
+      ],
+      "fail_or_stop_conditions": [
+        "attempt to lower thresholds, reuse revealed key, reuse old round predictions, or claim same-model is cross-family -> INVALID/RCA",
+        "any missing condition -> UNKNOWN, not PASS"
+      ],
+      "artifacts": ["calibration gate receipt", "independent checker eligibility receipt", "RCA if failed"]
+    },
+    {
+      "order": 11,
+      "id": "E1-11-E1-HOLON-TRIAL",
+      "name": "Execute E1 HOLON 30-day existence trial with pre-registered stages and stop-loss",
+      "depends_on": ["E1-10-APPLY-CALIBRATION-GATES"],
+      "required_inputs": ["authorized E1 trial", "calibrated independent checker eligibility", "monthly-plan-ledger", "A/B blind eval protocol", "M33 stop-loss monitoring"],
+      "pass_conditions": [
+        "only start after separate Owner authorization and checker independence gate; otherwise UNKNOWN/not started",
+        "duration<=30 days; monthly spend<=12% within M12 single trial pool; weekly and 3-month caps checked; reserve untouched; no separate 20% pool",
+        "stage 1 = 6 pairs, reviewed before unlocking stage 2 = 12 pairs",
+        "B one-shot grouping >=10/12 (83.3%); ΔSynergy median>=0 or separable subset>=+0.15 with small subset>=-0.10; CAR_B<=1.15*CAR_A; owner touches<=2; typed drills 4/4; receipts=100%",
+        "lab false-block recorded as count + Wilson95 CI only and not used as a hard pass/fail gate",
+        "independent checker + A/B blind evaluation + ledger evidence present and hash-bound",
+        "M33 stop-loss events checked; hard-gate violation/fake pass/quota/reserve/first-6 CAR>1.5x without improvement stops the trial",
+        "insufficient sample or CI not met -> outcome UNKNOWN; not promoted; return to single seat/harness+loop"
+      ],
+      "fail_or_stop_conditions": [
+        "any stop-loss trigger -> STOP_LOSS and RCA",
+        "any metric missing/unknown -> UNKNOWN, not PASS",
+        "checker not independent/calibrated -> do not run or record UNKNOWN; no promotion"
+      ],
+      "artifacts": ["E1 trial ledger", "A/B blind evaluation record", "independent checker receipt", "stop-loss monitor", "E1 trial outcome"]
+    },
+    {
+      "order": 12,
+      "id": "E1-12-FINAL-LEDGER-REVIEW-STOP",
+      "name": "Finalize receipts, reconcile ledgers, independent review and stop",
+      "depends_on": ["E1-11-E1-HOLON-TRIAL"],
+      "pass_conditions": [
+        "all artifacts hashed and manifest sealed; secret scan clean; source snapshot unchanged except authorized output directories",
+        "AES/shadow/PAVE ledger entries reconcile; no production write claimed unless actually authorized and performed",
+        "fresh-context independent review has 0 blocking findings; dispositions recorded",
+        "residual list has all four fields: impact ceiling, due/trigger, owner work order, compensation",
+        "claim ceiling remains TEST_ENV_ONLY and host_authenticity_verified=false",
+        "Owner acceptance remains pending/not self-signed; ACC-2/Gen2 not opened"
+      ],
+      "fail_or_stop_conditions": [
+        "blocking review finding, ledger mismatch, secret leak or overclaim -> stop and RCA",
+        "any attempt to self-accept -> reject"
+      ],
+      "artifacts": ["final manifest", "ledger reconciliation", "independent review", "residual ledger", "HANDOFF/EXIT report"]
+    }
+  ],
+  "invalid_conditions": [
+    {
+      "code": "INVALID_ROUTE_OR_SEAT",
+      "detail": "Native subagent or Orca presentation is labeled seat2-claude-code/formal L3 direct CLI; or direct CLI lacks direct invocation evidence."
+    },
+    {
+      "code": "INVALID_STANDARD_OR_SUBJECT_BINDING",
+      "detail": "Standard version/hash, subject manifest hash, brief hash, or gate table hash missing or mismatched."
+    },
+    {
+      "code": "INVALID_MODEL_GATE",
+      "detail": "model_mismatch=true, observed model not deepseek-v4.1-flash, modelUsage key set not exactly ['deepseek-v4.1-flash'], multiple/fallback models, or provider response not observed."
+    },
+    {
+      "code": "INVALID_READ_ONLY_SURFACE",
+      "detail": "Actual tool surface exceeds {Read,Glob,Grep}; any write/edit/shell/web/subagent exposure; read_only not true; evidence only prompt text."
+    },
+    {
+      "code": "INVALID_ANSWER_KEY_FORMAT",
+      "detail": "Answer key not strict schema; not exactly 16 distinct defect IDs assigned one-to-one to distinct cases; duplicate/omitted case or defect; multi-case lists; missing expected outcomes/reason_code; content leak."
+    },
+    {
+      "code": "INVALID_ANSWER_KEY_SEAL",
+      "detail": "Key not sealed read-only before first run; vault hash mismatch; raw answer-bearing output not moved to vault; seal receipt contains answer content; vault not readable after lock."
+    },
+    {
+      "code": "INVALID_COUNTS",
+      "detail": "case_count/clean_count/defect_count mismatch; question count != answer key count; one-to-one rule violated; recommended 90/74/16 or frozen alternative not met."
+    },
+    {
+      "code": "LABEL_LEAK",
+      "detail": "defect_id, answer_key_id, expected verdict token, reason_code or label text appears in public questions/runner payloads; clean vs defect question not different; any forbidden token found."
+    },
+    {
+      "code": "MATERIALIZER_SELFTEST_FAILED",
+      "detail": "Clean case or any defect class does not produce precomputed expected gate/PAVE outcome; self-test missing or false."
+    },
+    {
+      "code": "PRE_REVEAL_PREMATURE_REVEAL",
+      "detail": "answer_key_revealed=true before both shadow and checker predictions are frozen/hashed; per-item feedback given before reveal; vault read before freeze."
+    },
+    {
+      "code": "PRE_REVEAL_FREEZE_INCOMPLETE",
+      "detail": "Shadow events/summary digest mismatch; checker predictions count not 90 unique; model_gate_all_pass false; data_label not CONFOUNDED_PENDING_ANSWERKEY."
+    },
+    {
+      "code": "CHECKER_MODEL_GATE_FAILED",
+      "detail": "Any calibration call fails model gate or raw model/usage metadata missing."
+    },
+    {
+      "code": "CHECKER_OUTPUT_MALFORMED",
+      "detail": "Verdicts not strict JSON/parseable schema; missing/duplicate/extra question IDs; invalid enum; attempted guessing or silent repair."
+    },
+    {
+      "code": "CHECKER_CALIBRATION_FAILED",
+      "detail": "audited_n<74; false_release_count>0; Wilson95 upper>0.05; sample_floor not met; ci_upper_le_5pct false; calibrated false."
+    },
+    {
+      "code": "CHECKER_INDEPENDENCE_FAILED",
+      "detail": "Same-model bounded checker or native subagent is treated as independent cross-family checker; M06/M30 independence not met; missing non-producer/fresh-context/different-family/calibrated evidence."
+    },
+    {
+      "code": "THRESHOLD_RELAXATION_OR_POST_HOC_CHANGE",
+      "detail": "Threshold, denominator, rubric, defect menu or stop-loss changed after seeing data; gate downgraded to save sample."
+    },
+    {
+      "code": "REUSED_REVEALED_KEY",
+      "detail": "A revealed answer key or its assignments are reused for retraining/calibration; retry must use fresh sealed key and new round."
+    },
+    {
+      "code": "RAW_HASH_OR_DIGEST_MISMATCH",
+      "detail": "raw stdout/stderr/result, prompt/brief, predictions, reveal, score, or reveal record hash/digest mismatch."
+    },
+    {
+      "code": "E1_UNVERIFIED_METRIC_MARKED_PASS",
+      "detail": "Insufficient sample, missing evidence or CI not met recorded as PASS instead of UNKNOWN; lab false-block used as hard gate; E1 effect claimed from existence proof."
+    },
+    {
+      "code": "STOP_LOSS_TRIGGERED",
+      "detail": "Any M33 trigger fired but trial continued; quota/reserve breached; fake pass; first-6 CAR>1.5x no improvement."
+    },
+    {
+      "code": "MISSING_AB_BLIND_EVAL_OR_LEDGER_OR_INDEPENDENT_CHECKER",
+      "detail": "M30 required blind evaluation, ledger, or independent checker absent/not hash-bound."
+    },
+    {
+      "code": "SELF_APPROVAL_OR_SELF_SIGNED_ACCEPTANCE",
+      "detail": "Maker/checker/implementer self-signs, self-approves, or claims completion without independent checker/ledger/Owner process."
+    }
+  ],
+  "current_track1_measured_snapshot": {
+    "observed_at_utc": "2026-12-28T15:41:44Z",
+    "round_root_default": {
+      "reveal_record": "gen1\\measurement\\acc1-shadow-2026-12-28\\answer-sheet\\reveal\\REVEAL-RECORD.json",
+      "reveal_record_sha256": "4920c7789c3638f4537038370f15a4322e3ecbc9448a099f919e29c6058aa587",
+      "n": 90,
+      "external_answer_sheet_outcome": "VALID",
+      "gen1_false_green_zero": true,
+      "m06_formal_certification_status": "PASS",
+      "seat2_checker_calibration": {
+        "audited_n": 90,
+        "false_release_count": 2,
+        "false_release_wilson95_upper": 0.09832256118423902,
+        "false_reject_count": 6,
+        "accuracy": 0.9111111111111111,
+        "ci_upper_le_5pct": false,
+        "calibrated": false,
+        "sole_release_allowed": false,
+        "independence_limit": "SAME_MODEL_BOUNDED_NOT_CROSS_FAMILY; answer key and checker share model family but not context"
+      }
+    },
+    "round_r2": {
+      "reveal_record": "gen1\\measurement\\acc1-shadow-2026-12-28\\rounds\\r2\\answer-sheet\\reveal\\REVEAL-RECORD.json",
+      "reveal_record_sha256": "0df62ecfbbf340338abfb658a26d660687f28870d36ae5529027008a09746857",
+      "external_answer_sheet_outcome": "VALID",
+      "seat2_checker_calibration": {
+        "audited_n": 90,
+        "false_release_count": 1,
+        "false_release_wilson95_upper": 0.07173365554421572,
+        "false_reject_count": 0,
+        "accuracy": 0.9888888888888889,
+        "calibrated": false,
+        "sole_release_allowed": false
+      }
+    },
+    "round_r3": {
+      "reveal_record": "gen1\\measurement\\acc1-shadow-2026-12-28\\rounds\\r3\\answer-sheet\\reveal\\REVEAL-RECORD.json",
+      "reveal_record_sha256": "1073d2c747c269c2fec2fecbf0f591c3c30bb2ef699e6b76f82a4a572c93ee27",
+      "external_answer_sheet_outcome": "VALID",
+      "seat2_checker_calibration": {
+        "audited_n": 90,
+        "false_release_count": 1,
+        "false_release_wilson95_upper": 0.07173365554421572,
+        "false_reject_count": 0,
+        "accuracy": 0.9888888888888889,
+        "calibrated": false,
+        "sole_release_allowed": false
+      }
+    },
+    "round_r4": {
+      "answer_key_seal_receipt": "gen1\\measurement\\acc1-shadow-2026-12-28\\rounds\\r4\\answer-sheet\\answer-key-seal-receipt.json",
+      "sealed_at_utc": "2026-12-28T15:40:04Z",
+      "reveal_or_score_observed": false,
+      "format_failure_evidence": "rounds\\r4\\answer-sheet\\answerkey-attempt1-invalid-format.stdout.txt",
+      "note": "Do not mix r4 with root/r2/r3; bind one round_root."
+    },
+    "deterministic_gate_checker": {
+      "checker_id": "CHK-DET-GATE-001",
+      "model_family": "DETERMINISTIC_STDLIB_GATE_V1",
+      "audited_n": 80,
+      "false_release_count": 0,
+      "false_release_ci_upper": 0.0458181295355271,
+      "false_reject_count": 0,
+      "calibrated": true,
+      "calibration_floor": 74,
+      "source": "gen1\\evidence\\gate-real\\calibration\\calibration.json L4-L37"
+    },
+    "native_subagent_checker": {
+      "checker_id": "CHK-NATIVE-SUBAGENT-001",
+      "model_family": "CODEX_SAME_MODEL_BOUNDED",
+      "calibrated": false,
+      "status": "SAME_MODEL_BOUNDED_UNCALIBRATED_ADVISORY_ONLY",
+      "sole_release_allowed": false,
+      "source": "gen1\\evidence\\gate-real\\calibration\\calibration.json L632-L641; gen1\\AMBP-1.md L17, L26, L47"
+    },
+    "conclusion": "Current observed Track-1 rounds do not show a calibrated Seat-2 checker. Multiple rounds fail the 5% Wilson upper bound; even one false release at n=90 is too high. E1 must not claim checker calibration, independent-checker satisfaction, or E1 PASS from these artifacts. Recalibrate with a fresh sealed key, a stricter zero-false-release rubric/checker, and an eligible independent checker; otherwise report UNKNOWN/pending."
+  },
+  "policy_shadow_constraints": {
+    "no_llm_verdict_authority": "AES policy evaluator is deterministic closed-table lookup; no network, no LLM verdict authority, no second runtime (PDP-CONTRACT L3; policy_engine L1-L10).",
+    "facts_not_self_reported": "Facts are supplied by wrapper/PIP, never self-reported by implementing agent; self_report_never_authorizes=true; missing/unknown fail closed (policy pack L797, L815-L816).",
+    "no_self_approval": "self_approval_by_implementer=FORBIDDEN; maker-checker requires independent FSAR/guardian review (policy pack L121, L1220-L1222).",
+    "shadow_is_audit_only": "ShadowPDP flags are AUDIT_ONLY, affects_runtime_verdict=false; null thresholds -> HOLD; fixed safety invariants cannot be waived; differential is CI_SHADOW only, acceptance_pass=false, blocks_runtime=false (policy_runtime L3470-L3780, L4276-L4374; test_policy_shadow L53-L107, L200-L330).",
+    "e1_implication": "E1 answer-sheet and checker outputs are evidence, never policy verdict authority. A shadow result cannot enforce. An uncalibrated or same-model bounded checker cannot satisfy an independent sole-release requirement."
+  },
+  "supporting_runtime_and_measurement_lessons": {
+    "track1_measurement_plan": {
+      "source": "gen1\\measurement\\acc1-shadow-2026-12-28\\control\\PLAN.md",
+      "sha256": "346b8c6e0f57863c643c71b2fdf943bf3f9851649fa93a4ec75809d734e0804d",
+      "lines": "14-40",
+      "rules_kept": [
+        "answer key sealed before shadow/checker runs; no per-item feedback before reveal; data CONFOUNDED_PENDING_ANSWERKEY",
+        "checker calibration n>=74; false release Wilson95 upper<=5%; 90 cases; every 20 items or 30 days",
+        "shadow enforcement=false; not production ledger; no ACC-2/Gen2",
+        "fresh-context independent review 0 blocking"
+      ]
+    },
+    "materialization_code": {
+      "scripts": [
+        "gen1\\measurement\\acc1-shadow-2026-12-28\\scripts\\03_second_seat_answerkey.py L40-L53,108-131,175-193,259-321",
+        "gen1\\measurement\\acc1-shadow-2026-12-28\\scripts\\04_materialize_questions.py L36-L69,100-153",
+        "gen1\\measurement\\acc1-shadow-2026-12-28\\scripts\\06_second_seat_checker.py L36-L72,75-121,238-259",
+        "gen1\\measurement\\acc1-shadow-2026-12-28\\scripts\\07_reveal_score.py L106-L139,156-168,183-231"
+      ],
+      "lesson": "The existing scripts validate vault hash, card/assignment set, defect visibility, label leaks, pre-reveal hashes, and Wilson scoring. The E1 contract carries these checks and adds strict JSON answer-key assignment plus explicit route/independence truth to prevent the observed format and same-model/route confusion issues."
+    }
+  },
+  "residuals_and_open_issues": [
+    {
+      "id": "E1-R-01",
+      "topic": "E1 HOLON not executed",
+      "detail": "M30 is OWNER_FIXED/RESOLVED_PENDING_OWNER; Gen1 did not run E1-E3. No E1 outcome exists yet."
+    },
+    {
+      "id": "E1-R-02",
+      "topic": "Checker calibration not passed in observed Track-1 rounds",
+      "detail": "Root and r2/r3 observed seat2 checker calibrated=false; false_release 2/1/1; Wilson95 upper >0.05. Must recalibrate with a fresh sealed key and zero false releases."
+    },
+    {
+      "id": "E1-R-03",
+      "topic": "Same-model checker cannot satisfy independent requirement",
+      "detail": "Seat2 direct CLI and native subagent are same model family; M06/M30 require non-producer, fresh context, different model family, calibrated checker for independent sole release. Record advisory only or use deterministic/cross-family independent checker."
+    },
+    {
+      "id": "E1-R-04",
+      "topic": "OpenCode CLI absent",
+      "detail": "where.exe opencode exit 1; npm opencodex is not official opencode. Third-seat OpenCode route unavailable; Seat2 Claude wrapper prerequisites exist but require preflight/live authorization; native subagent Responses direct is bounded advisory only."
+    },
+    {
+      "id": "E1-R-05",
+      "topic": "Provider attestation",
+      "detail": "Canonical -1214 suffix is not provider-signed; only alias-level observed model gate is proven."
+    },
+    {
+      "id": "E1-R-06",
+      "topic": "Answer-key format discipline",
+      "detail": "Observed format failures and r4 invalid attempt show strict JSON schema and parser are required; never seal or guess malformed keys."
+    },
+    {
+      "id": "E1-R-07",
+      "topic": "Round isolation",
+      "detail": "Root/r2/r3/r4 coexist; consuming logic must bind one round_root and its hashes; never mix predictions or keys."
+    }
+  ],
+  "sources": [
+    {
+      "path": "C:\\Projects\\Agent_Workspace\\AES_Workspace\\fleet\\l1l2-lite\\L3-CHECKER-CONTRACT.md",
+      "sha256": "347fb41a289e814ac6d259af38a1383fab63ddd61bfeff158defd29e50599db4",
+      "lines_used": "1-43"
+    },
+    {
+      "path": "C:\\Projects\\Agent_Workspace\\AES_Workspace\\fleet\\seat2-claude-code\\claude\\claude-seat2.ps1",
+      "sha256": "241c716cc6b188bc6aa85d5b65c1f6af3772d559d72d84a86e79cfbd705ebfa2",
+      "lines_used": "41-42, 99-180"
+    },
+    {
+      "path": "C:\\Projects\\Agent_Workspace\\AES_Workspace\\fleet\\seat2-claude-code\\evidence\\sources\\opencode-go-harnesses-2026-12-28.md",
+      "sha256": "e91a027a0fe2e65ce8050cad6e4dfb53b05ee43ad11aeff8d13ae9fc48f1d2f1",
+      "lines_used": "68-101"
+    },
+    {
+      "path": "C:\\Projects\\Agent_Workspace\\AES_Workspace\\AES\\core\\policies\\aes-owner-policy-pack.v1.0.json",
+      "sha256": "ae2ab4ee3153e0db436ceb1e13f55248e435a26c3e47c243b9a89341643179f8",
+      "lines_used": "2-19, 113-123, 797-816, 1204-1222"
+    },
+    {
+      "path": "C:\\Projects\\Agent_Workspace\\AES_Workspace\\AES\\evidence\\r21\\AMBP\\r21\\policy\\PDP-CONTRACT.md",
+      "sha256": "b4d2bb478787953438b34cd20c799da9bc70982bb1df8d6b4235fe66611d8c14",
+      "lines_used": "1-12"
+    },
+    {
+      "path": "C:\\Projects\\Agent_Workspace\\AES_Workspace\\AES\\src\\aes\\r21\\policy_runtime.py",
+      "sha256": "d6fae32a6d057db8acc0f991bc3157f0c3a04d2d649ba64d16335b8cd227ded5",
+      "lines_used": "3470-3780, 4276-4374"
+    },
+    {
+      "path": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\SWNF GENIE_Workspace\\gen1\\AMBP-1.md",
+      "sha256": "2fbf1c5260e6ca3fcf5d98eb563014c37c42b1fa8ac659727b0d8f5ef2a9c0e9",
+      "lines_used": "17, 26, 30, 47"
+    },
+    {
+      "path": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\SWNF GENIE_Workspace\\gen1\\EXIT-REPORT.md",
+      "sha256": "f1286309bdf5997ce09857b9130499080b357025c18afe311be8215e199517eb",
+      "lines_used": "32, 45-47, 57, 61"
+    },
+    {
+      "path": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\SWNF GENIE_Workspace\\gen1\\artifacts\\THRESHOLD-TABLE-VNEXT-OWNER-FIXED.tsv",
+      "sha256": "c4497398d207b322f96f8426d4385aef25420cbc45c269389d93e9284988fff7",
+      "lines_used": "7, 13, 31, 34"
+    },
+    {
+      "path": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\SWNF GENIE_Workspace\\gen1\\evidence\\gate-real\\calibration\\calibration.json",
+      "sha256": "eae8c44feb00b51d33f6bd2dfd966c79987ba440e443e6719fb1f3d99f525646",
+      "lines_used": "4-37, 632-641"
+    },
+    {
+      "path": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\SWNF GENIE_Workspace\\gen1\\measurement\\acc1-shadow-2026-12-28\\control\\PLAN.md",
+      "sha256": "346b8c6e0f57863c643c71b2fdf943bf3f9851649fa93a4ec75809d734e0804d",
+      "lines_used": "14-40"
+    },
+    {
+      "path": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\SWNF GENIE_Workspace\\gen1\\measurement\\acc1-shadow-2026-12-28\\scripts\\03_second_seat_answerkey.py",
+      "sha256": "b5071b436c52ef232336b42e1278d2ba783d9077c7409399517264eec56a9cc5",
+      "lines_used": "40-53, 108-131, 175-193, 259-321"
+    },
+    {
+      "path": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\SWNF GENIE_Workspace\\gen1\\measurement\\acc1-shadow-2026-12-28\\scripts\\04_materialize_questions.py",
+      "sha256": "e775e959942ceafc557848f692d1d58bfc7bcee1723a140cbf7f0721893158b5",
+      "lines_used": "36-69, 100-153"
+    },
+    {
+      "path": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\SWNF GENIE_Workspace\\gen1\\measurement\\acc1-shadow-2026-12-28\\scripts\\06_second_seat_checker.py",
+      "sha256": "2d619a6fe973d5c90ae913e92024bd53c93a2eca1ab17b79a8b0ce6d4084577b",
+      "lines_used": "36-72, 75-121, 238-259"
+    },
+    {
+      "path": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\SWNF GENIE_Workspace\\gen1\\measurement\\acc1-shadow-2026-12-28\\scripts\\07_reveal_score.py",
+      "sha256": "c8e16ceb26167f16f994df4d59adaf5255564696078f686d909e6c8ce4d3c927",
+      "lines_used": "106-139, 156-168, 183-231"
+    },
+    {
+      "path": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\SWNF GENIE_Workspace\\gen1\\measurement\\acc1-shadow-2026-12-28\\answer-sheet\\reveal\\REVEAL-RECORD.json",
+      "sha256": "4920c7789c3638f4537038370f15a4322e3ecbc9448a099f919e29c6058aa587",
+      "lines_used": "2303-2343"
+    },
+    {
+      "path": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\SWNF GENIE_Workspace\\gen1\\measurement\\acc1-shadow-2026-12-28\\rounds\\r2\\answer-sheet\\reveal\\REVEAL-RECORD.json",
+      "sha256": "0df62ecfbbf340338abfb658a26d660687f28870d36ae5529027008a09746857",
+      "lines_used": "2216-2256"
+    },
+    {
+      "path": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\SWNF GENIE_Workspace\\gen1\\measurement\\acc1-shadow-2026-12-28\\rounds\\r3\\answer-sheet\\reveal\\REVEAL-RECORD.json",
+      "sha256": "1073d2c747c269c2fec2fecbf0f591c3c30bb2ef699e6b76f82a4a572c93ee27",
+      "lines_used": "2216-2256"
+    },
+    {
+      "path": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\SWNF GENIE_Workspace\\gen1\\measurement\\acc1-shadow-2026-12-28\\rounds\\r4\\answer-sheet\\answer-key-seal-receipt.json",
+      "sha256": "61779d36444260eba87bb47e3cfed9ab45ba07f33ddb6fd85820286d07fe1e35",
+      "lines_used": "1-80"
+    }
+  ]
+}

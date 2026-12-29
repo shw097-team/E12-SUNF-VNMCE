@@ -1,0 +1,71 @@
+{
+  "schema_version": 2,
+  "kind": "E12_TRACK2_V2_COST_LEDGER",
+  "generated_at_utc": "2026-12-28T18:27:01.472205Z",
+  "generated_at_local": "2026-12-29T02:27:01+08:00",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "policy": "Token/time 不設上限；不因成本縮小範圍或停工；成本只記帳回報。",
+  "internal_work_units_ceiling": 12000,
+  "local_work_units_total": 8819,
+  "within_internal_work_units_ceiling": true,
+  "local_work_units_components": {
+    "supply_build_attempts": {
+      "count": 6,
+      "units_each": 1184,
+      "units": 7104
+    },
+    "mutation_shuffle_runs": {
+      "count": 4,
+      "units_each": 333,
+      "units": 1332
+    },
+    "v1_shuffle_runs": {
+      "count": 4,
+      "units_each": 37,
+      "units": 148
+    },
+    "e2e_cli_replay": {
+      "count": 2,
+      "units_each": 20,
+      "units": 40
+    },
+    "unit_test_runs": {
+      "count": 3,
+      "units_each": 20,
+      "units": 60
+    },
+    "acceptance_checks": {
+      "count": 35,
+      "units_each": 1,
+      "units": 35
+    },
+    "independent_review_and_docs": {
+      "count": 1,
+      "units_each": 100,
+      "units": 100
+    }
+  },
+  "shared_go_units": 0,
+  "shared_go_note": "No shared Go quota units were requested through AVE/Go quota API; direct CLI usage is reported separately as costUSD/tokens.",
+  "second_seat_direct_cli": {
+    "invocations": 3,
+    "models_observed": [
+      "deepseek-v4.1-flash"
+    ],
+    "all_model_gate_pass": true,
+    "reported_cost_usd": 8.252693,
+    "input_tokens": 291349,
+    "output_tokens": 89868,
+    "cost_basis_note": "costUSD as reported by Claude Code CLI/OpenCode Go; may reflect usage accounting or prepaid credits; not a new purchase."
+  },
+  "second_seat_invocations": 3,
+  "native_subagent_invocations_observed": 6,
+  "external_purchase_spend": 0,
+  "external_publication": 0,
+  "real_credentials_touched": 0,
+  "reported_cost_basis_note": "OpenCode Go direct CLI reported costUSD is accounted as usage; no extra purchase or external publication was made.",
+  "bash_and_uac": {
+    "uac_prompts": 0,
+    "external_writes": 0
+  }
+}

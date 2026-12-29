@@ -1,0 +1,31 @@
+{
+  "schema_version": 2,
+  "kind": "E12_TRACK2_CLOSURE_COST_CEILING",
+  "frozen_at_utc": "2026-12-29T01:05:00Z",
+  "policy": "本次無 LOOP 輪次上限；不設 token/時間/工作單位額度（含成本上限凍結）；成本只記帳回報。",
+  "internal_work_units_ceiling": null,
+  "token_ceiling": null,
+  "time_ceiling": null,
+  "real_spend_policy": "不購買、不新增付費；既有設定之模型用量如實記帳；若遇真金錢支出屬五類升級。",
+  "external_publication_allowed": false,
+  "credentials_touch_allowed": false,
+  "escalation_only_categories": [
+    "INTENT_CONTRADICTION",
+    "IRREVERSIBLE_ACTION",
+    "REAL_MONEY_SPEND",
+    "EXTERNAL_PUBLICATION",
+    "OWNER_OR_UAC"
+  ],
+  "tracking_fields": [
+    "local_work_units",
+    "shared_go_units",
+    "second_seat_invocations",
+    "reported_cost_usd",
+    "tokens_in_out_if_reported",
+    "wall_seconds",
+    "external_purchase_spend",
+    "external_publication",
+    "uac_prompts"
+  ],
+  "supersedes_v2_cost_ceiling": "control/COST-CEILING.json in track2-full-2026-12-28 is preserved and not modified; this closure session uses only this new policy."
+}

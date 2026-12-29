@@ -1,0 +1,78 @@
+{
+  "schema_version": 2,
+  "kind": "E12_TRACK2_SUPPLY_V2_BUILD",
+  "generated_at_utc": "2026-12-28T17:11:00.228342Z",
+  "generated_at_local": "2026-12-29T01:11:00+08:00",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "production_target": 47,
+  "selected_attempted": 47,
+  "effective_count": 47,
+  "final_pass_count": 47,
+  "failures": [],
+  "selection_report": {
+    "mode": "strict_semantic_audit_pass_subset",
+    "audited_source_count": 74,
+    "audit_pass_count": 47,
+    "audit_flag_count": 27,
+    "production_target": 47,
+    "by_profile": {
+      "P-B01": 5,
+      "P-B02": 5,
+      "P-B03": 9,
+      "P-B04": 4,
+      "P-B05": 4,
+      "P-B06": 7,
+      "P-B08": 5,
+      "P-S12": 8
+    },
+    "by_mechanism": {
+      "NON_EQUIVALENCE_GUARD": 10,
+      "PROFILE_NAMESPACE_ROUTING": 2,
+      "RIGHTS_PRIVATE_ISOLATION": 1,
+      "RESEARCH_CANDIDATE_ONLY": 4,
+      "FAIL_CLOSED_EVIDENCE": 2,
+      "JIT_RESOURCE_PRIORITY": 1,
+      "FALSIFIABLE_ORACLE": 1,
+      "PROMOTION_SEPARATION": 2,
+      "APPEND_ONLY_LINEAGE": 2,
+      "HOLON_FEDERATION": 3,
+      "RECEIVER_CONSUMER_BINDING": 2,
+      "TYPED_CONTRACT_BOUNDARY": 2,
+      "EFFECT_RECONCILIATION": 4,
+      "FSM_PROC": 1,
+      "TYPED_EDGE_STALE_CLOSURE": 1,
+      "AUTHORITY_SEPARATION": 1,
+      "MULTI_KERNEL_SLOT_LEASE": 2,
+      "MATH_DOMAIN_GUARD": 5,
+      "CLAIM_CEILING_GUARD": 1
+    },
+    "note": "74 is an intake threshold not a production quota; 27 flagged items are excluded rather than templated/replaced; Track1 74 claim remains UNKNOWN."
+  },
+  "batches": [
+    {
+      "name": "BATCH-01",
+      "count": 40,
+      "path": "supply-v2/BATCH-01-40.json",
+      "sha256": "a4756643b00172b3418e10f9e69e8a56e92a86bc755b7d1f98a4f99872478460"
+    },
+    {
+      "name": "BATCH-02",
+      "count": 7,
+      "path": "supply-v2/BATCH-02-7.json",
+      "sha256": "c6191d52ea06cf12d5a2bfcfbd7edbb5de858b26362b9d170a9a46f69d4cbbf7"
+    }
+  ],
+  "receipt_chain": {
+    "ok": true,
+    "code": "RECEIPT_CHAIN_OK",
+    "entries": 47,
+    "tail_digest": "e939bfc633ecd7ecbda00363ae9b5e76589aa09946e6163779eecf5e726ac671",
+    "errors": [],
+    "path": "C:/Projects/Agent_Workspace/E12 & SUNF-VNMCE_Workspace/AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/track2-full-2026-12-28/ledger/RECEIPTS.jsonl"
+  },
+  "target_intake_threshold": 74,
+  "threshold_met": false,
+  "unknown_if_unmet": true,
+  "supersedes_v1": true,
+  "v1_preserved": true
+}

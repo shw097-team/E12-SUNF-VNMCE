@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "kind": "E12_TRACK2_MUST_PASS_ADDENDUM",
+  "recorded_at_local": "2026-12-28T23:45:00+08:00",
+  "base_must_pass_ref": "control/MUST-PASS.json",
+  "base_not_refrozen": true,
+  "additional_must_pass": [
+    {"id": "MP-A1", "name": "triple_overlap_gate", "criterion": "每件三軸（自洽互補／E-12 跨冊／SUNF-HMGF 疊合）各有 PASS/FAIL 與證據；未全過不得 FINAL_PASS；+1 實驗與獨立接受作最終判定"},
+    {"id": "MP-A2", "name": "value_field_fidelity", "criterion": "德勢場先查封存條款庫；有明文 REQ/AC 則引用，無則 additive 補；勢場可作 gate/扣分/審查 fail，不作權威背書；名稱承接不等動力學承接逐批核對"},
+    {"id": "MP-A3", "name": "dictionary_layer", "criterion": "統一字典與 V5.5 360 詞種子釘版；跨經核心先行、單經詞後升；供件術語對位，無對位標新詞待審；HY-LTK 只列候選且未證明"},
+    {"id": "MP-A4", "name": "coverage_integrity_d2", "criterion": "11+1 逐格逐件五格或明標降級；未處理格=0；D2 逐經映射與 NO_MAPPING 比例如實；有空格不得稱完成"},
+    {"id": "MP-A5", "name": "consumer_pin", "criterion": "consumer 欄有部件名、接口、版本釘版與實際落點；不存在 fail"},
+    {"id": "MP-A6", "name": "flywheel_return_interface", "criterion": "HANDOFF 定義待驗交付、軌一實驗報告回流、修補輪次上限 3、過驗升格 SUNF 標記、初版只整合過驗清單；本程不組裝"},
+    {"id": "MP-A7", "name": "track3_interface", "criterion": "HANDOFF 列軌三接口：基線定位/16 裁決、收養過抽查前不作規格、基線凍結作 E12 enforce 前置"}
+  ],
+  "existing_batches_review": "已產生批次只回查受影響項並入帳；尚未落盤的試跑不冒充批次。"
+}

@@ -1,0 +1,29 @@
+{
+  "schema_version": 2,
+  "kind": "E12_TRACK2_CLOSURE_MUST_PASS",
+  "frozen_at_utc": "2026-12-29T00:47:00Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "owner_acceptance": "PENDING_OWNER",
+  "must_pass": [
+    {"id": "MP-01", "name": "archive_hash_and_scope", "criterion": "第一程 1032 檔 bytes/sha256/tree 全相符；範圍對帳完成且漏項補入 must-pass。"},
+    {"id": "MP-02", "name": "gate_v3_regression", "criterion": "GATE v3 三判準＋三軸＋+1 可重算；known-bad/負例與 mutation/shuffle 無回歸；+1 標 local rule acceptor，不冒充外部獨立。"},
+    {"id": "MP-03", "name": "supply_effective_n_74", "criterion": "v3 真供件 raw>=74、effective_n>=74；unique quotes；覆蓋空格 0；句式外殼殘餘 0；每件三軸與+1 PASS；mutation kill 1.0、洗牌被拒。"},
+    {"id": "MP-04", "name": "second_seat_blind_clean", "criterion": "第二席 direct CLI 模型觀測為 deepseek-v4.1-flash；分層盲抽 n>=20 真件全 PASS 且 known-bad 全 REJECT；失敗保留舊樣本並修 GATE/供件後重抽。"},
+    {"id": "MP-05", "name": "hidden_set_aligned_direct", "criterion": "舊 hidden set 對齊最終 schema 後先封存再直跑，揭曉 30/30 正確；答案不傳入 GATE；舊封存保留。"},
+    {"id": "MP-06", "name": "g4_second_seat_adjudicated", "criterion": "四機制逐項第二席核定；不足強錨點維持 DESIGN_ONLY 且明文排除雙升格；不得降錨點標準湊過。"},
+    {"id": "MP-07", "name": "e1_holon_real_run", "criterion": "E1 HOLON 真跑 12 組＋4 演練（共用資源優先序、排不到並行其他項並重查），不得以本地模擬冒充；結果與限制如實入帳。"},
+    {"id": "MP-08", "name": "value_field_terms_v55_deferral", "criterion": "value-field 供件>=1 且 guard 完整；術語 pending 逐項裁定；V5.5 356/360 對帳；4 deferral 綁定或 typed trigger 更新。"},
+    {"id": "MP-09", "name": "shadow_delivery_and_backflow", "criterion": "shadow envelope 指向新 manifest 交付軌一；回流接收器/掃描、RCA 修補上限 3 輪、誤擋不由軌二自判；不跑 shadow 量測。"},
+    {"id": "MP-10", "name": "s3_prep_pack", "criterion": "S3 五件準備包齊全、標 DESIGN_ONLY、無合併正本、不組裝完整 AMBP。"},
+    {"id": "MP-11", "name": "acceptance_and_holds", "criterion": "166 AC 追蹤與適用分母更新且無假完成；12 OPEN_HOLD 保留 0 關閉。"},
+    {"id": "MP-12", "name": "external_review_zero_blocking", "criterion": "異 session/第二席外部獨立審查 blocking=0；finding 有 RCA/修補/回歸。"},
+    {"id": "MP-13", "name": "seal_restore_handoff", "criterion": "manifest 封存、暫存還原重跑全綠、原封存未變、共用收據帳只 append 本段、HANDOFF/EXIT-GATE/CLOSEOUT 完整。"}
+  ],
+  "typed_limits": [
+    "4 個 deferral 若無 canonical edition/rights/span 可綁，維持 typed deferral，不生成 verified item。",
+    "G4 若無足以說服第二席之 T1/T2 強錨點，維持 DESIGN_ONLY 並排除雙升格。",
+    "12 OPEN_HOLD 與正式 166 AC 不在本程可關範圍，如實保留。"
+  ],
+  "fail_policy": "blocking 未清零不得停；UNVERIFIED/HOLD/殘餘列清不是合法出口。"
+}

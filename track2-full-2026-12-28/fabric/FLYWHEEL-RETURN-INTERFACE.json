@@ -1,0 +1,66 @@
+{
+  "schema_version": 2,
+  "kind": "E12_TRACK2_FLYWHEEL_RETURN_INTERFACE",
+  "recorded_at_local": "2026-12-29T00:20:00+08:00",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "interface_only": true,
+  "track2_does_not_assemble_sunf": true,
+  "track2_writes_external": false,
+  "pending_verification_delivery_format": {
+    "entry": "supply-v2/SUPPLY-MANIFEST.json",
+    "envelope": "supply-v2/TRACK1-HANDOFF-ENVELOPE.json",
+    "item_schema": "supply-v2/FROZEN-FORMAT-V2.json",
+    "required_per_item": ["supply_id", "candidate_id", "profile_id", "mechanism", "quote", "decoded_mechanism", "consumer", "failure_modes", "falsifiable_conditions", "clause_refs", "final_verdict", "overlap_axes", "plus1_status"],
+    "inventory_scope": "TRACK1_SHADOW_INTAKE_ONLY",
+    "shadow_measurement_by_track1_only": true
+  },
+  "track1_experiment_report_return_format": {
+    "schema": "E12_TRACK1_EXPERIMENT_REPORT/1",
+    "required_fields": [
+      "report_id",
+      "subject_manifest_sha256",
+      "model_identity",
+      "route",
+      "items",
+      "sample_size",
+      "interception_decisions",
+      "false_block_count",
+      "wilson_95_interval",
+      "calibration_state",
+      "raw_artifacts",
+      "claim_ceiling",
+      "independent_reviewer"
+    ],
+    "per_item_fields": ["candidate_id", "decision", "reason_code", "evidence_sha256", "model_identity", "timestamp"],
+    "allowed_decisions": ["INTERCEPT", "PASS", "UNKNOWN_BLOCKED", "NOT_RUN"],
+    "must_bind_supply_manifest_sha256": true,
+    "must_not_modify_supply_v2": true
+  },
+  "repair_loop": {
+    "max_repair_rounds": 3,
+    "per_round": ["root_cause", "fixed_artifact_sha256", "full_regression", "fresh_context_review"],
+    "on_not_converged": "STOP_AND_RECORD_RESIDUAL_HOLD_NO_SILENT_REPLACEMENT",
+    "note": "3 is a hard cap for each failed finding/round; unresolved items become residual, never silently swapped."
+  },
+  "passed_item_sunf_promotion_marking": {
+    "required": {
+      "verification_passed": true,
+      "track1_report_bound": true,
+      "independent_receipt_sha256": "non-empty",
+      "all_three_overlap_axes_pass": true,
+      "g4_anchor_second_seat_and_owner_countersign": "required_before_promotion",
+      "owner_acceptance": "PENDING_OWNER",
+      "claim_ceiling": "TEST_ENV_ONLY",
+      "dual_promotion_allowed": false
+    },
+    "prohibited": ["self-promotion", "promotion from local gate alone", "replacing v1"]
+  },
+  "sunf_initial_integration_list_format": {
+    "schema": "E12_SUNF_INITIAL_INTEGRATION_LIST/1",
+    "row_fields": ["asset_id", "candidate_id", "supply_manifest_sha256", "gate_receipt_sha256", "track1_report_sha256", "consumer_interface", "consumer_pin_sha256", "verification_passed", "owner_acceptance"],
+    "admission_rule": "ONLY_ITEMS_WITH_VERIFICATION_PASSED_TRUE_AND_BOUND_INDEPENDENT_RECEIPTS",
+    "track2_delivers_list_only": true,
+    "assembly_starts_after_S3": true
+  },
+  "boundary": "本介面只定格式；本程不執行軌一 shadow 量測、不組裝 SUNF、不發布、不升格。"
+}

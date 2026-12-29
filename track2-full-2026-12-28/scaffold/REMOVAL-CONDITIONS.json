@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "kind": "E12_TRACK2_SCAFFOLD_REMOVAL_CONDITIONS",
+  "recorded_at_local": "2026-12-28T23:55:00+08:00",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "scaffold_status": "TEMPORARY_TASK_DRIVEN",
+  "hard_conditions_not_yet_met": [
+    "Permanent E12-KAF append-only Registry owns KafRecordEnvelope/TypedEdge/receipt schema and is independently implemented and qualified.",
+    "Permanent E12 decode service implements profile routing, semantic GATE, consumer registry, and immutable receipt ledger with independent tests.",
+    "All consumer interfaces in scaffold/CONSUMER-REGISTRY.json have permanent owners and versioned interface contracts.",
+    "HANDOFF/envelopes point to permanent interfaces, with rollback/LKG and no dependency on temporary scaffold receipts.",
+    "Fresh independent review and Owner countersign approve removal; scaffold receipts remain archived, never promoted."
+  ],
+  "must_preserve_on_removal": [
+    "Supply v2 items and proof of provenance/span/semantic GATE receipts.",
+    "Ledger hash-chain and manifest provenance for audit.",
+    "All typed deferrals, G4 limitations, and residual entries."
+  ],
+  "do_not_remove_while": [
+    "Track1 shadow or S3 continuation still imports scaffold interfaces.",
+    "Any unit test or independent review relies on scaffold receipts as its sole evidence.",
+    "Permanent E12-KAF service is not yet Owner-authorized."
+  ],
+  "removal_rule": "Remove only after every hard condition passes and a new versioned HANDOFF records the replacement; never delete evidence."
+}

@@ -1,0 +1,343 @@
+{
+  "schema_version": 1,
+  "kind": "E12_TRACK2_OPEN_HOLD_INVENTORY",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "generated_at_utc": "2026-12-28T15:40:51Z",
+  "source_register": {
+    "path": "ambp-full-reaudit-2026-12-26/deliverables/AMBP_OPEN_HOLD_REGISTER.json",
+    "sha256": "a07e3dfd03f5268007489d81e5f076ee066e628c595260b1e969a2b597fc2f91"
+  },
+  "clause_library_open_hold_refs": {
+    "path": "track2-e12-decode-2026-12-28/clause-library/CLAUSE_LIBRARY.json",
+    "sha256": "90f92f6170a28ab5f6d090a4093369588b237247e451fadd72425c7630854f50",
+    "embedded_count": 12,
+    "observation": "CLAUSE_LIBRARY.json 內嵌 12 筆僅含 clause_id/domain，title/status/disposition 為空；本 inventory 以原 session OPEN HOLD register 補足明細，未關閉任何 hold。"
+  },
+  "evaluation_mode": "READ_ONLY_SOURCE_REVIEW; hold_gate NOT_EXECUTED",
+  "status": "OPEN_HOLD_PRESERVED",
+  "count": 12,
+  "closed_count": 0,
+  "all_holds_open": true,
+  "no_false_closure": true,
+  "holds": [
+    {
+      "hold_id": "OH-01",
+      "topic": "Owner ACK / K0 / Frozen Oracle / repo baseline / budget",
+      "status": "OPEN_HOLD_PRESERVED",
+      "closed": false,
+      "category": "OWNER_SCOPE_AND_FREEZE",
+      "blocking_component": "Owner ACK、K0、Frozen Oracle、repo baseline 與 budget（全軌二正式收口及產品資格前置）",
+      "track2_impact": "軌二可在已授權範圍內做 TEST_ENV_ONLY 本地施工，但 owner_acceptance 維持 PENDING_OWNER；不得宣稱 Owner 接受、Oracle 已凍結或正式完成。",
+      "compensation": "維持 read-only/no-use；保留 HOLD 收據與決策包；本地結果只作 TEST_ENV_ONLY 證據，所有正式結論維持 HOLD/FAIL-CLOSED。",
+      "disposition_candidates": [
+        "KEEP_OPEN_HOLD",
+        "DEFER_TO_OWNER_DECISION_PACKET",
+        "LOCAL_TEST_ENV_ONLY_NO_FORMAL_CLOSURE"
+      ],
+      "recommended_disposition": "KEEP_OPEN_HOLD",
+      "source_gaps": [
+        "CC-01",
+        "CC-02",
+        "SI-01",
+        "E12-GAP-21",
+        "G-RT-16"
+      ],
+      "owner_role": "OWNER_ACCOUNTABLE_SCOPE_GATE",
+      "decision_artifact": "owner-decisions/OH-01-decision.json",
+      "unlock_condition": "Owner signed scope/ADR/budget/subject+scope digest",
+      "gate_command_ref": "python -B harness/hold_gate.py --hold OH-01 --json",
+      "stop_code": "HOLD_OH-01"
+    },
+    {
+      "hold_id": "OH-02",
+      "topic": "RUNTIME_EFFECT authority supersession and AES-EAG/IAG adoption",
+      "status": "OPEN_HOLD_PRESERVED",
+      "closed": false,
+      "category": "AUTHORITY_AND_RUNTIME_EFFECT",
+      "blocking_component": "RUNTIME_EFFECT authority supersession 與 AES-EAG/IAG 採用（未經 Owner ADR）",
+      "track2_impact": "不得宣稱 AES 取代上位 ECP/Native PEP/TQAEP；policy kernel、供件與 GATE 不得產生 grant、lease 或 RUNTIME_EFFECT；legacy 僅可 alias。",
+      "compensation": "只讀/本地測試；所有 authority-bearing 欄位維持 false 或 HOLD；將未決 authority 主體列入 OPEN_HOLD 與殘餘，不得自批。",
+      "disposition_candidates": [
+        "KEEP_OPEN_HOLD",
+        "DEFER_TO_OWNER_ADR",
+        "DENY_RUNTIME_EFFECT_AND_GRANT"
+      ],
+      "recommended_disposition": "KEEP_OPEN_HOLD",
+      "source_gaps": [
+        "CC-01",
+        "CC-02",
+        "SI-01"
+      ],
+      "owner_role": "OWNER_ACCOUNTABLE_AUTHORITY_ADR",
+      "decision_artifact": "owner-decisions/OH-02-decision.json",
+      "unlock_condition": "Owner ADR after independent functional-equivalence review; keep HOLD otherwise",
+      "gate_command_ref": "python -B harness/hold_gate.py --hold OH-02 --json",
+      "stop_code": "HOLD_OH-02"
+    },
+    {
+      "hold_id": "OH-03",
+      "topic": "SUNF product Runtime / actual provider effect+readback / RuntimeLKG",
+      "status": "OPEN_HOLD_PRESERVED",
+      "closed": false,
+      "category": "PRODUCT_RUNTIME_EFFECT_AND_LKG",
+      "blocking_component": "SUNF product Runtime、actual provider effect/readback 與 production RuntimeLKG",
+      "track2_impact": "軌二不組裝 SUNF、不執行 provider effect/readback、不建立 production RuntimeLKG；本地封存/restore 不得稱 RuntimeLKG 或正式 release。",
+      "compensation": "僅供件與本地模擬/測試；不發 effect、不稱 production LKG；將產品 Runtime 與 effect/readback 缺口列殘餘並保持 HOLD。",
+      "disposition_candidates": [
+        "KEEP_OPEN_HOLD",
+        "EXCLUDE_PRODUCT_RUNTIME_SCOPE",
+        "LOCAL_SIMULATION_ONLY"
+      ],
+      "recommended_disposition": "KEEP_OPEN_HOLD",
+      "source_gaps": [
+        "G-RT-04",
+        "G-RT-08",
+        "G-RT-16"
+      ],
+      "owner_role": "OWNER_ACCOUNTABLE_RUNTIME_EFFECT_GATE",
+      "decision_artifact": "owner-decisions/OH-03-decision.json",
+      "unlock_condition": "new RUNTIME_EFFECT scope + Native Host/Provider enforcement + readback + restore drill",
+      "gate_command_ref": "python -B harness/hold_gate.py --hold OH-03 --json",
+      "stop_code": "HOLD_OH-03"
+    },
+    {
+      "hold_id": "OH-04",
+      "topic": "E12-KAF product Registry implementation / SQLite transaction / migrations",
+      "status": "OPEN_HOLD_PRESERVED",
+      "closed": false,
+      "category": "PRODUCT_REGISTRY",
+      "blocking_component": "E12-KAF product Registry 實作、SQLite transaction 與 migrations",
+      "track2_impact": "軌二只寫本地供件、JSON ledger/receipt；不得把本地 JSON 證據或 append 寫法當成產品 Registry、交易或 migration 已完成。",
+      "compensation": "採本地唯讀/append-only 檔與 hash 收據；不建 product DB；在 HANDOFF/closeout 明列產品 Registry 仍 HOLD。",
+      "disposition_candidates": [
+        "KEEP_OPEN_HOLD",
+        "DEFER_PRODUCT_REGISTRY_IMPLEMENTATION",
+        "LOCAL_LEDGER_ONLY"
+      ],
+      "recommended_disposition": "KEEP_OPEN_HOLD",
+      "source_gaps": [
+        "G-RT-05",
+        "G-RT-15",
+        "LL-GAP-05",
+        "LL-GAP-12"
+      ],
+      "owner_role": "OWNER_ACCOUNTABLE_PRODUCT_REGISTRY_GATE",
+      "decision_artifact": "owner-decisions/OH-04-decision.json",
+      "unlock_condition": "approved schema/version + store implementation + stateful tests",
+      "gate_command_ref": "python -B harness/hold_gate.py --hold OH-04 --json",
+      "stop_code": "HOLD_OH-04"
+    },
+    {
+      "hold_id": "OH-05",
+      "topic": "Source editions / rights / 11+1 roster / PRIOR namespace",
+      "status": "OPEN_HOLD_PRESERVED",
+      "closed": false,
+      "category": "SOURCE_RIGHTS_AND_ROSTER",
+      "blocking_component": "來源 editions/rights、11+1 roster 與 PRIOR namespace",
+      "track2_impact": "P-B07/P-D09/P-D10/P-D11 的 edition/rights/span 綁不到時維持 TYPED_DEFERRAL/PROFILE_ID_ONLY；不得升 VERIFIED 或宣稱名冊/權利已凍結。",
+      "compensation": "保留 4 個 typed deferrals（trigger/deadline/owner/compensation 齊全）；8 verified 僅路由契約口徑；不混 namespace；權利/版本未綁即不得 candidate generation。",
+      "disposition_candidates": [
+        "KEEP_OPEN_HOLD",
+        "PRESERVE_TYPED_DEFERRAL",
+        "OWNER_RIGHTS_REGISTRY_UNLOCK_ONLY"
+      ],
+      "recommended_disposition": "KEEP_OPEN_HOLD",
+      "source_gaps": [
+        "LL-GAP-08",
+        "LL-GAP-09",
+        "SI-05"
+      ],
+      "owner_role": "OWNER_ACCOUNTABLE_RIGHTS_GATE",
+      "decision_artifact": "owner-decisions/OH-05-decision.json",
+      "unlock_condition": "Owner rights registry and edition/roster freeze",
+      "gate_command_ref": "python -B harness/hold_gate.py --hold OH-05 --json",
+      "stop_code": "HOLD_OH-05"
+    },
+    {
+      "hold_id": "OH-06",
+      "topic": "HY private corpus / trusted issuer / L3-L5 / adapter",
+      "status": "OPEN_HOLD_PRESERVED",
+      "closed": false,
+      "category": "HY_PRIVATE_AND_TRUST",
+      "blocking_component": "HY private corpus、trusted issuer、L3–L5 提升與 HY adapter",
+      "track2_impact": "軌二不得讀取、公開或整庫吸收 HY private raw/ledger/CBETA/holdout，也不得建 HY L3–L5 adapter 或 trusted issuer。",
+      "compensation": "排除 HY 私料；僅引用公開邊界與 synthetic public projection；不宣稱 HY 升格或私料入 KAF。",
+      "disposition_candidates": [
+        "KEEP_OPEN_HOLD",
+        "EXCLUDE_HY_PRIVATE_SCOPE",
+        "READ_ONLY_PUBLIC_BOUNDARY_ONLY"
+      ],
+      "recommended_disposition": "KEEP_OPEN_HOLD",
+      "source_gaps": [
+        "G-RT-16",
+        "LL-GAP-04",
+        "E12-GAP-17"
+      ],
+      "owner_role": "OWNER_ACCOUNTABLE_HY_GATE",
+      "decision_artifact": "owner-decisions/OH-06-decision.json",
+      "unlock_condition": "rights/supply-chain audit, independent review, read-only environment",
+      "gate_command_ref": "python -B harness/hold_gate.py --hold OH-06 --json",
+      "stop_code": "HOLD_OH-06"
+    },
+    {
+      "hold_id": "OH-07",
+      "topic": "HQMCF gates / IR4 bridge+CP/TP/TNI / QF label conflict",
+      "status": "OPEN_HOLD_PRESERVED",
+      "closed": false,
+      "category": "HQMCF_IR4_MATH",
+      "blocking_component": "HQMCF gates、IR4 bridge+CP/TP/TNI 與 QF label conflict",
+      "track2_impact": "不得關閉 IR4/HQMCF 或宣稱數理證明/資格；G4 無強外部錨點僅能 DESIGN_ONLY，且不得雙升格；P-S12 僅 profile routing/candidate。",
+      "compensation": "G4 disposition 維持 NO_EXTERNAL_ANCHOR/DESIGN_ONLY；不進行 IR4/HQMCF 升格；數學 proof/標籤缺口列 HOLD，不自批。",
+      "disposition_candidates": [
+        "KEEP_OPEN_HOLD",
+        "DESIGN_ONLY_NO_DOUBLE_PROMOTION",
+        "DEFER_TO_MATH_REVIEWER_OWNER"
+      ],
+      "recommended_disposition": "KEEP_OPEN_HOLD",
+      "source_gaps": [
+        "LL-GAP-02",
+        "LL-GAP-03",
+        "LL-GAP-06",
+        "LL-GAP-07",
+        "E12-GAP-07"
+      ],
+      "owner_role": "OWNER_AND_MATH_REVIEWER_GATE",
+      "decision_artifact": "owner-decisions/OH-07-decision.json",
+      "unlock_condition": "math reviewer/Owner adjudication and actual proof receipts",
+      "gate_command_ref": "python -B harness/hold_gate.py --hold OH-07 --json",
+      "stop_code": "HOLD_OH-07"
+    },
+    {
+      "hold_id": "OH-08",
+      "topic": "A0-A4 / B0-B4 evaluation and performance claims",
+      "status": "OPEN_HOLD_PRESERVED",
+      "closed": false,
+      "category": "EVALUATION_AND_PERFORMANCE",
+      "blocking_component": "A0–A4/B0–B4 評測與效能/收益聲明",
+      "track2_impact": "不得把 mutation kill rate、diversity/effective n 或 E1 本地模擬當成 A0–A4/B0–B4 結果，也不得宣稱成功率、成本節省或淨收益改善。",
+      "compensation": "只報 local TEST_ENV_ONLY 指標與限制；A0–A4/B0–B4 維持 NOT_RUN；不跑 shadow 量測判定、不填改善率或淨收益。",
+      "disposition_candidates": [
+        "KEEP_OPEN_HOLD",
+        "NO_PERFORMANCE_OR_BENEFIT_CLAIM",
+        "DEFER_EVALUATION_PROTOCOL_OWNER"
+      ],
+      "recommended_disposition": "KEEP_OPEN_HOLD",
+      "source_gaps": [
+        "G-RT-17",
+        "SI-16"
+      ],
+      "owner_role": "OWNER_ACCOUNTABLE_EVALUATION_GATE",
+      "decision_artifact": "owner-decisions/OH-08-decision.json",
+      "unlock_condition": "preregistered protocol, holdout, Owner thresholds, actual runs",
+      "gate_command_ref": "python -B harness/hold_gate.py --hold OH-08 --json",
+      "stop_code": "HOLD_OH-08"
+    },
+    {
+      "hold_id": "OH-09",
+      "topic": "AAT-07/08 behavioural validation",
+      "status": "OPEN_HOLD_PRESERVED",
+      "closed": false,
+      "category": "AAT_BEHAVIOURAL_VALIDATION",
+      "blocking_component": "AAT-07/08 行為驗收（clean-room 生成與 legacy migration）",
+      "track2_impact": "不得宣稱 AAT-01..10 全通過；AAT-07/08 保持 NOT_RUN。軌二 fresh-context 審查不能替代 AAT-07/08。",
+      "compensation": "只做 schema/heading/issuer/domain/alias/claim-ceiling 類本地檢查；AAT-07/08 留 NOT_RUN 列殘餘，不外推。",
+      "disposition_candidates": [
+        "KEEP_OPEN_HOLD",
+        "AAT_07_08_NOT_RUN",
+        "DEFER_CLEANROOM_MIGRATION_TEST"
+      ],
+      "recommended_disposition": "KEEP_OPEN_HOLD",
+      "source_gaps": [
+        "G-RT-22"
+      ],
+      "owner_role": "OWNER_ACCOUNTABLE_AAT_GATE",
+      "decision_artifact": "owner-decisions/OH-09-decision.json",
+      "unlock_condition": "fresh-AI clean-room generation and migration adapter implementation/run",
+      "gate_command_ref": "python -B harness/hold_gate.py --hold OH-09 --json",
+      "stop_code": "HOLD_OH-09"
+    },
+    {
+      "hold_id": "OH-10",
+      "topic": "External tools installation / TRC / Lean / pytest / remote CI",
+      "status": "OPEN_HOLD_PRESERVED",
+      "closed": false,
+      "category": "TOOLS_AND_TRC",
+      "blocking_component": "外部工具安裝、TRC、Lean、pytest 與 remote CI 的產品級驗收",
+      "track2_impact": "不得安裝/升格外部工具或宣稱 TRC、Lean、遠端 CI 已合格；軌二僅使用既有本地 Python/工具並記錄版本/hash，無工具資格聲明。",
+      "compensation": "沿用既有環境並記 fingerprint；未具 TRC pin/license/CVE/rollback 的工具維持 HOLD/NOT_RUN；不裝新工具、不連遠端 CI。",
+      "disposition_candidates": [
+        "KEEP_OPEN_HOLD",
+        "USE_EXISTING_TOOLS_ONLY",
+        "NO_TOOL_QUALIFICATION_CLAIM"
+      ],
+      "recommended_disposition": "KEEP_OPEN_HOLD",
+      "source_gaps": [
+        "SI-10",
+        "E12-GAP-19",
+        "TOOL-GAP-02",
+        "TOOL-GAP-03"
+      ],
+      "owner_role": "OWNER_ACCOUNTABLE_TOOL_GATE",
+      "decision_artifact": "owner-decisions/OH-10-decision.json",
+      "unlock_condition": "TRC probe/pin/license/CVE/rollback and installed environment",
+      "gate_command_ref": "python -B harness/hold_gate.py --hold OH-10 --json",
+      "stop_code": "HOLD_OH-10"
+    },
+    {
+      "hold_id": "OH-11",
+      "topic": "Cryptographic signatures / principal registry / COI / external trust anchor",
+      "status": "OPEN_HOLD_PRESERVED",
+      "closed": false,
+      "category": "CRYPTO_TRUST_ANCHOR",
+      "blocking_component": "密碼學簽章、principal registry、COI 與外部 trust anchor",
+      "track2_impact": "本地 SHA-256 僅是 digest，不是簽章；不得宣稱 host attestation、cryptographic authenticity 或外部信任錨點。host_authenticity_verified 必須維持 false。",
+      "compensation": "只記 local digest 與顯式 claim ceiling；不生成簽章、不碰憑證；依賴簽章/principal/trust anchor 的結論保持 HOLD。",
+      "disposition_candidates": [
+        "KEEP_OPEN_HOLD",
+        "LOCAL_DIGEST_ONLY_NOT_SIGNATURE",
+        "DEFER_KEY_MANAGEMENT_TRUST_ANCHOR"
+      ],
+      "recommended_disposition": "KEEP_OPEN_HOLD",
+      "source_gaps": [
+        "G-RT-07"
+      ],
+      "owner_role": "OWNER_ACCOUNTABLE_TRUST_GATE",
+      "decision_artifact": "owner-decisions/OH-11-decision.json",
+      "unlock_condition": "separate key management and trust anchor scope",
+      "gate_command_ref": "python -B harness/hold_gate.py --hold OH-11 --json",
+      "stop_code": "HOLD_OH-11"
+    },
+    {
+      "hold_id": "OH-12",
+      "topic": "Mutable external drift / re-snapshot / tree variant attestation",
+      "status": "OPEN_HOLD_PRESERVED",
+      "closed": false,
+      "category": "EXTERNAL_DRIFT_AND_SNAPSHOT",
+      "blocking_component": "可變外部狀態 drift、新 snapshot 與 tree variant attestation",
+      "track2_impact": "不得沿用舊 PASS/舊 receipt；來源、tree 或工具版本漂移須判 STALE_SOURCE 或另做新 snapshot；不得覆寫歷史 receipt bytes。",
+      "compensation": "每輪重讀版本/tree/hash、重新封存與 restore rerun，以新 revision/snapshot 取證；舊 receipt 只讀並標歷史；漂移即 fail-closed。",
+      "disposition_candidates": [
+        "KEEP_OPEN_HOLD",
+        "FRESH_SNAPSHOT_AND_RESTORE_RERUN",
+        "STALE_SOURCE_FAIL_CLOSED"
+      ],
+      "recommended_disposition": "KEEP_OPEN_HOLD",
+      "source_gaps": [
+        "G-RT-10",
+        "G-RT-25",
+        "LL-GAP-11"
+      ],
+      "owner_role": "MAIN_SNAPSHOT_AND_OWNER_ACK_GATE",
+      "decision_artifact": "owner-decisions/OH-12-decision.json",
+      "unlock_condition": "new snapshot run; never overwrite prior receipt bytes",
+      "gate_command_ref": "python -B harness/hold_gate.py --hold OH-12 --json",
+      "stop_code": "HOLD_OH-12"
+    }
+  ],
+  "claim_boundary": {
+    "claim_ceiling": "TEST_ENV_ONLY",
+    "host_authenticity_verified": false,
+    "formal_qualification": false,
+    "production_release": false
+  }
+}

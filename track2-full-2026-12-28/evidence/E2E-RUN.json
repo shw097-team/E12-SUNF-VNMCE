@@ -1,0 +1,531 @@
+{
+  "schema_version": 2,
+  "kind": "E12_TRACK2_V2_E2E_FRESH_REPLAY",
+  "generated_at_utc": "2026-12-28T17:59:16.652256Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "command": "scaffold/cli.py decode-span <pinned span> -> candidate -> semantic GATE -> ledger receipt",
+  "runs": [
+    {
+      "args": [
+        "python",
+        "-B",
+        "scaffold/cli.py",
+        "decode-span",
+        "--profile",
+        "P-B01",
+        "--mechanism",
+        "NON_EQUIVALENCE_GUARD",
+        "--source-file",
+        "source/12-EDD × HY-LTK × SUNF-VNMCE/12-EDD × HY-LTK × SUNF-VNMCE_全域工程整合藍圖.md",
+        "--line",
+        "2945",
+        "--seq",
+        "1",
+        "--out-dir",
+        "C:\\Users\\user\\AppData\\Local\\Temp\\e12_t2_e2e_rgapz4ly\\run1",
+        "--ledger",
+        "C:\\Users\\user\\AppData\\Local\\Temp\\e12_t2_e2e_rgapz4ly\\run1\\receipts.jsonl"
+      ],
+      "exit": 0,
+      "elapsed_s": 0.26,
+      "stdout_sha256": "e1b2e38e626b4c65bd5d32341602d7cf2cd89eb29bc3908654142b8c8543fe27",
+      "stderr": "",
+      "stdout_json": {
+        "ok": true,
+        "candidate_id": "CAND-E12V2-001",
+        "final_verdict": "FINAL_PASS",
+        "core_verdict": "PASS",
+        "overlap_axes": {
+          "definition": "Owner 2026-12-28 triple overlay; all three required before +1/FINAL_PASS",
+          "book_self_consistent": {
+            "axis": "book_self_consistent",
+            "status": "PASS",
+            "evidence": {
+              "core_gate_version": "E12-TRACK2-SEMANTIC-GATE/2.1.0",
+              "core_criteria_sha256": "4020f3ae4ba8b9a300cd26b79fecea865d3f431361314b14a8f07bd3a084f82b",
+              "core_codes": [],
+              "quote_digest_closes": true,
+              "fragment_count": 1
+            }
+          },
+          "e12_cross_book": {
+            "axis": "e12_cross_book",
+            "status": "PASS",
+            "evidence": {
+              "profile_cell_status": "VERIFIED",
+              "profile_cell_quote_sha256": "af763e19579966bddbf0ad53de49d9e9ac0e6da94367c6043f4f820f756ccd67",
+              "profile_cell_source_line": 117,
+              "cell_match": true,
+              "e12_requirement_ids": [
+                "AMBP-E12-R036",
+                "AMBP-E12-R058",
+                "AMBP-E12-R061"
+              ],
+              "e12_requirement_titles": {
+                "AMBP-E12-R036": "AuthoritySupersessionClause 未經 Owner ADR 不得宣稱取代上位，legacy ECP/TQAEP 不得成第二 authority。",
+                "AMBP-E12-R058": "[R-E12-08] Engineering Navigator decisions and span dispositions：decision 六值與 span_dispositions 五值分欄",
+                "AMBP-E12-R061": "[R-E12-11] CKRS A/B dual channel and non-substitution：EvidenceClaim.research_channel∈A/B/A_AND_B；A 原"
+              },
+              "links_ok": true,
+              "cross_book_note": "E12-CRE 保留多義與 forbidden inference；E12-KAF 不強制合併 sense；AMBP-R058/R061 分欄。"
+            }
+          },
+          "sunf_hmgf_overlap": {
+            "axis": "sunf_hmgf_overlap",
+            "status": "PASS",
+            "evidence": {
+              "sunf_requirement_ids": [
+                "AMBP-SUNF-R017",
+                "AMBP-SUNF-R018",
+                "AMBP-SUNF-R020"
+              ],
+              "sunf_requirement_titles": {
+                "AMBP-SUNF-R017": "不變量 INV-01「身分不等於模型」必須由 SUNF-VNMCE/MHC + AES ontology gate 強制；gate=AuthorityBinding + LegacyAliasBind",
+                "AMBP-SUNF-R018": "不變量 INV-02「表示不等於外部事實」必須由 SUNF-VNMCE/SUNDF + CKRS evidence 強制；gate=SourceSpan/Evidence axes + manifes",
+                "AMBP-SUNF-R020": "不變量 INV-04「能力不等於權限」必須由 AES-EAG + Owner 強制；gate=Handoff authority_granted=false + verify-grant；原 trac"
+              },
+              "boundary_ok": true,
+              "handoff_ok": true,
+              "sunf_ambp_sha256_expected": "50aa0b9c7a739921b77d17ce7e869c50d5106b98886cce21f17bd223566a1a9d",
+              "sunf_ambp_hash_ok": true,
+              "overlap_mode": "INTERFACE_AND_CONTRACT_ONLY_NOT_SUNF_ASSEMBLY"
+            }
+          },
+          "all_pass": true,
+          "failed_axes": []
+        },
+        "plus1": {
+          "status": "PASS",
+          "executed": true,
+          "experiment_receipt": {
+            "schema": "E12_TRACK2_PLUS1_EXPERIMENT_RECEIPT/2",
+            "candidate_id": "CAND-E12V2-001",
+            "executed": true,
+            "result": "PASS",
+            "falsification_condition_met": false,
+            "failed_conditions": [],
+            "conditions_executed": 10,
+            "results": [
+              {
+                "id": "FC01",
+                "check_type": "EXACT_SPAN_MATCH",
+                "ok": true,
+                "code": "SPAN_EXACT_OK",
+                "detail": {
+                  "errors": [],
+                  "locator": "source/12-EDD × HY-LTK × SUNF-VNMCE/12-EDD × HY-LTK × SUNF-VNMCE_全域工程整合藍圖.md:L2945-L2945",
+                  "quote_sha256": "6ad51271e2b876a95863cf90236c88299eec7b15a9cae95f05e29edec5f48362"
+                }
+              },
+              {
+                "id": "FC02",
+                "check_type": "ENTAILMENT_FRAGMENTS_IN_QUOTE",
+                "ok": true,
+                "code": "FRAGMENTS_PRESENT",
+                "fragments": 1
+              },
+              {
+                "id": "FC03",
+                "check_type": "ENTAILMENT_TERMS_IN_QUOTE",
+                "ok": true,
+                "code": "TERMS_PRESENT",
+                "missing": []
+              },
+              {
+                "id": "FC04",
+                "check_type": "MECHANISM_COMPATIBLE_WITH_QUOTE",
+                "ok": true,
+                "code": "MECHANISM_MATCH",
+                "mechanism_id": "NON_EQUIVALENCE_GUARD"
+              },
+              {
+                "id": "FC05",
+                "check_type": "NORMATIVE_BOUNDARY_PRESENT",
+                "ok": true,
+                "code": "NORMATIVE_MODE_OK",
+                "required": [
+                  "PROHIBIT"
+                ]
+              },
+              {
+                "id": "FC06",
+                "check_type": "CONSUMER_CAPABILITY",
+                "ok": true,
+                "code": "CONSUMER_CAPABILITY_OK",
+                "errors": []
+              },
+              {
+                "id": "FC07",
+                "check_type": "CONSUMER_INVOCATION",
+                "ok": true,
+                "code": "NON_EQUIVALENCE_OK",
+                "consumer": "enforce_non_equivalence",
+                "result_ok": true
+              },
+              {
+                "id": "FC08",
+                "check_type": "FAILURE_MODE_GROUNDED",
+                "ok": true,
+                "code": "FAILURE_MODES_GROUNDED",
+                "count": 3
+              },
+              {
+                "id": "FC09",
+                "check_type": "CLAUSE_REFS_RESOLVE",
+                "ok": true,
+                "code": "CLAUSES_RESOLVE",
+                "missing": []
+              },
+              {
+                "id": "FC10",
+                "check_type": "CEILING_CHECK",
+                "ok": true,
+                "code": "CEILING_OK"
+              }
+            ],
+            "oracle_frozen_before_run": true,
+            "self_proof_forbidden": true,
+            "claim_ceiling": "TEST_ENV_ONLY"
+          },
+          "experiment_receipt_digest": "c88e10f7dda25905cd0b4cebcfc26d2ab3e8a57ea32a5cedae6d5a60830aabcf",
+          "independent_acceptance": {
+            "decision": "PASS",
+            "acceptor_id": "ACC-E12-TRACK2-V2-RULE-001",
+            "role": "LOCAL_DETERMINISTIC_PLUS1_ACCEPTOR",
+            "authority_basis": "GATE_RULE_NOT_OWNER",
+            "independent_of_maker": true,
+            "independent_of_checker": true,
+            "same_host_bounded": true,
+            "owner_acceptance": "PENDING_OWNER",
+            "experiment_receipt_digest": "c88e10f7dda25905cd0b4cebcfc26d2ab3e8a57ea32a5cedae6d5a60830aabcf",
+            "conclusion": "FINAL_PASS_LOCAL_TEST_ENV_ONLY"
+          },
+          "final_judgment": "FINAL_PASS",
+          "claim_ceiling": "TEST_ENV_ONLY",
+          "owner_acceptance": "PENDING_OWNER"
+        },
+        "item_path": "C:/Users/user/AppData/Local/Temp/e12_t2_e2e_rgapz4ly/run1/SUP-V2-E12-001_CAND-E12V2-001.json",
+        "gate_path": "C:/Users/user/AppData/Local/Temp/e12_t2_e2e_rgapz4ly/run1/CAND-E12V2-001-gate.json",
+        "receipt_path": "C:/Users/user/AppData/Local/Temp/e12_t2_e2e_rgapz4ly/run1/CAND-E12V2-001-receipt.json",
+        "ledger_path": "C:/Users/user/AppData/Local/Temp/e12_t2_e2e_rgapz4ly/run1/receipts.jsonl",
+        "ledger_chain": {
+          "ok": true,
+          "code": "RECEIPT_CHAIN_OK",
+          "entries": 1,
+          "tail_digest": "7e4ba2fcd7a73b06e45ff3fe72b6456571de767d9359e5e4a93fe698b349a477",
+          "errors": [],
+          "path": "C:/Users/user/AppData/Local/Temp/e12_t2_e2e_rgapz4ly/run1/receipts.jsonl"
+        }
+      }
+    },
+    {
+      "args": [
+        "python",
+        "-B",
+        "scaffold/cli.py",
+        "decode-span",
+        "--profile",
+        "P-B01",
+        "--mechanism",
+        "NON_EQUIVALENCE_GUARD",
+        "--source-file",
+        "source/12-EDD × HY-LTK × SUNF-VNMCE/12-EDD × HY-LTK × SUNF-VNMCE_全域工程整合藍圖.md",
+        "--line",
+        "2945",
+        "--seq",
+        "1",
+        "--out-dir",
+        "C:\\Users\\user\\AppData\\Local\\Temp\\e12_t2_e2e_rgapz4ly\\run2",
+        "--ledger",
+        "C:\\Users\\user\\AppData\\Local\\Temp\\e12_t2_e2e_rgapz4ly\\run2\\receipts.jsonl"
+      ],
+      "exit": 0,
+      "elapsed_s": 0.254,
+      "stdout_sha256": "e750430f9bdff9baa63aebd1d23f2aee81d7a0c3f188a25abb89ef39ff52cec4",
+      "stderr": "",
+      "stdout_json": {
+        "ok": true,
+        "candidate_id": "CAND-E12V2-001",
+        "final_verdict": "FINAL_PASS",
+        "core_verdict": "PASS",
+        "overlap_axes": {
+          "definition": "Owner 2026-12-28 triple overlay; all three required before +1/FINAL_PASS",
+          "book_self_consistent": {
+            "axis": "book_self_consistent",
+            "status": "PASS",
+            "evidence": {
+              "core_gate_version": "E12-TRACK2-SEMANTIC-GATE/2.1.0",
+              "core_criteria_sha256": "4020f3ae4ba8b9a300cd26b79fecea865d3f431361314b14a8f07bd3a084f82b",
+              "core_codes": [],
+              "quote_digest_closes": true,
+              "fragment_count": 1
+            }
+          },
+          "e12_cross_book": {
+            "axis": "e12_cross_book",
+            "status": "PASS",
+            "evidence": {
+              "profile_cell_status": "VERIFIED",
+              "profile_cell_quote_sha256": "af763e19579966bddbf0ad53de49d9e9ac0e6da94367c6043f4f820f756ccd67",
+              "profile_cell_source_line": 117,
+              "cell_match": true,
+              "e12_requirement_ids": [
+                "AMBP-E12-R036",
+                "AMBP-E12-R058",
+                "AMBP-E12-R061"
+              ],
+              "e12_requirement_titles": {
+                "AMBP-E12-R036": "AuthoritySupersessionClause 未經 Owner ADR 不得宣稱取代上位，legacy ECP/TQAEP 不得成第二 authority。",
+                "AMBP-E12-R058": "[R-E12-08] Engineering Navigator decisions and span dispositions：decision 六值與 span_dispositions 五值分欄",
+                "AMBP-E12-R061": "[R-E12-11] CKRS A/B dual channel and non-substitution：EvidenceClaim.research_channel∈A/B/A_AND_B；A 原"
+              },
+              "links_ok": true,
+              "cross_book_note": "E12-CRE 保留多義與 forbidden inference；E12-KAF 不強制合併 sense；AMBP-R058/R061 分欄。"
+            }
+          },
+          "sunf_hmgf_overlap": {
+            "axis": "sunf_hmgf_overlap",
+            "status": "PASS",
+            "evidence": {
+              "sunf_requirement_ids": [
+                "AMBP-SUNF-R017",
+                "AMBP-SUNF-R018",
+                "AMBP-SUNF-R020"
+              ],
+              "sunf_requirement_titles": {
+                "AMBP-SUNF-R017": "不變量 INV-01「身分不等於模型」必須由 SUNF-VNMCE/MHC + AES ontology gate 強制；gate=AuthorityBinding + LegacyAliasBind",
+                "AMBP-SUNF-R018": "不變量 INV-02「表示不等於外部事實」必須由 SUNF-VNMCE/SUNDF + CKRS evidence 強制；gate=SourceSpan/Evidence axes + manifes",
+                "AMBP-SUNF-R020": "不變量 INV-04「能力不等於權限」必須由 AES-EAG + Owner 強制；gate=Handoff authority_granted=false + verify-grant；原 trac"
+              },
+              "boundary_ok": true,
+              "handoff_ok": true,
+              "sunf_ambp_sha256_expected": "50aa0b9c7a739921b77d17ce7e869c50d5106b98886cce21f17bd223566a1a9d",
+              "sunf_ambp_hash_ok": true,
+              "overlap_mode": "INTERFACE_AND_CONTRACT_ONLY_NOT_SUNF_ASSEMBLY"
+            }
+          },
+          "all_pass": true,
+          "failed_axes": []
+        },
+        "plus1": {
+          "status": "PASS",
+          "executed": true,
+          "experiment_receipt": {
+            "schema": "E12_TRACK2_PLUS1_EXPERIMENT_RECEIPT/2",
+            "candidate_id": "CAND-E12V2-001",
+            "executed": true,
+            "result": "PASS",
+            "falsification_condition_met": false,
+            "failed_conditions": [],
+            "conditions_executed": 10,
+            "results": [
+              {
+                "id": "FC01",
+                "check_type": "EXACT_SPAN_MATCH",
+                "ok": true,
+                "code": "SPAN_EXACT_OK",
+                "detail": {
+                  "errors": [],
+                  "locator": "source/12-EDD × HY-LTK × SUNF-VNMCE/12-EDD × HY-LTK × SUNF-VNMCE_全域工程整合藍圖.md:L2945-L2945",
+                  "quote_sha256": "6ad51271e2b876a95863cf90236c88299eec7b15a9cae95f05e29edec5f48362"
+                }
+              },
+              {
+                "id": "FC02",
+                "check_type": "ENTAILMENT_FRAGMENTS_IN_QUOTE",
+                "ok": true,
+                "code": "FRAGMENTS_PRESENT",
+                "fragments": 1
+              },
+              {
+                "id": "FC03",
+                "check_type": "ENTAILMENT_TERMS_IN_QUOTE",
+                "ok": true,
+                "code": "TERMS_PRESENT",
+                "missing": []
+              },
+              {
+                "id": "FC04",
+                "check_type": "MECHANISM_COMPATIBLE_WITH_QUOTE",
+                "ok": true,
+                "code": "MECHANISM_MATCH",
+                "mechanism_id": "NON_EQUIVALENCE_GUARD"
+              },
+              {
+                "id": "FC05",
+                "check_type": "NORMATIVE_BOUNDARY_PRESENT",
+                "ok": true,
+                "code": "NORMATIVE_MODE_OK",
+                "required": [
+                  "PROHIBIT"
+                ]
+              },
+              {
+                "id": "FC06",
+                "check_type": "CONSUMER_CAPABILITY",
+                "ok": true,
+                "code": "CONSUMER_CAPABILITY_OK",
+                "errors": []
+              },
+              {
+                "id": "FC07",
+                "check_type": "CONSUMER_INVOCATION",
+                "ok": true,
+                "code": "NON_EQUIVALENCE_OK",
+                "consumer": "enforce_non_equivalence",
+                "result_ok": true
+              },
+              {
+                "id": "FC08",
+                "check_type": "FAILURE_MODE_GROUNDED",
+                "ok": true,
+                "code": "FAILURE_MODES_GROUNDED",
+                "count": 3
+              },
+              {
+                "id": "FC09",
+                "check_type": "CLAUSE_REFS_RESOLVE",
+                "ok": true,
+                "code": "CLAUSES_RESOLVE",
+                "missing": []
+              },
+              {
+                "id": "FC10",
+                "check_type": "CEILING_CHECK",
+                "ok": true,
+                "code": "CEILING_OK"
+              }
+            ],
+            "oracle_frozen_before_run": true,
+            "self_proof_forbidden": true,
+            "claim_ceiling": "TEST_ENV_ONLY"
+          },
+          "experiment_receipt_digest": "c88e10f7dda25905cd0b4cebcfc26d2ab3e8a57ea32a5cedae6d5a60830aabcf",
+          "independent_acceptance": {
+            "decision": "PASS",
+            "acceptor_id": "ACC-E12-TRACK2-V2-RULE-001",
+            "role": "LOCAL_DETERMINISTIC_PLUS1_ACCEPTOR",
+            "authority_basis": "GATE_RULE_NOT_OWNER",
+            "independent_of_maker": true,
+            "independent_of_checker": true,
+            "same_host_bounded": true,
+            "owner_acceptance": "PENDING_OWNER",
+            "experiment_receipt_digest": "c88e10f7dda25905cd0b4cebcfc26d2ab3e8a57ea32a5cedae6d5a60830aabcf",
+            "conclusion": "FINAL_PASS_LOCAL_TEST_ENV_ONLY"
+          },
+          "final_judgment": "FINAL_PASS",
+          "claim_ceiling": "TEST_ENV_ONLY",
+          "owner_acceptance": "PENDING_OWNER"
+        },
+        "item_path": "C:/Users/user/AppData/Local/Temp/e12_t2_e2e_rgapz4ly/run2/SUP-V2-E12-001_CAND-E12V2-001.json",
+        "gate_path": "C:/Users/user/AppData/Local/Temp/e12_t2_e2e_rgapz4ly/run2/CAND-E12V2-001-gate.json",
+        "receipt_path": "C:/Users/user/AppData/Local/Temp/e12_t2_e2e_rgapz4ly/run2/CAND-E12V2-001-receipt.json",
+        "ledger_path": "C:/Users/user/AppData/Local/Temp/e12_t2_e2e_rgapz4ly/run2/receipts.jsonl",
+        "ledger_chain": {
+          "ok": true,
+          "code": "RECEIPT_CHAIN_OK",
+          "entries": 1,
+          "tail_digest": "a99741b99347145a89baf591468758c9a3b0a779779ba3c8baf34eb92f1d99e9",
+          "errors": [],
+          "path": "C:/Users/user/AppData/Local/Temp/e12_t2_e2e_rgapz4ly/run2/receipts.jsonl"
+        }
+      }
+    }
+  ],
+  "item_sha256_run1": "d00f0bbbc95d389791e42d0e91121907809b54b2efb4c3f1d8c92d14e72b351e",
+  "item_sha256_run2": "d00f0bbbc95d389791e42d0e91121907809b54b2efb4c3f1d8c92d14e72b351e",
+  "item_bytes_identical": true,
+  "gate_output_digest_run1": "917600cd1cb7f788252347e0fbb10396f9066f44bfc37ce9d5a344c978dfc463",
+  "gate_output_digest_run2": "917600cd1cb7f788252347e0fbb10396f9066f44bfc37ce9d5a344c978dfc463",
+  "gate_output_identical": true,
+  "final_verdict": "FINAL_PASS",
+  "overlap_axes": {
+    "book_self_consistent": "PASS",
+    "e12_cross_book": "PASS",
+    "sunf_hmgf_overlap": "PASS"
+  },
+  "plus1_status": "PASS",
+  "negative_deferred_profile": {
+    "args": [
+      "python",
+      "-B",
+      "scaffold/cli.py",
+      "decode-span",
+      "--profile",
+      "P-D11",
+      "--mechanism",
+      "MATH_DOMAIN_GUARD",
+      "--source-file",
+      "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+      "--line",
+      "192",
+      "--out-dir",
+      "C:\\Users\\user\\AppData\\Local\\Temp\\e12_t2_e2e_rgapz4ly\\negative"
+    ],
+    "exit": 2,
+    "elapsed_s": 0.141,
+    "stdout_sha256": "f9537aff9226e995047afabede6a10174ef2a873e2e0c03059b705a4a446c166",
+    "stderr": "",
+    "stdout_json": {
+      "ok": false,
+      "code": "FAIL_CLOSED_CLI_ERROR",
+      "error_type": "ValueError",
+      "error": "PROFILE_NOT_VERIFIED_OR_UNKNOWN:P-D11",
+      "claim_ceiling": "TEST_ENV_ONLY",
+      "authority_granted": false
+    }
+  },
+  "verify_supply": {
+    "args": [
+      "python",
+      "-B",
+      "scaffold/cli.py",
+      "verify-supply",
+      "--manifest",
+      "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25\\track2-full-2026-12-28\\supply-v2\\SUPPLY-MANIFEST.json"
+    ],
+    "exit": 0,
+    "elapsed_s": 2.714,
+    "stdout_sha256": "a7f4ebcb5ab05a8821b2846feb26c8fe71329592cdcd837d596a35a4f4031669",
+    "stderr": "",
+    "stdout_json": {
+      "ok": true,
+      "manifest": "C:/Projects/Agent_Workspace/E12 & SUNF-VNMCE_Workspace/AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/track2-full-2026-12-28/supply-v2/SUPPLY-MANIFEST.json",
+      "manifest_sha256": "f3e304067b339aaa6bbb5c031dfda36620bce154755aa24f0e38baab4099f1c1",
+      "entries_checked": 47,
+      "effective_count_declared": 47,
+      "unique_quotes": 47,
+      "ledger_chain": {
+        "ok": true,
+        "code": "RECEIPT_CHAIN_OK",
+        "entries": 47,
+        "tail_digest": "e939bfc633ecd7ecbda00363ae9b5e76589aa09946e6163779eecf5e726ac671",
+        "errors": [],
+        "path": "C:/Projects/Agent_Workspace/E12 & SUNF-VNMCE_Workspace/AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/track2-full-2026-12-28/ledger/RECEIPTS.jsonl"
+      },
+      "errors": []
+    }
+  },
+  "verify_value_field": {
+    "args": [
+      "python",
+      "-B",
+      "scaffold/cli.py",
+      "verify-value-field"
+    ],
+    "exit": 0,
+    "elapsed_s": 0.146,
+    "stdout_sha256": "1a8a79dcb3805b05d6405d2869a9a691d13dda415aafbff0efe1705d61f05765",
+    "stderr": "",
+    "stdout_json": {
+      "ok": true,
+      "items": 47,
+      "applicable_value_field_items": 0,
+      "violations": [],
+      "claim_ceiling": "TEST_ENV_ONLY"
+    }
+  },
+  "ok": true,
+  "external_writes": 0,
+  "mode": "CLEAN_TEMP_REPLAY"
+}

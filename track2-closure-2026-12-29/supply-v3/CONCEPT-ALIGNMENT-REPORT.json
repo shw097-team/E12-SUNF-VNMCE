@@ -1,0 +1,2037 @@
+{
+  "schema_version": 1,
+  "kind": "E12_TRACK2_V3_CONCEPT_ALIGNMENT_REPORT",
+  "generated_at_utc": "2026-12-29T01:58:54.512211Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "baseline_version": "baseline-v1.1",
+  "baseline_pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+  "baseline_manifest_sha256": "dcc90b0d2624438b9245ff48e3c693f6bca6550d0d0e27a016f1ed9fc6eadf1a",
+  "concept_registry_ref": "SWNF_Workspace/TRACK3-BASELINE-V1.1-2026-12-28/baseline-v1.1/concept-registry-v1.1.tsv",
+  "concept_registry_sha256": "4bea6873aa4870ab9f5867581de646386a95cc99acd6c8fd446a861d903d8a9a",
+  "adopted_concepts_total": 306,
+  "items_total": 115,
+  "items_matched": 29,
+  "items_no_concept_match": 86,
+  "concept_match_rate": 0.25217391304347825,
+  "no_match_rate": 0.7478260869565218,
+  "match_status_counts": {
+    "MATCHED": 29,
+    "NO_CONCEPT_MATCH": 86
+  },
+  "distinct_concept_ids_matched": 10,
+  "concept_id_histogram_top": {
+    "NO_CONCEPT_MATCH": 86,
+    "C11-49b678d6cee2": 8,
+    "C11-989b94c725c5": 8,
+    "C11-d2675b9a72a4": 7,
+    "C11-4b1e4d3d9685": 3,
+    "C11-6d917bd9162c": 2,
+    "C11-291d64195e16": 2,
+    "C11-9b877883840a": 1,
+    "C11-ebaef6367682": 1,
+    "C11-8b656bfca7c4": 1,
+    "C11-8e146f4be426": 1
+  },
+  "all_subject_digests_verify": true,
+  "no_forced_match_policy": "No lexical match -> explicit NO_CONCEPT_MATCH; no arbitrary C11 id is assigned.",
+  "subject_digest_formula": "sha256(canonical_json({baseline_version, baseline_pack_digest, candidate_id, quote_sha256, concept_ids}))",
+  "items": [
+    {
+      "candidate_id": "CAND-E12V3-001",
+      "profile_id": "P-B01",
+      "mechanism": "NON_EQUIVALENCE_GUARD",
+      "concept_match_status": "MATCHED",
+      "concept_ids": [
+        "C11-9b877883840a",
+        "C11-4b1e4d3d9685",
+        "C11-49b678d6cee2"
+      ],
+      "matched_concepts": [
+        {
+          "concept_id": "C11-9b877883840a",
+          "canonical_name": "Grants(授權)",
+          "matched_surface": "grants",
+          "baseline_version": "baseline-v1.1",
+          "reference_only": true
+        },
+        {
+          "concept_id": "C11-4b1e4d3d9685",
+          "canonical_name": "MAKER",
+          "matched_surface": "MAKER",
+          "baseline_version": "baseline-v1.1",
+          "reference_only": true
+        },
+        {
+          "concept_id": "C11-49b678d6cee2",
+          "canonical_name": "AES",
+          "matched_surface": "AES",
+          "baseline_version": "baseline-v1.1",
+          "reference_only": true
+        }
+      ],
+      "subject_digest": "e3b8c7fe2ec14305ff0448342ed6cac110c0f92419b09d0ef7a2dd80d4c87c67",
+      "baseline_version": "baseline-v1.1",
+      "baseline_pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+      "bridge_ok": true,
+      "bridge_errors": []
+    },
+    {
+      "candidate_id": "CAND-E12V3-002",
+      "profile_id": "P-B01",
+      "mechanism": "NON_EQUIVALENCE_GUARD",
+      "concept_match_status": "NO_CONCEPT_MATCH",
+      "concept_ids": [
+        "NO_CONCEPT_MATCH"
+      ],
+      "matched_concepts": [],
+      "subject_digest": "176357143394b1f0087dcf703598140a4121d5a46197ee5a3ec69cb287be8ce3",
+      "baseline_version": "baseline-v1.1",
+      "baseline_pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+      "bridge_ok": true,
+      "bridge_errors": []
+    },
+    {
+      "candidate_id": "CAND-E12V3-003",
+      "profile_id": "P-B01",
+      "mechanism": "NON_EQUIVALENCE_GUARD",
+      "concept_match_status": "NO_CONCEPT_MATCH",
+      "concept_ids": [
+        "NO_CONCEPT_MATCH"
+      ],
+      "matched_concepts": [],
+      "subject_digest": "761c7bb39a9fa4908ca97094e99583c5f8148f866e75e79d60731ac37c0c7512",
+      "baseline_version": "baseline-v1.1",
+      "baseline_pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+      "bridge_ok": true,
+      "bridge_errors": []
+    },
+    {
+      "candidate_id": "CAND-E12V3-004",
+      "profile_id": "P-B01",
+      "mechanism": "AUTHORITY_SEPARATION",
+      "concept_match_status": "MATCHED",
+      "concept_ids": [
+        "C11-6d917bd9162c",
+        "C11-4b1e4d3d9685"
+      ],
+      "matched_concepts": [
+        {
+          "concept_id": "C11-6d917bd9162c",
+          "canonical_name": "Promotion Authority",
+          "matched_surface": "Promotion Authority",
+          "baseline_version": "baseline-v1.1",
+          "reference_only": true
+        },
+        {
+          "concept_id": "C11-4b1e4d3d9685",
+          "canonical_name": "MAKER",
+          "matched_surface": "MAKER",
+          "baseline_version": "baseline-v1.1",
+          "reference_only": true
+        }
+      ],
+      "subject_digest": "cfcea1436bb09878288e3b1a0f23b7925bbcdcdf34fefcde58e2e28934211d27",
+      "baseline_version": "baseline-v1.1",
+      "baseline_pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+      "bridge_ok": true,
+      "bridge_errors": []
+    },
+    {
+      "candidate_id": "CAND-E12V3-005",
+      "profile_id": "P-B01",
+      "mechanism": "PROFILE_NAMESPACE_ROUTING",
+      "concept_match_status": "NO_CONCEPT_MATCH",
+      "concept_ids": [
+        "NO_CONCEPT_MATCH"
+      ],
+      "matched_concepts": [],
+      "subject_digest": "e22702aaaf8b96248407ea9e2bf90aea3768dc32c526eafe9bf3247dcda6b5c6",
+      "baseline_version": "baseline-v1.1",
+      "baseline_pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+      "bridge_ok": true,
+      "bridge_errors": []
+    },
+    {
+      "candidate_id": "CAND-E12V3-006",
+      "profile_id": "P-B01",
+      "mechanism": "AUTHORITY_SEPARATION",
+      "concept_match_status": "MATCHED",
+      "concept_ids": [
+        "C11-49b678d6cee2"
+      ],
+      "matched_concepts": [
+        {
+          "concept_id": "C11-49b678d6cee2",
+          "canonical_name": "AES",
+          "matched_surface": "AES",
+          "baseline_version": "baseline-v1.1",
+          "reference_only": true
+        }
+      ],
+      "subject_digest": "040d6f5ed9db90997ed5c26cda88f3a7e6087ae5190d5bb191a22d1aa4db1fbd",
+      "baseline_version": "baseline-v1.1",
+      "baseline_pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+      "bridge_ok": true,
+      "bridge_errors": []
+    },
+    {
+      "candidate_id": "CAND-E12V3-007",
+      "profile_id": "P-B01",
+      "mechanism": "RIGHTS_PRIVATE_ISOLATION",
+      "concept_match_status": "NO_CONCEPT_MATCH",
+      "concept_ids": [
+        "NO_CONCEPT_MATCH"
+      ],
+      "matched_concepts": [],
+      "subject_digest": "ac619b06068d880251400c2d531462514be631b2e85764032f1dca2c6bb06e02",
+      "baseline_version": "baseline-v1.1",
+      "baseline_pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+      "bridge_ok": true,
+      "bridge_errors": []
+    },
+    {
+      "candidate_id": "CAND-E12V3-008",
+      "profile_id": "P-B02",
+      "mechanism": "PROFILE_NAMESPACE_ROUTING",
+      "concept_match_status": "NO_CONCEPT_MATCH",
+      "concept_ids": [
+        "NO_CONCEPT_MATCH"
+      ],
+      "matched_concepts": [],
+      "subject_digest": "7571d4ef7dae604fb759608183aac346fc73e47d8a02e054d4de21ef92d3369e",
+      "baseline_version": "baseline-v1.1",
+      "baseline_pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+      "bridge_ok": true,
+      "bridge_errors": []
+    },
+    {
+      "candidate_id": "CAND-E12V3-009",
+      "profile_id": "P-B02",
+      "mechanism": "RESEARCH_CANDIDATE_ONLY",
+      "concept_match_status": "NO_CONCEPT_MATCH",
+      "concept_ids": [
+        "NO_CONCEPT_MATCH"
+      ],
+      "matched_concepts": [],
+      "subject_digest": "2ec556bd6025497e74876388c3534546ce67b41d6e306d4be6b418edb79d2f63",
+      "baseline_version": "baseline-v1.1",
+      "baseline_pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+      "bridge_ok": true,
+      "bridge_errors": []
+    },
+    {
+      "candidate_id": "CAND-E12V3-010",
+      "profile_id": "P-B02",
+      "mechanism": "RESEARCH_CANDIDATE_ONLY",
+      "concept_match_status": "NO_CONCEPT_MATCH",
+      "concept_ids": [
+        "NO_CONCEPT_MATCH"
+      ],
+      "matched_concepts": [],
+      "subject_digest": "9f19410a563b1b1a5b1b7bfdc14a71019bb121bf2fdbe645a1302ee7e782b242",
+      "baseline_version": "baseline-v1.1",
+      "baseline_pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+      "bridge_ok": true,
+      "bridge_errors": []
+    },
+    {
+      "candidate_id": "CAND-E12V3-011",
+      "profile_id": "P-B02",
+      "mechanism": "FAIL_CLOSED_EVIDENCE",
+      "concept_match_status": "NO_CONCEPT_MATCH",
+      "concept_ids": [
+        "NO_CONCEPT_MATCH"
+      ],
+      "matched_concepts": [],
+      "subject_digest": "4d696f5eabcc5156c452dfe5786849f3d527d0b9f675f15b3246039aca421c17",
+      "baseline_version": "baseline-v1.1",
+      "baseline_pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+      "bridge_ok": true,
+      "bridge_errors": []
+    },
+    {
+      "candidate_id": "CAND-E12V3-012",
+      "profile_id": "P-B02",
+      "mechanism": "EFFECT_RECONCILIATION",
+      "concept_match_status": "MATCHED",
+      "concept_ids": [
+        "C11-d2675b9a72a4"
+      ],
+      "matched_concepts": [
+        {
+          "concept_id": "C11-d2675b9a72a4",
+          "canonical_name": "Grant",
+          "matched_surface": "Grant",
+          "baseline_version": "baseline-v1.1",
+          "reference_only": true
+        }
+      ],
+      "subject_digest": "c2b027f72467a98e6747c0188c7b52fb8235279c70bbf4f014734d19895febc0",
+      "baseline_version": "baseline-v1.1",
+      "baseline_pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+      "bridge_ok": true,
+      "bridge_errors": []
+    },
+    {
+      "candidate_id": "CAND-E12V3-013",
+      "profile_id": "P-B02",
+      "mechanism": "JIT_RESOURCE_PRIORITY",
+      "concept_match_status": "NO_CONCEPT_MATCH",
+      "concept_ids": [
+        "NO_CONCEPT_MATCH"
+      ],
+      "matched_concepts": [],
+      "subject_digest": "ebe656dc9a7e27fa4eca690e42bd13348bf5b79574481246522d9c450f9df104",
+      "baseline_version": "baseline-v1.1",
+      "baseline_pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+      "bridge_ok": true,
+      "bridge_errors": []
+    },
+    {
+      "candidate_id": "CAND-E12V3-014",
+      "profile_id": "P-B02",
+      "mechanism": "SOURCE_SPAN_BINDING",
+      "concept_match_status": "NO_CONCEPT_MATCH",
+      "concept_ids": [
+        "NO_CONCEPT_MATCH"
+      ],
+      "matched_concepts": [],
+      "subject_digest": "f6772db51bbe62a710dd3d27401076dbefd5848013877c5f77821aafaef08272",
+      "baseline_version": "baseline-v1.1",
+      "baseline_pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+      "bridge_ok": true,
+      "bridge_errors": []
+    },
+    {
+      "candidate_id": "CAND-E12V3-015",
+      "profile_id": "P-B02",
+      "mechanism": "RESEARCH_CANDIDATE_ONLY",
+      "concept_match_status": "NO_CONCEPT_MATCH",
+      "concept_ids": [
+        "NO_CONCEPT_MATCH"
+      ],
+      "matched_concepts": [],
+      "subject_digest": "af4de70c00bd0833ba96157787ead9081b8ae6e22ad948f7ffe430a0b3e0bcd6",
+      "baseline_version": "baseline-v1.1",
+      "baseline_pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+      "bridge_ok": true,
+      "bridge_errors": []
+    },
+    {
+      "candidate_id": "CAND-E12V3-016",
+      "profile_id": "P-B02",
+      "mechanism": "APPEND_ONLY_LINEAGE",
+      "concept_match_status": "NO_CONCEPT_MATCH",
+      "concept_ids": [
+        "NO_CONCEPT_MATCH"
+      ],
+      "matched_concepts": [],
+      "subject_digest": "83a9dc5f321cd99f03789bcd533be8df294f3930de826dba92e19c438f5ba24b",
+      "baseline_version": "baseline-v1.1",
+      "baseline_pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+      "bridge_ok": true,
+      "bridge_errors": []
+    },
+    {
+      "candidate_id": "CAND-E12V3-017",
+      "profile_id": "P-B03",
+      "mechanism": "NON_EQUIVALENCE_GUARD",
+      "concept_match_status": "NO_CONCEPT_MATCH",
+      "concept_ids": [
+        "NO_CONCEPT_MATCH"
+      ],
+      "matched_concepts": [],
+      "subject_digest": "5fcfe0e3fd4b0538cf45d73a102fc21360c4caca65bae21233b515ed9d16134d",
+      "baseline_version": "baseline-v1.1",
+      "baseline_pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+      "bridge_ok": true,
+      "bridge_errors": []
+    },
+    {
+      "candidate_id": "CAND-E12V3-018",
+      "profile_id": "P-B03",
+      "mechanism": "RESEARCH_CANDIDATE_ONLY",
+      "concept_match_status": "NO_CONCEPT_MATCH",
+      "concept_ids": [
+        "NO_CONCEPT_MATCH"
+      ],
+      "matched_concepts": [],
+      "subject_digest": "dbcb975b653921cf5994ed262f37ef403bff80216e89d0d0889df333d002b31e",
+      "baseline_version": "baseline-v1.1",
+      "baseline_pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+      "bridge_ok": true,
+      "bridge_errors": []
+    },
+    {
+      "candidate_id": "CAND-E12V3-019",
+      "profile_id": "P-B03",
+      "mechanism": "FALSIFIABLE_ORACLE",
+      "concept_match_status": "MATCHED",
+      "concept_ids": [
+        "C11-ebaef6367682"
+      ],
+      "matched_concepts": [
+        {
+          "concept_id": "C11-ebaef6367682",
+          "canonical_name": "Binding",
+          "matched_surface": "Binding",
+          "baseline_version": "baseline-v1.1",
+          "reference_only": true
+        }
+      ],
+      "subject_digest": "b6259d968bff93dc7db11f74899409a4b76dbd0d05fdeb745b342d4c66689565",
+      "baseline_version": "baseline-v1.1",
+      "baseline_pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+      "bridge_ok": true,
+      "bridge_errors": []
+    },
+    {
+      "candidate_id": "CAND-E12V3-020",
+      "profile_id": "P-B03",
+      "mechanism": "FAIL_CLOSED_EVIDENCE",
+      "concept_match_status": "NO_CONCEPT_MATCH",
+      "concept_ids": [
+        "NO_CONCEPT_MATCH"
+      ],
+      "matched_concepts": [],
+      "subject_digest": "cea832d0307b85a345675d7dfe5529783abe33e8a2a4f9a7c469dcc0b39854c6",
+      "baseline_version": "baseline-v1.1",
+      "baseline_pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+      "bridge_ok": true,
+      "bridge_errors": []
+    },
+    {
+      "candidate_id": "CAND-E12V3-021",
+      "profile_id": "P-B03",
+      "mechanism": "FAIL_CLOSED_EVIDENCE",
+      "concept_match_status": "NO_CONCEPT_MATCH",
+      "concept_ids": [
+        "NO_CONCEPT_MATCH"
+      ],
+      "matched_concepts": [],
+      "subject_digest": "7673e6f2ee7c4bba0740cd4a521bbf518575326754e6c1122e1fd52298fbb45a",
+      "baseline_version": "baseline-v1.1",
+      "baseline_pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+      "bridge_ok": true,
+      "bridge_errors": []
+    },
+    {
+      "candidate_id": "CAND-E12V3-022",
+      "profile_id": "P-B03",
+      "mechanism": "FALSIFIABLE_ORACLE",
+      "concept_match_status": "NO_CONCEPT_MATCH",
+      "concept_ids": [
+        "NO_CONCEPT_MATCH"
+      ],
+      "matched_concepts": [],
+      "subject_digest": "fcf2f27fbaf652c992f0cc18e046fab364f095b271d42b1940c4f1e0043c7ca7",
+      "baseline_version": "baseline-v1.1",
+      "baseline_pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+      "bridge_ok": true,
+      "bridge_errors": []
+    },
+    {
+      "candidate_id": "CAND-E12V3-023",
+      "profile_id": "P-B03",
+      "mechanism": "FAIL_CLOSED_EVIDENCE",
+      "concept_match_status": "NO_CONCEPT_MATCH",
+      "concept_ids": [
+        "NO_CONCEPT_MATCH"
+      ],
+      "matched_concepts": [],
+      "subject_digest": "04f0cd8b35d7e83e3e9cb8206036dafa8e5547943fc31c78b2a36aaea7975f5b",
+      "baseline_version": "baseline-v1.1",
+      "baseline_pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+      "bridge_ok": true,
+      "bridge_errors": []
+    },
+    {
+      "candidate_id": "CAND-E12V3-024",
+      "profile_id": "P-B03",
+      "mechanism": "NON_EQUIVALENCE_GUARD",
+      "concept_match_status": "NO_CONCEPT_MATCH",
+      "concept_ids": [
+        "NO_CONCEPT_MATCH"
+      ],
+      "matched_concepts": [],
+      "subject_digest": "ebfb6881d99c17b116b50dd460410445da664ce6c6231113159162aeb203e58c",
+      "baseline_version": "baseline-v1.1",
+      "baseline_pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+      "bridge_ok": true,
+      "bridge_errors": []
+    },
+    {
+      "candidate_id": "CAND-E12V3-025",
+      "profile_id": "P-B03",
+      "mechanism": "FAIL_CLOSED_EVIDENCE",
+      "concept_match_status": "NO_CONCEPT_MATCH",
+      "concept_ids": [
+        "NO_CONCEPT_MATCH"
+      ],
+      "matched_concepts": [],
+      "subject_digest": "59636609f3b0bc047290ad37fc7fdc8b4bfcc5dd0824f5c7f0ef819651280a09",
+      "baseline_version": "baseline-v1.1",
+      "baseline_pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+      "bridge_ok": true,
+      "bridge_errors": []
+    },
+    {
+      "candidate_id": "CAND-E12V3-026",
+      "profile_id": "P-B03",
+      "mechanism": "FAIL_CLOSED_EVIDENCE",
+      "concept_match_status": "NO_CONCEPT_MATCH",
+      "concept_ids": [
+        "NO_CONCEPT_MATCH"
+      ],
+      "matched_concepts": [],
+      "subject_digest": "9ee6877e3a8fc8ae8a2dbfd175ebce37a15b9c2a6407b4401933521e36eb9cdf",
+      "baseline_version": "baseline-v1.1",
+      "baseline_pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+      "bridge_ok": true,
+      "bridge_errors": []
+    },
+    {
+      "candidate_id": "CAND-E12V3-027",
+      "profile_id": "P-B03",
+      "mechanism": "FAIL_CLOSED_EVIDENCE",
+      "concept_match_status": "NO_CONCEPT_MATCH",
+      "concept_ids": [
+        "NO_CONCEPT_MATCH"
+      ],
+      "matched_concepts": [],
+      "subject_digest": "d01b2f93b7783c725b2e7b7d12c6196102e749a05c57ff4ed02a6d063a60d09b",
+      "baseline_version": "baseline-v1.1",
+      "baseline_pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+      "bridge_ok": true,
+      "bridge_errors": []
+    },
+    {
+      "candidate_id": "CAND-E12V3-028",
+      "profile_id": "P-B03",
+      "mechanism": "FALSIFIABLE_ORACLE",
+      "concept_match_status": "NO_CONCEPT_MATCH",
+      "concept_ids": [
+        "NO_CONCEPT_MATCH"
+      ],
+      "matched_concepts": [],
+      "subject_digest": "96374bccfe1598ece689b952c96b97f4d9abed7c7f9ba222bc77e37382d18c09",
+      "baseline_version": "baseline-v1.1",
+      "baseline_pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+      "bridge_ok": true,
+      "bridge_errors": []
+    },
+    {
+      "candidate_id": "CAND-E12V3-029",
+      "profile_id": "P-B03",
+      "mechanism": "FAIL_CLOSED_EVIDENCE",
+      "concept_match_status": "NO_CONCEPT_MATCH",
+      "concept_ids": [
+        "NO_CONCEPT_MATCH"
+      ],
+      "matched_concepts": [],
+      "subject_digest": "06e9278637deaa7d28a136fbb89f71645a2470986ea4b072fd75ac07917c1636",
+      "baseline_version": "baseline-v1.1",
+      "baseline_pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+      "bridge_ok": true,
+      "bridge_errors": []
+    },
+    {
+      "candidate_id": "CAND-E12V3-030",
+      "profile_id": "P-B03",
+      "mechanism": "FAIL_CLOSED_EVIDENCE",
+      "concept_match_status": "NO_CONCEPT_MATCH",
+      "concept_ids": [
+        "NO_CONCEPT_MATCH"
+      ],
+      "matched_concepts": [],
+      "subject_digest": "4b0a8880a918d2433872ff5cc3301eac6a4415f6e112c69d19b48a04c71e45b8",
+      "baseline_version": "baseline-v1.1",
+      "baseline_pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+      "bridge_ok": true,
+      "bridge_errors": []
+    },
+    {
+      "candidate_id": "CAND-E12V3-031",
+      "profile_id": "P-B03",
+      "mechanism": "FAIL_CLOSED_EVIDENCE",
+      "concept_match_status": "NO_CONCEPT_MATCH",
+      "concept_ids": [
+        "NO_CONCEPT_MATCH"
+      ],
+      "matched_concepts": [],
+      "subject_digest": "9f251bd15785e367631c448b4ad1d3b93afd6e7b4e1bd14aacc79596236d8b08",
+      "baseline_version": "baseline-v1.1",
+      "baseline_pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+      "bridge_ok": true,
+      "bridge_errors": []
+    },
+    {
+      "candidate_id": "CAND-E12V3-032",
+      "profile_id": "P-B03",
+      "mechanism": "FAIL_CLOSED_EVIDENCE",
+      "concept_match_status": "NO_CONCEPT_MATCH",
+      "concept_ids": [
+        "NO_CONCEPT_MATCH"
+      ],
+      "matched_concepts": [],
+      "subject_digest": "6f9421fafcf5a2f2589f98210ef1ad3246679cfc039315d0b4deb645c06cfb17",
+      "baseline_version": "baseline-v1.1",
+      "baseline_pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+      "bridge_ok": true,
+      "bridge_errors": []
+    },
+    {
+      "candidate_id": "CAND-E12V3-033",
+      "profile_id": "P-B03",
+      "mechanism": "PROMOTION_SEPARATION",
+      "concept_match_status": "NO_CONCEPT_MATCH",
+      "concept_ids": [
+        "NO_CONCEPT_MATCH"
+      ],
+      "matched_concepts": [],
+      "subject_digest": "b31da724c843d42a178b08a804f5dec48b4e074d194dbb67959c6c8880bad039",
+      "baseline_version": "baseline-v1.1",
+      "baseline_pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+      "bridge_ok": true,
+      "bridge_errors": []
+    },
+    {
+      "candidate_id": "CAND-E12V3-034",
+      "profile_id": "P-B03",
+      "mechanism": "SOURCE_SPAN_BINDING",
+      "concept_match_status": "NO_CONCEPT_MATCH",
+      "concept_ids": [
+        "NO_CONCEPT_MATCH"
+      ],
+      "matched_concepts": [],
+      "subject_digest": "ab2e5a00ca82b8cbde1b96612082e9717aca411706cdea8562d7b7637522be7c",
+      "baseline_version": "baseline-v1.1",
+      "baseline_pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+      "bridge_ok": true,
+      "bridge_errors": []
+    },
+    {
+      "candidate_id": "CAND-E12V3-035",
+      "profile_id": "P-B03",
+      "mechanism": "APPEND_ONLY_LINEAGE",
+      "concept_match_status": "NO_CONCEPT_MATCH",
+      "concept_ids": [
+        "NO_CONCEPT_MATCH"
+      ],
+      "matched_concepts": [],
+      "subject_digest": "be2dbbdb5e69baaeb365d77ae9d75d9df34f61e4fb7fe0d9339bd2c89bdf9087",
+      "baseline_version": "baseline-v1.1",
+      "baseline_pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+      "bridge_ok": true,
+      "bridge_errors": []
+    },
+    {
+      "candidate_id": "CAND-E12V3-036",
+      "profile_id": "P-B03",
+      "mechanism": "AUTHORITY_SEPARATION",
+      "concept_match_status": "MATCHED",
+      "concept_ids": [
+        "C11-49b678d6cee2"
+      ],
+      "matched_concepts": [
+        {
+          "concept_id": "C11-49b678d6cee2",
+          "canonical_name": "AES",
+          "matched_surface": "AES",
+          "baseline_version": "baseline-v1.1",
+          "reference_only": true
+        }
+      ],
+      "subject_digest": "e58c031e318a63c80810cf2e9da42140da22763dbce1b7aecc1501b93f5654f3",
+      "baseline_version": "baseline-v1.1",
+      "baseline_pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+      "bridge_ok": true,
+      "bridge_errors": []
+    },
+    {
+      "candidate_id": "CAND-E12V3-037",
+      "profile_id": "P-B03",
+      "mechanism": "RESEARCH_CANDIDATE_ONLY",
+      "concept_match_status": "MATCHED",
+      "concept_ids": [
+        "C11-4b1e4d3d9685"
+      ],
+      "matched_concepts": [
+        {
+          "concept_id": "C11-4b1e4d3d9685",
+          "canonical_name": "MAKER",
+          "matched_surface": "MAKER",
+          "baseline_version": "baseline-v1.1",
+          "reference_only": true
+        }
+      ],
+      "subject_digest": "c569beb481bbd6dfd9e2704bcb263ba3e08d6fc35c9e2c213efd1894ad09fa56",
+      "baseline_version": "baseline-v1.1",
+      "baseline_pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+      "bridge_ok": true,
+      "bridge_errors": []
+    },
+    {
+      "candidate_id": "CAND-E12V3-038",
+      "profile_id": "P-B03",
+      "mechanism": "PROMOTION_SEPARATION",
+      "concept_match_status": "NO_CONCEPT_MATCH",
+      "concept_ids": [
+        "NO_CONCEPT_MATCH"
+      ],
+      "matched_concepts": [],
+      "subject_digest": "36f65a7b4049205cb8ad085936438ed1afe69d908f2dccefa3e25ab752bcf2b8",
+      "baseline_version": "baseline-v1.1",
+      "baseline_pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+      "bridge_ok": true,
+      "bridge_errors": []
+    },
+    {
+      "candidate_id": "CAND-E12V3-039",
+      "profile_id": "P-B03",
+      "mechanism": "APPEND_ONLY_LINEAGE",
+      "concept_match_status": "NO_CONCEPT_MATCH",
+      "concept_ids": [
+        "NO_CONCEPT_MATCH"
+      ],
+      "matched_concepts": [],
+      "subject_digest": "06da363fca77e7538cf30186b489e5c6c9489cc0b6ab9e14f9fd2e67788b860e",
+      "baseline_version": "baseline-v1.1",
+      "baseline_pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+      "bridge_ok": true,
+      "bridge_errors": []
+    },
+    {
+      "candidate_id": "CAND-E12V3-040",
+      "profile_id": "P-B03",
+      "mechanism": "FAIL_CLOSED_EVIDENCE",
+      "concept_match_status": "NO_CONCEPT_MATCH",
+      "concept_ids": [
+        "NO_CONCEPT_MATCH"
+      ],
+      "matched_concepts": [],
+      "subject_digest": "ee29cb1e5e52b5cc9af314f5c2fabb97dfe3bee05f3b97100b9b3328019f91bd",
+      "baseline_version": "baseline-v1.1",
+      "baseline_pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+      "bridge_ok": true,
+      "bridge_errors": []
+    },
+    {
+      "candidate_id": "CAND-E12V3-041",
+      "profile_id": "P-B03",
+      "mechanism": "PROFILE_NAMESPACE_ROUTING",
+      "concept_match_status": "MATCHED",
+      "concept_ids": [
+        "C11-49b678d6cee2"
+      ],
+      "matched_concepts": [
+        {
+          "concept_id": "C11-49b678d6cee2",
+          "canonical_name": "AES",
+          "matched_surface": "AES",
+          "baseline_version": "baseline-v1.1",
+          "reference_only": true
+        }
+      ],
+      "subject_digest": "0d53926574303355624ff1d9c9131bc9a8f0b45685bf3514340a60b7d3521e87",
+      "baseline_version": "baseline-v1.1",
+      "baseline_pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+      "bridge_ok": true,
+      "bridge_errors": []
+    },
+    {
+      "candidate_id": "CAND-E12V3-042",
+      "profile_id": "P-B03",
+      "mechanism": "PROFILE_NAMESPACE_ROUTING",
+      "concept_match_status": "MATCHED",
+      "concept_ids": [
+        "C11-49b678d6cee2"
+      ],
+      "matched_concepts": [
+        {
+          "concept_id": "C11-49b678d6cee2",
+          "canonical_name": "AES",
+          "matched_surface": "AES",
+          "baseline_version": "baseline-v1.1",
+          "reference_only": true
+        }
+      ],
+      "subject_digest": "65f51676fbef25498ff7110e7be6053ec3a408ce1ea73b795cde35de44a296d4",
+      "baseline_version": "baseline-v1.1",
+      "baseline_pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+      "bridge_ok": true,
+      "bridge_errors": []
+    },
+    {
+      "candidate_id": "CAND-E12V3-043",
+      "profile_id": "P-B03",
+      "mechanism": "APPEND_ONLY_LINEAGE",
+      "concept_match_status": "MATCHED",
+      "concept_ids": [
+        "C11-49b678d6cee2"
+      ],
+      "matched_concepts": [
+        {
+          "concept_id": "C11-49b678d6cee2",
+          "canonical_name": "AES",
+          "matched_surface": "AES",
+          "baseline_version": "baseline-v1.1",
+          "reference_only": true
+        }
+      ],
+      "subject_digest": "72621054a974df944bc7e13b13f93ba0bdfd176b83d153727d2478d2eaa7a5af",
+      "baseline_version": "baseline-v1.1",
+      "baseline_pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+      "bridge_ok": true,
+      "bridge_errors": []
+    },
+    {
+      "candidate_id": "CAND-E12V3-044",
+      "profile_id": "P-B03",
+      "mechanism": "FAIL_CLOSED_EVIDENCE",
+      "concept_match_status": "MATCHED",
+      "concept_ids": [
+        "C11-49b678d6cee2"
+      ],
+      "matched_concepts": [
+        {
+          "concept_id": "C11-49b678d6cee2",
+          "canonical_name": "AES",
+          "matched_surface": "AES",
+          "baseline_version": "baseline-v1.1",
+          "reference_only": true
+        }
+      ],
+      "subject_digest": "85029ff57f141a991cc540f742a4c807cda1d61c9257c6d173e97235e3b25026",
+      "baseline_version": "baseline-v1.1",
+      "baseline_pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+      "bridge_ok": true,
+      "bridge_errors": []
+    },
+    {
+      "candidate_id": "CAND-E12V3-045",
+      "profile_id": "P-B03",
+      "mechanism": "FAIL_CLOSED_EVIDENCE",
+      "concept_match_status": "NO_CONCEPT_MATCH",
+      "concept_ids": [
+        "NO_CONCEPT_MATCH"
+      ],
+      "matched_concepts": [],
+      "subject_digest": "cc43bb74fe741ec10c13ff1c705eb744f9804c4702d6f303434ca1623d59f218",
+      "baseline_version": "baseline-v1.1",
+      "baseline_pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+      "bridge_ok": true,
+      "bridge_errors": []
+    },
+    {
+      "candidate_id": "CAND-E12V3-046",
+      "profile_id": "P-B03",
+      "mechanism": "FAIL_CLOSED_EVIDENCE",
+      "concept_match_status": "NO_CONCEPT_MATCH",
+      "concept_ids": [
+        "NO_CONCEPT_MATCH"
+      ],
+      "matched_concepts": [],
+      "subject_digest": "3903289023b54ce67e67517168e0444663e80e815f5b8790e2f7988e71da698b",
+      "baseline_version": "baseline-v1.1",
+      "baseline_pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+      "bridge_ok": true,
+      "bridge_errors": []
+    },
+    {
+      "candidate_id": "CAND-E12V3-047",
+      "profile_id": "P-B03",
+      "mechanism": "PROFILE_NAMESPACE_ROUTING",
+      "concept_match_status": "NO_CONCEPT_MATCH",
+      "concept_ids": [
+        "NO_CONCEPT_MATCH"
+      ],
+      "matched_concepts": [],
+      "subject_digest": "db88d91bbe0a2821b9c5d68dc5f5b085519c341d2ae0b819e6e575b9b7ad43cf",
+      "baseline_version": "baseline-v1.1",
+      "baseline_pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+      "bridge_ok": true,
+      "bridge_errors": []
+    },
+    {
+      "candidate_id": "CAND-E12V3-048",
+      "profile_id": "P-B04",
+      "mechanism": "HOLON_FEDERATION",
+      "concept_match_status": "NO_CONCEPT_MATCH",
+      "concept_ids": [
+        "NO_CONCEPT_MATCH"
+      ],
+      "matched_concepts": [],
+      "subject_digest": "bd6e97cb7362dce722f1ace5f3459ad6b27771a04cd48a17938bc2d0e35596cf",
+      "baseline_version": "baseline-v1.1",
+      "baseline_pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+      "bridge_ok": true,
+      "bridge_errors": []
+    },
+    {
+      "candidate_id": "CAND-E12V3-049",
+      "profile_id": "P-B04",
+      "mechanism": "AUTHORITY_SEPARATION",
+      "concept_match_status": "NO_CONCEPT_MATCH",
+      "concept_ids": [
+        "NO_CONCEPT_MATCH"
+      ],
+      "matched_concepts": [],
+      "subject_digest": "08458bc614c063783ee39340df5fc1e9808e8b9348c1e85c97882e806aa68e55",
+      "baseline_version": "baseline-v1.1",
+      "baseline_pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+      "bridge_ok": true,
+      "bridge_errors": []
+    },
+    {
+      "candidate_id": "CAND-E12V3-050",
+      "profile_id": "P-B04",
+      "mechanism": "NON_EQUIVALENCE_GUARD",
+      "concept_match_status": "NO_CONCEPT_MATCH",
+      "concept_ids": [
+        "NO_CONCEPT_MATCH"
+      ],
+      "matched_concepts": [],
+      "subject_digest": "c501ee8ed0f796f24e9e62d7a1ee87d01e9639a7700e3b3ab9edf724cedd9e99",
+      "baseline_version": "baseline-v1.1",
+      "baseline_pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+      "bridge_ok": true,
+      "bridge_errors": []
+    },
+    {
+      "candidate_id": "CAND-E12V3-051",
+      "profile_id": "P-B04",
+      "mechanism": "RIGHTS_PRIVATE_ISOLATION",
+      "concept_match_status": "NO_CONCEPT_MATCH",
+      "concept_ids": [
+        "NO_CONCEPT_MATCH"
+      ],
+      "matched_concepts": [],
+      "subject_digest": "27b1a3cf6ad26929f5498b7ca86e7f3a4aa670f07b0b53d362cc3a2052056f2b",
+      "baseline_version": "baseline-v1.1",
+      "baseline_pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+      "bridge_ok": true,
+      "bridge_errors": []
+    },
+    {
+      "candidate_id": "CAND-E12V3-052",
+      "profile_id": "P-B04",
+      "mechanism": "HOLON_FEDERATION",
+      "concept_match_status": "MATCHED",
+      "concept_ids": [
+        "C11-8b656bfca7c4"
+      ],
+      "matched_concepts": [
+        {
+          "concept_id": "C11-8b656bfca7c4",
+          "canonical_name": "Bindings",
+          "matched_surface": "Bindings",
+          "baseline_version": "baseline-v1.1",
+          "reference_only": true
+        }
+      ],
+      "subject_digest": "47e78dd473fecf7b4d4c4110def1849a14ff4e850d1bf57e981d18222c0c8ddc",
+      "baseline_version": "baseline-v1.1",
+      "baseline_pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+      "bridge_ok": true,
+      "bridge_errors": []
+    },
+    {
+      "candidate_id": "CAND-E12V3-053",
+      "profile_id": "P-B04",
+      "mechanism": "VALUE_FIELD_GOVERNANCE",
+      "concept_match_status": "MATCHED",
+      "concept_ids": [
+        "C11-d2675b9a72a4"
+      ],
+      "matched_concepts": [
+        {
+          "concept_id": "C11-d2675b9a72a4",
+          "canonical_name": "Grant",
+          "matched_surface": "Grant",
+          "baseline_version": "baseline-v1.1",
+          "reference_only": true
+        }
+      ],
+      "subject_digest": "bcf5c1f7eb45226a9fb482d20034c825ea31d95c26d981a7d1c202ec1992b1c0",
+      "baseline_version": "baseline-v1.1",
+      "baseline_pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+      "bridge_ok": true,
+      "bridge_errors": []
+    },
+    {
+      "candidate_id": "CAND-E12V3-054",
+      "profile_id": "P-B04",
+      "mechanism": "NON_EQUIVALENCE_GUARD",
+      "concept_match_status": "NO_CONCEPT_MATCH",
+      "concept_ids": [
+        "NO_CONCEPT_MATCH"
+      ],
+      "matched_concepts": [],
+      "subject_digest": "9a3bbdb0b7b176f72023b6741ca128d048e5e0d8328c5496a8d56d4177d4d18f",
+      "baseline_version": "baseline-v1.1",
+      "baseline_pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+      "bridge_ok": true,
+      "bridge_errors": []
+    },
+    {
+      "candidate_id": "CAND-E12V3-055",
+      "profile_id": "P-B04",
+      "mechanism": "VALUE_FIELD_GOVERNANCE",
+      "concept_match_status": "NO_CONCEPT_MATCH",
+      "concept_ids": [
+        "NO_CONCEPT_MATCH"
+      ],
+      "matched_concepts": [],
+      "subject_digest": "46794c8b7ae372b4b22ed5023cb9b05649efafa6085c6168aa0a808bab8bd25b",
+      "baseline_version": "baseline-v1.1",
+      "baseline_pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+      "bridge_ok": true,
+      "bridge_errors": []
+    },
+    {
+      "candidate_id": "CAND-E12V3-056",
+      "profile_id": "P-B04",
+      "mechanism": "VALUE_FIELD_GOVERNANCE",
+      "concept_match_status": "NO_CONCEPT_MATCH",
+      "concept_ids": [
+        "NO_CONCEPT_MATCH"
+      ],
+      "matched_concepts": [],
+      "subject_digest": "bdca38327f2ccae289828b31c85469dc06c687ed5cf1022076b106c880f5f578",
+      "baseline_version": "baseline-v1.1",
+      "baseline_pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+      "bridge_ok": true,
+      "bridge_errors": []
+    },
+    {
+      "candidate_id": "CAND-E12V3-057",
+      "profile_id": "P-B04",
+      "mechanism": "HOLON_FEDERATION",
+      "concept_match_status": "NO_CONCEPT_MATCH",
+      "concept_ids": [
+        "NO_CONCEPT_MATCH"
+      ],
+      "matched_concepts": [],
+      "subject_digest": "2cf92ad4c9d3fcb0b14b571f089e68140582ad70c73fd227ed7f79b66b16eefe",
+      "baseline_version": "baseline-v1.1",
+      "baseline_pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+      "bridge_ok": true,
+      "bridge_errors": []
+    },
+    {
+      "candidate_id": "CAND-E12V3-058",
+      "profile_id": "P-B04",
+      "mechanism": "HOLON_FEDERATION",
+      "concept_match_status": "NO_CONCEPT_MATCH",
+      "concept_ids": [
+        "NO_CONCEPT_MATCH"
+      ],
+      "matched_concepts": [],
+      "subject_digest": "a27fa13983a3ef367e7129155d7a3c54314b0dbd9426d97a5c0e1dcf081f9998",
+      "baseline_version": "baseline-v1.1",
+      "baseline_pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+      "bridge_ok": true,
+      "bridge_errors": []
+    },
+    {
+      "candidate_id": "CAND-E12V3-059",
+      "profile_id": "P-B04",
+      "mechanism": "HOLON_FEDERATION",
+      "concept_match_status": "NO_CONCEPT_MATCH",
+      "concept_ids": [
+        "NO_CONCEPT_MATCH"
+      ],
+      "matched_concepts": [],
+      "subject_digest": "ef2e175f3030459579b7dddb36ac48738f8d7cee3f5e02b14e0f4e6f7161a0e1",
+      "baseline_version": "baseline-v1.1",
+      "baseline_pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+      "bridge_ok": true,
+      "bridge_errors": []
+    },
+    {
+      "candidate_id": "CAND-E12V3-060",
+      "profile_id": "P-B04",
+      "mechanism": "HOLON_FEDERATION",
+      "concept_match_status": "NO_CONCEPT_MATCH",
+      "concept_ids": [
+        "NO_CONCEPT_MATCH"
+      ],
+      "matched_concepts": [],
+      "subject_digest": "bb52f496b450e4f4fad3f6b4351ce2e355d61d2b6b8522ee07ff7afad81721eb",
+      "baseline_version": "baseline-v1.1",
+      "baseline_pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+      "bridge_ok": true,
+      "bridge_errors": []
+    },
+    {
+      "candidate_id": "CAND-E12V3-061",
+      "profile_id": "P-B04",
+      "mechanism": "HOLON_FEDERATION",
+      "concept_match_status": "NO_CONCEPT_MATCH",
+      "concept_ids": [
+        "NO_CONCEPT_MATCH"
+      ],
+      "matched_concepts": [],
+      "subject_digest": "78d41218220fce7a65b6a9a544dcddc02a4e18598a45d9409352514d01e8fefd",
+      "baseline_version": "baseline-v1.1",
+      "baseline_pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+      "bridge_ok": true,
+      "bridge_errors": []
+    },
+    {
+      "candidate_id": "CAND-E12V3-062",
+      "profile_id": "P-B04",
+      "mechanism": "HOLON_FEDERATION",
+      "concept_match_status": "NO_CONCEPT_MATCH",
+      "concept_ids": [
+        "NO_CONCEPT_MATCH"
+      ],
+      "matched_concepts": [],
+      "subject_digest": "d7d1a2e3279ad3398e563268f03d28d2b03c0b2637821f8c1add45dcb6bf66ba",
+      "baseline_version": "baseline-v1.1",
+      "baseline_pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+      "bridge_ok": true,
+      "bridge_errors": []
+    },
+    {
+      "candidate_id": "CAND-E12V3-063",
+      "profile_id": "P-B04",
+      "mechanism": "HOLON_FEDERATION",
+      "concept_match_status": "NO_CONCEPT_MATCH",
+      "concept_ids": [
+        "NO_CONCEPT_MATCH"
+      ],
+      "matched_concepts": [],
+      "subject_digest": "f27a814b8232e95f8052bba6ad28d0ce3e4fb1896cac3cc9aa48cfd8709dd246",
+      "baseline_version": "baseline-v1.1",
+      "baseline_pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+      "bridge_ok": true,
+      "bridge_errors": []
+    },
+    {
+      "candidate_id": "CAND-E12V3-064",
+      "profile_id": "P-B04",
+      "mechanism": "HOLON_FEDERATION",
+      "concept_match_status": "NO_CONCEPT_MATCH",
+      "concept_ids": [
+        "NO_CONCEPT_MATCH"
+      ],
+      "matched_concepts": [],
+      "subject_digest": "6fe9b198c1876aeb3d5deeee38666b630676fd914a9a8d01f3c1e6064b2dece0",
+      "baseline_version": "baseline-v1.1",
+      "baseline_pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+      "bridge_ok": true,
+      "bridge_errors": []
+    },
+    {
+      "candidate_id": "CAND-E12V3-065",
+      "profile_id": "P-B04",
+      "mechanism": "HOLON_FEDERATION",
+      "concept_match_status": "NO_CONCEPT_MATCH",
+      "concept_ids": [
+        "NO_CONCEPT_MATCH"
+      ],
+      "matched_concepts": [],
+      "subject_digest": "4b89012fb44d1754eb617c19119a16b540d20861a6237dbb663cad8ecc6488f0",
+      "baseline_version": "baseline-v1.1",
+      "baseline_pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+      "bridge_ok": true,
+      "bridge_errors": []
+    },
+    {
+      "candidate_id": "CAND-E12V3-066",
+      "profile_id": "P-B05",
+      "mechanism": "FSM_PROC",
+      "concept_match_status": "NO_CONCEPT_MATCH",
+      "concept_ids": [
+        "NO_CONCEPT_MATCH"
+      ],
+      "matched_concepts": [],
+      "subject_digest": "d451828612a47b5b60e5ab0fe6482cdb8010609037bdf02e68166bbcf6cceee2",
+      "baseline_version": "baseline-v1.1",
+      "baseline_pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+      "bridge_ok": true,
+      "bridge_errors": []
+    },
+    {
+      "candidate_id": "CAND-E12V3-067",
+      "profile_id": "P-B05",
+      "mechanism": "NON_EQUIVALENCE_GUARD",
+      "concept_match_status": "NO_CONCEPT_MATCH",
+      "concept_ids": [
+        "NO_CONCEPT_MATCH"
+      ],
+      "matched_concepts": [],
+      "subject_digest": "879a8459d24e9c50d13e06110c9cc6db7dc7247b7e36f59bbf2002fcda99e97a",
+      "baseline_version": "baseline-v1.1",
+      "baseline_pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+      "bridge_ok": true,
+      "bridge_errors": []
+    },
+    {
+      "candidate_id": "CAND-E12V3-068",
+      "profile_id": "P-B05",
+      "mechanism": "RECEIVER_CONSUMER_BINDING",
+      "concept_match_status": "NO_CONCEPT_MATCH",
+      "concept_ids": [
+        "NO_CONCEPT_MATCH"
+      ],
+      "matched_concepts": [],
+      "subject_digest": "e480a3f42fca622291335fd9946f5557e78358cb10551f22b158cd0d94b77240",
+      "baseline_version": "baseline-v1.1",
+      "baseline_pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+      "bridge_ok": true,
+      "bridge_errors": []
+    },
+    {
+      "candidate_id": "CAND-E12V3-069",
+      "profile_id": "P-B05",
+      "mechanism": "TYPED_CONTRACT_BOUNDARY",
+      "concept_match_status": "NO_CONCEPT_MATCH",
+      "concept_ids": [
+        "NO_CONCEPT_MATCH"
+      ],
+      "matched_concepts": [],
+      "subject_digest": "f9bb0790fe78a4cb2c643bf00f08d6670745f856e56167750e3ccc79979ba85f",
+      "baseline_version": "baseline-v1.1",
+      "baseline_pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+      "bridge_ok": true,
+      "bridge_errors": []
+    },
+    {
+      "candidate_id": "CAND-E12V3-070",
+      "profile_id": "P-B05",
+      "mechanism": "NON_EQUIVALENCE_GUARD",
+      "concept_match_status": "NO_CONCEPT_MATCH",
+      "concept_ids": [
+        "NO_CONCEPT_MATCH"
+      ],
+      "matched_concepts": [],
+      "subject_digest": "e7696b71ba5df0bad52cf357e1597625172a2a9c5e25be280dba4d32354f380d",
+      "baseline_version": "baseline-v1.1",
+      "baseline_pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+      "bridge_ok": true,
+      "bridge_errors": []
+    },
+    {
+      "candidate_id": "CAND-E12V3-071",
+      "profile_id": "P-B05",
+      "mechanism": "TYPED_CONTRACT_BOUNDARY",
+      "concept_match_status": "NO_CONCEPT_MATCH",
+      "concept_ids": [
+        "NO_CONCEPT_MATCH"
+      ],
+      "matched_concepts": [],
+      "subject_digest": "f92a56d5cc82edaea50252f0cfd01cda98fcd00c283965f20b641d34b9ce2ed9",
+      "baseline_version": "baseline-v1.1",
+      "baseline_pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+      "bridge_ok": true,
+      "bridge_errors": []
+    },
+    {
+      "candidate_id": "CAND-E12V3-072",
+      "profile_id": "P-B05",
+      "mechanism": "TYPED_CONTRACT_BOUNDARY",
+      "concept_match_status": "NO_CONCEPT_MATCH",
+      "concept_ids": [
+        "NO_CONCEPT_MATCH"
+      ],
+      "matched_concepts": [],
+      "subject_digest": "932c6beb933a901149428a2690887a1444e7b88e4b1e56a793832793fec68803",
+      "baseline_version": "baseline-v1.1",
+      "baseline_pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+      "bridge_ok": true,
+      "bridge_errors": []
+    },
+    {
+      "candidate_id": "CAND-E12V3-073",
+      "profile_id": "P-B05",
+      "mechanism": "REVERSE_TRACEABILITY",
+      "concept_match_status": "NO_CONCEPT_MATCH",
+      "concept_ids": [
+        "NO_CONCEPT_MATCH"
+      ],
+      "matched_concepts": [],
+      "subject_digest": "69d0b5bb66900381dc410502aa8c4c9d0d779217fefb01910d877ce64fbed5ed",
+      "baseline_version": "baseline-v1.1",
+      "baseline_pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+      "bridge_ok": true,
+      "bridge_errors": []
+    },
+    {
+      "candidate_id": "CAND-E12V3-074",
+      "profile_id": "P-B05",
+      "mechanism": "TYPED_CONTRACT_BOUNDARY",
+      "concept_match_status": "NO_CONCEPT_MATCH",
+      "concept_ids": [
+        "NO_CONCEPT_MATCH"
+      ],
+      "matched_concepts": [],
+      "subject_digest": "126e7e08c45bb7e021f52329c131faa416b504bb4ac5f226ad6c6a25f3bd805e",
+      "baseline_version": "baseline-v1.1",
+      "baseline_pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+      "bridge_ok": true,
+      "bridge_errors": []
+    },
+    {
+      "candidate_id": "CAND-E12V3-075",
+      "profile_id": "P-B06",
+      "mechanism": "EFFECT_RECONCILIATION",
+      "concept_match_status": "MATCHED",
+      "concept_ids": [
+        "C11-d2675b9a72a4"
+      ],
+      "matched_concepts": [
+        {
+          "concept_id": "C11-d2675b9a72a4",
+          "canonical_name": "Grant",
+          "matched_surface": "Grant",
+          "baseline_version": "baseline-v1.1",
+          "reference_only": true
+        }
+      ],
+      "subject_digest": "c91ca55f034bb1adbdcc4faa1231468bcd1533175f2ac002590cc96b14443f4e",
+      "baseline_version": "baseline-v1.1",
+      "baseline_pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+      "bridge_ok": true,
+      "bridge_errors": []
+    },
+    {
+      "candidate_id": "CAND-E12V3-076",
+      "profile_id": "P-B06",
+      "mechanism": "EFFECT_RECONCILIATION",
+      "concept_match_status": "NO_CONCEPT_MATCH",
+      "concept_ids": [
+        "NO_CONCEPT_MATCH"
+      ],
+      "matched_concepts": [],
+      "subject_digest": "b6da2b13ec280780f4abc29f76c12b41b53b829d4f03812e38d2c04b18966358",
+      "baseline_version": "baseline-v1.1",
+      "baseline_pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+      "bridge_ok": true,
+      "bridge_errors": []
+    },
+    {
+      "candidate_id": "CAND-E12V3-077",
+      "profile_id": "P-B06",
+      "mechanism": "FSM_PROC",
+      "concept_match_status": "NO_CONCEPT_MATCH",
+      "concept_ids": [
+        "NO_CONCEPT_MATCH"
+      ],
+      "matched_concepts": [],
+      "subject_digest": "ba81af6f844d5f0507a0a194f67e8f8745a919a72f7aa12429977c53ea236050",
+      "baseline_version": "baseline-v1.1",
+      "baseline_pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+      "bridge_ok": true,
+      "bridge_errors": []
+    },
+    {
+      "candidate_id": "CAND-E12V3-078",
+      "profile_id": "P-B06",
+      "mechanism": "EFFECT_RECONCILIATION",
+      "concept_match_status": "MATCHED",
+      "concept_ids": [
+        "C11-291d64195e16"
+      ],
+      "matched_concepts": [
+        {
+          "concept_id": "C11-291d64195e16",
+          "canonical_name": "UNKNOWN_EFFECT",
+          "matched_surface": "UNKNOWN_EFFECT",
+          "baseline_version": "baseline-v1.1",
+          "reference_only": true
+        }
+      ],
+      "subject_digest": "f817d3ce40a64e2e7c7c680943a2aed8223e74da31bd93b683f91286ac1077de",
+      "baseline_version": "baseline-v1.1",
+      "baseline_pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+      "bridge_ok": true,
+      "bridge_errors": []
+    },
+    {
+      "candidate_id": "CAND-E12V3-079",
+      "profile_id": "P-B06",
+      "mechanism": "EFFECT_RECONCILIATION",
+      "concept_match_status": "MATCHED",
+      "concept_ids": [
+        "C11-291d64195e16"
+      ],
+      "matched_concepts": [
+        {
+          "concept_id": "C11-291d64195e16",
+          "canonical_name": "UNKNOWN_EFFECT",
+          "matched_surface": "UNKNOWN_EFFECT",
+          "baseline_version": "baseline-v1.1",
+          "reference_only": true
+        }
+      ],
+      "subject_digest": "36c4dbea5ad3dcf286cb2f5362b4f7708f1c5d68e58383bfe1741344ca11adb1",
+      "baseline_version": "baseline-v1.1",
+      "baseline_pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+      "bridge_ok": true,
+      "bridge_errors": []
+    },
+    {
+      "candidate_id": "CAND-E12V3-080",
+      "profile_id": "P-B06",
+      "mechanism": "EFFECT_RECONCILIATION",
+      "concept_match_status": "NO_CONCEPT_MATCH",
+      "concept_ids": [
+        "NO_CONCEPT_MATCH"
+      ],
+      "matched_concepts": [],
+      "subject_digest": "c4af6d0934430ea564c137617ccbeb9f9178adb0be6f00c3ddd11db310b75886",
+      "baseline_version": "baseline-v1.1",
+      "baseline_pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+      "bridge_ok": true,
+      "bridge_errors": []
+    },
+    {
+      "candidate_id": "CAND-E12V3-081",
+      "profile_id": "P-B06",
+      "mechanism": "EFFECT_RECONCILIATION",
+      "concept_match_status": "MATCHED",
+      "concept_ids": [
+        "C11-d2675b9a72a4"
+      ],
+      "matched_concepts": [
+        {
+          "concept_id": "C11-d2675b9a72a4",
+          "canonical_name": "Grant",
+          "matched_surface": "Grant",
+          "baseline_version": "baseline-v1.1",
+          "reference_only": true
+        }
+      ],
+      "subject_digest": "5869e1aef43105b7d0d991ff84646874c8303b3d54357526d3da9a5eb28524f4",
+      "baseline_version": "baseline-v1.1",
+      "baseline_pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+      "bridge_ok": true,
+      "bridge_errors": []
+    },
+    {
+      "candidate_id": "CAND-E12V3-082",
+      "profile_id": "P-B06",
+      "mechanism": "RECEIVER_CONSUMER_BINDING",
+      "concept_match_status": "MATCHED",
+      "concept_ids": [
+        "C11-d2675b9a72a4"
+      ],
+      "matched_concepts": [
+        {
+          "concept_id": "C11-d2675b9a72a4",
+          "canonical_name": "Grant",
+          "matched_surface": "Grant",
+          "baseline_version": "baseline-v1.1",
+          "reference_only": true
+        }
+      ],
+      "subject_digest": "3fbfb6a21bc8b777a1c3fbb766dabbb673eb8ba864159ec41cbe94b8ade8c516",
+      "baseline_version": "baseline-v1.1",
+      "baseline_pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+      "bridge_ok": true,
+      "bridge_errors": []
+    },
+    {
+      "candidate_id": "CAND-E12V3-083",
+      "profile_id": "P-B06",
+      "mechanism": "APPEND_ONLY_LINEAGE",
+      "concept_match_status": "MATCHED",
+      "concept_ids": [
+        "C11-d2675b9a72a4"
+      ],
+      "matched_concepts": [
+        {
+          "concept_id": "C11-d2675b9a72a4",
+          "canonical_name": "Grant",
+          "matched_surface": "Grant",
+          "baseline_version": "baseline-v1.1",
+          "reference_only": true
+        }
+      ],
+      "subject_digest": "c5333adf3347b0cb40a1d6c318f71f081592a8a3425b6d694db5377e3e64bc12",
+      "baseline_version": "baseline-v1.1",
+      "baseline_pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+      "bridge_ok": true,
+      "bridge_errors": []
+    },
+    {
+      "candidate_id": "CAND-E12V3-084",
+      "profile_id": "P-B06",
+      "mechanism": "EFFECT_RECONCILIATION",
+      "concept_match_status": "NO_CONCEPT_MATCH",
+      "concept_ids": [
+        "NO_CONCEPT_MATCH"
+      ],
+      "matched_concepts": [],
+      "subject_digest": "7c4fc83041601da8c8261f0387e4183584ee5d55523943e40c50ce4d48303504",
+      "baseline_version": "baseline-v1.1",
+      "baseline_pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+      "bridge_ok": true,
+      "bridge_errors": []
+    },
+    {
+      "candidate_id": "CAND-E12V3-085",
+      "profile_id": "P-B06",
+      "mechanism": "EFFECT_RECONCILIATION",
+      "concept_match_status": "MATCHED",
+      "concept_ids": [
+        "C11-6d917bd9162c"
+      ],
+      "matched_concepts": [
+        {
+          "concept_id": "C11-6d917bd9162c",
+          "canonical_name": "Promotion Authority",
+          "matched_surface": "Promotion Authority",
+          "baseline_version": "baseline-v1.1",
+          "reference_only": true
+        }
+      ],
+      "subject_digest": "2c2d494cbc792af82ae09860dd508caae7cc4d6fdec5ccb9c92563cf6dc5673c",
+      "baseline_version": "baseline-v1.1",
+      "baseline_pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+      "bridge_ok": true,
+      "bridge_errors": []
+    },
+    {
+      "candidate_id": "CAND-E12V3-086",
+      "profile_id": "P-B06",
+      "mechanism": "EFFECT_RECONCILIATION",
+      "concept_match_status": "NO_CONCEPT_MATCH",
+      "concept_ids": [
+        "NO_CONCEPT_MATCH"
+      ],
+      "matched_concepts": [],
+      "subject_digest": "b9eb38cdbb060dcdf05ae7fd586b1e1c6aa859537f457239eb0d30f05676f46a",
+      "baseline_version": "baseline-v1.1",
+      "baseline_pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+      "bridge_ok": true,
+      "bridge_errors": []
+    },
+    {
+      "candidate_id": "CAND-E12V3-087",
+      "profile_id": "P-B06",
+      "mechanism": "EFFECT_RECONCILIATION",
+      "concept_match_status": "NO_CONCEPT_MATCH",
+      "concept_ids": [
+        "NO_CONCEPT_MATCH"
+      ],
+      "matched_concepts": [],
+      "subject_digest": "dda8d0713b4efb060865d80bde8af4918036f0d9e14b71f963b1abf00370b23c",
+      "baseline_version": "baseline-v1.1",
+      "baseline_pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+      "bridge_ok": true,
+      "bridge_errors": []
+    },
+    {
+      "candidate_id": "CAND-E12V3-088",
+      "profile_id": "P-B06",
+      "mechanism": "EFFECT_RECONCILIATION",
+      "concept_match_status": "NO_CONCEPT_MATCH",
+      "concept_ids": [
+        "NO_CONCEPT_MATCH"
+      ],
+      "matched_concepts": [],
+      "subject_digest": "0f2fe6e2ecff54e40017a1907390d873848de06b3c055a590472e6692a338f82",
+      "baseline_version": "baseline-v1.1",
+      "baseline_pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+      "bridge_ok": true,
+      "bridge_errors": []
+    },
+    {
+      "candidate_id": "CAND-E12V3-089",
+      "profile_id": "P-B06",
+      "mechanism": "EFFECT_RECONCILIATION",
+      "concept_match_status": "NO_CONCEPT_MATCH",
+      "concept_ids": [
+        "NO_CONCEPT_MATCH"
+      ],
+      "matched_concepts": [],
+      "subject_digest": "4b958dd425cffab496338552acf46aa5cd62d0a518b52ef6e928be4a812deeb8",
+      "baseline_version": "baseline-v1.1",
+      "baseline_pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+      "bridge_ok": true,
+      "bridge_errors": []
+    },
+    {
+      "candidate_id": "CAND-E12V3-090",
+      "profile_id": "P-B06",
+      "mechanism": "EFFECT_RECONCILIATION",
+      "concept_match_status": "MATCHED",
+      "concept_ids": [
+        "C11-8e146f4be426"
+      ],
+      "matched_concepts": [
+        {
+          "concept_id": "C11-8e146f4be426",
+          "canonical_name": "Effect Reconciliation(作用結果對帳)",
+          "matched_surface": "effect reconciliation",
+          "baseline_version": "baseline-v1.1",
+          "reference_only": true
+        }
+      ],
+      "subject_digest": "3400a0dbb2b4a94769b5433cbe9792e87191970327d8b0d2ad6b96f07ec25dab",
+      "baseline_version": "baseline-v1.1",
+      "baseline_pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+      "bridge_ok": true,
+      "bridge_errors": []
+    },
+    {
+      "candidate_id": "CAND-E12V3-091",
+      "profile_id": "P-B08",
+      "mechanism": "HOLON_FEDERATION",
+      "concept_match_status": "MATCHED",
+      "concept_ids": [
+        "C11-989b94c725c5"
+      ],
+      "matched_concepts": [
+        {
+          "concept_id": "C11-989b94c725c5",
+          "canonical_name": "Lease",
+          "matched_surface": "Lease",
+          "baseline_version": "baseline-v1.1",
+          "reference_only": true
+        }
+      ],
+      "subject_digest": "05764c85b0de236b94ae3405d48530ad4785eb426f2b7e6c78cafe9279ce2363",
+      "baseline_version": "baseline-v1.1",
+      "baseline_pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+      "bridge_ok": true,
+      "bridge_errors": []
+    },
+    {
+      "candidate_id": "CAND-E12V3-092",
+      "profile_id": "P-B08",
+      "mechanism": "TYPED_EDGE_STALE_CLOSURE",
+      "concept_match_status": "MATCHED",
+      "concept_ids": [
+        "C11-989b94c725c5"
+      ],
+      "matched_concepts": [
+        {
+          "concept_id": "C11-989b94c725c5",
+          "canonical_name": "Lease",
+          "matched_surface": "Lease",
+          "baseline_version": "baseline-v1.1",
+          "reference_only": true
+        }
+      ],
+      "subject_digest": "107e3aa0b4b936e16dd2f23b7056f7dc2f5038891f58139dcec954fbd85e632b",
+      "baseline_version": "baseline-v1.1",
+      "baseline_pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+      "bridge_ok": true,
+      "bridge_errors": []
+    },
+    {
+      "candidate_id": "CAND-E12V3-093",
+      "profile_id": "P-B08",
+      "mechanism": "AUTHORITY_SEPARATION",
+      "concept_match_status": "MATCHED",
+      "concept_ids": [
+        "C11-d2675b9a72a4",
+        "C11-989b94c725c5",
+        "C11-49b678d6cee2"
+      ],
+      "matched_concepts": [
+        {
+          "concept_id": "C11-d2675b9a72a4",
+          "canonical_name": "Grant",
+          "matched_surface": "Grant",
+          "baseline_version": "baseline-v1.1",
+          "reference_only": true
+        },
+        {
+          "concept_id": "C11-989b94c725c5",
+          "canonical_name": "Lease",
+          "matched_surface": "Lease",
+          "baseline_version": "baseline-v1.1",
+          "reference_only": true
+        },
+        {
+          "concept_id": "C11-49b678d6cee2",
+          "canonical_name": "AES",
+          "matched_surface": "AES",
+          "baseline_version": "baseline-v1.1",
+          "reference_only": true
+        }
+      ],
+      "subject_digest": "1332bbd917a80a3096cf20bbc2e2bc3d8aa06fc90713a25f4a75aeee70ba21d3",
+      "baseline_version": "baseline-v1.1",
+      "baseline_pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+      "bridge_ok": true,
+      "bridge_errors": []
+    },
+    {
+      "candidate_id": "CAND-E12V3-094",
+      "profile_id": "P-B08",
+      "mechanism": "MULTI_KERNEL_SLOT_LEASE",
+      "concept_match_status": "MATCHED",
+      "concept_ids": [
+        "C11-989b94c725c5"
+      ],
+      "matched_concepts": [
+        {
+          "concept_id": "C11-989b94c725c5",
+          "canonical_name": "Lease",
+          "matched_surface": "Lease",
+          "baseline_version": "baseline-v1.1",
+          "reference_only": true
+        }
+      ],
+      "subject_digest": "e6412e0c0e5eddc4ebaaef30b79c324840871a760b32a2c3cc7a8be8e2bf97e4",
+      "baseline_version": "baseline-v1.1",
+      "baseline_pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+      "bridge_ok": true,
+      "bridge_errors": []
+    },
+    {
+      "candidate_id": "CAND-E12V3-095",
+      "profile_id": "P-B08",
+      "mechanism": "MULTI_KERNEL_SLOT_LEASE",
+      "concept_match_status": "MATCHED",
+      "concept_ids": [
+        "C11-989b94c725c5"
+      ],
+      "matched_concepts": [
+        {
+          "concept_id": "C11-989b94c725c5",
+          "canonical_name": "Lease",
+          "matched_surface": "Lease",
+          "baseline_version": "baseline-v1.1",
+          "reference_only": true
+        }
+      ],
+      "subject_digest": "4c4a2de665efa187785db7b82f4e452e4e8b4a91627d5fc381f6d0fa73361bc1",
+      "baseline_version": "baseline-v1.1",
+      "baseline_pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+      "bridge_ok": true,
+      "bridge_errors": []
+    },
+    {
+      "candidate_id": "CAND-E12V3-096",
+      "profile_id": "P-B08",
+      "mechanism": "MULTI_KERNEL_SLOT_LEASE",
+      "concept_match_status": "MATCHED",
+      "concept_ids": [
+        "C11-989b94c725c5"
+      ],
+      "matched_concepts": [
+        {
+          "concept_id": "C11-989b94c725c5",
+          "canonical_name": "Lease",
+          "matched_surface": "Lease",
+          "baseline_version": "baseline-v1.1",
+          "reference_only": true
+        }
+      ],
+      "subject_digest": "ce34098e7f99349a3edb873b815b33a8e20bd73f01899a84d34d4c55de67d2e3",
+      "baseline_version": "baseline-v1.1",
+      "baseline_pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+      "bridge_ok": true,
+      "bridge_errors": []
+    },
+    {
+      "candidate_id": "CAND-E12V3-097",
+      "profile_id": "P-B08",
+      "mechanism": "MULTI_KERNEL_SLOT_LEASE",
+      "concept_match_status": "MATCHED",
+      "concept_ids": [
+        "C11-989b94c725c5"
+      ],
+      "matched_concepts": [
+        {
+          "concept_id": "C11-989b94c725c5",
+          "canonical_name": "Lease",
+          "matched_surface": "Lease",
+          "baseline_version": "baseline-v1.1",
+          "reference_only": true
+        }
+      ],
+      "subject_digest": "c6eb3ffeb602582c96cbf89124fe3b76cb06c19abddfb041f4ec36f878bf6a91",
+      "baseline_version": "baseline-v1.1",
+      "baseline_pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+      "bridge_ok": true,
+      "bridge_errors": []
+    },
+    {
+      "candidate_id": "CAND-E12V3-098",
+      "profile_id": "P-B08",
+      "mechanism": "MULTI_KERNEL_SLOT_LEASE",
+      "concept_match_status": "MATCHED",
+      "concept_ids": [
+        "C11-989b94c725c5"
+      ],
+      "matched_concepts": [
+        {
+          "concept_id": "C11-989b94c725c5",
+          "canonical_name": "Lease",
+          "matched_surface": "Lease",
+          "baseline_version": "baseline-v1.1",
+          "reference_only": true
+        }
+      ],
+      "subject_digest": "374393081fb51662839c3b8a70a134b68261ec74710269de75afa0fc64a3d59f",
+      "baseline_version": "baseline-v1.1",
+      "baseline_pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+      "bridge_ok": true,
+      "bridge_errors": []
+    },
+    {
+      "candidate_id": "CAND-E12V3-099",
+      "profile_id": "P-S12",
+      "mechanism": "MATH_DOMAIN_GUARD",
+      "concept_match_status": "NO_CONCEPT_MATCH",
+      "concept_ids": [
+        "NO_CONCEPT_MATCH"
+      ],
+      "matched_concepts": [],
+      "subject_digest": "7bd805290c7751a05d098dbc1815b053a9bc39ba98a95ac56f29c27446727c85",
+      "baseline_version": "baseline-v1.1",
+      "baseline_pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+      "bridge_ok": true,
+      "bridge_errors": []
+    },
+    {
+      "candidate_id": "CAND-E12V3-100",
+      "profile_id": "P-S12",
+      "mechanism": "MATH_DOMAIN_GUARD",
+      "concept_match_status": "NO_CONCEPT_MATCH",
+      "concept_ids": [
+        "NO_CONCEPT_MATCH"
+      ],
+      "matched_concepts": [],
+      "subject_digest": "82ed6cad50478dc13c1cb0b388b41d1c001bd5d79bf0ba89036f3b81b92a1612",
+      "baseline_version": "baseline-v1.1",
+      "baseline_pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+      "bridge_ok": true,
+      "bridge_errors": []
+    },
+    {
+      "candidate_id": "CAND-E12V3-101",
+      "profile_id": "P-S12",
+      "mechanism": "MATH_DOMAIN_GUARD",
+      "concept_match_status": "NO_CONCEPT_MATCH",
+      "concept_ids": [
+        "NO_CONCEPT_MATCH"
+      ],
+      "matched_concepts": [],
+      "subject_digest": "52b44114d48b4c4b1707c2cea65743ac7bbabdbe80474bff083e090d5893ef0d",
+      "baseline_version": "baseline-v1.1",
+      "baseline_pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+      "bridge_ok": true,
+      "bridge_errors": []
+    },
+    {
+      "candidate_id": "CAND-E12V3-102",
+      "profile_id": "P-S12",
+      "mechanism": "MATH_DOMAIN_GUARD",
+      "concept_match_status": "NO_CONCEPT_MATCH",
+      "concept_ids": [
+        "NO_CONCEPT_MATCH"
+      ],
+      "matched_concepts": [],
+      "subject_digest": "d7d638280f4322ed928516a72da5dd47c5ecc744981c46422d9355a6273905fa",
+      "baseline_version": "baseline-v1.1",
+      "baseline_pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+      "bridge_ok": true,
+      "bridge_errors": []
+    },
+    {
+      "candidate_id": "CAND-E12V3-103",
+      "profile_id": "P-S12",
+      "mechanism": "CLAIM_CEILING_GUARD",
+      "concept_match_status": "NO_CONCEPT_MATCH",
+      "concept_ids": [
+        "NO_CONCEPT_MATCH"
+      ],
+      "matched_concepts": [],
+      "subject_digest": "7122ca0e4a83c0287a1c5f285c06116489665d3beeb072d48746d8cfebdc30e7",
+      "baseline_version": "baseline-v1.1",
+      "baseline_pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+      "bridge_ok": true,
+      "bridge_errors": []
+    },
+    {
+      "candidate_id": "CAND-E12V3-104",
+      "profile_id": "P-S12",
+      "mechanism": "NON_EQUIVALENCE_GUARD",
+      "concept_match_status": "NO_CONCEPT_MATCH",
+      "concept_ids": [
+        "NO_CONCEPT_MATCH"
+      ],
+      "matched_concepts": [],
+      "subject_digest": "12449daf49dbcb7ac3535a3df4f72021dac23a1807a22ac16ba4f5ffead470ff",
+      "baseline_version": "baseline-v1.1",
+      "baseline_pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+      "bridge_ok": true,
+      "bridge_errors": []
+    },
+    {
+      "candidate_id": "CAND-E12V3-105",
+      "profile_id": "P-S12",
+      "mechanism": "JIT_RESOURCE_PRIORITY",
+      "concept_match_status": "NO_CONCEPT_MATCH",
+      "concept_ids": [
+        "NO_CONCEPT_MATCH"
+      ],
+      "matched_concepts": [],
+      "subject_digest": "c9fe0f57b5deabd9621bce47112287f26607a4b5a9c597b26240054f53ac2f94",
+      "baseline_version": "baseline-v1.1",
+      "baseline_pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+      "bridge_ok": true,
+      "bridge_errors": []
+    },
+    {
+      "candidate_id": "CAND-E12V3-106",
+      "profile_id": "P-S12",
+      "mechanism": "NON_EQUIVALENCE_GUARD",
+      "concept_match_status": "NO_CONCEPT_MATCH",
+      "concept_ids": [
+        "NO_CONCEPT_MATCH"
+      ],
+      "matched_concepts": [],
+      "subject_digest": "700e6c6ed9b493601a2adc25d1bb9a3664a43d62752991641f38f9465810708b",
+      "baseline_version": "baseline-v1.1",
+      "baseline_pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+      "bridge_ok": true,
+      "bridge_errors": []
+    },
+    {
+      "candidate_id": "CAND-E12V3-107",
+      "profile_id": "P-S12",
+      "mechanism": "NON_EQUIVALENCE_GUARD",
+      "concept_match_status": "NO_CONCEPT_MATCH",
+      "concept_ids": [
+        "NO_CONCEPT_MATCH"
+      ],
+      "matched_concepts": [],
+      "subject_digest": "29894c7e0e74d688fd4b211432f41fa4382d9db771782b992b166d269f99088f",
+      "baseline_version": "baseline-v1.1",
+      "baseline_pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+      "bridge_ok": true,
+      "bridge_errors": []
+    },
+    {
+      "candidate_id": "CAND-E12V3-108",
+      "profile_id": "P-S12",
+      "mechanism": "RESEARCH_CANDIDATE_ONLY",
+      "concept_match_status": "NO_CONCEPT_MATCH",
+      "concept_ids": [
+        "NO_CONCEPT_MATCH"
+      ],
+      "matched_concepts": [],
+      "subject_digest": "a842760a546cad8241b01bcdff4a36a375c95a92eccfb68239f2fe428036ab37",
+      "baseline_version": "baseline-v1.1",
+      "baseline_pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+      "bridge_ok": true,
+      "bridge_errors": []
+    },
+    {
+      "candidate_id": "CAND-E12V3-109",
+      "profile_id": "P-S12",
+      "mechanism": "INDEPENDENT_EVIDENCE_QUORUM",
+      "concept_match_status": "NO_CONCEPT_MATCH",
+      "concept_ids": [
+        "NO_CONCEPT_MATCH"
+      ],
+      "matched_concepts": [],
+      "subject_digest": "ec305de105de23b5968763ad313e54c789920f6c2109c8abf6030062c784e833",
+      "baseline_version": "baseline-v1.1",
+      "baseline_pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+      "bridge_ok": true,
+      "bridge_errors": []
+    },
+    {
+      "candidate_id": "CAND-E12V3-110",
+      "profile_id": "P-S12",
+      "mechanism": "SOURCE_SPAN_BINDING",
+      "concept_match_status": "NO_CONCEPT_MATCH",
+      "concept_ids": [
+        "NO_CONCEPT_MATCH"
+      ],
+      "matched_concepts": [],
+      "subject_digest": "2ff3050b4338f0b4f253cc989c2221362bcf9cacefcb5398e44a997e293b4634",
+      "baseline_version": "baseline-v1.1",
+      "baseline_pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+      "bridge_ok": true,
+      "bridge_errors": []
+    },
+    {
+      "candidate_id": "CAND-E12V3-111",
+      "profile_id": "P-S12",
+      "mechanism": "AUTHORITY_SEPARATION",
+      "concept_match_status": "NO_CONCEPT_MATCH",
+      "concept_ids": [
+        "NO_CONCEPT_MATCH"
+      ],
+      "matched_concepts": [],
+      "subject_digest": "17fb751f9fc86ccda920b8315752e085a19eced98f337b8a3cd7001661b37286",
+      "baseline_version": "baseline-v1.1",
+      "baseline_pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+      "bridge_ok": true,
+      "bridge_errors": []
+    },
+    {
+      "candidate_id": "CAND-E12V3-112",
+      "profile_id": "P-S12",
+      "mechanism": "RESEARCH_CANDIDATE_ONLY",
+      "concept_match_status": "NO_CONCEPT_MATCH",
+      "concept_ids": [
+        "NO_CONCEPT_MATCH"
+      ],
+      "matched_concepts": [],
+      "subject_digest": "4aa6278f512056ea68f4557c02d32826360f7945b4dba3da29bd0da55dee42b8",
+      "baseline_version": "baseline-v1.1",
+      "baseline_pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+      "bridge_ok": true,
+      "bridge_errors": []
+    },
+    {
+      "candidate_id": "CAND-E12V3-113",
+      "profile_id": "P-S12",
+      "mechanism": "MATH_DOMAIN_GUARD",
+      "concept_match_status": "NO_CONCEPT_MATCH",
+      "concept_ids": [
+        "NO_CONCEPT_MATCH"
+      ],
+      "matched_concepts": [],
+      "subject_digest": "f6ed32ec48b3bc5efb24751b5d17c26e1d49f279de9c548e404131634e48aac1",
+      "baseline_version": "baseline-v1.1",
+      "baseline_pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+      "bridge_ok": true,
+      "bridge_errors": []
+    },
+    {
+      "candidate_id": "CAND-E12V3-114",
+      "profile_id": "P-S12",
+      "mechanism": "VALUE_FIELD_GOVERNANCE",
+      "concept_match_status": "NO_CONCEPT_MATCH",
+      "concept_ids": [
+        "NO_CONCEPT_MATCH"
+      ],
+      "matched_concepts": [],
+      "subject_digest": "46b64c1977b87272059a7a5f922e5d1c6a4cb8ca1cf058b738e47635264f91d2",
+      "baseline_version": "baseline-v1.1",
+      "baseline_pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+      "bridge_ok": true,
+      "bridge_errors": []
+    },
+    {
+      "candidate_id": "CAND-E12V3-115",
+      "profile_id": "P-S12",
+      "mechanism": "RESEARCH_CANDIDATE_ONLY",
+      "concept_match_status": "NO_CONCEPT_MATCH",
+      "concept_ids": [
+        "NO_CONCEPT_MATCH"
+      ],
+      "matched_concepts": [],
+      "subject_digest": "d77f6326d555c93aa4b7ed311a52e3674cda95d87f3b591b101c83acb1861bbe",
+      "baseline_version": "baseline-v1.1",
+      "baseline_pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+      "bridge_ok": true,
+      "bridge_errors": []
+    }
+  ]
+}

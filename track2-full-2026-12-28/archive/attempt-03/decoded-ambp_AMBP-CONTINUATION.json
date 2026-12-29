@@ -1,0 +1,474 @@
+{
+  "schema_version": 2,
+  "kind": "E12_TRACK2_AMBP_CONTINUATION",
+  "generated_at_utc": "2026-12-28T16:07:17.303481Z",
+  "generated_at_local": "2026-12-29T00:07:17+08:00",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "additive_only": true,
+  "sealed_library_unchanged": true,
+  "sealed_library": {
+    "path": "../track2-e12-decode-2026-12-28/clause-library/CLAUSE_LIBRARY.json",
+    "sha256": "90f92f6170a28ab5f6d090a4093369588b237247e451fadd72425c7630854f50",
+    "total_entries": 332
+  },
+  "additive_clauses": {
+    "path": "decoded-ambp/ADDITIVE-CLAUSES.json",
+    "sha256": "b7146e45092024cdddeeb025a0f6ebc6d439e47269df2f121c2feaddddd51d52",
+    "requirements": 3,
+    "acceptance_cases": 3,
+    "additive_ids": [
+      "AC-E12-ADD-001",
+      "AC-E12-ADD-002",
+      "AC-E12-ADD-003",
+      "AMBP-E12-ADD-R001",
+      "AMBP-E12-ADD-R002",
+      "AMBP-E12-ADD-R003"
+    ]
+  },
+  "batches": [
+    {
+      "batch_id": "CONT-BATCH-01",
+      "delivery_seq_range": [
+        1,
+        40
+      ],
+      "item_count": 40,
+      "candidate_ids": [
+        "CAND-E12V2-001",
+        "CAND-E12V2-002",
+        "CAND-E12V2-003",
+        "CAND-E12V2-004",
+        "CAND-E12V2-005",
+        "CAND-E12V2-006",
+        "CAND-E12V2-007",
+        "CAND-E12V2-008",
+        "CAND-E12V2-009",
+        "CAND-E12V2-010",
+        "CAND-E12V2-011",
+        "CAND-E12V2-012",
+        "CAND-E12V2-013",
+        "CAND-E12V2-014",
+        "CAND-E12V2-015",
+        "CAND-E12V2-016",
+        "CAND-E12V2-017",
+        "CAND-E12V2-018",
+        "CAND-E12V2-019",
+        "CAND-E12V2-020",
+        "CAND-E12V2-021",
+        "CAND-E12V2-022",
+        "CAND-E12V2-023",
+        "CAND-E12V2-024",
+        "CAND-E12V2-025",
+        "CAND-E12V2-026",
+        "CAND-E12V2-027",
+        "CAND-E12V2-028",
+        "CAND-E12V2-029",
+        "CAND-E12V2-030",
+        "CAND-E12V2-031",
+        "CAND-E12V2-032",
+        "CAND-E12V2-033",
+        "CAND-E12V2-034",
+        "CAND-E12V2-035",
+        "CAND-E12V2-036",
+        "CAND-E12V2-037",
+        "CAND-E12V2-038",
+        "CAND-E12V2-039",
+        "CAND-E12V2-040"
+      ],
+      "profiles": {
+        "P-B01": 5,
+        "P-B02": 10,
+        "P-B03": 14,
+        "P-B04": 10,
+        "P-B05": 1
+      },
+      "mechanisms": {
+        "NON_EQUIVALENCE_GUARD": 3,
+        "TYPED_CONTRACT_BOUNDARY": 3,
+        "PROFILE_NAMESPACE_ROUTING": 4,
+        "RIGHTS_PRIVATE_ISOLATION": 1,
+        "EFFECT_RECONCILIATION": 2,
+        "JIT_RESOURCE_PRIORITY": 2,
+        "RESEARCH_CANDIDATE_ONLY": 3,
+        "INDEPENDENT_EVIDENCE_QUORUM": 1,
+        "TYPED_EDGE_STALE_CLOSURE": 1,
+        "FAIL_CLOSED_EVIDENCE": 3,
+        "RECEIVER_CONSUMER_BINDING": 3,
+        "FALSIFIABLE_ORACLE": 2,
+        "PROMOTION_SEPARATION": 4,
+        "APPEND_ONLY_LINEAGE": 1,
+        "HOLON_FEDERATION": 6,
+        "VALUE_FIELD_GOVERNANCE": 1
+      },
+      "clause_refs": [
+        "AMBP-E12-ADD-R001",
+        "AMBP-E12-ADD-R002",
+        "AMBP-E12-ADD-R003",
+        "AMBP-E12-R006",
+        "AMBP-E12-R007",
+        "AMBP-E12-R009",
+        "AMBP-E12-R010",
+        "AMBP-E12-R017",
+        "AMBP-E12-R018",
+        "AMBP-E12-R020",
+        "AMBP-E12-R021",
+        "AMBP-E12-R024",
+        "AMBP-E12-R025",
+        "AMBP-E12-R028",
+        "AMBP-E12-R030",
+        "AMBP-E12-R031",
+        "AMBP-E12-R032",
+        "AMBP-E12-R036",
+        "AMBP-E12-R037",
+        "AMBP-E12-R040",
+        "AMBP-E12-R041",
+        "AMBP-E12-R047",
+        "AMBP-E12-R048",
+        "AMBP-E12-R053",
+        "AMBP-E12-R054",
+        "AMBP-E12-R055",
+        "AMBP-E12-R056",
+        "AMBP-E12-R058",
+        "AMBP-E12-R060",
+        "AMBP-E12-R061",
+        "AMBP-E12-R062",
+        "AMBP-E12-R067",
+        "AMBP-E12-R071",
+        "AMBP-E12-R074",
+        "AMBP-E12-R075"
+      ],
+      "clause_refs_resolve": true,
+      "missing_clause_refs": [],
+      "five_field_coverage": {
+        "items_total": 40,
+        "field_counts": {
+          "quote": 40,
+          "mechanism": 40,
+          "consumer": 40,
+          "failure_modes": 40,
+          "falsifiable_conditions": 40
+        },
+        "five_of_five_items": 40,
+        "all_items_five_of_five": true
+      },
+      "value_field_crosswalk_check": {
+        "applicable_value_field_items": 1,
+        "applicable_candidate_ids": [
+          "CAND-E12V2-035"
+        ],
+        "required_crosswalk_fields": [
+          "source",
+          "scope",
+          "value_flow",
+          "decay_or_dissipation",
+          "observability",
+          "counterexample"
+        ],
+        "violations": [],
+        "status": "PASS",
+        "authority_weight_for_philosophy_religion": 0,
+        "name_continuity_not_dynamics_checked": true
+      },
+      "all_items_final_pass": true
+    },
+    {
+      "batch_id": "CONT-BATCH-02",
+      "delivery_seq_range": [
+        41,
+        74
+      ],
+      "item_count": 34,
+      "candidate_ids": [
+        "CAND-E12V2-041",
+        "CAND-E12V2-042",
+        "CAND-E12V2-043",
+        "CAND-E12V2-044",
+        "CAND-E12V2-045",
+        "CAND-E12V2-046",
+        "CAND-E12V2-047",
+        "CAND-E12V2-048",
+        "CAND-E12V2-049",
+        "CAND-E12V2-050",
+        "CAND-E12V2-051",
+        "CAND-E12V2-052",
+        "CAND-E12V2-053",
+        "CAND-E12V2-054",
+        "CAND-E12V2-055",
+        "CAND-E12V2-056",
+        "CAND-E12V2-057",
+        "CAND-E12V2-058",
+        "CAND-E12V2-059",
+        "CAND-E12V2-060",
+        "CAND-E12V2-061",
+        "CAND-E12V2-062",
+        "CAND-E12V2-063",
+        "CAND-E12V2-064",
+        "CAND-E12V2-065",
+        "CAND-E12V2-066",
+        "CAND-E12V2-067",
+        "CAND-E12V2-068",
+        "CAND-E12V2-069",
+        "CAND-E12V2-070",
+        "CAND-E12V2-071",
+        "CAND-E12V2-072",
+        "CAND-E12V2-073",
+        "CAND-E12V2-074"
+      ],
+      "profiles": {
+        "P-B05": 6,
+        "P-B06": 9,
+        "P-B08": 8,
+        "P-S12": 11
+      },
+      "mechanisms": {
+        "FSM_PROC": 3,
+        "TYPED_CONTRACT_BOUNDARY": 3,
+        "NON_EQUIVALENCE_GUARD": 1,
+        "EFFECT_RECONCILIATION": 4,
+        "FALSIFIABLE_ORACLE": 2,
+        "APPEND_ONLY_LINEAGE": 1,
+        "JIT_RESOURCE_PRIORITY": 2,
+        "PROMOTION_SEPARATION": 2,
+        "RECEIVER_CONSUMER_BINDING": 1,
+        "TYPED_EDGE_STALE_CLOSURE": 2,
+        "MULTI_KERNEL_SLOT_LEASE": 4,
+        "MATH_DOMAIN_GUARD": 6,
+        "RESEARCH_CANDIDATE_ONLY": 1,
+        "CLAIM_CEILING_GUARD": 1,
+        "RIGHTS_PRIVATE_ISOLATION": 1
+      },
+      "clause_refs": [
+        "AMBP-E12-R006",
+        "AMBP-E12-R007",
+        "AMBP-E12-R009",
+        "AMBP-E12-R010",
+        "AMBP-E12-R012",
+        "AMBP-E12-R013",
+        "AMBP-E12-R014",
+        "AMBP-E12-R018",
+        "AMBP-E12-R019",
+        "AMBP-E12-R020",
+        "AMBP-E12-R021",
+        "AMBP-E12-R024",
+        "AMBP-E12-R025",
+        "AMBP-E12-R028",
+        "AMBP-E12-R030",
+        "AMBP-E12-R031",
+        "AMBP-E12-R036",
+        "AMBP-E12-R040",
+        "AMBP-E12-R047",
+        "AMBP-E12-R048",
+        "AMBP-E12-R053",
+        "AMBP-E12-R054",
+        "AMBP-E12-R055",
+        "AMBP-E12-R056",
+        "AMBP-E12-R057",
+        "AMBP-E12-R058",
+        "AMBP-E12-R060",
+        "AMBP-E12-R061",
+        "AMBP-E12-R062",
+        "AMBP-E12-R070",
+        "AMBP-E12-R071"
+      ],
+      "clause_refs_resolve": true,
+      "missing_clause_refs": [],
+      "five_field_coverage": {
+        "items_total": 34,
+        "field_counts": {
+          "quote": 34,
+          "mechanism": 34,
+          "consumer": 34,
+          "failure_modes": 34,
+          "falsifiable_conditions": 34
+        },
+        "five_of_five_items": 34,
+        "all_items_five_of_five": true
+      },
+      "value_field_crosswalk_check": {
+        "applicable_value_field_items": 0,
+        "applicable_candidate_ids": [],
+        "required_crosswalk_fields": [
+          "source",
+          "scope",
+          "value_flow",
+          "decay_or_dissipation",
+          "observability",
+          "counterexample"
+        ],
+        "violations": [],
+        "status": "PASS",
+        "authority_weight_for_philosophy_religion": 0,
+        "name_continuity_not_dynamics_checked": true
+      },
+      "all_items_final_pass": true
+    }
+  ],
+  "deferral_batch": {
+    "batch_id": "CONT-BATCH-DEFERRAL-4",
+    "count": 4,
+    "verified_items_generated": 0,
+    "cells": [
+      {
+        "profile_id": "P-B07",
+        "profile_name": "楞嚴經 T0945",
+        "status": "TYPED_DEFERRAL",
+        "canonical_edition_basis": "NOT_FOUND_IN_PINNED_SOURCE_SET",
+        "rights_status": "MISSING_RIGHTS_REF_OR_LICENSE",
+        "edition_sha256": null,
+        "span_sha256": null,
+        "verbatim_quote_check": "NOT_BOUND",
+        "local_candidates_checked": [
+          {
+            "path": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+            "file_sha256": "dad9b72b5b7826f743a1b42161abe4bf70cc708cc3c0f61d36564c5917b0f479",
+            "span": [
+              4175,
+              4850
+            ],
+            "span_sha256": "4738c25c17cea642eefad7138d97b3bd7edab569baf867bd4890e07f30d7d3bb",
+            "sufficient_as_canonical_edition": false
+          }
+        ],
+        "binding_result": "UNBOUND",
+        "reason": "僅有解碼字典附錄段落，不是釘版 canonical T0945 edition bytes；缺權利參照與逐項本文 span，AFC loc=UNBOUND。",
+        "updated_trigger": "Owner OH-05 綁定 canonical T0945 edition bytes、digest、rights_ref、逐項 span 與逐字 quote 校驗；在此之前維持 typed deferral。",
+        "deadline": "2027-01-15",
+        "owner_ticket": "TRACK2-COV-005",
+        "verification": {
+          "canonical_edition_required": true,
+          "rights_required": true,
+          "verbatim_quote_required": true,
+          "local_blueprint_does_not_substitute": true
+        }
+      },
+      {
+        "profile_id": "P-D09",
+        "profile_name": "太乙金華宗旨",
+        "status": "TYPED_DEFERRAL",
+        "canonical_edition_basis": "NOT_FOUND_IN_PINNED_SOURCE_SET",
+        "rights_status": "MISSING_RIGHTS_REF_OR_LICENSE",
+        "edition_sha256": null,
+        "span_sha256": null,
+        "verbatim_quote_check": "NOT_BOUND",
+        "local_candidates_checked": [
+          {
+            "path": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+            "file_sha256": "dad9b72b5b7826f743a1b42161abe4bf70cc708cc3c0f61d36564c5917b0f479",
+            "span": [
+              125,
+              125
+            ],
+            "span_sha256": "74e21a1be688d8b9c6fd35b11f7415b14c4505b4b1030c35cde2bdafe7bbae21",
+            "sufficient_as_canonical_edition": false
+          }
+        ],
+        "binding_result": "UNBOUND",
+        "reason": "來源版次 MISSING；本地僅有 profile 路由列與二手解碼討論，無 canonical edition、權利與 span。",
+        "updated_trigger": "來源版本、授權、digest 與逐字 span 綁入 rights registry 並通過核對；在此之前維持 typed deferral。",
+        "deadline": "2027-01-15",
+        "owner_ticket": "TRACK2-COV-001",
+        "verification": {
+          "canonical_edition_required": true,
+          "rights_required": true,
+          "verbatim_quote_required": true,
+          "local_blueprint_does_not_substitute": true
+        }
+      },
+      {
+        "profile_id": "P-D10",
+        "profile_name": "皇極經世書",
+        "status": "TYPED_DEFERRAL",
+        "canonical_edition_basis": "NOT_FOUND_IN_PINNED_SOURCE_SET",
+        "rights_status": "MISSING_RIGHTS_REF_OR_LICENSE",
+        "edition_sha256": null,
+        "span_sha256": null,
+        "verbatim_quote_check": "NOT_BOUND",
+        "local_candidates_checked": [
+          {
+            "path": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+            "file_sha256": "dad9b72b5b7826f743a1b42161abe4bf70cc708cc3c0f61d36564c5917b0f479",
+            "span": [
+              126,
+              126
+            ],
+            "span_sha256": "946a1a0877f885edb263fb8b637adc1ef3996c93a586fe613c9daf6a561b836e",
+            "sufficient_as_canonical_edition": false
+          }
+        ],
+        "binding_result": "UNBOUND",
+        "reason": "來源版次 MISSING 且無 canonical edition bytes；只可保留數表結構候選，不能綁定逐字 span 或權利。",
+        "updated_trigger": "canonical edition/digest/rights 與至少一條已核對 quote-evidence span；在此之前維持 typed deferral。",
+        "deadline": "2027-01-15",
+        "owner_ticket": "TRACK2-COV-002",
+        "verification": {
+          "canonical_edition_required": true,
+          "rights_required": true,
+          "verbatim_quote_required": true,
+          "local_blueprint_does_not_substitute": true
+        }
+      },
+      {
+        "profile_id": "P-D11",
+        "profile_name": "道德經",
+        "status": "TYPED_DEFERRAL",
+        "canonical_edition_basis": "NOT_FOUND_IN_PINNED_SOURCE_SET",
+        "rights_status": "MISSING_RIGHTS_REF_OR_LICENSE",
+        "edition_sha256": null,
+        "span_sha256": null,
+        "verbatim_quote_check": "NOT_BOUND",
+        "local_candidates_checked": [
+          {
+            "path": "source/12-EDD × HY-LTK × SUNF-VNMCE/道德經_工程解碼字典/道德經&VNMCE_道德經解碼字典V5.5_藍圖.md",
+            "file_sha256": "e272d35c9b75be4393a51c12e9785552d42a5d46eafc5ad493270657f9820ef4",
+            "sufficient_as_canonical_edition": false,
+            "reason": "DECODE_BLUEPRINT_NOT_CANONICAL_EDITION"
+          }
+        ],
+        "binding_result": "UNBOUND",
+        "reason": "本地有 V5.5 解碼藍圖/詞表，但它是解碼藍圖非 canonical 道德經 edition，且 rights/license 與逐字本文 span 未綁定；不能冒充 edition。",
+        "updated_trigger": "綁定 canonical P-D11 edition bytes/digest/rights/license，並把 V5.5 暫定 crosswalk 與逐字 span 對齊；在此之前維持 typed deferral。",
+        "deadline": "2027-01-15",
+        "owner_ticket": "TRACK2-COV-003",
+        "verification": {
+          "canonical_edition_required": true,
+          "rights_required": true,
+          "verbatim_quote_required": true,
+          "local_blueprint_does_not_substitute": true
+        }
+      }
+    ]
+  },
+  "totals": {
+    "continuation_batches": 2,
+    "items_covered": 74,
+    "all_batch_refs_resolve": true,
+    "all_batch_five_field_complete": true,
+    "all_batch_value_field_clean": true,
+    "typed_deferrals": 4,
+    "sealed_library_rewritten": false
+  },
+  "value_field_library_check": {
+    "checked_terms": [
+      "Φ_德",
+      "Φ德",
+      "協作價值協議",
+      "value field",
+      "勢場",
+      "德勢",
+      "value_field"
+    ],
+    "matching_requirement_ids": [],
+    "matching_acceptance_ids": [],
+    "near_matches": [
+      {
+        "clause_id": "AMBP-SUNF-R027",
+        "reason": "只言局部相容不等於共同可行，未明文定義 Φ_德/協作價值協議/value field"
+      },
+      {
+        "clause_id": "AMBP-SUNF-R044",
+        "reason": "只言 joint feasibility/TopologyWitness，未定義價值場或扣分規則"
+      }
+    ],
+    "conclusion": "封存條款庫無明文 Φ_德/協作價值協議/value field 的 REQ/AC；依 Owner additive 指示補新條款，不回寫封存件。"
+  }
+}

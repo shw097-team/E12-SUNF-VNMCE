@@ -1,0 +1,26 @@
+id	phase	title	depends_on	owner_lane	status	evidence	exit_condition
+T00	P0	建 Goal/Plan/TASKS/TASK LIST、DAG、must-pass、殘餘類別並核實第一程雜湊與 HANDOFF	-	main	DONE	GOAL.md;PLAN.md;TASKS.tsv;TASK-LIST.md;control/DAG.tsv;control/GOAL_CARD.json;preflight/HASH-VERIFICATION.json;control/MUST-PASS.json	第一程指定檔雜湊全符；HANDOFF 口徑可讀；狀態檔完整
+T01	P0	釘版 source 正本、AES/工具鏈/模型指紋並記成本基線	T00	main+pin-lane	DONE	preflight/SOURCE-PIN.json;preflight/AES-FINGERPRINT.json;control/COST-CEILING.json	source 逐檔 SHA-256 入帳；AES 版本與 tree 指紋入帳；無寫入外部
+T02	P0	凍結語意 GATE 三判準、隱藏變異規則與適用 AC 規則	T01	main+checker	DONE	control/SEMANTIC-GATE-SPEC.json;control/AC-APPLICABILITY-RULES.json;control/RESIDUAL-CATEGORIES.json	GATE 版本與判準可機械檢查；改門需版本更新
+T03	P1	反模板負測：v1 洗牌、known-bad 植入、語意 GATE 攔截	T02	main+gate-lane	DONE	supply-v2/MUTATION-REPORT.json;supply-v2/SHUFFLE-REPORT.json;evidence/V1-SHUFFLE-NEGATIVE.json	v1 洗牌被攔；錯引文/錯機制/無消費者 100% 被攔
+T04	P1	第二席預封存隱藏 known-bad／變異答案集	T02	seat2	DONE	checker/HIDDEN-SET.json;checker/HIDDEN-SET-SEAL.json;checker/HIDDEN-SET-SELF-AUDIT.json	封存 hash 入帳；揭曉前不回饋；取不到記 UNKNOWN
+T05	P2	解碼 AMBP 續編、11+1 覆蓋與 4 格 deferral 綁定檢查	T03	main+coverage-lane	DONE_WITH_TYPED_DEFERRAL	decoded-ambp/AMBP-CONTINUATION.json;decoded-ambp/COVERAGE-11PLUS1-V2.json;decoded-ambp/D2-SCOPE-MAP.json	批次清單全交付；條款引用可解析；deferral 狀態與 trigger 如實
+T06	P3	施工解碼腳手架：profile/policy kernel/fabric adapter/pipeline/GATE/ledger	T04	main+builder	DONE	scaffold/cli.py;scaffold/README.md;scaffold/CONSUMER-REGISTRY.json;scaffold/REMOVAL-CONDITIONS.json	單一入口可跑；consumer registry 可解析；拆除條件入帳
+T07	P3	端到端與失敗模式測試、fresh replay	T06	main+tester	DONE	evidence/E2E-RUN.json;harness/tests/test_scaffold_v2.py	span→候選→GATE→receipt 可重跑；負例 fail-closed
+T08	P4	生產真解碼供件 v2 並 supersede v1	T05,T07	main+decoder	DONE_WITH_RESIDUAL	supply-v2/SUPPLY-MANIFEST.json;supply-v2/SUPPLY-RECEIPT.json;supply-v2/items/*.json;supply-v2/BUILD-REPORT.json	逐件逐字 span/locator/digest/機制/消費者/失效/可證偽；v1 保留
+T09	P4	確定性變異與洗牌鑑別力、存活清單	T08	main+mutation-lane	DONE	supply-v2/MUTATION-REPORT.json;supply-v2/SHUFFLE-REPORT.json	每類變異 kill rate 入帳；洗牌通過率接近 0
+T10	P4	多樣性聚類、去重計數與 effective n	T08	main+diversity-lane	DONE_WITH_RESIDUAL	supply-v2/DIVERSITY-REPORT.json;supply-v2/DIVERSITY-CLUSTER-MAP.json	引文/機制/消費者去重；最大簇占比與 effective n 可重算
+T11	P5	G4 四機制外部錨點補強與 disposition	T08	research-lane	DONE_WITH_RESIDUAL	g4/G4-ANCHOR-RESEARCH.json;g4/G4-DISPOSITION.json	每機制有強錨點或誠實 NO_EXTERNAL_ANCHOR；不得自批升格
+T12	P5	E1 HOLON 真跑 12 組＋4 演練或誠實 NOT_RUN	T06	holon-lane	NOT_RUN_RESIDUAL	holon/E1-HOLON-RESULT.json;checker/TRACK1-CHECKER-ALIGNMENT.json	真 Go/第二席與量測入帳；排不到記 NOT_RUN 殘餘
+T13	P6	166 AC 實查、適用分母、追溯表與 12 OPEN_HOLD 處置	T08	main+acceptance-lane	DONE_WITH_RESIDUAL	acceptance/AC-166-FINAL-STATUS.tsv;acceptance/AC-166-FINAL-TRACEABILITY.tsv;acceptance/AC-166-FINAL-SUMMARY.json;acceptance/OPEN-HOLD-INVENTORY.json	166 全列；適用 AC 有 NOT_RUN 不得稱驗收完成
+T14	P6	第二席語意抽查 n≥20、盲測與模型硬門	T08,T09	seat2	DONE_WITH_RESIDUAL	checker/SEAT2-SPOT-FIRSTPASS-RESULT.json;checker/SEAT2-SPOT-RECHECK-RESULT.json;ledger/OPENCODE-GO-USAGE.json	模型不符作廢該次；發現模板全查 RCA
+T15	P6	fresh-context 獨立審查與 finding RCA/修補/回歸	T09,T10,T13,T14	independent-reviewer	DONE_WITH_RESIDUAL	review/INDEPENDENT-REVIEW.json;review/INDEPENDENT-REVIEW.md;review/RCA-ROUND1.json;archive/review-round1/INDEPENDENT-REVIEW-ROUND1.json	只給標準＋成品；0 blocking 或未解 finding 入殘餘
+T16	P6	全量測試、封存 manifest、暫存還原重跑、共用收據帳 append 軌二段	T15	main	DONE	seal/SEAL-MANIFEST.json;seal/RESTORE-RERUN.json;seal/SEAL-RECEIPT.json;seal/SHARED-RECEIPT-ACCOUNT-APPEND.json	還原副本測試全綠；原封存未變；共用帳只 append 軌二段
+T17	P6	殘餘四欄位、成本、HANDOFF、EXIT-GATE、CLOSEOUT、停點	T16	main	DONE	HANDOFF-S2-S3.md;EXIT-GATE.json;CLOSEOUT.md;ledger/RESIDUAL-LEDGER.json;ledger/COST-LEDGER.json	must-pass 判定與未完成項如實；停點成立
+T18	P7	GATE 三重疊合軸：各冊自洽／E-12 跨冊／SUNF-HMGF 疊合與 +1 實驗門	T08	main+gate-lane	DONE	scaffold/overlap_axes.py;supply-v2/SUPPLY-GATE-SUMMARY.json;supply-v2/gate-results/*.json	每件三軸 PASS/FAIL 與證據；未全過不得 FINAL_PASS
+T19	P7	德勢場原意保真與 additive 條款／勢場 gate 扣分軸	T05	main+policy-lane	DONE_WITH_RESIDUAL	decoded-ambp/VALUE-FIELD-ADDENDUM.json;decoded-ambp/ADDITIVE-CLAUSES.json;evidence/ADDITIVE-REVIEW.json	條款庫核對入帳；有則引用無則 additive；名稱不等動力學承接逐批核對
+T20	P7	知識庫字典層：統一字典／V5.5 360 詞種子釘版、跨經核心與術語對位	T01	main+dictionary-lane	DONE_WITH_RESIDUAL	dictionary/DICTIONARY-LAYER.json;supply-v2/TERM-ALIGNMENT-REPORT.json	字典層釘版；HY-LTK 僅候選；無對位標新詞待審
+T21	P7	覆蓋完整性：12 格逐格五格覆蓋／D2 逐經全量與 NO_MAPPING 比例	T08	main+coverage-lane	DONE	decoded-ambp/COVERAGE-11PLUS1-V2.json;decoded-ambp/D2-SCOPE-MAP.json	覆蓋空格=0；D2 NO_MAPPING 如實
+T22	P7	消費者落點補釘版部件名／接口／版本與存在檢查	T06	main+builder	DONE	scaffold/CONSUMER-REGISTRY.json;supply-v2/SUPPLY-MANIFEST.json	每件 consumer 有部件/接口/版本 pin；不存在 fail
+T23	P7	飛輪回流接口與軌三接口清單入 HANDOFF	T08	main+interface-lane	DONE	fabric/FLYWHEEL-RETURN-INTERFACE.json;fabric/TRACK3-INTERFACE.json;HANDOFF-S2-S3.md	只定接口不組裝；修補輪次上限 3；軌三基線/16 裁決定位
+T24	P7	七項補充併入 goal/plan/TASKS/must-pass 附錄與已產批次回查	T07	main	DONE	control/MUST-PASS-ADDENDUM-2026-12-28.json;control/ADDITIVE-SCOPE-2026-12-28.json;evidence/ADDITIVE-REVIEW.json	七項狀態與回查入帳；已凍結判準/must-pass 不改寫

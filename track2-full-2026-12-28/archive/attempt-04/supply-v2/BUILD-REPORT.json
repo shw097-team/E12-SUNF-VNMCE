@@ -1,0 +1,78 @@
+{
+  "schema_version": 2,
+  "kind": "E12_TRACK2_SUPPLY_V2_BUILD",
+  "generated_at_utc": "2026-12-28T16:12:41.485013Z",
+  "generated_at_local": "2026-12-29T00:12:41+08:00",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "selected_attempted": 74,
+  "effective_count": 74,
+  "final_pass_count": 74,
+  "failures": [],
+  "selection_report": {
+    "pool_raw": 244,
+    "pool_unique_norm": 191,
+    "selected": 74,
+    "by_profile": {
+      "P-B01": 5,
+      "P-B04": 10,
+      "P-B02": 10,
+      "P-B06": 9,
+      "P-B05": 7,
+      "P-B08": 8,
+      "P-S12": 11,
+      "P-B03": 14
+    },
+    "by_mechanism": {
+      "PROFILE_NAMESPACE_ROUTING": 4,
+      "VALUE_FIELD_GOVERNANCE": 1,
+      "TYPED_CONTRACT_BOUNDARY": 6,
+      "EFFECT_RECONCILIATION": 6,
+      "NON_EQUIVALENCE_GUARD": 4,
+      "FALSIFIABLE_ORACLE": 4,
+      "MULTI_KERNEL_SLOT_LEASE": 4,
+      "MATH_DOMAIN_GUARD": 6,
+      "PROMOTION_SEPARATION": 6,
+      "HOLON_FEDERATION": 6,
+      "FSM_PROC": 3,
+      "RECEIVER_CONSUMER_BINDING": 4,
+      "JIT_RESOURCE_PRIORITY": 4,
+      "APPEND_ONLY_LINEAGE": 2,
+      "FAIL_CLOSED_EVIDENCE": 3,
+      "RIGHTS_PRIVATE_ISOLATION": 2,
+      "RESEARCH_CANDIDATE_ONLY": 4,
+      "TYPED_EDGE_STALE_CLOSURE": 3,
+      "CLAIM_CEILING_GUARD": 1,
+      "INDEPENDENT_EVIDENCE_QUORUM": 1
+    },
+    "mechanism_cap": 6,
+    "profile_cap": 14,
+    "selection_mode": "global_confidence_with_diversity_no_template_quota"
+  },
+  "batches": [
+    {
+      "name": "BATCH-01",
+      "count": 40,
+      "path": "supply-v2/BATCH-01-40.json",
+      "sha256": "b7471348bb9eed2df703de9efed10db8626107240ba59181771d31125e3babdd"
+    },
+    {
+      "name": "BATCH-02",
+      "count": 34,
+      "path": "supply-v2/BATCH-02-34.json",
+      "sha256": "931aceb4b9583e91e8956a200170dfa764dabd2acf2bb79f4a8c4a4a18fa17fe"
+    }
+  ],
+  "receipt_chain": {
+    "ok": true,
+    "code": "RECEIPT_CHAIN_OK",
+    "entries": 74,
+    "tail_digest": "b4d25bdc3920271b41bd864f403e9998bdccd102f38d44ebf9a9cb14fae1f3a3",
+    "errors": [],
+    "path": "C:/Projects/Agent_Workspace/E12 & SUNF-VNMCE_Workspace/AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/track2-full-2026-12-28/ledger/RECEIPTS.jsonl"
+  },
+  "target_intake_threshold": 74,
+  "threshold_met": true,
+  "unknown_if_unmet": true,
+  "supersedes_v1": true,
+  "v1_preserved": true
+}

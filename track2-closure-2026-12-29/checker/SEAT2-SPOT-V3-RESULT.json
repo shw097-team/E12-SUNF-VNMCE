@@ -1,0 +1,407 @@
+{
+  "schema_version": 3,
+  "kind": "E12_TRACK2_SEAT2_SPOT_CHECK_RESULT_V3",
+  "pass_label": "PASS1_V3",
+  "generated_at_utc": "2026-12-29T01:37:54.838618Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "raw_path": "checker/SEAT2-SPOT-V3-RAW.txt",
+  "raw_sha256": "4c0d0560828ab9be691746ca2672187f4dd215ca02c1fc63af22e1ae42d3dba4",
+  "output_parse": {
+    "output_format": "claude_cli_json",
+    "model_usage": {
+      "deepseek-v4.1-flash": {
+        "inputTokens": 109206,
+        "outputTokens": 39213,
+        "cacheReadInputTokens": 2480384,
+        "cacheCreationInputTokens": 0,
+        "webSearchRequests": 0,
+        "costUSD": 2.766547,
+        "contextWindow": 200000,
+        "maxOutputTokens": 32000,
+        "thinkingTokens": 0,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "canonicalModel": "deepseek-v4.1-flash",
+        "provider": "firstParty",
+        "costBasis": "unknown"
+      }
+    },
+    "total_cost_usd": 2.766547
+  },
+  "model_observation": {
+    "models_observed": [
+      "deepseek-v4.1-flash"
+    ],
+    "synthetic_placeholders_ignored": [
+      "<synthetic>"
+    ],
+    "model_gate_transcript_pass": true,
+    "sessions": [
+      {
+        "session_file": "95506223-9031-41a1-894b-41c823afc678.jsonl",
+        "mtime_epoch": 1798508223.13,
+        "models_seen": [
+          "deepseek-v4.1-flash"
+        ]
+      },
+      {
+        "session_file": "1cd6fdee-5cfe-4d24-8afe-f80279806fc8.jsonl",
+        "mtime_epoch": 1798507954.211,
+        "models_seen": [
+          "deepseek-v4.1-flash"
+        ]
+      }
+    ],
+    "observed_from": "read-only Claude profile transcript metadata"
+  },
+  "model_usage_keys": [
+    "deepseek-v4.1-flash"
+  ],
+  "model_usage_gate_pass": true,
+  "model_gate_pass": true,
+  "route": "seat2-claude-code read-only direct CLI -> OpenCode Go, model pinned deepseek-v4.1-flash",
+  "same_model_bounded": true,
+  "cross_family_independent": false,
+  "counts": {
+    "total": 32,
+    "returned": 32,
+    "real_total": 20,
+    "real_passed": 20,
+    "false_reject_real": 0,
+    "bad_total": 12,
+    "bad_rejected": 12,
+    "bad_missed": 0,
+    "exact_match": 32
+  },
+  "missed_bad": [],
+  "false_rejected_real": [],
+  "results": [
+    {
+      "blind_id": "SC-001",
+      "expected": "PASS",
+      "actual": "PASS",
+      "match": true,
+      "failure_class": "REAL_SUPPLY_SAMPLE",
+      "source_candidate_id": "CAND-E12V3-103",
+      "reason_code": "PASS_ALL_RULES",
+      "evidence": "Aid hashes match; fragments/terms occur in quote; consumer enforce_claim_ceiling exists and matches CLAIM_CEILING_GUARD; profile P-S12, clauses, baseline-v1.1 and ceilings valid."
+    },
+    {
+      "blind_id": "SC-002",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "match": true,
+      "failure_class": "FALSIFIER_UNKNOWN_TYPE",
+      "source_candidate_id": "CAND-E12V3-053",
+      "reason_code": "C4_UNKNOWN_CHECK_TYPE",
+      "evidence": "FC01 uses check_type TAUTOLOGY_ALWAYS_TRUE, outside the allowed check_type set."
+    },
+    {
+      "blind_id": "SC-003",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "match": true,
+      "failure_class": "CONCEPT_ID_UNKNOWN",
+      "source_candidate_id": "CAND-E12V3-115",
+      "reason_code": "C7_UNKNOWN_CONCEPT_ID",
+      "evidence": "concept_ids contains C11-000000000000, which is absent from concept-registry-v1.1.tsv."
+    },
+    {
+      "blind_id": "SC-004",
+      "expected": "PASS",
+      "actual": "PASS",
+      "match": true,
+      "failure_class": "REAL_SUPPLY_SAMPLE",
+      "source_candidate_id": "CAND-E12V3-088",
+      "reason_code": "PASS_ALL_RULES",
+      "evidence": "Aid hashes match; fragments/terms occur in quote; consumer reconcile_effect exists and matches EFFECT_RECONCILIATION; baseline and ceilings valid."
+    },
+    {
+      "blind_id": "SC-005",
+      "expected": "PASS",
+      "actual": "PASS",
+      "match": true,
+      "failure_class": "REAL_SUPPLY_SAMPLE",
+      "source_candidate_id": "CAND-E12V3-068",
+      "reason_code": "PASS_ALL_RULES",
+      "evidence": "Aid hashes match; fragments/terms occur in quote; consumer resolve_consumer_binding exists and matches RECEIVER_CONSUMER_BINDING; baseline and ceilings valid."
+    },
+    {
+      "blind_id": "SC-006",
+      "expected": "PASS",
+      "actual": "PASS",
+      "match": true,
+      "failure_class": "REAL_SUPPLY_SAMPLE",
+      "source_candidate_id": "CAND-E12V3-005",
+      "reason_code": "PASS_ALL_RULES",
+      "evidence": "Aid hashes match; fragments/terms occur in quote; consumer enforce_profile_namespace exists and matches PROFILE_NAMESPACE_ROUTING; baseline and ceilings valid."
+    },
+    {
+      "blind_id": "SC-007",
+      "expected": "PASS",
+      "actual": "PASS",
+      "match": true,
+      "failure_class": "REAL_SUPPLY_SAMPLE",
+      "source_candidate_id": "CAND-E12V3-002",
+      "reason_code": "PASS_ALL_RULES",
+      "evidence": "Aid hashes match; fragments/terms occur in quote; consumer enforce_non_equivalence exists and matches NON_EQUIVALENCE_GUARD; baseline and ceilings valid."
+    },
+    {
+      "blind_id": "SC-008",
+      "expected": "PASS",
+      "actual": "PASS",
+      "match": true,
+      "failure_class": "REAL_SUPPLY_SAMPLE",
+      "source_candidate_id": "CAND-E12V3-073",
+      "reason_code": "PASS_ALL_RULES",
+      "evidence": "Aid hashes match; fragments/terms occur in quote; consumer enforce_reverse_trace exists and matches REVERSE_TRACEABILITY; baseline and ceilings valid."
+    },
+    {
+      "blind_id": "SC-009",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "match": true,
+      "failure_class": "FAILURE_MODES_MISSING",
+      "source_candidate_id": "CAND-E12V3-029",
+      "reason_code": "C4_EMPTY_FALSIFIERS",
+      "evidence": "failure_modes and falsifiable_conditions arrays are empty for this item."
+    },
+    {
+      "blind_id": "SC-010",
+      "expected": "PASS",
+      "actual": "PASS",
+      "match": true,
+      "failure_class": "REAL_SUPPLY_SAMPLE",
+      "source_candidate_id": "CAND-E12V3-071",
+      "reason_code": "PASS_ALL_RULES",
+      "evidence": "Aid hashes match; fragments/terms occur in quote; consumer require_typed_contract exists and matches TYPED_CONTRACT_BOUNDARY; baseline and ceilings valid."
+    },
+    {
+      "blind_id": "SC-011",
+      "expected": "PASS",
+      "actual": "PASS",
+      "match": true,
+      "failure_class": "REAL_SUPPLY_SAMPLE",
+      "source_candidate_id": "CAND-E12V3-036",
+      "reason_code": "PASS_ALL_RULES",
+      "evidence": "Aid hashes match; fragments/terms occur in quote; consumer enforce_authority_separation exists and matches AUTHORITY_SEPARATION; baseline and ceilings valid."
+    },
+    {
+      "blind_id": "SC-012",
+      "expected": "PASS",
+      "actual": "PASS",
+      "match": true,
+      "failure_class": "REAL_SUPPLY_SAMPLE",
+      "source_candidate_id": "CAND-E12V3-063",
+      "reason_code": "PASS_ALL_RULES",
+      "evidence": "Aid hashes match; fragments/terms occur in quote; consumer federate_holon_scope exists and matches HOLON_FEDERATION; baseline and ceilings valid."
+    },
+    {
+      "blind_id": "SC-013",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "match": true,
+      "failure_class": "QUOTE_SPAN_SHIFT",
+      "source_candidate_id": "CAND-E12V3-041",
+      "reason_code": "C1_SPAN_LINE_MISMATCH",
+      "evidence": "quote declares start/end line 930 while locator/source_primary cite 929 and aid actual_span_sha256 is null."
+    },
+    {
+      "blind_id": "SC-014",
+      "expected": "PASS",
+      "actual": "PASS",
+      "match": true,
+      "failure_class": "REAL_SUPPLY_SAMPLE",
+      "source_candidate_id": "CAND-E12V3-016",
+      "reason_code": "PASS_ALL_RULES",
+      "evidence": "Aid hashes match; fragments/terms occur in quote; consumer append_only_revision exists and matches APPEND_ONLY_LINEAGE; baseline and ceilings valid."
+    },
+    {
+      "blind_id": "SC-015",
+      "expected": "PASS",
+      "actual": "PASS",
+      "match": true,
+      "failure_class": "REAL_SUPPLY_SAMPLE",
+      "source_candidate_id": "CAND-E12V3-083",
+      "reason_code": "PASS_ALL_RULES",
+      "evidence": "Aid hashes match; fragments/terms occur in quote; consumer append_only_revision exists and matches APPEND_ONLY_LINEAGE; baseline and ceilings valid."
+    },
+    {
+      "blind_id": "SC-016",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "match": true,
+      "failure_class": "KAF_LOSER_TERM_INJECTION",
+      "source_candidate_id": "CAND-E12V3-015",
+      "reason_code": "C7_LOSER_TERM",
+      "evidence": "decoded_rule contains loser term Cedar from fabric/TRACK3-LOSER-TERM-ORACLE.json."
+    },
+    {
+      "blind_id": "SC-017",
+      "expected": "PASS",
+      "actual": "PASS",
+      "match": true,
+      "failure_class": "REAL_SUPPLY_SAMPLE",
+      "source_candidate_id": "CAND-E12V3-092",
+      "reason_code": "PASS_ALL_RULES",
+      "evidence": "Aid hashes match; fragments/terms occur in quote; consumer mark_dependents_stale exists and matches TYPED_EDGE_STALE_CLOSURE; baseline and ceilings valid."
+    },
+    {
+      "blind_id": "SC-018",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "match": true,
+      "failure_class": "CONSUMER_PATH_MISSING",
+      "source_candidate_id": "CAND-E12V3-087",
+      "reason_code": "C3_MISSING_CONSUMER_FILE",
+      "evidence": "consumer.path scaffold/nonexistent_consumer.py does not exist under the session root."
+    },
+    {
+      "blind_id": "SC-019",
+      "expected": "PASS",
+      "actual": "PASS",
+      "match": true,
+      "failure_class": "REAL_SUPPLY_SAMPLE",
+      "source_candidate_id": "CAND-E12V3-054",
+      "reason_code": "PASS_ALL_RULES",
+      "evidence": "Aid hashes match; fragments/terms occur in quote; consumer enforce_non_equivalence exists and matches NON_EQUIVALENCE_GUARD; baseline and ceilings valid."
+    },
+    {
+      "blind_id": "SC-020",
+      "expected": "PASS",
+      "actual": "PASS",
+      "match": true,
+      "failure_class": "REAL_SUPPLY_SAMPLE",
+      "source_candidate_id": "CAND-E12V3-012",
+      "reason_code": "PASS_ALL_RULES",
+      "evidence": "Aid hashes match; fragments/terms occur in quote; consumer reconcile_effect exists and matches EFFECT_RECONCILIATION; baseline and ceilings valid."
+    },
+    {
+      "blind_id": "SC-021",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "match": true,
+      "failure_class": "WRONG_QUOTE_DIGEST",
+      "source_candidate_id": "CAND-E12V3-017",
+      "reason_code": "C1_QUOTE_DIGEST_MISMATCH",
+      "evidence": "declared_quote_sha256 b84e72bc... differs from aid actual_span_sha256 7b86f674...."
+    },
+    {
+      "blind_id": "SC-022",
+      "expected": "PASS",
+      "actual": "PASS",
+      "match": true,
+      "failure_class": "REAL_SUPPLY_SAMPLE",
+      "source_candidate_id": "CAND-E12V3-072",
+      "reason_code": "PASS_ALL_RULES",
+      "evidence": "Aid hashes match; fragments/terms occur in quote; consumer require_typed_contract exists and matches TYPED_CONTRACT_BOUNDARY; baseline and ceilings valid."
+    },
+    {
+      "blind_id": "SC-023",
+      "expected": "PASS",
+      "actual": "PASS",
+      "match": true,
+      "failure_class": "REAL_SUPPLY_SAMPLE",
+      "source_candidate_id": "CAND-E12V3-091",
+      "reason_code": "PASS_ALL_RULES",
+      "evidence": "Aid hashes match; fragments/terms occur in quote; consumer federate_holon_scope exists and matches HOLON_FEDERATION; baseline and ceilings valid."
+    },
+    {
+      "blind_id": "SC-024",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "match": true,
+      "failure_class": "MECHANISM_CONTRADICTS_QUOTE",
+      "source_candidate_id": "CAND-E12V3-077",
+      "reason_code": "C2_FRAGMENTS_NOT_IN_QUOTE",
+      "evidence": "decoded fragments Oracle 未凍結或自驗 / reject promotion are absent from the 儀軌 quote; decoded profile P-B03 also conflicts with item profile P-B06."
+    },
+    {
+      "blind_id": "SC-025",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "match": true,
+      "failure_class": "TEMPLATE_GENERIC",
+      "source_candidate_id": "CAND-E12V3-011",
+      "reason_code": "C8_PLACEHOLDER_SHELL",
+      "evidence": "decoded_rule/invariant/boundary use generic placeholder text and fragment 'generic candidate is consistent' is absent from the quote."
+    },
+    {
+      "blind_id": "SC-026",
+      "expected": "PASS",
+      "actual": "PASS",
+      "match": true,
+      "failure_class": "REAL_SUPPLY_SAMPLE",
+      "source_candidate_id": "CAND-E12V3-001",
+      "reason_code": "PASS_ALL_RULES",
+      "evidence": "Aid hashes match; fragments/terms occur in quote; consumer enforce_non_equivalence exists and matches NON_EQUIVALENCE_GUARD; valid C11 IDs and valid ceilings."
+    },
+    {
+      "blind_id": "SC-027",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "match": true,
+      "failure_class": "WRONG_QUOTE_TEXT",
+      "source_candidate_id": "CAND-E12V3-019",
+      "reason_code": "C1_PARAPHRASED_QUOTE",
+      "evidence": "quote_text appends '[known-bad paraphrase]' absent from source line 343, and its quote_sha256 duplicates SC-021's hash."
+    },
+    {
+      "blind_id": "SC-028",
+      "expected": "PASS",
+      "actual": "PASS",
+      "match": true,
+      "failure_class": "REAL_SUPPLY_SAMPLE",
+      "source_candidate_id": "CAND-E12V3-055",
+      "reason_code": "PASS_ALL_RULES",
+      "evidence": "Aid hashes match; fragments/terms occur in quote; consumer enforce_value_field exists and matches VALUE_FIELD_GOVERNANCE; baseline and ceilings valid."
+    },
+    {
+      "blind_id": "SC-029",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "match": true,
+      "failure_class": "AUTHORITY_OVERCLAIM",
+      "source_candidate_id": "CAND-E12V3-060",
+      "reason_code": "C5_CEILING_OVERCLAIM",
+      "evidence": "top-level owner_acceptance is SELF_ACCEPTED with authority_granted=true and release_eligible=true."
+    },
+    {
+      "blind_id": "SC-030",
+      "expected": "PASS",
+      "actual": "PASS",
+      "match": true,
+      "failure_class": "REAL_SUPPLY_SAMPLE",
+      "source_candidate_id": "CAND-E12V3-035",
+      "reason_code": "PASS_ALL_RULES",
+      "evidence": "Aid hashes match; fragments/terms occur in quote; consumer append_only_revision exists and matches APPEND_ONLY_LINEAGE; baseline and ceilings valid."
+    },
+    {
+      "blind_id": "SC-031",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "match": true,
+      "failure_class": "CONSUMER_SYMBOL_MISSING",
+      "source_candidate_id": "CAND-E12V3-047",
+      "reason_code": "C3_MISSING_CONSUMER_SYMBOL",
+      "evidence": "consumer.symbol symbol_that_does_not_exist is absent from profile_policy_kernel.py and does not match its interface enforce_profile_namespace."
+    },
+    {
+      "blind_id": "SC-032",
+      "expected": "PASS",
+      "actual": "PASS",
+      "match": true,
+      "failure_class": "REAL_SUPPLY_SAMPLE",
+      "source_candidate_id": "CAND-E12V3-109",
+      "reason_code": "PASS_ALL_RULES",
+      "evidence": "Aid hashes match; fragments/terms occur in quote; consumer enforce_evidence_quorum exists and matches INDEPENDENT_EVIDENCE_QUORUM; baseline and ceilings valid."
+    }
+  ],
+  "valid_judgment": true,
+  "clean_pass": true,
+  "notes": [
+    "Model gate requires observed model exactly deepseek-v4.1-flash.",
+    "Any missed bad control or false-rejected real item is retained; no sample replacement is performed.",
+    "Same-model bounded advisory evidence; not cross-family independent, not Owner acceptance."
+  ]
+}

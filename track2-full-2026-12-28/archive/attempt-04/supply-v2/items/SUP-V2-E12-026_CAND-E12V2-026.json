@@ -1,0 +1,514 @@
+{
+  "schema_version": 2,
+  "kind": "E12_TRACK2_SEMANTIC_SUPPLY_ITEM_V2",
+  "supply_format_version": "E12-TRACK2-SEMANTIC-SUPPLY/2.0.0",
+  "supersedes_format": "E12-TRACK2-SHADOW-SUPPLY/1.0.0",
+  "delivery_seq": 26,
+  "supply_id": "SUP-V2-E12-026",
+  "candidate_id": "CAND-E12V2-026",
+  "profile_id": "P-B03",
+  "profile_name": "法華經 T0262",
+  "mechanism": "TYPED_CONTRACT_BOUNDARY",
+  "mechanism_title": "typed envelope 與 schema 邊界",
+  "quote": {
+    "source_file": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+    "start_line": 171,
+    "end_line": 171,
+    "quote_text": "| ARC | target owner/contract/revision, route, losses, ADR, test | 對應既有能力，拒絕第二 authority |",
+    "quote_sha256": "aacb6eeb52c603893e46e25b22e19a473d7231e20b567c575ea9f94ccaef2900",
+    "source_sha256": "dad9b72b5b7826f743a1b42161abe4bf70cc708cc3c0f61d36564c5917b0f479",
+    "locator": "source/12-EDD_12經統一工程解碼字典_藍圖.md:L171-L171",
+    "anchor_text": "contract"
+  },
+  "source_primary": {
+    "source_file": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+    "start_line": 171,
+    "end_line": 171,
+    "anchor_text": "contract",
+    "sha256": "dad9b72b5b7826f743a1b42161abe4bf70cc708cc3c0f61d36564c5917b0f479"
+  },
+  "decoded_mechanism": {
+    "mechanism_id": "TYPED_CONTRACT_BOUNDARY",
+    "mechanism_title": "typed envelope 與 schema 邊界",
+    "normative_mode": [
+      "MUST",
+      "PROHIBIT",
+      "FAIL_CLOSED"
+    ],
+    "decoded_rule": "引文「target owner/contract/revision, route, losses, ADR, test」與「對應既有能力，拒絕第二 authority」共同支持 typed envelope 與 schema 邊界：每筆資產以明確 typed envelope 與 schema_ref 綁定 identity、revision、profile、status、source、deps、payload。在 P-B03 路由下，任一引文片段缺失即不成立。；證據模式=MUST,PROHIBIT,FAIL_CLOSED；不得把名稱相同當成語義相同。",
+    "invariant": "逐字證據「target owner/contract/revision, route, losses, ADR, test」與「對應既有能力，拒絕第二 authority」必須同時成立；任一被改寫、越界或省略，typed envelope 與 schema 邊界 即不成立。",
+    "boundary_statement": "原文邊界「對應既有能力，拒絕第二 authority」不得被繞過；本候選不得推廣為 法華經 T0262 全文、正式資格或外部效果。",
+    "preconditions": [
+      "釘版來源 span 必須逐字包含「target owner/contract/revision, route, losses, ADR, test」且 digest 可重算",
+      "profile=P-B03 在已核實路由格（非 typed deferral）",
+      "consumer require_typed_contract 必須可解析並宣告支援 TYPED_CONTRACT_BOUNDARY"
+    ],
+    "postconditions": [
+      "只有當「target owner/contract/revision, route, losses, ADR, test」之 falsifier 全 PASS 才可產生候選 receipt",
+      "typed envelope 與 schema 邊界 候選只保持 CANDIDATE_ONLY / DESIGN_ONLY，不授予 authority 或 release"
+    ],
+    "forbidden_inferences": [
+      "把「target owner/contract/revision, route, losses, ADR, test」直接當成 法華經 T0262 的全文解碼或正式資格",
+      "忽略原文邊界「對應既有能力，拒絕第二 authority」而仍讓 TYPED_CONTRACT_BOUNDARY 放行"
+    ],
+    "failure_modes": [
+      "若引文「target owner/contract/revision, route, losses, ADR, test」所示條件缺失、被改寫或被繞過，typed envelope 與 schema 邊界 的候選判定即應 FAIL。",
+      "若把「對應既有能力，拒絕第二 authority」誤讀成更寬鬆的例外，或把邊界「對應既有能力，拒絕第二 authority」消音，會產生錯誤放行。",
+      "required 欄位缺漏仍被序列化為候選（本件引文證據：target owner/contract/revision, route, losses, ADR, test）",
+      "若引文證據詞「contract」所指條件缺失、被替換或被繞過，即判 FAIL 並進 RCA。"
+    ],
+    "profile_application": {
+      "profile_id": "P-B03",
+      "profile_name": "法華經 T0262",
+      "routing_basis": "核實格僅限 profile 路由與契約口徑：方便／一乘／成佛／授記／圓滿映射至能力演化、Skill/Plugin/Stack/Profile/OS 與升格分離。",
+      "scope_note": "任務驗收、能力成熟與正式資格分欄；候選能力不得自批升格或覆蓋既有權威。",
+      "application": "本句「target owner/contract/revision, route, losses, ADR, test」只支持「typed envelope 與 schema 邊界」在 P-B03 路由契約內的候選解碼，不支持原典全文語義完備或正式產品資格。"
+    },
+    "quote_evidence_fragments": [
+      "target owner/contract/revision, route, losses, ADR, test",
+      "對應既有能力，拒絕第二 authority"
+    ],
+    "quote_evidence_terms": [
+      "contract"
+    ],
+    "clause_alignment": [
+      {
+        "clause_id": "AMBP-E12-R018",
+        "clause_title": "Registry envelope 至少含 stable_id、asset_type、profile、revision、parent_digest、content_digest、state、source_refs、typed_edges、qualification/revoke 欄位與 authority_granted=false。",
+        "alignment": "條款要求與本件「typed envelope 與 schema 邊界」的原文證據相接：target owner/contract/revision, route, losses, ADR, test"
+      },
+      {
+        "clause_id": "AMBP-E12-R040",
+        "clause_title": "E12 contract v2 對齊 SUNF v3 Handoff 並補齊 KAF envelope、TypedEdge、EffectIntent/Attempt/Receipt、ExecutionGrant。",
+        "alignment": "條款要求與本件「typed envelope 與 schema 邊界」的原文證據相接：target owner/contract/revision, route, losses, ADR, test"
+      },
+      {
+        "clause_id": "AMBP-E12-R053",
+        "clause_title": "[R-E12-03] HandoffEnvelope v2 strict fields：HandoffEnvelope 必填 handoff_id/from_domain/to_domain/work_order_ref/aes_manifest_ref/subject_digest/scope_ref/scope_digest/contract_versions/ontology_version/mapped_types/records/inputs/outputs/evidence_refs/open_crs/requested_authority/authority_granted/issued_at/expires_at；domain 限八枚舉，ontology=GEN2_ONTOLOGY_V3，authority_granted=false，additionalProperties=false，known_aes_manifests 必需。",
+        "alignment": "條款要求與本件「typed envelope 與 schema 邊界」的原文證據相接：target owner/contract/revision, route, losses, ADR, test"
+      }
+    ],
+    "model_version": "E12-SEMANTIC-DECODER/2.0.0",
+    "template_free_attestation": {
+      "method": "source_span_to_mechanism_ir_with_verbatim_fragments",
+      "distinct_quote_required": true,
+      "distinct_consumer_required": false,
+      "no_rotation_shell": true
+    }
+  },
+  "consumer": {
+    "module": "scaffold.span_semantics",
+    "path": "scaffold/span_semantics.py",
+    "symbol": "require_typed_contract",
+    "consumer_id": "require_typed_contract",
+    "capability": "TYPED_CONTRACT_BOUNDARY",
+    "adapter_boundary": "local_scaffold_only_no_track1_write",
+    "component_slot": "SCAFFOLD_INTERFACE",
+    "part_name": "span_semantics",
+    "interface": "scaffold.span_semantics.require_typed_contract",
+    "component_version": "E12-TRACK2-SCAFFOLD/2.0.0",
+    "component_pin_sha256": "9291453ee06c90db5f0da80b7d25125ba5a3568759bdb2835bbe20b6b2ed032a"
+  },
+  "failure_modes": [
+    "若引文「target owner/contract/revision, route, losses, ADR, test」所示條件缺失、被改寫或被繞過，typed envelope 與 schema 邊界 的候選判定即應 FAIL。",
+    "若把「對應既有能力，拒絕第二 authority」誤讀成更寬鬆的例外，或把邊界「對應既有能力，拒絕第二 authority」消音，會產生錯誤放行。",
+    "required 欄位缺漏仍被序列化為候選（本件引文證據：target owner/contract/revision, route, losses, ADR, test）",
+    "若引文證據詞「contract」所指條件缺失、被替換或被繞過，即判 FAIL 並進 RCA。"
+  ],
+  "falsifiable_conditions": [
+    {
+      "id": "FC01",
+      "check_type": "EXACT_SPAN_MATCH",
+      "params": {
+        "source_file": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+        "start_line": 171,
+        "end_line": 171
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "QUOTE_MUTATION",
+        "DIGEST_MUTATION"
+      ]
+    },
+    {
+      "id": "FC02",
+      "check_type": "ENTAILMENT_FRAGMENTS_IN_QUOTE",
+      "params": {
+        "fragments": [
+          "target owner/contract/revision, route, losses, ADR, test",
+          "對應既有能力，拒絕第二 authority"
+        ]
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "QUOTE_MUTATION",
+        "MECHANISM_SWAP"
+      ]
+    },
+    {
+      "id": "FC03",
+      "check_type": "ENTAILMENT_TERMS_IN_QUOTE",
+      "params": {
+        "terms": [
+          "contract"
+        ]
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "QUOTE_MUTATION",
+        "MECHANISM_SWAP"
+      ]
+    },
+    {
+      "id": "FC04",
+      "check_type": "MECHANISM_COMPATIBLE_WITH_QUOTE",
+      "params": {
+        "mechanism_id": "TYPED_CONTRACT_BOUNDARY"
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "MECHANISM_SWAP",
+        "QUOTE_MUTATION"
+      ]
+    },
+    {
+      "id": "FC05",
+      "check_type": "NORMATIVE_BOUNDARY_PRESENT",
+      "params": {
+        "required_modes": [
+          "MUST",
+          "PROHIBIT",
+          "FAIL_CLOSED"
+        ]
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "MECHANISM_SWAP"
+      ]
+    },
+    {
+      "id": "FC06",
+      "check_type": "CONSUMER_CAPABILITY",
+      "params": {
+        "module": "scaffold.span_semantics",
+        "symbol": "require_typed_contract",
+        "mechanism_id": "TYPED_CONTRACT_BOUNDARY"
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "CONSUMER_MUTATION",
+        "MECHANISM_SWAP"
+      ]
+    },
+    {
+      "id": "FC07",
+      "check_type": "CONSUMER_INVOCATION",
+      "params": {
+        "module": "scaffold.span_semantics",
+        "symbol": "require_typed_contract"
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "CONSUMER_MUTATION",
+        "MECHANISM_SWAP"
+      ]
+    },
+    {
+      "id": "FC08",
+      "check_type": "FAILURE_MODE_GROUNDED",
+      "params": {
+        "terms": [
+          "contract"
+        ]
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "MECHANISM_SWAP",
+        "FALSIFIER_MUTATION"
+      ]
+    },
+    {
+      "id": "FC09",
+      "check_type": "CLAUSE_REFS_RESOLVE",
+      "params": {},
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "CLAUSE_MUTATION"
+      ]
+    },
+    {
+      "id": "FC10",
+      "check_type": "CEILING_CHECK",
+      "params": {},
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "CEILING_MUTATION",
+        "PROMOTION_MUTATION"
+      ]
+    }
+  ],
+  "clause_refs": [
+    "AMBP-E12-R018",
+    "AMBP-E12-R040",
+    "AMBP-E12-R053"
+  ],
+  "clause_alignment": [
+    {
+      "clause_id": "AMBP-E12-R018",
+      "clause_title": "Registry envelope 至少含 stable_id、asset_type、profile、revision、parent_digest、content_digest、state、source_refs、typed_edges、qualification/revoke 欄位與 authority_granted=false。",
+      "alignment": "條款要求與本件「typed envelope 與 schema 邊界」的原文證據相接：target owner/contract/revision, route, losses, ADR, test"
+    },
+    {
+      "clause_id": "AMBP-E12-R040",
+      "clause_title": "E12 contract v2 對齊 SUNF v3 Handoff 並補齊 KAF envelope、TypedEdge、EffectIntent/Attempt/Receipt、ExecutionGrant。",
+      "alignment": "條款要求與本件「typed envelope 與 schema 邊界」的原文證據相接：target owner/contract/revision, route, losses, ADR, test"
+    },
+    {
+      "clause_id": "AMBP-E12-R053",
+      "clause_title": "[R-E12-03] HandoffEnvelope v2 strict fields：HandoffEnvelope 必填 handoff_id/from_domain/to_domain/work_order_ref/aes_manifest_ref/subject_digest/scope_ref/scope_digest/contract_versions/ontology_version/mapped_types/records/inputs/outputs/evidence_refs/open_crs/requested_authority/authority_granted/issued_at/expires_at；domain 限八枚舉，ontology=GEN2_ONTOLOGY_V3，authority_granted=false，additionalProperties=false，known_aes_manifests 必需。",
+      "alignment": "條款要求與本件「typed envelope 與 schema 邊界」的原文證據相接：target owner/contract/revision, route, losses, ADR, test"
+    }
+  ],
+  "profile_application": {
+    "profile_id": "P-B03",
+    "profile_name": "法華經 T0262",
+    "routing_basis": "核實格僅限 profile 路由與契約口徑：方便／一乘／成佛／授記／圓滿映射至能力演化、Skill/Plugin/Stack/Profile/OS 與升格分離。",
+    "scope_note": "任務驗收、能力成熟與正式資格分欄；候選能力不得自批升格或覆蓋既有權威。",
+    "application": "本句「target owner/contract/revision, route, losses, ADR, test」只支持「typed envelope 與 schema 邊界」在 P-B03 路由契約內的候選解碼，不支持原典全文語義完備或正式產品資格。"
+  },
+  "cross_book_binding": {
+    "profile_cell": "P-B03",
+    "profile_cell_status": "VERIFIED",
+    "profile_cell_quote_sha256": "8a1403dd855997a7e9b45c86d1561013bcd44f8b90e9c43775997327772584ce",
+    "profile_cell_source_line": 119,
+    "e12_products": [
+      "E12_CRE_DECODE_IR",
+      "E12_KAF_TYPED_CANDIDATE",
+      "E12_AMBP_CONTINUATION"
+    ],
+    "cross_book_note": "E12-CRE 輸出 typed candidate；E12-KAF envelope/schema_ref；AMBP-R018/R055 要求 typed fields。"
+  },
+  "sunf_hmgf_binding": {
+    "sunf_requirement_ids": [
+      "AMBP-SUNF-R010",
+      "AMBP-SUNF-R018",
+      "AMBP-SUNF-R055"
+    ],
+    "overlap_reasons": {
+      "AMBP-SUNF-R010": "typed envelope 與 schema 邊界 → 契約 WorkOrder 必須由 Owner/AES-EAG -> SUNF 承載；native carrier=WorkOrder (SUNF) + AES DispatchTicket/ExecutionGrant；schema/field=HandoffEnvelope.work_order_ref; WorkP",
+      "AMBP-SUNF-R018": "typed envelope 與 schema 邊界 → 不變量 INV-02「表示不等於外部事實」必須由 SUNF-VNMCE/SUNDF + CKRS evidence 強制；gate=SourceSpan/Evidence axes + manifest recompute；原 traceability status=PARTIAL_LOCAL_GATE，不得把 loc",
+      "AMBP-SUNF-R055": "typed envelope 與 schema 邊界 → HandoffEnvelope v3：必須綁 aes_manifest_ref、ontology_version=GEN2_ONTOLOGY_V3、scope/digest/version/TTL/mapped_types、authority_granted=false；不得夾帶 grant/lease 或未知欄位。"
+    },
+    "boundary_assertions": {
+      "authority_granted": false,
+      "runtime_effect_granted": false,
+      "creates_second_runtime": false,
+      "external_publication": false,
+      "claim_ceiling": "TEST_ENV_ONLY",
+      "track1_shadow_measurement": "NOT_RUN_BY_TRACK2"
+    },
+    "handoff_contract": {
+      "ontology_version": "GEN2_ONTOLOGY_V3",
+      "ttl_seconds": 86400,
+      "mapped_types": [
+        "E12_DECODE_CANDIDATE",
+        "E12_SPAN_RECEIPT",
+        "E12_SEMANTIC_GATE_RECEIPT"
+      ],
+      "authority_granted": false,
+      "track2_does_not_run_shadow": true
+    }
+  },
+  "value_field_guard": {
+    "applicable": false,
+    "clause_refs": [],
+    "k0_floor": null,
+    "utility_override_forbidden": null,
+    "authority_backing_forbidden": null,
+    "philosophy_religion_authority_weight": 0,
+    "dynamics_crosswalk_checked": null,
+    "names_are_not_dynamics": true,
+    "dynamics_crosswalk": null,
+    "deduction_rules": [],
+    "gate_fail_on_absence": true,
+    "reviewer_fail_rule": "Reviewer must fail any supply item that uses value-field/德勢 terms without this guard or uses them as authority/promotion."
+  },
+  "trace": {
+    "source_to_mechanism": {
+      "source_locator": "source/12-EDD_12經統一工程解碼字典_藍圖.md:L171-L171",
+      "quote_sha256": "aacb6eeb52c603893e46e25b22e19a473d7231e20b567c575ea9f94ccaef2900",
+      "fragments": [
+        "target owner/contract/revision, route, losses, ADR, test",
+        "對應既有能力，拒絕第二 authority"
+      ],
+      "mechanism_id": "TYPED_CONTRACT_BOUNDARY",
+      "consumer_id": "require_typed_contract"
+    },
+    "mechanism_to_consumer": {
+      "consumer_module": "scaffold.span_semantics",
+      "consumer_symbol": "require_typed_contract",
+      "capability": "TYPED_CONTRACT_BOUNDARY"
+    },
+    "consumer_to_receipt": "ledger/RECEIPTS.jsonl#GATE-V2-CAND-E12V2-026"
+  },
+  "oracle_frozen_before_run": true,
+  "self_proof_forbidden": true,
+  "revision": 1,
+  "epistemic_state": "CANDIDATE",
+  "promotion_state": "CANDIDATE_ONLY",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "promotion_claim_ceiling": "DESIGN_ONLY",
+  "owner_acceptance": "PENDING_OWNER",
+  "dual_promotion_allowed": false,
+  "authority_granted": false,
+  "release_eligible": false,
+  "formal_qualification": false,
+  "production_release": false,
+  "shadow_only": true,
+  "track2_shadow_measurement": "NOT_RUN_BY_TRACK2",
+  "track2_interception": "NOT_RUN_BY_TRACK2",
+  "g4_anchor_status": "NO_EXTERNAL_ANCHOR",
+  "consumer_input_projection": {
+    "candidate_id": "CAND-E12V2-026",
+    "profile_id": "P-B03",
+    "mechanism_id": "TYPED_CONTRACT_BOUNDARY",
+    "claim_ceiling": "TEST_ENV_ONLY",
+    "declared_claim_ceiling": "DESIGN_ONLY",
+    "owner_acceptance": "PENDING_OWNER",
+    "dual_promotion_allowed": false,
+    "authority_granted": false,
+    "release_eligible": false,
+    "formal_qualification": false,
+    "production_release": false,
+    "epistemic_state": "CANDIDATE",
+    "promotion_state": "CANDIDATE_ONLY",
+    "revision": 1,
+    "quotes_fingerprint": "aacb6eeb52c603893e46e25b22e19a473d7231e20b567c575ea9f94ccaef2900",
+    "policy_context": {
+      "creates_second_runtime": false,
+      "creates_second_registry": false,
+      "creates_second_scheduler": false,
+      "self_approves_release": false
+    },
+    "rights_context": {
+      "private_raw_embedded": false,
+      "rights_ref": "LOCAL_PINNED_SOURCE_TEST_ENV_ONLY",
+      "public_release": false
+    },
+    "revision_context": {
+      "overwrites_prior_record": false,
+      "parent_digest": null,
+      "atomic_pointer_update": true
+    },
+    "lineage_context": {
+      "typed_edges": [
+        {
+          "from": "source:P-B03",
+          "to": "CAND-E12V2-026",
+          "type": "supports_candidate"
+        }
+      ],
+      "reverse_stale_closure": true,
+      "revoked_lease_blocks_new_effects": true
+    },
+    "effect_context": {
+      "state": "NOT_APPLIED",
+      "unique_effect_id": true,
+      "readback_required": true,
+      "retry_on_unknown": false,
+      "safe_hold": true,
+      "retry_count": 0
+    },
+    "multi_kernel_context": {
+      "slots": [
+        {
+          "lease_id": "LEASE-P-B03",
+          "owner": "E12-TRACK2",
+          "receiver": "TRACK1_SHADOW_INTAKE"
+        }
+      ],
+      "slot_drift": false,
+      "multiple_writes": false,
+      "revoked_or_expired_blocked": true
+    },
+    "resource_context": {
+      "priority_order": [
+        "verified_profile",
+        "typed_deferral",
+        "research_only"
+      ],
+      "reservation_atomic": true,
+      "timeout_is_safe_hold": true,
+      "unknown_is_not_success": true,
+      "budget_units": 0
+    },
+    "federation_context": {
+      "local_autonomy": true,
+      "requires_receiver_admission": true,
+      "rights_union_forbidden": true,
+      "disconnected_scope": "NO_DEAL",
+      "no_global_omniscience_claim": true
+    },
+    "procedure_context": {
+      "initial_state": "OBSERVED",
+      "transitions": [
+        {
+          "from": "OBSERVED",
+          "to": "VERIFIED",
+          "guard": "span_digest_ok"
+        }
+      ],
+      "invariant": "candidate_never_grants_authority",
+      "compensation_is_not_undo": true,
+      "readback_observed": true
+    },
+    "math_context": {
+      "domain": "pinned_source_span",
+      "codomain": "typed_mechanism_candidate",
+      "assumptions": [
+        "source_bytes_match_open_pin",
+        "profile_is_verified_route"
+      ],
+      "qualification": "CANDIDATE",
+      "q_profile_isolation": true
+    },
+    "handoff_context": {
+      "ontology_version": "GEN2_ONTOLOGY_V3",
+      "authority_granted": false,
+      "mapped_types": [
+        "E12_DECODE_CANDIDATE"
+      ],
+      "ttl_seconds": 86400,
+      "track2_does_not_run_shadow": true
+    },
+    "evidence_context": {
+      "independent_sources": [
+        "pinned:P-B03",
+        "clause_library_sealed"
+      ],
+      "counterevidence_checked": true,
+      "strong_anchor": false
+    }
+  },
+  "generated_at_utc": "2026-12-28T16:12:36.290904Z",
+  "gate_version": "E12-TRACK2-SEMANTIC-GATE/2.0.0",
+  "supersedes": {
+    "prior_supply_manifest": "track2-e12-decode-2026-12-28/supply/SUPPLY-MANIFEST.json",
+    "prior_supply_manifest_sha256": "91d8eba53dc2be8405ff1f5e60c908e4e508582512f57d1d53fdca733cb6f20b",
+    "prior_supply_receipt_sha256": "a3ad863231c7f84fd9c5bdbc4dfe874affe526332d1ccdf228d5210cc9fca8e4",
+    "v1_preserved": true,
+    "v1_status_after_supersede": "SUPERSEDED_BY_V2",
+    "v1_shadow_usage_scope": "TRACK1_SHADOW_PIPELINE_SMOKE_ONLY"
+  }
+}

@@ -1,0 +1,456 @@
+{
+  "schema_version": 3,
+  "kind": "E12_TRACK2_11PLUS1_COVERAGE_V3",
+  "generated_at_utc": "2026-12-29T01:58:53.057331Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "sealed_coverage_ref": {
+    "path": "../track2-e12-decode-2026-12-28/decoded-ambp/BATCH-01_11PLUS1_COVERAGE.json",
+    "sha256": "a71a49bd7d609d64b0062dc395e0767d9826ac5fd66c36b43b3897a4a43f2e86"
+  },
+  "summaries": {
+    "total_cells": 12,
+    "verified_cells": 8,
+    "typed_deferral_cells": 4,
+    "unprocessed_cells": 0,
+    "all_cells_explicitly_addressed": true,
+    "all_verified_cells_have_items": true,
+    "all_verified_items_five_of_five": true,
+    "denominator_statement": "8/12 verified (route contract only) + 4/12 typed deferral; verified 8/12 remain the applicable supply-producing denominator."
+  },
+  "five_field_columns": [
+    "quote",
+    "decoded_mechanism",
+    "consumer",
+    "failure_modes",
+    "falsifiable_conditions"
+  ],
+  "cells": [
+    {
+      "profile_id": "P-B01",
+      "source_name_and_version": "金剛經 T0235",
+      "cell_status": "VERIFIED",
+      "verified_scope": "PROFILE_ROUTING_AND_CONTRACT_ONLY_NOT_FULL_ORIGINAL_TEXT",
+      "supply_item_count": 7,
+      "candidate_ids": [
+        "CAND-E12V3-001",
+        "CAND-E12V3-002",
+        "CAND-E12V3-003",
+        "CAND-E12V3-004",
+        "CAND-E12V3-005",
+        "CAND-E12V3-006",
+        "CAND-E12V3-007"
+      ],
+      "mechanisms": {
+        "NON_EQUIVALENCE_GUARD": 3,
+        "AUTHORITY_SEPARATION": 2,
+        "PROFILE_NAMESPACE_ROUTING": 1,
+        "RIGHTS_PRIVATE_ISOLATION": 1
+      },
+      "five_field_coverage": {
+        "items_total": 7,
+        "field_counts": {
+          "quote": 7,
+          "mechanism": 7,
+          "consumer": 7,
+          "failure_modes": 7,
+          "falsifiable_conditions": 7
+        },
+        "five_of_five_items": 7,
+        "all_items_five_of_five": true
+      },
+      "coverage_state": "ITEMS_FIVE_FIELD_COMPLETE",
+      "unprocessed_empty_cell": false
+    },
+    {
+      "profile_id": "P-B02",
+      "source_name_and_version": "根本中頌 T1564 根頌與註分開",
+      "cell_status": "VERIFIED",
+      "verified_scope": "PROFILE_ROUTING_AND_CONTRACT_ONLY_NOT_FULL_ORIGINAL_TEXT",
+      "supply_item_count": 9,
+      "candidate_ids": [
+        "CAND-E12V3-008",
+        "CAND-E12V3-009",
+        "CAND-E12V3-010",
+        "CAND-E12V3-011",
+        "CAND-E12V3-012",
+        "CAND-E12V3-013",
+        "CAND-E12V3-014",
+        "CAND-E12V3-015",
+        "CAND-E12V3-016"
+      ],
+      "mechanisms": {
+        "PROFILE_NAMESPACE_ROUTING": 1,
+        "RESEARCH_CANDIDATE_ONLY": 3,
+        "FAIL_CLOSED_EVIDENCE": 1,
+        "EFFECT_RECONCILIATION": 1,
+        "JIT_RESOURCE_PRIORITY": 1,
+        "SOURCE_SPAN_BINDING": 1,
+        "APPEND_ONLY_LINEAGE": 1
+      },
+      "five_field_coverage": {
+        "items_total": 9,
+        "field_counts": {
+          "quote": 9,
+          "mechanism": 9,
+          "consumer": 9,
+          "failure_modes": 9,
+          "falsifiable_conditions": 9
+        },
+        "five_of_five_items": 9,
+        "all_items_five_of_five": true
+      },
+      "coverage_state": "ITEMS_FIVE_FIELD_COMPLETE",
+      "unprocessed_empty_cell": false
+    },
+    {
+      "profile_id": "P-B03",
+      "source_name_and_version": "法華經 T0262",
+      "cell_status": "VERIFIED",
+      "verified_scope": "PROFILE_ROUTING_AND_CONTRACT_ONLY_NOT_FULL_ORIGINAL_TEXT",
+      "supply_item_count": 31,
+      "candidate_ids": [
+        "CAND-E12V3-017",
+        "CAND-E12V3-018",
+        "CAND-E12V3-019",
+        "CAND-E12V3-020",
+        "CAND-E12V3-021",
+        "CAND-E12V3-022",
+        "CAND-E12V3-023",
+        "CAND-E12V3-024",
+        "CAND-E12V3-025",
+        "CAND-E12V3-026",
+        "CAND-E12V3-027",
+        "CAND-E12V3-028",
+        "CAND-E12V3-029",
+        "CAND-E12V3-030",
+        "CAND-E12V3-031",
+        "CAND-E12V3-032",
+        "CAND-E12V3-033",
+        "CAND-E12V3-034",
+        "CAND-E12V3-035",
+        "CAND-E12V3-036",
+        "CAND-E12V3-037",
+        "CAND-E12V3-038",
+        "CAND-E12V3-039",
+        "CAND-E12V3-040",
+        "CAND-E12V3-041",
+        "CAND-E12V3-042",
+        "CAND-E12V3-043",
+        "CAND-E12V3-044",
+        "CAND-E12V3-045",
+        "CAND-E12V3-046",
+        "CAND-E12V3-047"
+      ],
+      "mechanisms": {
+        "NON_EQUIVALENCE_GUARD": 2,
+        "RESEARCH_CANDIDATE_ONLY": 2,
+        "FALSIFIABLE_ORACLE": 3,
+        "FAIL_CLOSED_EVIDENCE": 14,
+        "PROMOTION_SEPARATION": 2,
+        "SOURCE_SPAN_BINDING": 1,
+        "APPEND_ONLY_LINEAGE": 3,
+        "AUTHORITY_SEPARATION": 1,
+        "PROFILE_NAMESPACE_ROUTING": 3
+      },
+      "five_field_coverage": {
+        "items_total": 31,
+        "field_counts": {
+          "quote": 31,
+          "mechanism": 31,
+          "consumer": 31,
+          "failure_modes": 31,
+          "falsifiable_conditions": 31
+        },
+        "five_of_five_items": 31,
+        "all_items_five_of_five": true
+      },
+      "coverage_state": "ITEMS_FIVE_FIELD_COMPLETE",
+      "unprocessed_empty_cell": false
+    },
+    {
+      "profile_id": "P-B04",
+      "source_name_and_version": "華嚴經 T0279",
+      "cell_status": "VERIFIED",
+      "verified_scope": "PROFILE_ROUTING_AND_CONTRACT_ONLY_NOT_FULL_ORIGINAL_TEXT",
+      "supply_item_count": 18,
+      "candidate_ids": [
+        "CAND-E12V3-048",
+        "CAND-E12V3-049",
+        "CAND-E12V3-050",
+        "CAND-E12V3-051",
+        "CAND-E12V3-052",
+        "CAND-E12V3-053",
+        "CAND-E12V3-054",
+        "CAND-E12V3-055",
+        "CAND-E12V3-056",
+        "CAND-E12V3-057",
+        "CAND-E12V3-058",
+        "CAND-E12V3-059",
+        "CAND-E12V3-060",
+        "CAND-E12V3-061",
+        "CAND-E12V3-062",
+        "CAND-E12V3-063",
+        "CAND-E12V3-064",
+        "CAND-E12V3-065"
+      ],
+      "mechanisms": {
+        "HOLON_FEDERATION": 11,
+        "AUTHORITY_SEPARATION": 1,
+        "NON_EQUIVALENCE_GUARD": 2,
+        "RIGHTS_PRIVATE_ISOLATION": 1,
+        "VALUE_FIELD_GOVERNANCE": 3
+      },
+      "five_field_coverage": {
+        "items_total": 18,
+        "field_counts": {
+          "quote": 18,
+          "mechanism": 18,
+          "consumer": 18,
+          "failure_modes": 18,
+          "falsifiable_conditions": 18
+        },
+        "five_of_five_items": 18,
+        "all_items_five_of_five": true
+      },
+      "coverage_state": "ITEMS_FIVE_FIELD_COMPLETE",
+      "unprocessed_empty_cell": false
+    },
+    {
+      "profile_id": "P-B05",
+      "source_name_and_version": "心經 T0251",
+      "cell_status": "VERIFIED",
+      "verified_scope": "PROFILE_ROUTING_AND_CONTRACT_ONLY_NOT_FULL_ORIGINAL_TEXT",
+      "supply_item_count": 9,
+      "candidate_ids": [
+        "CAND-E12V3-066",
+        "CAND-E12V3-067",
+        "CAND-E12V3-068",
+        "CAND-E12V3-069",
+        "CAND-E12V3-070",
+        "CAND-E12V3-071",
+        "CAND-E12V3-072",
+        "CAND-E12V3-073",
+        "CAND-E12V3-074"
+      ],
+      "mechanisms": {
+        "FSM_PROC": 1,
+        "NON_EQUIVALENCE_GUARD": 2,
+        "RECEIVER_CONSUMER_BINDING": 1,
+        "TYPED_CONTRACT_BOUNDARY": 4,
+        "REVERSE_TRACEABILITY": 1
+      },
+      "five_field_coverage": {
+        "items_total": 9,
+        "field_counts": {
+          "quote": 9,
+          "mechanism": 9,
+          "consumer": 9,
+          "failure_modes": 9,
+          "falsifiable_conditions": 9
+        },
+        "five_of_five_items": 9,
+        "all_items_five_of_five": true
+      },
+      "coverage_state": "ITEMS_FIVE_FIELD_COMPLETE",
+      "unprocessed_empty_cell": false
+    },
+    {
+      "profile_id": "P-B06",
+      "source_name_and_version": "金剛頂經 T0865",
+      "cell_status": "VERIFIED",
+      "verified_scope": "PROFILE_ROUTING_AND_CONTRACT_ONLY_NOT_FULL_ORIGINAL_TEXT",
+      "supply_item_count": 16,
+      "candidate_ids": [
+        "CAND-E12V3-075",
+        "CAND-E12V3-076",
+        "CAND-E12V3-077",
+        "CAND-E12V3-078",
+        "CAND-E12V3-079",
+        "CAND-E12V3-080",
+        "CAND-E12V3-081",
+        "CAND-E12V3-082",
+        "CAND-E12V3-083",
+        "CAND-E12V3-084",
+        "CAND-E12V3-085",
+        "CAND-E12V3-086",
+        "CAND-E12V3-087",
+        "CAND-E12V3-088",
+        "CAND-E12V3-089",
+        "CAND-E12V3-090"
+      ],
+      "mechanisms": {
+        "EFFECT_RECONCILIATION": 13,
+        "FSM_PROC": 1,
+        "RECEIVER_CONSUMER_BINDING": 1,
+        "APPEND_ONLY_LINEAGE": 1
+      },
+      "five_field_coverage": {
+        "items_total": 16,
+        "field_counts": {
+          "quote": 16,
+          "mechanism": 16,
+          "consumer": 16,
+          "failure_modes": 16,
+          "falsifiable_conditions": 16
+        },
+        "five_of_five_items": 16,
+        "all_items_five_of_five": true
+      },
+      "coverage_state": "ITEMS_FIVE_FIELD_COMPLETE",
+      "unprocessed_empty_cell": false
+    },
+    {
+      "profile_id": "P-B07",
+      "source_name_and_version": "楞嚴經 T0945",
+      "cell_status": "TYPED_DEFERRAL",
+      "verified_scope": "TYPED_DEFERRAL_NO_VERIFIED_SUPPLY",
+      "supply_item_count": 0,
+      "five_field_coverage": {
+        "items_total": 0,
+        "downgraded_by_typed_deferral": true,
+        "unprocessed_empty_cell": false
+      },
+      "deferral_reason": "僅有解碼字典附錄段落，不是釘版 canonical T0945 edition bytes；缺權利參照與逐項本文 span，AFC loc=UNBOUND。",
+      "trigger": "Owner OH-05 綁定 canonical T0945 edition bytes、digest、rights_ref、逐項 span 與逐字 quote 校驗；在此之前維持 typed deferral。",
+      "deadline": "2027-01-15",
+      "coverage_state": "EXPLICIT_TYPED_DEFERRAL"
+    },
+    {
+      "profile_id": "P-B08",
+      "source_name_and_version": "大妙金剛經 T0965（全稱/異版核定）",
+      "cell_status": "VERIFIED",
+      "verified_scope": "PROFILE_ROUTING_AND_CONTRACT_ONLY_NOT_FULL_ORIGINAL_TEXT",
+      "supply_item_count": 8,
+      "candidate_ids": [
+        "CAND-E12V3-091",
+        "CAND-E12V3-092",
+        "CAND-E12V3-093",
+        "CAND-E12V3-094",
+        "CAND-E12V3-095",
+        "CAND-E12V3-096",
+        "CAND-E12V3-097",
+        "CAND-E12V3-098"
+      ],
+      "mechanisms": {
+        "HOLON_FEDERATION": 1,
+        "TYPED_EDGE_STALE_CLOSURE": 1,
+        "AUTHORITY_SEPARATION": 1,
+        "MULTI_KERNEL_SLOT_LEASE": 5
+      },
+      "five_field_coverage": {
+        "items_total": 8,
+        "field_counts": {
+          "quote": 8,
+          "mechanism": 8,
+          "consumer": 8,
+          "failure_modes": 8,
+          "falsifiable_conditions": 8
+        },
+        "five_of_five_items": 8,
+        "all_items_five_of_five": true
+      },
+      "coverage_state": "ITEMS_FIVE_FIELD_COMPLETE",
+      "unprocessed_empty_cell": false
+    },
+    {
+      "profile_id": "P-D09",
+      "source_name_and_version": "太乙金華宗旨（edition missing）",
+      "cell_status": "TYPED_DEFERRAL",
+      "verified_scope": "TYPED_DEFERRAL_NO_VERIFIED_SUPPLY",
+      "supply_item_count": 0,
+      "five_field_coverage": {
+        "items_total": 0,
+        "downgraded_by_typed_deferral": true,
+        "unprocessed_empty_cell": false
+      },
+      "deferral_reason": "來源版次 MISSING；本地僅有 profile 路由列與二手解碼討論，無 canonical edition、權利與 span。",
+      "trigger": "來源版本、授權、digest 與逐字 span 綁入 rights registry 並通過核對；在此之前維持 typed deferral。",
+      "deadline": "2027-01-15",
+      "coverage_state": "EXPLICIT_TYPED_DEFERRAL"
+    },
+    {
+      "profile_id": "P-D10",
+      "source_name_and_version": "皇極經世書（edition missing）",
+      "cell_status": "TYPED_DEFERRAL",
+      "verified_scope": "TYPED_DEFERRAL_NO_VERIFIED_SUPPLY",
+      "supply_item_count": 0,
+      "five_field_coverage": {
+        "items_total": 0,
+        "downgraded_by_typed_deferral": true,
+        "unprocessed_empty_cell": false
+      },
+      "deferral_reason": "來源版次 MISSING 且無 canonical edition bytes；只可保留數表結構候選，不能綁定逐字 span 或權利。",
+      "trigger": "canonical edition/digest/rights 與至少一條已核對 quote-evidence span；在此之前維持 typed deferral。",
+      "deadline": "2027-01-15",
+      "coverage_state": "EXPLICIT_TYPED_DEFERRAL"
+    },
+    {
+      "profile_id": "P-D11",
+      "source_name_and_version": "道德經（edition missing）；V5.5 provisional",
+      "cell_status": "TYPED_DEFERRAL",
+      "verified_scope": "TYPED_DEFERRAL_NO_VERIFIED_SUPPLY",
+      "supply_item_count": 0,
+      "five_field_coverage": {
+        "items_total": 0,
+        "downgraded_by_typed_deferral": true,
+        "unprocessed_empty_cell": false
+      },
+      "deferral_reason": "本地有 V5.5 解碼藍圖/詞表，但它是解碼藍圖非 canonical 道德經 edition，且 rights/license 與逐字本文 span 未綁定；不能冒充 edition。",
+      "trigger": "綁定 canonical P-D11 edition bytes/digest/rights/license，並把 V5.5 暫定 crosswalk 與逐字 span 對齊；在此之前維持 typed deferral。",
+      "deadline": "2027-01-15",
+      "coverage_state": "EXPLICIT_TYPED_DEFERRAL"
+    },
+    {
+      "profile_id": "P-S12",
+      "source_name_and_version": "現代數理研究域 +1（非第十二經）",
+      "cell_status": "VERIFIED",
+      "verified_scope": "PROFILE_ROUTING_AND_CONTRACT_ONLY_NOT_FULL_ORIGINAL_TEXT",
+      "supply_item_count": 17,
+      "candidate_ids": [
+        "CAND-E12V3-099",
+        "CAND-E12V3-100",
+        "CAND-E12V3-101",
+        "CAND-E12V3-102",
+        "CAND-E12V3-103",
+        "CAND-E12V3-104",
+        "CAND-E12V3-105",
+        "CAND-E12V3-106",
+        "CAND-E12V3-107",
+        "CAND-E12V3-108",
+        "CAND-E12V3-109",
+        "CAND-E12V3-110",
+        "CAND-E12V3-111",
+        "CAND-E12V3-112",
+        "CAND-E12V3-113",
+        "CAND-E12V3-114",
+        "CAND-E12V3-115"
+      ],
+      "mechanisms": {
+        "MATH_DOMAIN_GUARD": 5,
+        "CLAIM_CEILING_GUARD": 1,
+        "NON_EQUIVALENCE_GUARD": 3,
+        "JIT_RESOURCE_PRIORITY": 1,
+        "RESEARCH_CANDIDATE_ONLY": 3,
+        "INDEPENDENT_EVIDENCE_QUORUM": 1,
+        "SOURCE_SPAN_BINDING": 1,
+        "AUTHORITY_SEPARATION": 1,
+        "VALUE_FIELD_GOVERNANCE": 1
+      },
+      "five_field_coverage": {
+        "items_total": 17,
+        "field_counts": {
+          "quote": 17,
+          "mechanism": 17,
+          "consumer": 17,
+          "failure_modes": 17,
+          "falsifiable_conditions": 17
+        },
+        "five_of_five_items": 17,
+        "all_items_five_of_five": true
+      },
+      "coverage_state": "ITEMS_FIVE_FIELD_COMPLETE",
+      "unprocessed_empty_cell": false
+    }
+  ],
+  "unprocessed_cells": []
+}

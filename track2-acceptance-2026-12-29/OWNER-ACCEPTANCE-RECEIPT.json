@@ -1,0 +1,154 @@
+{
+  "schema": "E12-TRACK2-OWNER-ACCEPTANCE-RECEIPT/1",
+  "schema_version": 1,
+  "kind": "E12_TRACK2_OWNER_ACCEPTANCE_RECEIPT",
+  "recorded_at_utc": "2026-12-29T03:17:46Z",
+  "recorded_at_local": "2026-12-29T11:17:46+08:00",
+  "owner": "Owner (user)",
+  "owner_decision": "ACCEPT",
+  "owner_acceptance": "ACCEPTED_2026-12-29",
+  "owner_acceptance_status": "OWNER_ACCEPTED_CLOSURE_CLOSED",
+  "owner_acceptance_date": "2026-12-29",
+  "owner_acceptance_date_timezone": "Asia/Taipei",
+  "owner_acceptance_time_basis": "Owner instruction dated 2026-12-29; exact clock time not supplied, recorded_at_utc is acceptance-intake time.",
+  "owner_quote": "收尾定案（Owner 2026-12-29 接受軌二 closure 結案；授權上推公開 repo）：只做接受入帳、上推與關閉，不做新施工/修補/驗證（上推前必要安全掃描與讀回除外）。",
+  "previous_owner_acceptance": "PENDING_OWNER",
+  "owner_acceptance_changed_from": "PENDING_OWNER",
+  "owner_acceptance_changed_to": "ACCEPTED_2026-12-29",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "accepted_object": {
+    "closure_session": "track2-closure-2026-12-29",
+    "closure_manifest_path": "track2-closure-2026-12-29/seal/SEAL-MANIFEST.json",
+    "closure_manifest_sha256": "21ac208f42bc31920ca6462bbee90343948c816b7c509038b15e5fe3a3277141",
+    "closure_tree_sha256": "4a8b0757bad4c73a4032d0157aa3f885844ebf11e00721a791d472fed0d56b82",
+    "sealed_file_count": 698,
+    "sealed_total_bytes": 15538529,
+    "sealed_body_unchanged_at_acceptance": true,
+    "must_pass": {
+      "total": 33,
+      "passed": 33,
+      "failed": 0,
+      "ref": "track2-closure-2026-12-29/control/MUST-PASS-RESULTS.json"
+    },
+    "external_review": {
+      "verdict": "ACCEPT",
+      "blocking_finding_count": 0,
+      "ref": "track2-closure-2026-12-29/review/EXTERNAL-SECOND-SEAT-REVIEW.json"
+    },
+    "supply_raw_valid_count": 115,
+    "supply_effective_n": 83,
+    "concept_alignment": {
+      "matched": 29,
+      "no_concept_match": 86,
+      "items": 115
+    }
+  },
+  "status_lines_synced_via": "track2-acceptance-2026-12-29/status-sync/ (copies only; original sealed closure bytes unchanged)",
+  "typed_limits_unchanged": [
+    {
+      "id": "G4_NO_STRONG_ANCHOR",
+      "status": "UNCHANGED_DESIGN_ONLY",
+      "detail": "3 NO_STRONG_ANCHOR + 1 STRONG_ANCHOR_REFERENCE_ONLY; dual_promotion_allowed=false; G4 owner countersign remains PENDING_OWNER."
+    },
+    {
+      "id": "FORMAL_166_AC_NOT_RUN",
+      "status": "UNCHANGED",
+      "detail": "166 AMBP AC baseline remains NOT_RUN; 35 Track2-scoped local checks PASS separately; not formal product acceptance."
+    },
+    {
+      "id": "SHADOW_BACKFLOW_0",
+      "status": "UNCHANGED",
+      "detail": "Track1 backflow reports received 0; NO_TRACK2_TARGET_BACKFLOW_OBSERVED; Track2 does not measure shadow or self-adjudicate false blocks."
+    },
+    {
+      "id": "FOUR_TYPED_DEFERRALS",
+      "status": "UNCHANGED",
+      "detail": "P-B07/P-D09/P-D10/P-D11 remain typed deferral; bound_to_verified=0; D2 NO_MAPPING=4/12."
+    },
+    {
+      "id": "V55_356_OF_360",
+      "status": "UNCHANGED",
+      "detail": "declared 360 vs actual 356; delta 4 not fabricated."
+    },
+    {
+      "id": "E1_PROMOTION_INELIGIBLE",
+      "status": "UNCHANGED",
+      "detail": "E1 real 12 groups + 4 drills completed; E1_PROMOTION_ELIGIBLE=false; no calibrated cross-family checker; native token cost UNKNOWN."
+    },
+    {
+      "id": "OPEN_HOLDS_12",
+      "status": "UNCHANGED",
+      "detail": "12 OPEN_HOLD remain open; 0 closed."
+    },
+    {
+      "id": "SAME_MODEL_BOUNDED_REVIEW",
+      "status": "UNCHANGED",
+      "detail": "External review is a different session/direct CLI using pinned deepseek-v4.1-flash; same-model bounded, not cross-family independent."
+    },
+    {
+      "id": "V3_CONNECTIVE_SKELETON_RESIDUAL",
+      "status": "UNCHANGED_DECLARED",
+      "detail": "template_shell_residual_count=0 under defined anti-template test; non-quoted connective skeletons disclosed as R-T2V3-08."
+    }
+  ],
+  "claim_ceiling_unchanged": true,
+  "sealed_evidence_body_modified": false,
+  "original_seal_manifest_unchanged": true,
+  "scope_authorized_by_this_acceptance": [
+    "acceptance accounting and closure closeout",
+    "public GitHub repo E12-SUNF-VNMCE push of track2 execution evidence/products/delivery",
+    "remote readback verification and receipt",
+    "pre-push safety secret scan and push readback"
+  ],
+  "not_authorized_by_this_acceptance": [
+    "AMBP_ASSEMBLY",
+    "SUNF_INITIAL_IMPLEMENTATION",
+    "ACC2_GEN2",
+    "DUAL_PROMOTION",
+    "FORMAL_QUALIFICATION_OR_RELEASE",
+    "NEW_SPEND_OR_PURCHASE",
+    "CREDENTIAL_REUSE_OUTSIDE_THIS_ONE_TIME_PUSH",
+    "COMMERCIAL_COURSE_SOURCE_ORIGINAL_PUBLICATION"
+  ],
+  "residual_ledger_ref": "track2-closure-2026-12-29/ledger/RESIDUAL-LEDGER.json",
+  "residual_summary": {
+    "prior_14": {
+      "closed": 7,
+      "carried": 7
+    },
+    "current_open_typed": 8,
+    "blocking_for_closure_exit": 0,
+    "note": "All declared typed/environmental/upstream limits remain recorded and unchanged; Owner acceptance closes the Track2 closure but does not convert DESIGN_ONLY into qualification or authorization for assembly/promotion/SUNF implementation."
+  },
+  "push_scope": {
+    "repo_name": "E12-SUNF-VNMCE",
+    "visibility": "public",
+    "owner_account": "shw097-team",
+    "repo_url": "https://github.com/shw097-team/E12-SUNF-VNMCE",
+    "base_main_commit_sha_at_acceptance": "547153cf6ed7ee6be2bc14a252a86b6c08dd05ce",
+    "push_mode": "ADDITIVE_OVERLAY_ON_EXISTING_PUBLIC_REPO_PRESERVE_HISTORY_AND_EXISTING_FILES",
+    "included_trees": [
+      "track2-full-2026-12-28/",
+      "track2-closure-2026-12-29/",
+      "track2-acceptance-2026-12-29/"
+    ],
+    "included_root_files": [
+      "README.md",
+      "PUSH-MANIFEST.json"
+    ],
+    "excluded": [
+      "Owner-supplied local credential file (path withheld from public repo; never copied/committed)",
+      "source/ (commercial course originals)",
+      "credentials/tokens/keys",
+      ".git internals of unrelated workspaces"
+    ],
+    "credential_handling": "Owner-supplied credential read in memory by the push process only; never printed, never written into any repo/artifact, never committed."
+  },
+  "evidence_refs": {
+    "closure_seal_reference": "control/CLOSURE-SEAL-REFERENCE.json",
+    "status_sync": "STATUS-SYNC.json",
+    "acceptance_addendum": "ACCEPTANCE-ADDENDUM.md",
+    "acceptance_seal_addendum": "ACCEPTANCE-SEAL-ADDENDUM.json"
+  }
+}

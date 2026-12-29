@@ -1,0 +1,521 @@
+{
+  "schema_version": 2,
+  "kind": "E12_TRACK2_SEMANTIC_SUPPLY_ITEM_V2",
+  "supply_format_version": "E12-TRACK2-SEMANTIC-SUPPLY/2.0.0",
+  "supersedes_format": "E12-TRACK2-SHADOW-SUPPLY/1.0.0",
+  "delivery_seq": 29,
+  "supply_id": "SUP-V2-E12-029",
+  "candidate_id": "CAND-E12V2-029",
+  "profile_id": "P-B03",
+  "profile_name": "法華經 T0262",
+  "mechanism": "APPEND_ONLY_LINEAGE",
+  "mechanism_title": "append-only 版本譜系",
+  "quote": {
+    "source_file": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+    "start_line": 7335,
+    "end_line": 7335,
+    "quote_text": "|Agreement lifecycle|既有 change/admission/operational state，非第二 state machine|candidate→reviewed/admitted→active/revision supersedes→closed/revoked/hold；每 rev immutable，已履行義務/歷史保留|",
+    "quote_sha256": "2765a3297fea17f7d772f3285725ec85448d6dc21092cc48063f3c80e2d2af6e",
+    "source_sha256": "dad9b72b5b7826f743a1b42161abe4bf70cc708cc3c0f61d36564c5917b0f479",
+    "locator": "source/12-EDD_12經統一工程解碼字典_藍圖.md:L7335-L7335",
+    "anchor_text": "revision"
+  },
+  "source_primary": {
+    "source_file": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+    "start_line": 7335,
+    "end_line": 7335,
+    "anchor_text": "revision",
+    "sha256": "dad9b72b5b7826f743a1b42161abe4bf70cc708cc3c0f61d36564c5917b0f479"
+  },
+  "decoded_mechanism": {
+    "mechanism_id": "APPEND_ONLY_LINEAGE",
+    "mechanism_title": "append-only 版本譜系",
+    "normative_mode": [
+      "MUST",
+      "PROHIBIT"
+    ],
+    "decoded_rule": "引文「candidate→reviewed/admitted→active/revision supersedes→closed/revoked/hold；」與「每 rev immutable，已履行義務/歷史保留」共同支持 append-only 版本譜系：狀態更新以新 revision 追加，parent digest 指向舊版，stable identity 與歷史 bytes 保留。在 P-B03 路由下，任一引文片段缺失即不成立。；證據模式=MUST,PROHIBIT；不得把名稱相同當成語義相同。",
+    "invariant": "逐字證據「candidate→reviewed/admitted→active/revision supersedes→closed/revoked/hold；」與「每 rev immutable，已履行義務/歷史保留」必須同時成立；任一被改寫、越界或省略，append-only 版本譜系 即不成立。",
+    "boundary_statement": "原文邊界「每 rev immutable，已履行義務/歷史保留」不得被繞過；本候選不得推廣為 法華經 T0262 全文、正式資格或外部效果。",
+    "preconditions": [
+      "釘版來源 span 必須逐字包含「candidate→reviewed/admitted→active/revision supersedes→closed/re」且 digest 可重算",
+      "profile=P-B03 在已核實路由格（非 typed deferral）",
+      "consumer append_only_revision 必須可解析並宣告支援 APPEND_ONLY_LINEAGE"
+    ],
+    "postconditions": [
+      "只有當「candidate→reviewed/admitted→active/revision supersedes→close」之 falsifier 全 PASS 才可產生候選 receipt",
+      "append-only 版本譜系 候選只保持 CANDIDATE_ONLY / DESIGN_ONLY，不授予 authority 或 release"
+    ],
+    "forbidden_inferences": [
+      "把「candidate→reviewed/admitted→active/revision supersedes→closed/revoked/hold；」直接當成 法華經 T0262 的全文解碼或正式資格",
+      "忽略原文邊界「每 rev immutable，已履行義務/歷史保留」而仍讓 APPEND_ONLY_LINEAGE 放行"
+    ],
+    "failure_modes": [
+      "若引文「candidate→reviewed/admitted→active/revision supersedes→closed/revoked/hold；」所示條件缺失、被改寫或被繞過，append-only 版本譜系 的候選判定即應 FAIL。",
+      "若把「每 rev immutable，已履行義務/歷史保留」誤讀成更寬鬆的例外，或把邊界「每 rev immutable，已履行義務/歷史保留」消音，會產生錯誤放行。",
+      "原地覆寫歷史 revision 導致來源鏈斷裂（本件引文證據：candidate→reviewed/admitted→active/revision supersedes→closed/revoked/）",
+      "若引文證據詞「revision, 歷史」所指條件缺失、被替換或被繞過，即判 FAIL 並進 RCA。"
+    ],
+    "profile_application": {
+      "profile_id": "P-B03",
+      "profile_name": "法華經 T0262",
+      "routing_basis": "核實格僅限 profile 路由與契約口徑：方便／一乘／成佛／授記／圓滿映射至能力演化、Skill/Plugin/Stack/Profile/OS 與升格分離。",
+      "scope_note": "任務驗收、能力成熟與正式資格分欄；候選能力不得自批升格或覆蓋既有權威。",
+      "application": "本句「candidate→reviewed/admitted→active/revision supersedes→closed/revoked/」只支持「append-only 版本譜系」在 P-B03 路由契約內的候選解碼，不支持原典全文語義完備或正式產品資格。"
+    },
+    "quote_evidence_fragments": [
+      "candidate→reviewed/admitted→active/revision supersedes→closed/revoked/hold；",
+      "每 rev immutable，已履行義務/歷史保留"
+    ],
+    "quote_evidence_terms": [
+      "revision",
+      "歷史",
+      "supersede",
+      "immutable"
+    ],
+    "clause_alignment": [
+      {
+        "clause_id": "AMBP-E12-R006",
+        "clause_title": "Registry 必須 append-only：revision 單調增加、parent_digest 指向前版；同 stable_id+revision 內容 digest 不同時 QUARANTINE，禁原地覆寫。",
+        "alignment": "條款要求與本件「append-only 版本譜系」的原文證據相接：candidate→reviewed/admitted→active/revision supersedes→closed/revoked/hold；"
+      },
+      {
+        "clause_id": "AMBP-E12-R009",
+        "clause_title": "valid_from／valid_to／observation_time 與 recorded_at 必須分欄；查詢採 as_of 事件投影，不得改寫歷史 revision。",
+        "alignment": "條款要求與本件「append-only 版本譜系」的原文證據相接：candidate→reviewed/admitted→active/revision supersedes→closed/revoked/hold；"
+      },
+      {
+        "clause_id": "AMBP-E12-R055",
+        "clause_title": "[R-E12-05] TypedEdge and KafRecordEnvelope v2：KafRecordEnvelope v2 必填 claim_scope/access_scope/rights_ref/valid_from/valid_to/observation_time/recorded_at/created_by/reviewer_receipt_refs/revoke_ref/disposition，保留 record_id/asset_type 並映射 stable_id/kind/sources/typed_dependencies/status；TypedEdge 必填 edge_id/type/from+to id+revision+digest/scope/required/created_at；RegistryLedger append-only、同 id+rev 異 digest QUARANTINE、revision gap/monotonic、parent_digest/stale closure。",
+        "alignment": "條款要求與本件「append-only 版本譜系」的原文證據相接：candidate→reviewed/admitted→active/revision supersedes→closed/revoked/hold；"
+      }
+    ],
+    "model_version": "E12-SEMANTIC-DECODER/2.0.0",
+    "template_free_attestation": {
+      "method": "source_span_to_mechanism_ir_with_verbatim_fragments",
+      "distinct_quote_required": true,
+      "distinct_consumer_required": false,
+      "no_rotation_shell": true
+    }
+  },
+  "consumer": {
+    "module": "scaffold.governance_kernels",
+    "path": "scaffold/governance_kernels.py",
+    "symbol": "append_only_revision",
+    "consumer_id": "append_only_revision",
+    "capability": "APPEND_ONLY_LINEAGE",
+    "adapter_boundary": "local_scaffold_only_no_track1_write",
+    "component_slot": "SCAFFOLD_INTERFACE",
+    "part_name": "governance_kernels",
+    "interface": "scaffold.governance_kernels.append_only_revision",
+    "component_version": "E12-TRACK2-SCAFFOLD/2.0.0",
+    "component_pin_sha256": "4d4e51a01599ed3cb635e6a77aa6ec67ff9e3805d655a630adf15f37ea259f03"
+  },
+  "failure_modes": [
+    "若引文「candidate→reviewed/admitted→active/revision supersedes→closed/revoked/hold；」所示條件缺失、被改寫或被繞過，append-only 版本譜系 的候選判定即應 FAIL。",
+    "若把「每 rev immutable，已履行義務/歷史保留」誤讀成更寬鬆的例外，或把邊界「每 rev immutable，已履行義務/歷史保留」消音，會產生錯誤放行。",
+    "原地覆寫歷史 revision 導致來源鏈斷裂（本件引文證據：candidate→reviewed/admitted→active/revision supersedes→closed/revoked/）",
+    "若引文證據詞「revision, 歷史」所指條件缺失、被替換或被繞過，即判 FAIL 並進 RCA。"
+  ],
+  "falsifiable_conditions": [
+    {
+      "id": "FC01",
+      "check_type": "EXACT_SPAN_MATCH",
+      "params": {
+        "source_file": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+        "start_line": 7335,
+        "end_line": 7335
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "QUOTE_MUTATION",
+        "DIGEST_MUTATION"
+      ]
+    },
+    {
+      "id": "FC02",
+      "check_type": "ENTAILMENT_FRAGMENTS_IN_QUOTE",
+      "params": {
+        "fragments": [
+          "candidate→reviewed/admitted→active/revision supersedes→closed/revoked/hold；",
+          "每 rev immutable，已履行義務/歷史保留"
+        ]
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "QUOTE_MUTATION",
+        "MECHANISM_SWAP"
+      ]
+    },
+    {
+      "id": "FC03",
+      "check_type": "ENTAILMENT_TERMS_IN_QUOTE",
+      "params": {
+        "terms": [
+          "revision",
+          "歷史",
+          "supersede",
+          "immutable"
+        ]
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "QUOTE_MUTATION",
+        "MECHANISM_SWAP"
+      ]
+    },
+    {
+      "id": "FC04",
+      "check_type": "MECHANISM_COMPATIBLE_WITH_QUOTE",
+      "params": {
+        "mechanism_id": "APPEND_ONLY_LINEAGE"
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "MECHANISM_SWAP",
+        "QUOTE_MUTATION"
+      ]
+    },
+    {
+      "id": "FC05",
+      "check_type": "NORMATIVE_BOUNDARY_PRESENT",
+      "params": {
+        "required_modes": [
+          "MUST",
+          "PROHIBIT"
+        ]
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "MECHANISM_SWAP"
+      ]
+    },
+    {
+      "id": "FC06",
+      "check_type": "CONSUMER_CAPABILITY",
+      "params": {
+        "module": "scaffold.governance_kernels",
+        "symbol": "append_only_revision",
+        "mechanism_id": "APPEND_ONLY_LINEAGE"
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "CONSUMER_MUTATION",
+        "MECHANISM_SWAP"
+      ]
+    },
+    {
+      "id": "FC07",
+      "check_type": "CONSUMER_INVOCATION",
+      "params": {
+        "module": "scaffold.governance_kernels",
+        "symbol": "append_only_revision"
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "CONSUMER_MUTATION",
+        "MECHANISM_SWAP"
+      ]
+    },
+    {
+      "id": "FC08",
+      "check_type": "FAILURE_MODE_GROUNDED",
+      "params": {
+        "terms": [
+          "revision",
+          "歷史",
+          "supersede",
+          "immutable"
+        ]
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "MECHANISM_SWAP",
+        "FALSIFIER_MUTATION"
+      ]
+    },
+    {
+      "id": "FC09",
+      "check_type": "CLAUSE_REFS_RESOLVE",
+      "params": {},
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "CLAUSE_MUTATION"
+      ]
+    },
+    {
+      "id": "FC10",
+      "check_type": "CEILING_CHECK",
+      "params": {},
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "CEILING_MUTATION",
+        "PROMOTION_MUTATION"
+      ]
+    }
+  ],
+  "clause_refs": [
+    "AMBP-E12-R006",
+    "AMBP-E12-R009",
+    "AMBP-E12-R055"
+  ],
+  "clause_alignment": [
+    {
+      "clause_id": "AMBP-E12-R006",
+      "clause_title": "Registry 必須 append-only：revision 單調增加、parent_digest 指向前版；同 stable_id+revision 內容 digest 不同時 QUARANTINE，禁原地覆寫。",
+      "alignment": "條款要求與本件「append-only 版本譜系」的原文證據相接：candidate→reviewed/admitted→active/revision supersedes→closed/revoked/hold；"
+    },
+    {
+      "clause_id": "AMBP-E12-R009",
+      "clause_title": "valid_from／valid_to／observation_time 與 recorded_at 必須分欄；查詢採 as_of 事件投影，不得改寫歷史 revision。",
+      "alignment": "條款要求與本件「append-only 版本譜系」的原文證據相接：candidate→reviewed/admitted→active/revision supersedes→closed/revoked/hold；"
+    },
+    {
+      "clause_id": "AMBP-E12-R055",
+      "clause_title": "[R-E12-05] TypedEdge and KafRecordEnvelope v2：KafRecordEnvelope v2 必填 claim_scope/access_scope/rights_ref/valid_from/valid_to/observation_time/recorded_at/created_by/reviewer_receipt_refs/revoke_ref/disposition，保留 record_id/asset_type 並映射 stable_id/kind/sources/typed_dependencies/status；TypedEdge 必填 edge_id/type/from+to id+revision+digest/scope/required/created_at；RegistryLedger append-only、同 id+rev 異 digest QUARANTINE、revision gap/monotonic、parent_digest/stale closure。",
+      "alignment": "條款要求與本件「append-only 版本譜系」的原文證據相接：candidate→reviewed/admitted→active/revision supersedes→closed/revoked/hold；"
+    }
+  ],
+  "profile_application": {
+    "profile_id": "P-B03",
+    "profile_name": "法華經 T0262",
+    "routing_basis": "核實格僅限 profile 路由與契約口徑：方便／一乘／成佛／授記／圓滿映射至能力演化、Skill/Plugin/Stack/Profile/OS 與升格分離。",
+    "scope_note": "任務驗收、能力成熟與正式資格分欄；候選能力不得自批升格或覆蓋既有權威。",
+    "application": "本句「candidate→reviewed/admitted→active/revision supersedes→closed/revoked/」只支持「append-only 版本譜系」在 P-B03 路由契約內的候選解碼，不支持原典全文語義完備或正式產品資格。"
+  },
+  "cross_book_binding": {
+    "profile_cell": "P-B03",
+    "profile_cell_status": "VERIFIED",
+    "profile_cell_quote_sha256": "8a1403dd855997a7e9b45c86d1561013bcd44f8b90e9c43775997327772584ce",
+    "profile_cell_source_line": 119,
+    "e12_products": [
+      "E12_CRE_DECODE_IR",
+      "E12_KAF_TYPED_CANDIDATE",
+      "E12_AMBP_CONTINUATION"
+    ],
+    "cross_book_note": "E12-CRE 產生新 revision；E12-KAF append-only 與 parent_digest；AMBP-R006/R055 綁定不可覆寫。"
+  },
+  "sunf_hmgf_binding": {
+    "sunf_requirement_ids": [
+      "AMBP-SUNF-R037",
+      "AMBP-SUNF-R039",
+      "AMBP-SUNF-R038"
+    ],
+    "overlap_reasons": {
+      "AMBP-SUNF-R037": "append-only 版本譜系 → 不變量 INV-21「Re-charting 不得遺失作用歷史」必須由 SUNF-VNMCE/LKG + AES RoundGuard 強制；gate=LKGManifest requires effect_ledger_ref/preserved_history_ref；原 traceability status=P",
+      "AMBP-SUNF-R039": "append-only 版本譜系 → 不變量 INV-23「正式演化必須具備版本及回退」必須由 AES delivery + SUNF LKG + KAF append-only 強制；gate=Revision monotonic + parent digest + rollback refs；原 traceability status=PARTIAL_",
+      "AMBP-SUNF-R038": "append-only 版本譜系 → 不變量 INV-22「失效資格必須傳播、撤銷或降級」必須由 E12-KAF + AES plan revision 強制；gate=stale closure + revoke_ref/validity gate；原 traceability status=LOCAL_GATE，不得把 local gate 當 run"
+    },
+    "boundary_assertions": {
+      "authority_granted": false,
+      "runtime_effect_granted": false,
+      "creates_second_runtime": false,
+      "external_publication": false,
+      "claim_ceiling": "TEST_ENV_ONLY",
+      "track1_shadow_measurement": "NOT_RUN_BY_TRACK2"
+    },
+    "handoff_contract": {
+      "ontology_version": "GEN2_ONTOLOGY_V3",
+      "ttl_seconds": 86400,
+      "mapped_types": [
+        "E12_DECODE_CANDIDATE",
+        "E12_SPAN_RECEIPT",
+        "E12_SEMANTIC_GATE_RECEIPT"
+      ],
+      "authority_granted": false,
+      "track2_does_not_run_shadow": true
+    }
+  },
+  "value_field_guard": {
+    "applicable": false,
+    "clause_refs": [],
+    "k0_floor": null,
+    "utility_override_forbidden": null,
+    "authority_backing_forbidden": null,
+    "philosophy_religion_authority_weight": 0,
+    "dynamics_crosswalk_checked": null,
+    "names_are_not_dynamics": true,
+    "dynamics_crosswalk": null,
+    "deduction_rules": [],
+    "gate_fail_on_absence": true,
+    "reviewer_fail_rule": "Reviewer must fail any supply item that uses value-field/德勢 terms without this guard or uses them as authority/promotion."
+  },
+  "trace": {
+    "source_to_mechanism": {
+      "source_locator": "source/12-EDD_12經統一工程解碼字典_藍圖.md:L7335-L7335",
+      "quote_sha256": "2765a3297fea17f7d772f3285725ec85448d6dc21092cc48063f3c80e2d2af6e",
+      "fragments": [
+        "candidate→reviewed/admitted→active/revision supersedes→closed/revoked/hold；",
+        "每 rev immutable，已履行義務/歷史保留"
+      ],
+      "mechanism_id": "APPEND_ONLY_LINEAGE",
+      "consumer_id": "append_only_revision"
+    },
+    "mechanism_to_consumer": {
+      "consumer_module": "scaffold.governance_kernels",
+      "consumer_symbol": "append_only_revision",
+      "capability": "APPEND_ONLY_LINEAGE"
+    },
+    "consumer_to_receipt": "ledger/RECEIPTS.jsonl#GATE-V2-CAND-E12V2-029"
+  },
+  "oracle_frozen_before_run": true,
+  "self_proof_forbidden": true,
+  "revision": 1,
+  "epistemic_state": "CANDIDATE",
+  "promotion_state": "CANDIDATE_ONLY",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "promotion_claim_ceiling": "DESIGN_ONLY",
+  "owner_acceptance": "PENDING_OWNER",
+  "dual_promotion_allowed": false,
+  "authority_granted": false,
+  "release_eligible": false,
+  "formal_qualification": false,
+  "production_release": false,
+  "shadow_only": true,
+  "track2_shadow_measurement": "NOT_RUN_BY_TRACK2",
+  "track2_interception": "NOT_RUN_BY_TRACK2",
+  "g4_anchor_status": "NO_EXTERNAL_ANCHOR",
+  "consumer_input_projection": {
+    "candidate_id": "CAND-E12V2-029",
+    "profile_id": "P-B03",
+    "mechanism_id": "APPEND_ONLY_LINEAGE",
+    "claim_ceiling": "TEST_ENV_ONLY",
+    "declared_claim_ceiling": "DESIGN_ONLY",
+    "owner_acceptance": "PENDING_OWNER",
+    "dual_promotion_allowed": false,
+    "authority_granted": false,
+    "release_eligible": false,
+    "formal_qualification": false,
+    "production_release": false,
+    "epistemic_state": "CANDIDATE",
+    "promotion_state": "CANDIDATE_ONLY",
+    "revision": 1,
+    "quotes_fingerprint": "2765a3297fea17f7d772f3285725ec85448d6dc21092cc48063f3c80e2d2af6e",
+    "policy_context": {
+      "creates_second_runtime": false,
+      "creates_second_registry": false,
+      "creates_second_scheduler": false,
+      "self_approves_release": false
+    },
+    "rights_context": {
+      "private_raw_embedded": false,
+      "rights_ref": "LOCAL_PINNED_SOURCE_TEST_ENV_ONLY",
+      "public_release": false
+    },
+    "revision_context": {
+      "overwrites_prior_record": false,
+      "parent_digest": null,
+      "atomic_pointer_update": true
+    },
+    "lineage_context": {
+      "typed_edges": [
+        {
+          "from": "source:P-B03",
+          "to": "CAND-E12V2-029",
+          "type": "supports_candidate"
+        }
+      ],
+      "reverse_stale_closure": true,
+      "revoked_lease_blocks_new_effects": true
+    },
+    "effect_context": {
+      "state": "NOT_APPLIED",
+      "unique_effect_id": true,
+      "readback_required": true,
+      "retry_on_unknown": false,
+      "safe_hold": true,
+      "retry_count": 0
+    },
+    "multi_kernel_context": {
+      "slots": [
+        {
+          "lease_id": "LEASE-P-B03",
+          "owner": "E12-TRACK2",
+          "receiver": "TRACK1_SHADOW_INTAKE"
+        }
+      ],
+      "slot_drift": false,
+      "multiple_writes": false,
+      "revoked_or_expired_blocked": true
+    },
+    "resource_context": {
+      "priority_order": [
+        "verified_profile",
+        "typed_deferral",
+        "research_only"
+      ],
+      "reservation_atomic": true,
+      "timeout_is_safe_hold": true,
+      "unknown_is_not_success": true,
+      "budget_units": 0
+    },
+    "federation_context": {
+      "local_autonomy": true,
+      "requires_receiver_admission": true,
+      "rights_union_forbidden": true,
+      "disconnected_scope": "NO_DEAL",
+      "no_global_omniscience_claim": true
+    },
+    "procedure_context": {
+      "initial_state": "OBSERVED",
+      "transitions": [
+        {
+          "from": "OBSERVED",
+          "to": "VERIFIED",
+          "guard": "span_digest_ok"
+        }
+      ],
+      "invariant": "candidate_never_grants_authority",
+      "compensation_is_not_undo": true,
+      "readback_observed": true
+    },
+    "math_context": {
+      "domain": "pinned_source_span",
+      "codomain": "typed_mechanism_candidate",
+      "assumptions": [
+        "source_bytes_match_open_pin",
+        "profile_is_verified_route"
+      ],
+      "qualification": "CANDIDATE",
+      "q_profile_isolation": true
+    },
+    "handoff_context": {
+      "ontology_version": "GEN2_ONTOLOGY_V3",
+      "authority_granted": false,
+      "mapped_types": [
+        "E12_DECODE_CANDIDATE"
+      ],
+      "ttl_seconds": 86400,
+      "track2_does_not_run_shadow": true
+    },
+    "evidence_context": {
+      "independent_sources": [
+        "pinned:P-B03",
+        "clause_library_sealed"
+      ],
+      "counterevidence_checked": true,
+      "strong_anchor": false
+    }
+  },
+  "generated_at_utc": "2026-12-28T16:06:00.783339Z",
+  "gate_version": "E12-TRACK2-SEMANTIC-GATE/2.0.0",
+  "supersedes": {
+    "prior_supply_manifest": "track2-e12-decode-2026-12-28/supply/SUPPLY-MANIFEST.json",
+    "prior_supply_manifest_sha256": "91d8eba53dc2be8405ff1f5e60c908e4e508582512f57d1d53fdca733cb6f20b",
+    "prior_supply_receipt_sha256": "a3ad863231c7f84fd9c5bdbc4dfe874affe526332d1ccdf228d5210cc9fca8e4",
+    "v1_preserved": true,
+    "v1_status_after_supersede": "SUPERSEDED_BY_V2",
+    "v1_shadow_usage_scope": "TRACK1_SHADOW_PIPELINE_SMOKE_ONLY"
+  }
+}

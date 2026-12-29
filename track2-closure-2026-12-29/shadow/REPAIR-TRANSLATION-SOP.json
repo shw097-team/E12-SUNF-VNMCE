@@ -1,0 +1,185 @@
+{
+  "schema_version": 1,
+  "kind": "E12_TRACK2_SHADOW_REPAIR_TRANSLATION_SOP",
+  "generated_at_utc": "2026-12-29T00:53:11Z",
+  "generated_at_local": "2026-12-29T08:53:11+08:00",
+  "generated_by": "track2-shadow-lane-subagent",
+  "session": "track2-closure-2026-12-29",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "owner_acceptance": "PENDING_OWNER",
+  "authority_granted": false,
+  "purpose": "Translate an ADMITTED E12_TRACK1_EXPERIMENT_REPORT/1 backflow into bounded repair of track2-owned artifacts, with a hard cap of 3 rounds per failed finding and no silent replacement.",
+  "scope_of_repair": {
+    "track2_may_repair": [
+      "track2-closure-2026-12-29/scaffold/** (gate, decoder, overlap axes, profile kernel) via main lane",
+      "track2-closure-2026-12-29/supply-v3/** (new versioned artifacts and new manifest; never in-place overwrite)",
+      "track2-closure-2026-12-29/shadow/** (envelope, receiver, repair log)",
+      "track2-closure-2026-12-29/ledger/** (append-only records via main lane)"
+    ],
+    "track2_must_not_edit": [
+      "SWNF_Workspace/** and gen1/** (track1-owned; read-only)",
+      "track2-full-2026-12-28/** (sealed prior evidence; read-only)",
+      "source/** and AES/** (read-only)",
+      "inbound track1 report bytes (receiver stores sha256 + verbatim copy only)",
+      "any sealed answer-key / track1 experiment artifacts"
+    ],
+    "track2_must_not": [
+      "run shadow measurement or simulate it",
+      "adjudicate false_block itself",
+      "lower thresholds or relax criteria to force a pass",
+      "reuse the same sample when a fresh draw is required",
+      "delete or overwrite a previous supply or manifest"
+    ]
+  },
+  "max_repair_rounds": 3,
+  "round_cap_semantics": {
+    "counter_scope": "PER_FAILED_FINDING (key = report_id + finding_id + candidate_id when present)",
+    "max_rounds_per_finding": 3,
+    "hard_cap": true,
+    "note": "3 is a hard cap for each failed finding/round. A round bundles work for one or more findings, but each included finding consumes one round of its own counter. Unresolved findings after round 3 become residual HOLD; they are never silently swapped, deleted, or re-labeled as pass."
+  },
+  "per_round_required_steps": [
+    {
+      "step": 1,
+      "id": "STEP-1-ROOT-CAUSE",
+      "name": "root_cause",
+      "required_record_fields": [
+        "round_no",
+        "finding_id",
+        "report_id",
+        "report_sha256",
+        "candidate_id",
+        "observed_behavior",
+        "expected_behavior",
+        "root_cause_statement",
+        "blame_layer (ONE_OF: gate_rule | decoder | supply_item | consumer_pin | schema_or_receiver | process)",
+        "evidence_refs (array of {path, sha256})",
+        "reproducible (bool)",
+        "root_cause_receipt_sha256"
+      ],
+      "exit_criterion": "Root cause identified with cited evidence; if not reproducible or not attributable, stop and record UNKNOWN_ROOT_CAUSE residual instead of guessing."
+    },
+    {
+      "step": 2,
+      "id": "STEP-2-FIXED-ARTIFACT",
+      "name": "fixed_artifact_sha256",
+      "required_record_fields": [
+        "fixed_artifact_path",
+        "fixed_artifact_sha256 (64-hex sha256 of raw bytes)",
+        "previous_artifact_sha256",
+        "change_summary",
+        "version_bump",
+        "supersede_record (old -> new; old retained)",
+        "diff_sha256"
+      ],
+      "exit_criterion": "A NEW versioned artifact exists; sha256 recorded; prior artifact still retrievable; no in-place overwrite of a sealed manifest or sealed evidence. If supply-affecting, a NEW supply manifest sha256 is produced."
+    },
+    {
+      "step": 3,
+      "id": "STEP-3-FULL-REGRESSION",
+      "name": "full_regression",
+      "required_checks": [
+        {"check": "mutation_kill_rate", "expect": "1.0 (all killed; 0 survivors)"},
+        {"check": "shuffle_discrimination", "expect": "pass_rate 0.0 / all_rejected true"},
+        {"check": "diversity_effective_n", "expect": ">= 74 effective_n when supply-affecting; raw >= 74; max cluster share reported"},
+        {"check": "triple_overlap_axes", "expect": "all items PASS on all three axes when supply-affecting"},
+        {"check": "schema_validation", "expect": "PASS on all supply items"},
+        {"check": "value_field_guard", "expect": "PASS"},
+        {"check": "term_alignment_status", "expect": "reported verbatim (no silent upgrade to approved)"},
+        {"check": "deterministic_replay", "expect": "item bytes identical across clean temp replay"},
+        {"check": "no_regression_on_prior_pass", "expect": "no previously passing item regresses"}
+      ],
+      "regression_receipt_sha256": "required",
+      "exit_criterion": "Full suite (not a subset) executed and all checks PASS. Any check FAIL => round NOT converged."
+    },
+    {
+      "step": 4,
+      "id": "STEP-4-FRESH-CONTEXT-REVIEW",
+      "name": "fresh_context_review",
+      "required_record_fields": [
+        "reviewer_context_id",
+        "reviewer_provenance (e.g. SAME_SESSION_FRESH_CONTEXT_SUBAGENT | EXTERNAL_INDEPENDENT)",
+        "did_not_author_round (must be true)",
+        "verdict (ONE_OF: ACCEPT | REJECT)",
+        "findings (array)",
+        "reviewed_artifact_sha256",
+        "review_receipt_sha256"
+      ],
+      "exit_criterion": "Fresh-context reviewer (not the repair author) reviews only standards + repaired artifact + regression receipt and returns ACCEPT with no blocking finding. For false_block adjudication, this fresh-context review does NOT substitute for the independent reviewer required by FALSE-BLOCK-ADJUDICATION-BOUNDARY.json."
+    },
+    {
+      "step": 5,
+      "id": "STEP-5-REDELIVER",
+      "name": "redelivery_and_supersede",
+      "required_record_fields": [
+        "new_envelope_ref",
+        "new_supply_manifest_sha256",
+        "supersedes_manifest_sha256",
+        "old_supply_preserved (must be true)",
+        "track1_handoff_updated (must be true)"
+      ],
+      "exit_criterion": "New envelope + new manifest sha delivered; old supply preserved; HANDOFF updated; ledger append-only entry (old->new) recorded."
+    }
+  ],
+  "convergence_rule": "A round converges for a finding iff STEP-1 root_cause is recorded, STEP-2 fixed_artifact_sha256 recorded, STEP-3 full_regression all PASS, STEP-4 fresh_context_review ACCEPT with blocking=0, and STEP-5 redelivery recorded. Otherwise the finding proceeds to the next round if rounds_used < 3.",
+  "non_convergence_policy": {
+    "on_round_3_not_converged": "STOP_AND_RECORD_RESIDUAL_HOLD_NO_SILENT_REPLACEMENT",
+    "record_to": "track2-closure-2026-12-29/ledger/RESIDUAL-LEDGER.json (via main lane) and shadow/backflow-inbox/<report_id>/REPAIR-LOG.jsonl",
+    "residual_required_fields": ["impact", "trigger", "due_date", "compensation"],
+    "residual_allowed_categories": ["UNRESOLVED_FINDING", "INVALID_CHECKER_RUN", "ENV_LIMITATION"],
+    "residual_status": "PROPOSED_OPEN_NOT_ACCEPTED",
+    "blocking_rule": "Recording a residual is NOT a legal exit while the finding is blocking an exit gate: the item stays HOLD/BLOCKING and the session does not stop until the Owner/independent reviewer resolves or explicitly accepts the residual.",
+    "forbidden_on_non_convergence": ["silent replacement", "deleting the failing item", "lowering the threshold", "declaring PASS without convergence", "editing the sealed report or answer key"]
+  },
+  "silent_replacement_prohibition": {
+    "definition": "Silent replacement = swapping, deleting, or rewriting a failing item/artifact/manifest without (a) a new versioned artifact with its own sha256, (b) an append-only supersede record old->new, (c) a new manifest sha256, (d) full regression, and (e) fresh-context review.",
+    "forbidden_examples": [
+      "replacing a rejected item inside supply-v3/items with another item keeping the same manifest hash",
+      "recomputing a manifest without bumping the envelope subject sha256",
+      "dropping a failing candidate from the denominator without recording it",
+      "patching the inbound track1 report rather than track2's own artifact",
+      "reusing a prior sealed sample for a fresh second-seat draw"
+    ],
+    "required_instead": [
+      "new versioned artifact directory or version suffix; old file remains readable",
+      "supersede record {old_sha256, new_sha256, reason, report_id, finding_id, round_no}",
+      "new manifest with new manifest_sha256; old manifest retained and marked SUPERSEDED_BY_<NEW>_NOT_DELETED",
+      "full regression + fresh-context review receipts bound by sha256"
+    ]
+  },
+  "round_record_template": {
+    "schema": "E12_TRACK2_REPAIR_ROUND_RECORD/1",
+    "fields": [
+      "report_id", "report_sha256", "finding_id", "candidate_id", "round_no",
+      "root_cause {statement, blame_layer, evidence_refs[], receipt_sha256}",
+      "fixed_artifact {path, sha256, previous_sha256, change_summary, version_bump, diff_sha256}",
+      "full_regression {suite, checks[], all_pass, receipt_sha256}",
+      "fresh_context_review {reviewer_context_id, provenance, did_not_author_round, verdict, findings[], reviewed_artifact_sha256, receipt_sha256}",
+      "redelivery {new_envelope_ref, new_supply_manifest_sha256, supersedes_manifest_sha256, old_supply_preserved}",
+      "outcome (ONE_OF: CONVERGED | NOT_CONVERGED_NEXT_ROUND | RESIDUAL_HOLD_MAX_ROUNDS)",
+      "recorded_at_utc"
+    ]
+  },
+  "status_vocabulary": [
+    "WAITING_FOR_REPORT",
+    "RECEIVED_VALIDATED",
+    "ROUND_1_IN_PROGRESS", "ROUND_1_CONVERGED", "ROUND_1_NOT_CONVERGED",
+    "ROUND_2_IN_PROGRESS", "ROUND_2_CONVERGED", "ROUND_2_NOT_CONVERGED",
+    "ROUND_3_IN_PROGRESS", "ROUND_3_CONVERGED", "ROUND_3_NOT_CONVERGED",
+    "RESIDUAL_HOLD_NOT_CONVERGED"
+  ],
+  "current_state": {
+    "reports_received": 0,
+    "findings_open": 0,
+    "rounds_used": 0,
+    "state": "WAITING_FOR_REPORT",
+    "note": "No valid E12_TRACK1_EXPERIMENT_REPORT/1 received yet (see BACKFLOW-SCAN-RESULT.json)."
+  },
+  "illicit_shortcuts_guard": [
+    "No round may skip STEP-3 full_regression or STEP-4 fresh_context_review.",
+    "No round may claim convergence on a subset of checks.",
+    "Track2 cannot convert a track1-reported false_block into a fixed claim without track1 re-experiment + independent review.",
+    "Any unresolved finding remains listed as residual with four required fields (impact/trigger/due_date/compensation)."
+  ]
+}

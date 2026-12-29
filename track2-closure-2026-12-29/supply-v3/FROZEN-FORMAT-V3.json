@@ -1,0 +1,42 @@
+{
+  "schema_version": 3,
+  "kind": "E12_TRACK2_SEMANTIC_SUPPLY_FORMAT_V3",
+  "format_version": "E12-TRACK2-SEMANTIC-SUPPLY/3.0.0",
+  "frozen_before_production": true,
+  "supersedes": "E12-TRACK2-SEMANTIC-SUPPLY/2.0.0",
+  "v2_preserved": true,
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "owner_acceptance": "PENDING_OWNER",
+  "required_item_fields": [
+    "supply_id",
+    "candidate_id",
+    "profile_id",
+    "mechanism",
+    "quote",
+    "decoded_mechanism",
+    "consumer",
+    "failure_modes",
+    "falsifiable_conditions",
+    "clause_refs",
+    "cross_book_binding",
+    "sunf_hmgf_binding",
+    "value_field_guard",
+    "claim_ceiling",
+    "declared_claim_ceiling",
+    "owner_acceptance",
+    "dual_promotion_allowed",
+    "semantic_audit_provenance"
+  ],
+  "anti_template_requirements": {
+    "decoder_version": "E12-SEMANTIC-DECODER/3.0.0",
+    "at_least_two_verbatim_fragments_in_decoded_rule": true,
+    "no_v2_boilerplate_shell": true
+  },
+  "batch_policy": {
+    "target_intake_threshold": 74,
+    "only_effective_items_counted": true,
+    "effective_n_required": 74
+  },
+  "shadow_scope": "TRACK1_SHADOW_INTAKE_ONLY_NOT_MEASURED_BY_TRACK2"
+}

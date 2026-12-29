@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "kind": "E12_TRACK2_V2_SEAL_RECEIPT",
+  "sealed_at_utc": "2026-12-28T18:29:43.300902Z",
+  "sealed_at_local": "2026-12-29T02:29:43+08:00",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "manifest_path": "seal/SEAL-MANIFEST.json",
+  "manifest_sha256": "3f4e3a7023b6103866450a1cfaa522e0eaabf89d3f9e8cf7e0fff0d3116e9f70",
+  "manifest_tree_sha256": "5fa4a94db2effcc811ea278d12e868c1adecd77744a03e19425f69dbc813db02",
+  "file_count": 1032,
+  "total_bytes": 21427550,
+  "seal_scope_note": "seal/ is deliberately outside SEAL-MANIFEST.json so the manifest can seal HANDOFF/EXIT-GATE/CLOSEOUT without self-reference; this receipt and RESTORE-RERUN bind the manifest digest.",
+  "restore_rerun": {
+    "path": "seal/RESTORE-RERUN.json",
+    "sha256": "49bc5dce478eca556b727989bb44ba8274a0daa1a921470d453e96aea8345aa2",
+    "ok": true,
+    "all_commands_exit_zero": true,
+    "restored_copy_manifest_check_ok": true,
+    "temp_cleaned": true
+  },
+  "original_session_unchanged_after_restore": true,
+  "seal_ok": true,
+  "host_authenticity_verified": false,
+  "formal_qualification": false,
+  "production_release": false,
+  "owner_acceptance": "PENDING_OWNER"
+}

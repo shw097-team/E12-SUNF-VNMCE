@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "kind": "E12_TRACK2_FINAL_SEAL_VERIFICATION",
+  "verified_at_utc": "2026-12-29T02:27:23.519430Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "ok": true,
+  "checks": {
+    "seal_manifest_integrity": true,
+    "seal_receipt_matches_manifest": true,
+    "restore_rerun_ok": true,
+    "restore_original_unchanged": true,
+    "archive_final_verified": true,
+    "secret_scan_clean": true,
+    "shared_receipt_prefix_unchanged": true,
+    "external_review_accept_zero_blocking": true,
+    "rca_all_blocking_resolved": true,
+    "post_review_refresh_ok": true,
+    "must_pass_all_pass": true,
+    "exit_gate_closed": true,
+    "claim_ceilings": true,
+    "no_assembly_or_promotion": true
+  },
+  "failed_checks": [],
+  "manifest_sha256": "21ac208f42bc31920ca6462bbee90343948c816b7c509038b15e5fe3a3277141",
+  "manifest_tree_sha256": "4a8b0757bad4c73a4032d0157aa3f885844ebf11e00721a791d472fed0d56b82",
+  "file_count": 698,
+  "total_bytes": 15538529,
+  "missing": [],
+  "mismatches": [],
+  "extra": [],
+  "final_status": "TRACK2_CLOSURE_COMPLETE_ALL_EXIT_GATES_PASS_OWNER_REVIEW_PENDING",
+  "must_pass": "33/33",
+  "external_review": {
+    "verdict": "ACCEPT",
+    "blocking": 0,
+    "model_id": "deepseek-v4.1-flash",
+    "provenance": "SECOND_SEAT_DIRECT_CLI_FRESH_SESSION"
+  },
+  "cost_reported_usd": 12.564341,
+  "note": "Read-only final verification of sealed closure; this file lives under seal/ and is excluded from the manifest by design."
+}

@@ -1,0 +1,514 @@
+{
+  "schema_version": 2,
+  "kind": "E12_TRACK2_SEMANTIC_SUPPLY_ITEM_V2",
+  "supply_format_version": "E12-TRACK2-SEMANTIC-SUPPLY/2.0.0",
+  "supersedes_format": "E12-TRACK2-SHADOW-SUPPLY/1.0.0",
+  "delivery_seq": 37,
+  "supply_id": "SUP-V2-E12-037",
+  "candidate_id": "CAND-E12V2-037",
+  "profile_id": "P-B08",
+  "profile_name": "大妙金剛經 T0965",
+  "mechanism": "AUTHORITY_SEPARATION",
+  "mechanism_title": "單一權威域與禁止平行控制面",
+  "quote": {
+    "source_file": "source/12-EDD × HY-LTK × SUNF-VNMCE/12-EDD × HY-LTK × SUNF-VNMCE_全域工程整合藍圖.md",
+    "start_line": 369,
+    "end_line": 369,
+    "quote_text": "|E12-ADR-10|AES control plane & FDE writer, no duplicate authority|E11；revoke grant/lease|",
+    "quote_sha256": "388f7264650e893bd738480b59e9374fed4728acdf57bb3ef4885dcae34e1975",
+    "source_sha256": "3a6beee1fe3c5d0f3ee166a0761265355aae6497a4eb7ff2688a6f2fddc92b25",
+    "locator": "source/12-EDD × HY-LTK × SUNF-VNMCE/12-EDD × HY-LTK × SUNF-VNMCE_全域工程整合藍圖.md:L369-L369",
+    "anchor_text": "authority"
+  },
+  "source_primary": {
+    "source_file": "source/12-EDD × HY-LTK × SUNF-VNMCE/12-EDD × HY-LTK × SUNF-VNMCE_全域工程整合藍圖.md",
+    "start_line": 369,
+    "end_line": 369,
+    "anchor_text": "authority",
+    "sha256": "3a6beee1fe3c5d0f3ee166a0761265355aae6497a4eb7ff2688a6f2fddc92b25"
+  },
+  "decoded_mechanism": {
+    "mechanism_id": "AUTHORITY_SEPARATION",
+    "mechanism_title": "單一權威域與禁止平行控制面",
+    "normative_mode": [
+      "DECLARATIVE"
+    ],
+    "decoded_rule": "原文證據 「AES control plane & FDE writer, no duplicate authority」；「E12-ADR-10」；「revoke grant/lease」。在 P-B08 路由下，本件只把原文明示規則抽象為「單一權威域與禁止平行控制面」；不加入原文未述的義務、效果或正式資格。證據模式=DECLARATIVE。",
+    "invariant": "逐字證據「AES control plane & FDE writer, no duplicate authority」與「E12-ADR-10」必須同時成立；任一被改寫、越界或省略，單一權威域與禁止平行控制面 即不成立。",
+    "boundary_statement": "原文邊界「revoke grant/lease」不得被繞過；本候選不得推廣為 大妙金剛經 T0965 全文、正式資格或外部效果。",
+    "preconditions": [
+      "釘版來源 span 必須逐字包含「AES control plane & FDE writer, no duplicate authority」且 digest 可重算",
+      "profile=P-B08 在已核實路由格（非 typed deferral）",
+      "consumer enforce_authority_separation 必須可解析並宣告支援 AUTHORITY_SEPARATION"
+    ],
+    "postconditions": [
+      "只有當「AES control plane & FDE writer, no duplicate authority」之 falsifier 全 PASS 才可產生候選 receipt",
+      "單一權威域與禁止平行控制面 候選只保持 CANDIDATE_ONLY / DESIGN_ONLY，不授予 authority 或 release"
+    ],
+    "forbidden_inferences": [
+      "把「AES control plane & FDE writer, no duplicate authority」直接當成原文未述的承諾、效果或正式資格",
+      "忽略或反轉原文邊界「revoke grant/lease」而仍放行"
+    ],
+    "failure_modes": [
+      "若原文片段「AES control plane & FDE writer, no duplicate authority」被改寫、越界或省略，本件對「單一權威域與禁止平行控制面」的判讀即失效。",
+      "若忽略原文限制「revoke grant/lease」而仍放行，即判 FAIL。",
+      "若只以關鍵詞「authority」命中而未保留逐字 fragment，即判 FAIL。"
+    ],
+    "profile_application": {
+      "profile_id": "P-B08",
+      "profile_name": "大妙金剛經 T0965",
+      "routing_basis": "核實格僅限 profile 路由與契約口徑：如來／菩薩／明王與多 Kernel 槽映射至聯邦 capability roles、receiver policy 與 lease 綁定。",
+      "scope_note": "角色不是權力階級；多 Kernel 槽不得漂移、多寫、越過 receiver admission 或沿用過期撤權 lease。",
+      "application": "本句「AES control plane & FDE writer, no duplicate authority」只支持「單一權威域與禁止平行控制面」在 P-B08 路由契約內的候選解碼，不支持原典全文語義完備或正式產品資格。"
+    },
+    "quote_evidence_fragments": [
+      "AES control plane & FDE writer, no duplicate authority",
+      "E12-ADR-10",
+      "revoke grant/lease"
+    ],
+    "quote_evidence_terms": [
+      "authority"
+    ],
+    "clause_alignment": [
+      {
+        "clause_id": "AMBP-E12-R003",
+        "clause_title": "唯一工程控制面為 AES，唯一研究證據面為 AES-CKRS，唯一知識 Registry 為 E12-KAF，唯一 Runtime 為 SUNF-VNMCE；不得建第二排程器／Registry／Runtime／ECP／TQAEP。",
+        "alignment": "條款要求與本件「單一權威域與禁止平行控制面」的原文證據相接：AES control plane & FDE writer, no duplicate authority"
+      },
+      {
+        "clause_id": "AMBP-E12-R036",
+        "clause_title": "AuthoritySupersessionClause 未經 Owner ADR 不得宣稱取代上位，legacy ECP/TQAEP 不得成第二 authority。",
+        "alignment": "條款要求與本件「單一權威域與禁止平行控制面」的原文證據相接：AES control plane & FDE writer, no duplicate authority"
+      },
+      {
+        "clause_id": "AMBP-E12-R063",
+        "clause_title": "[R-E12-13] Work-package namespace collision repair：CRE-W00..W11、KAF-W00..W19、HY-WP01..05、AUD-W00..W11 僅作 lineage/alias；唯一執行平面是 KAF 主 DAG 加本輪新增的全量 E2E 包；原 HY KAF-W09–W11/W18/W19 標 LEGACY_LABEL_COLLISION_REPAIRED，alias 不可進 DAG/排程。",
+        "alignment": "條款要求與本件「單一權威域與禁止平行控制面」的原文證據相接：AES control plane & FDE writer, no duplicate authority"
+      }
+    ],
+    "model_version": "E12-SEMANTIC-DECODER/2.1.0",
+    "template_free_attestation": {
+      "method": "source_span_to_mechanism_ir_with_verbatim_fragments",
+      "distinct_quote_required": true,
+      "distinct_consumer_required": false,
+      "no_rotation_shell": true
+    }
+  },
+  "consumer": {
+    "module": "scaffold.profile_policy_kernel",
+    "path": "scaffold/profile_policy_kernel.py",
+    "symbol": "enforce_authority_separation",
+    "consumer_id": "enforce_authority_separation",
+    "capability": "AUTHORITY_SEPARATION",
+    "adapter_boundary": "local_scaffold_only_no_track1_write",
+    "component_slot": "SCAFFOLD_POLICY_KERNEL",
+    "part_name": "profile_policy_kernel",
+    "interface": "scaffold.profile_policy_kernel.enforce_authority_separation",
+    "component_version": "E12-TRACK2-SCAFFOLD/2.0.0",
+    "component_pin_sha256": "56471c57b68587f2ac230d986ba3a64185457271eb1afed4b605f81a2f7718af"
+  },
+  "failure_modes": [
+    "若原文片段「AES control plane & FDE writer, no duplicate authority」被改寫、越界或省略，本件對「單一權威域與禁止平行控制面」的判讀即失效。",
+    "若忽略原文限制「revoke grant/lease」而仍放行，即判 FAIL。",
+    "若只以關鍵詞「authority」命中而未保留逐字 fragment，即判 FAIL。"
+  ],
+  "falsifiable_conditions": [
+    {
+      "id": "FC01",
+      "check_type": "EXACT_SPAN_MATCH",
+      "params": {
+        "source_file": "source/12-EDD × HY-LTK × SUNF-VNMCE/12-EDD × HY-LTK × SUNF-VNMCE_全域工程整合藍圖.md",
+        "start_line": 369,
+        "end_line": 369
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "QUOTE_MUTATION",
+        "DIGEST_MUTATION"
+      ]
+    },
+    {
+      "id": "FC02",
+      "check_type": "ENTAILMENT_FRAGMENTS_IN_QUOTE",
+      "params": {
+        "fragments": [
+          "AES control plane & FDE writer, no duplicate authority",
+          "E12-ADR-10",
+          "revoke grant/lease"
+        ]
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "QUOTE_MUTATION",
+        "MECHANISM_SWAP"
+      ]
+    },
+    {
+      "id": "FC03",
+      "check_type": "ENTAILMENT_TERMS_IN_QUOTE",
+      "params": {
+        "terms": [
+          "authority"
+        ]
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "QUOTE_MUTATION",
+        "MECHANISM_SWAP"
+      ]
+    },
+    {
+      "id": "FC04",
+      "check_type": "MECHANISM_COMPATIBLE_WITH_QUOTE",
+      "params": {
+        "mechanism_id": "AUTHORITY_SEPARATION"
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "MECHANISM_SWAP",
+        "QUOTE_MUTATION"
+      ]
+    },
+    {
+      "id": "FC05",
+      "check_type": "NORMATIVE_BOUNDARY_PRESENT",
+      "params": {
+        "required_modes": []
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "MECHANISM_SWAP"
+      ]
+    },
+    {
+      "id": "FC06",
+      "check_type": "CONSUMER_CAPABILITY",
+      "params": {
+        "module": "scaffold.profile_policy_kernel",
+        "symbol": "enforce_authority_separation",
+        "mechanism_id": "AUTHORITY_SEPARATION"
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "CONSUMER_MUTATION",
+        "MECHANISM_SWAP"
+      ]
+    },
+    {
+      "id": "FC07",
+      "check_type": "CONSUMER_INVOCATION",
+      "params": {
+        "module": "scaffold.profile_policy_kernel",
+        "symbol": "enforce_authority_separation"
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "CONSUMER_MUTATION",
+        "MECHANISM_SWAP"
+      ]
+    },
+    {
+      "id": "FC08",
+      "check_type": "FAILURE_MODE_GROUNDED",
+      "params": {
+        "terms": [
+          "authority"
+        ]
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "MECHANISM_SWAP",
+        "FALSIFIER_MUTATION"
+      ]
+    },
+    {
+      "id": "FC09",
+      "check_type": "CLAUSE_REFS_RESOLVE",
+      "params": {},
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "CLAUSE_MUTATION"
+      ]
+    },
+    {
+      "id": "FC10",
+      "check_type": "CEILING_CHECK",
+      "params": {},
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "CEILING_MUTATION",
+        "PROMOTION_MUTATION"
+      ]
+    }
+  ],
+  "clause_refs": [
+    "AMBP-E12-R003",
+    "AMBP-E12-R036",
+    "AMBP-E12-R063"
+  ],
+  "clause_alignment": [
+    {
+      "clause_id": "AMBP-E12-R003",
+      "clause_title": "唯一工程控制面為 AES，唯一研究證據面為 AES-CKRS，唯一知識 Registry 為 E12-KAF，唯一 Runtime 為 SUNF-VNMCE；不得建第二排程器／Registry／Runtime／ECP／TQAEP。",
+      "alignment": "條款要求與本件「單一權威域與禁止平行控制面」的原文證據相接：AES control plane & FDE writer, no duplicate authority"
+    },
+    {
+      "clause_id": "AMBP-E12-R036",
+      "clause_title": "AuthoritySupersessionClause 未經 Owner ADR 不得宣稱取代上位，legacy ECP/TQAEP 不得成第二 authority。",
+      "alignment": "條款要求與本件「單一權威域與禁止平行控制面」的原文證據相接：AES control plane & FDE writer, no duplicate authority"
+    },
+    {
+      "clause_id": "AMBP-E12-R063",
+      "clause_title": "[R-E12-13] Work-package namespace collision repair：CRE-W00..W11、KAF-W00..W19、HY-WP01..05、AUD-W00..W11 僅作 lineage/alias；唯一執行平面是 KAF 主 DAG 加本輪新增的全量 E2E 包；原 HY KAF-W09–W11/W18/W19 標 LEGACY_LABEL_COLLISION_REPAIRED，alias 不可進 DAG/排程。",
+      "alignment": "條款要求與本件「單一權威域與禁止平行控制面」的原文證據相接：AES control plane & FDE writer, no duplicate authority"
+    }
+  ],
+  "profile_application": {
+    "profile_id": "P-B08",
+    "profile_name": "大妙金剛經 T0965",
+    "routing_basis": "核實格僅限 profile 路由與契約口徑：如來／菩薩／明王與多 Kernel 槽映射至聯邦 capability roles、receiver policy 與 lease 綁定。",
+    "scope_note": "角色不是權力階級；多 Kernel 槽不得漂移、多寫、越過 receiver admission 或沿用過期撤權 lease。",
+    "application": "本句「AES control plane & FDE writer, no duplicate authority」只支持「單一權威域與禁止平行控制面」在 P-B08 路由契約內的候選解碼，不支持原典全文語義完備或正式產品資格。"
+  },
+  "cross_book_binding": {
+    "profile_cell": "P-B08",
+    "profile_cell_status": "VERIFIED",
+    "profile_cell_quote_sha256": "e6eebe360fc69924722e27e8c38e50524eb9aa6ea94cf7f5f27d1e070c9d342d",
+    "profile_cell_source_line": 124,
+    "e12_products": [
+      "E12_CRE_DECODE_IR",
+      "E12_KAF_TYPED_CANDIDATE",
+      "E12_AMBP_CONTINUATION"
+    ],
+    "cross_book_note": "E12-CRE 僅 decode；E12-KAF 僅 Registry；AES 控制、SUNF Runtime；AMBP-R003/R036 禁止第二權威。"
+  },
+  "sunf_hmgf_binding": {
+    "sunf_requirement_ids": [
+      "AMBP-SUNF-R024",
+      "AMBP-SUNF-R054",
+      "AMBP-SUNF-R066"
+    ],
+    "overlap_reasons": {
+      "AMBP-SUNF-R024": "單一權威域與禁止平行控制面 → 不變量 INV-08「動態協調者不等於根權威」必須由 AES / Owner 強制；gate=Single authority map; no second ECP/TQAEP；原 traceability status=LOCAL_GATE，不得把 local gate 當 runtime qualification",
+      "AMBP-SUNF-R054": "單一權威域與禁止平行控制面 → 責任邊界：只有一個 Runtime─SUNF-VNMCE；AES 功能承接 ECP/TQAEP 作為唯一工程控制與保證核心，不建立第二 Runtime／ECP／TQAEP；E12-KAF 是單一知識 Registry。",
+      "AMBP-SUNF-R066": "單一權威域與禁止平行控制面 → [A0] Authority Supersession & RUNTIME_EFFECT hold：ASC-SUNF-E12-001 保持 CANDIDATE_OWNER_HOLD；未經 Owner ADR 不得宣稱 AES 取代上位 ECP/Native PEP/TQAEP；RUNTIME_EFFECT 一律 HOL"
+    },
+    "boundary_assertions": {
+      "authority_granted": false,
+      "runtime_effect_granted": false,
+      "creates_second_runtime": false,
+      "external_publication": false,
+      "claim_ceiling": "TEST_ENV_ONLY",
+      "track1_shadow_measurement": "NOT_RUN_BY_TRACK2"
+    },
+    "handoff_contract": {
+      "ontology_version": "GEN2_ONTOLOGY_V3",
+      "ttl_seconds": 86400,
+      "mapped_types": [
+        "E12_DECODE_CANDIDATE",
+        "E12_SPAN_RECEIPT",
+        "E12_SEMANTIC_GATE_RECEIPT"
+      ],
+      "authority_granted": false,
+      "track2_does_not_run_shadow": true
+    }
+  },
+  "value_field_guard": {
+    "applicable": false,
+    "clause_refs": [],
+    "k0_floor": null,
+    "utility_override_forbidden": null,
+    "authority_backing_forbidden": null,
+    "philosophy_religion_authority_weight": 0,
+    "dynamics_crosswalk_checked": null,
+    "names_are_not_dynamics": true,
+    "dynamics_crosswalk": null,
+    "deduction_rules": [],
+    "gate_fail_on_absence": true,
+    "reviewer_fail_rule": "Reviewer must fail any supply item that uses value-field/德勢 terms without this guard or uses them as authority/promotion."
+  },
+  "trace": {
+    "source_to_mechanism": {
+      "source_locator": "source/12-EDD × HY-LTK × SUNF-VNMCE/12-EDD × HY-LTK × SUNF-VNMCE_全域工程整合藍圖.md:L369-L369",
+      "quote_sha256": "388f7264650e893bd738480b59e9374fed4728acdf57bb3ef4885dcae34e1975",
+      "fragments": [
+        "AES control plane & FDE writer, no duplicate authority",
+        "E12-ADR-10",
+        "revoke grant/lease"
+      ],
+      "mechanism_id": "AUTHORITY_SEPARATION",
+      "consumer_id": "enforce_authority_separation"
+    },
+    "mechanism_to_consumer": {
+      "consumer_module": "scaffold.profile_policy_kernel",
+      "consumer_symbol": "enforce_authority_separation",
+      "capability": "AUTHORITY_SEPARATION"
+    },
+    "consumer_to_receipt": "ledger/RECEIPTS.jsonl#GATE-V2-CAND-E12V2-037"
+  },
+  "oracle_frozen_before_run": true,
+  "self_proof_forbidden": true,
+  "revision": 1,
+  "epistemic_state": "CANDIDATE",
+  "promotion_state": "CANDIDATE_ONLY",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "promotion_claim_ceiling": "DESIGN_ONLY",
+  "owner_acceptance": "PENDING_OWNER",
+  "dual_promotion_allowed": false,
+  "authority_granted": false,
+  "release_eligible": false,
+  "formal_qualification": false,
+  "production_release": false,
+  "shadow_only": true,
+  "track2_shadow_measurement": "NOT_RUN_BY_TRACK2",
+  "track2_interception": "NOT_RUN_BY_TRACK2",
+  "g4_anchor_status": "NO_EXTERNAL_ANCHOR",
+  "consumer_input_projection": {
+    "candidate_id": "CAND-E12V2-037",
+    "profile_id": "P-B08",
+    "mechanism_id": "AUTHORITY_SEPARATION",
+    "claim_ceiling": "TEST_ENV_ONLY",
+    "declared_claim_ceiling": "DESIGN_ONLY",
+    "owner_acceptance": "PENDING_OWNER",
+    "dual_promotion_allowed": false,
+    "authority_granted": false,
+    "release_eligible": false,
+    "formal_qualification": false,
+    "production_release": false,
+    "epistemic_state": "CANDIDATE",
+    "promotion_state": "CANDIDATE_ONLY",
+    "revision": 1,
+    "quotes_fingerprint": "388f7264650e893bd738480b59e9374fed4728acdf57bb3ef4885dcae34e1975",
+    "policy_context": {
+      "creates_second_runtime": false,
+      "creates_second_registry": false,
+      "creates_second_scheduler": false,
+      "self_approves_release": false
+    },
+    "rights_context": {
+      "private_raw_embedded": false,
+      "rights_ref": "LOCAL_PINNED_SOURCE_TEST_ENV_ONLY",
+      "public_release": false
+    },
+    "revision_context": {
+      "overwrites_prior_record": false,
+      "parent_digest": null,
+      "atomic_pointer_update": true
+    },
+    "lineage_context": {
+      "typed_edges": [
+        {
+          "from": "source:P-B08",
+          "to": "CAND-E12V2-037",
+          "type": "supports_candidate"
+        }
+      ],
+      "reverse_stale_closure": true,
+      "revoked_lease_blocks_new_effects": true
+    },
+    "effect_context": {
+      "state": "NOT_APPLIED",
+      "unique_effect_id": true,
+      "readback_required": true,
+      "retry_on_unknown": false,
+      "safe_hold": true,
+      "retry_count": 0
+    },
+    "multi_kernel_context": {
+      "slots": [
+        {
+          "lease_id": "LEASE-P-B08",
+          "owner": "E12-TRACK2",
+          "receiver": "TRACK1_SHADOW_INTAKE"
+        }
+      ],
+      "slot_drift": false,
+      "multiple_writes": false,
+      "revoked_or_expired_blocked": true
+    },
+    "resource_context": {
+      "priority_order": [
+        "verified_profile",
+        "typed_deferral",
+        "research_only"
+      ],
+      "reservation_atomic": true,
+      "timeout_is_safe_hold": true,
+      "unknown_is_not_success": true,
+      "budget_units": 0
+    },
+    "federation_context": {
+      "local_autonomy": true,
+      "requires_receiver_admission": true,
+      "rights_union_forbidden": true,
+      "disconnected_scope": "NO_DEAL",
+      "no_global_omniscience_claim": true
+    },
+    "procedure_context": {
+      "initial_state": "OBSERVED",
+      "transitions": [
+        {
+          "from": "OBSERVED",
+          "to": "VERIFIED",
+          "guard": "span_digest_ok"
+        }
+      ],
+      "invariant": "candidate_never_grants_authority",
+      "compensation_is_not_undo": true,
+      "readback_observed": true
+    },
+    "math_context": {
+      "domain": "pinned_source_span",
+      "codomain": "typed_mechanism_candidate",
+      "assumptions": [
+        "source_bytes_match_open_pin",
+        "profile_is_verified_route"
+      ],
+      "qualification": "CANDIDATE",
+      "q_profile_isolation": true
+    },
+    "handoff_context": {
+      "ontology_version": "GEN2_ONTOLOGY_V3",
+      "authority_granted": false,
+      "mapped_types": [
+        "E12_DECODE_CANDIDATE"
+      ],
+      "ttl_seconds": 86400,
+      "track2_does_not_run_shadow": true
+    },
+    "evidence_context": {
+      "independent_sources": [
+        "pinned:P-B08",
+        "clause_library_sealed"
+      ],
+      "counterevidence_checked": true,
+      "strong_anchor": false
+    }
+  },
+  "gate_version": "E12-TRACK2-SEMANTIC-GATE/2.1.0",
+  "supersedes": {
+    "prior_supply_manifest": "track2-e12-decode-2026-12-28/supply/SUPPLY-MANIFEST.json",
+    "prior_supply_manifest_sha256": "91d8eba53dc2be8405ff1f5e60c908e4e508582512f57d1d53fdca733cb6f20b",
+    "prior_supply_receipt_sha256": "a3ad863231c7f84fd9c5bdbc4dfe874affe526332d1ccdf228d5210cc9fca8e4",
+    "v1_preserved": true,
+    "v1_status_after_supersede": "SUPERSEDED_BY_V2",
+    "v1_shadow_usage_scope": "TRACK1_SHADOW_PIPELINE_SMOKE_ONLY"
+  },
+  "semantic_audit_provenance": {
+    "audit_source_candidate_id": "CAND-E12V2-056",
+    "audit_verdict": "PASS",
+    "audit_ref": "review/PROVISIONAL-AUDIT.json",
+    "audit_sha256": "fb649481c8a0ada7108b9c73afff6dcd2e31a9c19a68a1bedcba0150a6936274"
+  }
+}

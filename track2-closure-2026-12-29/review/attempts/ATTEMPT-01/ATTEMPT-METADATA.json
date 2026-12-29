@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "kind": "E12_TRACK2_EXTERNAL_REVIEW_ATTEMPT_RECORD",
+  "attempt_label": "ATTEMPT-01",
+  "archived_at_utc": "2026-12-29T02:13:15.852027Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "verdict": "REJECT",
+  "blocking_finding_count": 1,
+  "non_blocking_finding_count": 0,
+  "findings": [
+    {
+      "id": "F-01",
+      "severity": "BLOCKING",
+      "area": "independent_review_consistency / handoff-exit-gate-closeout",
+      "finding": "The already-produced closure narrative artifacts carry stale pre-refresh metrics that contradict the current raw artifacts and include a false exit-gate completion statement. EXIT-GATE.json, HANDOFF-S2-S3.md, and CLOSEOUT.md report the S3 dry-run as 22/22 checks with 20 declared gaps and 175 assembly-manifest files, Track2 acceptance as 30 PASS / 3 FAIL / 2 NOT_RUN, and MUST-PASS as 0/33 PASS; HANDOFF-S2-S3.md section 14 additionally states 'all exit gates passed' ('全部出口門已過'). The current raw artifacts instead report dry-run 17/17 checks with 10 declared gaps and 36 manifest inputs, acceptance 33 PASS / 0 FAIL / 2 expected NOT_RUN on denominator 35, MUST-PASS 26 PASS / 7 FAIL with all_pass=false, and EXIT-GATE.json itself sets all_exit_gates_pass=false and final_status=TRACK2_CLOSURE_NOT_CLOSED.",
+      "evidence": "EXIT-GATE.json:151-158,274-292,324-327 and 8-9; HANDOFF-S2-S3.md:82,137,157-159; CLOSEOUT.md:8,13 vs s3-prep/DRY-RUN-RECONCILIATION.json:15-22,110-121; s3-prep/ASSEMBLY-MANIFEST.json:41-43; acceptance/AC-166-FINAL-SUMMARY.json:9-19; control/MUST-PASS-RESULTS.json:8-20. Timestamps show the narrative files were generated at 02:05:18Z before the current raw summaries at 02:06:47Z-02:07:39Z."
+    }
+  ],
+  "required_fixes": [
+    "Regenerate EXIT-GATE.json, HANDOFF-S2-S3.md, and CLOSEOUT.md (and any derivative status lines) from the current raw artifacts so the reported S3 dry-run counts (17/17 checks, 10 gaps, 36 manifest inputs), Track2 acceptance counts (33 PASS / 0 FAIL / 2 expected NOT_RUN of 35), and MUST-PASS results (26 PASS / 7 FAIL, all_pass=false) match the raw evidence.",
+    "Remove the false 'all exit gates passed' statement from HANDOFF-S2-S3.md section 14 and report all_exit_gates_pass=false / TRACK2_CLOSURE_NOT_CLOSED until the 7 pending must-pass checks actually pass."
+  ],
+  "reviewed_claims": {
+    "archive": "PASS",
+    "supply": "PASS",
+    "spot_check": "PASS",
+    "hidden_set": "PASS",
+    "g4": "PASS",
+    "e1": "PASS",
+    "value_field_terms_v55_deferral": "PASS",
+    "shadow": "PASS",
+    "s3_prep": "PASS",
+    "acceptance_holds": "PASS"
+  },
+  "raw_path": "review/attempts/ATTEMPT-01/EXTERNAL-SECOND-SEAT-RAW.txt",
+  "raw_sha256": "ae2a64a91fba8adb4aeb407f0c50d74df8456d880670fe0385212d9ce33bfc8d",
+  "retained_not_deleted": true,
+  "copied_files": [
+    "EXTERNAL-SECOND-SEAT-RAW.txt",
+    "EXTERNAL-SECOND-SEAT-STDERR.txt",
+    "EXTERNAL-SECOND-SEAT-EXIT.txt",
+    "EXTERNAL-SECOND-SEAT-REVIEW.json",
+    "INDEPENDENT-REVIEW.json",
+    "RCA-LOOP.json"
+  ]
+}

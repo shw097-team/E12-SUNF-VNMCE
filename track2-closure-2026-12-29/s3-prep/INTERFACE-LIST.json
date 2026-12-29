@@ -1,0 +1,231 @@
+{
+  "schema_version": 2,
+  "kind": "E12_TRACK2_S3_INTERFACE_LIST",
+  "package_id": "E12-T2-S3-PREP-CLOSURE-2026-12-29",
+  "generated_at_utc": "2026-12-29T02:25:29.227039Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "owner_acceptance": "PENDING_OWNER",
+  "assembly_executed": false,
+  "merged_master_produced": false,
+  "dual_promotion_allowed": false,
+  "interfaces": [
+    {
+      "id": "S2-S3-01",
+      "name": "supply_v3_manifest",
+      "from": "TRACK2",
+      "to": "S3",
+      "path": "supply-v3/SUPPLY-MANIFEST.json",
+      "sha256": "92db40b087a211d2bd62c2fd205212c8785fd89461c58aa0290e7f739d81ed53",
+      "fields": [
+        "candidate_id",
+        "quote",
+        "decoded_mechanism",
+        "consumer",
+        "concept_alignment",
+        "value_field_guard",
+        "gate_final_verdict"
+      ],
+      "version": "E12-TRACK2-SEMANTIC-SUPPLY/3.0.0",
+      "state": "DELIVERED_READ_ONLY"
+    },
+    {
+      "id": "S2-S3-02",
+      "name": "gate_and_regression_reports",
+      "from": "TRACK2",
+      "to": "S3",
+      "path": "supply-v3/DIVERSITY-REPORT.json",
+      "sha256": "9c75383f9a9f41a45e31931e3908893e2d6b2d833c40544f709adc7fcb54a5df",
+      "fields": [
+        "effective_n",
+        "mutation_kill_rate",
+        "shuffle_pass_rate",
+        "template_shell_residual"
+      ],
+      "version": "gate-3.1",
+      "state": "DELIVERED_READ_ONLY"
+    },
+    {
+      "id": "S2-S3-03",
+      "name": "amdb_continuation_coverage_d2",
+      "from": "TRACK2",
+      "to": "S3",
+      "path": "decoded-ambp/COVERAGE-11PLUS1-V3.json",
+      "sha256": "2b2c3c946a68d2d219126455795884808c9f8481be4e806752da2ebf7ebdd241",
+      "fields": [
+        "verified_cells",
+        "typed_deferral_cells",
+        "unprocessed_cells",
+        "no_mapping_ratio"
+      ],
+      "version": "v3",
+      "state": "DELIVERED_READ_ONLY"
+    },
+    {
+      "id": "S2-S3-04",
+      "name": "track3_v11_reference_interface",
+      "from": "TRACK3",
+      "to": "S3",
+      "path": "fabric/TRACK3-INTERFACE.json",
+      "sha256": "021d4cfffe860da4ad2b8d2de1fb676065e7cc001761c6d952a52cf911cb150c",
+      "fields": [
+        "baseline_version",
+        "pack_digest",
+        "conflicts",
+        "adoption_rule",
+        "concept_id"
+      ],
+      "version": "TRACK3-INTERFACE/V1.1",
+      "state": "DELIVERED_REFERENCE_ONLY"
+    },
+    {
+      "id": "S2-S3-05",
+      "name": "kaf_external_reference_layer",
+      "from": "TRACK2",
+      "to": "S3",
+      "path": "fabric/KAF-EXTERNAL-REFERENCE-REGISTRATION.json",
+      "sha256": "71da9e15a75a440daabf3c83db8af95ac91c49864681e23e87ecee276546928e",
+      "fields": [
+        "layer_id",
+        "baseline_version",
+        "pack_digest",
+        "owner_acceptance_receipt",
+        "reference_only",
+        "mixed_into_kaf_body_terms"
+      ],
+      "version": "v1",
+      "state": "REGISTERED_REFERENCE_ONLY"
+    },
+    {
+      "id": "S2-S3-06",
+      "name": "shadow_delivery_and_backflow",
+      "from": "TRACK2",
+      "to": "TRACK1",
+      "path": "shadow/TRACK1-HANDOFF-ENVELOPE-V3.json",
+      "sha256": "2a0a0e34db93a134b81db2dfbbc4a5945ca3920daed41f3df495d48beae89a3a",
+      "fields": [
+        "intake_ready",
+        "manifest_sha256",
+        "item_count",
+        "expected_backflow_schema",
+        "repair_max_rounds"
+      ],
+      "version": "v3",
+      "state": "DELIVERED_WAITING_TRACK1_BACKFLOW"
+    },
+    {
+      "id": "S2-S3-07",
+      "name": "g4_disposition",
+      "from": "TRACK2",
+      "to": "S3",
+      "path": "g4/G4-DISPOSITION-V3.json",
+      "sha256": "74a376848f8658cc6f9c929e39ae9d006c837c488ed12f0bf425c3639055706e",
+      "fields": [
+        "mechanism_id",
+        "second_seat_anchor_decision",
+        "dual_promotion_allowed",
+        "owner_countersign"
+      ],
+      "version": "v3",
+      "state": "DELIVERED_DESIGN_ONLY"
+    },
+    {
+      "id": "S2-S3-08",
+      "name": "e1_real_result",
+      "from": "TRACK2",
+      "to": "S3",
+      "path": "holon/E1-HOLON-REAL-RESULT.json",
+      "sha256": "3c57a3337acbb2a694b7880ef199a5e512fd9be7ad8eebde453f90e334dc8884",
+      "fields": [
+        "real_run_status",
+        "groups_run",
+        "drills_passed",
+        "E1_PROMOTION_ELIGIBLE"
+      ],
+      "version": "v3",
+      "state": "DELIVERED_TEST_ENV_ONLY_NOT_PROMOTABLE"
+    },
+    {
+      "id": "S2-S3-09",
+      "name": "value_field_and_terms",
+      "from": "TRACK2",
+      "to": "S3",
+      "path": "dictionary/TERM-ADJUDICATION.json",
+      "sha256": "777fa09e91bd89b1c10f7e8479ea2dc1340db727e42bc2e6c16640278d4281d2",
+      "fields": [
+        "prior_summary",
+        "pending_unadjudicated",
+        "value_field_items"
+      ],
+      "version": "v3",
+      "state": "DELIVERED_READ_ONLY"
+    },
+    {
+      "id": "S2-S3-10",
+      "name": "external_review_result",
+      "from": "SECOND_SEAT",
+      "to": "S3",
+      "path": "review/EXTERNAL-SECOND-SEAT-REVIEW.json",
+      "sha256": "bf38691d25cc923f0b7f5929570b9ddd17d1221439a9c58a92f68acd935f9665",
+      "fields": [
+        "verdict",
+        "blocking_finding_count"
+      ],
+      "version": "v3",
+      "state": "PRESENT"
+    },
+    {
+      "id": "S3-S4-01",
+      "name": "assembly_input_manifest",
+      "from": "S3",
+      "to": "S4",
+      "path": "s3-prep/ASSEMBLY-MANIFEST.json",
+      "sha256": "47d3db89ccac3b7e8c013119cbe05bd8d7c9939f8829e738897655db688cf3ef",
+      "fields": [
+        "inputs",
+        "excluded_inputs",
+        "excluded scope"
+      ],
+      "version": "v2",
+      "state": "READY_FOR_AUTHORIZED_ASSEMBLY"
+    },
+    {
+      "id": "S3-S4-02",
+      "name": "assembly_acceptance_draft",
+      "from": "S3",
+      "to": "S4",
+      "path": "s3-prep/ACCEPTANCE-CLAUSES-DRAFT.json",
+      "sha256": "afd1a9a81993cd7d8ac719f54f0024a85322217e3c99a1c4c3a1cabe09863850",
+      "fields": [
+        "clauses",
+        "draft status",
+        "owner acceptance"
+      ],
+      "version": "v2",
+      "state": "DRAFT_DESIGN_ONLY"
+    },
+    {
+      "id": "S3-S4-03",
+      "name": "conflict_gap_register",
+      "from": "S3",
+      "to": "S4",
+      "path": "s3-prep/CONFLICT-GAP-LIST.json",
+      "sha256": "325a14c6c667c67319ea5e2c8b5e7d0102b0a8b1bab4461f4604590d33ccfd13",
+      "fields": [
+        "items",
+        "closed_count",
+        "blocking_for_actual_assembly"
+      ],
+      "version": "v2",
+      "state": "OPEN_TYPED_GAPS_PRESERVED"
+    }
+  ],
+  "unresolved_interface_conditions": [
+    "Owner authorization required before actual assembly/ACC2/Gen2/SUNF initial implementation.",
+    "Track1 shadow experiment report not yet received (0 actual reports).",
+    "G4 Owner countersign pending and dual promotion excluded.",
+    "E1 real run completed but formal independent checker/calibration and token cost remain unavailable.",
+    "Four typed deferrals and 12 OPEN_HOLD remain open."
+  ],
+  "boundary": "Interface list is DESIGN_ONLY; no merged master and no assembly executed."
+}

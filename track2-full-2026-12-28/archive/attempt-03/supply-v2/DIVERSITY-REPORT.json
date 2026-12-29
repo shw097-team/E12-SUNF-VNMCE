@@ -1,0 +1,1188 @@
+{
+  "schema_version": 2,
+  "kind": "E12_TRACK2_V2_DIVERSITY_REPORT",
+  "generated_at_utc": "2026-12-28T16:07:53.339444Z",
+  "generated_at_local": "2026-12-29T00:07:53+08:00",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "raw_item_count": 74,
+  "unique_quotes": 74,
+  "unique_source_spans": 74,
+  "unique_mechanisms": 20,
+  "unique_consumers": 20,
+  "unique_profiles": 8,
+  "mechanism_histogram": {
+    "NON_EQUIVALENCE_GUARD": 4,
+    "TYPED_CONTRACT_BOUNDARY": 6,
+    "PROFILE_NAMESPACE_ROUTING": 4,
+    "RIGHTS_PRIVATE_ISOLATION": 2,
+    "EFFECT_RECONCILIATION": 6,
+    "JIT_RESOURCE_PRIORITY": 4,
+    "RESEARCH_CANDIDATE_ONLY": 4,
+    "INDEPENDENT_EVIDENCE_QUORUM": 1,
+    "TYPED_EDGE_STALE_CLOSURE": 3,
+    "FAIL_CLOSED_EVIDENCE": 3,
+    "RECEIVER_CONSUMER_BINDING": 4,
+    "FALSIFIABLE_ORACLE": 4,
+    "PROMOTION_SEPARATION": 6,
+    "APPEND_ONLY_LINEAGE": 2,
+    "HOLON_FEDERATION": 6,
+    "VALUE_FIELD_GOVERNANCE": 1,
+    "FSM_PROC": 3,
+    "MULTI_KERNEL_SLOT_LEASE": 4,
+    "MATH_DOMAIN_GUARD": 6,
+    "CLAIM_CEILING_GUARD": 1
+  },
+  "consumer_histogram": {
+    "scaffold.profile_policy_kernel.enforce_non_equivalence": 4,
+    "scaffold.span_semantics.require_typed_contract": 6,
+    "scaffold.profile_policy_kernel.enforce_profile_namespace": 4,
+    "scaffold.profile_policy_kernel.enforce_rights_isolation": 2,
+    "scaffold.governance_kernels.reconcile_effect": 6,
+    "scaffold.governance_kernels.plan_jit_priority": 4,
+    "scaffold.profile_policy_kernel.enforce_research_candidate_only": 4,
+    "scaffold.span_semantics.enforce_evidence_quorum": 1,
+    "scaffold.governance_kernels.mark_dependents_stale": 3,
+    "scaffold.span_semantics.enforce_fail_closed_evidence": 3,
+    "scaffold.span_semantics.resolve_consumer_binding": 4,
+    "scaffold.governance_kernels.check_falsifiable_oracle": 4,
+    "scaffold.profile_policy_kernel.enforce_promotion_separation": 6,
+    "scaffold.governance_kernels.append_only_revision": 2,
+    "scaffold.governance_kernels.federate_holon_scope": 6,
+    "scaffold.profile_policy_kernel.enforce_value_field": 1,
+    "scaffold.governance_kernels.step_state_machine": 3,
+    "scaffold.governance_kernels.bind_slot_lease": 4,
+    "scaffold.governance_kernels.guard_math_domain": 6,
+    "scaffold.profile_policy_kernel.enforce_claim_ceiling": 1
+  },
+  "profile_histogram": {
+    "P-B01": 5,
+    "P-B02": 10,
+    "P-B03": 14,
+    "P-B04": 10,
+    "P-B05": 7,
+    "P-B06": 9,
+    "P-B08": 8,
+    "P-S12": 11
+  },
+  "semantic_clustering": {
+    "method": "TF-weighted CJK 2/3-gram + ASCII token cosine; union-find clusters; frozen threshold",
+    "threshold": 0.65,
+    "cluster_count": 70,
+    "max_cluster_size": 3,
+    "max_cluster_share": 0.04054054054054054,
+    "effective_n_definition": "same-cluster discount: sum over clusters of 1/size = cluster count (same cluster counted once)",
+    "effective_n": 70,
+    "effective_n_fraction_equivalent": 70,
+    "raw_to_effective_ratio": 0.9459459459459459,
+    "threshold_sensitivity": {
+      "0.55": {
+        "clusters": 59,
+        "effective_n_same_cluster_cap_1": 59,
+        "max_cluster_size": 4,
+        "max_cluster_share": 0.05405405405405406
+      },
+      "0.6": {
+        "clusters": 66,
+        "effective_n_same_cluster_cap_1": 66,
+        "max_cluster_size": 3,
+        "max_cluster_share": 0.04054054054054054
+      },
+      "0.65": {
+        "clusters": 70,
+        "effective_n_same_cluster_cap_1": 70,
+        "max_cluster_size": 3,
+        "max_cluster_share": 0.04054054054054054
+      },
+      "0.7": {
+        "clusters": 74,
+        "effective_n_same_cluster_cap_1": 74,
+        "max_cluster_size": 1,
+        "max_cluster_share": 0.013513513513513514
+      },
+      "0.75": {
+        "clusters": 74,
+        "effective_n_same_cluster_cap_1": 74,
+        "max_cluster_size": 1,
+        "max_cluster_share": 0.013513513513513514
+      },
+      "0.8": {
+        "clusters": 74,
+        "effective_n_same_cluster_cap_1": 74,
+        "max_cluster_size": 1,
+        "max_cluster_share": 0.013513513513513514
+      }
+    },
+    "clusters": [
+      {
+        "cluster_id": "CL-001",
+        "size": 3,
+        "candidate_ids": [
+          "CAND-E12V2-013",
+          "CAND-E12V2-057",
+          "CAND-E12V2-058"
+        ],
+        "mechanisms": [
+          "TYPED_EDGE_STALE_CLOSURE"
+        ],
+        "profiles": [
+          "P-B02",
+          "P-B08"
+        ],
+        "share": 0.04054054054054054
+      },
+      {
+        "cluster_id": "CL-002",
+        "size": 2,
+        "candidate_ids": [
+          "CAND-E12V2-022",
+          "CAND-E12V2-028"
+        ],
+        "mechanisms": [
+          "PROMOTION_SEPARATION"
+        ],
+        "profiles": [
+          "P-B03"
+        ],
+        "share": 0.02702702702702703
+      },
+      {
+        "cluster_id": "CL-003",
+        "size": 2,
+        "candidate_ids": [
+          "CAND-E12V2-050",
+          "CAND-E12V2-055"
+        ],
+        "mechanisms": [
+          "EFFECT_RECONCILIATION"
+        ],
+        "profiles": [
+          "P-B06"
+        ],
+        "share": 0.02702702702702703
+      },
+      {
+        "cluster_id": "CL-004",
+        "size": 1,
+        "candidate_ids": [
+          "CAND-E12V2-001"
+        ],
+        "mechanisms": [
+          "NON_EQUIVALENCE_GUARD"
+        ],
+        "profiles": [
+          "P-B01"
+        ],
+        "share": 0.013513513513513514
+      },
+      {
+        "cluster_id": "CL-005",
+        "size": 1,
+        "candidate_ids": [
+          "CAND-E12V2-002"
+        ],
+        "mechanisms": [
+          "TYPED_CONTRACT_BOUNDARY"
+        ],
+        "profiles": [
+          "P-B01"
+        ],
+        "share": 0.013513513513513514
+      },
+      {
+        "cluster_id": "CL-006",
+        "size": 1,
+        "candidate_ids": [
+          "CAND-E12V2-003"
+        ],
+        "mechanisms": [
+          "PROFILE_NAMESPACE_ROUTING"
+        ],
+        "profiles": [
+          "P-B01"
+        ],
+        "share": 0.013513513513513514
+      },
+      {
+        "cluster_id": "CL-007",
+        "size": 1,
+        "candidate_ids": [
+          "CAND-E12V2-004"
+        ],
+        "mechanisms": [
+          "PROFILE_NAMESPACE_ROUTING"
+        ],
+        "profiles": [
+          "P-B01"
+        ],
+        "share": 0.013513513513513514
+      },
+      {
+        "cluster_id": "CL-008",
+        "size": 1,
+        "candidate_ids": [
+          "CAND-E12V2-005"
+        ],
+        "mechanisms": [
+          "RIGHTS_PRIVATE_ISOLATION"
+        ],
+        "profiles": [
+          "P-B01"
+        ],
+        "share": 0.013513513513513514
+      },
+      {
+        "cluster_id": "CL-009",
+        "size": 1,
+        "candidate_ids": [
+          "CAND-E12V2-006"
+        ],
+        "mechanisms": [
+          "PROFILE_NAMESPACE_ROUTING"
+        ],
+        "profiles": [
+          "P-B02"
+        ],
+        "share": 0.013513513513513514
+      },
+      {
+        "cluster_id": "CL-010",
+        "size": 1,
+        "candidate_ids": [
+          "CAND-E12V2-007"
+        ],
+        "mechanisms": [
+          "EFFECT_RECONCILIATION"
+        ],
+        "profiles": [
+          "P-B02"
+        ],
+        "share": 0.013513513513513514
+      },
+      {
+        "cluster_id": "CL-011",
+        "size": 1,
+        "candidate_ids": [
+          "CAND-E12V2-008"
+        ],
+        "mechanisms": [
+          "JIT_RESOURCE_PRIORITY"
+        ],
+        "profiles": [
+          "P-B02"
+        ],
+        "share": 0.013513513513513514
+      },
+      {
+        "cluster_id": "CL-012",
+        "size": 1,
+        "candidate_ids": [
+          "CAND-E12V2-009"
+        ],
+        "mechanisms": [
+          "EFFECT_RECONCILIATION"
+        ],
+        "profiles": [
+          "P-B02"
+        ],
+        "share": 0.013513513513513514
+      },
+      {
+        "cluster_id": "CL-013",
+        "size": 1,
+        "candidate_ids": [
+          "CAND-E12V2-010"
+        ],
+        "mechanisms": [
+          "NON_EQUIVALENCE_GUARD"
+        ],
+        "profiles": [
+          "P-B02"
+        ],
+        "share": 0.013513513513513514
+      },
+      {
+        "cluster_id": "CL-014",
+        "size": 1,
+        "candidate_ids": [
+          "CAND-E12V2-011"
+        ],
+        "mechanisms": [
+          "RESEARCH_CANDIDATE_ONLY"
+        ],
+        "profiles": [
+          "P-B02"
+        ],
+        "share": 0.013513513513513514
+      },
+      {
+        "cluster_id": "CL-015",
+        "size": 1,
+        "candidate_ids": [
+          "CAND-E12V2-012"
+        ],
+        "mechanisms": [
+          "INDEPENDENT_EVIDENCE_QUORUM"
+        ],
+        "profiles": [
+          "P-B02"
+        ],
+        "share": 0.013513513513513514
+      },
+      {
+        "cluster_id": "CL-016",
+        "size": 1,
+        "candidate_ids": [
+          "CAND-E12V2-014"
+        ],
+        "mechanisms": [
+          "RESEARCH_CANDIDATE_ONLY"
+        ],
+        "profiles": [
+          "P-B02"
+        ],
+        "share": 0.013513513513513514
+      },
+      {
+        "cluster_id": "CL-017",
+        "size": 1,
+        "candidate_ids": [
+          "CAND-E12V2-015"
+        ],
+        "mechanisms": [
+          "FAIL_CLOSED_EVIDENCE"
+        ],
+        "profiles": [
+          "P-B02"
+        ],
+        "share": 0.013513513513513514
+      },
+      {
+        "cluster_id": "CL-018",
+        "size": 1,
+        "candidate_ids": [
+          "CAND-E12V2-016"
+        ],
+        "mechanisms": [
+          "RESEARCH_CANDIDATE_ONLY"
+        ],
+        "profiles": [
+          "P-B03"
+        ],
+        "share": 0.013513513513513514
+      },
+      {
+        "cluster_id": "CL-019",
+        "size": 1,
+        "candidate_ids": [
+          "CAND-E12V2-017"
+        ],
+        "mechanisms": [
+          "RECEIVER_CONSUMER_BINDING"
+        ],
+        "profiles": [
+          "P-B03"
+        ],
+        "share": 0.013513513513513514
+      },
+      {
+        "cluster_id": "CL-020",
+        "size": 1,
+        "candidate_ids": [
+          "CAND-E12V2-018"
+        ],
+        "mechanisms": [
+          "FAIL_CLOSED_EVIDENCE"
+        ],
+        "profiles": [
+          "P-B03"
+        ],
+        "share": 0.013513513513513514
+      },
+      {
+        "cluster_id": "CL-021",
+        "size": 1,
+        "candidate_ids": [
+          "CAND-E12V2-019"
+        ],
+        "mechanisms": [
+          "FALSIFIABLE_ORACLE"
+        ],
+        "profiles": [
+          "P-B03"
+        ],
+        "share": 0.013513513513513514
+      },
+      {
+        "cluster_id": "CL-022",
+        "size": 1,
+        "candidate_ids": [
+          "CAND-E12V2-020"
+        ],
+        "mechanisms": [
+          "FALSIFIABLE_ORACLE"
+        ],
+        "profiles": [
+          "P-B03"
+        ],
+        "share": 0.013513513513513514
+      },
+      {
+        "cluster_id": "CL-023",
+        "size": 1,
+        "candidate_ids": [
+          "CAND-E12V2-021"
+        ],
+        "mechanisms": [
+          "PROFILE_NAMESPACE_ROUTING"
+        ],
+        "profiles": [
+          "P-B03"
+        ],
+        "share": 0.013513513513513514
+      },
+      {
+        "cluster_id": "CL-024",
+        "size": 1,
+        "candidate_ids": [
+          "CAND-E12V2-023"
+        ],
+        "mechanisms": [
+          "FAIL_CLOSED_EVIDENCE"
+        ],
+        "profiles": [
+          "P-B03"
+        ],
+        "share": 0.013513513513513514
+      },
+      {
+        "cluster_id": "CL-025",
+        "size": 1,
+        "candidate_ids": [
+          "CAND-E12V2-024"
+        ],
+        "mechanisms": [
+          "PROMOTION_SEPARATION"
+        ],
+        "profiles": [
+          "P-B03"
+        ],
+        "share": 0.013513513513513514
+      },
+      {
+        "cluster_id": "CL-026",
+        "size": 1,
+        "candidate_ids": [
+          "CAND-E12V2-025"
+        ],
+        "mechanisms": [
+          "NON_EQUIVALENCE_GUARD"
+        ],
+        "profiles": [
+          "P-B03"
+        ],
+        "share": 0.013513513513513514
+      },
+      {
+        "cluster_id": "CL-027",
+        "size": 1,
+        "candidate_ids": [
+          "CAND-E12V2-026"
+        ],
+        "mechanisms": [
+          "TYPED_CONTRACT_BOUNDARY"
+        ],
+        "profiles": [
+          "P-B03"
+        ],
+        "share": 0.013513513513513514
+      },
+      {
+        "cluster_id": "CL-028",
+        "size": 1,
+        "candidate_ids": [
+          "CAND-E12V2-027"
+        ],
+        "mechanisms": [
+          "PROMOTION_SEPARATION"
+        ],
+        "profiles": [
+          "P-B03"
+        ],
+        "share": 0.013513513513513514
+      },
+      {
+        "cluster_id": "CL-029",
+        "size": 1,
+        "candidate_ids": [
+          "CAND-E12V2-029"
+        ],
+        "mechanisms": [
+          "APPEND_ONLY_LINEAGE"
+        ],
+        "profiles": [
+          "P-B03"
+        ],
+        "share": 0.013513513513513514
+      },
+      {
+        "cluster_id": "CL-030",
+        "size": 1,
+        "candidate_ids": [
+          "CAND-E12V2-030"
+        ],
+        "mechanisms": [
+          "RECEIVER_CONSUMER_BINDING"
+        ],
+        "profiles": [
+          "P-B04"
+        ],
+        "share": 0.013513513513513514
+      },
+      {
+        "cluster_id": "CL-031",
+        "size": 1,
+        "candidate_ids": [
+          "CAND-E12V2-031"
+        ],
+        "mechanisms": [
+          "RECEIVER_CONSUMER_BINDING"
+        ],
+        "profiles": [
+          "P-B04"
+        ],
+        "share": 0.013513513513513514
+      },
+      {
+        "cluster_id": "CL-032",
+        "size": 1,
+        "candidate_ids": [
+          "CAND-E12V2-032"
+        ],
+        "mechanisms": [
+          "HOLON_FEDERATION"
+        ],
+        "profiles": [
+          "P-B04"
+        ],
+        "share": 0.013513513513513514
+      },
+      {
+        "cluster_id": "CL-033",
+        "size": 1,
+        "candidate_ids": [
+          "CAND-E12V2-033"
+        ],
+        "mechanisms": [
+          "HOLON_FEDERATION"
+        ],
+        "profiles": [
+          "P-B04"
+        ],
+        "share": 0.013513513513513514
+      },
+      {
+        "cluster_id": "CL-034",
+        "size": 1,
+        "candidate_ids": [
+          "CAND-E12V2-034"
+        ],
+        "mechanisms": [
+          "HOLON_FEDERATION"
+        ],
+        "profiles": [
+          "P-B04"
+        ],
+        "share": 0.013513513513513514
+      },
+      {
+        "cluster_id": "CL-035",
+        "size": 1,
+        "candidate_ids": [
+          "CAND-E12V2-035"
+        ],
+        "mechanisms": [
+          "VALUE_FIELD_GOVERNANCE"
+        ],
+        "profiles": [
+          "P-B04"
+        ],
+        "share": 0.013513513513513514
+      },
+      {
+        "cluster_id": "CL-036",
+        "size": 1,
+        "candidate_ids": [
+          "CAND-E12V2-036"
+        ],
+        "mechanisms": [
+          "JIT_RESOURCE_PRIORITY"
+        ],
+        "profiles": [
+          "P-B04"
+        ],
+        "share": 0.013513513513513514
+      },
+      {
+        "cluster_id": "CL-037",
+        "size": 1,
+        "candidate_ids": [
+          "CAND-E12V2-037"
+        ],
+        "mechanisms": [
+          "HOLON_FEDERATION"
+        ],
+        "profiles": [
+          "P-B04"
+        ],
+        "share": 0.013513513513513514
+      },
+      {
+        "cluster_id": "CL-038",
+        "size": 1,
+        "candidate_ids": [
+          "CAND-E12V2-038"
+        ],
+        "mechanisms": [
+          "HOLON_FEDERATION"
+        ],
+        "profiles": [
+          "P-B04"
+        ],
+        "share": 0.013513513513513514
+      },
+      {
+        "cluster_id": "CL-039",
+        "size": 1,
+        "candidate_ids": [
+          "CAND-E12V2-039"
+        ],
+        "mechanisms": [
+          "HOLON_FEDERATION"
+        ],
+        "profiles": [
+          "P-B04"
+        ],
+        "share": 0.013513513513513514
+      },
+      {
+        "cluster_id": "CL-040",
+        "size": 1,
+        "candidate_ids": [
+          "CAND-E12V2-040"
+        ],
+        "mechanisms": [
+          "TYPED_CONTRACT_BOUNDARY"
+        ],
+        "profiles": [
+          "P-B05"
+        ],
+        "share": 0.013513513513513514
+      },
+      {
+        "cluster_id": "CL-041",
+        "size": 1,
+        "candidate_ids": [
+          "CAND-E12V2-041"
+        ],
+        "mechanisms": [
+          "FSM_PROC"
+        ],
+        "profiles": [
+          "P-B05"
+        ],
+        "share": 0.013513513513513514
+      },
+      {
+        "cluster_id": "CL-042",
+        "size": 1,
+        "candidate_ids": [
+          "CAND-E12V2-042"
+        ],
+        "mechanisms": [
+          "TYPED_CONTRACT_BOUNDARY"
+        ],
+        "profiles": [
+          "P-B05"
+        ],
+        "share": 0.013513513513513514
+      },
+      {
+        "cluster_id": "CL-043",
+        "size": 1,
+        "candidate_ids": [
+          "CAND-E12V2-043"
+        ],
+        "mechanisms": [
+          "NON_EQUIVALENCE_GUARD"
+        ],
+        "profiles": [
+          "P-B05"
+        ],
+        "share": 0.013513513513513514
+      },
+      {
+        "cluster_id": "CL-044",
+        "size": 1,
+        "candidate_ids": [
+          "CAND-E12V2-044"
+        ],
+        "mechanisms": [
+          "EFFECT_RECONCILIATION"
+        ],
+        "profiles": [
+          "P-B05"
+        ],
+        "share": 0.013513513513513514
+      },
+      {
+        "cluster_id": "CL-045",
+        "size": 1,
+        "candidate_ids": [
+          "CAND-E12V2-045"
+        ],
+        "mechanisms": [
+          "TYPED_CONTRACT_BOUNDARY"
+        ],
+        "profiles": [
+          "P-B05"
+        ],
+        "share": 0.013513513513513514
+      },
+      {
+        "cluster_id": "CL-046",
+        "size": 1,
+        "candidate_ids": [
+          "CAND-E12V2-046"
+        ],
+        "mechanisms": [
+          "TYPED_CONTRACT_BOUNDARY"
+        ],
+        "profiles": [
+          "P-B05"
+        ],
+        "share": 0.013513513513513514
+      },
+      {
+        "cluster_id": "CL-047",
+        "size": 1,
+        "candidate_ids": [
+          "CAND-E12V2-047"
+        ],
+        "mechanisms": [
+          "FSM_PROC"
+        ],
+        "profiles": [
+          "P-B06"
+        ],
+        "share": 0.013513513513513514
+      },
+      {
+        "cluster_id": "CL-048",
+        "size": 1,
+        "candidate_ids": [
+          "CAND-E12V2-048"
+        ],
+        "mechanisms": [
+          "EFFECT_RECONCILIATION"
+        ],
+        "profiles": [
+          "P-B06"
+        ],
+        "share": 0.013513513513513514
+      },
+      {
+        "cluster_id": "CL-049",
+        "size": 1,
+        "candidate_ids": [
+          "CAND-E12V2-049"
+        ],
+        "mechanisms": [
+          "FALSIFIABLE_ORACLE"
+        ],
+        "profiles": [
+          "P-B06"
+        ],
+        "share": 0.013513513513513514
+      },
+      {
+        "cluster_id": "CL-050",
+        "size": 1,
+        "candidate_ids": [
+          "CAND-E12V2-051"
+        ],
+        "mechanisms": [
+          "APPEND_ONLY_LINEAGE"
+        ],
+        "profiles": [
+          "P-B06"
+        ],
+        "share": 0.013513513513513514
+      },
+      {
+        "cluster_id": "CL-051",
+        "size": 1,
+        "candidate_ids": [
+          "CAND-E12V2-052"
+        ],
+        "mechanisms": [
+          "JIT_RESOURCE_PRIORITY"
+        ],
+        "profiles": [
+          "P-B06"
+        ],
+        "share": 0.013513513513513514
+      },
+      {
+        "cluster_id": "CL-052",
+        "size": 1,
+        "candidate_ids": [
+          "CAND-E12V2-053"
+        ],
+        "mechanisms": [
+          "FSM_PROC"
+        ],
+        "profiles": [
+          "P-B06"
+        ],
+        "share": 0.013513513513513514
+      },
+      {
+        "cluster_id": "CL-053",
+        "size": 1,
+        "candidate_ids": [
+          "CAND-E12V2-054"
+        ],
+        "mechanisms": [
+          "PROMOTION_SEPARATION"
+        ],
+        "profiles": [
+          "P-B06"
+        ],
+        "share": 0.013513513513513514
+      },
+      {
+        "cluster_id": "CL-054",
+        "size": 1,
+        "candidate_ids": [
+          "CAND-E12V2-056"
+        ],
+        "mechanisms": [
+          "RECEIVER_CONSUMER_BINDING"
+        ],
+        "profiles": [
+          "P-B08"
+        ],
+        "share": 0.013513513513513514
+      },
+      {
+        "cluster_id": "CL-055",
+        "size": 1,
+        "candidate_ids": [
+          "CAND-E12V2-059"
+        ],
+        "mechanisms": [
+          "MULTI_KERNEL_SLOT_LEASE"
+        ],
+        "profiles": [
+          "P-B08"
+        ],
+        "share": 0.013513513513513514
+      },
+      {
+        "cluster_id": "CL-056",
+        "size": 1,
+        "candidate_ids": [
+          "CAND-E12V2-060"
+        ],
+        "mechanisms": [
+          "MULTI_KERNEL_SLOT_LEASE"
+        ],
+        "profiles": [
+          "P-B08"
+        ],
+        "share": 0.013513513513513514
+      },
+      {
+        "cluster_id": "CL-057",
+        "size": 1,
+        "candidate_ids": [
+          "CAND-E12V2-061"
+        ],
+        "mechanisms": [
+          "MULTI_KERNEL_SLOT_LEASE"
+        ],
+        "profiles": [
+          "P-B08"
+        ],
+        "share": 0.013513513513513514
+      },
+      {
+        "cluster_id": "CL-058",
+        "size": 1,
+        "candidate_ids": [
+          "CAND-E12V2-062"
+        ],
+        "mechanisms": [
+          "MULTI_KERNEL_SLOT_LEASE"
+        ],
+        "profiles": [
+          "P-B08"
+        ],
+        "share": 0.013513513513513514
+      },
+      {
+        "cluster_id": "CL-059",
+        "size": 1,
+        "candidate_ids": [
+          "CAND-E12V2-063"
+        ],
+        "mechanisms": [
+          "PROMOTION_SEPARATION"
+        ],
+        "profiles": [
+          "P-B08"
+        ],
+        "share": 0.013513513513513514
+      },
+      {
+        "cluster_id": "CL-060",
+        "size": 1,
+        "candidate_ids": [
+          "CAND-E12V2-064"
+        ],
+        "mechanisms": [
+          "MATH_DOMAIN_GUARD"
+        ],
+        "profiles": [
+          "P-S12"
+        ],
+        "share": 0.013513513513513514
+      },
+      {
+        "cluster_id": "CL-061",
+        "size": 1,
+        "candidate_ids": [
+          "CAND-E12V2-065"
+        ],
+        "mechanisms": [
+          "MATH_DOMAIN_GUARD"
+        ],
+        "profiles": [
+          "P-S12"
+        ],
+        "share": 0.013513513513513514
+      },
+      {
+        "cluster_id": "CL-062",
+        "size": 1,
+        "candidate_ids": [
+          "CAND-E12V2-066"
+        ],
+        "mechanisms": [
+          "MATH_DOMAIN_GUARD"
+        ],
+        "profiles": [
+          "P-S12"
+        ],
+        "share": 0.013513513513513514
+      },
+      {
+        "cluster_id": "CL-063",
+        "size": 1,
+        "candidate_ids": [
+          "CAND-E12V2-067"
+        ],
+        "mechanisms": [
+          "MATH_DOMAIN_GUARD"
+        ],
+        "profiles": [
+          "P-S12"
+        ],
+        "share": 0.013513513513513514
+      },
+      {
+        "cluster_id": "CL-064",
+        "size": 1,
+        "candidate_ids": [
+          "CAND-E12V2-068"
+        ],
+        "mechanisms": [
+          "JIT_RESOURCE_PRIORITY"
+        ],
+        "profiles": [
+          "P-S12"
+        ],
+        "share": 0.013513513513513514
+      },
+      {
+        "cluster_id": "CL-065",
+        "size": 1,
+        "candidate_ids": [
+          "CAND-E12V2-069"
+        ],
+        "mechanisms": [
+          "MATH_DOMAIN_GUARD"
+        ],
+        "profiles": [
+          "P-S12"
+        ],
+        "share": 0.013513513513513514
+      },
+      {
+        "cluster_id": "CL-066",
+        "size": 1,
+        "candidate_ids": [
+          "CAND-E12V2-070"
+        ],
+        "mechanisms": [
+          "FALSIFIABLE_ORACLE"
+        ],
+        "profiles": [
+          "P-S12"
+        ],
+        "share": 0.013513513513513514
+      },
+      {
+        "cluster_id": "CL-067",
+        "size": 1,
+        "candidate_ids": [
+          "CAND-E12V2-071"
+        ],
+        "mechanisms": [
+          "MATH_DOMAIN_GUARD"
+        ],
+        "profiles": [
+          "P-S12"
+        ],
+        "share": 0.013513513513513514
+      },
+      {
+        "cluster_id": "CL-068",
+        "size": 1,
+        "candidate_ids": [
+          "CAND-E12V2-072"
+        ],
+        "mechanisms": [
+          "RESEARCH_CANDIDATE_ONLY"
+        ],
+        "profiles": [
+          "P-S12"
+        ],
+        "share": 0.013513513513513514
+      },
+      {
+        "cluster_id": "CL-069",
+        "size": 1,
+        "candidate_ids": [
+          "CAND-E12V2-073"
+        ],
+        "mechanisms": [
+          "CLAIM_CEILING_GUARD"
+        ],
+        "profiles": [
+          "P-S12"
+        ],
+        "share": 0.013513513513513514
+      },
+      {
+        "cluster_id": "CL-070",
+        "size": 1,
+        "candidate_ids": [
+          "CAND-E12V2-074"
+        ],
+        "mechanisms": [
+          "RIGHTS_PRIVATE_ISOLATION"
+        ],
+        "profiles": [
+          "P-S12"
+        ],
+        "share": 0.013513513513513514
+      }
+    ],
+    "top_similar_pairs": [
+      {
+        "similarity": 0.6962,
+        "a": "CAND-E12V2-022",
+        "b": "CAND-E12V2-028"
+      },
+      {
+        "similarity": 0.6759,
+        "a": "CAND-E12V2-050",
+        "b": "CAND-E12V2-055"
+      },
+      {
+        "similarity": 0.6718,
+        "a": "CAND-E12V2-013",
+        "b": "CAND-E12V2-057"
+      },
+      {
+        "similarity": 0.6629,
+        "a": "CAND-E12V2-057",
+        "b": "CAND-E12V2-058"
+      },
+      {
+        "similarity": 0.6496,
+        "a": "CAND-E12V2-022",
+        "b": "CAND-E12V2-027"
+      },
+      {
+        "similarity": 0.6453,
+        "a": "CAND-E12V2-031",
+        "b": "CAND-E12V2-056"
+      },
+      {
+        "similarity": 0.6376,
+        "a": "CAND-E12V2-017",
+        "b": "CAND-E12V2-031"
+      },
+      {
+        "similarity": 0.6028,
+        "a": "CAND-E12V2-048",
+        "b": "CAND-E12V2-055"
+      },
+      {
+        "similarity": 0.5977,
+        "a": "CAND-E12V2-027",
+        "b": "CAND-E12V2-028"
+      },
+      {
+        "similarity": 0.5878,
+        "a": "CAND-E12V2-036",
+        "b": "CAND-E12V2-052"
+      },
+      {
+        "similarity": 0.5877,
+        "a": "CAND-E12V2-064",
+        "b": "CAND-E12V2-069"
+      },
+      {
+        "similarity": 0.5872,
+        "a": "CAND-E12V2-048",
+        "b": "CAND-E12V2-050"
+      },
+      {
+        "similarity": 0.5777,
+        "a": "CAND-E12V2-011",
+        "b": "CAND-E12V2-072"
+      },
+      {
+        "similarity": 0.574,
+        "a": "CAND-E12V2-015",
+        "b": "CAND-E12V2-023"
+      },
+      {
+        "similarity": 0.5736,
+        "a": "CAND-E12V2-064",
+        "b": "CAND-E12V2-065"
+      }
+    ]
+  },
+  "thresholds": {
+    "track1_intake_threshold_74_raw": true,
+    "track1_intake_threshold_74_on_effective_n": false,
+    "track1_minimum_40_raw": true,
+    "track1_minimum_40_on_effective_n": true,
+    "verdict": "RAW_74_EFFECTIVE_N_BELOW_74_UNKNOWN_FOR_CERTIFICATION",
+    "note": "Raw effective items = 74; same-cluster Track1 counting discount yields effective_n < 74, so Track1 certification-basis claim is UNKNOWN and only raw gate-pass count is 74."
+  }
+}

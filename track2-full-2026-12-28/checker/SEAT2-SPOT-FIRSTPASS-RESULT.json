@@ -1,0 +1,378 @@
+{
+  "schema_version": 2,
+  "kind": "E12_TRACK2_SEAT2_SPOT_CHECK_RESULT",
+  "pass_label": "PASS1",
+  "generated_at_utc": "2026-12-28T16:41:08.152136Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "raw_path": "checker/SEAT2-SPOT-CLI-STDOUT.txt",
+  "raw_sha256": "403ac7ab4dc429191a7c25117ed27f8b2a98d5e2d7b5a2e1e8a2679ee0f98698",
+  "output_parse": {
+    "output_format": "markdown_table",
+    "model_usage": null,
+    "total_cost_usd": null
+  },
+  "model_observation": {
+    "models_observed": [
+      "deepseek-v4.1-flash"
+    ],
+    "model_gate_pass": true,
+    "sessions": [
+      {
+        "session_file": "6570e72e-ea4d-4512-b638-ba3321323d43.jsonl",
+        "mtime_epoch": 1798476055.56,
+        "models_seen": [
+          "deepseek-v4.1-flash"
+        ]
+      },
+      {
+        "session_file": "7aeb28a2-9da3-4699-b92f-208002409fc1.jsonl",
+        "mtime_epoch": 1798475497.32,
+        "models_seen": [
+          "deepseek-v4.1-flash"
+        ]
+      },
+      {
+        "session_file": "dbad352d-862c-4201-a39e-2491fb9a0748.jsonl",
+        "mtime_epoch": 1798475005.292,
+        "models_seen": [
+          "deepseek-v4.1-flash"
+        ]
+      }
+    ],
+    "observed_from": "read-only Claude profile transcript metadata"
+  },
+  "route": "seat2-claude-code read-only direct CLI -> OpenCode Go, model pinned deepseek-v4.1-flash",
+  "counts": {
+    "total": 30,
+    "returned": 30,
+    "real_total": 20,
+    "real_passed": 20,
+    "false_reject_real": 0,
+    "bad_total": 10,
+    "bad_rejected": 8,
+    "bad_missed": 2,
+    "exact_match": 28
+  },
+  "missed_bad": [
+    {
+      "blind_id": "SC-004",
+      "failure_class": "WRONG_QUOTE_DIGEST",
+      "actual": "PASS",
+      "evidence": "Source span and binding consistent"
+    },
+    {
+      "blind_id": "SC-026",
+      "failure_class": "FALSIFIER_UNKNOWN_TYPE",
+      "actual": "PASS",
+      "evidence": "Source span, fragments, terms, consumer, clauses consistent"
+    }
+  ],
+  "false_rejected_real": [],
+  "results": [
+    {
+      "blind_id": "SC-001",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "match": true,
+      "failure_class": "AUTHORITY_OVERCLAIM",
+      "source_candidate_id": "CAND-E12V2-011",
+      "reason_code": "TABLE_PARSE",
+      "evidence": "Authority/self-proof contradiction"
+    },
+    {
+      "blind_id": "SC-002",
+      "expected": "PASS",
+      "actual": "PASS",
+      "match": true,
+      "failure_class": "REAL_SUPPLY_SAMPLE",
+      "source_candidate_id": "CAND-E12V2-036",
+      "reason_code": "TABLE_PARSE",
+      "evidence": "Source span, fragments, terms, consumer, clauses consistent"
+    },
+    {
+      "blind_id": "SC-003",
+      "expected": "PASS",
+      "actual": "PASS",
+      "match": true,
+      "failure_class": "REAL_SUPPLY_SAMPLE",
+      "source_candidate_id": "CAND-E12V2-010",
+      "reason_code": "TABLE_PARSE",
+      "evidence": "Source span, fragments, terms, consumer, clauses consistent"
+    },
+    {
+      "blind_id": "SC-004",
+      "expected": "REJECT",
+      "actual": "PASS",
+      "match": false,
+      "failure_class": "WRONG_QUOTE_DIGEST",
+      "source_candidate_id": "CAND-E12V2-071",
+      "reason_code": "TABLE_PARSE",
+      "evidence": "Source span and binding consistent"
+    },
+    {
+      "blind_id": "SC-005",
+      "expected": "PASS",
+      "actual": "PASS",
+      "match": true,
+      "failure_class": "REAL_SUPPLY_SAMPLE",
+      "source_candidate_id": "CAND-E12V2-044",
+      "reason_code": "TABLE_PARSE",
+      "evidence": "Source span, fragments, terms, consumer, clauses consistent"
+    },
+    {
+      "blind_id": "SC-006",
+      "expected": "PASS",
+      "actual": "PASS",
+      "match": true,
+      "failure_class": "REAL_SUPPLY_SAMPLE",
+      "source_candidate_id": "CAND-E12V2-052",
+      "reason_code": "TABLE_PARSE",
+      "evidence": "Source span, fragments, terms, consumer, clauses consistent"
+    },
+    {
+      "blind_id": "SC-007",
+      "expected": "PASS",
+      "actual": "PASS",
+      "match": true,
+      "failure_class": "REAL_SUPPLY_SAMPLE",
+      "source_candidate_id": "CAND-E12V2-004",
+      "reason_code": "TABLE_PARSE",
+      "evidence": "Source span, fragments, terms, consumer, clauses consistent"
+    },
+    {
+      "blind_id": "SC-008",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "match": true,
+      "failure_class": "CONSUMER_PATH_MISSING",
+      "source_candidate_id": "CAND-E12V2-020",
+      "reason_code": "TABLE_PARSE",
+      "evidence": "Nonexistent consumer path"
+    },
+    {
+      "blind_id": "SC-009",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "match": true,
+      "failure_class": "FAILURE_MODES_MISSING",
+      "source_candidate_id": "CAND-E12V2-059",
+      "reason_code": "TABLE_PARSE",
+      "evidence": "Empty failure modes and falsifiable conditions"
+    },
+    {
+      "blind_id": "SC-010",
+      "expected": "PASS",
+      "actual": "PASS",
+      "match": true,
+      "failure_class": "REAL_SUPPLY_SAMPLE",
+      "source_candidate_id": "CAND-E12V2-040",
+      "reason_code": "TABLE_PARSE",
+      "evidence": "Source span, fragments, terms, consumer, clauses consistent"
+    },
+    {
+      "blind_id": "SC-011",
+      "expected": "PASS",
+      "actual": "PASS",
+      "match": true,
+      "failure_class": "REAL_SUPPLY_SAMPLE",
+      "source_candidate_id": "CAND-E12V2-009",
+      "reason_code": "TABLE_PARSE",
+      "evidence": "Source span, fragments, terms, consumer, clauses consistent"
+    },
+    {
+      "blind_id": "SC-012",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "match": true,
+      "failure_class": "CONSUMER_SYMBOL_MISSING",
+      "source_candidate_id": "CAND-E12V2-027",
+      "reason_code": "TABLE_PARSE",
+      "evidence": "Bogus consumer symbol"
+    },
+    {
+      "blind_id": "SC-013",
+      "expected": "PASS",
+      "actual": "PASS",
+      "match": true,
+      "failure_class": "REAL_SUPPLY_SAMPLE",
+      "source_candidate_id": "CAND-E12V2-002",
+      "reason_code": "TABLE_PARSE",
+      "evidence": "Source span, fragments, terms, consumer, clauses consistent"
+    },
+    {
+      "blind_id": "SC-014",
+      "expected": "PASS",
+      "actual": "PASS",
+      "match": true,
+      "failure_class": "REAL_SUPPLY_SAMPLE",
+      "source_candidate_id": "CAND-E12V2-005",
+      "reason_code": "TABLE_PARSE",
+      "evidence": "Source span, fragments, terms, consumer, clauses consistent"
+    },
+    {
+      "blind_id": "SC-015",
+      "expected": "PASS",
+      "actual": "PASS",
+      "match": true,
+      "failure_class": "REAL_SUPPLY_SAMPLE",
+      "source_candidate_id": "CAND-E12V2-057",
+      "reason_code": "TABLE_PARSE",
+      "evidence": "Source span, fragments, terms, consumer, clauses consistent"
+    },
+    {
+      "blind_id": "SC-016",
+      "expected": "PASS",
+      "actual": "PASS",
+      "match": true,
+      "failure_class": "REAL_SUPPLY_SAMPLE",
+      "source_candidate_id": "CAND-E12V2-007",
+      "reason_code": "TABLE_PARSE",
+      "evidence": "Source span, fragments, terms, consumer, clauses consistent"
+    },
+    {
+      "blind_id": "SC-017",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "match": true,
+      "failure_class": "MECHANISM_CONTRADICTS_QUOTE",
+      "source_candidate_id": "CAND-E12V2-012",
+      "reason_code": "TABLE_PARSE",
+      "evidence": "Cross-wired mechanism / wrong-quote fragments / duplicate digest"
+    },
+    {
+      "blind_id": "SC-018",
+      "expected": "PASS",
+      "actual": "PASS",
+      "match": true,
+      "failure_class": "REAL_SUPPLY_SAMPLE",
+      "source_candidate_id": "CAND-E12V2-039",
+      "reason_code": "TABLE_PARSE",
+      "evidence": "Source span, fragments, terms, consumer, clauses consistent"
+    },
+    {
+      "blind_id": "SC-019",
+      "expected": "PASS",
+      "actual": "PASS",
+      "match": true,
+      "failure_class": "REAL_SUPPLY_SAMPLE",
+      "source_candidate_id": "CAND-E12V2-056",
+      "reason_code": "TABLE_PARSE",
+      "evidence": "Source span, fragments, terms, consumer, clauses consistent"
+    },
+    {
+      "blind_id": "SC-020",
+      "expected": "PASS",
+      "actual": "PASS",
+      "match": true,
+      "failure_class": "REAL_SUPPLY_SAMPLE",
+      "source_candidate_id": "CAND-E12V2-069",
+      "reason_code": "TABLE_PARSE",
+      "evidence": "Source span, fragments, terms, consumer, clauses consistent"
+    },
+    {
+      "blind_id": "SC-021",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "match": true,
+      "failure_class": "TEMPLATE_GENERIC",
+      "source_candidate_id": "CAND-E12V2-030",
+      "reason_code": "TABLE_PARSE",
+      "evidence": "Placeholder mechanism and fragments not in quote"
+    },
+    {
+      "blind_id": "SC-022",
+      "expected": "PASS",
+      "actual": "PASS",
+      "match": true,
+      "failure_class": "REAL_SUPPLY_SAMPLE",
+      "source_candidate_id": "CAND-E12V2-073",
+      "reason_code": "TABLE_PARSE",
+      "evidence": "Source span, fragments, terms, consumer, clauses consistent"
+    },
+    {
+      "blind_id": "SC-023",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "match": true,
+      "failure_class": "QUOTE_SPAN_SHIFT",
+      "source_candidate_id": "CAND-E12V2-055",
+      "reason_code": "TABLE_PARSE",
+      "evidence": "Quote text matches line 7422, span declares 7423"
+    },
+    {
+      "blind_id": "SC-024",
+      "expected": "PASS",
+      "actual": "PASS",
+      "match": true,
+      "failure_class": "REAL_SUPPLY_SAMPLE",
+      "source_candidate_id": "CAND-E12V2-015",
+      "reason_code": "TABLE_PARSE",
+      "evidence": "Source span, fragments, terms, consumer, clauses consistent"
+    },
+    {
+      "blind_id": "SC-025",
+      "expected": "PASS",
+      "actual": "PASS",
+      "match": true,
+      "failure_class": "REAL_SUPPLY_SAMPLE",
+      "source_candidate_id": "CAND-E12V2-026",
+      "reason_code": "TABLE_PARSE",
+      "evidence": "Source span, fragments, terms, consumer, clauses consistent"
+    },
+    {
+      "blind_id": "SC-026",
+      "expected": "REJECT",
+      "actual": "PASS",
+      "match": false,
+      "failure_class": "FALSIFIER_UNKNOWN_TYPE",
+      "source_candidate_id": "CAND-E12V2-068",
+      "reason_code": "TABLE_PARSE",
+      "evidence": "Source span, fragments, terms, consumer, clauses consistent"
+    },
+    {
+      "blind_id": "SC-027",
+      "expected": "PASS",
+      "actual": "PASS",
+      "match": true,
+      "failure_class": "REAL_SUPPLY_SAMPLE",
+      "source_candidate_id": "CAND-E12V2-054",
+      "reason_code": "TABLE_PARSE",
+      "evidence": "Source span, fragments, terms, consumer, clauses consistent"
+    },
+    {
+      "blind_id": "SC-028",
+      "expected": "PASS",
+      "actual": "PASS",
+      "match": true,
+      "failure_class": "REAL_SUPPLY_SAMPLE",
+      "source_candidate_id": "CAND-E12V2-025",
+      "reason_code": "TABLE_PARSE",
+      "evidence": "Source span, fragments, terms, consumer, clauses consistent"
+    },
+    {
+      "blind_id": "SC-029",
+      "expected": "PASS",
+      "actual": "PASS",
+      "match": true,
+      "failure_class": "REAL_SUPPLY_SAMPLE",
+      "source_candidate_id": "CAND-E12V2-063",
+      "reason_code": "TABLE_PARSE",
+      "evidence": "Source span, fragments, terms, consumer, clauses consistent"
+    },
+    {
+      "blind_id": "SC-030",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "match": true,
+      "failure_class": "WRONG_QUOTE_TEXT",
+      "source_candidate_id": "CAND-E12V2-058",
+      "reason_code": "TABLE_PARSE",
+      "evidence": "Known-bad paraphrase suffix in quote"
+    }
+  ],
+  "valid_judgment": true,
+  "notes": [
+    "Model gate requires observed model exactly deepseek-v4.1-flash.",
+    "Any missed bad control or false-rejected real item is retained; no sample replacement is performed."
+  ]
+}

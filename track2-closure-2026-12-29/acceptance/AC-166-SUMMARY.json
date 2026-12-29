@@ -1,0 +1,252 @@
+{
+  "schema_version": 1,
+  "kind": "E12_TRACK2_AC166_AUDIT_SUMMARY",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "generated_at_utc": "2026-12-28T15:40:51Z",
+  "audit_status": "AUDIT_DRAFT_ONLY_NONE_OF_166_EXECUTED",
+  "denominator_status": "PROPOSED_TRACK2_DENOMINATOR_PENDING_MAIN_OR_OWNER_FREEZE",
+  "scope": {
+    "in_scope": [
+      "AMBP_CONTINUATION",
+      "DECODE_SCAFFOLD",
+      "SEMANTIC_GATE",
+      "SUPPLY_V2",
+      "MUTATION_DIVERSITY",
+      "G4",
+      "E1",
+      "SEAL_HANDOFF",
+      "OPEN_HOLD_PRESERVATION",
+      "TRACEABILITY"
+    ],
+    "out_of_scope": [
+      "FORMAL_PRODUCT_QUALIFICATION",
+      "PRODUCTION_RELEASE",
+      "SUNF_PRODUCT_RUNTIME",
+      "E12_KAF_PRODUCT_REGISTRY_IMPLEMENTATION",
+      "HY_PRIVATE_CORPUS",
+      "FULL_167_TOOL_QUALIFICATION",
+      "A0_A4_B0_B4_EVALUATION",
+      "LEGAL_RIGHTS_CLOSURE"
+    ],
+    "rule": "TRACK2_APPLICABLE only when the AC constrains an artifact, gate, analysis, or claim produced/preserved by track2-full-2026-12-28 and can be locally tested without implementing product SUNF/E12 runtime, Registry, qualification, or release; ambiguous/product-only clauses are conservatively NOT_IN_TRACK2_SCOPE."
+  },
+  "source": {
+    "clause_library": {
+      "path": "track2-e12-decode-2026-12-28/clause-library/CLAUSE_LIBRARY.json",
+      "sha256": "90f92f6170a28ab5f6d090a4093369588b237247e451fadd72425c7630854f50",
+      "schema_version": 1,
+      "kind": "E12_TRACK2_CLAUSE_LIBRARY",
+      "source_session": "ambp-full-reaudit-2026-12-26",
+      "source_subject_digest": "22c6a635840e039d37da4fdd69d42a1ee75ad3e12ed3d059889f7aa4e4b08e06",
+      "source_subject_file_count": 308,
+      "source_subject_total_bytes": 5261594,
+      "recorded_claim_ceiling": "TEST_ENV_ONLY",
+      "formal_qualification": false,
+      "production_release": false,
+      "host_authenticity_verified": false
+    },
+    "reaudit_session": {
+      "path": "ambp-full-reaudit-2026-12-26",
+      "acceptance_fixture_count": 166,
+      "case_tsv_files": {
+        "acceptance/e12_cases.tsv": "f5e819daa3aac9aed984b73b755e12b8d175952eaf00dbc0486e2801b5709407",
+        "acceptance/sunf_cases.tsv": "f5e563d5af90cf3c32b91dc600e34debdfbc2068f81caa0c45032d5aab5f9e88"
+      }
+    }
+  },
+  "counts": {
+    "requirements": 166,
+    "acceptance_cases": 166,
+    "ac_166_status_data_rows": 166,
+    "traceability_data_rows": 166,
+    "status_at_freeze": {
+      "NOT_RUN": 166
+    },
+    "proposed_track2_applicability": {
+      "TRACK2_APPLICABLE": 35,
+      "NOT_IN_TRACK2_SCOPE": 131
+    },
+    "by_domain": {
+      "E12": {
+        "total": 78,
+        "TRACK2_APPLICABLE": 21,
+        "NOT_IN_TRACK2_SCOPE": 57
+      },
+      "SUNF": {
+        "total": 88,
+        "TRACK2_APPLICABLE": 14,
+        "NOT_IN_TRACK2_SCOPE": 74
+      }
+    },
+    "test_readiness": {
+      "HAS_EXECUTABLE_AC_TEST": 0,
+      "APPLICABLE_NO_EXECUTABLE_TEST": 35,
+      "NOT_IN_TRACK2_SCOPE": 131
+    },
+    "observed_results": {
+      "PASS": 0,
+      "FAIL": 0,
+      "NOT_RUN": 166
+    },
+    "per_case_result_receipts": 0,
+    "applicable_with_executable_test": 0,
+    "applicable_without_executable_test": 35,
+    "per_case_product_tests_discovered": 0
+  },
+  "fixture_hash_audit": {
+    "semantics": "fixture_digest is SHA-256 of canonical JSON body excluding the fixture_digest field (UTF-8, ensure_ascii=False, sort_keys=True, compact separators), matching harness/acceptance_runner.py verify_fixture; it is not the SHA-256 of the pretty-printed on-disk file. Both the canonical digest and raw file SHA-256 are recorded in AC-166-STATUS.tsv.",
+    "expected": 166,
+    "present": 166,
+    "missing": [],
+    "declared_equals_canonical_body": 166,
+    "mismatches": [],
+    "raw_file_sha256_computed": 166,
+    "raw_sha256_manifest_sha256": "91255de11a95f5213606a185bb3f9de39f11e4e33fa5843a24a7560ae57cb4c3",
+    "canonical_digest_manifest_sha256": "d75aeb38125e46fb09bd69648773ee87da15e3943ed54377f3c944a585e3380f",
+    "case_tsv_bindings_checked": 166,
+    "case_tsv_bindings_match": 166,
+    "reaudit_acceptance_json_statuses": {
+      "NOT_RUN": 166
+    }
+  },
+  "existing_test_audit": {
+    "acceptance_runner": {
+      "path": "ambp-full-reaudit-2026-12-26/harness/acceptance_runner.py",
+      "sha256": "b7380fdb5ce0d30a992dc8cbb016442a246ae5562f29639e435d6eaea2ab0b0c",
+      "exists": true,
+      "is_per_case_semantic_test": false,
+      "observed_behavior": "Routes case IDs and verifies fixture canonical digest plus a current raw product receipt under acceptance/receipts/<case>.json; without receipts it cannot realize PASS.",
+      "harness_py_files_referencing_TEST_AC_literal": [
+        "ambp_gate.py",
+        "build_ambp_v11.py"
+      ],
+      "executed_by_this_audit": false,
+      "literal_reference_note": "ambp_gate.py and build_ambp_v11.py contain TEST-AC-* as manifest/template strings; no executable test function in the original harness consumes TEST-AC-* to produce a per-AC outcome."
+    },
+    "gate_unit_tests": {
+      "path": "ambp-full-reaudit-2026-12-26/harness/test_ambp_gate.py",
+      "sha256": "5913cf4086002cbc9ff0fad78fa62de4cafda86e09d67c9c91195b9596d3b2bc",
+      "evidence_path": "ambp-full-reaudit-2026-12-26/evidence/unit-tests.txt",
+      "evidence_sha256": "477594c982c71e18e53fa04e1ca0e83e4a309eb133c6bbb993c5bf397f1f2d92",
+      "recorded_tests_total": 77,
+      "recorded_outcome": "OK",
+      "rerun_by_this_audit": false,
+      "mapped_to_166_TEST_AC_cases": false,
+      "note": "77 original AMBP gate tests are recorded OK, but they are not the 166 acceptance cases and do not supply TEST-AC-* results."
+    },
+    "acceptance_receipts_dir": {
+      "path": "ambp-full-reaudit-2026-12-26/acceptance/receipts",
+      "exists": false,
+      "file_count": 0
+    },
+    "per_case_result_receipts_present": 0,
+    "executable_ac_test_files_mapped": 0
+  },
+  "applicable_audit": {
+    "proposed_track2_denominator": 35,
+    "proposed_track2_applicable_clause_ids": [
+      "AC-E12-R003",
+      "AC-E12-R010",
+      "AC-E12-R011",
+      "AC-E12-R017",
+      "AC-E12-R021",
+      "AC-E12-R023",
+      "AC-E12-R025",
+      "AC-E12-R026",
+      "AC-E12-R031",
+      "AC-E12-R032",
+      "AC-E12-R033",
+      "AC-E12-R034",
+      "AC-E12-R041",
+      "AC-E12-R045",
+      "AC-E12-R046",
+      "AC-E12-R047",
+      "AC-E12-R048",
+      "AC-E12-R049",
+      "AC-E12-R075",
+      "AC-E12-R076",
+      "AC-E12-R077",
+      "AC-SUNF-R018",
+      "AC-SUNF-R020",
+      "AC-SUNF-R021",
+      "AC-SUNF-R028",
+      "AC-SUNF-R032",
+      "AC-SUNF-R034",
+      "AC-SUNF-R035",
+      "AC-SUNF-R039",
+      "AC-SUNF-R040",
+      "AC-SUNF-R054",
+      "AC-SUNF-R066",
+      "AC-SUNF-R069",
+      "AC-SUNF-R087",
+      "AC-SUNF-R088"
+    ],
+    "applicable_but_no_executable_test_count": 35,
+    "applicable_but_no_executable_test_clause_ids": [
+      "AC-E12-R003",
+      "AC-E12-R010",
+      "AC-E12-R011",
+      "AC-E12-R017",
+      "AC-E12-R021",
+      "AC-E12-R023",
+      "AC-E12-R025",
+      "AC-E12-R026",
+      "AC-E12-R031",
+      "AC-E12-R032",
+      "AC-E12-R033",
+      "AC-E12-R034",
+      "AC-E12-R041",
+      "AC-E12-R045",
+      "AC-E12-R046",
+      "AC-E12-R047",
+      "AC-E12-R048",
+      "AC-E12-R049",
+      "AC-E12-R075",
+      "AC-E12-R076",
+      "AC-E12-R077",
+      "AC-SUNF-R018",
+      "AC-SUNF-R020",
+      "AC-SUNF-R021",
+      "AC-SUNF-R028",
+      "AC-SUNF-R032",
+      "AC-SUNF-R034",
+      "AC-SUNF-R035",
+      "AC-SUNF-R039",
+      "AC-SUNF-R040",
+      "AC-SUNF-R054",
+      "AC-SUNF-R066",
+      "AC-SUNF-R069",
+      "AC-SUNF-R087",
+      "AC-SUNF-R088"
+    ],
+    "note": "All 35 proposed applicable ACs have a frozen fixture and declared test_id/runner_entry, but no executable TEST-AC implementation or current raw receipt was found. They remain NOT_RUN."
+  },
+  "open_holds": {
+    "count": 12,
+    "closed_count": 0,
+    "status": "OPEN_HOLD_PRESERVED",
+    "inventory_path": "track2-full-2026-12-28/acceptance/OPEN-HOLD-INVENTORY.json",
+    "source_register_sha256": "a07e3dfd03f5268007489d81e5f076ee066e628c595260b1e969a2b597fc2f91"
+  },
+  "findings": [
+    "166/166 acceptance fixtures exist under ambp-full-reaudit-2026-12-26/acceptance/fixtures and 166/166 declared fixture_digest values match the canonical body digest.",
+    "166/166 clause-library case bindings match the original reaudit case TSVs for requirement_id/phase/kind/test_id/runner_entry/status; all status_at_freeze remain NOT_RUN.",
+    "No acceptance/receipts directory or per-case raw receipt exists in the original reaudit session; the acceptance_runner is a fail-closed router, not a semantic product test, so 0/166 AC have realized PASS.",
+    "The original 77 AMBP gate unit tests are recorded OK in evidence/unit-tests.txt, but they are not mapped to the 166 TEST-AC-* cases and were not rerun by this audit.",
+    "Proposed track2 applicability is 35 TRACK2_APPLICABLE and 131 NOT_IN_TRACK2_SCOPE; all 35 applicable cases are APPLICABLE_NO_EXECUTABLE_TEST and remain NOT_RUN.",
+    "CLAUSE_LIBRARY.json embeds 12 open_holds entries with blank title/status/disposition; full metadata comes from ambp-full-reaudit-2026-12-26/deliverables/AMBP_OPEN_HOLD_REGISTER.json and all 12 remain open."
+  ],
+  "claim_boundary": {
+    "claim_ceiling": "TEST_ENV_ONLY",
+    "host_authenticity_verified": false,
+    "formal_qualification": false,
+    "production_release": false,
+    "full_166_execution_claimed": false,
+    "shadow_measurement_claimed": false,
+    "statements": [
+      "This audit is desk verification only; no acceptance test and no hold_gate was executed.",
+      "Presence of fixture files, case TSVs, or the acceptance_runner does not constitute PASS.",
+      "All 166 cases remain NOT_RUN at freeze and observation time; no completeness or release claim is made."
+    ]
+  }
+}

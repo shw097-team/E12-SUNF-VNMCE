@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "kind": "E12_TRACK2_V2_RESTORE_RERUN",
+  "started_at_utc": "2026-12-28T18:29:24.966304Z",
+  "started_at_local": "2026-12-29T02:29:24+08:00",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "manifest_sha256": "3f4e3a7023b6103866450a1cfaa522e0eaabf89d3f9e8cf7e0fff0d3116e9f70",
+  "manifest_tree_sha256": "5fa4a94db2effcc811ea278d12e868c1adecd77744a03e19425f69dbc813db02",
+  "temp_root_label": "<TEMP_SEAL_RESTORE>",
+  "restore_method": "copy each manifest-listed file from original session into fresh temp session root, copy read-only source/ and prior track2 directory into the expected parent layout, verify every file SHA-256 against manifest, then rerun CLI and unit tests from restored copy",
+  "restored_file_count": 1032,
+  "restored_session_bytes": 21427550,
+  "restored_aux_inputs": [
+    "source/ (read-only copy)",
+    "track2-e12-decode-2026-12-28/ (read-only copy)",
+    "ambp-full-reaudit-2026-12-26/ (read-only reference copy for SUNF AMBP provenance hash)"
+  ],
+  "restored_copy_manifest_check": {
+    "ok": true,
+    "missing": [],
+    "mismatches": []
+  },
+  "commands": [
+    {
+      "args": [
+        "<PY>",
+        "-B",
+        "scaffold/cli.py",
+        "version"
+      ],
+      "exit": 0,
+      "elapsed_s": 0.126,
+      "stdout_tail": "{\n  \"ok\": true,\n  \"scaffold_version\": \"E12-TRACK2-SCAFFOLD/2.0.0\",\n  \"gate_version\": \"E12-TRACK2-SEMANTIC-GATE/2.1.0\",\n  \"claim_ceiling\": \"TEST_ENV_ONLY\",\n  \"owner_acceptance\": \"PENDING_OWNER\",\n  \"authority_granted\": false,\n  \"release_eligible\": false,\n  \"entrypoint\": \"scaffold/cli.py\"\n}\n",
+      "stderr_tail": ""
+    },
+    {
+      "args": [
+        "<PY>",
+        "-B",
+        "scaffold/cli.py",
+        "verify-supply",
+        "--manifest",
+        "supply-v2/SUPPLY-MANIFEST.json"
+      ],
+      "exit": 0,
+      "elapsed_s": 2.776,
+      "stdout_tail": "{\n  \"ok\": true,\n  \"manifest\": \"C:/Users/user/AppData/Local/Temp/e12_t2_restore_tf1qj5gv/AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/track2-full-2026-12-28/supply-v2/SUPPLY-MANIFEST.json\",\n  \"manifest_sha256\": \"f3e304067b339aaa6bbb5c031dfda36620bce154755aa24f0e38baab4099f1c1\",\n  \"entries_checked\": 47,\n  \"effective_count_declared\": 47,\n  \"unique_quotes\": 47,\n  \"ledger_chain\": {\n    \"ok\": true,\n    \"code\": \"RECEIPT_CHAIN_OK\",\n    \"entries\": 47,\n    \"tail_digest\": \"e939bfc633ecd7ecbda00363ae9b5e76589aa09946e6163779eecf5e726ac671\",\n    \"errors\": [],\n    \"path\": \"C:/Users/user/AppData/Local/Temp/e12_t2_restore_tf1qj5gv/AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/track2-full-2026-12-28/ledger/RECEIPTS.jsonl\"\n  },\n  \"errors\": []\n}\n",
+      "stderr_tail": ""
+    },
+    {
+      "args": [
+        "<PY>",
+        "-B",
+        "scaffold/cli.py",
+        "verify-ledger"
+      ],
+      "exit": 0,
+      "elapsed_s": 0.141,
+      "stdout_tail": "{\n  \"ok\": true,\n  \"chain\": {\n    \"ok\": true,\n    \"code\": \"RECEIPT_CHAIN_OK\",\n    \"entries\": 47,\n    \"tail_digest\": \"e939bfc633ecd7ecbda00363ae9b5e76589aa09946e6163779eecf5e726ac671\",\n    \"errors\": [],\n    \"path\": \"C:/Users/user/AppData/Local/Temp/e12_t2_restore_tf1qj5gv/AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/track2-full-2026-12-28/ledger/RECEIPTS.jsonl\"\n  }\n}\n",
+      "stderr_tail": ""
+    },
+    {
+      "args": [
+        "<PY>",
+        "-B",
+        "scaffold/cli.py",
+        "verify-value-field"
+      ],
+      "exit": 0,
+      "elapsed_s": 0.15,
+      "stdout_tail": "{\n  \"ok\": true,\n  \"items\": 47,\n  \"applicable_value_field_items\": 0,\n  \"violations\": [],\n  \"claim_ceiling\": \"TEST_ENV_ONLY\"\n}\n",
+      "stderr_tail": ""
+    },
+    {
+      "args": [
+        "<PY>",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "harness/tests",
+        "-p",
+        "test_*.py",
+        "-q"
+      ],
+      "exit": 0,
+      "elapsed_s": 6.645,
+      "stdout_tail": "",
+      "stderr_tail": "----------------------------------------------------------------------\nRan 12 tests in 6.489s\n\nOK\n"
+    }
+  ],
+  "all_commands_exit_zero": true,
+  "restored_copy_manifest_check_ok": true,
+  "ok": true,
+  "temp_cleaned": true,
+  "finished_at_utc": "2026-12-28T18:29:43.107390Z",
+  "finished_at_local": "2026-12-29T02:29:43+08:00",
+  "original_session_unchanged_after_restore": true
+}

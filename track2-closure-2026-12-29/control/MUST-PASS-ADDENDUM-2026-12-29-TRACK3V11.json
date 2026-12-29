@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "kind": "E12_TRACK2_CLOSURE_MUST_PASS_ADDENDUM_TRACK3V11",
+  "recorded_at_utc": "2026-12-29T01:35:00Z",
+  "owner_approval": "Owner 2026-12-29 additive scope; does not refreeze prior criteria",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "must_pass": [
+    {
+      "id": "MP-T311-01",
+      "criterion": "Track3 baseline-v1.1 (306 adopted, 21 conflicts, pack sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89, interfaces/TRACK2.md) registered as E12-KAF external reference layer with version/path/digest/acceptance receipt; reference only, not mixed into KAF body."
+    },
+    {
+      "id": "MP-T311-02",
+      "criterion": "TRACK3-INTERFACE v1→v1.1: 16→21 conflicts, pack/manifest/handoff digests updated, adoption_rule allows v1.1 adopted concepts as reference specification, 172411 PROVENANCE_ONLY explicitly forbidden as specification, before/after table present."
+    },
+    {
+      "id": "MP-T311-03",
+      "criterion": "Loser-term negative oracle: all 21 conflicts loser terms plus 24 SUPERSEDED_BY losers wired; injected loser terms into supply/GATE are rejected with KAF_LOSER_TERM_REJECT; winner-term controls pass; results in mutation/negative report."
+    },
+    {
+      "id": "MP-T311-04",
+      "criterion": "Every supply item carries concept_ids list + subject_digest aligned to baseline-v1.1 306 adopted concepts; unmatched explicitly NO_CONCEPT_MATCH without forcing; triple-overlap GATE third axis (SUNF-HMGF) evidence cites v1.1 baseline."
+    },
+    {
+      "id": "MP-T311-05",
+      "criterion": "Baseline revision delta revalidation trigger in HANDOFF and fabric trigger: later digest change marks affected supply/GATE/interface STALE_REVALIDATION_REQUIRED and requires revalidation; no silent overwrite; HOLD if unverified."
+    }
+  ],
+  "boundary": "Do not modify Track3 baseline body, do not mix KAF body, do not assemble AMBP/SUNF, no dual promotion.",
+  "fail_policy": "All five are blocking closure must-pass; cannot exit without verified evidence."
+}

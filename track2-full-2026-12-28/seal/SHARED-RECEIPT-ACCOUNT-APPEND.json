@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "kind": "E12_TRACK2_SHARED_RECEIPT_ACCOUNT_APPEND",
+  "recorded_at_utc": "2026-12-28T18:29:56.303292Z",
+  "recorded_at_local": "2026-12-29T02:29:56+08:00",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "shared_path": "C:/Projects/Agent_Workspace/E12 & SUNF-VNMCE_Workspace/SWNF_Workspace/SHARED-RECEIPT-ACCOUNT.jsonl",
+  "append_only": true,
+  "before": {
+    "bytes": 104122,
+    "lines": 83,
+    "sha256": "2a66554cb12426087a74a9a183bbbb500e02a499c7e809efb4ea9089c0faa13b"
+  },
+  "after": {
+    "bytes": 106394,
+    "lines": 85,
+    "sha256": "45f8331769161c69a78836a86ab4609f65fc76c4ae8a30b6f16a419089e170d2"
+  },
+  "prefix_unchanged": true,
+  "existing_rows_modified": 0,
+  "appended_row_count": 2,
+  "appended_event_digests": [
+    "sha256:b301ebfd2b47a692a8b82b175daaa2bafb62d621709498edd47348ea63cce03a",
+    "sha256:8b7caebd75f991961f4e743ec364f5e0d47d762075eeb71d97c25df3f23b3e39"
+  ],
+  "segment_id": "E12-TRACK2-FULL-2026-12-28",
+  "appended_rows": [
+    {
+      "actor": "codex-main",
+      "claim_ceiling": "TEST_ENV_ONLY",
+      "event_type": "T2_SEGMENT_OPEN",
+      "host_authenticity_verified": false,
+      "payload": {
+        "segment_id": "E12-TRACK2-FULL-2026-12-28",
+        "session_dir": "AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/track2-full-2026-12-28",
+        "seal_receipt_sha256": "f2a7f51b98ff9fa2c0add326e61e5ebd3ae0956edaa213ff16f4f52c97f27663",
+        "seal_manifest_sha256": "3f4e3a7023b6103866450a1cfaa522e0eaabf89d3f9e8cf7e0fff0d3116e9f70",
+        "seal_manifest_tree_sha256": "5fa4a94db2effcc811ea278d12e868c1adecd77744a03e19425f69dbc813db02",
+        "restore_rerun_ok": true,
+        "write_scope": "APPEND_ONLY_TRACK2_SEGMENT"
+      },
+      "schema": "SWNF_SHARED_RECEIPT_EVENT_V1",
+      "segment_id": "E12-TRACK2-FULL-2026-12-28",
+      "segment_prev_digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+      "segment_seq": 1,
+      "task_id": "T16",
+      "ticket_id": "E12-TRACK2-FULL-2026-12-28-01",
+      "track_id": "e12-track2-full",
+      "ts_local": "2026-12-29T02:29:56+08:00",
+      "ts_utc": "2026-12-28T18:29:56.296311Z",
+      "event_digest": "sha256:b301ebfd2b47a692a8b82b175daaa2bafb62d621709498edd47348ea63cce03a"
+    },
+    {
+      "actor": "codex-main",
+      "claim_ceiling": "TEST_ENV_ONLY",
+      "event_type": "T2_SESSION_CLOSEOUT",
+      "host_authenticity_verified": false,
+      "payload": {
+        "claim_ceiling": "TEST_ENV_ONLY",
+        "declared_claim_ceiling": "DESIGN_ONLY",
+        "owner_acceptance": "PENDING_OWNER",
+        "final_status": "TRACK2_V2_DELIVERED_DOWNGRADED_EFFECTIVE_N_UNKNOWN",
+        "supply_manifest_sha256": "f3e304067b339aaa6bbb5c031dfda36620bce154755aa24f0e38baab4099f1c1",
+        "effective_count": 47,
+        "effective_n": 42,
+        "acceptance_applicable_pass": 35,
+        "acceptance_applicable_denominator": 35,
+        "residual_total": 14,
+        "local_work_units_total": 8819,
+        "second_seat_invocations": 3,
+        "second_seat_reported_cost_usd": 8.252693,
+        "external_publication": 0,
+        "external_purchase_spend": 0,
+        "stop_point": "STOP_AFTER_CLOSEOUT_NO_DUAL_PROMOTION_NO_ACC2_NO_GEN2_NO_SUNF_ASSEMBLY"
+      },
+      "schema": "SWNF_SHARED_RECEIPT_EVENT_V1",
+      "segment_id": "E12-TRACK2-FULL-2026-12-28",
+      "segment_prev_digest": "sha256:b301ebfd2b47a692a8b82b175daaa2bafb62d621709498edd47348ea63cce03a",
+      "segment_seq": 2,
+      "task_id": "T17",
+      "ticket_id": "E12-TRACK2-FULL-2026-12-28-01",
+      "track_id": "e12-track2-full",
+      "ts_local": "2026-12-29T02:29:56+08:00",
+      "ts_utc": "2026-12-28T18:29:56.297308Z",
+      "event_digest": "sha256:8b7caebd75f991961f4e743ec364f5e0d47d762075eeb71d97c25df3f23b3e39"
+    }
+  ],
+  "ok": true
+}

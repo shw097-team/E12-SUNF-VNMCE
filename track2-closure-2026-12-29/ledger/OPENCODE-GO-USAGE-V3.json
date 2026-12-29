@@ -1,0 +1,225 @@
+{
+  "schema_version": 3,
+  "kind": "E12_TRACK2_V3_OPENCODE_GO_USAGE",
+  "generated_at_utc": "2026-12-29T02:25:16.309836Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "route": "seat2-claude-code read-only direct CLI -> OpenCode Go; model pinned deepseek-v4.1-flash",
+  "invocations": [
+    {
+      "purpose": "SPOT_CHECK_V3_ATTEMPT_1_FAILED",
+      "parse_ok": true,
+      "session_id": "1cd6fdee-5cfe-4d24-8afe-f80279806fc8",
+      "model_observed": [],
+      "model_gate_pass": false,
+      "terminal_reason": "api_error",
+      "is_error": true,
+      "duration_ms": 183722,
+      "total_cost_usd": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "raw_path": "checker/SEAT2-SPOT-V3-ATTEMPT-01-FAILED.json",
+      "retained_failed_attempt": true
+    },
+    {
+      "purpose": "SPOT_CHECK_V3",
+      "raw_path": "checker/SEAT2-SPOT-V3-RAW.txt",
+      "raw_sha256": "4c0d0560828ab9be691746ca2672187f4dd215ca02c1fc63af22e1ae42d3dba4",
+      "parse_ok": true,
+      "session_id": "95506223-9031-41a1-894b-41c823afc678",
+      "model_observed": [
+        "deepseek-v4.1-flash"
+      ],
+      "model_gate_pass": true,
+      "terminal_reason": "completed",
+      "is_error": false,
+      "duration_ms": 238413,
+      "total_cost_usd": 2.766547,
+      "input_tokens": 109206,
+      "output_tokens": 39213,
+      "cache_read_input_tokens": 2480384,
+      "model_usage": {
+        "deepseek-v4.1-flash": {
+          "inputTokens": 109206,
+          "outputTokens": 39213,
+          "cacheReadInputTokens": 2480384,
+          "cacheCreationInputTokens": 0,
+          "webSearchRequests": 0,
+          "costUSD": 2.766547,
+          "contextWindow": 200000,
+          "maxOutputTokens": 32000,
+          "thinkingTokens": 0,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 0,
+          "canonicalModel": "deepseek-v4.1-flash",
+          "provider": "firstParty",
+          "costBasis": "unknown"
+        }
+      },
+      "permission_denials": []
+    },
+    {
+      "purpose": "G4_SECOND_SEAT_V3",
+      "raw_path": "g4/G4-SECOND-SEAT-RAW.txt",
+      "raw_sha256": "0496b3e69f395dd9fbc2986af48d22f11c5a6c908ae3a4bf75e33580499e2556",
+      "parse_ok": true,
+      "session_id": "02a1ef9e-3a49-47e3-94ad-b280295a3eb4",
+      "model_observed": [
+        "deepseek-v4.1-flash"
+      ],
+      "model_gate_pass": true,
+      "terminal_reason": "completed",
+      "is_error": false,
+      "duration_ms": 26416,
+      "total_cost_usd": 0.452095,
+      "input_tokens": 61206,
+      "output_tokens": 4665,
+      "cache_read_input_tokens": 58880,
+      "model_usage": {
+        "deepseek-v4.1-flash": {
+          "inputTokens": 61206,
+          "outputTokens": 4665,
+          "cacheReadInputTokens": 58880,
+          "cacheCreationInputTokens": 0,
+          "webSearchRequests": 0,
+          "costUSD": 0.452095,
+          "contextWindow": 200000,
+          "maxOutputTokens": 32000,
+          "thinkingTokens": 0,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 0,
+          "canonicalModel": "deepseek-v4.1-flash",
+          "provider": "firstParty",
+          "costBasis": "unknown"
+        }
+      },
+      "permission_denials": []
+    },
+    {
+      "purpose": "EXTERNAL_REVIEW_V3",
+      "raw_path": "review/EXTERNAL-SECOND-SEAT-RAW.txt",
+      "raw_sha256": "92824b0ddafd8c634d9a6275130d6ce2c231d6497a2d4f69ae6a6c2629c74dde",
+      "parse_ok": true,
+      "session_id": "6c778358-0a82-4a29-aaa1-5374037aa97f",
+      "model_observed": [
+        "deepseek-v4.1-flash"
+      ],
+      "model_gate_pass": true,
+      "terminal_reason": "completed",
+      "is_error": false,
+      "duration_ms": 197436,
+      "total_cost_usd": 3.5902000000000003,
+      "input_tokens": 151979,
+      "output_tokens": 25609,
+      "cache_read_input_tokens": 4380160,
+      "model_usage": {
+        "deepseek-v4.1-flash": {
+          "inputTokens": 151979,
+          "outputTokens": 25609,
+          "cacheReadInputTokens": 4380160,
+          "cacheCreationInputTokens": 0,
+          "webSearchRequests": 0,
+          "costUSD": 3.5902000000000003,
+          "contextWindow": 200000,
+          "maxOutputTokens": 32000,
+          "thinkingTokens": 0,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 0,
+          "canonicalModel": "deepseek-v4.1-flash",
+          "provider": "firstParty",
+          "costBasis": "unknown"
+        }
+      },
+      "permission_denials": []
+    },
+    {
+      "purpose": "EXTERNAL_REVIEW_V3_ATTEMPT_01_REJECTED",
+      "raw_path": "review/attempts/ATTEMPT-01/EXTERNAL-SECOND-SEAT-RAW.txt",
+      "raw_sha256": "ae2a64a91fba8adb4aeb407f0c50d74df8456d880670fe0385212d9ce33bfc8d",
+      "parse_ok": true,
+      "session_id": "65998e4e-7024-4576-9537-d7a3d0394043",
+      "model_observed": [
+        "deepseek-v4.1-flash"
+      ],
+      "model_gate_pass": true,
+      "terminal_reason": "completed",
+      "is_error": false,
+      "duration_ms": 212297,
+      "total_cost_usd": 3.0628469999999997,
+      "input_tokens": 171979,
+      "output_tokens": 29397,
+      "cache_read_input_tokens": 2528768,
+      "model_usage": {
+        "deepseek-v4.1-flash": {
+          "inputTokens": 173335,
+          "outputTokens": 33964,
+          "cacheReadInputTokens": 2694144,
+          "cacheCreationInputTokens": 0,
+          "webSearchRequests": 0,
+          "costUSD": 3.0628469999999997,
+          "contextWindow": 200000,
+          "maxOutputTokens": 32000,
+          "thinkingTokens": 0,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 0,
+          "canonicalModel": "deepseek-v4.1-flash",
+          "provider": "firstParty",
+          "costBasis": "unknown"
+        }
+      },
+      "permission_denials": []
+    },
+    {
+      "purpose": "EXTERNAL_REVIEW_V3_ATTEMPT_02_REJECTED",
+      "raw_path": "review/attempts/ATTEMPT-02/EXTERNAL-SECOND-SEAT-RAW.txt",
+      "raw_sha256": "bb05b261e177e8d29715b14f1d8c7270e7866e5a926f031b68f00dde292a69ae",
+      "parse_ok": true,
+      "session_id": "2cd95200-f85e-4e09-af1d-4adb27fe82b2",
+      "model_observed": [
+        "deepseek-v4.1-flash"
+      ],
+      "model_gate_pass": true,
+      "terminal_reason": "completed",
+      "is_error": false,
+      "duration_ms": 183012,
+      "total_cost_usd": 2.6926520000000003,
+      "input_tokens": 125627,
+      "output_tokens": 23117,
+      "cache_read_input_tokens": 2973184,
+      "model_usage": {
+        "deepseek-v4.1-flash": {
+          "inputTokens": 125627,
+          "outputTokens": 23117,
+          "cacheReadInputTokens": 2973184,
+          "cacheCreationInputTokens": 0,
+          "webSearchRequests": 0,
+          "costUSD": 2.6926520000000003,
+          "contextWindow": 200000,
+          "maxOutputTokens": 32000,
+          "thinkingTokens": 0,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 0,
+          "canonicalModel": "deepseek-v4.1-flash",
+          "provider": "firstParty",
+          "costBasis": "unknown"
+        }
+      },
+      "permission_denials": []
+    }
+  ],
+  "summary": {
+    "total_calls_attempted": 6,
+    "valid_model_gate_calls": 5,
+    "failed_calls_retained": 1,
+    "models_observed": [
+      "deepseek-v4.1-flash"
+    ],
+    "all_valid_calls_model_gate_pass": true,
+    "reported_cost_usd_total": 12.564341,
+    "reported_cost_usd_valid_calls": 12.564341,
+    "input_tokens_valid_calls": 619997,
+    "output_tokens_valid_calls": 122001,
+    "cache_read_input_tokens_valid_calls": 12421376,
+    "cost_basis_note": "costUSD reported by Claude Code CLI/OpenCode Go usage accounting; not a new purchase; failed call cost 0."
+  }
+}

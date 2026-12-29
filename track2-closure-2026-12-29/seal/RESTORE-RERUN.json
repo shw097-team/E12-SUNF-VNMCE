@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "kind": "E12_TRACK2_V3_RESTORE_RERUN",
+  "phase": "final",
+  "started_at_utc": "2026-12-29T02:27:00.870311Z",
+  "finished_at_utc": "2026-12-29T02:27:22.936915Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "ok": true,
+  "manifest_sha256": "21ac208f42bc31920ca6462bbee90343948c816b7c509038b15e5fe3a3277141",
+  "manifest_tree_sha256": "4a8b0757bad4c73a4032d0157aa3f885844ebf11e00721a791d472fed0d56b82",
+  "temp_root_label": "<TEMP_SEAL_RESTORE>",
+  "restore_method": "copy each manifest-listed file into a fresh temp layout; copy read-only source/, prior decode/archive, and Track3 baseline-v1.1 auxiliary inputs into expected parent layout; verify every restored file hash; rerun CLI + unit tests from restored copy; verify original closure unchanged; remove temp.",
+  "restored_file_count": 698,
+  "restored_session_bytes": 15538529,
+  "restored_aux_inputs": [
+    "source/ (read-only copy)",
+    "track2-e12-decode-2026-12-28/ (read-only copy; clause library + v1 pins)",
+    "track2-full-2026-12-28/ (read-only archive copy for reference-path checks)",
+    "ambp-full-reaudit-2026-12-26/ (read-only SUNF AMBP provenance reference used by sunf_hmgf_overlap axis hash check)",
+    "SWNF_Workspace/TRACK3-BASELINE-V1.1-2026-12-28/ (baseline-v1.1 + interface + HANDOFF + Owner acceptance receipt, read-only copy)"
+  ],
+  "restored_copy_manifest_check": {
+    "ok": true,
+    "missing": [],
+    "mismatches": []
+  },
+  "commands": [
+    {
+      "args": [
+        "<PY>",
+        "-B",
+        "scaffold/cli.py",
+        "version"
+      ],
+      "exit": 0,
+      "elapsed_s": 0.138,
+      "stdout_tail": "{\n  \"ok\": true,\n  \"scaffold_version\": \"E12-TRACK2-SCAFFOLD/3.0.0\",\n  \"gate_version\": \"E12-TRACK2-SEMANTIC-GATE/3.1.0\",\n  \"claim_ceiling\": \"TEST_ENV_ONLY\",\n  \"owner_acceptance\": \"PENDING_OWNER\",\n  \"authority_granted\": false,\n  \"release_eligible\": false,\n  \"entrypoint\": \"scaffold/cli.py\"\n}\n",
+      "stderr_tail": ""
+    },
+    {
+      "args": [
+        "<PY>",
+        "-B",
+        "scaffold/cli.py",
+        "verify-supply",
+        "--manifest",
+        "supply-v3/SUPPLY-MANIFEST.json"
+      ],
+      "exit": 0,
+      "elapsed_s": 7.7,
+      "stdout_tail": "{\n  \"ok\": true,\n  \"manifest\": \"C:/Users/user/AppData/Local/Temp/e12_t2_v3_restore_ty1hvdgm/AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/track2-closure-2026-12-29/supply-v3/SUPPLY-MANIFEST.json\",\n  \"manifest_sha256\": \"92db40b087a211d2bd62c2fd205212c8785fd89461c58aa0290e7f739d81ed53\",\n  \"entries_checked\": 115,\n  \"effective_count_declared\": 115,\n  \"unique_quotes\": 115,\n  \"ledger_chain\": {\n    \"ok\": true,\n    \"code\": \"RECEIPT_CHAIN_OK\",\n    \"entries\": 115,\n    \"tail_digest\": \"27206d6f944b2253871e83d1e37703cdb782c996db9779b887be43ff5042f664\",\n    \"errors\": [],\n    \"path\": \"C:/Users/user/AppData/Local/Temp/e12_t2_v3_restore_ty1hvdgm/AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/track2-closure-2026-12-29/ledger/RECEIPTS.jsonl\"\n  },\n  \"errors\": []\n}\n",
+      "stderr_tail": ""
+    },
+    {
+      "args": [
+        "<PY>",
+        "-B",
+        "scaffold/cli.py",
+        "verify-ledger"
+      ],
+      "exit": 0,
+      "elapsed_s": 0.136,
+      "stdout_tail": "{\n  \"ok\": true,\n  \"chain\": {\n    \"ok\": true,\n    \"code\": \"RECEIPT_CHAIN_OK\",\n    \"entries\": 115,\n    \"tail_digest\": \"27206d6f944b2253871e83d1e37703cdb782c996db9779b887be43ff5042f664\",\n    \"errors\": [],\n    \"path\": \"C:/Users/user/AppData/Local/Temp/e12_t2_v3_restore_ty1hvdgm/AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/track2-closure-2026-12-29/ledger/RECEIPTS.jsonl\"\n  }\n}\n",
+      "stderr_tail": ""
+    },
+    {
+      "args": [
+        "<PY>",
+        "-B",
+        "scaffold/cli.py",
+        "verify-value-field"
+      ],
+      "exit": 0,
+      "elapsed_s": 0.175,
+      "stdout_tail": "{\n  \"ok\": true,\n  \"items\": 115,\n  \"applicable_value_field_items\": 4,\n  \"violations\": [],\n  \"claim_ceiling\": \"TEST_ENV_ONLY\"\n}\n",
+      "stderr_tail": ""
+    },
+    {
+      "args": [
+        "<PY>",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "harness/tests",
+        "-p",
+        "test_*.py",
+        "-q"
+      ],
+      "exit": 0,
+      "elapsed_s": 8.412,
+      "stdout_tail": "",
+      "stderr_tail": "----------------------------------------------------------------------\nRan 11 tests in 8.263s\n\nOK\n"
+    }
+  ],
+  "original_after_restore_check": {
+    "ok": true,
+    "missing": [],
+    "mismatches": [],
+    "extra": []
+  },
+  "temp_cleanup_ok": true,
+  "all_commands_exit_zero": true
+}

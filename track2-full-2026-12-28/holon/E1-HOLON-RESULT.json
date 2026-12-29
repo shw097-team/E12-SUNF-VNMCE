@@ -1,0 +1,42 @@
+{
+  "schema_version": 2,
+  "kind": "E12_TRACK2_V2_E1_HOLON_RESULT",
+  "generated_at_utc": "2026-12-28T16:30:59.925352Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "real_run_status": "NOT_RUN",
+  "groups_total": 12,
+  "groups_run": 0,
+  "drills_total": 4,
+  "drills_run": 0,
+  "local_simulation_used": false,
+  "local_simulation_as_real_forbidden": true,
+  "E1_PROMOTION_ELIGIBLE": false,
+  "shared_go_quota_used": 0,
+  "owner_touches": 0,
+  "model_identity": {
+    "required_route": "OpenCode Go DeepSeek V4.1 Flash 1214 direct CLI",
+    "available_on_host": true,
+    "note": "claude-seat2.ps1 read-only direct CLI exists; not invoked for E1 because preconditions are unmet."
+  },
+  "precondition_checks": {
+    "track1_checker_calibration_current": false,
+    "reason": "Prior track1 calibration snapshots observed false releases with Wilson95 upper above 0.05 and calibrated=false / sole_release_allowed=false; fresh E1 answer-sheet calibration is required before real E1 run.",
+    "answer_sheet_sealed_and_pre_reveal_freezed": false,
+    "shared_resource_priority_schedule_obtained": false
+  },
+  "evidence_refs": [
+    {
+      "path": "checker/TRACK1-CHECKER-ALIGNMENT.json",
+      "sha256": "325447e0f9df6754c51998719539e775575597b2431edeb86f3155de11633b9b"
+    }
+  ],
+  "residual": {
+    "id": "R-E1-01",
+    "level": "M",
+    "impact": "E1 HOLON 真跑 12 組＋4 演練未完成；不能外推 HOLON 增益或作為正式 E1 認證。",
+    "due_date": "2027-01-15",
+    "compensation": "本程如實標 NOT_RUN、不佔共用 Go、不用本地模擬冒充；不阻擋其他 must-pass，不聲稱 E1 收益。",
+    "trigger": "軌一 checker 以新封存答案卷重新校準達標，且取得共用 Go/第二席優先序排程與真 E1 workorder 後重跑。"
+  },
+  "note": "E1 HOLON is a real Go/second-seat experiment; this Track2 run does not fabricate it with local deterministic simulation."
+}

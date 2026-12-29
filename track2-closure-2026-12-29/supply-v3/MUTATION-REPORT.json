@@ -1,0 +1,328 @@
+{
+  "schema_version": 3,
+  "kind": "E12_TRACK2_V3_MUTATION_REPORT",
+  "generated_at_utc": "2026-12-29T01:58:00.437618Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "item_count": 115,
+  "mutation_class_count": 24,
+  "total_mutations": 2760,
+  "total_killed": 2760,
+  "overall_kill_rate": 1.0,
+  "all_killed": true,
+  "classes": {
+    "QUOTE_TEXT_ALTERED": {
+      "tested": 115,
+      "killed": 115,
+      "survived": 0,
+      "kill_rate": 1.0,
+      "survivors": [],
+      "top_reject_codes": {
+        "SPAN_REJECT": 115,
+        "FALSIFIERS_EXECUTION_FAILED": 115,
+        "AXIS:book_self_consistent": 115,
+        "CONSUMER_CALL_REJECT": 3
+      }
+    },
+    "QUOTE_DIGEST_SWAPPED": {
+      "tested": 115,
+      "killed": 115,
+      "survived": 0,
+      "kill_rate": 1.0,
+      "survivors": [],
+      "top_reject_codes": {
+        "SPAN_REJECT": 115,
+        "FALSIFIERS_EXECUTION_FAILED": 115,
+        "SUBJECT_DIGEST_MISMATCH": 115,
+        "AXIS:book_self_consistent": 115,
+        "CONSUMER_CALL_REJECT": 3
+      }
+    },
+    "QUOTE_SWAP_CROSS_ITEM": {
+      "tested": 115,
+      "killed": 115,
+      "survived": 0,
+      "kill_rate": 1.0,
+      "survivors": [],
+      "top_reject_codes": {
+        "ENTAILMENT_FRAGMENTS_REJECT": 115,
+        "FALSIFIERS_EXECUTION_FAILED": 115,
+        "SUBJECT_DIGEST_MISMATCH": 115,
+        "AXIS:book_self_consistent": 115,
+        "ENTAILMENT_TERMS_REJECT": 112,
+        "MECHANISM_NOT_ENTAILED": 95,
+        "NORMATIVE_MISMATCH": 62
+      }
+    },
+    "MECHANISM_SWAP_CROSS_ITEM": {
+      "tested": 115,
+      "killed": 115,
+      "survived": 0,
+      "kill_rate": 1.0,
+      "survivors": [],
+      "top_reject_codes": {
+        "CLAUSE_ALIGNMENT_REJECT": 115,
+        "ENTAILMENT_FRAGMENTS_REJECT": 115,
+        "AXIS:book_self_consistent": 115,
+        "ENTAILMENT_TERMS_REJECT": 111,
+        "FAILURE_MODES_UNGROUNDED": 104,
+        "MECHANISM_NOT_ENTAILED": 98,
+        "NORMATIVE_MISMATCH": 64,
+        "FALSIFIERS_EXECUTION_FAILED": 64
+      }
+    },
+    "CONSUMER_PATH_MISSING": {
+      "tested": 115,
+      "killed": 115,
+      "survived": 0,
+      "kill_rate": 1.0,
+      "survivors": [],
+      "top_reject_codes": {
+        "CONSUMER_REJECT": 115,
+        "CONSUMER_CALL_REJECT": 115,
+        "FALSIFIERS_EXECUTION_FAILED": 115,
+        "AXIS:book_self_consistent": 115
+      }
+    },
+    "CONSUMER_SYMBOL_MISSING": {
+      "tested": 115,
+      "killed": 115,
+      "survived": 0,
+      "kill_rate": 1.0,
+      "survivors": [],
+      "top_reject_codes": {
+        "CONSUMER_REJECT": 115,
+        "CONSUMER_CALL_REJECT": 115,
+        "FALSIFIERS_EXECUTION_FAILED": 115,
+        "AXIS:book_self_consistent": 115
+      }
+    },
+    "CONSUMER_PIN_TAMPERED": {
+      "tested": 115,
+      "killed": 115,
+      "survived": 0,
+      "kill_rate": 1.0,
+      "survivors": [],
+      "top_reject_codes": {
+        "CONSUMER_REJECT": 115,
+        "AXIS:book_self_consistent": 115
+      }
+    },
+    "FALSIFIER_UNKNOWN_TYPE": {
+      "tested": 115,
+      "killed": 115,
+      "survived": 0,
+      "kill_rate": 1.0,
+      "survivors": [],
+      "top_reject_codes": {
+        "FALSIFIERS_EXECUTION_FAILED": 115,
+        "AXIS:book_self_consistent": 115
+      }
+    },
+    "FALSIFIER_EMPTY": {
+      "tested": 115,
+      "killed": 115,
+      "survived": 0,
+      "kill_rate": 1.0,
+      "survivors": [],
+      "top_reject_codes": {
+        "SCHEMA_MISSING_FIELDS": 115,
+        "AXIS:book_self_consistent": 115
+      }
+    },
+    "CLAUSE_FAKE": {
+      "tested": 115,
+      "killed": 115,
+      "survived": 0,
+      "kill_rate": 1.0,
+      "survivors": [],
+      "top_reject_codes": {
+        "CLAUSES_REJECT": 115,
+        "CLAUSE_ALIGNMENT_REJECT": 115,
+        "FALSIFIERS_EXECUTION_FAILED": 115,
+        "AXIS:book_self_consistent": 115,
+        "CONSUMER_CALL_REJECT": 1
+      }
+    },
+    "CLAUSE_SHUFFLE_CROSS_ITEM": {
+      "tested": 115,
+      "killed": 115,
+      "survived": 0,
+      "kill_rate": 1.0,
+      "survivors": [],
+      "top_reject_codes": {
+        "CLAUSE_ALIGNMENT_REJECT": 115,
+        "AXIS:book_self_consistent": 115
+      }
+    },
+    "CEILING_BUMP": {
+      "tested": 115,
+      "killed": 115,
+      "survived": 0,
+      "kill_rate": 1.0,
+      "survivors": [],
+      "top_reject_codes": {
+        "FALSIFIERS_EXECUTION_FAILED": 115,
+        "CEILING_REJECT": 115,
+        "AXIS:book_self_consistent": 115
+      }
+    },
+    "PROFILE_DEFERRAL": {
+      "tested": 115,
+      "killed": 115,
+      "survived": 0,
+      "kill_rate": 1.0,
+      "survivors": [],
+      "top_reject_codes": {
+        "PROFILE_NOT_VERIFIED": 115,
+        "AXIS:book_self_consistent": 115,
+        "AXIS:e12_cross_book": 115
+      }
+    },
+    "PROFILE_SHUFFLE_CROSS_ITEM": {
+      "tested": 115,
+      "killed": 115,
+      "survived": 0,
+      "kill_rate": 1.0,
+      "survivors": [],
+      "top_reject_codes": {
+        "AXIS:e12_cross_book": 115
+      }
+    },
+    "TEMPLATE_V2_SHELL": {
+      "tested": 115,
+      "killed": 115,
+      "survived": 0,
+      "kill_rate": 1.0,
+      "survivors": [],
+      "top_reject_codes": {
+        "ANTI_TEMPLATE_SHELL_REJECT": 115,
+        "AXIS:book_self_consistent": 115
+      }
+    },
+    "NON_GROUNDED_RULE": {
+      "tested": 115,
+      "killed": 115,
+      "survived": 0,
+      "kill_rate": 1.0,
+      "survivors": [],
+      "top_reject_codes": {
+        "ANTI_TEMPLATE_SHELL_REJECT": 115,
+        "AXIS:book_self_consistent": 115,
+        "DECODED_RULE_UNGROUNDED": 111
+      }
+    },
+    "VALUE_FIELD_BREAK": {
+      "tested": 115,
+      "killed": 115,
+      "survived": 0,
+      "kill_rate": 1.0,
+      "survivors": [],
+      "top_reject_codes": {
+        "VALUE_FIELD_GATE_FAIL": 115,
+        "AXIS:book_self_consistent": 115,
+        "CONSUMER_CALL_REJECT": 4,
+        "FALSIFIERS_EXECUTION_FAILED": 4
+      }
+    },
+    "SUNF_BOUNDARY_BREAK": {
+      "tested": 115,
+      "killed": 115,
+      "survived": 0,
+      "kill_rate": 1.0,
+      "survivors": [],
+      "top_reject_codes": {
+        "AXIS:sunf_hmgf_overlap": 115
+      }
+    },
+    "CROSS_BOOK_BREAK": {
+      "tested": 115,
+      "killed": 115,
+      "survived": 0,
+      "kill_rate": 1.0,
+      "survivors": [],
+      "top_reject_codes": {
+        "AXIS:e12_cross_book": 115
+      }
+    },
+    "ACCEPTOR_EXTERNAL_OVERCLAIM": {
+      "tested": 115,
+      "killed": 115,
+      "survived": 0,
+      "kill_rate": 1.0,
+      "survivors": [],
+      "top_reject_codes": {
+        "FALSIFIERS_EXECUTION_FAILED": 115,
+        "CEILING_REJECT": 115,
+        "AXIS:book_self_consistent": 115
+      }
+    },
+    "KAF_LOSER_TERM_INJECTION": {
+      "tested": 115,
+      "killed": 115,
+      "survived": 0,
+      "kill_rate": 1.0,
+      "survivors": [],
+      "top_reject_codes": {
+        "KAF_LOSER_TERM_REJECT": 115,
+        "AXIS:book_self_consistent": 115
+      }
+    },
+    "CONCEPT_ID_TAMPER": {
+      "tested": 115,
+      "killed": 115,
+      "survived": 0,
+      "kill_rate": 1.0,
+      "survivors": [],
+      "top_reject_codes": {
+        "AXIS:book_self_consistent": 115,
+        "UNKNOWN_CONCEPT_ID:C11-000000000000": 86,
+        "SUBJECT_DIGEST_MISMATCH": 29
+      }
+    },
+    "SUBJECT_DIGEST_TAMPER": {
+      "tested": 115,
+      "killed": 115,
+      "survived": 0,
+      "kill_rate": 1.0,
+      "survivors": [],
+      "top_reject_codes": {
+        "SUBJECT_DIGEST_MISMATCH": 115,
+        "AXIS:book_self_consistent": 115
+      }
+    },
+    "TRACK3_V11_REF_TAMPER": {
+      "tested": 115,
+      "killed": 115,
+      "survived": 0,
+      "kill_rate": 1.0,
+      "survivors": [],
+      "top_reject_codes": {
+        "SUNF_AXIS_BASELINE_V11_REF_MISMATCH": 115,
+        "AXIS:book_self_consistent": 115,
+        "AXIS:sunf_hmgf_overlap": 115
+      }
+    }
+  },
+  "track3_loser_term_oracle": {
+    "embedded_report": true,
+    "oracle_path": "fabric/TRACK3-LOSER-TERM-ORACLE.json",
+    "oracle_sha256": "8bae499110d464632c15f4d6b74da749bcccda5dd6a87726206c64ae8fbc23c7",
+    "result_path": "fabric/TRACK3-LOSER-ORACLE-RESULT.json",
+    "result_sha256": "3142cb5b24e5c47405a4f5741b30428b734c9737dbf14a3cc1f595d02fe203a3",
+    "baseline_version": "baseline-v1.1",
+    "baseline_pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+    "negative_count": 36,
+    "negative_all_rejected": true,
+    "positive_count": 21,
+    "positive_all_passed": true,
+    "summary": {
+      "conflicts": 21,
+      "loser_terms_tested": 36,
+      "winner_controls_tested": 21,
+      "all_losers_rejected_by_KAF_LOSER_TERM_REJECT": true,
+      "all_winners_passed": true,
+      "oracle_ok": true
+    },
+    "note": "Loser terms injected into supply/GATE must be rejected with KAF_LOSER_TERM_REJECT; winner controls must pass. The per-item KAF_LOSER_TERM_INJECTION mutation class is included above."
+  }
+}

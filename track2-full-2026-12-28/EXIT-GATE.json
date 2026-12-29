@@ -1,0 +1,88 @@
+{
+  "schema_version": 2,
+  "kind": "E12_TRACK2_V2_EXIT_GATE",
+  "generated_at_utc": "2026-12-28T18:29:23.974666Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "owner_acceptance": "PENDING_OWNER",
+  "overall": "TRACK2_V2_SCOPE_DELIVERED_WITH_DECLARED_RESIDUALS",
+  "final_status": "TRACK2_V2_DELIVERED_DOWNGRADED_EFFECTIVE_N_UNKNOWN",
+  "must_pass": [
+    {
+      "id": "MP-01",
+      "status": "PASS",
+      "detail": "preflight 15/15 immutable, 441/441 active, 11/11 handoff hashes; source 66 pinned"
+    },
+    {
+      "id": "MP-02",
+      "status": "PASS",
+      "detail": "mutation 846/846; v2 shuffle pass 0.0; v1 old-gate pass 74, v2-gate rejected 74"
+    },
+    {
+      "id": "MP-03",
+      "status": "PASS_WITH_TYPED_DEFERRAL",
+      "detail": "continuation batches 2; items 47; deferrals 4; unprocessed cells 0"
+    },
+    {
+      "id": "MP-04",
+      "status": "PASS",
+      "detail": "CLI E2E item_identical=True gate_output_identical=True"
+    },
+    {
+      "id": "MP-05",
+      "status": "DOWNGRADED_UNKNOWN_EFFECTIVE_N",
+      "detail": "47 effective raw FINAL_PASS items; 74 intake threshold not reached; effective_n 42"
+    },
+    {
+      "id": "MP-06",
+      "status": "PASS_WITH_RESIDUAL",
+      "detail": "mutation kill 1.0; diversity raw 47, effective_n 42, max share 0.0851"
+    },
+    {
+      "id": "MP-07",
+      "status": "PASS_DISPOSITION_PENDING_SECOND_SEAT",
+      "detail": "4 G4 dispositions; candidate anchors 5; all DESIGN_ONLY, no dual promotion"
+    },
+    {
+      "id": "MP-08",
+      "status": "PASS",
+      "detail": "applicable 35; pass 35; fail 0; not_run 0"
+    },
+    {
+      "id": "MP-09",
+      "status": "PASS_SAME_SESSION_FRESH_CONTEXT_LIMITED",
+      "detail": "fresh-context review verdict=ACCEPT, blocking=0, provenance=SAME_SESSION_FRESH_CONTEXT_SUBAGENT, external_independent=False; external-independent limitation recorded as R-T2V2-12"
+    },
+    {
+      "id": "MP-10",
+      "status": "PASS_BY_SEAL_MANIFEST_AND_RECEIPT",
+      "detail": "seal/SEAL-MANIFEST.json + seal/SEAL-RECEIPT.json (outside manifest); restore rerun seal/RESTORE-RERUN.json; shared receipt append seal/SHARED-RECEIPT-ACCOUNT-APPEND.json"
+    }
+  ],
+  "residual_summary": {
+    "total_entries": 14,
+    "by_category": {
+      "ENV_LIMITATION": 5,
+      "INHERITED_OPEN_HOLD": 2,
+      "INVALID_CHECKER_RUN": 1,
+      "NOT_RUN_RESOURCE": 1,
+      "NO_STRONG_ANCHOR": 1,
+      "TYPED_DEFERRAL": 1,
+      "UNMET_SUPPLY_THRESHOLD": 1,
+      "UNRESOLVED_FINDING": 2
+    }
+  },
+  "independent_review": {
+    "verdict": "ACCEPT",
+    "blocking_finding_count": 0,
+    "path": "review/INDEPENDENT-REVIEW.json"
+  },
+  "seal": {
+    "status": "SEALED_VIA_EXTERNAL_MANIFEST",
+    "manifest_path": "seal/SEAL-MANIFEST.json",
+    "receipt_path": "seal/SEAL-RECEIPT.json",
+    "manifest_scope": "all session files except seal/; seal receipt binds manifest SHA-256 and restore rerun digest"
+  },
+  "stop_point": "Stop after closeout; dual promotion/ACC-2/Gen2/SUNF assembly wait for Owner authorization.",
+  "blocking_findings": []
+}

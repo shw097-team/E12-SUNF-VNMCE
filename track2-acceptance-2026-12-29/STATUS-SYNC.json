@@ -1,0 +1,267 @@
+{
+  "schema_version": 1,
+  "kind": "E12_TRACK2_ACCEPTANCE_STATUS_SYNC",
+  "generated_at_utc": "2026-12-29T03:17:46Z",
+  "owner_acceptance": "ACCEPTED_2026-12-29",
+  "owner_acceptance_date": "2026-12-29",
+  "original_sealed_body_modified": false,
+  "status_sync_note": "These are status-synced copies under the acceptance layer. Original sealed files in track2-closure-2026-12-29 remain byte-identical to seal/SEAL-MANIFEST.json.",
+  "targets": [
+    {
+      "original": "track2-closure-2026-12-29/HANDOFF-S2-S3.md",
+      "original_sha256": "da1ca8888bd4a1cfc17906aa542e6e535779eda30de43d9b553c562b3208dd1b",
+      "synced_copy": "track2-acceptance-2026-12-29/status-sync/HANDOFF-S2-S3.md",
+      "synced_sha256": "0b8b78d9cdf68879a1fc0d1263ca9ec6a1f869ba802016608646b7d1edb6fee2",
+      "replacements": [
+        {
+          "before": "> final_status：`TRACK2_CLOSURE_COMPLETE_ALL_EXIT_GATES_PASS_OWNER_REVIEW_PENDING`｜claim_ceiling：`TEST_ENV_ONLY`｜declared_claim_ceiling：`DESIGN_ONLY`｜owner_acceptance：`PENDING_OWNER`｜host_authenticity_verified：false｜formal_qualification：false｜production_release：false",
+          "after": "> final_status：`TRACK2_CLOSURE_OWNER_ACCEPTED_2026-12-29`｜claim_ceiling：`TEST_ENV_ONLY`｜declared_claim_ceiling：`DESIGN_ONLY`｜owner_acceptance：`ACCEPTED_2026-12-29`｜host_authenticity_verified：false｜formal_qualification：false｜production_release：false",
+          "count": 1
+        },
+        {
+          "before": "`claim_ceiling=TEST_ENV_ONLY`、`declared_claim_ceiling=DESIGN_ONLY`、`owner_acceptance=PENDING_OWNER`、`authority_granted=false`",
+          "after": "`claim_ceiling=TEST_ENV_ONLY`、`declared_claim_ceiling=DESIGN_ONLY`、`owner_acceptance=ACCEPTED_2026-12-29`、`authority_granted=false`",
+          "count": 1
+        },
+        {
+          "before": "EXIT-GATE `TRACK2_CLOSURE_COMPLETE_ALL_EXIT_GATES_PASS_OWNER_REVIEW_PENDING`。",
+          "after": "EXIT-GATE `TRACK2_CLOSURE_OWNER_ACCEPTED_2026-12-29`。",
+          "count": 1
+        },
+        {
+          "before": "- **停點：全部出口門已過，現在停在這裡等 Owner 審閱與簽收。** 未授權前不組裝完整 AMBP、不做 SUNF 初步實作、不開 ACC-2/Gen2、不雙升格、不對外發布、不花費、不碰憑證。",
+          "after": "- **停點：Owner 已於 2026-12-29 接受 closure 結案並授權本次公開 repo 上推；接受入帳、上推與遠端讀回完成即停。** 其餘未授權：不組裝完整 AMBP、不做 SUNF 初步實作、不開 ACC-2/Gen2、不雙升格、不花費、不碰憑證。",
+          "count": 1
+        },
+        {
+          "before": "- **給 Owner**：待簽 `owner_acceptance`、G4 countersign、S3 實際組裝授權、任何升格／初步實作授權；本包所有結果僅 `TEST_ENV_ONLY`／`DESIGN_ONLY`。",
+          "after": "- **給 Owner**：Owner 已於 2026-12-29 接受 closure 結案並授權公開 repo 上推；G4 countersign、S3 實際組裝授權、任何升格／初步實作授權仍待 Owner 另行授權；本包所有結果僅 `TEST_ENV_ONLY`／`DESIGN_ONLY`。",
+          "count": 1
+        }
+      ],
+      "banner_added": true,
+      "banner_text": "> 狀態同步副本（Owner 2026-12-29 接受 closure 結案；僅同步狀態行；原封存本體 `track2-closure-2026-12-29/` 保持不變）。",
+      "banner_inserted_after_title": true,
+      "all_copy_differences_accounted": true
+    },
+    {
+      "original": "track2-closure-2026-12-29/CLOSEOUT.md",
+      "original_sha256": "0a4eb276a35e806805aec4ce5b83cff71e5f57944ee1bad6905905a419912b8e",
+      "synced_copy": "track2-acceptance-2026-12-29/status-sync/CLOSEOUT.md",
+      "synced_sha256": "61acbf96967300c0923e4ea1e59a0973db798a659d3c5a11dcd9e359594a2674",
+      "replacements": [
+        {
+          "before": "- 狀態：`TRACK2_CLOSURE_COMPLETE_ALL_EXIT_GATES_PASS_OWNER_REVIEW_PENDING`；claim_ceiling `TEST_ENV_ONLY`；declared `DESIGN_ONLY`；owner_acceptance `PENDING_OWNER`。",
+          "after": "- 狀態：`TRACK2_CLOSURE_OWNER_ACCEPTED_2026-12-29`；claim_ceiling `TEST_ENV_ONLY`；declared `DESIGN_ONLY`；owner_acceptance `ACCEPTED_2026-12-29`。",
+          "count": 1
+        },
+        {
+          "before": "- 出口：must-pass 33/33 PASS；停在 Owner 審閱與授權前；不組裝 AMBP、不做 SUNF 初步實作、不開 ACC-2/Gen2、不雙升格、不對外發布、不花費、不碰憑證。",
+          "after": "- 出口／結案：must-pass 33/33 PASS；Owner 已於 2026-12-29 接受 closure 結案並授權本次公開 repo 上推（僅此項）；其餘未授權：不組裝 AMBP、不做 SUNF 初步實作、不開 ACC-2/Gen2、不雙升格、不花費、不碰憑證。",
+          "count": 1
+        }
+      ],
+      "banner_added": true,
+      "banner_text": "> 狀態同步副本（Owner 2026-12-29 接受 closure 結案；僅同步狀態行；原封存本體 `track2-closure-2026-12-29/` 保持不變）。",
+      "banner_inserted_after_title": true,
+      "all_copy_differences_accounted": true
+    },
+    {
+      "original": "track2-closure-2026-12-29/README.md",
+      "original_sha256": "f07cb607486dbcb256807886624052f994837813ed358dc7f6281d3ec92e522c",
+      "synced_copy": "track2-acceptance-2026-12-29/status-sync/README.md",
+      "synced_sha256": "c19bb095b31e1f68fbd5a7fc00cd0aef322fdfbe4d7bbd8c34cec9aaa32dfb8f",
+      "replacements": [
+        {
+          "before": "- 狀態：`TRACK2_CLOSURE_COMPLETE_ALL_EXIT_GATES_PASS_OWNER_REVIEW_PENDING`（must-pass 33/33；external review `ACCEPT` blocking `0`）。",
+          "after": "- 狀態：`TRACK2_CLOSURE_OWNER_ACCEPTED_2026-12-29`（must-pass 33/33；external review `ACCEPT` blocking `0`；Owner 2026-12-29 接受結案）。",
+          "count": 1
+        },
+        {
+          "before": "- 宣稱上限：`TEST_ENV_ONLY` / `DESIGN_ONLY`；`owner_acceptance=PENDING_OWNER`；`dual_promotion_allowed=false`。",
+          "after": "- 宣稱上限：`TEST_ENV_ONLY` / `DESIGN_ONLY`；`owner_acceptance=ACCEPTED_2026-12-29`；`dual_promotion_allowed=false`。",
+          "count": 1
+        },
+        {
+          "before": "- 不要在未獲 Owner 授權前執行組裝、升格、SUNF 初步實作、ACC-2/Gen2、公開發布、花費或憑證操作。",
+          "after": "- Owner 已授權本次公開 repo `E12-SUNF-VNMCE` 上推與讀回；其餘（組裝、升格、SUNF 初步實作、ACC-2/Gen2、花費、憑證再用）仍須另行授權。",
+          "count": 1
+        }
+      ],
+      "banner_added": true,
+      "banner_text": "> 狀態同步副本（Owner 2026-12-29 接受 closure 結案；僅同步狀態行；原封存本體 `track2-closure-2026-12-29/` 保持不變）。",
+      "banner_inserted_after_title": true,
+      "all_copy_differences_accounted": true
+    },
+    {
+      "original": "track2-closure-2026-12-29/EXIT-GATE.json",
+      "original_sha256": "1f858bacc0eac616e5e5047f91c05d597eeabbab5db37d6cc10a58a674291e13",
+      "synced_copy": "track2-acceptance-2026-12-29/status-sync/EXIT-GATE.json",
+      "synced_sha256": "9fbaf85f4d3ca823459bc5a99e009d349219411e9cc1582fb81517b3e97cbbf2",
+      "changed_top_level_fields": [
+        "authorized_by_owner_2026_12_29",
+        "boundary",
+        "declared_typed_limit_note",
+        "final_status",
+        "not_authorized",
+        "owner_acceptance",
+        "owner_acceptance_date",
+        "owner_acceptance_note",
+        "owner_acceptance_receipt_ref",
+        "owner_acceptance_status",
+        "status_sync_overlay",
+        "stop_point"
+      ],
+      "field_changes": {
+        "authorized_by_owner_2026_12_29": {
+          "before": null,
+          "after": [
+            "owner_acceptance_accounting_and_closure_closeout",
+            "public_github_repo_E12-SUNF-VNMCE_track2_evidence_push",
+            "remote_readback_verification",
+            "pre_push_safety_secret_scan",
+            "one_time_use_of_owner_supplied_credential_for_this_push_only"
+          ]
+        },
+        "boundary": {
+          "before": "No AMBP assembly, no SUNF initial implementation, no ACC-2/Gen2, no dual promotion, no formal qualification/release, no external publication, no spend/purchase, no credential access. Stop here for Owner review/authorization.",
+          "after": "Owner accepted the Track2 closure on 2026-12-29 and authorized only this one-time public repo push/readback of Track2 evidence. No AMBP assembly, no SUNF initial implementation, no ACC-2/Gen2, no dual promotion, no formal qualification/release, no new spend/purchase; credential was used only for this authorized push and is not included. Stop after acceptance/push/readback; any assembly, promotion or SUNF initial implementation remains unauthorized."
+        },
+        "declared_typed_limit_note": {
+          "before": "G4 3 no-anchor + 1 reference-only remain DESIGN_ONLY and dual promotion excluded; 4 deferrals remain typed; 356/360 delta 4; 166 formal AC baseline NOT_RUN + 12 OPEN_HOLD open; E1 promotion ineligible; Track1 backflow 0 reports; same-model bounded review; v3 grounded connective wrappers disclosed. None is a blocking closure failure; owner_acceptance=PENDING_OWNER.",
+          "after": "G4 3 no-anchor + 1 reference-only remain DESIGN_ONLY and dual promotion excluded; 4 deferrals remain typed; 356/360 delta 4; 166 formal AC baseline NOT_RUN + 12 OPEN_HOLD open; E1 promotion ineligible; Track1 backflow 0 reports; same-model bounded review; v3 grounded connective wrappers disclosed. None is a blocking closure failure; owner_acceptance=ACCEPTED_2026-12-29; typed limits unchanged."
+        },
+        "final_status": {
+          "before": "TRACK2_CLOSURE_COMPLETE_ALL_EXIT_GATES_PASS_OWNER_REVIEW_PENDING",
+          "after": "TRACK2_CLOSURE_OWNER_ACCEPTED_2026-12-29"
+        },
+        "not_authorized": {
+          "before": [
+            "AMBP_ASSEMBLY",
+            "SUNF_INITIAL_IMPLEMENTATION",
+            "ACC2_GEN2",
+            "DUAL_PROMOTION",
+            "FORMAL_QUALIFICATION",
+            "PRODUCTION_RELEASE",
+            "EXTERNAL_PUBLICATION",
+            "NEW_SPEND",
+            "CREDENTIAL_ACCESS"
+          ],
+          "after": [
+            "AMBP_ASSEMBLY",
+            "SUNF_INITIAL_IMPLEMENTATION",
+            "ACC2_GEN2",
+            "DUAL_PROMOTION",
+            "FORMAL_QUALIFICATION",
+            "PRODUCTION_RELEASE",
+            "NEW_SPEND",
+            "CREDENTIAL_ACCESS_BEYOND_THIS_ONE_TIME_PUSH",
+            "PUBLICATION_BEYOND_OWNER_AUTHORIZED_E12-SUNF-VNMCE_TRACK2_EVIDENCE"
+          ]
+        },
+        "owner_acceptance": {
+          "before": "PENDING_OWNER",
+          "after": "ACCEPTED_2026-12-29"
+        },
+        "owner_acceptance_date": {
+          "before": null,
+          "after": "2026-12-29"
+        },
+        "owner_acceptance_note": {
+          "before": null,
+          "after": "Owner 2026-12-29 accepted the Track2 closure as closed and authorized only this public repo push/readback. TEST_ENV_ONLY/DESIGN_ONLY and all typed limits remain unchanged; assembly, SUNF initial implementation, ACC-2/Gen2, dual promotion and formal qualification/release remain unauthorized."
+        },
+        "owner_acceptance_receipt_ref": {
+          "before": null,
+          "after": "../OWNER-ACCEPTANCE-RECEIPT.json"
+        },
+        "owner_acceptance_status": {
+          "before": null,
+          "after": "OWNER_ACCEPTED_CLOSURE_CLOSED"
+        },
+        "status_sync_overlay": {
+          "before": null,
+          "after": {
+            "source": "track2-closure-2026-12-29/EXIT-GATE.json",
+            "source_sha256": "1f858bacc0eac616e5e5047f91c05d597eeabbab5db37d6cc10a58a674291e13",
+            "copied_under": "track2-acceptance-2026-12-29/status-sync/EXIT-GATE.json",
+            "changed_top_level_fields": [
+              "owner_acceptance",
+              "owner_acceptance_date",
+              "owner_acceptance_status",
+              "owner_acceptance_receipt_ref",
+              "final_status",
+              "owner_acceptance_note",
+              "status_sync_overlay"
+            ],
+            "all_exit_gates_pass_unchanged": true,
+            "declared_typed_limit_note_unchanged": true
+          }
+        },
+        "stop_point": {
+          "before": "STOP_HERE_AWAIT_OWNER_AUTHORIZATION_FOR_ASSEMBLY_PROMOTION_SUNF_INITIAL_IMPLEMENTATION",
+          "after": "STOP_AFTER_ACCEPTANCE_PUSH_READBACK_CLOSED_NO_ASSEMBLY_OR_PROMOTION"
+        }
+      },
+      "replacements": [
+        {
+          "field": "owner_acceptance",
+          "before": "PENDING_OWNER",
+          "after": "ACCEPTED_2026-12-29"
+        },
+        {
+          "field": "final_status",
+          "before": "TRACK2_CLOSURE_COMPLETE_ALL_EXIT_GATES_PASS_OWNER_REVIEW_PENDING",
+          "after": "TRACK2_CLOSURE_OWNER_ACCEPTED_2026-12-29"
+        }
+      ],
+      "all_exit_gates_pass": true,
+      "claimed_ceiling": "TEST_ENV_ONLY",
+      "declared_ceiling": "DESIGN_ONLY",
+      "all_copy_differences_accounted": true,
+      "unchanged_semantic_fields": [
+        "all_exit_gates_pass",
+        "claim_ceiling",
+        "declared_claim_ceiling",
+        "exit_gates",
+        "direct_metrics",
+        "declared_typed_limits"
+      ]
+    },
+    {
+      "original": "track2-closure-2026-12-29/EXIT-GATE.md",
+      "original_sha256": "1574d99efd919d49f68a33b12c3b1b7d4f103cb97dc63993b448ebd9355e8b32",
+      "synced_copy": "track2-acceptance-2026-12-29/status-sync/EXIT-GATE.md",
+      "synced_sha256": "03247a77bf1cc28bc0cbaf47199aeaf7233fafba4ef5c33cbd550655a1491c20",
+      "replacements": [
+        {
+          "before": "- final_status：`TRACK2_CLOSURE_COMPLETE_ALL_EXIT_GATES_PASS_OWNER_REVIEW_PENDING`",
+          "after": "- final_status：`TRACK2_CLOSURE_OWNER_ACCEPTED_2026-12-29`",
+          "count": 1
+        },
+        {
+          "before": "- claim_ceiling `TEST_ENV_ONLY`｜declared `DESIGN_ONLY`｜owner_acceptance `PENDING_OWNER`",
+          "after": "- claim_ceiling `TEST_ENV_ONLY`｜declared `DESIGN_ONLY`｜owner_acceptance `ACCEPTED_2026-12-29`（Owner 2026-12-29 接受 closure 結案）",
+          "count": 1
+        },
+        {
+          "before": "- 停點：`STOP_HERE_AWAIT_OWNER_AUTHORIZATION_FOR_ASSEMBLY_PROMOTION_SUNF_INITIAL_IMPLEMENTATION`",
+          "after": "- 停點：`STOP_AFTER_ACCEPTANCE_PUSH_READBACK_CLOSED_NO_ASSEMBLY_OR_PROMOTION`（Owner 已於 2026-12-29 接受 closure 結案並授權本次公開 repo 上推與讀回；組裝／升格／SUNF 初步實作仍未授權）",
+          "count": 1
+        },
+        {
+          "before": "不組裝完整 AMBP；不做 SUNF 初步實作；不開 ACC-2/Gen2；不雙升格；不正式 qualification/release；不對外發布；不花費/購買；不碰憑證。",
+          "after": "Owner 已於 2026-12-29 接受 closure 結案，並授權本次唯一一次公開 repo（E12-SUNF-VNMCE）證據上推與讀回；憑證僅用於本次上推、不入 repo。其餘未授權：不組裝完整 AMBP；不做 SUNF 初步實作；不開 ACC-2/Gen2；不雙升格；不正式 qualification/release；不花費／購買；不再用憑證做其他操作。",
+          "count": 1
+        }
+      ],
+      "banner_added": true,
+      "banner_text": "> 狀態同步副本（Owner 2026-12-29 接受 closure 結案；僅同步狀態行；原封存本體 `track2-closure-2026-12-29/` 保持不變）。",
+      "banner_inserted_after_title": true,
+      "all_copy_differences_accounted": true
+    }
+  ],
+  "originals_unchanged_after_sync": true,
+  "originals_manifest_sha256": "21ac208f42bc31920ca6462bbee90343948c816b7c509038b15e5fe3a3277141",
+  "originals_tree_sha256": "4a8b0757bad4c73a4032d0157aa3f885844ebf11e00721a791d472fed0d56b82"
+}

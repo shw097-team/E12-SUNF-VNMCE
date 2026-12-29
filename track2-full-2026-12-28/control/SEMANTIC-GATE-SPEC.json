@@ -1,0 +1,49 @@
+{
+  "schema_version": 2,
+  "kind": "E12_TRACK2_SEMANTIC_GATE_SPEC",
+  "gate_version": "E12-TRACK2-SEMANTIC-GATE/2.1.0",
+  "frozen_at_local": "2026-12-28T23:35:00+08:00",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "criteria": {
+    "C1_quote_to_mechanism_entailment": {
+      "requirement": "Each candidate must carry at least two verbatim fragments that occur inside the exact source span; evidence terms must occur in quote; declared mechanism must match its frozen model pattern and quote evidence terms; normative mode must match quote operators; decoded rule must contain grounded fragments/terms.",
+      "fail_closed": "Any missing/inexact/unmatched item is REJECT."
+    },
+    "C2_consumer_reality": {
+      "requirement": "Consumer module/path/symbol must exist inside the session scaffold, declare the mechanism in CONSUMER_CAPABILITIES, and its real callable must return ok=true with authority_granted=false/release_eligible=false on the typed probe.",
+      "fail_closed": "Missing file, symbol, capability mismatch, import error or call failure is REJECT."
+    },
+    "C3_falsifiable_condition_executable": {
+      "requirement": "At least two falsifiable conditions using known checker types must execute to PASS on the candidate and declare mutation-sensitivity across QUOTE_MUTATION, MECHANISM_SWAP, CONSUMER_MUTATION, FALSIFIER_MUTATION.",
+      "fail_closed": "Unknown check type, non-executable condition, failed execution or missing mutation sensitivity is REJECT."
+    }
+  },
+  "forbid_template_rotation": {
+    "requires_distinct_verbatim_quote_per_item": true,
+    "requires_real_consumer_call": true,
+    "requires_executable_falsifiers": true,
+    "shuffled_v1_must_be_rejected": true,
+    "gate_change_rule": "Any GATE criterion change requires gate_version increment and full rerun of known-bad and holdout sets; no post-hoc silent edits."
+  },
+  "required_falsifier_sensitivity": [
+    "QUOTE_MUTATION",
+    "MECHANISM_SWAP",
+    "CONSUMER_MUTATION",
+    "FALSIFIER_MUTATION"
+  ],
+  "reject_codes_are_fail_closed": true,
+  "unknown_check_type_policy": "REJECT",
+  "revision_notes": [
+    {
+      "version": "E12-TRACK2-SEMANTIC-GATE/2.1.0",
+      "trigger": "Second-seat spot check first/recheck found false rejects on 4 real items due mechanism overreach (CAND-E12V2-009/002/039/063); per LOOP/RCA, criteria strengthened without replacing the sealed sample.",
+      "changes": [
+        "ASCII evidence terms use word-boundary matching (e.g. HOLD does not match holdout).",
+        "Decoded mechanism text is quote-derived and does not inject model boilerplate obligations/effects.",
+        "Mechanism patterns tightened for typed contract, effect reconciliation, promotion separation, Holon federation, JIT resource, rights/privacy, receiver binding, stale closure, research candidate and math domain.",
+        "Full rerun required for known-bad, holdout, mutation and shuffle after this version bump."
+      ],
+      "rerun_policy": "GATE v2.1 full mutation/shuffle/v1 negative rerun completed; independent review and second-seat follow-up separate."
+    }
+  ]
+}

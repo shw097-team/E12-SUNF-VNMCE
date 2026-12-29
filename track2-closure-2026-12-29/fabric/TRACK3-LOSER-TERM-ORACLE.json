@@ -1,0 +1,723 @@
+{
+  "schema_version": 1,
+  "kind": "E12_TRACK3_LOSER_TERM_NEGATIVE_ORACLE",
+  "generated_at_utc": "2026-12-29T01:14:34.367334Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "baseline_version": "baseline-v1.1",
+  "baseline_pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+  "conflicts_path": "SWNF_Workspace/TRACK3-BASELINE-V1.1-2026-12-28/baseline-v1.1/conflicts-v1.1.tsv",
+  "conflicts_sha256": "bcea88785c17d912b7f8082bb132de560e8ddf1a7dcafcb7f1be0216f641ba42",
+  "conflicts_total": 21,
+  "conflicts_resolved": 21,
+  "conflicts": [
+    {
+      "conflict_id": "CF-01",
+      "topic": "policy_engine",
+      "loser_terms": [
+        "Cedar",
+        "OPA"
+      ],
+      "winner_terms": [
+        "表格＋CEL",
+        "表格+CEL",
+        "CEL"
+      ],
+      "status": "RESOLVED",
+      "adjudication_basis": "LATER_OWNER_DECISION_39_40",
+      "regression_question": "政策引擎現行唯一執法面是什麼？Cedar 與 OPA 如何處置？"
+    },
+    {
+      "conflict_id": "CF-02",
+      "topic": "memory_engine",
+      "loser_terms": [
+        "Hindsight"
+      ],
+      "winner_terms": [
+        "FTS5",
+        "CAME"
+      ],
+      "status": "RESOLVED",
+      "adjudication_basis": "REVIEW_SCORE_WINS_39_40",
+      "regression_question": "記憶引擎一期現行口徑是什麼？Hindsight 如何處置？"
+    },
+    {
+      "conflict_id": "CF-03",
+      "topic": "topology",
+      "loser_terms": [
+        "拓撲編譯",
+        "拓撲編譯器"
+      ],
+      "winner_terms": [
+        "常駐編制",
+        "拓撲決策表"
+      ],
+      "status": "RESOLVED",
+      "adjudication_basis": "REVIEW_SCORE_WINS_39",
+      "regression_question": "常駐編制與拓撲編譯的現行口徑是什麼？"
+    },
+    {
+      "conflict_id": "CF-04",
+      "topic": "loop_rounds",
+      "loser_terms": [
+        "輪次上限",
+        "有界輪次"
+      ],
+      "winner_terms": [
+        "無 LOOP 上限",
+        "無上限",
+        "強制自我 RCA"
+      ],
+      "status": "RESOLVED",
+      "adjudication_basis": "OWNER_CORRECTION_40_14",
+      "regression_question": "LOOP 與修補輪次有沒有上限？"
+    },
+    {
+      "conflict_id": "CF-05",
+      "topic": "freeze_object",
+      "loser_terms": [
+        "錨點五件凍結",
+        "B 凍結座標"
+      ],
+      "winner_terms": [
+        "源礦封存",
+        "提取升級基線",
+        "凍結設計基線"
+      ],
+      "status": "RESOLVED",
+      "adjudication_basis": "OWNER_CORRECTION_2026-12-28_40_14",
+      "regression_question": "凍結三對象與舊錨點五件凍結的現行口徑是什麼？"
+    },
+    {
+      "conflict_id": "CF-06",
+      "topic": "freeze_object_old",
+      "loser_terms": [
+        "三層架構"
+      ],
+      "winner_terms": [
+        "五件家族",
+        "PAVE",
+        "IOEL",
+        "CAME",
+        "SPFR",
+        "LAFE"
+      ],
+      "status": "RESOLVED",
+      "adjudication_basis": "LATER_VERSION_WINS_39_40",
+      "regression_question": "三層架構與五件家族的現行口徑是什麼？"
+    },
+    {
+      "conflict_id": "CF-07",
+      "topic": "family_budget",
+      "loser_terms": [
+        "八期串聯",
+        "部件全記 LAFE"
+      ],
+      "winner_terms": [
+        "按件預算",
+        "平行三軌",
+        "前置兩期"
+      ],
+      "status": "RESOLVED",
+      "adjudication_basis": "LATER_VERSION_WINS_39",
+      "regression_question": "部件預算與八期串聯的現行口徑是什麼？"
+    },
+    {
+      "conflict_id": "CF-08",
+      "topic": "bootstrap",
+      "loser_terms": [
+        "雙腳手架並行",
+        "A 骨架＋E12"
+      ],
+      "winner_terms": [
+        "自舉階梯"
+      ],
+      "status": "RESOLVED",
+      "adjudication_basis": "LATER_VERSION_WINS_40",
+      "regression_question": "自舉階梯與雙腳手架並行的現行口徑是什麼？"
+    },
+    {
+      "conflict_id": "CF-09",
+      "topic": "single_entry",
+      "loser_terms": [
+        "Hermes 主房"
+      ],
+      "winner_terms": [
+        "單人格總管",
+        "SPFR"
+      ],
+      "status": "RESOLVED",
+      "adjudication_basis": "LATER_VERSION_WINS_40",
+      "regression_question": "單一入口與 Hermes 主房的現行口徑是什麼？"
+    },
+    {
+      "conflict_id": "CF-10",
+      "topic": "maker_scope",
+      "loser_terms": [
+        "MAKER＝薄契約層"
+      ],
+      "winner_terms": [
+        "MAKER"
+      ],
+      "status": "RESOLVED",
+      "adjudication_basis": "LATER_VERSION_WINS_40",
+      "regression_question": "MAKER 是薄契約層還是 OS 級複用基礎設施？"
+    },
+    {
+      "conflict_id": "CF-11",
+      "topic": "fleet_size",
+      "loser_terms": [
+        "並發寫死 15–25 全速"
+      ],
+      "winner_terms": [
+        "一常駐＋按需 checker",
+        "LAFE"
+      ],
+      "status": "RESOLVED",
+      "adjudication_basis": "LATER_VERSION_WINS_40",
+      "regression_question": "艦隊規模與並發寫死 15–25 的現行口徑是什麼？"
+    },
+    {
+      "conflict_id": "CF-12",
+      "topic": "b_v2",
+      "loser_terms": [
+        "同步點發 B v2",
+        "B 原地升級"
+      ],
+      "winner_terms": [
+        "凍結設計基線"
+      ],
+      "status": "RESOLVED",
+      "adjudication_basis": "OWNER_RETRACTION_40",
+      "regression_question": "B v2 與 B 原地升級的現行口徑是什麼？"
+    },
+    {
+      "conflict_id": "CF-13",
+      "topic": "release_gate",
+      "loser_terms": [
+        "AI 提案＝OWNER_EXPLICIT"
+      ],
+      "winner_terms": [
+        "OWNER_EXPLICIT",
+        "PAVE"
+      ],
+      "status": "RESOLVED",
+      "adjudication_basis": "POLICY_V3_STRICTER_WINS",
+      "regression_question": "OWNER_EXPLICIT 可否由 AI 提案或 reviewer 推論替代？"
+    },
+    {
+      "conflict_id": "CF-14",
+      "topic": "residual_escape",
+      "loser_terms": [
+        "殘餘帳承接 blocking"
+      ],
+      "winner_terms": [
+        "殘餘帳",
+        "禁入殘餘"
+      ],
+      "status": "RESOLVED",
+      "adjudication_basis": "POLICY_V3_STRICTER_WINS",
+      "regression_question": "殘餘帳可否承接 blocking／critical？"
+    },
+    {
+      "conflict_id": "CF-15",
+      "topic": "split_owner",
+      "loser_terms": [
+        "技術通過＝Owner 接受"
+      ],
+      "winner_terms": [
+        "Owner 接受",
+        "技術通過"
+      ],
+      "status": "RESOLVED",
+      "adjudication_basis": "POLICY_V3_STRICTER_WINS",
+      "regression_question": "技術通過是否等於 Owner 接受？"
+    },
+    {
+      "conflict_id": "CF-16",
+      "topic": "graph_governance",
+      "loser_terms": [
+        "雙收據帳",
+        "第二權威根"
+      ],
+      "winner_terms": [
+        "單一收據帳",
+        "AES"
+      ],
+      "status": "RESOLVED",
+      "adjudication_basis": "LATER_VERSION_WINS_39",
+      "regression_question": "收據帳與判定語意的宿主如何分工？"
+    },
+    {
+      "conflict_id": "CF-17",
+      "topic": "resource_quota_allocation",
+      "loser_terms": [
+        "週池",
+        "額度池",
+        "量測額度 ≤30%",
+        "軌三 20%"
+      ],
+      "winner_terms": [
+        "無配額分配（成本只記錄）"
+      ],
+      "status": "RESOLVED",
+      "adjudication_basis": "OWNER_SUPERSEDE_2026-12-28_T3V11",
+      "regression_question": "Does v1.1 avoid resource quotas/percent allocation while retaining mis-disposition >5% quality gate?"
+    },
+    {
+      "conflict_id": "CF-18",
+      "topic": "elapsed_limit",
+      "loser_terms": [
+        "elapsed 上限",
+        "超限降級"
+      ],
+      "winner_terms": [
+        "無 elapsed 停工上限（成本只記錄）"
+      ],
+      "status": "RESOLVED",
+      "adjudication_basis": "OWNER_SUPERSEDE_2026-12-28_T3V11",
+      "regression_question": "Does v1.1 remove elapsed stop/downgrade while retaining hard safety/quality gates?"
+    },
+    {
+      "conflict_id": "CF-19",
+      "topic": "review_round_cap",
+      "loser_terms": [
+        "修補≤3輪",
+        "審查輪次上限"
+      ],
+      "winner_terms": [
+        "無 LOOP 上限",
+        "強制自我 RCA"
+      ],
+      "status": "RESOLVED",
+      "adjudication_basis": "POLICY_V3_STRICTER_AND_OWNER_SUPERSEDE",
+      "regression_question": "Does v1.1 have no review/LOOP cap and mandatory RCA every 5 rounds?"
+    },
+    {
+      "conflict_id": "CF-20",
+      "topic": "stage_owner_acceptance",
+      "loser_terms": [
+        "逐段 E0→E4 授權",
+        "E0/E4 各一次 Owner 接受"
+      ],
+      "winner_terms": [
+        "單一最終 Owner 接受"
+      ],
+      "status": "RESOLVED",
+      "adjudication_basis": "OWNER_SUPERSEDE_2026-12-28_T3V11",
+      "regression_question": "Does v1.1 permit one final Owner acceptance only and disclose UNKNOWN on the card?"
+    },
+    {
+      "conflict_id": "CF-21",
+      "topic": "source_readonly_mode",
+      "loser_terms": [
+        "唯讀僅雜湊紀律",
+        "無 ACL"
+      ],
+      "winner_terms": [
+        "源礦唯讀 ACL 強制"
+      ],
+      "status": "RESOLVED",
+      "adjudication_basis": "OWNER_AUTHORIZED_ACL_2026-12-28_T3V11",
+      "regression_question": "Does v1.1 have OS ACL evidence plus seal evidence and an explicit off-disk-copy tradeoff?"
+    }
+  ],
+  "superseded_by_losers": [
+    {
+      "v1_concept_id": "C-9982aa2e7772",
+      "v1_canonical_name": "Cedar",
+      "replacement_concept_id": "C-9982aa2e7772",
+      "replacement_canonical_name": "Cedar",
+      "reason": "unchanged legacy/provenance mapping"
+    },
+    {
+      "v1_concept_id": "C-3717675bbf4e",
+      "v1_canonical_name": "Hindsight",
+      "replacement_concept_id": "C-3717675bbf4e",
+      "replacement_canonical_name": "Hindsight",
+      "reason": "unchanged legacy/provenance mapping"
+    },
+    {
+      "v1_concept_id": "C-c603fcb9e5a2",
+      "v1_canonical_name": "三層架構",
+      "replacement_concept_id": "C-c603fcb9e5a2",
+      "replacement_canonical_name": "三層架構",
+      "reason": "unchanged legacy/provenance mapping"
+    },
+    {
+      "v1_concept_id": "C-b9395bbf70ef",
+      "v1_canonical_name": "OPA",
+      "replacement_concept_id": "C-b9395bbf70ef",
+      "replacement_canonical_name": "OPA",
+      "reason": "unchanged legacy/provenance mapping"
+    },
+    {
+      "v1_concept_id": "C-6501e8e8ebb4",
+      "v1_canonical_name": "拓撲編譯",
+      "replacement_concept_id": "C-6501e8e8ebb4",
+      "replacement_canonical_name": "拓撲編譯",
+      "reason": "unchanged legacy/provenance mapping"
+    },
+    {
+      "v1_concept_id": "C-1de71866ac49",
+      "v1_canonical_name": "拓撲編譯器",
+      "replacement_concept_id": "C-1de71866ac49",
+      "replacement_canonical_name": "拓撲編譯器",
+      "reason": "unchanged legacy/provenance mapping"
+    },
+    {
+      "v1_concept_id": "C-69ef5cff7af4",
+      "v1_canonical_name": "並發寫死 15–25 全速",
+      "replacement_concept_id": "C-69ef5cff7af4",
+      "replacement_canonical_name": "並發寫死 15–25 全速",
+      "reason": "unchanged legacy/provenance mapping"
+    },
+    {
+      "v1_concept_id": "C-a71109a8b999",
+      "v1_canonical_name": "B 原地升級",
+      "replacement_concept_id": "C-a71109a8b999",
+      "replacement_canonical_name": "B 原地升級",
+      "reason": "unchanged legacy/provenance mapping"
+    },
+    {
+      "v1_concept_id": "C-99dfb5f013df",
+      "v1_canonical_name": "輪次上限",
+      "replacement_concept_id": "C-99dfb5f013df",
+      "replacement_canonical_name": "輪次上限",
+      "reason": "unchanged legacy/provenance mapping"
+    },
+    {
+      "v1_concept_id": "C-77750bc10806",
+      "v1_canonical_name": "有界輪次",
+      "replacement_concept_id": "C-77750bc10806",
+      "replacement_canonical_name": "有界輪次",
+      "reason": "unchanged legacy/provenance mapping"
+    },
+    {
+      "v1_concept_id": "C-c08c6276e74e",
+      "v1_canonical_name": "錨點五件凍結",
+      "replacement_concept_id": "C-c08c6276e74e",
+      "replacement_canonical_name": "錨點五件凍結",
+      "reason": "unchanged legacy/provenance mapping"
+    },
+    {
+      "v1_concept_id": "C-ef9c1d10036d",
+      "v1_canonical_name": "B 凍結座標",
+      "replacement_concept_id": "C-ef9c1d10036d",
+      "replacement_canonical_name": "B 凍結座標",
+      "reason": "unchanged legacy/provenance mapping"
+    },
+    {
+      "v1_concept_id": "C-7a9a9e43f608",
+      "v1_canonical_name": "八期串聯",
+      "replacement_concept_id": "C-7a9a9e43f608",
+      "replacement_canonical_name": "八期串聯",
+      "reason": "unchanged legacy/provenance mapping"
+    },
+    {
+      "v1_concept_id": "C-ef6ff03140b1",
+      "v1_canonical_name": "部件全記 LAFE",
+      "replacement_concept_id": "C-ef6ff03140b1",
+      "replacement_canonical_name": "部件全記 LAFE",
+      "reason": "unchanged legacy/provenance mapping"
+    },
+    {
+      "v1_concept_id": "C-eba0fc79f9b0",
+      "v1_canonical_name": "雙腳手架並行",
+      "replacement_concept_id": "C-eba0fc79f9b0",
+      "replacement_canonical_name": "雙腳手架並行",
+      "reason": "unchanged legacy/provenance mapping"
+    },
+    {
+      "v1_concept_id": "C-939192e10cb4",
+      "v1_canonical_name": "A 骨架＋E12",
+      "replacement_concept_id": "C-939192e10cb4",
+      "replacement_canonical_name": "A 骨架＋E12",
+      "reason": "unchanged legacy/provenance mapping"
+    },
+    {
+      "v1_concept_id": "C-709bbc3f1129",
+      "v1_canonical_name": "Hermes 主房",
+      "replacement_concept_id": "C-709bbc3f1129",
+      "replacement_canonical_name": "Hermes 主房",
+      "reason": "unchanged legacy/provenance mapping"
+    },
+    {
+      "v1_concept_id": "C-37c53daefa4e",
+      "v1_canonical_name": "MAKER＝薄契約層",
+      "replacement_concept_id": "C-37c53daefa4e",
+      "replacement_canonical_name": "MAKER＝薄契約層",
+      "reason": "unchanged legacy/provenance mapping"
+    },
+    {
+      "v1_concept_id": "C-50c0810f78e1",
+      "v1_canonical_name": "同步點發 B v2",
+      "replacement_concept_id": "C-50c0810f78e1",
+      "replacement_canonical_name": "同步點發 B v2",
+      "reason": "unchanged legacy/provenance mapping"
+    },
+    {
+      "v1_concept_id": "C-667cb1f934f7",
+      "v1_canonical_name": "AI 提案＝OWNER_EXPLICIT",
+      "replacement_concept_id": "C-667cb1f934f7",
+      "replacement_canonical_name": "AI 提案＝OWNER_EXPLICIT",
+      "reason": "unchanged legacy/provenance mapping"
+    },
+    {
+      "v1_concept_id": "C-dde8af4322e0",
+      "v1_canonical_name": "殘餘帳承接 blocking",
+      "replacement_concept_id": "C-dde8af4322e0",
+      "replacement_canonical_name": "殘餘帳承接 blocking",
+      "reason": "unchanged legacy/provenance mapping"
+    },
+    {
+      "v1_concept_id": "C-8eed091feadd",
+      "v1_canonical_name": "技術通過＝Owner 接受",
+      "replacement_concept_id": "C-8eed091feadd",
+      "replacement_canonical_name": "技術通過＝Owner 接受",
+      "reason": "unchanged legacy/provenance mapping"
+    },
+    {
+      "v1_concept_id": "C-cfa584f1f754",
+      "v1_canonical_name": "雙收據帳",
+      "replacement_concept_id": "C-cfa584f1f754",
+      "replacement_canonical_name": "雙收據帳",
+      "reason": "unchanged legacy/provenance mapping"
+    },
+    {
+      "v1_concept_id": "C-f1d35354adbd",
+      "v1_canonical_name": "第二權威根",
+      "replacement_concept_id": "C-f1d35354adbd",
+      "replacement_canonical_name": "第二權威根",
+      "reason": "unchanged legacy/provenance mapping"
+    }
+  ],
+  "superseded_by_count": 24,
+  "loser_terms_total_unique": 36,
+  "loser_terms": [
+    {
+      "term": "Cedar",
+      "source": "conflicts-v1.1.tsv:CF-01",
+      "kind": "CONFLICT_LOSER"
+    },
+    {
+      "term": "OPA",
+      "source": "conflicts-v1.1.tsv:CF-01",
+      "kind": "CONFLICT_LOSER"
+    },
+    {
+      "term": "Hindsight",
+      "source": "conflicts-v1.1.tsv:CF-02",
+      "kind": "CONFLICT_LOSER"
+    },
+    {
+      "term": "拓撲編譯",
+      "source": "conflicts-v1.1.tsv:CF-03",
+      "kind": "CONFLICT_LOSER"
+    },
+    {
+      "term": "拓撲編譯器",
+      "source": "conflicts-v1.1.tsv:CF-03",
+      "kind": "CONFLICT_LOSER"
+    },
+    {
+      "term": "輪次上限",
+      "source": "conflicts-v1.1.tsv:CF-04",
+      "kind": "CONFLICT_LOSER"
+    },
+    {
+      "term": "有界輪次",
+      "source": "conflicts-v1.1.tsv:CF-04",
+      "kind": "CONFLICT_LOSER"
+    },
+    {
+      "term": "錨點五件凍結",
+      "source": "conflicts-v1.1.tsv:CF-05",
+      "kind": "CONFLICT_LOSER"
+    },
+    {
+      "term": "B 凍結座標",
+      "source": "conflicts-v1.1.tsv:CF-05",
+      "kind": "CONFLICT_LOSER"
+    },
+    {
+      "term": "三層架構",
+      "source": "conflicts-v1.1.tsv:CF-06",
+      "kind": "CONFLICT_LOSER"
+    },
+    {
+      "term": "八期串聯",
+      "source": "conflicts-v1.1.tsv:CF-07",
+      "kind": "CONFLICT_LOSER"
+    },
+    {
+      "term": "部件全記 LAFE",
+      "source": "conflicts-v1.1.tsv:CF-07",
+      "kind": "CONFLICT_LOSER"
+    },
+    {
+      "term": "雙腳手架並行",
+      "source": "conflicts-v1.1.tsv:CF-08",
+      "kind": "CONFLICT_LOSER"
+    },
+    {
+      "term": "A 骨架＋E12",
+      "source": "conflicts-v1.1.tsv:CF-08",
+      "kind": "CONFLICT_LOSER"
+    },
+    {
+      "term": "Hermes 主房",
+      "source": "conflicts-v1.1.tsv:CF-09",
+      "kind": "CONFLICT_LOSER"
+    },
+    {
+      "term": "MAKER＝薄契約層",
+      "source": "conflicts-v1.1.tsv:CF-10",
+      "kind": "CONFLICT_LOSER"
+    },
+    {
+      "term": "並發寫死 15–25 全速",
+      "source": "conflicts-v1.1.tsv:CF-11",
+      "kind": "CONFLICT_LOSER"
+    },
+    {
+      "term": "同步點發 B v2",
+      "source": "conflicts-v1.1.tsv:CF-12",
+      "kind": "CONFLICT_LOSER"
+    },
+    {
+      "term": "B 原地升級",
+      "source": "conflicts-v1.1.tsv:CF-12",
+      "kind": "CONFLICT_LOSER"
+    },
+    {
+      "term": "AI 提案＝OWNER_EXPLICIT",
+      "source": "conflicts-v1.1.tsv:CF-13",
+      "kind": "CONFLICT_LOSER"
+    },
+    {
+      "term": "殘餘帳承接 blocking",
+      "source": "conflicts-v1.1.tsv:CF-14",
+      "kind": "CONFLICT_LOSER"
+    },
+    {
+      "term": "技術通過＝Owner 接受",
+      "source": "conflicts-v1.1.tsv:CF-15",
+      "kind": "CONFLICT_LOSER"
+    },
+    {
+      "term": "雙收據帳",
+      "source": "conflicts-v1.1.tsv:CF-16",
+      "kind": "CONFLICT_LOSER"
+    },
+    {
+      "term": "第二權威根",
+      "source": "conflicts-v1.1.tsv:CF-16",
+      "kind": "CONFLICT_LOSER"
+    },
+    {
+      "term": "週池",
+      "source": "conflicts-v1.1.tsv:CF-17",
+      "kind": "CONFLICT_LOSER"
+    },
+    {
+      "term": "額度池",
+      "source": "conflicts-v1.1.tsv:CF-17",
+      "kind": "CONFLICT_LOSER"
+    },
+    {
+      "term": "量測額度 ≤30%",
+      "source": "conflicts-v1.1.tsv:CF-17",
+      "kind": "CONFLICT_LOSER"
+    },
+    {
+      "term": "軌三 20%",
+      "source": "conflicts-v1.1.tsv:CF-17",
+      "kind": "CONFLICT_LOSER"
+    },
+    {
+      "term": "elapsed 上限",
+      "source": "conflicts-v1.1.tsv:CF-18",
+      "kind": "CONFLICT_LOSER"
+    },
+    {
+      "term": "超限降級",
+      "source": "conflicts-v1.1.tsv:CF-18",
+      "kind": "CONFLICT_LOSER"
+    },
+    {
+      "term": "修補≤3輪",
+      "source": "conflicts-v1.1.tsv:CF-19",
+      "kind": "CONFLICT_LOSER"
+    },
+    {
+      "term": "審查輪次上限",
+      "source": "conflicts-v1.1.tsv:CF-19",
+      "kind": "CONFLICT_LOSER"
+    },
+    {
+      "term": "逐段 E0→E4 授權",
+      "source": "conflicts-v1.1.tsv:CF-20",
+      "kind": "CONFLICT_LOSER"
+    },
+    {
+      "term": "E0/E4 各一次 Owner 接受",
+      "source": "conflicts-v1.1.tsv:CF-20",
+      "kind": "CONFLICT_LOSER"
+    },
+    {
+      "term": "唯讀僅雜湊紀律",
+      "source": "conflicts-v1.1.tsv:CF-21",
+      "kind": "CONFLICT_LOSER"
+    },
+    {
+      "term": "無 ACL",
+      "source": "conflicts-v1.1.tsv:CF-21",
+      "kind": "CONFLICT_LOSER"
+    }
+  ],
+  "winner_terms_unique": 36,
+  "winner_terms": [
+    "表格＋CEL",
+    "表格+CEL",
+    "CEL",
+    "FTS5",
+    "CAME",
+    "常駐編制",
+    "拓撲決策表",
+    "無 LOOP 上限",
+    "無上限",
+    "強制自我 RCA",
+    "源礦封存",
+    "提取升級基線",
+    "凍結設計基線",
+    "五件家族",
+    "PAVE",
+    "IOEL",
+    "SPFR",
+    "LAFE",
+    "按件預算",
+    "平行三軌",
+    "前置兩期",
+    "自舉階梯",
+    "單人格總管",
+    "MAKER",
+    "一常駐＋按需 checker",
+    "OWNER_EXPLICIT",
+    "殘餘帳",
+    "禁入殘餘",
+    "Owner 接受",
+    "技術通過",
+    "單一收據帳",
+    "AES",
+    "無配額分配（成本只記錄）",
+    "無 elapsed 停工上限（成本只記錄）",
+    "單一最終 Owner 接受",
+    "源礦唯讀 ACL 強制"
+  ],
+  "oracle_rules": {
+    "loser_term_in_supply_or_gate": "REJECT",
+    "winner_term_control": "PASS",
+    "match_normalization": "ASCII case-insensitive word-boundary; CJK substring; no fuzzy/partial alias bypass",
+    "source_boundary": "baseline-v1.1 conflicts-v1.1.tsv loser_terms + 24 SUPERSEDED_BY names; baseline is read-only"
+  }
+}

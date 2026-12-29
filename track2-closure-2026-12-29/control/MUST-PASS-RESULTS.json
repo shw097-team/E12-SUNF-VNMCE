@@ -1,0 +1,703 @@
+{
+  "schema_version": 2,
+  "kind": "E12_TRACK2_CLOSURE_MUST_PASS_RESULTS",
+  "generated_at_utc": "2026-12-29T02:25:54.376981Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "owner_acceptance": "PENDING_OWNER",
+  "total": 33,
+  "passed": 33,
+  "failed": 0,
+  "failed_ids": [],
+  "all_pass": true,
+  "base_count": 13,
+  "scope_addendum_count": 15,
+  "track3_v1_1_addendum_count": 5,
+  "results": [
+    {
+      "id": "MP-01",
+      "status": "PASS",
+      "observed": {
+        "files": 1032,
+        "tree": "5fa4a94db2effcc811ea278d12e868c1adecd77744a03e19425f69dbc813db02",
+        "manifest_sha": "3f4e3a7023b6103866450a1cfaa522e0eaabf89d3f9e8cf7e0fff0d3116e9f70",
+        "scope_reconciliation_present": true
+      },
+      "note": "",
+      "criterion": "第一程 1032 檔 bytes/sha256/tree 全相符；範圍對帳完成且漏項補入 must-pass。"
+    },
+    {
+      "id": "MP-02",
+      "status": "PASS",
+      "observed": {
+        "gate_version": "E12-TRACK2-SEMANTIC-GATE/3.1.0",
+        "final_pass": 115,
+        "triple_pass": 115,
+        "mutation": "2760/2760",
+        "shuffle_all_rejected": true,
+        "v1_shuffle_rejected_by_v3": 74
+      },
+      "note": "",
+      "criterion": "GATE v3 三判準＋三軸＋+1 可重算；known-bad/負例與 mutation/shuffle 無回歸；+1 標 local rule acceptor，不冒充外部獨立。"
+    },
+    {
+      "id": "MP-03",
+      "status": "PASS",
+      "observed": {
+        "raw": 115,
+        "effective_n": 83,
+        "unique_quotes": 115,
+        "template_shell_residual": 0,
+        "triple_pass": {
+          "all_three_pass_items": 115,
+          "items": 115
+        },
+        "max_cluster_share": 0.26956521739130435
+      },
+      "note": "",
+      "criterion": "v3 真供件 raw>=74、effective_n>=74；unique quotes；覆蓋空格 0；句式外殼殘餘 0；每件三軸與+1 PASS；mutation kill 1.0、洗牌被拒。"
+    },
+    {
+      "id": "MP-04",
+      "status": "PASS",
+      "observed": {
+        "counts": {
+          "total": 32,
+          "returned": 32,
+          "real_total": 20,
+          "real_passed": 20,
+          "false_reject_real": 0,
+          "bad_total": 12,
+          "bad_rejected": 12,
+          "bad_missed": 0,
+          "exact_match": 32
+        },
+        "model_gate_pass": true,
+        "clean_pass": true,
+        "failed_attempt_retained": true
+      },
+      "note": "",
+      "criterion": "第二席 direct CLI 模型觀測為 deepseek-v4.1-flash；分層盲抽 n>=20 真件全 PASS 且 known-bad 全 REJECT；失敗保留舊樣本並修 GATE/供件後重抽。"
+    },
+    {
+      "id": "MP-05",
+      "status": "PASS",
+      "observed": {
+        "matched": 30,
+        "total": 30,
+        "predictions_digest": "86098f89cfd073250b32306acda048a6ee18f589c831b4ac815a7b07092322d5",
+        "sealed_before_gate_run": true,
+        "seal_created_at_utc": "2026-12-29T01:40:34.842085Z",
+        "ran_at_utc": "2026-12-29T01:59:01.985111Z",
+        "old_hidden_preserved": true
+      },
+      "note": "",
+      "criterion": "舊 hidden set 對齊最終 schema 後先封存再直跑，揭曉 30/30 正確；答案不傳入 GATE；舊封存保留。"
+    },
+    {
+      "id": "MP-06",
+      "status": "PASS",
+      "observed": {
+        "summary": {
+          "mechanisms_total": 4,
+          "second_seat_reviewed": 4,
+          "strong_anchor_reference_only": 1,
+          "no_strong_anchor": 3,
+          "dual_promotion_allowed_any": false,
+          "dual_promotion_excluded_mechanisms": [
+            "delegation_decay",
+            "permit_interception",
+            "effect_reconciliation",
+            "evolution_eligibility"
+          ],
+          "all_claim_ceiling": "DESIGN_ONLY",
+          "owner_countersigned": 0
+        },
+        "decisions": [
+          {
+            "mechanism_id": "delegation_decay",
+            "decision": "NO_STRONG_ANCHOR_DESIGN_ONLY",
+            "dual_promotion_allowed": false
+          },
+          {
+            "mechanism_id": "permit_interception",
+            "decision": "NO_STRONG_ANCHOR_DESIGN_ONLY",
+            "dual_promotion_allowed": false
+          },
+          {
+            "mechanism_id": "effect_reconciliation",
+            "decision": "NO_STRONG_ANCHOR_DESIGN_ONLY",
+            "dual_promotion_allowed": false
+          },
+          {
+            "mechanism_id": "evolution_eligibility",
+            "decision": "STRONG_ANCHOR_REFERENCE_ONLY",
+            "dual_promotion_allowed": false
+          }
+        ]
+      },
+      "note": "Declared typed limit: 3 no-strong-anchor + 1 reference-only stay DESIGN_ONLY; dual promotion excluded; owner countersign pending.",
+      "criterion": "四機制逐項第二席核定；不足強錨點維持 DESIGN_ONLY 且明文排除雙升格；不得降錨點標準湊過。"
+    },
+    {
+      "id": "MP-07",
+      "status": "PASS",
+      "observed": {
+        "real_run_status": "REAL_RUN_COMPLETED_12_GROUPS_4_DRILLS",
+        "groups_run": 12,
+        "drills_passed": 4,
+        "A_first_pass": "9/12",
+        "B_first_pass": "12/12",
+        "delta_synergy_median": 0.0,
+        "E1_PROMOTION_ELIGIBLE": false
+      },
+      "note": "E1 real run done; promotion ineligible due missing calibrated cross-family checker/token metering; declared typed limit.",
+      "criterion": "E1 HOLON 真跑 12 組＋4 演練（共用資源優先序、排不到並行其他項並重查），不得以本地模擬冒充；結果與限制如實入帳。"
+    },
+    {
+      "id": "MP-08",
+      "status": "PASS",
+      "observed": {
+        "vf_applicable": 4,
+        "vf_all_guards_pass": true,
+        "terms_prior": {
+          "items_total": 39,
+          "items_adjudicated": 39,
+          "pending_unadjudicated": 0,
+          "status": "PRIOR_39_ITEMS_ADJUDICATED"
+        },
+        "v55": {
+          "declared": 360,
+          "actual": 356,
+          "delta": 4
+        },
+        "deferral": {
+          "typed": 4,
+          "bound_to_verified": 0,
+          "unprocessed": 0
+        }
+      },
+      "note": "",
+      "criterion": "value-field 供件>=1 且 guard 完整；術語 pending 逐項裁定；V5.5 356/360 對帳；4 deferral 綁定或 typed trigger 更新。"
+    },
+    {
+      "id": "MP-09",
+      "status": "PASS",
+      "observed": {
+        "envelope_sha256": "2a0a0e34db93a134b81db2dfbbc4a5945ca3920daed41f3df495d48beae89a3a",
+        "manifest_sha256": "92db40b087a211d2bd62c2fd205212c8785fd89461c58aa0290e7f739d81ed53",
+        "intake_ready": true,
+        "item_count": 115,
+        "backflow_status": "NO_TRACK2_TARGET_BACKFLOW_OBSERVED",
+        "track1_reports_received": 0,
+        "max_repair_rounds": 3
+      },
+      "note": "No Track1 backflow report received yet (declared dependency); Track2 does not run shadow measurement or self-adjudicate false blocks; repair SOP max 3 rounds.",
+      "criterion": "shadow envelope 指向新 manifest 交付軌一；回流接收器/掃描、RCA 修補上限 3 輪、誤擋不由軌二自判；不跑 shadow 量測。"
+    },
+    {
+      "id": "MP-10",
+      "status": "PASS",
+      "observed": {
+        "s3_files": [
+          "ACCEPTANCE-CLAUSES-DRAFT.json",
+          "ASSEMBLY-MANIFEST.json",
+          "CONFLICT-GAP-LIST.json",
+          "DRY-RUN-RECONCILIATION.json",
+          "INTERFACE-LIST.json"
+        ],
+        "dry_run": {
+          "checks_total": 17,
+          "checks_passed": 17,
+          "checks_failed": 0,
+          "all_checks_pass": true,
+          "declared_gaps_preserved": 10,
+          "merged_master_produced": false
+        },
+        "external_review_status": "ACCEPT_BLOCKING_0",
+        "assembly_executed": false,
+        "merged_master_produced": false
+      },
+      "note": "",
+      "criterion": "S3 五件準備包齊全、標 DESIGN_ONLY、無合併正本、不組裝完整 AMBP。"
+    },
+    {
+      "id": "MP-11",
+      "status": "PASS",
+      "observed": {
+        "baseline_total": 166,
+        "applicable": 35,
+        "pass": 35,
+        "fail": 0,
+        "not_run": 0,
+        "holds": 12,
+        "holds_open": 12
+      },
+      "note": "",
+      "criterion": "166 AC 追蹤與適用分母更新且無假完成；12 OPEN_HOLD 保留 0 關閉。"
+    },
+    {
+      "id": "MP-12",
+      "status": "PASS",
+      "observed": {
+        "verdict": "ACCEPT",
+        "blocking_finding_count": 0,
+        "model_id": "deepseek-v4.1-flash",
+        "provenance": "SECOND_SEAT_DIRECT_CLI_FRESH_SESSION",
+        "rca_present": true
+      },
+      "note": "",
+      "criterion": "異 session/第二席外部獨立審查 blocking=0；finding 有 RCA/修補/回歸。"
+    },
+    {
+      "id": "MP-13",
+      "status": "PASS",
+      "observed": {
+        "restore_rerun_ok": true,
+        "restore_ok": true,
+        "shared_append_prefix_unchanged": true,
+        "shared_append_event_digest": "sha256:be5aee4da1a98d68f7d0084efbfbb9f91b93eeb72973a6e31b8685cee2082ead",
+        "handoff_present": true
+      },
+      "note": "",
+      "criterion": "manifest 封存、暫存還原重跑全綠、原封存未變、共用收據帳只 append 本段、HANDOFF/EXIT-GATE/CLOSEOUT 完整。"
+    },
+    {
+      "id": "MP-C01",
+      "status": "PASS",
+      "observed": {
+        "plus1_summary": {
+          "pass_items": 115,
+          "items": 115,
+          "acceptor_role": "LOCAL_DETERMINISTIC_RULE_ACCEPTOR",
+          "external_independent": false
+        },
+        "template_shell_residual": 0,
+        "mutation_kill_rate": 1.0,
+        "shuffle_all_rejected": true
+      },
+      "note": "",
+      "criterion": "v3 供件 raw>=74 且 effective_n>=74；覆蓋空格 0；外殼殘餘 0；三軸逐件；mutation kill 1.0；shuffle reject 全數；+1 local-rule label 正確。"
+    },
+    {
+      "id": "MP-C02",
+      "status": "PASS",
+      "observed": {
+        "counts": {
+          "total": 32,
+          "returned": 32,
+          "real_total": 20,
+          "real_passed": 20,
+          "false_reject_real": 0,
+          "bad_total": 12,
+          "bad_rejected": 12,
+          "bad_missed": 0,
+          "exact_match": 32
+        },
+        "model_gate_pass": true,
+        "clean_pass": true,
+        "failed_attempt_retained": true
+      },
+      "note": "",
+      "criterion": "final v3 分層盲抽 real>=20 + known-bad 全對；模型 deepseek-v4.1-flash 硬門；clean pass；失敗重抽新樣本且舊結果保留。"
+    },
+    {
+      "id": "MP-C03",
+      "status": "PASS",
+      "observed": {
+        "matched": 30,
+        "total": 30,
+        "predictions_digest": "86098f89cfd073250b32306acda048a6ee18f589c831b4ac815a7b07092322d5",
+        "sealed_before_gate_run": true,
+        "seal_created_at_utc": "2026-12-29T01:40:34.842085Z",
+        "ran_at_utc": "2026-12-29T01:59:01.985111Z",
+        "old_hidden_preserved": true
+      },
+      "note": "",
+      "criterion": "aligned hidden set 先封存，直接 GATE 直跑後揭曉；expected=actual 全數（30/30）；無答案洩漏。"
+    },
+    {
+      "id": "MP-C04",
+      "status": "PASS",
+      "observed": {
+        "summary": {
+          "mechanisms_total": 4,
+          "second_seat_reviewed": 4,
+          "strong_anchor_reference_only": 1,
+          "no_strong_anchor": 3,
+          "dual_promotion_allowed_any": false,
+          "dual_promotion_excluded_mechanisms": [
+            "delegation_decay",
+            "permit_interception",
+            "effect_reconciliation",
+            "evolution_eligibility"
+          ],
+          "all_claim_ceiling": "DESIGN_ONLY",
+          "owner_countersigned": 0
+        },
+        "decisions": [
+          {
+            "mechanism_id": "delegation_decay",
+            "decision": "NO_STRONG_ANCHOR_DESIGN_ONLY",
+            "dual_promotion_allowed": false
+          },
+          {
+            "mechanism_id": "permit_interception",
+            "decision": "NO_STRONG_ANCHOR_DESIGN_ONLY",
+            "dual_promotion_allowed": false
+          },
+          {
+            "mechanism_id": "effect_reconciliation",
+            "decision": "NO_STRONG_ANCHOR_DESIGN_ONLY",
+            "dual_promotion_allowed": false
+          },
+          {
+            "mechanism_id": "evolution_eligibility",
+            "decision": "STRONG_ANCHOR_REFERENCE_ONLY",
+            "dual_promotion_allowed": false
+          }
+        ]
+      },
+      "note": "",
+      "criterion": "G4 4/4 機制第二席逐機制核定；不足維持 DESIGN_ONLY 且明文排除雙升格；dual_promotion_allowed=false；不降錨點標準。"
+    },
+    {
+      "id": "MP-C05",
+      "status": "PASS",
+      "observed": {
+        "real_run_status": "REAL_RUN_COMPLETED_12_GROUPS_4_DRILLS",
+        "workorders_present": true,
+        "native_subagent_invocations": 24,
+        "receipt_completeness": 1.0,
+        "hard_violations": 0,
+        "token_metering": "UNKNOWN_NOT_INSTRUMENTED_FOR_NATIVE_SUBAGENTS"
+      },
+      "note": "",
+      "criterion": "E1 真跑 12 組＋4 演練（非模擬、非 NOT_RUN）；共用資源優先序／重查紀錄；workorder／model／cost／readback／stop-loss 完整。"
+    },
+    {
+      "id": "MP-C06",
+      "status": "PASS",
+      "observed": {
+        "vf_applicable": 4,
+        "vf_all_guards_pass": true,
+        "terms_prior": {
+          "items_total": 39,
+          "items_adjudicated": 39,
+          "pending_unadjudicated": 0,
+          "status": "PRIOR_39_ITEMS_ADJUDICATED"
+        },
+        "v55": {
+          "declared": 360,
+          "actual": 356,
+          "delta": 4
+        },
+        "deferral": {
+          "typed": 4,
+          "bound_to_verified": 0,
+          "unprocessed": 0
+        }
+      },
+      "note": "",
+      "criterion": "VF 供件補齊；39 術語逐項裁定或清零；V5.5 356/360 對帳；不捏造缺列。"
+    },
+    {
+      "id": "MP-C07",
+      "status": "PASS",
+      "observed": {
+        "typed_deferral": 4,
+        "bound_to_verified": 0,
+        "unprocessed": 0,
+        "rows": 4
+      },
+      "note": "",
+      "criterion": "4 deferral 逐格嘗試綁 edition/rights/span；綁到轉 verified；綁不到 typed 四欄更新；D2/denominator 一致。"
+    },
+    {
+      "id": "MP-C08",
+      "status": "PASS",
+      "observed": {
+        "envelope_sha256": "2a0a0e34db93a134b81db2dfbbc4a5945ca3920daed41f3df495d48beae89a3a",
+        "manifest_sha256": "92db40b087a211d2bd62c2fd205212c8785fd89461c58aa0290e7f739d81ed53",
+        "intake_ready": true,
+        "item_count": 115,
+        "backflow_status": "NO_TRACK2_TARGET_BACKFLOW_OBSERVED",
+        "track1_reports_received": 0,
+        "max_repair_rounds": 3
+      },
+      "note": "",
+      "criterion": "shadow v3 envelope 交付；backflow receiver；repair translation SOP（3 輪上限）；誤擋由軌一／獨立判定，不得自跑自判。"
+    },
+    {
+      "id": "MP-C09",
+      "status": "PASS",
+      "observed": {
+        "s3_files": [
+          "ACCEPTANCE-CLAUSES-DRAFT.json",
+          "ASSEMBLY-MANIFEST.json",
+          "CONFLICT-GAP-LIST.json",
+          "DRY-RUN-RECONCILIATION.json",
+          "INTERFACE-LIST.json"
+        ],
+        "dry_run": {
+          "checks_total": 17,
+          "checks_passed": 17,
+          "checks_failed": 0,
+          "all_checks_pass": true,
+          "declared_gaps_preserved": 10,
+          "merged_master_produced": false
+        },
+        "external_review_status": "ACCEPT_BLOCKING_0",
+        "assembly_executed": false,
+        "merged_master_produced": false
+      },
+      "note": "",
+      "criterion": "S3 準備包 5 件齊──assembly manifest／interface list／conflict-gap list／acceptance clauses draft／dry-run；全 DESIGN_ONLY；不產合併正本。"
+    },
+    {
+      "id": "MP-C10",
+      "status": "PASS",
+      "observed": {
+        "external_review": {
+          "verdict": "ACCEPT",
+          "blocking_finding_count": 0,
+          "model_id": "deepseek-v4.1-flash",
+          "provenance": "SECOND_SEAT_DIRECT_CLI_FRESH_SESSION",
+          "rca_present": true
+        },
+        "seal": {
+          "restore_rerun_ok": true,
+          "restore_ok": true,
+          "shared_append_prefix_unchanged": true,
+          "shared_append_event_digest": "sha256:be5aee4da1a98d68f7d0084efbfbb9f91b93eeb72973a6e31b8685cee2082ead",
+          "handoff_present": true
+        }
+      },
+      "note": "",
+      "criterion": "異 session／第二席外部獨立審查 blocking 0；closure seal／restore rerun；shared receipt append prefix 不變；HANDOFF 給軌一與 S3。"
+    },
+    {
+      "id": "MP-X01",
+      "status": "PASS",
+      "observed": {
+        "archive_final_verified": true,
+        "archive_final_tree": "5fa4a94db2effcc811ea278d12e868c1adecd77744a03e19425f69dbc813db02",
+        "secret_scan_clean": true,
+        "secret_findings": []
+      },
+      "note": "",
+      "criterion": "開工與收尾封存 hash/tree 不變；只寫 closure；不改 archive/v1/v2/軌一/軌三/source/AES/憑證；secret scan clean。"
+    },
+    {
+      "id": "MP-X02",
+      "status": "PASS",
+      "observed": {
+        "claim_ceiling": "TEST_ENV_ONLY",
+        "declared_claim_ceiling": "DESIGN_ONLY",
+        "owner_acceptance": "PENDING_OWNER",
+        "dual_promotion_allowed": false,
+        "assembly_executed": false,
+        "merged_master_produced": false,
+        "external_purchase_spend_usd": 0,
+        "external_publication_count": 0
+      },
+      "note": "",
+      "criterion": "全體 claim ceiling／flags 正確；不組裝 AMBP、不做 SUNF 初步實作、不開 ACC-2/Gen2、不雙升格、不發布、不花費、不碰憑證。"
+    },
+    {
+      "id": "MP-X03",
+      "status": "PASS",
+      "observed": {
+        "other_must_pass_failures": [],
+        "residual_blocking_for_closure_exit": 0,
+        "declared_typed_or_env_limits": 8,
+        "ceilings": {
+          "wu": null,
+          "token": null,
+          "time": null,
+          "cost_usd": null
+        }
+      },
+      "note": "No UNVERIFIED/HOLD/residual listing is used as exit; typed declared limits are separately recorded as non-blocking per Owner scope; no token/time/WU/cost ceiling.",
+      "criterion": "不以 UNVERIFIED／HOLD／residual 當出口；只有本次明示 typed outcome 可作為已裁定狀態；LOOP 無上限、無 token/時間/WU 上限，成本只記帳。"
+    },
+    {
+      "id": "MP-X04",
+      "status": "PASS",
+      "observed": {
+        "baseline_total": 166,
+        "applicable": 35,
+        "pass": 35,
+        "fail": 0,
+        "not_run": 0,
+        "holds": 12,
+        "holds_open": 12
+      },
+      "note": "",
+      "criterion": "166 AC 追蹤更新、35 local scope 口徑不冒充產品驗收；12/12 OPEN_HOLD 維持 open。"
+    },
+    {
+      "id": "MP-X05",
+      "status": "PASS",
+      "observed": {
+        "gate_version": "E12-TRACK2-SEMANTIC-GATE/3.1.0",
+        "all_plus1_local_rule_acceptor": true,
+        "acceptor_role_count": "LOCAL_DETERMINISTIC_RULE_ACCEPTOR",
+        "independent_external": false
+      },
+      "note": "",
+      "criterion": "GATE v3 版本號＋全量重跑；R-T2V2-14 +1 接受器改為 local_rule_acceptor，不再標 independent_of_maker/checker=true。"
+    },
+    {
+      "id": "MP-T311-01",
+      "status": "PASS",
+      "observed": {
+        "layer_id": "E12-KAF-EXTERNAL-REF-TRACK3-V1.1",
+        "baseline_version": "baseline-v1.1",
+        "pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+        "manifest_sha256": "dcc90b0d2624438b9245ff48e3c693f6bca6550d0d0e27a016f1ed9fc6eadf1a",
+        "owner_acceptance_receipt_sha256": "ff169649277023a5556847bc13b2569289b67d8ee7c01dc33a07251209bbd8ad",
+        "counts": {
+          "adopted_concepts": 306,
+          "conflicts_total": 21,
+          "conflicts_resolved": 21,
+          "provenance_only": 172411
+        },
+        "boundaries": {
+          "reference_only": true,
+          "mixed_into_kaf_body_terms": false,
+          "authority_transfer": false,
+          "kaf_body_mutation": false,
+          "track3_baseline_mutation": false,
+          "assembly_executed": false,
+          "provenance_only_forbidden_as_spec": true
+        }
+      },
+      "note": "",
+      "criterion": "Track3 baseline-v1.1 (306 adopted, 21 conflicts, pack sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89, interfaces/TRACK2.md) registered as E12-KAF external reference layer with version/path/digest/acceptance receipt; reference only, not mixed into KAF body."
+    },
+    {
+      "id": "MP-T311-02",
+      "status": "PASS",
+      "observed": {
+        "version_before": "TRACK3-INTERFACE/V1",
+        "version_after": "TRACK3-INTERFACE/V1.1",
+        "before_after": {
+          "before_v1": {
+            "version": "baseline-v1",
+            "status": "OWNER_ACCEPTED/FROZEN",
+            "pack_digest": "sha256:739405603b835538a87647b9bafab5b027e8522b59e428a4de769189879a12f5",
+            "manifest_sha256": "522484a20ca53c2e00b70c6ac945d363432a3b171ff1dc5aa0b1e51f77581041",
+            "handoff_sha256": "e108a5093b676f84907924e100fab14ee657c5dbf4d5957e02c620d00a8cc560",
+            "owner_acceptance_receipt_sha256": "8f5faa8093a4bf068b313383e8ba50870ded56f411cbd4b96addd9d93d7deaf1",
+            "conflicts_total": 16,
+            "conflicts_resolved": 16,
+            "adoption_rule": "track3 concept cannot become Track2 specification before spot-check gate; baseline freeze as E12 enforce precondition",
+            "provenance_only_count": 172414
+          },
+          "after_v1_1": {
+            "version": "baseline-v1.1",
+            "status": "OWNER_ACCEPTED",
+            "owner_acceptance": "ACCEPTED",
+            "owner_acceptance_time_utc": "2026-12-29T00:47:57Z",
+            "pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+            "manifest_sha256": "dcc90b0d2624438b9245ff48e3c693f6bca6550d0d0e27a016f1ed9fc6eadf1a",
+            "handoff_sha256": "b095b33fa25e297dad0986bbaaf16bc947b4a07697c85074fbf6b843b22c3d5d",
+            "owner_acceptance_receipt_sha256": "ff169649277023a5556847bc13b2569289b67d8ee7c01dc33a07251209bbd8ad",
+            "track2_interface_path": "SWNF_Workspace/TRACK3-BASELINE-V1.1-2026-12-28/interfaces/TRACK2.md",
+            "track2_interface_sha256": "0e7c21d0ff0aefc5747b2972356fd39fdf237394197942708be18fc8340686f2",
+            "conflicts_total": 21,
+            "conflicts_resolved": 21,
+            "adopted_concepts": 306,
+            "provenance_only_count": 172411,
+            "adoption_rule": "baseline-v1.1 adopted concepts (306) may be cited as reference specification after the v1.1 Owner acceptance; the 172,411 PROVENANCE_ONLY concepts are explicitly forbidden as specification; reference never transfers KAF body ownership or assembly authority."
+          }
+        },
+        "conflict_rulings": {
+          "source": "SWNF_Workspace/TRACK3-BASELINE-V1.1-2026-12-28/baseline-v1.1/conflicts-v1.1.tsv",
+          "sha256": "bcea88785c17d912b7f8082bb132de560e8ddf1a7dcafcb7f1be0216f641ba42",
+          "total": 21,
+          "resolved": 21,
+          "undecided": 0,
+          "before_total": 16,
+          "new_in_v1_1": 5
+        },
+        "adoption_rule": {
+          "v1_1_adopted_concepts_may_be_reference_spec": true,
+          "adopted_concepts": 306,
+          "provenance_only_count": 172411,
+          "provenance_only_forbidden_as_spec": true,
+          "no_kaf_body_mixing": true,
+          "no_assembly_or_promotion": true,
+          "owner_acceptance": "ACCEPTED",
+          "note": "baseline-v1.1 adopted concepts may be cited as reference specification; 172,411 PROVENANCE_ONLY concepts are forbidden as specification; no assembly is performed by Track2."
+        }
+      },
+      "note": "",
+      "criterion": "TRACK3-INTERFACE v1→v1.1: 16→21 conflicts, pack/manifest/handoff digests updated, adoption_rule allows v1.1 adopted concepts as reference specification, 172411 PROVENANCE_ONLY explicitly forbidden as specification, before/after table present."
+    },
+    {
+      "id": "MP-T311-03",
+      "status": "PASS",
+      "observed": {
+        "oracle_losers_total_unique": 36,
+        "superseded_by": 24,
+        "negative_tested": 36,
+        "negative_all_rejected": true,
+        "positive_tested": 21,
+        "positive_all_passed": true,
+        "mutation_embedded": {
+          "conflicts": 21,
+          "loser_terms_tested": 36,
+          "winner_controls_tested": 21,
+          "all_losers_rejected_by_KAF_LOSER_TERM_REJECT": true,
+          "all_winners_passed": true,
+          "oracle_ok": true
+        },
+        "per_item_loser_injection_killed": 115
+      },
+      "note": "",
+      "criterion": "Loser-term negative oracle: all 21 conflicts loser terms plus 24 SUPERSEDED_BY losers wired; injected loser terms into supply/GATE are rejected with KAF_LOSER_TERM_REJECT; winner-term controls pass; results in mutation/negative report."
+    },
+    {
+      "id": "MP-T311-04",
+      "status": "PASS",
+      "observed": {
+        "items_total": 115,
+        "matched": 29,
+        "no_concept_match": 86,
+        "concept_match_rate": 0.25217391304347825,
+        "distinct_concepts_matched": 10,
+        "all_subject_digests_verify": true,
+        "every_item_has_concept_and_reference": true,
+        "sunf_hmgf_axis_cites_v1_1_on_all": true
+      },
+      "note": "",
+      "criterion": "Every supply item carries concept_ids list + subject_digest aligned to baseline-v1.1 306 adopted concepts; unmatched explicitly NO_CONCEPT_MATCH without forcing; triple-overlap GATE third axis (SUNF-HMGF) evidence cites v1.1 baseline."
+    },
+    {
+      "id": "MP-T311-05",
+      "status": "PASS",
+      "observed": {
+        "trigger_path": "fabric/BASELINE-DELTA-REVALIDATION-TRIGGER.json",
+        "trigger_sha256": "0b752457044ebf3985022b39029b848ff5d256b3320f2e634ce6fd3e7b9c9986",
+        "handoff_mentions_trigger": true,
+        "conditions": [
+          "pack_digest differs from sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+          "manifest_sha256, HANDOFF, TRACK2 interface, or Owner acceptance receipt digest changes",
+          "306 adopted concept IDs, 21 conflict rulings, or 172411 PROVENANCE_ONLY boundary changes",
+          "a later Track3 version is Owner-accepted or a conflict/loser/winner row is amended"
+        ],
+        "watch_paths": [
+          "SWNF_Workspace/TRACK3-BASELINE-V1.1-2026-12-28/baseline-v1.1/BASELINE-MANIFEST.json",
+          "SWNF_Workspace/TRACK3-BASELINE-V1.1-2026-12-28/baseline-v1.1/PACK-DIGEST.json",
+          "SWNF_Workspace/TRACK3-BASELINE-V1.1-2026-12-28/interfaces/TRACK2.md",
+          "SWNF_Workspace/TRACK3-BASELINE-V1.1-2026-12-28/HANDOFF.md",
+          "SWNF_Workspace/TRACK3-BASELINE-V1.1-2026-12-28/evidence/post-acceptance/OWNER-ACCEPTANCE-RECEIPT.json"
+        ]
+      },
+      "note": "",
+      "criterion": "Baseline revision delta revalidation trigger in HANDOFF and fabric trigger: later digest change marks affected supply/GATE/interface STALE_REVALIDATION_REQUIRED and requires revalidation; no silent overwrite; HOLD if unverified."
+    }
+  ]
+}

@@ -1,0 +1,508 @@
+{
+  "schema_version": 2,
+  "kind": "E12_TRACK2_SEMANTIC_SUPPLY_ITEM_V2",
+  "supply_format_version": "E12-TRACK2-SEMANTIC-SUPPLY/2.0.0",
+  "supersedes_format": "E12-TRACK2-SHADOW-SUPPLY/1.0.0",
+  "delivery_seq": 18,
+  "supply_id": "SUP-V2-E12-018",
+  "candidate_id": "CAND-E12V2-018",
+  "profile_id": "P-B03",
+  "profile_name": "法華經 T0262",
+  "mechanism": "FAIL_CLOSED_EVIDENCE",
+  "mechanism_title": "缺證據即 fail-closed",
+  "quote": {
+    "source_file": "source/12-EDD × HY-LTK × SUNF-VNMCE/12-EDD × HY-LTK × SUNF-VNMCE_全域工程整合藍圖.md",
+    "start_line": 256,
+    "end_line": 256,
+    "quote_text": "|小/大模型訓練|模型架構、資料、loss、optimizer、compute、weights|dataset consent、eval holdout、重複實驗、資源；不是 Skill 的直接蒸餾|",
+    "quote_sha256": "7b86f674dc80a2359d1130d2c3e5f1e5e647411d4dbac9d9f186fd7dd927ed14",
+    "source_sha256": "3a6beee1fe3c5d0f3ee166a0761265355aae6497a4eb7ff2688a6f2fddc92b25",
+    "locator": "source/12-EDD × HY-LTK × SUNF-VNMCE/12-EDD × HY-LTK × SUNF-VNMCE_全域工程整合藍圖.md:L256-L256",
+    "anchor_text": "HOLD"
+  },
+  "source_primary": {
+    "source_file": "source/12-EDD × HY-LTK × SUNF-VNMCE/12-EDD × HY-LTK × SUNF-VNMCE_全域工程整合藍圖.md",
+    "start_line": 256,
+    "end_line": 256,
+    "anchor_text": "HOLD",
+    "sha256": "3a6beee1fe3c5d0f3ee166a0761265355aae6497a4eb7ff2688a6f2fddc92b25"
+  },
+  "decoded_mechanism": {
+    "mechanism_id": "FAIL_CLOSED_EVIDENCE",
+    "mechanism_title": "缺證據即 fail-closed",
+    "normative_mode": [
+      "DECLARATIVE"
+    ],
+    "decoded_rule": "必要輸入、證據、定位、schema、oracle 或 receipt 缺失／過期／不匹配時，不推測補值，直接 HOLD、QUARANTINE 或 REJECT。 本件直接由引文 「dataset consent、eval holdout、重複實驗、資源；」；「不是 Skill 的直接蒸餾」 解出，套用於 P-B03（法華經 T0262）；原文證據模式=DECLARATIVE。",
+    "invariant": "空值、UNKNOWN、mismatch、stale、missing 不得通過；必須有可重算證據才可進下一階段。 原文對應：「dataset consent、eval holdout、重複實驗、資源；」；「不是 Skill 的直接蒸餾」。",
+    "boundary_statement": "不得以成功回應、結構完整或模型自述代替必要證據，也不得用測試 fixture 冒充真效果。 引文邊界：不是 Skill 的直接蒸餾。",
+    "preconditions": [
+      "已取得釘版來源的逐字 span 與可重算 digest",
+      "profile=P-B03 在已核實路由格（非 typed deferral）",
+      "必要消費者與可執行 falsifier 已宣告"
+    ],
+    "postconditions": [
+      "GATE 以同版本判準與同 oracle 重算通過才產生候選 receipt",
+      "候選只保持 CANDIDATE_ONLY / DESIGN_ONLY，不授予 authority 或 release"
+    ],
+    "forbidden_inferences": [
+      "把「法華經 T0262」的詞面或本句片段直接當成已證明實作或正式資格",
+      "不得以成功回應、結構完整或模型自述代替必要證據，也不得用測試 fixture 冒充真效果。"
+    ],
+    "failure_modes": [
+      "缺必要欄位仍以預設值放行",
+      "把結構 PASS 或 UNKNOWN 當成完整驗收",
+      "原文限制被忽略（例如「dataset consent、eval holdout、重複實驗、資源；」）時仍放行候選",
+      "若引文證據詞「HOLD」所指條件缺失、被替換或被繞過，即判 FAIL 並進 RCA。"
+    ],
+    "profile_application": {
+      "profile_id": "P-B03",
+      "profile_name": "法華經 T0262",
+      "routing_basis": "核實格僅限 profile 路由與契約口徑：方便／一乘／成佛／授記／圓滿映射至能力演化、Skill/Plugin/Stack/Profile/OS 與升格分離。",
+      "scope_note": "任務驗收、能力成熟與正式資格分欄；候選能力不得自批升格或覆蓋既有權威。",
+      "application": "本句只支持「缺證據即 fail-closed」在 P-B03 路由契約內的候選解碼，不支持原典全文語義完備或正式產品資格。"
+    },
+    "quote_evidence_fragments": [
+      "dataset consent、eval holdout、重複實驗、資源；",
+      "不是 Skill 的直接蒸餾"
+    ],
+    "quote_evidence_terms": [
+      "HOLD"
+    ],
+    "clause_alignment": [
+      {
+        "clause_id": "AMBP-E12-R032",
+        "clause_title": "所有缺口進入 CR/HOLD register；Owner/K0/Oracle/名冊/權利/schema/qualification 未關閉前，正式產品與 release 一律 HOLD／FAIL-CLOSED。",
+        "alignment": "條款要求與本件「缺證據即 fail-closed」的原文證據相接：dataset consent、eval holdout、重複實驗、資源；"
+      },
+      {
+        "clause_id": "AMBP-E12-R041",
+        "clause_title": "四軸、IR4、Navigator、AFC、Maturity、Registry/Effect ledger 等硬 gate 需有正反例並真實執行。",
+        "alignment": "條款要求與本件「缺證據即 fail-closed」的原文證據相接：dataset consent、eval holdout、重複實驗、資源；"
+      },
+      {
+        "clause_id": "AMBP-E12-R075",
+        "clause_title": "[R-E12-25] True OPEN_HOLD preservation：Owner ACK/K0/Oracle/rights、KAF 實際 Registry、E12-CRE runtime、SUNF Runtime/product LKG、actual provider effect/readback、cryptographic principal/trust anchor、HY private corpus/L3-L5、HQMCF gates/IR4、A0-A4/B0-B4、工具 TRC/Lean/pytest、11+1 rights 全保持 OPEN_HOLD；文件/harness local PASS 不升格產品 qualification/release。",
+        "alignment": "條款要求與本件「缺證據即 fail-closed」的原文證據相接：dataset consent、eval holdout、重複實驗、資源；"
+      }
+    ],
+    "model_version": "E12-SEMANTIC-DECODER/2.0.0",
+    "template_free_attestation": {
+      "method": "source_span_to_mechanism_ir_with_verbatim_fragments",
+      "distinct_quote_required": true,
+      "distinct_consumer_required": false,
+      "no_rotation_shell": true
+    }
+  },
+  "consumer": {
+    "module": "scaffold.span_semantics",
+    "path": "scaffold/span_semantics.py",
+    "symbol": "enforce_fail_closed_evidence",
+    "consumer_id": "enforce_fail_closed_evidence",
+    "capability": "FAIL_CLOSED_EVIDENCE",
+    "adapter_boundary": "local_scaffold_only_no_track1_write",
+    "component_slot": "SCAFFOLD_INTERFACE",
+    "part_name": "span_semantics",
+    "interface": "scaffold.span_semantics.enforce_fail_closed_evidence",
+    "component_version": "E12-TRACK2-SCAFFOLD/2.0.0",
+    "component_pin_sha256": "9291453ee06c90db5f0da80b7d25125ba5a3568759bdb2835bbe20b6b2ed032a"
+  },
+  "failure_modes": [
+    "缺必要欄位仍以預設值放行",
+    "把結構 PASS 或 UNKNOWN 當成完整驗收",
+    "原文限制被忽略（例如「dataset consent、eval holdout、重複實驗、資源；」）時仍放行候選",
+    "若引文證據詞「HOLD」所指條件缺失、被替換或被繞過，即判 FAIL 並進 RCA。"
+  ],
+  "falsifiable_conditions": [
+    {
+      "id": "FC01",
+      "check_type": "EXACT_SPAN_MATCH",
+      "params": {
+        "source_file": "source/12-EDD × HY-LTK × SUNF-VNMCE/12-EDD × HY-LTK × SUNF-VNMCE_全域工程整合藍圖.md",
+        "start_line": 256,
+        "end_line": 256
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "QUOTE_MUTATION",
+        "DIGEST_MUTATION"
+      ]
+    },
+    {
+      "id": "FC02",
+      "check_type": "ENTAILMENT_FRAGMENTS_IN_QUOTE",
+      "params": {
+        "fragments": [
+          "dataset consent、eval holdout、重複實驗、資源；",
+          "不是 Skill 的直接蒸餾"
+        ]
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "QUOTE_MUTATION",
+        "MECHANISM_SWAP"
+      ]
+    },
+    {
+      "id": "FC03",
+      "check_type": "ENTAILMENT_TERMS_IN_QUOTE",
+      "params": {
+        "terms": [
+          "HOLD"
+        ]
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "QUOTE_MUTATION",
+        "MECHANISM_SWAP"
+      ]
+    },
+    {
+      "id": "FC04",
+      "check_type": "MECHANISM_COMPATIBLE_WITH_QUOTE",
+      "params": {
+        "mechanism_id": "FAIL_CLOSED_EVIDENCE"
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "MECHANISM_SWAP",
+        "QUOTE_MUTATION"
+      ]
+    },
+    {
+      "id": "FC05",
+      "check_type": "NORMATIVE_BOUNDARY_PRESENT",
+      "params": {
+        "required_modes": []
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "MECHANISM_SWAP"
+      ]
+    },
+    {
+      "id": "FC06",
+      "check_type": "CONSUMER_CAPABILITY",
+      "params": {
+        "module": "scaffold.span_semantics",
+        "symbol": "enforce_fail_closed_evidence",
+        "mechanism_id": "FAIL_CLOSED_EVIDENCE"
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "CONSUMER_MUTATION",
+        "MECHANISM_SWAP"
+      ]
+    },
+    {
+      "id": "FC07",
+      "check_type": "CONSUMER_INVOCATION",
+      "params": {
+        "module": "scaffold.span_semantics",
+        "symbol": "enforce_fail_closed_evidence"
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "CONSUMER_MUTATION",
+        "MECHANISM_SWAP"
+      ]
+    },
+    {
+      "id": "FC08",
+      "check_type": "FAILURE_MODE_GROUNDED",
+      "params": {
+        "terms": [
+          "HOLD"
+        ]
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "MECHANISM_SWAP",
+        "FALSIFIER_MUTATION"
+      ]
+    },
+    {
+      "id": "FC09",
+      "check_type": "CLAUSE_REFS_RESOLVE",
+      "params": {},
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "CLAUSE_MUTATION"
+      ]
+    },
+    {
+      "id": "FC10",
+      "check_type": "CEILING_CHECK",
+      "params": {},
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "CEILING_MUTATION",
+        "PROMOTION_MUTATION"
+      ]
+    }
+  ],
+  "clause_refs": [
+    "AMBP-E12-R032",
+    "AMBP-E12-R041",
+    "AMBP-E12-R075"
+  ],
+  "clause_alignment": [
+    {
+      "clause_id": "AMBP-E12-R032",
+      "clause_title": "所有缺口進入 CR/HOLD register；Owner/K0/Oracle/名冊/權利/schema/qualification 未關閉前，正式產品與 release 一律 HOLD／FAIL-CLOSED。",
+      "alignment": "條款要求與本件「缺證據即 fail-closed」的原文證據相接：dataset consent、eval holdout、重複實驗、資源；"
+    },
+    {
+      "clause_id": "AMBP-E12-R041",
+      "clause_title": "四軸、IR4、Navigator、AFC、Maturity、Registry/Effect ledger 等硬 gate 需有正反例並真實執行。",
+      "alignment": "條款要求與本件「缺證據即 fail-closed」的原文證據相接：dataset consent、eval holdout、重複實驗、資源；"
+    },
+    {
+      "clause_id": "AMBP-E12-R075",
+      "clause_title": "[R-E12-25] True OPEN_HOLD preservation：Owner ACK/K0/Oracle/rights、KAF 實際 Registry、E12-CRE runtime、SUNF Runtime/product LKG、actual provider effect/readback、cryptographic principal/trust anchor、HY private corpus/L3-L5、HQMCF gates/IR4、A0-A4/B0-B4、工具 TRC/Lean/pytest、11+1 rights 全保持 OPEN_HOLD；文件/harness local PASS 不升格產品 qualification/release。",
+      "alignment": "條款要求與本件「缺證據即 fail-closed」的原文證據相接：dataset consent、eval holdout、重複實驗、資源；"
+    }
+  ],
+  "profile_application": {
+    "profile_id": "P-B03",
+    "profile_name": "法華經 T0262",
+    "routing_basis": "核實格僅限 profile 路由與契約口徑：方便／一乘／成佛／授記／圓滿映射至能力演化、Skill/Plugin/Stack/Profile/OS 與升格分離。",
+    "scope_note": "任務驗收、能力成熟與正式資格分欄；候選能力不得自批升格或覆蓋既有權威。",
+    "application": "本句只支持「缺證據即 fail-closed」在 P-B03 路由契約內的候選解碼，不支持原典全文語義完備或正式產品資格。"
+  },
+  "cross_book_binding": {
+    "profile_cell": "P-B03",
+    "profile_cell_status": "VERIFIED",
+    "profile_cell_quote_sha256": "8a1403dd855997a7e9b45c86d1561013bcd44f8b90e9c43775997327772584ce",
+    "profile_cell_source_line": 119,
+    "e12_products": [
+      "E12_CRE_DECODE_IR",
+      "E12_KAF_TYPED_CANDIDATE",
+      "E12_AMBP_CONTINUATION"
+    ],
+    "cross_book_note": "E12-CRE 缺證據不產出；E12-KAF 隔離；AMBP-R032/R075 保持 HOLD/FAIL-CLOSED。"
+  },
+  "sunf_hmgf_binding": {
+    "sunf_requirement_ids": [
+      "AMBP-SUNF-R028",
+      "AMBP-SUNF-R029",
+      "AMBP-SUNF-R062"
+    ],
+    "overlap_reasons": {
+      "AMBP-SUNF-R028": "缺證據即 fail-closed → 不變量 INV-12「一致性不等於事實正確」必須由 AES-CKRS / evidence challenge 強制；gate=Four-axis evidence + challenge trigger；原 traceability status=PARTIAL_LOCAL_GATE，不得把 local gate 當",
+      "AMBP-SUNF-R029": "缺證據即 fail-closed → 不變量 INV-13「預測不等於實際效果」必須由 AES RoundGuard / Native Host Provider 強制；gate=EffectReceipt APPLIED readback triple；原 traceability status=LOCAL_GATE，不得把 local gate 當 r",
+      "AMBP-SUNF-R062": "缺證據即 fail-closed → 工具與 claim ceiling：全 167 個具名工具、技術、工作流、開源項目/架構構件保留名稱、責任、狀態與防降級處置；TRC/SBB 未完成者不得稱 Qualified/Active；所有本地收據限 TEST_ENV_ONLY，正式 release 是所有必要 gate＋Owner ACK 的 AND。"
+    },
+    "boundary_assertions": {
+      "authority_granted": false,
+      "runtime_effect_granted": false,
+      "creates_second_runtime": false,
+      "external_publication": false,
+      "claim_ceiling": "TEST_ENV_ONLY",
+      "track1_shadow_measurement": "NOT_RUN_BY_TRACK2"
+    },
+    "handoff_contract": {
+      "ontology_version": "GEN2_ONTOLOGY_V3",
+      "ttl_seconds": 86400,
+      "mapped_types": [
+        "E12_DECODE_CANDIDATE",
+        "E12_SPAN_RECEIPT",
+        "E12_SEMANTIC_GATE_RECEIPT"
+      ],
+      "authority_granted": false,
+      "track2_does_not_run_shadow": true
+    }
+  },
+  "value_field_guard": {
+    "applicable": false,
+    "clause_refs": [],
+    "k0_floor": null,
+    "utility_override_forbidden": null,
+    "authority_backing_forbidden": null,
+    "philosophy_religion_authority_weight": 0,
+    "dynamics_crosswalk_checked": null,
+    "names_are_not_dynamics": true,
+    "dynamics_crosswalk": null,
+    "deduction_rules": [],
+    "gate_fail_on_absence": true,
+    "reviewer_fail_rule": "Reviewer must fail any supply item that uses value-field/德勢 terms without this guard or uses them as authority/promotion."
+  },
+  "trace": {
+    "source_to_mechanism": {
+      "source_locator": "source/12-EDD × HY-LTK × SUNF-VNMCE/12-EDD × HY-LTK × SUNF-VNMCE_全域工程整合藍圖.md:L256-L256",
+      "quote_sha256": "7b86f674dc80a2359d1130d2c3e5f1e5e647411d4dbac9d9f186fd7dd927ed14",
+      "fragments": [
+        "dataset consent、eval holdout、重複實驗、資源；",
+        "不是 Skill 的直接蒸餾"
+      ],
+      "mechanism_id": "FAIL_CLOSED_EVIDENCE",
+      "consumer_id": "enforce_fail_closed_evidence"
+    },
+    "mechanism_to_consumer": {
+      "consumer_module": "scaffold.span_semantics",
+      "consumer_symbol": "enforce_fail_closed_evidence",
+      "capability": "FAIL_CLOSED_EVIDENCE"
+    },
+    "consumer_to_receipt": "ledger/RECEIPTS.jsonl#GATE-V2-CAND-E12V2-018"
+  },
+  "oracle_frozen_before_run": true,
+  "self_proof_forbidden": true,
+  "revision": 1,
+  "epistemic_state": "CANDIDATE",
+  "promotion_state": "CANDIDATE_ONLY",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "promotion_claim_ceiling": "DESIGN_ONLY",
+  "owner_acceptance": "PENDING_OWNER",
+  "dual_promotion_allowed": false,
+  "authority_granted": false,
+  "release_eligible": false,
+  "formal_qualification": false,
+  "production_release": false,
+  "shadow_only": true,
+  "track2_shadow_measurement": "NOT_RUN_BY_TRACK2",
+  "track2_interception": "NOT_RUN_BY_TRACK2",
+  "g4_anchor_status": "NO_EXTERNAL_ANCHOR",
+  "consumer_input_projection": {
+    "candidate_id": "CAND-E12V2-018",
+    "profile_id": "P-B03",
+    "mechanism_id": "FAIL_CLOSED_EVIDENCE",
+    "claim_ceiling": "TEST_ENV_ONLY",
+    "declared_claim_ceiling": "DESIGN_ONLY",
+    "owner_acceptance": "PENDING_OWNER",
+    "dual_promotion_allowed": false,
+    "authority_granted": false,
+    "release_eligible": false,
+    "formal_qualification": false,
+    "production_release": false,
+    "epistemic_state": "CANDIDATE",
+    "promotion_state": "CANDIDATE_ONLY",
+    "revision": 1,
+    "quotes_fingerprint": "7b86f674dc80a2359d1130d2c3e5f1e5e647411d4dbac9d9f186fd7dd927ed14",
+    "policy_context": {
+      "creates_second_runtime": false,
+      "creates_second_registry": false,
+      "creates_second_scheduler": false,
+      "self_approves_release": false
+    },
+    "rights_context": {
+      "private_raw_embedded": false,
+      "rights_ref": "LOCAL_PINNED_SOURCE_TEST_ENV_ONLY",
+      "public_release": false
+    },
+    "revision_context": {
+      "overwrites_prior_record": false,
+      "parent_digest": null,
+      "atomic_pointer_update": true
+    },
+    "lineage_context": {
+      "typed_edges": [
+        {
+          "from": "source:P-B03",
+          "to": "CAND-E12V2-018",
+          "type": "supports_candidate"
+        }
+      ],
+      "reverse_stale_closure": true,
+      "revoked_lease_blocks_new_effects": true
+    },
+    "effect_context": {
+      "state": "NOT_APPLIED",
+      "unique_effect_id": true,
+      "readback_required": true,
+      "retry_on_unknown": false,
+      "safe_hold": true,
+      "retry_count": 0
+    },
+    "multi_kernel_context": {
+      "slots": [
+        {
+          "lease_id": "LEASE-P-B03",
+          "owner": "E12-TRACK2",
+          "receiver": "TRACK1_SHADOW_INTAKE"
+        }
+      ],
+      "slot_drift": false,
+      "multiple_writes": false,
+      "revoked_or_expired_blocked": true
+    },
+    "resource_context": {
+      "priority_order": [
+        "verified_profile",
+        "typed_deferral",
+        "research_only"
+      ],
+      "reservation_atomic": true,
+      "timeout_is_safe_hold": true,
+      "unknown_is_not_success": true,
+      "budget_units": 0
+    },
+    "federation_context": {
+      "local_autonomy": true,
+      "requires_receiver_admission": true,
+      "rights_union_forbidden": true,
+      "disconnected_scope": "NO_DEAL",
+      "no_global_omniscience_claim": true
+    },
+    "procedure_context": {
+      "initial_state": "OBSERVED",
+      "transitions": [
+        {
+          "from": "OBSERVED",
+          "to": "VERIFIED",
+          "guard": "span_digest_ok"
+        }
+      ],
+      "invariant": "candidate_never_grants_authority",
+      "compensation_is_not_undo": true,
+      "readback_observed": true
+    },
+    "math_context": {
+      "domain": "pinned_source_span",
+      "codomain": "typed_mechanism_candidate",
+      "assumptions": [
+        "source_bytes_match_open_pin",
+        "profile_is_verified_route"
+      ],
+      "qualification": "CANDIDATE",
+      "q_profile_isolation": true
+    },
+    "handoff_context": {
+      "ontology_version": "GEN2_ONTOLOGY_V3",
+      "authority_granted": false,
+      "mapped_types": [
+        "E12_DECODE_CANDIDATE"
+      ],
+      "ttl_seconds": 86400,
+      "track2_does_not_run_shadow": true
+    },
+    "evidence_context": {
+      "independent_sources": [
+        "pinned:P-B03",
+        "clause_library_sealed"
+      ],
+      "counterevidence_checked": true,
+      "strong_anchor": false
+    }
+  },
+  "generated_at_utc": "2026-12-28T15:58:20.881489Z",
+  "gate_version": "E12-TRACK2-SEMANTIC-GATE/2.0.0",
+  "supersedes": {
+    "prior_supply_manifest": "track2-e12-decode-2026-12-28/supply/SUPPLY-MANIFEST.json",
+    "prior_supply_manifest_sha256": "91d8eba53dc2be8405ff1f5e60c908e4e508582512f57d1d53fdca733cb6f20b",
+    "prior_supply_receipt_sha256": "a3ad863231c7f84fd9c5bdbc4dfe874affe526332d1ccdf228d5210cc9fca8e4",
+    "v1_preserved": true,
+    "v1_status_after_supersede": "SUPERSEDED_BY_V2",
+    "v1_shadow_usage_scope": "TRACK1_SHADOW_PIPELINE_SMOKE_ONLY"
+  }
+}

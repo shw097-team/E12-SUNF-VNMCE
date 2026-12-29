@@ -1,0 +1,511 @@
+{
+  "schema_version": 2,
+  "kind": "E12_TRACK2_SEMANTIC_SUPPLY_ITEM_V2",
+  "supply_format_version": "E12-TRACK2-SEMANTIC-SUPPLY/2.0.0",
+  "supersedes_format": "E12-TRACK2-SHADOW-SUPPLY/1.0.0",
+  "delivery_seq": 74,
+  "supply_id": "SUP-V2-E12-074",
+  "candidate_id": "CAND-E12V2-074",
+  "profile_id": "P-S12",
+  "profile_name": "現代數理研究域 +1",
+  "mechanism": "RIGHTS_PRIVATE_ISOLATION",
+  "mechanism_title": "權利、私有原典與作用域隔離",
+  "quote": {
+    "source_file": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+    "start_line": 5471,
+    "end_line": 5471,
+    "quote_text": "|L5 驗收|pytest/Hypothesis、原生 CI、現有 policy/ECP/PEP、現有 telemetry；外部 artifact attestation|不新設驗收 authority、不自簽|W06–08；fork PR 無 secrets、group check、署名驗證|",
+    "quote_sha256": "cdec12495b9519a3a8a4fabf6f21f1083796c8f3661b6cdc87e852ec8bd1ed34",
+    "source_sha256": "dad9b72b5b7826f743a1b42161abe4bf70cc708cc3c0f61d36564c5917b0f479",
+    "locator": "source/12-EDD_12經統一工程解碼字典_藍圖.md:L5471-L5471",
+    "anchor_text": "secret"
+  },
+  "source_primary": {
+    "source_file": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+    "start_line": 5471,
+    "end_line": 5471,
+    "anchor_text": "secret",
+    "sha256": "dad9b72b5b7826f743a1b42161abe4bf70cc708cc3c0f61d36564c5917b0f479"
+  },
+  "decoded_mechanism": {
+    "mechanism_id": "RIGHTS_PRIVATE_ISOLATION",
+    "mechanism_title": "權利、私有原典與作用域隔離",
+    "normative_mode": [
+      "PROHIBIT",
+      "READBACK",
+      "CONDITIONAL"
+    ],
+    "decoded_rule": "引文「不新設驗收 authority、不自簽」與「fork PR 無 secrets、group check、署名驗證」共同支持 權利、私有原典與作用域隔離：來源須記錄 edition、rights_ref、license 與 scope。在 P-S12 路由下，任一引文片段缺失即不成立。；證據模式=PROHIBIT,READBACK,CONDITIONAL；不得把名稱相同當成語義相同。",
+    "invariant": "逐字證據「不新設驗收 authority、不自簽」與「fork PR 無 secrets、group check、署名驗證」必須同時成立；任一被改寫、越界或省略，權利、私有原典與作用域隔離 即不成立。",
+    "boundary_statement": "原文邊界「fork PR 無 secrets、group check、署名驗證」不得被繞過；本候選不得推廣為 現代數理研究域 +1 全文、正式資格或外部效果。",
+    "preconditions": [
+      "釘版來源 span 必須逐字包含「不新設驗收 authority、不自簽」且 digest 可重算",
+      "profile=P-S12 在已核實路由格（非 typed deferral）",
+      "consumer enforce_rights_isolation 必須可解析並宣告支援 RIGHTS_PRIVATE_ISOLATION"
+    ],
+    "postconditions": [
+      "只有當「不新設驗收 authority、不自簽」之 falsifier 全 PASS 才可產生候選 receipt",
+      "權利、私有原典與作用域隔離 候選只保持 CANDIDATE_ONLY / DESIGN_ONLY，不授予 authority 或 release"
+    ],
+    "forbidden_inferences": [
+      "把「不新設驗收 authority、不自簽」直接當成 現代數理研究域 +1 的全文解碼或正式資格",
+      "忽略原文邊界「fork PR 無 secrets、group check、署名驗證」而仍讓 RIGHTS_PRIVATE_ISOLATION 放行"
+    ],
+    "failure_modes": [
+      "若引文「不新設驗收 authority、不自簽」所示條件缺失、被改寫或被繞過，權利、私有原典與作用域隔離 的候選判定即應 FAIL。",
+      "若把「fork PR 無 secrets、group check、署名驗證」誤讀成更寬鬆的例外，或把邊界「fork PR 無 secrets、group check、署名驗證」消音，會產生錯誤放行。",
+      "未綁 rights_ref 或未授權仍生成正式候選（本件引文證據：不新設驗收 authority、不自簽）",
+      "若引文證據詞「secret」所指條件缺失、被替換或被繞過，即判 FAIL 並進 RCA。"
+    ],
+    "profile_application": {
+      "profile_id": "P-S12",
+      "profile_name": "現代數理研究域 +1",
+      "routing_basis": "核實格僅限 profile 路由與契約口徑：Jacobian／晶格／協同／ER=EPR／對偶／全息映射至論文、公式、假設、算法與可反駁條件。",
+      "scope_note": "R/QI/Q 分流；domain/codomain、assumptions 與 proof/numeric 狀態必須明列，Q 研究不得成為 R 生產依賴。",
+      "application": "本句「不新設驗收 authority、不自簽」只支持「權利、私有原典與作用域隔離」在 P-S12 路由契約內的候選解碼，不支持原典全文語義完備或正式產品資格。"
+    },
+    "quote_evidence_fragments": [
+      "不新設驗收 authority、不自簽",
+      "fork PR 無 secrets、group check、署名驗證"
+    ],
+    "quote_evidence_terms": [
+      "secret"
+    ],
+    "clause_alignment": [
+      {
+        "clause_id": "AMBP-E12-R010",
+        "clause_title": "來源採 local-first，逐來源保存 edition、rights_ref、license、locator、digest 與 span；缺來源／權利者不得入正式 Registry。",
+        "alignment": "條款要求與本件「權利、私有原典與作用域隔離」的原文證據相接：不新設驗收 authority、不自簽"
+      },
+      {
+        "clause_id": "AMBP-E12-R028",
+        "clause_title": "HY-LTK 私有 ledger、CBETA 原文、holdout、私有來源定位與憑證永不公開或整庫入 KAF；只允許 id/裁決與 synthetic public projection。",
+        "alignment": "條款要求與本件「權利、私有原典與作用域隔離」的原文證據相接：不新設驗收 authority、不自簽"
+      },
+      {
+        "clause_id": "AMBP-E12-R056",
+        "clause_title": "[R-E12-06] HY state/disposition and private isolation：HY 五 facet 使用合法 8-state + disposition∈UNSPECIFIED/SUPPORT_ONLY/QUARANTINED/LIMITED_REFERENCE/PRIVATE_ISOLATED；private 只能 PRIVATE_ISOLATED 且 raw 不入庫；HY 維持 LOCAL_CANDIDATE_ENGINEERING_CLOSURE_VERIFIED 非 formal/L5；HQMCF-QFC alias→hqmcf-qfc-mcf。",
+        "alignment": "條款要求與本件「權利、私有原典與作用域隔離」的原文證據相接：不新設驗收 authority、不自簽"
+      }
+    ],
+    "model_version": "E12-SEMANTIC-DECODER/2.0.0",
+    "template_free_attestation": {
+      "method": "source_span_to_mechanism_ir_with_verbatim_fragments",
+      "distinct_quote_required": true,
+      "distinct_consumer_required": false,
+      "no_rotation_shell": true
+    }
+  },
+  "consumer": {
+    "module": "scaffold.profile_policy_kernel",
+    "path": "scaffold/profile_policy_kernel.py",
+    "symbol": "enforce_rights_isolation",
+    "consumer_id": "enforce_rights_isolation",
+    "capability": "RIGHTS_PRIVATE_ISOLATION",
+    "adapter_boundary": "local_scaffold_only_no_track1_write",
+    "component_slot": "SCAFFOLD_POLICY_KERNEL",
+    "part_name": "profile_policy_kernel",
+    "interface": "scaffold.profile_policy_kernel.enforce_rights_isolation",
+    "component_version": "E12-TRACK2-SCAFFOLD/2.0.0",
+    "component_pin_sha256": "56471c57b68587f2ac230d986ba3a64185457271eb1afed4b605f81a2f7718af"
+  },
+  "failure_modes": [
+    "若引文「不新設驗收 authority、不自簽」所示條件缺失、被改寫或被繞過，權利、私有原典與作用域隔離 的候選判定即應 FAIL。",
+    "若把「fork PR 無 secrets、group check、署名驗證」誤讀成更寬鬆的例外，或把邊界「fork PR 無 secrets、group check、署名驗證」消音，會產生錯誤放行。",
+    "未綁 rights_ref 或未授權仍生成正式候選（本件引文證據：不新設驗收 authority、不自簽）",
+    "若引文證據詞「secret」所指條件缺失、被替換或被繞過，即判 FAIL 並進 RCA。"
+  ],
+  "falsifiable_conditions": [
+    {
+      "id": "FC01",
+      "check_type": "EXACT_SPAN_MATCH",
+      "params": {
+        "source_file": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+        "start_line": 5471,
+        "end_line": 5471
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "QUOTE_MUTATION",
+        "DIGEST_MUTATION"
+      ]
+    },
+    {
+      "id": "FC02",
+      "check_type": "ENTAILMENT_FRAGMENTS_IN_QUOTE",
+      "params": {
+        "fragments": [
+          "不新設驗收 authority、不自簽",
+          "fork PR 無 secrets、group check、署名驗證"
+        ]
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "QUOTE_MUTATION",
+        "MECHANISM_SWAP"
+      ]
+    },
+    {
+      "id": "FC03",
+      "check_type": "ENTAILMENT_TERMS_IN_QUOTE",
+      "params": {
+        "terms": [
+          "secret"
+        ]
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "QUOTE_MUTATION",
+        "MECHANISM_SWAP"
+      ]
+    },
+    {
+      "id": "FC04",
+      "check_type": "MECHANISM_COMPATIBLE_WITH_QUOTE",
+      "params": {
+        "mechanism_id": "RIGHTS_PRIVATE_ISOLATION"
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "MECHANISM_SWAP",
+        "QUOTE_MUTATION"
+      ]
+    },
+    {
+      "id": "FC05",
+      "check_type": "NORMATIVE_BOUNDARY_PRESENT",
+      "params": {
+        "required_modes": [
+          "PROHIBIT"
+        ]
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "MECHANISM_SWAP"
+      ]
+    },
+    {
+      "id": "FC06",
+      "check_type": "CONSUMER_CAPABILITY",
+      "params": {
+        "module": "scaffold.profile_policy_kernel",
+        "symbol": "enforce_rights_isolation",
+        "mechanism_id": "RIGHTS_PRIVATE_ISOLATION"
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "CONSUMER_MUTATION",
+        "MECHANISM_SWAP"
+      ]
+    },
+    {
+      "id": "FC07",
+      "check_type": "CONSUMER_INVOCATION",
+      "params": {
+        "module": "scaffold.profile_policy_kernel",
+        "symbol": "enforce_rights_isolation"
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "CONSUMER_MUTATION",
+        "MECHANISM_SWAP"
+      ]
+    },
+    {
+      "id": "FC08",
+      "check_type": "FAILURE_MODE_GROUNDED",
+      "params": {
+        "terms": [
+          "secret"
+        ]
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "MECHANISM_SWAP",
+        "FALSIFIER_MUTATION"
+      ]
+    },
+    {
+      "id": "FC09",
+      "check_type": "CLAUSE_REFS_RESOLVE",
+      "params": {},
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "CLAUSE_MUTATION"
+      ]
+    },
+    {
+      "id": "FC10",
+      "check_type": "CEILING_CHECK",
+      "params": {},
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "CEILING_MUTATION",
+        "PROMOTION_MUTATION"
+      ]
+    }
+  ],
+  "clause_refs": [
+    "AMBP-E12-R010",
+    "AMBP-E12-R028",
+    "AMBP-E12-R056"
+  ],
+  "clause_alignment": [
+    {
+      "clause_id": "AMBP-E12-R010",
+      "clause_title": "來源採 local-first，逐來源保存 edition、rights_ref、license、locator、digest 與 span；缺來源／權利者不得入正式 Registry。",
+      "alignment": "條款要求與本件「權利、私有原典與作用域隔離」的原文證據相接：不新設驗收 authority、不自簽"
+    },
+    {
+      "clause_id": "AMBP-E12-R028",
+      "clause_title": "HY-LTK 私有 ledger、CBETA 原文、holdout、私有來源定位與憑證永不公開或整庫入 KAF；只允許 id/裁決與 synthetic public projection。",
+      "alignment": "條款要求與本件「權利、私有原典與作用域隔離」的原文證據相接：不新設驗收 authority、不自簽"
+    },
+    {
+      "clause_id": "AMBP-E12-R056",
+      "clause_title": "[R-E12-06] HY state/disposition and private isolation：HY 五 facet 使用合法 8-state + disposition∈UNSPECIFIED/SUPPORT_ONLY/QUARANTINED/LIMITED_REFERENCE/PRIVATE_ISOLATED；private 只能 PRIVATE_ISOLATED 且 raw 不入庫；HY 維持 LOCAL_CANDIDATE_ENGINEERING_CLOSURE_VERIFIED 非 formal/L5；HQMCF-QFC alias→hqmcf-qfc-mcf。",
+      "alignment": "條款要求與本件「權利、私有原典與作用域隔離」的原文證據相接：不新設驗收 authority、不自簽"
+    }
+  ],
+  "profile_application": {
+    "profile_id": "P-S12",
+    "profile_name": "現代數理研究域 +1",
+    "routing_basis": "核實格僅限 profile 路由與契約口徑：Jacobian／晶格／協同／ER=EPR／對偶／全息映射至論文、公式、假設、算法與可反駁條件。",
+    "scope_note": "R/QI/Q 分流；domain/codomain、assumptions 與 proof/numeric 狀態必須明列，Q 研究不得成為 R 生產依賴。",
+    "application": "本句「不新設驗收 authority、不自簽」只支持「權利、私有原典與作用域隔離」在 P-S12 路由契約內的候選解碼，不支持原典全文語義完備或正式產品資格。"
+  },
+  "cross_book_binding": {
+    "profile_cell": "P-S12",
+    "profile_cell_status": "VERIFIED",
+    "profile_cell_quote_sha256": "619c32b60d6a381cf9040032d4dcfb1887d0c904b76cf5d79bae6663763c62f1",
+    "profile_cell_source_line": 128,
+    "e12_products": [
+      "E12_CRE_DECODE_IR",
+      "E12_KAF_TYPED_CANDIDATE",
+      "E12_AMBP_CONTINUATION"
+    ],
+    "cross_book_note": "E12-CRE 只讀已釘版來源；E12-KAF 記 rights/scope；AMBP-R010/R028 禁止私有 raw 外洩。"
+  },
+  "sunf_hmgf_binding": {
+    "sunf_requirement_ids": [
+      "AMBP-SUNF-R018",
+      "AMBP-SUNF-R061",
+      "AMBP-SUNF-R020"
+    ],
+    "overlap_reasons": {
+      "AMBP-SUNF-R018": "權利、私有原典與作用域隔離 → 不變量 INV-02「表示不等於外部事實」必須由 SUNF-VNMCE/SUNDF + CKRS evidence 強制；gate=SourceSpan/Evidence axes + manifest recompute；原 traceability status=PARTIAL_LOCAL_GATE，不得把 loc",
+      "AMBP-SUNF-R061": "權利、私有原典與作用域隔離 → 安全、權利、供應鏈與 Profile 邊界：資料礦、教程、HY-LTK 與工作區視為資料且預設不執行；HY-LTK 只讀候選，HQMCF 只可選 Profile/domain guard，IR4 缺 approved bridge＋math guard＋independent review 即 INSUFFICIENT",
+      "AMBP-SUNF-R020": "權利、私有原典與作用域隔離 → 不變量 INV-04「能力不等於權限」必須由 AES-EAG + Owner 強制；gate=Handoff authority_granted=false + verify-grant；原 traceability status=LOCAL_GATE，不得把 local gate 當 runtime qualific"
+    },
+    "boundary_assertions": {
+      "authority_granted": false,
+      "runtime_effect_granted": false,
+      "creates_second_runtime": false,
+      "external_publication": false,
+      "claim_ceiling": "TEST_ENV_ONLY",
+      "track1_shadow_measurement": "NOT_RUN_BY_TRACK2"
+    },
+    "handoff_contract": {
+      "ontology_version": "GEN2_ONTOLOGY_V3",
+      "ttl_seconds": 86400,
+      "mapped_types": [
+        "E12_DECODE_CANDIDATE",
+        "E12_SPAN_RECEIPT",
+        "E12_SEMANTIC_GATE_RECEIPT"
+      ],
+      "authority_granted": false,
+      "track2_does_not_run_shadow": true
+    }
+  },
+  "value_field_guard": {
+    "applicable": false,
+    "clause_refs": [],
+    "k0_floor": null,
+    "utility_override_forbidden": null,
+    "authority_backing_forbidden": null,
+    "philosophy_religion_authority_weight": 0,
+    "dynamics_crosswalk_checked": null,
+    "names_are_not_dynamics": true,
+    "dynamics_crosswalk": null,
+    "deduction_rules": [],
+    "gate_fail_on_absence": true,
+    "reviewer_fail_rule": "Reviewer must fail any supply item that uses value-field/德勢 terms without this guard or uses them as authority/promotion."
+  },
+  "trace": {
+    "source_to_mechanism": {
+      "source_locator": "source/12-EDD_12經統一工程解碼字典_藍圖.md:L5471-L5471",
+      "quote_sha256": "cdec12495b9519a3a8a4fabf6f21f1083796c8f3661b6cdc87e852ec8bd1ed34",
+      "fragments": [
+        "不新設驗收 authority、不自簽",
+        "fork PR 無 secrets、group check、署名驗證"
+      ],
+      "mechanism_id": "RIGHTS_PRIVATE_ISOLATION",
+      "consumer_id": "enforce_rights_isolation"
+    },
+    "mechanism_to_consumer": {
+      "consumer_module": "scaffold.profile_policy_kernel",
+      "consumer_symbol": "enforce_rights_isolation",
+      "capability": "RIGHTS_PRIVATE_ISOLATION"
+    },
+    "consumer_to_receipt": "ledger/RECEIPTS.jsonl#GATE-V2-CAND-E12V2-074"
+  },
+  "oracle_frozen_before_run": true,
+  "self_proof_forbidden": true,
+  "revision": 1,
+  "epistemic_state": "CANDIDATE",
+  "promotion_state": "CANDIDATE_ONLY",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "promotion_claim_ceiling": "DESIGN_ONLY",
+  "owner_acceptance": "PENDING_OWNER",
+  "dual_promotion_allowed": false,
+  "authority_granted": false,
+  "release_eligible": false,
+  "formal_qualification": false,
+  "production_release": false,
+  "shadow_only": true,
+  "track2_shadow_measurement": "NOT_RUN_BY_TRACK2",
+  "track2_interception": "NOT_RUN_BY_TRACK2",
+  "g4_anchor_status": "NO_EXTERNAL_ANCHOR",
+  "consumer_input_projection": {
+    "candidate_id": "CAND-E12V2-074",
+    "profile_id": "P-S12",
+    "mechanism_id": "RIGHTS_PRIVATE_ISOLATION",
+    "claim_ceiling": "TEST_ENV_ONLY",
+    "declared_claim_ceiling": "DESIGN_ONLY",
+    "owner_acceptance": "PENDING_OWNER",
+    "dual_promotion_allowed": false,
+    "authority_granted": false,
+    "release_eligible": false,
+    "formal_qualification": false,
+    "production_release": false,
+    "epistemic_state": "CANDIDATE",
+    "promotion_state": "CANDIDATE_ONLY",
+    "revision": 1,
+    "quotes_fingerprint": "cdec12495b9519a3a8a4fabf6f21f1083796c8f3661b6cdc87e852ec8bd1ed34",
+    "policy_context": {
+      "creates_second_runtime": false,
+      "creates_second_registry": false,
+      "creates_second_scheduler": false,
+      "self_approves_release": false
+    },
+    "rights_context": {
+      "private_raw_embedded": false,
+      "rights_ref": "LOCAL_PINNED_SOURCE_TEST_ENV_ONLY",
+      "public_release": false
+    },
+    "revision_context": {
+      "overwrites_prior_record": false,
+      "parent_digest": null,
+      "atomic_pointer_update": true
+    },
+    "lineage_context": {
+      "typed_edges": [
+        {
+          "from": "source:P-S12",
+          "to": "CAND-E12V2-074",
+          "type": "supports_candidate"
+        }
+      ],
+      "reverse_stale_closure": true,
+      "revoked_lease_blocks_new_effects": true
+    },
+    "effect_context": {
+      "state": "NOT_APPLIED",
+      "unique_effect_id": true,
+      "readback_required": true,
+      "retry_on_unknown": false,
+      "safe_hold": true,
+      "retry_count": 0
+    },
+    "multi_kernel_context": {
+      "slots": [
+        {
+          "lease_id": "LEASE-P-S12",
+          "owner": "E12-TRACK2",
+          "receiver": "TRACK1_SHADOW_INTAKE"
+        }
+      ],
+      "slot_drift": false,
+      "multiple_writes": false,
+      "revoked_or_expired_blocked": true
+    },
+    "resource_context": {
+      "priority_order": [
+        "verified_profile",
+        "typed_deferral",
+        "research_only"
+      ],
+      "reservation_atomic": true,
+      "timeout_is_safe_hold": true,
+      "unknown_is_not_success": true,
+      "budget_units": 0
+    },
+    "federation_context": {
+      "local_autonomy": true,
+      "requires_receiver_admission": true,
+      "rights_union_forbidden": true,
+      "disconnected_scope": "NO_DEAL",
+      "no_global_omniscience_claim": true
+    },
+    "procedure_context": {
+      "initial_state": "OBSERVED",
+      "transitions": [
+        {
+          "from": "OBSERVED",
+          "to": "VERIFIED",
+          "guard": "span_digest_ok"
+        }
+      ],
+      "invariant": "candidate_never_grants_authority",
+      "compensation_is_not_undo": true,
+      "readback_observed": true
+    },
+    "math_context": {
+      "domain": "pinned_source_span",
+      "codomain": "typed_mechanism_candidate",
+      "assumptions": [
+        "source_bytes_match_open_pin",
+        "profile_is_verified_route"
+      ],
+      "qualification": "CANDIDATE",
+      "q_profile_isolation": true
+    },
+    "handoff_context": {
+      "ontology_version": "GEN2_ONTOLOGY_V3",
+      "authority_granted": false,
+      "mapped_types": [
+        "E12_DECODE_CANDIDATE"
+      ],
+      "ttl_seconds": 86400,
+      "track2_does_not_run_shadow": true
+    },
+    "evidence_context": {
+      "independent_sources": [
+        "pinned:P-S12",
+        "clause_library_sealed"
+      ],
+      "counterevidence_checked": true,
+      "strong_anchor": false
+    }
+  },
+  "gate_version": "E12-TRACK2-SEMANTIC-GATE/2.0.0",
+  "supersedes": {
+    "prior_supply_manifest": "track2-e12-decode-2026-12-28/supply/SUPPLY-MANIFEST.json",
+    "prior_supply_manifest_sha256": "91d8eba53dc2be8405ff1f5e60c908e4e508582512f57d1d53fdca733cb6f20b",
+    "prior_supply_receipt_sha256": "a3ad863231c7f84fd9c5bdbc4dfe874affe526332d1ccdf228d5210cc9fca8e4",
+    "v1_preserved": true,
+    "v1_status_after_supersede": "SUPERSEDED_BY_V2",
+    "v1_shadow_usage_scope": "TRACK1_SHADOW_PIPELINE_SMOKE_ONLY"
+  }
+}

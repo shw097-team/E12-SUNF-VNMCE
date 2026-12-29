@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "kind": "E12_TRACK2_V55_356_OF_360_RECONCILIATION",
+  "generated_at_utc": "2026-12-29T01:56:00.020961Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "source": {
+    "path": "source/12-EDD × HY-LTK × SUNF-VNMCE/道德經_工程解碼字典/道德經&VNMCE_道德經解碼字典V5.5_藍圖.md",
+    "sha256": "e272d35c9b75be4393a51c12e9785552d42a5d46eafc5ad493270657f9820ef4",
+    "bytes": 2469144,
+    "line_count": 47965
+  },
+  "dictionary_layer": {
+    "path": "dictionary/DICTIONARY-LAYER.json",
+    "sha256": "e13de465815c504bb552c980dea2430d2f897b7360903530ba538479f9c7fc76"
+  },
+  "declared_label": "V5.5 360-word seed",
+  "declared_count": 360,
+  "actual_count": 356,
+  "a1_increment_rows": 56,
+  "v4_inherited_rows": 300,
+  "source_table_rows_recount": {
+    "a1_range": "L990-L1048",
+    "a1_recount": 56,
+    "v4_range": "L1052-L1352",
+    "v4_recount": 300,
+    "sum_recount": 356
+  },
+  "delta_declared_minus_actual": 4,
+  "delta_status": "HONEST_SHORTFALL_4_SOURCE_HAS_NO_ADDITIONAL_FORMAL_TABLE_ROWS",
+  "reconciliation_result": "RECONCILED_356_OF_360_NO_FABRICATION",
+  "does_not_fabricate_missing_4": true,
+  "unique_surface_terms": 335,
+  "layer_counts": {
+    "V5.5_A1_INCREMENT": 56,
+    "V4_INHERITED_300": 300
+  },
+  "sample_a1_terms": [
+    "道",
+    "太乙",
+    "一",
+    "德",
+    "經",
+    "炁/氣",
+    "象",
+    "物",
+    "精",
+    "金華/精華",
+    "信",
+    "宗"
+  ],
+  "sample_v4_terms": [
+    "道",
+    "德",
+    "經",
+    "恍惚",
+    "精",
+    "信",
+    "象",
+    "物",
+    "一",
+    "二",
+    "三",
+    "萬物"
+  ],
+  "conclusion": "The pinned V5.5 blueprint labels the seed as 360 words, but the actual formal table rows are 56 increment + 300 inherited = 356; the missing 4 have no table row in the pinned bytes and are not fabricated. The candidate dictionary layer therefore uses 356 actual rows and records the 4-row delta."
+}

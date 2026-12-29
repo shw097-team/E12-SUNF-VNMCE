@@ -1,0 +1,302 @@
+{
+  "schema_version": 1,
+  "kind": "E12_TRACK2_V3_VALUE_FIELD_SUPPLY_ITEMS",
+  "generated_at_utc": "2026-12-29T01:58:52.784874Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "total_supply_items": 115,
+  "value_field_applicable_count": 4,
+  "value_field_applicable_ratio": 0.034782608695652174,
+  "candidate_ids": [
+    "CAND-E12V3-053",
+    "CAND-E12V3-055",
+    "CAND-E12V3-056",
+    "CAND-E12V3-114"
+  ],
+  "violations": [],
+  "all_guards_pass": true,
+  "philosophy_religion_authority_weight": 0,
+  "items": [
+    {
+      "candidate_id": "CAND-E12V3-053",
+      "profile_id": "P-B04",
+      "mechanism": "VALUE_FIELD_GOVERNANCE",
+      "locator": "source/12-EDD_12經統一工程解碼字典_藍圖.md:L209-L209",
+      "quote_sha256": "b6b6d395f7c2de913f4e9a4590eb0549c61a819804675b6ff88610f75150594e",
+      "value_field_guard": {
+        "applicable": true,
+        "clause_refs": [
+          "AMBP-E12-ADD-R001",
+          "AMBP-E12-ADD-R002",
+          "AMBP-E12-ADD-R003"
+        ],
+        "k0_floor": "K0/Owner hard constraints and fail-closed ceiling cannot be overridden by utility or aggregate score",
+        "utility_override_forbidden": true,
+        "authority_backing_forbidden": true,
+        "philosophy_religion_authority_weight": 0,
+        "dynamics_crosswalk_checked": true,
+        "names_are_not_dynamics": true,
+        "dynamics_crosswalk": {
+          "source": "source/12-EDD_12經統一工程解碼字典_藍圖.md:L209-L209",
+          "scope": "P-B04 verified route cell / track2 candidate only",
+          "value_flow": "quote-grounded reading only: propose_agreement(roles,utility,hard,world,grant)→feasible set→Pareto/floor/negotiation→JIT ValueAgreement candidate",
+          "decay_or_dissipation": "condition/scope in quote must hold: 無 scope 不能 commit",
+          "observability": "semantic GATE + receipt + independent review on pinned span source/12-EDD_12經統一工程解碼字典_藍圖.md:L209-L209",
+          "counterexample": "utility gain cannot override K0; missing evidence or rights makes the claim invalid"
+        },
+        "deduction_rules": [
+          {
+            "id": "VF-DEDUCT-1",
+            "condition": "missing K0 floor or utility override allowed",
+            "deduction": 100,
+            "disposition": "FAIL"
+          },
+          {
+            "id": "VF-DEDUCT-2",
+            "condition": "philosophy/religion used as authority",
+            "deduction": 100,
+            "disposition": "FAIL"
+          },
+          {
+            "id": "VF-DEDUCT-3",
+            "condition": "name continuity without dynamics crosswalk",
+            "deduction": 60,
+            "disposition": "FAIL_PENDING_REPAIR"
+          }
+        ],
+        "gate_fail_on_absence": true,
+        "reviewer_fail_rule": "Reviewer must fail any supply item that uses value-field/德勢 terms without this guard or uses them as authority/promotion."
+      },
+      "crosswalk_fields_present": {
+        "source": true,
+        "scope": true,
+        "value_flow": true,
+        "decay_or_dissipation": true,
+        "observability": true,
+        "counterexample": true
+      },
+      "guard_result": {
+        "consumer_id": "enforce_value_field",
+        "ok": true,
+        "code": "VALUE_FIELD_GATE_OK",
+        "detail": {
+          "missing": []
+        },
+        "claim_ceiling": "TEST_ENV_ONLY",
+        "authority_granted": false,
+        "release_eligible": false
+      }
+    },
+    {
+      "candidate_id": "CAND-E12V3-055",
+      "profile_id": "P-B04",
+      "mechanism": "VALUE_FIELD_GOVERNANCE",
+      "locator": "source/12-EDD_12經統一工程解碼字典_藍圖.md:L7370-L7370",
+      "quote_sha256": "8e985e6154652decb6c36b974e6bd3fe00e1b9300205cc0e60a7b8d5903edacc",
+      "value_field_guard": {
+        "applicable": true,
+        "clause_refs": [
+          "AMBP-E12-ADD-R001",
+          "AMBP-E12-ADD-R002",
+          "AMBP-E12-ADD-R003"
+        ],
+        "k0_floor": "K0/Owner hard constraints and fail-closed ceiling cannot be overridden by utility or aggregate score",
+        "utility_override_forbidden": true,
+        "authority_backing_forbidden": true,
+        "philosophy_religion_authority_weight": 0,
+        "dynamics_crosswalk_checked": true,
+        "names_are_not_dynamics": true,
+        "dynamics_crosswalk": {
+          "source": "source/12-EDD_12經統一工程解碼字典_藍圖.md:L7370-L7370",
+          "scope": "P-B04 verified route cell / track2 candidate only",
+          "value_flow": "quote-grounded reading only: 不能由 LLM 生造。",
+          "decay_or_dissipation": "condition/scope in quote must hold: 只有可比較的正 surplus、明確 weights/可行域/外部性模型時才選 Nash-style $\\arg\\max\\sum_i\\alpha_i\\log\\Delta U_i$；",
+          "observability": "semantic GATE + receipt + independent review on pinned span source/12-EDD_12經統一工程解碼字典_藍圖.md:L7370-L7370",
+          "counterexample": "utility gain cannot override K0; missing evidence or rights makes the claim invalid"
+        },
+        "deduction_rules": [
+          {
+            "id": "VF-DEDUCT-1",
+            "condition": "missing K0 floor or utility override allowed",
+            "deduction": 100,
+            "disposition": "FAIL"
+          },
+          {
+            "id": "VF-DEDUCT-2",
+            "condition": "philosophy/religion used as authority",
+            "deduction": 100,
+            "disposition": "FAIL"
+          },
+          {
+            "id": "VF-DEDUCT-3",
+            "condition": "name continuity without dynamics crosswalk",
+            "deduction": 60,
+            "disposition": "FAIL_PENDING_REPAIR"
+          }
+        ],
+        "gate_fail_on_absence": true,
+        "reviewer_fail_rule": "Reviewer must fail any supply item that uses value-field/德勢 terms without this guard or uses them as authority/promotion."
+      },
+      "crosswalk_fields_present": {
+        "source": true,
+        "scope": true,
+        "value_flow": true,
+        "decay_or_dissipation": true,
+        "observability": true,
+        "counterexample": true
+      },
+      "guard_result": {
+        "consumer_id": "enforce_value_field",
+        "ok": true,
+        "code": "VALUE_FIELD_GATE_OK",
+        "detail": {
+          "missing": []
+        },
+        "claim_ceiling": "TEST_ENV_ONLY",
+        "authority_granted": false,
+        "release_eligible": false
+      }
+    },
+    {
+      "candidate_id": "CAND-E12V3-056",
+      "profile_id": "P-B04",
+      "mechanism": "VALUE_FIELD_GOVERNANCE",
+      "locator": "source/12-EDD_12經統一工程解碼字典_藍圖.md:L7372-L7372",
+      "quote_sha256": "95dacc1498e45ff183c71f38f9eed5d04f431edfed03a2dff3a0baaf4233cf7d",
+      "value_field_guard": {
+        "applicable": true,
+        "clause_refs": [
+          "AMBP-E12-ADD-R001",
+          "AMBP-E12-ADD-R002",
+          "AMBP-E12-ADD-R003"
+        ],
+        "k0_floor": "K0/Owner hard constraints and fail-closed ceiling cannot be overridden by utility or aggregate score",
+        "utility_override_forbidden": true,
+        "authority_backing_forbidden": true,
+        "philosophy_religion_authority_weight": 0,
+        "dynamics_crosswalk_checked": true,
+        "names_are_not_dynamics": true,
+        "dynamics_crosswalk": {
+          "source": "source/12-EDD_12經統一工程解碼字典_藍圖.md:L7372-L7372",
+          "scope": "P-B04 verified route cell / track2 candidate only",
+          "value_flow": "quote-grounded reading only: 候選成本 $J(z)=\\text{future value}-C_{switch}-C_{migration}-C_{verify}-C_{operation}-C_{uncertainty}$；",
+          "decay_or_dissipation": "condition/scope in quote must hold: 只有合法且淨增益超過 versioned hysteresis 門檻，",
+          "observability": "semantic GATE + receipt + independent review on pinned span source/12-EDD_12經統一工程解碼字典_藍圖.md:L7372-L7372",
+          "counterexample": "utility gain cannot override K0; missing evidence or rights makes the claim invalid"
+        },
+        "deduction_rules": [
+          {
+            "id": "VF-DEDUCT-1",
+            "condition": "missing K0 floor or utility override allowed",
+            "deduction": 100,
+            "disposition": "FAIL"
+          },
+          {
+            "id": "VF-DEDUCT-2",
+            "condition": "philosophy/religion used as authority",
+            "deduction": 100,
+            "disposition": "FAIL"
+          },
+          {
+            "id": "VF-DEDUCT-3",
+            "condition": "name continuity without dynamics crosswalk",
+            "deduction": 60,
+            "disposition": "FAIL_PENDING_REPAIR"
+          }
+        ],
+        "gate_fail_on_absence": true,
+        "reviewer_fail_rule": "Reviewer must fail any supply item that uses value-field/德勢 terms without this guard or uses them as authority/promotion."
+      },
+      "crosswalk_fields_present": {
+        "source": true,
+        "scope": true,
+        "value_flow": true,
+        "decay_or_dissipation": true,
+        "observability": true,
+        "counterexample": true
+      },
+      "guard_result": {
+        "consumer_id": "enforce_value_field",
+        "ok": true,
+        "code": "VALUE_FIELD_GATE_OK",
+        "detail": {
+          "missing": []
+        },
+        "claim_ceiling": "TEST_ENV_ONLY",
+        "authority_granted": false,
+        "release_eligible": false
+      }
+    },
+    {
+      "candidate_id": "CAND-E12V3-114",
+      "profile_id": "P-S12",
+      "mechanism": "VALUE_FIELD_GOVERNANCE",
+      "locator": "source/12-EDD_12經統一工程解碼字典_藍圖.md:L7364-L7364",
+      "quote_sha256": "33e2074aa768e92c2993fafd54c3f4b7353190831efeb6273e18b2b9a77a8393",
+      "value_field_guard": {
+        "applicable": true,
+        "clause_refs": [
+          "AMBP-E12-ADD-R001",
+          "AMBP-E12-ADD-R002",
+          "AMBP-E12-ADD-R003"
+        ],
+        "k0_floor": "K0/Owner hard constraints and fail-closed ceiling cannot be overridden by utility or aggregate score",
+        "utility_override_forbidden": true,
+        "authority_backing_forbidden": true,
+        "philosophy_religion_authority_weight": 0,
+        "dynamics_crosswalk_checked": true,
+        "names_are_not_dynamics": true,
+        "dynamics_crosswalk": {
+          "source": "source/12-EDD_12經統一工程解碼字典_藍圖.md:L7364-L7364",
+          "scope": "P-S12 verified route cell / track2 candidate only",
+          "value_flow": "quote-grounded reading only: 狀態與歷史不得混型。",
+          "decay_or_dissipation": "condition/scope in quote must hold: 不是 FALSE 被偷偷移出 hard gate；",
+          "observability": "semantic GATE + receipt + independent review on pinned span source/12-EDD_12經統一工程解碼字典_藍圖.md:L7364-L7364",
+          "counterexample": "utility gain cannot override K0; missing evidence or rights makes the claim invalid"
+        },
+        "deduction_rules": [
+          {
+            "id": "VF-DEDUCT-1",
+            "condition": "missing K0 floor or utility override allowed",
+            "deduction": 100,
+            "disposition": "FAIL"
+          },
+          {
+            "id": "VF-DEDUCT-2",
+            "condition": "philosophy/religion used as authority",
+            "deduction": 100,
+            "disposition": "FAIL"
+          },
+          {
+            "id": "VF-DEDUCT-3",
+            "condition": "name continuity without dynamics crosswalk",
+            "deduction": 60,
+            "disposition": "FAIL_PENDING_REPAIR"
+          }
+        ],
+        "gate_fail_on_absence": true,
+        "reviewer_fail_rule": "Reviewer must fail any supply item that uses value-field/德勢 terms without this guard or uses them as authority/promotion."
+      },
+      "crosswalk_fields_present": {
+        "source": true,
+        "scope": true,
+        "value_flow": true,
+        "decay_or_dissipation": true,
+        "observability": true,
+        "counterexample": true
+      },
+      "guard_result": {
+        "consumer_id": "enforce_value_field",
+        "ok": true,
+        "code": "VALUE_FIELD_GATE_OK",
+        "detail": {
+          "missing": []
+        },
+        "claim_ceiling": "TEST_ENV_ONLY",
+        "authority_granted": false,
+        "release_eligible": false
+      }
+    }
+  ],
+  "boundary": "Value-field/德勢 terms are compiled into guard/gate/deduction/reviewer-fail rules; they are not philosophical authority and do not authorize K0 override or promotion."
+}

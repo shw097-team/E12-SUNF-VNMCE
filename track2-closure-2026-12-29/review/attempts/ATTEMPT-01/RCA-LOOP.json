@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "kind": "E12_TRACK2_EXTERNAL_REVIEW_RCA_LOOP",
+  "generated_at_utc": "2026-12-29T02:12:03.385234Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "review_ref": {
+    "path": "review/EXTERNAL-SECOND-SEAT-REVIEW.json",
+    "sha256": "26d0b3af803b3c5b0ee89c7f08ff3189817c0155119a8a4423d682237356295c"
+  },
+  "rounds": 1,
+  "max_rounds": null,
+  "blocking_finding_count": 1,
+  "blocking_findings_resolved": 0,
+  "all_blocking_resolved": false,
+  "history": [
+    {
+      "round": 1,
+      "attempt_label": "ATTEMPT-01",
+      "verdict": "REJECT",
+      "blocking_finding_count": 1,
+      "non_blocking_finding_count": 0,
+      "action": "REPAIR_REQUIRED_BEFORE_FRESH_REREVIEW",
+      "raw_ref": "review/EXTERNAL-SECOND-SEAT-RAW.txt"
+    }
+  ],
+  "repairs": [],
+  "non_blocking_dispositions": [],
+  "owner_acceptance": "PENDING_OWNER",
+  "boundary": "RCA loop records external-review findings and dispositions; it does not itself promote, assemble, or accept on behalf of Owner."
+}

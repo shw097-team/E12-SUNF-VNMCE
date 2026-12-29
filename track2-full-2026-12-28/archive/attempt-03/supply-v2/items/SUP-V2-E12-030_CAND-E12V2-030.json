@@ -1,0 +1,519 @@
+{
+  "schema_version": 2,
+  "kind": "E12_TRACK2_SEMANTIC_SUPPLY_ITEM_V2",
+  "supply_format_version": "E12-TRACK2-SEMANTIC-SUPPLY/2.0.0",
+  "supersedes_format": "E12-TRACK2-SHADOW-SUPPLY/1.0.0",
+  "delivery_seq": 30,
+  "supply_id": "SUP-V2-E12-030",
+  "candidate_id": "CAND-E12V2-030",
+  "profile_id": "P-B04",
+  "profile_name": "華嚴經 T0279",
+  "mechanism": "RECEIVER_CONSUMER_BINDING",
+  "mechanism_title": "真實消費者與接收端接口綁定",
+  "quote": {
+    "source_file": "source/12-EDD × HY-LTK × SUNF-VNMCE/12-EDD × HY-LTK × SUNF-VNMCE_全域工程整合藍圖.md",
+    "start_line": 286,
+    "end_line": 286,
+    "quote_text": "- SWOF（資產供體）、SWNF（可實際自舉的 baseline）、SUNF（多宇宙/環境/角色/生態/治理的高階責任）是演進線而非三套競爭 Runtime。保留 GENIE/FCERA 等既有資產與 adapter，外部模型場、語意資料場、因果場、能力場及 Agent OS 分型。先 direct function，確有協作需要再建立多體。",
+    "quote_sha256": "b3be9a8d49d87b0277f01b2a5c4a405e35e73fb6744b7679221f519e0dbe4de7",
+    "source_sha256": "3a6beee1fe3c5d0f3ee166a0761265355aae6497a4eb7ff2688a6f2fddc92b25",
+    "locator": "source/12-EDD × HY-LTK × SUNF-VNMCE/12-EDD × HY-LTK × SUNF-VNMCE_全域工程整合藍圖.md:L286-L286",
+    "anchor_text": "adapter"
+  },
+  "source_primary": {
+    "source_file": "source/12-EDD × HY-LTK × SUNF-VNMCE/12-EDD × HY-LTK × SUNF-VNMCE_全域工程整合藍圖.md",
+    "start_line": 286,
+    "end_line": 286,
+    "anchor_text": "adapter",
+    "sha256": "3a6beee1fe3c5d0f3ee166a0761265355aae6497a4eb7ff2688a6f2fddc92b25"
+  },
+  "decoded_mechanism": {
+    "mechanism_id": "RECEIVER_CONSUMER_BINDING",
+    "mechanism_title": "真實消費者與接收端接口綁定",
+    "normative_mode": [
+      "MUST",
+      "PROHIBIT",
+      "READBACK"
+    ],
+    "decoded_rule": "由「- SWOF（資產供體）、SWNF（可實際自舉的 baseline）、SUNF（多宇宙/環境/角色/生態/治理的高階責任）是演進線而非三套競爭 Runtime。」解出 真實消費者與接收端接口綁定 的操作前提；「保留 GENIE/FCERA 等既有資產與 adapter，外部模型場、語意資料場、因果場、能力場及 Agent OS 分型。」界定必要行為，「先 direct function，確有協作需要再建立多體。」界定禁止或例外。套用於 P-B04 後，其工程操作為：候選必須指出實際存在且可解析的消費者／接收端／adapter 與接口。；證據模式=MUST,PROHIBIT,READBACK；不得把名稱相同當成語義相同。",
+    "invariant": "逐字證據「- SWOF（資產供體）、SWNF（可實際自舉的 baseline）、SUNF（多宇宙/環境/角色/生態/治理的高階責任）是演進線而非三套競爭 Runtime。」與「保留 GENIE/FCERA 等既有資產與 adapter，外部模型場、語意資料場、因果場、能力場及 Agent OS 分型。」必須同時成立；任一被改寫、越界或省略，真實消費者與接收端接口綁定 即不成立。",
+    "boundary_statement": "原文邊界「先 direct function，確有協作需要再建立多體。」不得被繞過；本候選不得推廣為 華嚴經 T0279 全文、正式資格或外部效果。",
+    "preconditions": [
+      "釘版來源 span 必須逐字包含「- SWOF（資產供體）、SWNF（可實際自舉的 baseline）、SUNF（多宇宙/環境/角色/生態/治理的高階責任）是演進」且 digest 可重算",
+      "profile=P-B04 在已核實路由格（非 typed deferral）",
+      "consumer resolve_consumer_binding 必須可解析並宣告支援 RECEIVER_CONSUMER_BINDING"
+    ],
+    "postconditions": [
+      "只有當「- SWOF（資產供體）、SWNF（可實際自舉的 baseline）、SUNF（多宇宙/環境/角色/生態/治理的高階責任」之 falsifier 全 PASS 才可產生候選 receipt",
+      "真實消費者與接收端接口綁定 候選只保持 CANDIDATE_ONLY / DESIGN_ONLY，不授予 authority 或 release"
+    ],
+    "forbidden_inferences": [
+      "把「- SWOF（資產供體）、SWNF（可實際自舉的 baseline）、SUNF（多宇宙/環境/角色/生態/治理的高階責任）是演進線而非三套競爭 Runtime。」直接當成 華嚴經 T0279 的全文解碼或正式資格",
+      "忽略原文邊界「先 direct function，確有協作需要再建立多體。」而仍讓 RECEIVER_CONSUMER_BINDING 放行"
+    ],
+    "failure_modes": [
+      "若引文「- SWOF（資產供體）、SWNF（可實際自舉的 baseline）、SUNF（多宇宙/環境/角色/生態/治理的高階責任）是演進線而非三套競爭 Runtime。」所示條件缺失、被改寫或被繞過，真實消費者與接收端接口綁定 的候選判定即應 FAIL。",
+      "若把「保留 GENIE/FCERA 等既有資產與 adapter，外部模型場、語意資料場、因果場、能力場及 Agent OS 分型。」誤讀成更寬鬆的例外，或把邊界「先 direct function，確有協作需要再建立多體。」消音，會產生錯誤放行。",
+      "候選指向不存在的消費者或接口（本件引文證據：- SWOF（資產供體）、SWNF（可實際自舉的 baseline）、SUNF（多宇宙/環境/角色/生態/治理的高階責任）是演進線而非三套競）",
+      "若引文證據詞「adapter, 實際」所指條件缺失、被替換或被繞過，即判 FAIL 並進 RCA。"
+    ],
+    "profile_application": {
+      "profile_id": "P-B04",
+      "profile_name": "華嚴經 T0279",
+      "routing_basis": "核實格僅限 profile 路由與契約口徑：佛剎／世界海／十地／因陀羅網映射至多尺度 graph、FMF model binding、有限觀測與 D06/D07。",
+      "scope_note": "多尺度關係與局部自治可共存；模型非 oracle、局部非全知，權限不得因關係聯集而膨脹。",
+      "application": "本句「- SWOF（資產供體）、SWNF（可實際自舉的 baseline）、SUNF（多宇宙/環境/角色/生態/治理的高階責任）是演進線而非三套競」只支持「真實消費者與接收端接口綁定」在 P-B04 路由契約內的候選解碼，不支持原典全文語義完備或正式產品資格。"
+    },
+    "quote_evidence_fragments": [
+      "- SWOF（資產供體）、SWNF（可實際自舉的 baseline）、SUNF（多宇宙/環境/角色/生態/治理的高階責任）是演進線而非三套競爭 Runtime。",
+      "保留 GENIE/FCERA 等既有資產與 adapter，外部模型場、語意資料場、因果場、能力場及 Agent OS 分型。",
+      "先 direct function，確有協作需要再建立多體。"
+    ],
+    "quote_evidence_terms": [
+      "adapter",
+      "實際"
+    ],
+    "clause_alignment": [
+      {
+        "clause_id": "AMBP-E12-R030",
+        "clause_title": "HY-LTK 五類資產吸收必須先分類：Knowledge 條目／Algorithm 候選／Function 唯讀查詢介面／Code 公開測試子集／Data 合成 manifest 與 readback；其餘隔離為 SUPPORT_ONLY 或 HOLD。",
+        "alignment": "條款要求與本件「真實消費者與接收端接口綁定」的原文證據相接：- SWOF（資產供體）、SWNF（可實際自舉的 baseline）、SUNF（多宇宙/環境/角色/生態/治理的高階責任）是演進線而非三套競爭 Runtime。"
+      },
+      {
+        "clause_id": "AMBP-E12-R053",
+        "clause_title": "[R-E12-03] HandoffEnvelope v2 strict fields：HandoffEnvelope 必填 handoff_id/from_domain/to_domain/work_order_ref/aes_manifest_ref/subject_digest/scope_ref/scope_digest/contract_versions/ontology_version/mapped_types/records/inputs/outputs/evidence_refs/open_crs/requested_authority/authority_granted/issued_at/expires_at；domain 限八枚舉，ontology=GEN2_ONTOLOGY_V3，authority_granted=false，additionalProperties=false，known_aes_manifests 必需。",
+        "alignment": "條款要求與本件「真實消費者與接收端接口綁定」的原文證據相接：- SWOF（資產供體）、SWNF（可實際自舉的 baseline）、SUNF（多宇宙/環境/角色/生態/治理的高階責任）是演進線而非三套競爭 Runtime。"
+      },
+      {
+        "clause_id": "AMBP-E12-R058",
+        "clause_title": "[R-E12-08] Engineering Navigator decisions and span dispositions：decision 六值與 span_dispositions 五值分欄；REUSE 需合格 current-scope assets，ADAPT 需 adapter_version/scope，COMPOSE 需 constraint_ref，EXTEND 需 gap_ref+negative evidence，RESEARCH 需 evidence_refs 且 selected_assets 空，REJECT 需 reject_reason；UNREVIEWED 不計覆蓋；決策不授權。",
+        "alignment": "條款要求與本件「真實消費者與接收端接口綁定」的原文證據相接：- SWOF（資產供體）、SWNF（可實際自舉的 baseline）、SUNF（多宇宙/環境/角色/生態/治理的高階責任）是演進線而非三套競爭 Runtime。"
+      }
+    ],
+    "model_version": "E12-SEMANTIC-DECODER/2.0.0",
+    "template_free_attestation": {
+      "method": "source_span_to_mechanism_ir_with_verbatim_fragments",
+      "distinct_quote_required": true,
+      "distinct_consumer_required": false,
+      "no_rotation_shell": true
+    }
+  },
+  "consumer": {
+    "module": "scaffold.span_semantics",
+    "path": "scaffold/span_semantics.py",
+    "symbol": "resolve_consumer_binding",
+    "consumer_id": "resolve_consumer_binding",
+    "capability": "RECEIVER_CONSUMER_BINDING",
+    "adapter_boundary": "local_scaffold_only_no_track1_write",
+    "component_slot": "SCAFFOLD_INTERFACE",
+    "part_name": "span_semantics",
+    "interface": "scaffold.span_semantics.resolve_consumer_binding",
+    "component_version": "E12-TRACK2-SCAFFOLD/2.0.0",
+    "component_pin_sha256": "9291453ee06c90db5f0da80b7d25125ba5a3568759bdb2835bbe20b6b2ed032a"
+  },
+  "failure_modes": [
+    "若引文「- SWOF（資產供體）、SWNF（可實際自舉的 baseline）、SUNF（多宇宙/環境/角色/生態/治理的高階責任）是演進線而非三套競爭 Runtime。」所示條件缺失、被改寫或被繞過，真實消費者與接收端接口綁定 的候選判定即應 FAIL。",
+    "若把「保留 GENIE/FCERA 等既有資產與 adapter，外部模型場、語意資料場、因果場、能力場及 Agent OS 分型。」誤讀成更寬鬆的例外，或把邊界「先 direct function，確有協作需要再建立多體。」消音，會產生錯誤放行。",
+    "候選指向不存在的消費者或接口（本件引文證據：- SWOF（資產供體）、SWNF（可實際自舉的 baseline）、SUNF（多宇宙/環境/角色/生態/治理的高階責任）是演進線而非三套競）",
+    "若引文證據詞「adapter, 實際」所指條件缺失、被替換或被繞過，即判 FAIL 並進 RCA。"
+  ],
+  "falsifiable_conditions": [
+    {
+      "id": "FC01",
+      "check_type": "EXACT_SPAN_MATCH",
+      "params": {
+        "source_file": "source/12-EDD × HY-LTK × SUNF-VNMCE/12-EDD × HY-LTK × SUNF-VNMCE_全域工程整合藍圖.md",
+        "start_line": 286,
+        "end_line": 286
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "QUOTE_MUTATION",
+        "DIGEST_MUTATION"
+      ]
+    },
+    {
+      "id": "FC02",
+      "check_type": "ENTAILMENT_FRAGMENTS_IN_QUOTE",
+      "params": {
+        "fragments": [
+          "- SWOF（資產供體）、SWNF（可實際自舉的 baseline）、SUNF（多宇宙/環境/角色/生態/治理的高階責任）是演進線而非三套競爭 Runtime。",
+          "保留 GENIE/FCERA 等既有資產與 adapter，外部模型場、語意資料場、因果場、能力場及 Agent OS 分型。",
+          "先 direct function，確有協作需要再建立多體。"
+        ]
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "QUOTE_MUTATION",
+        "MECHANISM_SWAP"
+      ]
+    },
+    {
+      "id": "FC03",
+      "check_type": "ENTAILMENT_TERMS_IN_QUOTE",
+      "params": {
+        "terms": [
+          "adapter",
+          "實際"
+        ]
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "QUOTE_MUTATION",
+        "MECHANISM_SWAP"
+      ]
+    },
+    {
+      "id": "FC04",
+      "check_type": "MECHANISM_COMPATIBLE_WITH_QUOTE",
+      "params": {
+        "mechanism_id": "RECEIVER_CONSUMER_BINDING"
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "MECHANISM_SWAP",
+        "QUOTE_MUTATION"
+      ]
+    },
+    {
+      "id": "FC05",
+      "check_type": "NORMATIVE_BOUNDARY_PRESENT",
+      "params": {
+        "required_modes": [
+          "MUST",
+          "PROHIBIT"
+        ]
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "MECHANISM_SWAP"
+      ]
+    },
+    {
+      "id": "FC06",
+      "check_type": "CONSUMER_CAPABILITY",
+      "params": {
+        "module": "scaffold.span_semantics",
+        "symbol": "resolve_consumer_binding",
+        "mechanism_id": "RECEIVER_CONSUMER_BINDING"
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "CONSUMER_MUTATION",
+        "MECHANISM_SWAP"
+      ]
+    },
+    {
+      "id": "FC07",
+      "check_type": "CONSUMER_INVOCATION",
+      "params": {
+        "module": "scaffold.span_semantics",
+        "symbol": "resolve_consumer_binding"
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "CONSUMER_MUTATION",
+        "MECHANISM_SWAP"
+      ]
+    },
+    {
+      "id": "FC08",
+      "check_type": "FAILURE_MODE_GROUNDED",
+      "params": {
+        "terms": [
+          "adapter",
+          "實際"
+        ]
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "MECHANISM_SWAP",
+        "FALSIFIER_MUTATION"
+      ]
+    },
+    {
+      "id": "FC09",
+      "check_type": "CLAUSE_REFS_RESOLVE",
+      "params": {},
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "CLAUSE_MUTATION"
+      ]
+    },
+    {
+      "id": "FC10",
+      "check_type": "CEILING_CHECK",
+      "params": {},
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "CEILING_MUTATION",
+        "PROMOTION_MUTATION"
+      ]
+    }
+  ],
+  "clause_refs": [
+    "AMBP-E12-R030",
+    "AMBP-E12-R053",
+    "AMBP-E12-R058"
+  ],
+  "clause_alignment": [
+    {
+      "clause_id": "AMBP-E12-R030",
+      "clause_title": "HY-LTK 五類資產吸收必須先分類：Knowledge 條目／Algorithm 候選／Function 唯讀查詢介面／Code 公開測試子集／Data 合成 manifest 與 readback；其餘隔離為 SUPPORT_ONLY 或 HOLD。",
+      "alignment": "條款要求與本件「真實消費者與接收端接口綁定」的原文證據相接：- SWOF（資產供體）、SWNF（可實際自舉的 baseline）、SUNF（多宇宙/環境/角色/生態/治理的高階責任）是演進線而非三套競爭 Runtime。"
+    },
+    {
+      "clause_id": "AMBP-E12-R053",
+      "clause_title": "[R-E12-03] HandoffEnvelope v2 strict fields：HandoffEnvelope 必填 handoff_id/from_domain/to_domain/work_order_ref/aes_manifest_ref/subject_digest/scope_ref/scope_digest/contract_versions/ontology_version/mapped_types/records/inputs/outputs/evidence_refs/open_crs/requested_authority/authority_granted/issued_at/expires_at；domain 限八枚舉，ontology=GEN2_ONTOLOGY_V3，authority_granted=false，additionalProperties=false，known_aes_manifests 必需。",
+      "alignment": "條款要求與本件「真實消費者與接收端接口綁定」的原文證據相接：- SWOF（資產供體）、SWNF（可實際自舉的 baseline）、SUNF（多宇宙/環境/角色/生態/治理的高階責任）是演進線而非三套競爭 Runtime。"
+    },
+    {
+      "clause_id": "AMBP-E12-R058",
+      "clause_title": "[R-E12-08] Engineering Navigator decisions and span dispositions：decision 六值與 span_dispositions 五值分欄；REUSE 需合格 current-scope assets，ADAPT 需 adapter_version/scope，COMPOSE 需 constraint_ref，EXTEND 需 gap_ref+negative evidence，RESEARCH 需 evidence_refs 且 selected_assets 空，REJECT 需 reject_reason；UNREVIEWED 不計覆蓋；決策不授權。",
+      "alignment": "條款要求與本件「真實消費者與接收端接口綁定」的原文證據相接：- SWOF（資產供體）、SWNF（可實際自舉的 baseline）、SUNF（多宇宙/環境/角色/生態/治理的高階責任）是演進線而非三套競爭 Runtime。"
+    }
+  ],
+  "profile_application": {
+    "profile_id": "P-B04",
+    "profile_name": "華嚴經 T0279",
+    "routing_basis": "核實格僅限 profile 路由與契約口徑：佛剎／世界海／十地／因陀羅網映射至多尺度 graph、FMF model binding、有限觀測與 D06/D07。",
+    "scope_note": "多尺度關係與局部自治可共存；模型非 oracle、局部非全知，權限不得因關係聯集而膨脹。",
+    "application": "本句「- SWOF（資產供體）、SWNF（可實際自舉的 baseline）、SUNF（多宇宙/環境/角色/生態/治理的高階責任）是演進線而非三套競」只支持「真實消費者與接收端接口綁定」在 P-B04 路由契約內的候選解碼，不支持原典全文語義完備或正式產品資格。"
+  },
+  "cross_book_binding": {
+    "profile_cell": "P-B04",
+    "profile_cell_status": "VERIFIED",
+    "profile_cell_quote_sha256": "ec1f69ce8f1691e48bcf34a7f958a55d3da33a4045581b1fd288f5bb8d26f11a",
+    "profile_cell_source_line": 120,
+    "e12_products": [
+      "E12_CRE_DECODE_IR",
+      "E12_KAF_TYPED_CANDIDATE",
+      "E12_AMBP_CONTINUATION"
+    ],
+    "cross_book_note": "E12-CRE 指定 consumer 接口；E12-KAF 記錄 consumer edge；AMBP-R030/R058 要求真實承接與路由。"
+  },
+  "sunf_hmgf_binding": {
+    "sunf_requirement_ids": [
+      "AMBP-SUNF-R025",
+      "AMBP-SUNF-R055",
+      "AMBP-SUNF-R027"
+    ],
+    "overlap_reasons": {
+      "AMBP-SUNF-R025": "真實消費者與接收端接口綁定 → 不變量 INV-09「軟邊界不得直接提交正式作用」必須由 AES-EAG + Native Host 強制；gate=EffectIntent/AES admission hard AND；原 traceability status=PARTIAL_LOCAL_GATE，不得把 local gate 當 runtime",
+      "AMBP-SUNF-R055": "真實消費者與接收端接口綁定 → HandoffEnvelope v3：必須綁 aes_manifest_ref、ontology_version=GEN2_ONTOLOGY_V3、scope/digest/version/TTL/mapped_types、authority_granted=false；不得夾帶 grant/lease 或未知欄位。",
+      "AMBP-SUNF-R027": "真實消費者與接收端接口綁定 → 不變量 INV-11「局部相容不等於共同可行」必須由 SUNF-VNMCE/Composition & HMGF 強制；gate=Handoff mapped types/TopologyWitness requirement；原 traceability status=TRACEABILITY_ONLY_HOLD，不"
+    },
+    "boundary_assertions": {
+      "authority_granted": false,
+      "runtime_effect_granted": false,
+      "creates_second_runtime": false,
+      "external_publication": false,
+      "claim_ceiling": "TEST_ENV_ONLY",
+      "track1_shadow_measurement": "NOT_RUN_BY_TRACK2"
+    },
+    "handoff_contract": {
+      "ontology_version": "GEN2_ONTOLOGY_V3",
+      "ttl_seconds": 86400,
+      "mapped_types": [
+        "E12_DECODE_CANDIDATE",
+        "E12_SPAN_RECEIPT",
+        "E12_SEMANTIC_GATE_RECEIPT"
+      ],
+      "authority_granted": false,
+      "track2_does_not_run_shadow": true
+    }
+  },
+  "value_field_guard": {
+    "applicable": false,
+    "clause_refs": [],
+    "k0_floor": null,
+    "utility_override_forbidden": null,
+    "authority_backing_forbidden": null,
+    "philosophy_religion_authority_weight": 0,
+    "dynamics_crosswalk_checked": null,
+    "names_are_not_dynamics": true,
+    "dynamics_crosswalk": null,
+    "deduction_rules": [],
+    "gate_fail_on_absence": true,
+    "reviewer_fail_rule": "Reviewer must fail any supply item that uses value-field/德勢 terms without this guard or uses them as authority/promotion."
+  },
+  "trace": {
+    "source_to_mechanism": {
+      "source_locator": "source/12-EDD × HY-LTK × SUNF-VNMCE/12-EDD × HY-LTK × SUNF-VNMCE_全域工程整合藍圖.md:L286-L286",
+      "quote_sha256": "b3be9a8d49d87b0277f01b2a5c4a405e35e73fb6744b7679221f519e0dbe4de7",
+      "fragments": [
+        "- SWOF（資產供體）、SWNF（可實際自舉的 baseline）、SUNF（多宇宙/環境/角色/生態/治理的高階責任）是演進線而非三套競爭 Runtime。",
+        "保留 GENIE/FCERA 等既有資產與 adapter，外部模型場、語意資料場、因果場、能力場及 Agent OS 分型。",
+        "先 direct function，確有協作需要再建立多體。"
+      ],
+      "mechanism_id": "RECEIVER_CONSUMER_BINDING",
+      "consumer_id": "resolve_consumer_binding"
+    },
+    "mechanism_to_consumer": {
+      "consumer_module": "scaffold.span_semantics",
+      "consumer_symbol": "resolve_consumer_binding",
+      "capability": "RECEIVER_CONSUMER_BINDING"
+    },
+    "consumer_to_receipt": "ledger/RECEIPTS.jsonl#GATE-V2-CAND-E12V2-030"
+  },
+  "oracle_frozen_before_run": true,
+  "self_proof_forbidden": true,
+  "revision": 1,
+  "epistemic_state": "CANDIDATE",
+  "promotion_state": "CANDIDATE_ONLY",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "promotion_claim_ceiling": "DESIGN_ONLY",
+  "owner_acceptance": "PENDING_OWNER",
+  "dual_promotion_allowed": false,
+  "authority_granted": false,
+  "release_eligible": false,
+  "formal_qualification": false,
+  "production_release": false,
+  "shadow_only": true,
+  "track2_shadow_measurement": "NOT_RUN_BY_TRACK2",
+  "track2_interception": "NOT_RUN_BY_TRACK2",
+  "g4_anchor_status": "NO_EXTERNAL_ANCHOR",
+  "consumer_input_projection": {
+    "candidate_id": "CAND-E12V2-030",
+    "profile_id": "P-B04",
+    "mechanism_id": "RECEIVER_CONSUMER_BINDING",
+    "claim_ceiling": "TEST_ENV_ONLY",
+    "declared_claim_ceiling": "DESIGN_ONLY",
+    "owner_acceptance": "PENDING_OWNER",
+    "dual_promotion_allowed": false,
+    "authority_granted": false,
+    "release_eligible": false,
+    "formal_qualification": false,
+    "production_release": false,
+    "epistemic_state": "CANDIDATE",
+    "promotion_state": "CANDIDATE_ONLY",
+    "revision": 1,
+    "quotes_fingerprint": "b3be9a8d49d87b0277f01b2a5c4a405e35e73fb6744b7679221f519e0dbe4de7",
+    "policy_context": {
+      "creates_second_runtime": false,
+      "creates_second_registry": false,
+      "creates_second_scheduler": false,
+      "self_approves_release": false
+    },
+    "rights_context": {
+      "private_raw_embedded": false,
+      "rights_ref": "LOCAL_PINNED_SOURCE_TEST_ENV_ONLY",
+      "public_release": false
+    },
+    "revision_context": {
+      "overwrites_prior_record": false,
+      "parent_digest": null,
+      "atomic_pointer_update": true
+    },
+    "lineage_context": {
+      "typed_edges": [
+        {
+          "from": "source:P-B04",
+          "to": "CAND-E12V2-030",
+          "type": "supports_candidate"
+        }
+      ],
+      "reverse_stale_closure": true,
+      "revoked_lease_blocks_new_effects": true
+    },
+    "effect_context": {
+      "state": "NOT_APPLIED",
+      "unique_effect_id": true,
+      "readback_required": true,
+      "retry_on_unknown": false,
+      "safe_hold": true,
+      "retry_count": 0
+    },
+    "multi_kernel_context": {
+      "slots": [
+        {
+          "lease_id": "LEASE-P-B04",
+          "owner": "E12-TRACK2",
+          "receiver": "TRACK1_SHADOW_INTAKE"
+        }
+      ],
+      "slot_drift": false,
+      "multiple_writes": false,
+      "revoked_or_expired_blocked": true
+    },
+    "resource_context": {
+      "priority_order": [
+        "verified_profile",
+        "typed_deferral",
+        "research_only"
+      ],
+      "reservation_atomic": true,
+      "timeout_is_safe_hold": true,
+      "unknown_is_not_success": true,
+      "budget_units": 0
+    },
+    "federation_context": {
+      "local_autonomy": true,
+      "requires_receiver_admission": true,
+      "rights_union_forbidden": true,
+      "disconnected_scope": "NO_DEAL",
+      "no_global_omniscience_claim": true
+    },
+    "procedure_context": {
+      "initial_state": "OBSERVED",
+      "transitions": [
+        {
+          "from": "OBSERVED",
+          "to": "VERIFIED",
+          "guard": "span_digest_ok"
+        }
+      ],
+      "invariant": "candidate_never_grants_authority",
+      "compensation_is_not_undo": true,
+      "readback_observed": true
+    },
+    "math_context": {
+      "domain": "pinned_source_span",
+      "codomain": "typed_mechanism_candidate",
+      "assumptions": [
+        "source_bytes_match_open_pin",
+        "profile_is_verified_route"
+      ],
+      "qualification": "CANDIDATE",
+      "q_profile_isolation": true
+    },
+    "handoff_context": {
+      "ontology_version": "GEN2_ONTOLOGY_V3",
+      "authority_granted": false,
+      "mapped_types": [
+        "E12_DECODE_CANDIDATE"
+      ],
+      "ttl_seconds": 86400,
+      "track2_does_not_run_shadow": true
+    },
+    "evidence_context": {
+      "independent_sources": [
+        "pinned:P-B04",
+        "clause_library_sealed"
+      ],
+      "counterevidence_checked": true,
+      "strong_anchor": false
+    }
+  },
+  "generated_at_utc": "2026-12-28T16:06:00.896551Z",
+  "gate_version": "E12-TRACK2-SEMANTIC-GATE/2.0.0",
+  "supersedes": {
+    "prior_supply_manifest": "track2-e12-decode-2026-12-28/supply/SUPPLY-MANIFEST.json",
+    "prior_supply_manifest_sha256": "91d8eba53dc2be8405ff1f5e60c908e4e508582512f57d1d53fdca733cb6f20b",
+    "prior_supply_receipt_sha256": "a3ad863231c7f84fd9c5bdbc4dfe874affe526332d1ccdf228d5210cc9fca8e4",
+    "v1_preserved": true,
+    "v1_status_after_supersede": "SUPERSEDED_BY_V2",
+    "v1_shadow_usage_scope": "TRACK1_SHADOW_PIPELINE_SMOKE_ONLY"
+  }
+}

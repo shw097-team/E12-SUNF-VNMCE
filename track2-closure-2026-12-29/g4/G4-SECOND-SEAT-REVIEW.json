@@ -1,0 +1,191 @@
+{
+  "schema_version": 3,
+  "kind": "E12_TRACK2_G4_SECOND_SEAT_REVIEW_V3",
+  "generated_at_utc": "2026-12-29T01:39:08.000018Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "owner_acceptance": "PENDING_OWNER",
+  "route": "SEAT2_DIRECT_CLI",
+  "seat_id": "seat2-claude-code",
+  "formal_l3_checker_route": true,
+  "second_seat_direct_cli": true,
+  "independence_class": "SAME_MODEL_BOUNDED_DIRECT_SEAT",
+  "same_model_bounded": true,
+  "cross_family_independent": false,
+  "model_observed": "deepseek-v4.1-flash",
+  "model_usage_keys": [
+    "deepseek-v4.1-flash"
+  ],
+  "model_gate_pass": true,
+  "raw_path": "g4/G4-SECOND-SEAT-RAW.txt",
+  "raw_sha256": "0496b3e69f395dd9fbc2986af48d22f11c5a6c908ae3a4bf75e33580499e2556",
+  "session_id": "02a1ef9e-3a49-47e3-94ad-b280295a3eb4",
+  "reported_cost_usd": 0.452095,
+  "usage": {
+    "input_tokens": 61206,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 58880,
+    "output_tokens": 4665,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "permission_denials": [],
+  "review": {
+    "schema": "SEAT2_G4_ANCHOR_REVIEW_V3/1",
+    "model_id": "deepseek-v4.1-flash",
+    "strict_window": {
+      "start": "2026-11-01",
+      "end": "2026-12-28"
+    },
+    "mechanisms": [
+      {
+        "mechanism_id": "delegation_decay",
+        "anchor_decision": "NO_STRONG_ANCHOR_DESIGN_ONLY",
+        "qualified_candidates": [],
+        "rejected_candidates": [
+          {
+            "candidate_id": "DELEG-MACAROONS-NDSS-2014",
+            "reason": "T1 peer-reviewed but published 2014-02-22, outside strict window 2026-11-01..2026-12-28; also only partial-core attenuation and no cycle/no-composition coverage."
+          },
+          {
+            "candidate_id": "DELEG-WIMSE-DRAFT-04",
+            "reason": "Individual non-endorsed Internet-Draft with no IETF formal standing; explicitly not accepted as a T2 final standard despite in-window date and direct technical alignment."
+          },
+          {
+            "candidate_id": "DELEG-RFC8693-COUNTER",
+            "reason": "Official RFC but published 2020-01, outside strict window; countercheck only, nested act claims are informational and not enforcement."
+          },
+          {
+            "candidate_id": "DELEG-UCAN-SPEC-LOCAL",
+            "reason": "Undated local secondary digest of an open spec repo (T4/undated); primary not verified and in-window original publication not established."
+          },
+          {
+            "candidate_id": "DELEG-BISCUIT-SPEC-LOCAL",
+            "reason": "T3/T4 local secondary material, spec dated 2024, not T1/T2; local counterchecks list bearer-token and injection failure modes."
+          },
+          {
+            "candidate_id": "DELEG-ARXIV-COMPOSITION-PREPRINT",
+            "reason": "Non-peer-reviewed arXiv preprint used only as counterevidence; not acceptable as sole strong anchor."
+          },
+          {
+            "candidate_id": "DELEG-ARXIV-MEMORY-PERMISSION-PREPRINT",
+            "reason": "Non-peer-reviewed arXiv preprint used only as countercontext; not acceptable as strong anchor."
+          }
+        ],
+        "second_seat_reason": "No candidate qualifies under the strict standard and window: the only T1 anchor (Macaroons 2014) is out-of-window and partial-core; the in-window WIMSE draft-04 is an individual non-endorsed Internet-Draft and inadmissible; RFC 8693 is out-of-window countercheck; remaining sources are T3/T4, undated local secondary, or preprints. Mechanism remains design-only.",
+        "dual_promotion_allowed": false,
+        "owner_countersign": "PENDING_OWNER"
+      },
+      {
+        "mechanism_id": "permit_interception",
+        "anchor_decision": "NO_STRONG_ANCHOR_DESIGN_ONLY",
+        "qualified_candidates": [],
+        "rejected_candidates": [
+          {
+            "candidate_id": "PERMIT-OPENAI-GUARDRAILS-DOCS",
+            "reason": "T2 official vendor engineering documentation with strong core design alignment, but the page is undated (only retrieved 2026-12-28); original in-window publication is not established, so the strict window excludes it."
+          },
+          {
+            "candidate_id": "PERMIT-NIST-SP800-207",
+            "reason": "T2 government publication but published August 2020, outside strict window; also partial background at session/resource granularity, not per-tool effect checks."
+          },
+          {
+            "candidate_id": "PERMIT-ARXIV-AUDITABLE-AUTH-PREPRINT",
+            "reason": "Non-peer-reviewed arXiv preprint used only as countercheck; not acceptable as strong anchor."
+          },
+          {
+            "candidate_id": "PERMIT-ARXIV-INTERCEPTION-POINTS-PREPRINT",
+            "reason": "Non-peer-reviewed arXiv preprint, single-system countercheck; not acceptable as strong anchor."
+          },
+          {
+            "candidate_id": "PERMIT-ARXIV-MEMORY-PERMISSION-PREPRINT",
+            "reason": "Non-peer-reviewed arXiv preprint countercontext; not acceptable as strong anchor."
+          },
+          {
+            "candidate_id": "PERMIT-ARXIV-COMPOSITION-PREPRINT",
+            "reason": "Non-peer-reviewed arXiv preprint countercontext; not acceptable as strong anchor."
+          }
+        ],
+        "second_seat_reason": "No candidate qualifies under the strict window: the only core-aligned T2 source (OpenAI Guardrails/Approvals) is undated with no established original in-window publication; NIST SP 800-207 is 2020 and only partial background; the remaining sources are preprints. Mechanism remains design-only.",
+        "dual_promotion_allowed": false,
+        "owner_countersign": "PENDING_OWNER"
+      },
+      {
+        "mechanism_id": "effect_reconciliation",
+        "anchor_decision": "NO_STRONG_ANCHOR_DESIGN_ONLY",
+        "qualified_candidates": [],
+        "rejected_candidates": [
+          {
+            "candidate_id": "EFFECT-AWS-IDEMPOTENT-RETRIES-DOCS",
+            "reason": "T2 official vendor engineering documentation with strong core design alignment, but original publication date is undated and only update metadata og:updated_time 2026-12-16 exists; update-only evidence does not establish original in-window publication under the strict rule."
+          },
+          {
+            "candidate_id": "EFFECT-ARXIV-OPCP-PREPRINT",
+            "reason": "Non-peer-reviewed arXiv preprint with synthetic suppliers and no LLM; corroborating context only, not a strong anchor."
+          },
+          {
+            "candidate_id": "EFFECT-TEMPORAL-DOCS-LOCAL-LEAD",
+            "reason": "Undated local secondary digest, primary page not fetched, not verified T1/T2; in-window original publication not established."
+          }
+        ],
+        "second_seat_reason": "No candidate qualifies under the strict window: the AWS Builders' Library T2 document is update-only with undated original publication, and the only other aligned source is a preprint or undated local secondary digest. Mechanism remains design-only.",
+        "dual_promotion_allowed": false,
+        "owner_countersign": "PENDING_OWNER"
+      },
+      {
+        "mechanism_id": "evolution_eligibility",
+        "anchor_decision": "STRONG_ANCHOR_REFERENCE_ONLY",
+        "qualified_candidates": [
+          "EVOL-MDPI-DIGITAL-6040095"
+        ],
+        "rejected_candidates": [
+          {
+            "candidate_id": "EVOL-NATURE-MI-CASCADE-MISALIGNED",
+            "reason": "Local secondary digest, primary not fetched; misaligned with promotion-governance claim (reports autonomous skill creation, not no-self-promotion/independent acceptance)."
+          },
+          {
+            "candidate_id": "EVOL-ARXIV-FEEDBACK-FREE-PREPRINT",
+            "reason": "Non-peer-reviewed arXiv preprint; countercontext only."
+          },
+          {
+            "candidate_id": "EVOL-ARXIV-PROCESS-ADHERENCE-PREPRINT",
+            "reason": "Non-peer-reviewed arXiv preprint; countercontext only."
+          }
+        ],
+        "second_seat_reason": "EVOL-MDPI-DIGITAL-6040095 is T1 peer-reviewed, published 2026-11-30 inside the strict window, with direct core design alignment on lifecycle/verification gates before capability promotion, accountable institutional owner, independent review and revocation; countercheck completed with no fatal refutation. Limitations recorded (single-author, simulation plus one runtime agent, non-significant medium-budget result, no direct E12 three-tier separation or implementation proof). Reference only; not promotion or E12 proof.",
+        "dual_promotion_allowed": false,
+        "owner_countersign": "PENDING_OWNER"
+      }
+    ],
+    "summary": {
+      "mechanisms_total": 4,
+      "strong_reference_only": 1,
+      "no_strong_anchor": 3,
+      "dual_promotion_allowed_any": false
+    },
+    "notes": [
+      "Strict window 2026-11-01..2026-12-28 applied to original publication; undated or update-only sources excluded from strong-anchor qualification.",
+      "Qualified anchor is reference-only evidence; it does not prove E12 implementation, grant formal qualification, or permit dual promotion.",
+      "Owner countersign remains PENDING_OWNER for all four mechanisms."
+    ]
+  },
+  "limitations": [
+    "Same-model bounded direct seat, not cross-family independent.",
+    "Strict original G4 window 2026-11-01..2026-12-28 applied.",
+    "Even a qualified anchor is reference-only; no E12 implementation proof, formal qualification, or dual promotion."
+  ]
+}

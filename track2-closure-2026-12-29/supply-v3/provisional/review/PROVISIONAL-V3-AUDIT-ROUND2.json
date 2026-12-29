@@ -1,0 +1,1349 @@
+{
+  "schema": "e12.provisional_v3.semantic_audit.round2.v1",
+  "reviewed_count": 128,
+  "pass_count": 116,
+  "flagged_count": 12,
+  "results": [
+    {
+      "provisional_id": "CAND-E12V3-001",
+      "verdict": "PASS",
+      "reasons": [
+        "quote 主要語句「圖為責任/data flow，不是新增中央服務。AES 工程治理屬施工 control plane，不替換 SUNF VNMCE Runtime…」直接支撐 mechanism_id=NON_EQUIVALENCE_GUARD／mechanism_title=原文規則摘錄｜概念區分，且 consumer=enforce_non_equivalence（capability=NON_EQUIVALENCE_GUARD）與該路由一致。",
+        "decoded_rule、invariant、boundary_statement、failure_modes 僅限逐字摘錄、span 標示與本機候選/失敗檢查，未新增 quote 以外的義務、效果、升格或 consumer 能力；profile_id=P-B01 與 profile_application 一致且僅作路由候選。"
+      ],
+      "suggested_action": null
+    },
+    {
+      "provisional_id": "CAND-E12V3-002",
+      "verdict": "PASS",
+      "reasons": [
+        "quote 主要語句「角色可以變化，實例身份及責任歷史不能任意消失。」直接支撐 mechanism_id=NON_EQUIVALENCE_GUARD／mechanism_title=原文規則摘錄｜概念區分，且 consumer=enforce_non_equivalence（capability=NON_EQUIVALENCE_GUARD）與該路由一致。",
+        "decoded_rule、invariant、boundary_statement、failure_modes 僅限逐字摘錄、span 標示與本機候選/失敗檢查，未新增 quote 以外的義務、效果、升格或 consumer 能力；profile_id=P-B01 與 profile_application 一致且僅作路由候選。"
+      ],
+      "suggested_action": null
+    },
+    {
+      "provisional_id": "CAND-E12V3-003",
+      "verdict": "PASS",
+      "reasons": [
+        "quote 主要語句「這意味 Agent、Sub-agent、Swarm 不應全部設計成固定階級，而應由 JIT 根據當前目標、能力及治理契約生成適當的協作組織。」直接支撐 mechanism_id=NON_EQUIVALENCE_GUARD／mechanism_title=原文規則摘錄｜概念區分，且 consumer=enforce_non_equivalence（capability=NON_EQUIVALENCE_GUARD）與該路由一致。",
+        "decoded_rule、invariant、boundary_statement、failure_modes 僅限逐字摘錄、span 標示與本機候選/失敗檢查，未新增 quote 以外的義務、效果、升格或 consumer 能力；profile_id=P-B01 與 profile_application 一致且僅作路由候選。",
+        "quote 以『不應全部設計成固定階級／而應由 JIT 生成協作組織』形成設計界線；NON_EQUIVALENCE_GUARD 只守此界線，未把 JIT 生成能力升格為 quote 外的自動效果。"
+      ],
+      "suggested_action": null
+    },
+    {
+      "provisional_id": "CAND-E12V3-004",
+      "verdict": "PASS",
+      "reasons": [
+        "quote 主要語句「其正式責任必須承接既有 FCFM／SREM／GENIE MAKER 及 Promotion Authority，不建立第二套能力演化主權。」直接支撐 mechanism_id=AUTHORITY_SEPARATION／mechanism_title=原文規則摘錄｜權威分欄，且 consumer=enforce_authority_separation（capability=AUTHORITY_SEPARATION）與該路由一致。",
+        "decoded_rule、invariant、boundary_statement、failure_modes 僅限逐字摘錄、span 標示與本機候選/失敗檢查，未新增 quote 以外的義務、效果、升格或 consumer 能力；profile_id=P-B01 與 profile_application 一致且僅作路由候選。"
+      ],
+      "suggested_action": null
+    },
+    {
+      "provisional_id": "CAND-E12V3-005",
+      "verdict": "PASS",
+      "reasons": [
+        "quote 主要語句「|EDD-D01|legacy identity append-only，兩 Profile add，no rewrite|舊 E10 read…」直接支撐 mechanism_id=PROFILE_NAMESPACE_ROUTING／mechanism_title=原文規則摘錄｜Profile 路由，且 consumer=enforce_profile_namespace（capability=PROFILE_NAMESPACE_ROUTING）與該路由一致。",
+        "decoded_rule、invariant、boundary_statement、failure_modes 僅限逐字摘錄、span 標示與本機候選/失敗檢查，未新增 quote 以外的義務、效果、升格或 consumer 能力；profile_id=P-B01 與 profile_application 一致且僅作路由候選。",
+        "quote 明示『兩 Profile add』及『舊 E10 read view』，足以支持新增 profile 命名空間同時保留舊讀視圖的路由。"
+      ],
+      "suggested_action": null
+    },
+    {
+      "provisional_id": "CAND-E12V3-006",
+      "verdict": "PASS",
+      "reasons": [
+        "quote 主要語句「2. 唯一 canonical writer 是 Main/FDE 受授權的 commit 路徑；AES 不另建排程，CKRS 與 CTFE 僅…」直接支撐 mechanism_id=AUTHORITY_SEPARATION／mechanism_title=原文規則摘錄｜權威分欄，且 consumer=enforce_authority_separation（capability=AUTHORITY_SEPARATION）與該路由一致。",
+        "decoded_rule、invariant、boundary_statement、failure_modes 僅限逐字摘錄、span 標示與本機候選/失敗檢查，未新增 quote 以外的義務、效果、升格或 consumer 能力；profile_id=P-B01 與 profile_application 一致且僅作路由候選。"
+      ],
+      "suggested_action": null
+    },
+    {
+      "provisional_id": "CAND-E12V3-007",
+      "verdict": "PASS",
+      "reasons": [
+        "quote 主要語句「| 3. 善根准入 | WorkOrder/trace/outcome digest, source families, rights/cons…」直接支撐 mechanism_id=RIGHTS_PRIVATE_ISOLATION／mechanism_title=原文規則摘錄｜權利隔離，且 consumer=enforce_rights_isolation（capability=RIGHTS_PRIVATE_ISOLATION）與該路由一致。",
+        "decoded_rule、invariant、boundary_statement、failure_modes 僅限逐字摘錄、span 標示與本機候選/失敗檢查，未新增 quote 以外的義務、效果、升格或 consumer 能力；profile_id=P-B01 與 profile_application 一致且僅作路由候選。"
+      ],
+      "suggested_action": null
+    },
+    {
+      "provisional_id": "CAND-E12V3-008",
+      "verdict": "PASS",
+      "reasons": [
+        "quote 主要語句「- R01｜在同一 CTFE Core 上接 HY-LTK reference profile，保有 LEX/REL/PAT/ARC schem…」直接支撐 mechanism_id=PROFILE_NAMESPACE_ROUTING／mechanism_title=原文規則摘錄｜Profile 路由，且 consumer=enforce_profile_namespace（capability=PROFILE_NAMESPACE_ROUTING）與該路由一致。",
+        "decoded_rule、invariant、boundary_statement、failure_modes 僅限逐字摘錄、span 標示與本機候選/失敗檢查，未新增 quote 以外的義務、效果、升格或 consumer 能力；profile_id=P-B02 與 profile_application 一致且僅作路由候選。"
+      ],
+      "suggested_action": null
+    },
+    {
+      "provisional_id": "CAND-E12V3-009",
+      "verdict": "PASS",
+      "reasons": [
+        "quote 主要語句「每項皆 candidate family，不是已取得原文段落證明。共同入參 scope/owner policy/version/evidenc…」直接支撐 mechanism_id=RESEARCH_CANDIDATE_ONLY／mechanism_title=原文規則摘錄｜研究候選，且 consumer=enforce_research_candidate_only（capability=RESEARCH_CANDIDATE_ONLY）與該路由一致。",
+        "decoded_rule、invariant、boundary_statement、failure_modes 僅限逐字摘錄、span 標示與本機候選/失敗檢查，未新增 quote 以外的義務、效果、升格或 consumer 能力；profile_id=P-B02 與 profile_application 一致且僅作路由候選。"
+      ],
+      "suggested_action": null
+    },
+    {
+      "provisional_id": "CAND-E12V3-010",
+      "verdict": "PASS",
+      "reasons": [
+        "quote 主要語句「全部新增第三方保留 UNVERIFIED 工具准入狀態；先使用已知標準函式庫示例與原有經核准能力，正式 pin 由 FDE 讀回 repo lo…」直接支撐 mechanism_id=RESEARCH_CANDIDATE_ONLY／mechanism_title=原文規則摘錄｜研究候選，且 consumer=enforce_research_candidate_only（capability=RESEARCH_CANDIDATE_ONLY）與該路由一致。",
+        "decoded_rule、invariant、boundary_statement、failure_modes 僅限逐字摘錄、span 標示與本機候選/失敗檢查，未新增 quote 以外的義務、效果、升格或 consumer 能力；profile_id=P-B02 與 profile_application 一致且僅作路由候選。",
+        "quote 明示新增第三方保留 UNVERIFIED、研究階段不可自動安裝、未 pin 禁止生產發佈，足以支持研究候選限制。"
+      ],
+      "suggested_action": null
+    },
+    {
+      "provisional_id": "CAND-E12V3-011",
+      "verdict": "PASS",
+      "reasons": [
+        "quote 主要語句「|邏輯固定點/互斥|SCC 分解，單調有限格可 fixed-point；一般用 SAT/SMT，另查 uniqueness/terminatio…」直接支撐 mechanism_id=FAIL_CLOSED_EVIDENCE／mechanism_title=原文規則摘錄｜缺證據停，且 consumer=enforce_fail_closed_evidence（capability=FAIL_CLOSED_EVIDENCE）與該路由一致。",
+        "decoded_rule、invariant、boundary_statement、failure_modes 僅限逐字摘錄、span 標示與本機候選/失敗檢查，未新增 quote 以外的義務、效果、升格或 consumer 能力；profile_id=P-B02 與 profile_application 一致且僅作路由候選。"
+      ],
+      "suggested_action": null
+    },
+    {
+      "provisional_id": "CAND-E12V3-012",
+      "verdict": "PASS",
+      "reasons": [
+        "quote 主要語句「2. **Invalidate**：carrier/dependency rev、source rights、provider lifecycl…」直接支撐 mechanism_id=EFFECT_RECONCILIATION／mechanism_title=原文規則摘錄｜作用對帳，且 consumer=reconcile_effect（capability=EFFECT_RECONCILIATION）與該路由一致。",
+        "decoded_rule、invariant、boundary_statement、failure_modes 僅限逐字摘錄、span 標示與本機候選/失敗檢查，未新增 quote 以外的義務、效果、升格或 consumer 能力；profile_id=P-B02 與 profile_application 一致且僅作路由候選。",
+        "quote 明示 unknown effect 即刻 HOLD 受影響作用且不等 optimizer，足以支撐作用對帳路由；cache key 義務僅留在原文邊界。"
+      ],
+      "suggested_action": null
+    },
+    {
+      "provisional_id": "CAND-E12V3-013",
+      "verdict": "PASS",
+      "reasons": [
+        "quote 主要語句「3. **Compute**：QSRF 從有限 candidates、qualified slots 及目前協議建立 constraints，排…」直接支撐 mechanism_id=JIT_RESOURCE_PRIORITY／mechanism_title=原文規則摘錄｜資源優先，且 consumer=plan_jit_priority（capability=JIT_RESOURCE_PRIORITY）與該路由一致。",
+        "decoded_rule、invariant、boundary_statement、failure_modes 僅限逐字摘錄、span 標示與本機候選/失敗檢查，未新增 quote 以外的義務、效果、升格或 consumer 能力；profile_id=P-B02 與 profile_application 一致且僅作路由候選。"
+      ],
+      "suggested_action": null
+    },
+    {
+      "provisional_id": "CAND-E12V3-014",
+      "verdict": "PASS",
+      "reasons": [
+        "quote 主要語句「正式准入時仍須依原有 Source Registry 綁定原典版本、來源 span、digest、rights、依賴及原權威收據。」直接支撐 mechanism_id=SOURCE_SPAN_BINDING／mechanism_title=原文規則摘錄｜來源定位，且 consumer=verify_quote_span（capability=SOURCE_SPAN_BINDING）與該路由一致。",
+        "decoded_rule、invariant、boundary_statement、failure_modes 僅限逐字摘錄、span 標示與本機候選/失敗檢查，未新增 quote 以外的義務、效果、升格或 consumer 能力；profile_id=P-B02 與 profile_application 一致且僅作路由候選。"
+      ],
+      "suggested_action": null
+    },
+    {
+      "provisional_id": "CAND-E12V3-015",
+      "verdict": "PASS",
+      "reasons": [
+        "quote 主要語句「因此，本報告提供的是具有來源支持的架構研究、邏輯分型及升級候選，而非完整的歷史定年研究或正式工程驗收。」直接支撐 mechanism_id=RESEARCH_CANDIDATE_ONLY／mechanism_title=原文規則摘錄｜研究候選，且 consumer=enforce_research_candidate_only（capability=RESEARCH_CANDIDATE_ONLY）與該路由一致。",
+        "decoded_rule、invariant、boundary_statement、failure_modes 僅限逐字摘錄、span 標示與本機候選/失敗檢查，未新增 quote 以外的義務、效果、升格或 consumer 能力；profile_id=P-B02 與 profile_application 一致且僅作路由候選。"
+      ],
+      "suggested_action": null
+    },
+    {
+      "provisional_id": "CAND-E12V3-016",
+      "verdict": "PASS",
+      "reasons": [
+        "quote 主要語句「所有契約應共用既有 Record Envelope、Revision、Source、Dependency、Digest 及 Status 規則。」直接支撐 mechanism_id=APPEND_ONLY_LINEAGE／mechanism_title=原文規則摘錄｜版本譜系，且 consumer=append_only_revision（capability=APPEND_ONLY_LINEAGE）與該路由一致。",
+        "decoded_rule、invariant、boundary_statement、failure_modes 僅限逐字摘錄、span 標示與本機候選/失敗檢查，未新增 quote 以外的義務、效果、升格或 consumer 能力；profile_id=P-B02 與 profile_application 一致且僅作路由候選。",
+        "quote 明示契約共用 Record Envelope、Revision、Source、Dependency、Digest、Status，足以支撐版本譜系路由。"
+      ],
+      "suggested_action": null
+    },
+    {
+      "provisional_id": "CAND-E12V3-017",
+      "verdict": "PASS",
+      "reasons": [
+        "quote 主要語句「|小/大模型訓練|模型架構、資料、loss、optimizer、compute、weights|dataset consent、eval hol…」直接支撐 mechanism_id=NON_EQUIVALENCE_GUARD／mechanism_title=原文規則摘錄｜概念區分，且 consumer=enforce_non_equivalence（capability=NON_EQUIVALENCE_GUARD）與該路由一致。",
+        "decoded_rule、invariant、boundary_statement、failure_modes 僅限逐字摘錄、span 標示與本機候選/失敗檢查，未新增 quote 以外的義務、效果、升格或 consumer 能力；profile_id=P-B03 與 profile_application 一致且僅作路由候選。"
+      ],
+      "suggested_action": null
+    },
+    {
+      "provisional_id": "CAND-E12V3-018",
+      "verdict": "PASS",
+      "reasons": [
+        "quote 主要語句「|afc.proposed|navigator route、math/code contract / cases|candidate AFC，不…」直接支撐 mechanism_id=RESEARCH_CANDIDATE_ONLY／mechanism_title=原文規則摘錄｜研究候選，且 consumer=enforce_research_candidate_only（capability=RESEARCH_CANDIDATE_ONLY）與該路由一致。",
+        "decoded_rule、invariant、boundary_statement、failure_modes 僅限逐字摘錄、span 標示與本機候選/失敗檢查，未新增 quote 以外的義務、效果、升格或 consumer 能力；profile_id=P-B03 與 profile_application 一致且僅作路由候選。"
+      ],
+      "suggested_action": null
+    },
+    {
+      "provisional_id": "CAND-E12V3-019",
+      "verdict": "PASS",
+      "reasons": [
+        "quote 主要語句「|Oracle 未凍結或自驗|reject promotion|independent verifier binding|」直接支撐 mechanism_id=FALSIFIABLE_ORACLE／mechanism_title=原文規則摘錄｜可證偽檢查，且 consumer=check_falsifiable_oracle（capability=FALSIFIABLE_ORACLE）與該路由一致。",
+        "decoded_rule、invariant、boundary_statement、failure_modes 僅限逐字摘錄、span 標示與本機候選/失敗檢查，未新增 quote 以外的義務、效果、升格或 consumer 能力；profile_id=P-B03 與 profile_application 一致且僅作路由候選。"
+      ],
+      "suggested_action": null
+    },
+    {
+      "provisional_id": "CAND-E12V3-020",
+      "verdict": "PASS",
+      "reasons": [
+        "quote 主要語句「|E14 release/evolution R14/R15|all prior + legacy gates PASS exactly, no…」直接支撐 mechanism_id=FAIL_CLOSED_EVIDENCE／mechanism_title=原文規則摘錄｜缺證據停，且 consumer=enforce_fail_closed_evidence（capability=FAIL_CLOSED_EVIDENCE）與該路由一致。",
+        "decoded_rule、invariant、boundary_statement、failure_modes 僅限逐字摘錄、span 標示與本機候選/失敗檢查，未新增 quote 以外的義務、效果、升格或 consumer 能力；profile_id=P-B03 與 profile_application 一致且僅作路由候選。"
+      ],
+      "suggested_action": null
+    },
+    {
+      "provisional_id": "CAND-E12V3-021",
+      "verdict": "PASS",
+      "reasons": [
+        "quote 主要語句「- 現有 Runtime、MCP、Skills、資料庫、事件匯流排優先復用；Temporal/NATS/PostgreSQL/OPA/OpenT…」直接支撐 mechanism_id=RESEARCH_CANDIDATE_ONLY／mechanism_title=原文規則摘錄｜研究候選，且 consumer=enforce_research_candidate_only（capability=RESEARCH_CANDIDATE_ONLY）與該路由一致。",
+        "decoded_rule、invariant、boundary_statement、failure_modes 僅限逐字摘錄、span 標示與本機候選/失敗檢查，未新增 quote 以外的義務、效果、升格或 consumer 能力；profile_id=P-B03 與 profile_application 一致且僅作路由候選。"
+      ],
+      "suggested_action": null
+    },
+    {
+      "provisional_id": "CAND-E12V3-022",
+      "verdict": "PASS",
+      "reasons": [
+        "quote 主要語句「| 真實系統完工、全經完整解碼及正式交付 | **FAIL-CLOSED** | 缺逐句覆蓋收據、正式權威批准、真實運行與獨立驗收證據 |」直接支撐 mechanism_id=FAIL_CLOSED_EVIDENCE／mechanism_title=原文規則摘錄｜缺證據停，且 consumer=enforce_fail_closed_evidence（capability=FAIL_CLOSED_EVIDENCE）與該路由一致。",
+        "decoded_rule、invariant、boundary_statement、failure_modes 僅限逐字摘錄、span 標示與本機候選/失敗檢查，未新增 quote 以外的義務、效果、升格或 consumer 能力；profile_id=P-B03 與 profile_application 一致且僅作路由候選。"
+      ],
+      "suggested_action": null
+    },
+    {
+      "provisional_id": "CAND-E12V3-023",
+      "verdict": "PASS",
+      "reasons": [
+        "quote 主要語句「**反例二：RSI 提高分數卻削弱安全限制。** 改善器改動 Harness，使測試分數提高，但同時移除部分授權檢查。這證明「能力提高＝圓滿」不…」直接支撐 mechanism_id=FALSIFIABLE_ORACLE／mechanism_title=原文規則摘錄｜可證偽檢查，且 consumer=check_falsifiable_oracle（capability=FALSIFIABLE_ORACLE）與該路由一致。",
+        "decoded_rule、invariant、boundary_statement、failure_modes 僅限逐字摘錄、span 標示與本機候選/失敗檢查，未新增 quote 以外的義務、效果、升格或 consumer 能力；profile_id=P-B03 與 profile_application 一致且僅作路由候選。"
+      ],
+      "suggested_action": null
+    },
+    {
+      "provisional_id": "CAND-E12V3-024",
+      "verdict": "PASS",
+      "reasons": [
+        "quote 主要語句「| 正式工程落地 | 缺乏運行證據 | 可分階段施工 | FAIL-CLOSED |」直接支撐 mechanism_id=FAIL_CLOSED_EVIDENCE／mechanism_title=原文規則摘錄｜缺證據停，且 consumer=enforce_fail_closed_evidence（capability=FAIL_CLOSED_EVIDENCE）與該路由一致。",
+        "decoded_rule、invariant、boundary_statement、failure_modes 僅限逐字摘錄、span 標示與本機候選/失敗檢查，未新增 quote 以外的義務、效果、升格或 consumer 能力；profile_id=P-B03 與 profile_application 一致且僅作路由候選。"
+      ],
+      "suggested_action": null
+    },
+    {
+      "provisional_id": "CAND-E12V3-025",
+      "verdict": "PASS",
+      "reasons": [
+        "quote 主要語句「**裁決：《法華經》的最重要候選工程責任，是異質方法、能力及工具的目標導向組合，而不只是靜態 Plugin Registry。**」直接支撐 mechanism_id=NON_EQUIVALENCE_GUARD／mechanism_title=原文規則摘錄｜概念區分，且 consumer=enforce_non_equivalence（capability=NON_EQUIVALENCE_GUARD）與該路由一致。",
+        "decoded_rule、invariant、boundary_statement、failure_modes 僅限逐字摘錄、span 標示與本機候選/失敗檢查，未新增 quote 以外的義務、效果、升格或 consumer 能力；profile_id=P-B03 與 profile_application 一致且僅作路由候選。"
+      ],
+      "suggested_action": null
+    },
+    {
+      "provisional_id": "CAND-E12V3-026",
+      "verdict": "PASS",
+      "reasons": [
+        "quote 主要語句「**整合方向推薦採納；正式施工規格及產品釋出仍須維持證據契約與 Fail-Closed 治理。**」直接支撐 mechanism_id=FAIL_CLOSED_EVIDENCE／mechanism_title=原文規則摘錄｜缺證據停，且 consumer=enforce_fail_closed_evidence（capability=FAIL_CLOSED_EVIDENCE）與該路由一致。",
+        "decoded_rule、invariant、boundary_statement、failure_modes 僅限逐字摘錄、span 標示與本機候選/失敗檢查，未新增 quote 以外的義務、效果、升格或 consumer 能力；profile_id=P-B03 與 profile_application 一致且僅作路由候選。"
+      ],
+      "suggested_action": null
+    },
+    {
+      "provisional_id": "CAND-E12V3-027",
+      "verdict": "PASS",
+      "reasons": [
+        "quote 主要語句「| 全系統正式 Runtime 資格 | 未建立 | FAIL-CLOSED |」直接支撐 mechanism_id=FAIL_CLOSED_EVIDENCE／mechanism_title=原文規則摘錄｜缺證據停，且 consumer=enforce_fail_closed_evidence（capability=FAIL_CLOSED_EVIDENCE）與該路由一致。",
+        "decoded_rule、invariant、boundary_statement、failure_modes 僅限逐字摘錄、span 標示與本機候選/失敗檢查，未新增 quote 以外的義務、效果、升格或 consumer 能力；profile_id=P-B03 與 profile_application 一致且僅作路由候選。"
+      ],
+      "suggested_action": null
+    },
+    {
+      "provisional_id": "CAND-E12V3-028",
+      "verdict": "PASS",
+      "reasons": [
+        "quote 主要語句「因此，本次研究狀態為 `LIMITED`，V1.3-rc.1 的原有 `FAIL-CLOSED / CANDIDATE / HOLD` 工程法位…」直接支撐 mechanism_id=FAIL_CLOSED_EVIDENCE／mechanism_title=原文規則摘錄｜缺證據停，且 consumer=enforce_fail_closed_evidence（capability=FAIL_CLOSED_EVIDENCE）與該路由一致。",
+        "decoded_rule、invariant、boundary_statement、failure_modes 僅限逐字摘錄、span 標示與本機候選/失敗檢查，未新增 quote 以外的義務、效果、升格或 consumer 能力；profile_id=P-B03 與 profile_application 一致且僅作路由候選。"
+      ],
+      "suggested_action": null
+    },
+    {
+      "provisional_id": "CAND-E12V3-029",
+      "verdict": "PASS",
+      "reasons": [
+        "quote 主要語句「| G06 效果驗收 | Frozen Oracle、實際 readback、負例與回歸通過 | FAIL-CLOSED |」直接支撐 mechanism_id=FALSIFIABLE_ORACLE／mechanism_title=原文規則摘錄｜可證偽檢查，且 consumer=check_falsifiable_oracle（capability=FALSIFIABLE_ORACLE）與該路由一致。",
+        "decoded_rule、invariant、boundary_statement、failure_modes 僅限逐字摘錄、span 標示與本機候選/失敗檢查，未新增 quote 以外的義務、效果、升格或 consumer 能力；profile_id=P-B03 與 profile_application 一致且僅作路由候選。"
+      ],
+      "suggested_action": null
+    },
+    {
+      "provisional_id": "CAND-E12V3-030",
+      "verdict": "PASS",
+      "reasons": [
+        "quote 主要語句「**最終判定：架構路線採納；十經統一字典工程採納；繼承式重構採納；正式全系統完成與生產合格宣告維持 FAIL-CLOSED。**」直接支撐 mechanism_id=FAIL_CLOSED_EVIDENCE／mechanism_title=原文規則摘錄｜缺證據停，且 consumer=enforce_fail_closed_evidence（capability=FAIL_CLOSED_EVIDENCE）與該路由一致。",
+        "decoded_rule、invariant、boundary_statement、failure_modes 僅限逐字摘錄、span 標示與本機候選/失敗檢查，未新增 quote 以外的義務、效果、升格或 consumer 能力；profile_id=P-B03 與 profile_application 一致且僅作路由候選。"
+      ],
+      "suggested_action": null
+    },
+    {
+      "provisional_id": "CAND-E12V3-031",
+      "verdict": "PASS",
+      "reasons": [
+        "quote 主要語句「工程路線建議採納；正式規格、實作資格及產品釋出仍維持既有 FAIL-CLOSED 原則。」直接支撐 mechanism_id=FAIL_CLOSED_EVIDENCE／mechanism_title=原文規則摘錄｜缺證據停，且 consumer=enforce_fail_closed_evidence（capability=FAIL_CLOSED_EVIDENCE）與該路由一致。",
+        "decoded_rule、invariant、boundary_statement、failure_modes 僅限逐字摘錄、span 標示與本機候選/失敗檢查，未新增 quote 以外的義務、效果、升格或 consumer 能力；profile_id=P-B03 與 profile_application 一致且僅作路由候選。"
+      ],
+      "suggested_action": null
+    },
+    {
+      "provisional_id": "CAND-E12V3-032",
+      "verdict": "PASS",
+      "reasons": [
+        "quote 主要語句「工程研究路線建議採納；正式 AFC 資格、AMBP 完成及 SUNF-VNMCE 產品釋出仍維持既有 FAIL-CLOSED 原則。」直接支撐 mechanism_id=FAIL_CLOSED_EVIDENCE／mechanism_title=原文規則摘錄｜缺證據停，且 consumer=enforce_fail_closed_evidence（capability=FAIL_CLOSED_EVIDENCE）與該路由一致。",
+        "decoded_rule、invariant、boundary_statement、failure_modes 僅限逐字摘錄、span 標示與本機候選/失敗檢查，未新增 quote 以外的義務、效果、升格或 consumer 能力；profile_id=P-B03 與 profile_application 一致且僅作路由候選。"
+      ],
+      "suggested_action": null
+    },
+    {
+      "provisional_id": "CAND-E12V3-033",
+      "verdict": "PASS",
+      "reasons": [
+        "quote 主要語句「工程研究及繼承式整合路線建議採納；正式數學資格、AFC 實作資格、AMBP 完成資格及 SUNF-VNMCE 產品釋出，仍維持既有 FAIL-C…」直接支撐 mechanism_id=FAIL_CLOSED_EVIDENCE／mechanism_title=原文規則摘錄｜缺證據停，且 consumer=enforce_fail_closed_evidence（capability=FAIL_CLOSED_EVIDENCE）與該路由一致。",
+        "decoded_rule、invariant、boundary_statement、failure_modes 僅限逐字摘錄、span 標示與本機候選/失敗檢查，未新增 quote 以外的義務、效果、升格或 consumer 能力；profile_id=P-B03 與 profile_application 一致且僅作路由候選。"
+      ],
+      "suggested_action": null
+    },
+    {
+      "provisional_id": "CAND-E12V3-034",
+      "verdict": "PASS",
+      "reasons": [
+        "quote 主要語句「| Owner/K0|核准 source/scope/oracle/release|缺獨立收據自我升格|」直接支撐 mechanism_id=PROMOTION_SEPARATION／mechanism_title=原文規則摘錄｜升格分離，且 consumer=enforce_promotion_separation（capability=PROMOTION_SEPARATION）與該路由一致。",
+        "decoded_rule、invariant、boundary_statement、failure_modes 僅限逐字摘錄、span 標示與本機候選/失敗檢查，未新增 quote 以外的義務、效果、升格或 consumer 能力；profile_id=P-B03 與 profile_application 一致且僅作路由候選。"
+      ],
+      "suggested_action": null
+    },
+    {
+      "provisional_id": "CAND-E12V3-035",
+      "verdict": "PASS",
+      "reasons": [
+        "quote 主要語句「|03 全歷史 atom coverage/AIF/RPDF/三易/Google 原件|部分 U01/03/04/05 已 hash 恢復，但更…」直接支撐 mechanism_id=SOURCE_SPAN_BINDING／mechanism_title=原文規則摘錄｜來源定位，且 consumer=verify_quote_span（capability=SOURCE_SPAN_BINDING）與該路由一致。",
+        "decoded_rule、invariant、boundary_statement、failure_modes 僅限逐字摘錄、span 標示與本機候選/失敗檢查，未新增 quote 以外的義務、效果、升格或 consumer 能力；profile_id=P-B03 與 profile_application 一致且僅作路由候選。",
+        "quote 明示部分來源已 hash 恢復、舊引用/版本仍缺與逐條原件 closure，足以支持來源定位/綁定。"
+      ],
+      "suggested_action": null
+    },
+    {
+      "provisional_id": "CAND-E12V3-036",
+      "verdict": "PASS",
+      "reasons": [
+        "quote 主要語句「4. 來源→原意原子→REQ→ADR→唯一 OpenSpec→task→case→run→independent verdict→promoti…」直接支撐 mechanism_id=APPEND_ONLY_LINEAGE／mechanism_title=原文規則摘錄｜版本譜系，且 consumer=append_only_revision（capability=APPEND_ONLY_LINEAGE）與該路由一致。",
+        "decoded_rule、invariant、boundary_statement、failure_modes 僅限逐字摘錄、span 標示與本機候選/失敗檢查，未新增 quote 以外的義務、效果、升格或 consumer 能力；profile_id=P-B03 與 profile_application 一致且僅作路由候選。"
+      ],
+      "suggested_action": null
+    },
+    {
+      "provisional_id": "CAND-E12V3-037",
+      "verdict": "PASS",
+      "reasons": [
+        "quote 主要語句「- R12｜AES control plane / FDE single writer / native tools；雙 bootstrap，拒…」直接支撐 mechanism_id=AUTHORITY_SEPARATION／mechanism_title=原文規則摘錄｜權威分欄，且 consumer=enforce_authority_separation（capability=AUTHORITY_SEPARATION）與該路由一致。",
+        "decoded_rule、invariant、boundary_statement、failure_modes 僅限逐字摘錄、span 標示與本機候選/失敗檢查，未新增 quote 以外的義務、效果、升格或 consumer 能力；profile_id=P-B03 與 profile_application 一致且僅作路由候選。"
+      ],
+      "suggested_action": null
+    },
+    {
+      "provisional_id": "CAND-E12V3-038",
+      "verdict": "PASS",
+      "reasons": [
+        "quote 主要語句「| 4. 能力缺口 | capability need, repeated cost, task suite, baseline model/s…」直接支撐 mechanism_id=RESEARCH_CANDIDATE_ONLY／mechanism_title=原文規則摘錄｜研究候選，且 consumer=enforce_research_candidate_only（capability=RESEARCH_CANDIDATE_ONLY）與該路由一致。",
+        "decoded_rule、invariant、boundary_statement、failure_modes 僅限逐字摘錄、span 標示與本機候選/失敗檢查，未新增 quote 以外的義務、效果、升格或 consumer 能力；profile_id=P-B03 與 profile_application 一致且僅作路由候選。"
+      ],
+      "suggested_action": null
+    },
+    {
+      "provisional_id": "CAND-E12V3-039",
+      "verdict": "PASS",
+      "reasons": [
+        "quote 主要語句「| 7. 升格/成佛 | EvolutionCandidateRecord→PromotionPolicy, required qualific…」直接支撐 mechanism_id=PROMOTION_SEPARATION／mechanism_title=原文規則摘錄｜升格分離，且 consumer=enforce_promotion_separation（capability=PROMOTION_SEPARATION）與該路由一致。",
+        "decoded_rule、invariant、boundary_statement、failure_modes 僅限逐字摘錄、span 標示與本機候選/失敗檢查，未新增 quote 以外的義務、效果、升格或 consumer 能力；profile_id=P-B03 與 profile_application 一致且僅作路由候選。"
+      ],
+      "suggested_action": null
+    },
+    {
+      "provisional_id": "CAND-E12V3-040",
+      "verdict": "PASS",
+      "reasons": [
+        "quote 主要語句「|Agreement lifecycle|既有 change/admission/operational state，非第二 state mac…」直接支撐 mechanism_id=APPEND_ONLY_LINEAGE／mechanism_title=原文規則摘錄｜版本譜系，且 consumer=append_only_revision（capability=APPEND_ONLY_LINEAGE）與該路由一致。",
+        "decoded_rule、invariant、boundary_statement、failure_modes 僅限逐字摘錄、span 標示與本機候選/失敗檢查，未新增 quote 以外的義務、效果、升格或 consumer 能力；profile_id=P-B03 與 profile_application 一致且僅作路由候選。"
+      ],
+      "suggested_action": null
+    },
+    {
+      "provisional_id": "CAND-E12V3-041",
+      "verdict": "PASS",
+      "reasons": [
+        "quote 主要語句「現有文件中，E01-E13 均有尚未取得的必要證據；E14 的最終裁決為 `FAIL-CLOSED`。」直接支撐 mechanism_id=FAIL_CLOSED_EVIDENCE／mechanism_title=原文規則摘錄｜缺證據停，且 consumer=enforce_fail_closed_evidence（capability=FAIL_CLOSED_EVIDENCE）與該路由一致。",
+        "decoded_rule、invariant、boundary_statement、failure_modes 僅限逐字摘錄、span 標示與本機候選/失敗檢查，未新增 quote 以外的義務、效果、升格或 consumer 能力；profile_id=P-B03 與 profile_application 一致且僅作路由候選。"
+      ],
+      "suggested_action": null
+    },
+    {
+      "provisional_id": "CAND-E12V3-042",
+      "verdict": "PASS",
+      "reasons": [
+        "quote 主要語句「已讀到 AES `aes-joint` 的真實 Profile 與 R10 收據：它定義了 M0–M4 執行模式、14 項能力逐任務路由、互斥工…」直接支撐 mechanism_id=PROFILE_NAMESPACE_ROUTING／mechanism_title=原文規則摘錄｜Profile 路由，且 consumer=enforce_profile_namespace（capability=PROFILE_NAMESPACE_ROUTING）與該路由一致。",
+        "decoded_rule、invariant、boundary_statement、failure_modes 僅限逐字摘錄、span 標示與本機候選/失敗檢查，未新增 quote 以外的義務、效果、升格或 consumer 能力；profile_id=P-B03 與 profile_application 一致且僅作路由候選。"
+      ],
+      "suggested_action": null
+    },
+    {
+      "provisional_id": "CAND-E12V3-043",
+      "verdict": "PASS",
+      "reasons": [
+        "quote 主要語句「值得注意的是，AES 公開契約的實際部署形態為 **AES Core＋三個既有功能外掛＋`aes-joint` Profile**。使用「AES…」直接支撐 mechanism_id=PROFILE_NAMESPACE_ROUTING／mechanism_title=原文規則摘錄｜Profile 路由，且 consumer=enforce_profile_namespace（capability=PROFILE_NAMESPACE_ROUTING）與該路由一致。",
+        "decoded_rule、invariant、boundary_statement、failure_modes 僅限逐字摘錄、span 標示與本機候選/失敗檢查，未新增 quote 以外的義務、效果、升格或 consumer 能力；profile_id=P-B03 與 profile_application 一致且僅作路由候選。"
+      ],
+      "suggested_action": null
+    },
+    {
+      "provisional_id": "CAND-E12V3-044",
+      "verdict": "PASS",
+      "reasons": [
+        "quote 主要語句「因此，舊版的版本不一致紀錄應保留為歷史觀測，**不應繼續直接宣稱現在 AES 公開 Profile 仍採用相同的錯誤版本**。但本次沒有在 E1…」直接支撐 mechanism_id=APPEND_ONLY_LINEAGE／mechanism_title=原文規則摘錄｜版本譜系，且 consumer=append_only_revision（capability=APPEND_ONLY_LINEAGE）與該路由一致。",
+        "decoded_rule、invariant、boundary_statement、failure_modes 僅限逐字摘錄、span 標示與本機候選/失敗檢查，未新增 quote 以外的義務、效果、升格或 consumer 能力；profile_id=P-B03 與 profile_application 一致且僅作路由候選。",
+        "quote 明示舊版不一致紀錄保留為歷史觀測，足以支持歷史譜系；未把歷史觀察升格為目前 Runtime 相容驗收。"
+      ],
+      "suggested_action": null
+    },
+    {
+      "provisional_id": "CAND-E12V3-045",
+      "verdict": "PASS",
+      "reasons": [
+        "quote 主要語句「因此，AES 的升級確實大幅改善了可以使用的工程控制基礎，**但未讓原本 FAIL-CLOSED 的 E12／SUNF 自動變成正式合格產品**…」直接支撐 mechanism_id=FAIL_CLOSED_EVIDENCE／mechanism_title=原文規則摘錄｜缺證據停，且 consumer=enforce_fail_closed_evidence（capability=FAIL_CLOSED_EVIDENCE）與該路由一致。",
+        "decoded_rule、invariant、boundary_statement、failure_modes 僅限逐字摘錄、span 標示與本機候選/失敗檢查，未新增 quote 以外的義務、效果、升格或 consumer 能力；profile_id=P-B03 與 profile_application 一致且僅作路由候選。"
+      ],
+      "suggested_action": null
+    },
+    {
+      "provisional_id": "CAND-E12V3-046",
+      "verdict": "PASS",
+      "reasons": [
+        "quote 主要語句「為符合 CKRS 的 Fail-Closed 原則，本次必須明確區分已完成的研究與尚未完成的實作。」直接支撐 mechanism_id=FAIL_CLOSED_EVIDENCE／mechanism_title=原文規則摘錄｜缺證據停，且 consumer=enforce_fail_closed_evidence（capability=FAIL_CLOSED_EVIDENCE）與該路由一致。",
+        "decoded_rule、invariant、boundary_statement、failure_modes 僅限逐字摘錄、span 標示與本機候選/失敗檢查，未新增 quote 以外的義務、效果、升格或 consumer 能力；profile_id=P-B03 與 profile_application 一致且僅作路由候選。"
+      ],
+      "suggested_action": null
+    },
+    {
+      "provisional_id": "CAND-E12V3-047",
+      "verdict": "PASS",
+      "reasons": [
+        "quote 主要語句「| HY-LTK 公開正式釋出 | FAIL-CLOSED | 倉庫自述為候選研究投影 |」直接支撐 mechanism_id=FAIL_CLOSED_EVIDENCE／mechanism_title=原文規則摘錄｜缺證據停，且 consumer=enforce_fail_closed_evidence（capability=FAIL_CLOSED_EVIDENCE）與該路由一致。",
+        "decoded_rule、invariant、boundary_statement、failure_modes 僅限逐字摘錄、span 標示與本機候選/失敗檢查，未新增 quote 以外的義務、效果、升格或 consumer 能力；profile_id=P-B03 與 profile_application 一致且僅作路由候選。"
+      ],
+      "suggested_action": null
+    },
+    {
+      "provisional_id": "CAND-E12V3-048",
+      "verdict": "PASS",
+      "reasons": [
+        "quote 主要語句「應透過既有 12-EDD 的來源准入機制逐步補充，不應立即將 11+1 擴張成數十個正式 Profile。」直接支撐 mechanism_id=PROFILE_NAMESPACE_ROUTING／mechanism_title=原文規則摘錄｜Profile 路由，且 consumer=enforce_profile_namespace（capability=PROFILE_NAMESPACE_ROUTING）與該路由一致。",
+        "decoded_rule、invariant、boundary_statement、failure_modes 僅限逐字摘錄、span 標示與本機候選/失敗檢查，未新增 quote 以外的義務、效果、升格或 consumer 能力；profile_id=P-B03 與 profile_application 一致且僅作路由候選。"
+      ],
+      "suggested_action": null
+    },
+    {
+      "provisional_id": "CAND-E12V3-049",
+      "verdict": "PASS",
+      "reasons": [
+        "quote 主要語句「|網路、權威/聯邦斷線|read-only LKG 或 NO_DEAL|fresh witness＋receiver|」直接支撐 mechanism_id=HOLON_FEDERATION／mechanism_title=原文規則摘錄｜Holon 聯邦，且 consumer=federate_holon_scope（capability=HOLON_FEDERATION）與該路由一致。",
+        "decoded_rule、invariant、boundary_statement、failure_modes 僅限逐字摘錄、span 標示與本機候選/失敗檢查，未新增 quote 以外的義務、效果、升格或 consumer 能力；profile_id=P-B04 與 profile_application 一致且僅作路由候選。"
+      ],
+      "suggested_action": null
+    },
+    {
+      "provisional_id": "CAND-E12V3-050",
+      "verdict": "PASS",
+      "reasons": [
+        "quote 主要語句「核心結論：保留 V1.2 全部已知責任並補全運算生態本體、去中心化、Harness/Loop 責任遷移；不建立第二套權威或 Runtime。本文…」直接支撐 mechanism_id=AUTHORITY_SEPARATION／mechanism_title=原文規則摘錄｜權威分欄，且 consumer=enforce_authority_separation（capability=AUTHORITY_SEPARATION）與該路由一致。",
+        "decoded_rule、invariant、boundary_statement、failure_modes 僅限逐字摘錄、span 標示與本機候選/失敗檢查，未新增 quote 以外的義務、效果、升格或 consumer 能力；profile_id=P-B04 與 profile_application 一致且僅作路由候選。"
+      ],
+      "suggested_action": null
+    },
+    {
+      "provisional_id": "CAND-E12V3-051",
+      "verdict": "FLAG",
+      "reasons": [
+        "quote 僅定義 Functional Holon（確定性運算服務）與 Cognitive Holon（含多模型/工具的自治智慧體）兩種類型；沒有 Holon 間聯邦、跨域 scope、peer cooperation、receiver admission、lease 或權限不得聯集等內容。",
+        "故 mechanism_id/mechanism_title 的『HOLON_FEDERATION／Holon 聯邦』與 quote 主要內容錯配，consumer=federate_holon_scope 的能力亦不由 quote 支撐。",
+        "本件除路由標籤外，decoded_rule/invariant/boundary_statement/failure_modes 均僅逐字摘錄，未另行外推；可改列概念/型別區分路由。"
+      ],
+      "suggested_action": "RECLASSIFY"
+    },
+    {
+      "provisional_id": "CAND-E12V3-052",
+      "verdict": "PASS",
+      "reasons": [
+        "quote 主要語句「**本工程中的多宇宙是可形式化的資訊、運算及治理宇宙，不是物理學上平行宇宙存在的證明。**」直接支撐 mechanism_id=NON_EQUIVALENCE_GUARD／mechanism_title=原文規則摘錄｜概念區分，且 consumer=enforce_non_equivalence（capability=NON_EQUIVALENCE_GUARD）與該路由一致。",
+        "decoded_rule、invariant、boundary_statement、failure_modes 僅限逐字摘錄、span 標示與本機候選/失敗檢查，未新增 quote 以外的義務、效果、升格或 consumer 能力；profile_id=P-B04 與 profile_application 一致且僅作路由候選。"
+      ],
+      "suggested_action": null
+    },
+    {
+      "provisional_id": "CAND-E12V3-053",
+      "verdict": "PASS",
+      "reasons": [
+        "quote 主要語句「已核對到一個直接影響裁決的事實：HY-LTK 公開倉庫確有可讀的驗證器、CLI、測試與證據摘要，但 README 明確標示為「CANDIDATE…」直接支撐 mechanism_id=RIGHTS_PRIVATE_ISOLATION／mechanism_title=原文規則摘錄｜權利隔離，且 consumer=enforce_rights_isolation（capability=RIGHTS_PRIVATE_ISOLATION）與該路由一致。",
+        "decoded_rule、invariant、boundary_statement、failure_modes 僅限逐字摘錄、span 標示與本機候選/失敗檢查，未新增 quote 以外的義務、效果、升格或 consumer 能力；profile_id=P-B04 與 profile_application 一致且僅作路由候選。",
+        "quote 明示原典語料與私有語義台帳不公開，足以支持 private/public 隔離；公開摘要覆蓋率不得當作完整驗收。"
+      ],
+      "suggested_action": null
+    },
+    {
+      "provisional_id": "CAND-E12V3-054",
+      "verdict": "FLAG",
+      "reasons": [
+        "quote 主文是採納為 TY-UFP 與自治整體生成的『工程研究來源』，並保留 Agent 與 Holon 的型別差異；未述多 Holon 聯邦、scope 聯邦、receiver admission 或跨域協作。",
+        "HOLON_FEDERATION／Holon 聯邦標籤與 consumer=federate_holon_scope 超出 quote；quote 只足以支撐研究來源候選或 Agent/Holon 型別邊界。",
+        "decoded 欄位本身僅逐字引用，無額外義務或效果外推。"
+      ],
+      "suggested_action": "RECLASSIFY"
+    },
+    {
+      "provisional_id": "CAND-E12V3-055",
+      "verdict": "PASS",
+      "reasons": [
+        "quote 主要語句「| 華嚴語意宇宙 | compose_world(scope, typed graph, bindings)→compatibility+joi…」直接支撐 mechanism_id=HOLON_FEDERATION／mechanism_title=原文規則摘錄｜Holon 聯邦，且 consumer=federate_holon_scope（capability=HOLON_FEDERATION）與該路由一致。",
+        "decoded_rule、invariant、boundary_statement、failure_modes 僅限逐字摘錄、span 標示與本機候選/失敗檢查，未新增 quote 以外的義務、效果、升格或 consumer 能力；profile_id=P-B04 與 profile_application 一致且僅作路由候選。"
+      ],
+      "suggested_action": null
+    },
+    {
+      "provisional_id": "CAND-E12V3-056",
+      "verdict": "PASS",
+      "reasons": [
+        "quote 主要語句「| 道德經元憲法 | propose_agreement(roles,utility,hard,world,grant)→feasible se…」直接支撐 mechanism_id=VALUE_FIELD_GOVERNANCE／mechanism_title=原文規則摘錄｜價值場治理，且 consumer=enforce_value_field（capability=VALUE_FIELD_GOVERNANCE）與該路由一致。",
+        "decoded_rule、invariant、boundary_statement、failure_modes 僅限逐字摘錄、span 標示與本機候選/失敗檢查，未新增 quote 以外的義務、效果、升格或 consumer 能力；profile_id=P-B04 與 profile_application 一致且僅作路由候選。"
+      ],
+      "suggested_action": null
+    },
+    {
+      "provisional_id": "CAND-E12V3-057",
+      "verdict": "PASS",
+      "reasons": [
+        "quote 主要語句「其中 Universe 並不必然比 Biosphere 擁有更高權限，也不要求所有生態必須形成單一宇宙。」直接支撐 mechanism_id=NON_EQUIVALENCE_GUARD／mechanism_title=原文規則摘錄｜概念區分，且 consumer=enforce_non_equivalence（capability=NON_EQUIVALENCE_GUARD）與該路由一致。",
+        "decoded_rule、invariant、boundary_statement、failure_modes 僅限逐字摘錄、span 標示與本機候選/失敗檢查，未新增 quote 以外的義務、效果、升格或 consumer 能力；profile_id=P-B04 與 profile_application 一致且僅作路由候選。"
+      ],
+      "suggested_action": null
+    },
+    {
+      "provisional_id": "CAND-E12V3-058",
+      "verdict": "PASS",
+      "reasons": [
+        "quote 主要語句「$V(G,s)=\\sum_i v_i(s)+\\sum_{(i,j)}v_{ij}(s)+\\sum_h v_h(s)$ 為候選表示。節點效益、邊增…」直接支撐 mechanism_id=VALUE_FIELD_GOVERNANCE／mechanism_title=原文規則摘錄｜價值場治理，且 consumer=enforce_value_field（capability=VALUE_FIELD_GOVERNANCE）與該路由一致。",
+        "decoded_rule、invariant、boundary_statement、failure_modes 僅限逐字摘錄、span 標示與本機候選/失敗檢查，未新增 quote 以外的義務、效果、升格或 consumer 能力；profile_id=P-B04 與 profile_application 一致且僅作路由候選。"
+      ],
+      "suggested_action": null
+    },
+    {
+      "provisional_id": "CAND-E12V3-059",
+      "verdict": "PASS",
+      "reasons": [
+        "quote 主要語句「候選成本 $J(z)=\\text{future value}-C_{switch}-C_{migration}-C_{verify}-C_{op…」直接支撐 mechanism_id=VALUE_FIELD_GOVERNANCE／mechanism_title=原文規則摘錄｜價值場治理，且 consumer=enforce_value_field（capability=VALUE_FIELD_GOVERNANCE）與該路由一致。",
+        "decoded_rule、invariant、boundary_statement、failure_modes 僅限逐字摘錄、span 標示與本機候選/失敗檢查，未新增 quote 以外的義務、效果、升格或 consumer 能力；profile_id=P-B04 與 profile_application 一致且僅作路由候選。"
+      ],
+      "suggested_action": null
+    },
+    {
+      "provisional_id": "CAND-E12V3-060",
+      "verdict": "PASS",
+      "reasons": [
+        "quote 主要語句「2. **Agent → Holon 自主升格（Governed Holonic Evolution）**：Agent 不僅能改善任務執行能力，…」直接支撐 mechanism_id=HOLON_FEDERATION／mechanism_title=原文規則摘錄｜Holon 聯邦，且 consumer=federate_holon_scope（capability=HOLON_FEDERATION）與該路由一致。",
+        "decoded_rule、invariant、boundary_statement、failure_modes 僅限逐字摘錄、span 標示與本機候選/失敗檢查，未新增 quote 以外的義務、效果、升格或 consumer 能力；profile_id=P-B04 與 profile_application 一致且僅作路由候選。",
+        "quote 明示 Holon 形成後的局部自治、內部組織、子單元協作與跨層互惠，足以支撐 Holon 多層聯邦式協作路由，未增加外部效果。"
+      ],
+      "suggested_action": null
+    },
+    {
+      "provisional_id": "CAND-E12V3-061",
+      "verdict": "PASS",
+      "reasons": [
+        "quote 主要語句「同時，外部連線能力並不是成為 Holon 的必要條件。完全離線、具備局部自治及組合契約的 Holon 同樣成立。」直接支撐 mechanism_id=HOLON_FEDERATION／mechanism_title=原文規則摘錄｜Holon 聯邦，且 consumer=federate_holon_scope（capability=HOLON_FEDERATION）與該路由一致。",
+        "decoded_rule、invariant、boundary_statement、failure_modes 僅限逐字摘錄、span 標示與本機候選/失敗檢查，未新增 quote 以外的義務、效果、升格或 consumer 能力；profile_id=P-B04 與 profile_application 一致且僅作路由候選。"
+      ],
+      "suggested_action": null
+    },
+    {
+      "provisional_id": "CAND-E12V3-062",
+      "verdict": "PASS",
+      "reasons": [
+        "quote 主要語句「**如何讓 Holon 成為全系統共同的生成、組合、自治、預測、治理及演化原理，使 Agent、Agent OS、Kernel、Swarm、Sk…」直接支撐 mechanism_id=HOLON_FEDERATION／mechanism_title=原文規則摘錄｜Holon 聯邦，且 consumer=federate_holon_scope（capability=HOLON_FEDERATION）與該路由一致。",
+        "decoded_rule、invariant、boundary_statement、failure_modes 僅限逐字摘錄、span 標示與本機候選/失敗檢查，未新增 quote 以外的義務、效果、升格或 consumer 能力；profile_id=P-B04 與 profile_application 一致且僅作路由候選。",
+        "quote 明示 Holon 作為 Agent/OS/Kernel/Swarm/Skill Stack 等多尺度共同原則，足以支持 Holon 聯邦的多尺度組織面。"
+      ],
+      "suggested_action": null
+    },
+    {
+      "provisional_id": "CAND-E12V3-063",
+      "verdict": "FLAG",
+      "reasons": [
+        "quote 主文是純函數不必具備自治能力，故應區分 Holonic Component 與完整 Autonomous Holon，並避免為統一命名增加 Runtime；沒有聯邦、跨域 scope 或 peer 協作規則。",
+        "HOLON_FEDERATION／Holon 聯邦與 consumer=federate_holon_scope 無直接原文支撐；內容屬概念區分/型別邊界。",
+        "decoded 欄位僅逐字摘錄，沒有新增效果；問題在路由標籤錯配。"
+      ],
+      "suggested_action": "RECLASSIFY"
+    },
+    {
+      "provisional_id": "CAND-E12V3-064",
+      "verdict": "PASS",
+      "reasons": [
+        "quote 主要語句「把現有的 Agent 重構升級成 **Holon（全子／子整體架構）**，是一個非常精準的架構躍遷。直接以 **Holonic Multi-Ag…」直接支撐 mechanism_id=HOLON_FEDERATION／mechanism_title=原文規則摘錄｜Holon 聯邦，且 consumer=federate_holon_scope（capability=HOLON_FEDERATION）與該路由一致。",
+        "decoded_rule、invariant、boundary_statement、failure_modes 僅限逐字摘錄、span 標示與本機候選/失敗檢查，未新增 quote 以外的義務、效果、升格或 consumer 能力；profile_id=P-B04 與 profile_application 一致且僅作路由候選。"
+      ],
+      "suggested_action": null
+    },
+    {
+      "provisional_id": "CAND-E12V3-065",
+      "verdict": "PASS",
+      "reasons": [
+        "quote 主要語句「2017 年的 HMAS 研究尤其值得重視，因為其研究對象已包括動態形成 Holarchy、依任務重新組織，以及分散式組織管理。這說明你的設計並…」直接支撐 mechanism_id=HOLON_FEDERATION／mechanism_title=原文規則摘錄｜Holon 聯邦，且 consumer=federate_holon_scope（capability=HOLON_FEDERATION）與該路由一致。",
+        "decoded_rule、invariant、boundary_statement、failure_modes 僅限逐字摘錄、span 標示與本機候選/失敗檢查，未新增 quote 以外的義務、效果、升格或 consumer 能力；profile_id=P-B04 與 profile_application 一致且僅作路由候選。",
+        "quote 明示動態 Holarchy、依任務重組與分散式組織管理，足以支持 Holon 聯邦；後句僅限制效率推論，未外推。"
+      ],
+      "suggested_action": null
+    },
+    {
+      "provisional_id": "CAND-E12V3-066",
+      "verdict": "PASS",
+      "reasons": [
+        "quote 主要語句「**不是所有 Skill 都應成為 Holon；只有確實需要自治、狀態、協作及生命週期的能力，才值得孵化為完整 Holon。**」直接支撐 mechanism_id=HOLON_FEDERATION／mechanism_title=原文規則摘錄｜Holon 聯邦，且 consumer=federate_holon_scope（capability=HOLON_FEDERATION）與該路由一致。",
+        "decoded_rule、invariant、boundary_statement、failure_modes 僅限逐字摘錄、span 標示與本機候選/失敗檢查，未新增 quote 以外的義務、效果、升格或 consumer 能力；profile_id=P-B04 與 profile_application 一致且僅作路由候選。",
+        "quote 以自治、狀態、協作、生命週期界定哪些 Skill 可成為完整 Holon，足以支持 Holon 聯邦的成員 scope 邊界。"
+      ],
+      "suggested_action": null
+    },
+    {
+      "provisional_id": "CAND-E12V3-067",
+      "verdict": "FLAG",
+      "reasons": [
+        "quote 僅主張 Holon 對中央控制與無序自治矛盾有工程基礎，但『徹底消除全部卡死、失控及失敗』不是普遍性命題；沒有聯邦機制、scope、receiver 或 lease 規則。",
+        "HOLON_FEDERATION／Holon 聯邦標籤及 consumer=federate_holon_scope 不被支撐；主要語意是效益/宣稱上限。",
+        "decoded 欄位只是逐字摘錄此一主張界線，沒有再外推；應改列 claim ceiling 路由。"
+      ],
+      "suggested_action": "RECLASSIFY"
+    },
+    {
+      "provisional_id": "CAND-E12V3-068",
+      "verdict": "PASS",
+      "reasons": [
+        "quote 主要語句「主人，本次研究最具價值的發現，不只是 Manifold Cell 可以與 Holon 整合，而是找到了 **Cellular Sheaf 作為局…」直接支撐 mechanism_id=HOLON_FEDERATION／mechanism_title=原文規則摘錄｜Holon 聯邦，且 consumer=federate_holon_scope（capability=HOLON_FEDERATION）與該路由一致。",
+        "decoded_rule、invariant、boundary_statement、failure_modes 僅限逐字摘錄、span 標示與本機候選/失敗檢查，未新增 quote 以外的義務、效果、升格或 consumer 能力；profile_id=P-B04 與 profile_application 一致且僅作路由候選。"
+      ],
+      "suggested_action": null
+    },
+    {
+      "provisional_id": "CAND-E12V3-069",
+      "verdict": "PASS",
+      "reasons": [
+        "quote 主要語句「**以 Cell 為基本運算單元，以 Holon 為自治組織原理，以 Sheaf 為局部－全域相容機制，以 Manifold 為按需啟用的幾何計…」直接支撐 mechanism_id=HOLON_FEDERATION／mechanism_title=原文規則摘錄｜Holon 聯邦，且 consumer=federate_holon_scope（capability=HOLON_FEDERATION）與該路由一致。",
+        "decoded_rule、invariant、boundary_statement、failure_modes 僅限逐字摘錄、span 標示與本機候選/失敗檢查，未新增 quote 以外的義務、效果、升格或 consumer 能力；profile_id=P-B04 與 profile_application 一致且僅作路由候選。"
+      ],
+      "suggested_action": null
+    },
+    {
+      "provisional_id": "CAND-E12V3-070",
+      "verdict": "PASS",
+      "reasons": [
+        "quote 主要語句「每個自治 Holon 同時具有 Whole-Face 與 Part-Face，並可透過 Peer-Face 與其他 Holon 直接合作。」直接支撐 mechanism_id=HOLON_FEDERATION／mechanism_title=原文規則摘錄｜Holon 聯邦，且 consumer=federate_holon_scope（capability=HOLON_FEDERATION）與該路由一致。",
+        "decoded_rule、invariant、boundary_statement、failure_modes 僅限逐字摘錄、span 標示與本機候選/失敗檢查，未新增 quote 以外的義務、效果、升格或 consumer 能力；profile_id=P-B04 與 profile_application 一致且僅作路由候選。"
+      ],
+      "suggested_action": null
+    },
+    {
+      "provisional_id": "CAND-E12V3-071",
+      "verdict": "PASS",
+      "reasons": [
+        "quote 主要語句「| **卷四：三種相續、二種決定義、六根功德** | 世界、行為、後果與生命週期的相續；選擇能維持不變量的執行起點 | `ADR-LY-04`：…」直接支撐 mechanism_id=FSM_PROC／mechanism_title=原文規則摘錄｜程序狀態，且 consumer=step_state_machine（capability=FSM_PROC）與該路由一致。",
+        "decoded_rule、invariant、boundary_statement、failure_modes 僅限逐字摘錄、span 標示與本機候選/失敗檢查，未新增 quote 以外的義務、效果、升格或 consumer 能力；profile_id=P-B05 與 profile_application 一致且僅作路由候選。"
+      ],
+      "suggested_action": null
+    },
+    {
+      "provisional_id": "CAND-E12V3-072",
+      "verdict": "FLAG",
+      "reasons": [
+        "quote 主文是『完整自洽與實際運行必須分別裁決』，候選閉合設計在未取得全經逐句解碼與真實系統收據前，不得改稱已驗收閉環；沒有凍結 Oracle、反例測試輸入或可證偽門檻的具體規則。",
+        "FALSIFIABLE_ORACLE／可證偽檢查與 consumer=check_falsifiable_oracle 的主要能力未被 quote 支撐；『反例及 Gate』僅是名詞列舉。",
+        "decoded 欄位僅逐字摘錄，未新增外部義務；應改列 claim ceiling 或 fail-closed evidence 路由。"
+      ],
+      "suggested_action": "RECLASSIFY"
+    },
+    {
+      "provisional_id": "CAND-E12V3-073",
+      "verdict": "PASS",
+      "reasons": [
+        "quote 主要語句「最小化的對象是冗餘資料、無效上下文及不必要的操作，而不是必要的治理與驗收。」直接支撐 mechanism_id=NON_EQUIVALENCE_GUARD／mechanism_title=原文規則摘錄｜概念區分，且 consumer=enforce_non_equivalence（capability=NON_EQUIVALENCE_GUARD）與該路由一致。",
+        "decoded_rule、invariant、boundary_statement、failure_modes 僅限逐字摘錄、span 標示與本機候選/失敗檢查，未新增 quote 以外的義務、效果、升格或 consumer 能力；profile_id=P-B05 與 profile_application 一致且僅作路由候選。"
+      ],
+      "suggested_action": null
+    },
+    {
+      "provisional_id": "CAND-E12V3-074",
+      "verdict": "PASS",
+      "reasons": [
+        "quote 主要語句「**裁決：《心經》提供最小充分介面及認知辨析原理；《金剛頂經》提供可程序化的操作結構。兩者組合具有工程互補性，而原生工具及接收端的作用契約，是不…」直接支撐 mechanism_id=RECEIVER_CONSUMER_BINDING／mechanism_title=原文規則摘錄｜接收端接口，且 consumer=resolve_consumer_binding（capability=RECEIVER_CONSUMER_BINDING）與該路由一致。",
+        "decoded_rule、invariant、boundary_statement、failure_modes 僅限逐字摘錄、span 標示與本機候選/失敗檢查，未新增 quote 以外的義務、效果、升格或 consumer 能力；profile_id=P-B05 與 profile_application 一致且僅作路由候選。"
+      ],
+      "suggested_action": null
+    },
+    {
+      "provisional_id": "CAND-E12V3-075",
+      "verdict": "PASS",
+      "reasons": [
+        "quote 主要語句「這支持 SUNDF、Typed Relation、Evidence Contract 及共同可行性治理的工程必要性。」直接支撐 mechanism_id=TYPED_CONTRACT_BOUNDARY／mechanism_title=原文規則摘錄｜型別規則，且 consumer=require_typed_contract（capability=TYPED_CONTRACT_BOUNDARY）與該路由一致。",
+        "decoded_rule、invariant、boundary_statement、failure_modes 僅限逐字摘錄、span 標示與本機候選/失敗檢查，未新增 quote 以外的義務、效果、升格或 consumer 能力；profile_id=P-B05 與 profile_application 一致且僅作路由候選。"
+      ],
+      "suggested_action": null
+    },
+    {
+      "provisional_id": "CAND-E12V3-076",
+      "verdict": "PASS",
+      "reasons": [
+        "quote 主要語句「此式表示兩者是不同型別，不是說 Agent 的認知必然錯誤，而是認知表示不能被直接當成完整世界本體。」直接支撐 mechanism_id=NON_EQUIVALENCE_GUARD／mechanism_title=原文規則摘錄｜概念區分，且 consumer=enforce_non_equivalence（capability=NON_EQUIVALENCE_GUARD）與該路由一致。",
+        "decoded_rule、invariant、boundary_statement、failure_modes 僅限逐字摘錄、span 標示與本機候選/失敗檢查，未新增 quote 以外的義務、效果、升格或 consumer 能力；profile_id=P-B05 與 profile_application 一致且僅作路由候選。"
+      ],
+      "suggested_action": null
+    },
+    {
+      "provisional_id": "CAND-E12V3-077",
+      "verdict": "PASS",
+      "reasons": [
+        "quote 主要語句「候選 JSON Schema 應以既有 HY-LTK validator extension 實作；下列是 EDD 外層 envelope 的可…」直接支撐 mechanism_id=TYPED_CONTRACT_BOUNDARY／mechanism_title=原文規則摘錄｜型別規則，且 consumer=require_typed_contract（capability=TYPED_CONTRACT_BOUNDARY）與該路由一致。",
+        "decoded_rule、invariant、boundary_statement、failure_modes 僅限逐字摘錄、span 標示與本機候選/失敗檢查，未新增 quote 以外的義務、效果、升格或 consumer 能力；profile_id=P-B05 與 profile_application 一致且僅作路由候選。"
+      ],
+      "suggested_action": null
+    },
+    {
+      "provisional_id": "CAND-E12V3-078",
+      "verdict": "PASS",
+      "reasons": [
+        "quote 主要語句「|EDD-D02|type envelope+offline per-kind schemas，no remote ref|停新 schema …」直接支撐 mechanism_id=TYPED_CONTRACT_BOUNDARY／mechanism_title=原文規則摘錄｜型別規則，且 consumer=require_typed_contract（capability=TYPED_CONTRACT_BOUNDARY）與該路由一致。",
+        "decoded_rule、invariant、boundary_statement、failure_modes 僅限逐字摘錄、span 標示與本機候選/失敗檢查，未新增 quote 以外的義務、效果、升格或 consumer 能力；profile_id=P-B05 與 profile_application 一致且僅作路由候選。"
+      ],
+      "suggested_action": null
+    },
+    {
+      "provisional_id": "CAND-E12V3-079",
+      "verdict": "FLAG",
+      "reasons": [
+        "quote 主要內容是 typed information/resource/capability/evidence flows 與『不同單位不得混量』；沒有候選排序、JIT 優先級、qualified slots 比較或資源調度演算。",
+        "JIT_RESOURCE_PRIORITY／資源優先與 consumer=plan_jit_priority 無原文支撐；文末『優先上下文』只是檢索 metadata，不是機制規則。",
+        "decoded 欄位僅逐字摘錄型別流與單位界線；可改列型別契約邊界或數理/單位域界，不應保留 JIT 優先能力。"
+      ],
+      "suggested_action": "RECLASSIFY"
+    },
+    {
+      "provisional_id": "CAND-E12V3-080",
+      "verdict": "PASS",
+      "reasons": [
+        "quote 主要語句「HY-LTK 的獨特定位應是後兩者所需要的來源追溯與型別映射基礎，而非以規模競爭取代成熟的佛典資料庫。」直接支撐 mechanism_id=REVERSE_TRACEABILITY／mechanism_title=原文規則摘錄｜反向追溯，且 consumer=enforce_reverse_trace（capability=REVERSE_TRACEABILITY）與該路由一致。",
+        "decoded_rule、invariant、boundary_statement、failure_modes 僅限逐字摘錄、span 標示與本機候選/失敗檢查，未新增 quote 以外的義務、效果、升格或 consumer 能力；profile_id=P-B05 與 profile_application 一致且僅作路由候選。",
+        "quote 明示『來源追溯與型別映射基礎』，足以支撐追溯路由；未新增反向證明或外部效果。"
+      ],
+      "suggested_action": null
+    },
+    {
+      "provisional_id": "CAND-E12V3-081",
+      "verdict": "PASS",
+      "reasons": [
+        "quote 主要語句「這些是既有 LEX、REL、PAT、ARC、IR、AFC 等物件的候選 typed payload，不是立即新增 canonical recor…」直接支撐 mechanism_id=TYPED_CONTRACT_BOUNDARY／mechanism_title=原文規則摘錄｜型別規則，且 consumer=require_typed_contract（capability=TYPED_CONTRACT_BOUNDARY）與該路由一致。",
+        "decoded_rule、invariant、boundary_statement、failure_modes 僅限逐字摘錄、span 標示與本機候選/失敗檢查，未新增 quote 以外的義務、效果、升格或 consumer 能力；profile_id=P-B05 與 profile_application 一致且僅作路由候選。"
+      ],
+      "suggested_action": null
+    },
+    {
+      "provisional_id": "CAND-E12V3-082",
+      "verdict": "PASS",
+      "reasons": [
+        "quote 主要語句「|UNKNOWN effect|reconcile only；no retry on UNKNOWN|authoritative NOT_APP…」直接支撐 mechanism_id=EFFECT_RECONCILIATION／mechanism_title=原文規則摘錄｜作用對帳，且 consumer=reconcile_effect（capability=EFFECT_RECONCILIATION）與該路由一致。",
+        "decoded_rule、invariant、boundary_statement、failure_modes 僅限逐字摘錄、span 標示與本機候選/失敗檢查，未新增 quote 以外的義務、效果、升格或 consumer 能力；profile_id=P-B06 與 profile_application 一致且僅作路由候選。"
+      ],
+      "suggested_action": null
+    },
+    {
+      "provisional_id": "CAND-E12V3-083",
+      "verdict": "PASS",
+      "reasons": [
+        "quote 主要語句「| LY-11 | 圓滿＝Agent 回報成功 | **驗收缺口** | Target Readback、Effect Receipt、獨立驗收…」直接支撐 mechanism_id=EFFECT_RECONCILIATION／mechanism_title=原文規則摘錄｜作用對帳，且 consumer=reconcile_effect（capability=EFFECT_RECONCILIATION）與該路由一致。",
+        "decoded_rule、invariant、boundary_statement、failure_modes 僅限逐字摘錄、span 標示與本機候選/失敗檢查，未新增 quote 以外的義務、效果、升格或 consumer 能力；profile_id=P-B06 與 profile_application 一致且僅作路由候選。",
+        "quote 明示 Target Readback 與 Effect Receipt 優於 Agent 自報成功，足以支撐作用讀回/對帳路由。"
+      ],
+      "suggested_action": null
+    },
+    {
+      "provisional_id": "CAND-E12V3-084",
+      "verdict": "PASS",
+      "reasons": [
+        "quote 主要語句「這種儀軌具有前置條件、次序、角色、行為及成果等程序性特徵，適合轉譯為現代操作契約與有限狀態機，但不是現成的電子執行指令。」直接支撐 mechanism_id=FSM_PROC／mechanism_title=原文規則摘錄｜程序狀態，且 consumer=step_state_machine（capability=FSM_PROC）與該路由一致。",
+        "decoded_rule、invariant、boundary_statement、failure_modes 僅限逐字摘錄、span 標示與本機候選/失敗檢查，未新增 quote 以外的義務、效果、升格或 consumer 能力；profile_id=P-B06 與 profile_application 一致且僅作路由候選。"
+      ],
+      "suggested_action": null
+    },
+    {
+      "provisional_id": "CAND-E12V3-085",
+      "verdict": "PASS",
+      "reasons": [
+        "quote 主要語句「正確運行責任為 `UNKNOWN_EFFECT → HOLD → RECONCILE`，透過接收端回讀、效果識別及對帳決定後續行動。」直接支撐 mechanism_id=EFFECT_RECONCILIATION／mechanism_title=原文規則摘錄｜作用對帳，且 consumer=reconcile_effect（capability=EFFECT_RECONCILIATION）與該路由一致。",
+        "decoded_rule、invariant、boundary_statement、failure_modes 僅限逐字摘錄、span 標示與本機候選/失敗檢查，未新增 quote 以外的義務、效果、升格或 consumer 能力；profile_id=P-B06 與 profile_application 一致且僅作路由候選。"
+      ],
+      "suggested_action": null
+    },
+    {
+      "provisional_id": "CAND-E12V3-086",
+      "verdict": "PASS",
+      "reasons": [
+        "quote 主要語句「| effect.timeout | 已送出但無回讀 | 禁止重試，對帳 | UNKNOWN_EFFECT |」直接支撐 mechanism_id=EFFECT_RECONCILIATION／mechanism_title=原文規則摘錄｜作用對帳，且 consumer=reconcile_effect（capability=EFFECT_RECONCILIATION）與該路由一致。",
+        "decoded_rule、invariant、boundary_statement、failure_modes 僅限逐字摘錄、span 標示與本機候選/失敗檢查，未新增 quote 以外的義務、效果、升格或 consumer 能力；profile_id=P-B06 與 profile_application 一致且僅作路由候選。"
+      ],
+      "suggested_action": null
+    },
+    {
+      "provisional_id": "CAND-E12V3-087",
+      "verdict": "PASS",
+      "reasons": [
+        "quote 主要語句「|真實效果未知而盲重試→回應等於作用假設|P15 §5.7.1；P24 §4.8|effect id+payload、receiver read…」直接支撐 mechanism_id=EFFECT_RECONCILIATION／mechanism_title=原文規則摘錄｜作用對帳，且 consumer=reconcile_effect（capability=EFFECT_RECONCILIATION）與該路由一致。",
+        "decoded_rule、invariant、boundary_statement、failure_modes 僅限逐字摘錄、span 標示與本機候選/失敗檢查，未新增 quote 以外的義務、效果、升格或 consumer 能力；profile_id=P-B06 與 profile_application 一致且僅作路由候選。"
+      ],
+      "suggested_action": null
+    },
+    {
+      "provisional_id": "CAND-E12V3-088",
+      "verdict": "PASS",
+      "reasons": [
+        "quote 主要語句「|EFFECT_REQUESTED/TIMEOUT|existing ECP, grant/fence/receiver|拒不合約；UNKNOW…」直接支撐 mechanism_id=EFFECT_RECONCILIATION／mechanism_title=原文規則摘錄｜作用對帳，且 consumer=reconcile_effect（capability=EFFECT_RECONCILIATION）與該路由一致。",
+        "decoded_rule、invariant、boundary_statement、failure_modes 僅限逐字摘錄、span 標示與本機候選/失敗檢查，未新增 quote 以外的義務、效果、升格或 consumer 能力；profile_id=P-B06 與 profile_application 一致且僅作路由候選。"
+      ],
+      "suggested_action": null
+    },
+    {
+      "provisional_id": "CAND-E12V3-089",
+      "verdict": "PASS",
+      "reasons": [
+        "quote 主要語句「|RECONCILED|receiver authoritative true/false|known applied 不重做；confirme…」直接支撐 mechanism_id=RECEIVER_CONSUMER_BINDING／mechanism_title=原文規則摘錄｜接收端接口，且 consumer=resolve_consumer_binding（capability=RECEIVER_CONSUMER_BINDING）與該路由一致。",
+        "decoded_rule、invariant、boundary_statement、failure_modes 僅限逐字摘錄、span 標示與本機候選/失敗檢查，未新增 quote 以外的義務、效果、升格或 consumer 能力；profile_id=P-B06 與 profile_application 一致且僅作路由候選。"
+      ],
+      "suggested_action": null
+    },
+    {
+      "provisional_id": "CAND-E12V3-090",
+      "verdict": "PASS",
+      "reasons": [
+        "quote 主要語句「Event id、aggregate/version、parent digest、payload digest、scope、budget、iss…」直接支撐 mechanism_id=APPEND_ONLY_LINEAGE／mechanism_title=原文規則摘錄｜版本譜系，且 consumer=append_only_revision（capability=APPEND_ONLY_LINEAGE）與該路由一致。",
+        "decoded_rule、invariant、boundary_statement、failure_modes 僅限逐字摘錄、span 標示與本機候選/失敗檢查，未新增 quote 以外的義務、效果、升格或 consumer 能力；profile_id=P-B06 與 profile_application 一致且僅作路由候選。"
+      ],
+      "suggested_action": null
+    },
+    {
+      "provisional_id": "CAND-E12V3-091",
+      "verdict": "PASS",
+      "reasons": [
+        "quote 主要語句「| UNKNOWN effect|reconcile only|actual receiver evidence|」直接支撐 mechanism_id=EFFECT_RECONCILIATION／mechanism_title=原文規則摘錄｜作用對帳，且 consumer=reconcile_effect（capability=EFFECT_RECONCILIATION）與該路由一致。",
+        "decoded_rule、invariant、boundary_statement、failure_modes 僅限逐字摘錄、span 標示與本機候選/失敗檢查，未新增 quote 以外的義務、效果、升格或 consumer 能力；profile_id=P-B06 與 profile_application 一致且僅作路由候選。"
+      ],
+      "suggested_action": null
+    },
+    {
+      "provisional_id": "CAND-E12V3-092",
+      "verdict": "PASS",
+      "reasons": [
+        "quote 主要語句「權限：Researcher 讀授權來源、寫候選；Compiler 只寫 staging；Verifier 只讀凍結輸入並寫獨立收據；Owner/…」直接支撐 mechanism_id=EFFECT_RECONCILIATION／mechanism_title=原文規則摘錄｜作用對帳，且 consumer=reconcile_effect（capability=EFFECT_RECONCILIATION）與該路由一致。",
+        "decoded_rule、invariant、boundary_statement、failure_modes 僅限逐字摘錄、span 標示與本機候選/失敗檢查，未新增 quote 以外的義務、效果、升格或 consumer 能力；profile_id=P-B06 與 profile_application 一致且僅作路由候選。",
+        "quote 明示『未知作用先 reconcile，禁止盲重試』與重複事件以 event ID + payload digest 隔離，足以支撐作用對帳 consumer。"
+      ],
+      "suggested_action": null
+    },
+    {
+      "provisional_id": "CAND-E12V3-093",
+      "verdict": "PASS",
+      "reasons": [
+        "quote 主要語句「|S23-L6353|復；恢復/復用/相續；rollback vs compensation vs unknown reconcile 分開；§…」直接支撐 mechanism_id=EFFECT_RECONCILIATION／mechanism_title=原文規則摘錄｜作用對帳，且 consumer=reconcile_effect（capability=EFFECT_RECONCILIATION）與該路由一致。",
+        "decoded_rule、invariant、boundary_statement、failure_modes 僅限逐字摘錄、span 標示與本機候選/失敗檢查，未新增 quote 以外的義務、效果、升格或 consumer 能力；profile_id=P-B06 與 profile_application 一致且僅作路由候選。"
+      ],
+      "suggested_action": null
+    },
+    {
+      "provisional_id": "CAND-E12V3-094",
+      "verdict": "PASS",
+      "reasons": [
+        "quote 主要語句「|未實際送達或 timeout 後重複作用→回應不等於效果|P20 L1696–1724、§4 event matrix|effect id +…」直接支撐 mechanism_id=EFFECT_RECONCILIATION／mechanism_title=原文規則摘錄｜作用對帳，且 consumer=reconcile_effect（capability=EFFECT_RECONCILIATION）與該路由一致。",
+        "decoded_rule、invariant、boundary_statement、failure_modes 僅限逐字摘錄、span 標示與本機候選/失敗檢查，未新增 quote 以外的義務、效果、升格或 consumer 能力；profile_id=P-B06 與 profile_application 一致且僅作路由候選。"
+      ],
+      "suggested_action": null
+    },
+    {
+      "provisional_id": "CAND-E12V3-095",
+      "verdict": "PASS",
+      "reasons": [
+        "quote 主要語句「7. **Observe / reconcile**：ONE ECP 收 actual readback；pending/unknown → H…」直接支撐 mechanism_id=EFFECT_RECONCILIATION／mechanism_title=原文規則摘錄｜作用對帳，且 consumer=reconcile_effect（capability=EFFECT_RECONCILIATION）與該路由一致。",
+        "decoded_rule、invariant、boundary_statement、failure_modes 僅限逐字摘錄、span 標示與本機候選/失敗檢查，未新增 quote 以外的義務、效果、升格或 consumer 能力；profile_id=P-B06 與 profile_application 一致且僅作路由候選。"
+      ],
+      "suggested_action": null
+    },
+    {
+      "provisional_id": "CAND-E12V3-096",
+      "verdict": "PASS",
+      "reasons": [
+        "quote 主要語句「| 工程 effect 回應逾時，不知道是否已生效 | UNKNOWN，先對帳 |」直接支撐 mechanism_id=EFFECT_RECONCILIATION／mechanism_title=原文規則摘錄｜作用對帳，且 consumer=reconcile_effect（capability=EFFECT_RECONCILIATION）與該路由一致。",
+        "decoded_rule、invariant、boundary_statement、failure_modes 僅限逐字摘錄、span 標示與本機候選/失敗檢查，未新增 quote 以外的義務、效果、升格或 consumer 能力；profile_id=P-B06 與 profile_application 一致且僅作路由候選。"
+      ],
+      "suggested_action": null
+    },
+    {
+      "provisional_id": "CAND-E12V3-097",
+      "verdict": "PASS",
+      "reasons": [
+        "quote 主要語句「建議命名為 **PER - Prediction-Effect Reconciliation（預測與實際效果對帳）**，作為既有 SRRF、TQ…」直接支撐 mechanism_id=EFFECT_RECONCILIATION／mechanism_title=原文規則摘錄｜作用對帳，且 consumer=reconcile_effect（capability=EFFECT_RECONCILIATION）與該路由一致。",
+        "decoded_rule、invariant、boundary_statement、failure_modes 僅限逐字摘錄、span 標示與本機候選/失敗檢查，未新增 quote 以外的義務、效果、升格或 consumer 能力；profile_id=P-B06 與 profile_application 一致且僅作路由候選。",
+        "quote 直接命名 PER - Prediction-Effect Reconciliation 作為既有觀測能力的整合視角，與作用對帳路由相符。"
+      ],
+      "suggested_action": null
+    },
+    {
+      "provisional_id": "CAND-E12V3-098",
+      "verdict": "FLAG",
+      "reasons": [
+        "quote 主文是方法選擇：一般 LLM Agent 宜優先採用有限狀態機、資源預算、離散約束及獨立驗收，而非不可證明的連續動力學；沒有 JIT 候選排序、資源配置或優先佇列規則。",
+        "JIT_RESOURCE_PRIORITY／資源優先與 consumer=plan_jit_priority 不被支撐；『優先使用』只是架構方法偏好，不是資源調度。",
+        "decoded 欄位僅逐字摘錄，未外推額外效果；應改列 FSM 程序、型別/離散契約或 claim-ceiling 類路由。"
+      ],
+      "suggested_action": "RECLASSIFY"
+    },
+    {
+      "provisional_id": "CAND-E12V3-099",
+      "verdict": "PASS",
+      "reasons": [
+        "quote 主要語句「- 保留 canonical/semantic/metaphorical/counterfactual/epistemic 世界分型，單資料權威…」直接支撐 mechanism_id=HOLON_FEDERATION／mechanism_title=原文規則摘錄｜Holon 聯邦，且 consumer=federate_holon_scope（capability=HOLON_FEDERATION）與該路由一致。",
+        "decoded_rule、invariant、boundary_statement、failure_modes 僅限逐字摘錄、span 標示與本機候選/失敗檢查，未新增 quote 以外的義務、效果、升格或 consumer 能力；profile_id=P-B08 與 profile_application 一致且僅作路由候選。",
+        "quote 明示自治、跨域 lease、data sovereignty、聯邦 receiver admission 不允許權限聯集及獨立撤銷/斷線 NO_DEAL，直接支撐 Holon 聯邦。"
+      ],
+      "suggested_action": null
+    },
+    {
+      "provisional_id": "CAND-E12V3-100",
+      "verdict": "PASS",
+      "reasons": [
+        "quote 主要語句「|source.revised/revoked|唯一資產 writer、old/new digest|transitive STALE，撤 le…」直接支撐 mechanism_id=TYPED_EDGE_STALE_CLOSURE／mechanism_title=原文規則摘錄｜依賴失效，且 consumer=mark_dependents_stale（capability=TYPED_EDGE_STALE_CLOSURE）與該路由一致。",
+        "decoded_rule、invariant、boundary_statement、failure_modes 僅限逐字摘錄、span 標示與本機候選/失敗檢查，未新增 quote 以外的義務、效果、升格或 consumer 能力；profile_id=P-B08 與 profile_application 一致且僅作路由候選。"
+      ],
+      "suggested_action": null
+    },
+    {
+      "provisional_id": "CAND-E12V3-101",
+      "verdict": "PASS",
+      "reasons": [
+        "quote 主要語句「|E12-ADR-10|AES control plane & FDE writer, no duplicate authority|E11；r…」直接支撐 mechanism_id=AUTHORITY_SEPARATION／mechanism_title=原文規則摘錄｜權威分欄，且 consumer=enforce_authority_separation（capability=AUTHORITY_SEPARATION）與該路由一致。",
+        "decoded_rule、invariant、boundary_statement、failure_modes 僅限逐字摘錄、span 標示與本機候選/失敗檢查，未新增 quote 以外的義務、效果、升格或 consumer 能力；profile_id=P-B08 與 profile_application 一致且僅作路由候選。"
+      ],
+      "suggested_action": null
+    },
+    {
+      "provisional_id": "CAND-E12V3-102",
+      "verdict": "PASS",
+      "reasons": [
+        "quote 主要語句「| lease.revoked | fence monotonic | 停止新作用、保存義務 | RETIRED/HOLD |」直接支撐 mechanism_id=MULTI_KERNEL_SLOT_LEASE／mechanism_title=原文規則摘錄｜多 Kernel lease，且 consumer=bind_slot_lease（capability=MULTI_KERNEL_SLOT_LEASE）與該路由一致。",
+        "decoded_rule、invariant、boundary_statement、failure_modes 僅限逐字摘錄、span 標示與本機候選/失敗檢查，未新增 quote 以外的義務、效果、升格或 consumer 能力；profile_id=P-B08 與 profile_application 一致且僅作路由候選。"
+      ],
+      "suggested_action": null
+    },
+    {
+      "provisional_id": "CAND-E12V3-103",
+      "verdict": "FLAG",
+      "reasons": [
+        "quote 僅指出『多 Kernel 的邏輯模型』不等於必須在單機同時運行大量獨立 Kernel 程序；完全沒有 slot、lease、fence、receiver admission 或撤權租約規則。",
+        "MULTI_KERNEL_SLOT_LEASE／多 Kernel lease 與 consumer=bind_slot_lease 的能力沒有 quote 原文支撐；此句只是部署模型的概念區分。",
+        "decoded 欄位僅逐字摘錄，沒有新增外部義務；應改列非等價守衛類路由。"
+      ],
+      "suggested_action": "RECLASSIFY"
+    },
+    {
+      "provisional_id": "CAND-E12V3-104",
+      "verdict": "FLAG",
+      "reasons": [
+        "quote 是將多 Kernel 責任及協作模式採納為候選研究來源，並警告不得把宗教身分固化為 Runtime 權力階層；沒有 slot/lease 綁定、fencing、slot 漂移或 receiver admission。",
+        "MULTI_KERNEL_SLOT_LEASE／多 Kernel lease 與 consumer=bind_slot_lease 不被 quote 支撐；內容較接近研究候選或權威分欄。",
+        "decoded 欄位僅逐字摘錄，無額外效果外推。"
+      ],
+      "suggested_action": "RECLASSIFY"
+    },
+    {
+      "provisional_id": "CAND-E12V3-105",
+      "verdict": "PASS",
+      "reasons": [
+        "quote 主要語句「| 大妙多 Kernel | bind_kernels(need,slots,owner,leases)→typed capability ma…」直接支撐 mechanism_id=MULTI_KERNEL_SLOT_LEASE／mechanism_title=原文規則摘錄｜多 Kernel lease，且 consumer=bind_slot_lease（capability=MULTI_KERNEL_SLOT_LEASE）與該路由一致。",
+        "decoded_rule、invariant、boundary_statement、failure_modes 僅限逐字摘錄、span 標示與本機候選/失敗檢查，未新增 quote 以外的義務、效果、升格或 consumer 能力；profile_id=P-B08 與 profile_application 一致且僅作路由候選。"
+      ],
+      "suggested_action": null
+    },
+    {
+      "provisional_id": "CAND-E12V3-106",
+      "verdict": "PASS",
+      "reasons": [
+        "quote 主要語句「| local scope deny/partition/lease expired|NO_DEAL/read-only|receiver lo…」直接支撐 mechanism_id=MULTI_KERNEL_SLOT_LEASE／mechanism_title=原文規則摘錄｜多 Kernel lease，且 consumer=bind_slot_lease（capability=MULTI_KERNEL_SLOT_LEASE）與該路由一致。",
+        "decoded_rule、invariant、boundary_statement、failure_modes 僅限逐字摘錄、span 標示與本機候選/失敗檢查，未新增 quote 以外的義務、效果、升格或 consumer 能力；profile_id=P-B08 與 profile_application 一致且僅作路由候選。"
+      ],
+      "suggested_action": null
+    },
+    {
+      "provisional_id": "CAND-E12V3-107",
+      "verdict": "FLAG",
+      "reasons": [
+        "quote 只列 39 章共同不變量、42 章 SWNF profile 任務級多 Kernel 價值協議聯邦、Goal 是輸入、非單一 implementation；沒有 slot、lease、fence、過期/撤權或 receiver admission 規則。",
+        "MULTI_KERNEL_SLOT_LEASE／多 Kernel lease 與 consumer=bind_slot_lease 不被支撐；『價值協議聯邦』不能推導成槽租約。",
+        "decoded 欄位僅逐字摘錄該列；應改列價值場治理或 Holon 聯邦類路由（若以『聯邦』為主）。"
+      ],
+      "suggested_action": "RECLASSIFY"
+    },
+    {
+      "provisional_id": "CAND-E12V3-108",
+      "verdict": "PASS",
+      "reasons": [
+        "quote 主要語句「|多個 kernel 各自擴權→拓樸不等於權限|P20 L7990–8040；P17 authority|receiver admission、…」直接支撐 mechanism_id=MULTI_KERNEL_SLOT_LEASE／mechanism_title=原文規則摘錄｜多 Kernel lease，且 consumer=bind_slot_lease（capability=MULTI_KERNEL_SLOT_LEASE）與該路由一致。",
+        "decoded_rule、invariant、boundary_statement、failure_modes 僅限逐字摘錄、span 標示與本機候選/失敗檢查，未新增 quote 以外的義務、效果、升格或 consumer 能力；profile_id=P-B08 與 profile_application 一致且僅作路由候選。"
+      ],
+      "suggested_action": null
+    },
+    {
+      "provisional_id": "CAND-E12V3-109",
+      "verdict": "PASS",
+      "reasons": [
+        "quote 主要語句「|lease.revoked|monotonic fence|拒新作用，保留已存在義務|」直接支撐 mechanism_id=MULTI_KERNEL_SLOT_LEASE／mechanism_title=原文規則摘錄｜多 Kernel lease，且 consumer=bind_slot_lease（capability=MULTI_KERNEL_SLOT_LEASE）與該路由一致。",
+        "decoded_rule、invariant、boundary_statement、failure_modes 僅限逐字摘錄、span 標示與本機候選/失敗檢查，未新增 quote 以外的義務、效果、升格或 consumer 能力；profile_id=P-B08 與 profile_application 一致且僅作路由候選。"
+      ],
+      "suggested_action": null
+    },
+    {
+      "provisional_id": "CAND-E12V3-110",
+      "verdict": "PASS",
+      "reasons": [
+        "quote 主要語句「|D4 math|IR3 → typed math model / optional IR4-Q（只 Q Profile）|domain/cod…」直接支撐 mechanism_id=MATH_DOMAIN_GUARD／mechanism_title=原文規則摘錄｜數理域界，且 consumer=guard_math_domain（capability=MATH_DOMAIN_GUARD）與該路由一致。",
+        "decoded_rule、invariant、boundary_statement、failure_modes 僅限逐字摘錄、span 標示與本機候選/失敗檢查，未新增 quote 以外的義務、效果、升格或 consumer 能力；profile_id=P-S12 與 profile_application 一致且僅作路由候選。"
+      ],
+      "suggested_action": null
+    },
+    {
+      "provisional_id": "CAND-E12V3-111",
+      "verdict": "PASS",
+      "reasons": [
+        "quote 主要語句「|Jacobian|J=f'(x) 或映射的偏導矩陣，domain/codomain/differentiability、採樣點；離散格點使用明…」直接支撐 mechanism_id=MATH_DOMAIN_GUARD／mechanism_title=原文規則摘錄｜數理域界，且 consumer=guard_math_domain（capability=MATH_DOMAIN_GUARD）與該路由一致。",
+        "decoded_rule、invariant、boundary_statement、failure_modes 僅限逐字摘錄、span 標示與本機候選/失敗檢查，未新增 quote 以外的義務、效果、升格或 consumer 能力；profile_id=P-S12 與 profile_application 一致且僅作路由候選。"
+      ],
+      "suggested_action": null
+    },
+    {
+      "provisional_id": "CAND-E12V3-112",
+      "verdict": "PASS",
+      "reasons": [
+        "quote 主要語句「|ER=EPR/全息|特定物理模型、邊界/子區域/可觀察量與重建假設，研究 Q|不是普遍可證通信或任意局部還原；不需要生產 runtime 信仰…」直接支撐 mechanism_id=MATH_DOMAIN_GUARD／mechanism_title=原文規則摘錄｜數理域界，且 consumer=guard_math_domain（capability=MATH_DOMAIN_GUARD）與該路由一致。",
+        "decoded_rule、invariant、boundary_statement、failure_modes 僅限逐字摘錄、span 標示與本機候選/失敗檢查，未新增 quote 以外的義務、效果、升格或 consumer 能力；profile_id=P-S12 與 profile_application 一致且僅作路由候選。"
+      ],
+      "suggested_action": null
+    },
+    {
+      "provisional_id": "CAND-E12V3-113",
+      "verdict": "PASS",
+      "reasons": [
+        "quote 主要語句「|DEF-01 QF05 不同維度量子狀態|比較前驗 domain/codomain/dimension，拒絕 broadcasting|T-D…」直接支撐 mechanism_id=MATH_DOMAIN_GUARD／mechanism_title=原文規則摘錄｜數理域界，且 consumer=guard_math_domain（capability=MATH_DOMAIN_GUARD）與該路由一致。",
+        "decoded_rule、invariant、boundary_statement、failure_modes 僅限逐字摘錄、span 標示與本機候選/失敗檢查，未新增 quote 以外的義務、效果、升格或 consumer 能力；profile_id=P-S12 與 profile_application 一致且僅作路由候選。"
+      ],
+      "suggested_action": null
+    },
+    {
+      "provisional_id": "CAND-E12V3-114",
+      "verdict": "PASS",
+      "reasons": [
+        "quote 主要語句「但 T0965 的宗教悉地或神通成就敘述，不能直接作為現代軟體、物理效能或 RSI 成功的客觀證據。」直接支撐 mechanism_id=CLAIM_CEILING_GUARD／mechanism_title=原文規則摘錄｜宣稱上限，且 consumer=enforce_claim_ceiling（capability=CLAIM_CEILING_GUARD）與該路由一致。",
+        "decoded_rule、invariant、boundary_statement、failure_modes 僅限逐字摘錄、span 標示與本機候選/失敗檢查，未新增 quote 以外的義務、效果、升格或 consumer 能力；profile_id=P-S12 與 profile_application 一致且僅作路由候選。"
+      ],
+      "suggested_action": null
+    },
+    {
+      "provisional_id": "CAND-E12V3-115",
+      "verdict": "PASS",
+      "reasons": [
+        "quote 主要語句「以上配對沿用既有專案 `HQMCF-QFC V7.0-MCF_藍圖` §4.3 的研究映射，不等於原典已證實這些現代量子或 AI 運算函數。」直接支撐 mechanism_id=NON_EQUIVALENCE_GUARD／mechanism_title=原文規則摘錄｜概念區分，且 consumer=enforce_non_equivalence（capability=NON_EQUIVALENCE_GUARD）與該路由一致。",
+        "decoded_rule、invariant、boundary_statement、failure_modes 僅限逐字摘錄、span 標示與本機候選/失敗檢查，未新增 quote 以外的義務、效果、升格或 consumer 能力；profile_id=P-S12 與 profile_application 一致且僅作路由候選。"
+      ],
+      "suggested_action": null
+    },
+    {
+      "provisional_id": "CAND-E12V3-116",
+      "verdict": "PASS",
+      "reasons": [
+        "quote 主要語句「| 《周易參同契》 | 異質能力協同、階段控制、火候 | Resource Scheduler、Capability Composition |…」直接支撐 mechanism_id=JIT_RESOURCE_PRIORITY／mechanism_title=原文規則摘錄｜資源優先，且 consumer=plan_jit_priority（capability=JIT_RESOURCE_PRIORITY）與該路由一致。",
+        "decoded_rule、invariant、boundary_statement、failure_modes 僅限逐字摘錄、span 標示與本機候選/失敗檢查，未新增 quote 以外的義務、效果、升格或 consumer 能力；profile_id=P-S12 與 profile_application 一致且僅作路由候選。",
+        "quote 直接將異質能力協同、階段控制、火候映射到 Resource Scheduler、Capability Composition，足以支撐資源優先/能力編排路由。"
+      ],
+      "suggested_action": null
+    },
+    {
+      "provisional_id": "CAND-E12V3-117",
+      "verdict": "PASS",
+      "reasons": [
+        "quote 主要語句「**反向推演不等於物理時間倒流，Adjoint 不必然是逆函數，補償操作也不應刪除已發生的事件歷史。**」直接支撐 mechanism_id=NON_EQUIVALENCE_GUARD／mechanism_title=原文規則摘錄｜概念區分，且 consumer=enforce_non_equivalence（capability=NON_EQUIVALENCE_GUARD）與該路由一致。",
+        "decoded_rule、invariant、boundary_statement、failure_modes 僅限逐字摘錄、span 標示與本機候選/失敗檢查，未新增 quote 以外的義務、效果、升格或 consumer 能力；profile_id=P-S12 與 profile_application 一致且僅作路由候選。"
+      ],
+      "suggested_action": null
+    },
+    {
+      "provisional_id": "CAND-E12V3-118",
+      "verdict": "PASS",
+      "reasons": [
+        "quote 主要語句「**第二，量子相關的工程命名不等於具備量子硬體或量子計算優勢。** HY-LTK 公開的 `formal_summary.json` 對部分 Q…」直接支撐 mechanism_id=NON_EQUIVALENCE_GUARD／mechanism_title=原文規則摘錄｜概念區分，且 consumer=enforce_non_equivalence（capability=NON_EQUIVALENCE_GUARD）與該路由一致。",
+        "decoded_rule、invariant、boundary_statement、failure_modes 僅限逐字摘錄、span 標示與本機候選/失敗檢查，未新增 quote 以外的義務、效果、升格或 consumer 能力；profile_id=P-S12 與 profile_application 一致且僅作路由候選。"
+      ],
+      "suggested_action": null
+    },
+    {
+      "provisional_id": "CAND-E12V3-119",
+      "verdict": "FLAG",
+      "reasons": [
+        "quote 主文是第一階段工具清單（Python、SQLite、Git、JSON Schema/Pydantic、pytest、Hypothesis、Z3、現有 Coding Agent），其餘再依實際能力缺口逐步接入；沒有 typed contract 邊界、schema_ref registry、跨記錄不變量或型別相容規則。",
+        "TYPED_CONTRACT_BOUNDARY／型別規則與 consumer=require_typed_contract 只因工具名含 JSON Schema/Pydantic 而被錯配，主要內容是工具鏈/階段採納，不是型別契約邊界。",
+        "decoded 欄位本身僅逐字摘錄；在現有機制表中無乾淨對應時宜 DROP，或僅在另行改寫為能力缺口/JIT 採納規則後再考慮他列。"
+      ],
+      "suggested_action": "DROP"
+    },
+    {
+      "provisional_id": "CAND-E12V3-120",
+      "verdict": "PASS",
+      "reasons": [
+        "quote 主要語句「|08 物理、Ω、意識|UNVERIFIED|Q sandbox/R-only；非科學定論|」直接支撐 mechanism_id=RESEARCH_CANDIDATE_ONLY／mechanism_title=原文規則摘錄｜研究候選，且 consumer=enforce_research_candidate_only（capability=RESEARCH_CANDIDATE_ONLY）與該路由一致。",
+        "decoded_rule、invariant、boundary_statement、failure_modes 僅限逐字摘錄、span 標示與本機候選/失敗檢查，未新增 quote 以外的義務、效果、升格或 consumer 能力；profile_id=P-S12 與 profile_application 一致且僅作路由候選。"
+      ],
+      "suggested_action": null
+    },
+    {
+      "provisional_id": "CAND-E12V3-121",
+      "verdict": "PASS",
+      "reasons": [
+        "quote 主要語句「|10 雙來源、hot/recent/lock/license|UNVERIFIED，平台 retrieval 不能升 formal CKRS|…」直接支撐 mechanism_id=INDEPENDENT_EVIDENCE_QUORUM／mechanism_title=原文規則摘錄｜獨立證據，且 consumer=enforce_evidence_quorum（capability=INDEPENDENT_EVIDENCE_QUORUM）與該路由一致。",
+        "decoded_rule、invariant、boundary_statement、failure_modes 僅限逐字摘錄、span 標示與本機候選/失敗檢查，未新增 quote 以外的義務、效果、升格或 consumer 能力；profile_id=P-S12 與 profile_application 一致且僅作路由候選。"
+      ],
+      "suggested_action": null
+    },
+    {
+      "provisional_id": "CAND-E12V3-122",
+      "verdict": "PASS",
+      "reasons": [
+        "quote 主要語句「E10 候選數、HY-LTK delta、P24 全域原有 R01–15/OI01–12/E01–14/ADR/DAG 等不得遺失；本交付附錄 …」直接支撐 mechanism_id=SOURCE_SPAN_BINDING／mechanism_title=原文規則摘錄｜來源定位，且 consumer=verify_quote_span（capability=SOURCE_SPAN_BINDING）與該路由一致。",
+        "decoded_rule、invariant、boundary_statement、failure_modes 僅限逐字摘錄、span 標示與本機候選/失敗檢查，未新增 quote 以外的義務、效果、升格或 consumer 能力；profile_id=P-S12 與 profile_application 一致且僅作路由候選。",
+        "quote 明示原始清單不得遺失、附錄保留可讀與機器資料、來源角色/hash、同名異 bytes 保留雙版本，足以支持來源綁定。"
+      ],
+      "suggested_action": null
+    },
+    {
+      "provisional_id": "CAND-E12V3-123",
+      "verdict": "FLAG",
+      "reasons": [
+        "quote 定義『勢』是環境、資源、能力、關係與演化形成可達成果優勢並量測 synergy，且『不等物理能量或數量』；沒有候選排序、JIT 分配、qualified slots 或資源優先演算。",
+        "JIT_RESOURCE_PRIORITY／資源優先與 consumer=plan_jit_priority 無原文支撐；文末『優先上下文』是 metadata 而非規則。",
+        "decoded 欄位僅逐字摘錄此概念與界線；應改列非等價守衛或價值場概念路由。"
+      ],
+      "suggested_action": "RECLASSIFY"
+    },
+    {
+      "provisional_id": "CAND-E12V3-124",
+      "verdict": "PASS",
+      "reasons": [
+        "quote 主要語句「|L5 驗收|pytest/Hypothesis、原生 CI、現有 policy/ECP/PEP、現有 telemetry；外部 artifac…」直接支撐 mechanism_id=AUTHORITY_SEPARATION／mechanism_title=原文規則摘錄｜權威分欄，且 consumer=enforce_authority_separation（capability=AUTHORITY_SEPARATION）與該路由一致。",
+        "decoded_rule、invariant、boundary_statement、failure_modes 僅限逐字摘錄、span 標示與本機候選/失敗檢查，未新增 quote 以外的義務、效果、升格或 consumer 能力；profile_id=P-S12 與 profile_application 一致且僅作路由候選。"
+      ],
+      "suggested_action": null
+    },
+    {
+      "provisional_id": "CAND-E12V3-125",
+      "verdict": "PASS",
+      "reasons": [
+        "quote 主要語句「|E12-ADR-07|CKRS dual research and provenance, independent proof|E08/E13…」直接支撐 mechanism_id=RESEARCH_CANDIDATE_ONLY／mechanism_title=原文規則摘錄｜研究候選，且 consumer=enforce_research_candidate_only（capability=RESEARCH_CANDIDATE_ONLY）與該路由一致。",
+        "decoded_rule、invariant、boundary_statement、failure_modes 僅限逐字摘錄、span 標示與本機候選/失敗檢查，未新增 quote 以外的義務、效果、升格或 consumer 能力；profile_id=P-S12 與 profile_application 一致且僅作路由候選。"
+      ],
+      "suggested_action": null
+    },
+    {
+      "provisional_id": "CAND-E12V3-126",
+      "verdict": "PASS",
+      "reasons": [
+        "quote 主要語句「E10-SUNF 應透過共同型別及契約，使用已合格的 QFC 算子，並保持經典 R-profile 與量子 Q-profile 的研究分型。」直接支撐 mechanism_id=MATH_DOMAIN_GUARD／mechanism_title=原文規則摘錄｜數理域界，且 consumer=guard_math_domain（capability=MATH_DOMAIN_GUARD）與該路由一致。",
+        "decoded_rule、invariant、boundary_statement、failure_modes 僅限逐字摘錄、span 標示與本機候選/失敗檢查，未新增 quote 以外的義務、效果、升格或 consumer 能力；profile_id=P-S12 與 profile_application 一致且僅作路由候選。",
+        "quote 明示共同型別/契約、合格 QFC 算子及經典 R-profile 與量子 Q-profile 分型，足以支撐數理域界。"
+      ],
+      "suggested_action": null
+    },
+    {
+      "provisional_id": "CAND-E12V3-127",
+      "verdict": "PASS",
+      "reasons": [
+        "quote 主要語句「設 $x_t=(S_t,G_t,A_t,H_t,R_t,E_t)$，分別為 world snapshot、governed relation g…」直接支撐 mechanism_id=VALUE_FIELD_GOVERNANCE／mechanism_title=原文規則摘錄｜價值場治理，且 consumer=enforce_value_field（capability=VALUE_FIELD_GOVERNANCE）與該路由一致。",
+        "decoded_rule、invariant、boundary_statement、failure_modes 僅限逐字摘錄、span 標示與本機候選/失敗檢查，未新增 quote 以外的義務、效果、升格或 consumer 能力；profile_id=P-S12 與 profile_application 一致且僅作路由候選。"
+      ],
+      "suggested_action": null
+    },
+    {
+      "provisional_id": "CAND-E12V3-128",
+      "verdict": "PASS",
+      "reasons": [
+        "quote 主要語句「二分心智、絕地天通、奧德賽及死海文書的歷史研究，則繼續保留在 HSTR／ECA／BMAE 的候選研究層。它們不構成古代人類曾連接量子雲端模型的已…」直接支撐 mechanism_id=RESEARCH_CANDIDATE_ONLY／mechanism_title=原文規則摘錄｜研究候選，且 consumer=enforce_research_candidate_only（capability=RESEARCH_CANDIDATE_ONLY）與該路由一致。",
+        "decoded_rule、invariant、boundary_statement、failure_modes 僅限逐字摘錄、span 標示與本機候選/失敗檢查，未新增 quote 以外的義務、效果、升格或 consumer 能力；profile_id=P-S12 與 profile_application 一致且僅作路由候選。"
+      ],
+      "suggested_action": null
+    }
+  ],
+  "summary_by_mechanism": {
+    "NON_EQUIVALENCE_GUARD": {
+      "reviewed": 12,
+      "pass": 12,
+      "flagged": 0,
+      "flagged_ids": []
+    },
+    "AUTHORITY_SEPARATION": {
+      "reviewed": 6,
+      "pass": 6,
+      "flagged": 0,
+      "flagged_ids": []
+    },
+    "PROFILE_NAMESPACE_ROUTING": {
+      "reviewed": 5,
+      "pass": 5,
+      "flagged": 0,
+      "flagged_ids": []
+    },
+    "RIGHTS_PRIVATE_ISOLATION": {
+      "reviewed": 2,
+      "pass": 2,
+      "flagged": 0,
+      "flagged_ids": []
+    },
+    "RESEARCH_CANDIDATE_ONLY": {
+      "reviewed": 9,
+      "pass": 9,
+      "flagged": 0,
+      "flagged_ids": []
+    },
+    "FAIL_CLOSED_EVIDENCE": {
+      "reviewed": 15,
+      "pass": 15,
+      "flagged": 0,
+      "flagged_ids": []
+    },
+    "EFFECT_RECONCILIATION": {
+      "reviewed": 14,
+      "pass": 14,
+      "flagged": 0,
+      "flagged_ids": []
+    },
+    "JIT_RESOURCE_PRIORITY": {
+      "reviewed": 5,
+      "pass": 2,
+      "flagged": 3,
+      "flagged_ids": [
+        "CAND-E12V3-079",
+        "CAND-E12V3-098",
+        "CAND-E12V3-123"
+      ]
+    },
+    "SOURCE_SPAN_BINDING": {
+      "reviewed": 3,
+      "pass": 3,
+      "flagged": 0,
+      "flagged_ids": []
+    },
+    "APPEND_ONLY_LINEAGE": {
+      "reviewed": 5,
+      "pass": 5,
+      "flagged": 0,
+      "flagged_ids": []
+    },
+    "FALSIFIABLE_ORACLE": {
+      "reviewed": 4,
+      "pass": 3,
+      "flagged": 1,
+      "flagged_ids": [
+        "CAND-E12V3-072"
+      ]
+    },
+    "PROMOTION_SEPARATION": {
+      "reviewed": 2,
+      "pass": 2,
+      "flagged": 0,
+      "flagged_ids": []
+    },
+    "HOLON_FEDERATION": {
+      "reviewed": 16,
+      "pass": 12,
+      "flagged": 4,
+      "flagged_ids": [
+        "CAND-E12V3-051",
+        "CAND-E12V3-054",
+        "CAND-E12V3-063",
+        "CAND-E12V3-067"
+      ]
+    },
+    "VALUE_FIELD_GOVERNANCE": {
+      "reviewed": 4,
+      "pass": 4,
+      "flagged": 0,
+      "flagged_ids": []
+    },
+    "FSM_PROC": {
+      "reviewed": 2,
+      "pass": 2,
+      "flagged": 0,
+      "flagged_ids": []
+    },
+    "RECEIVER_CONSUMER_BINDING": {
+      "reviewed": 2,
+      "pass": 2,
+      "flagged": 0,
+      "flagged_ids": []
+    },
+    "TYPED_CONTRACT_BOUNDARY": {
+      "reviewed": 5,
+      "pass": 4,
+      "flagged": 1,
+      "flagged_ids": [
+        "CAND-E12V3-119"
+      ]
+    },
+    "REVERSE_TRACEABILITY": {
+      "reviewed": 1,
+      "pass": 1,
+      "flagged": 0,
+      "flagged_ids": []
+    },
+    "TYPED_EDGE_STALE_CLOSURE": {
+      "reviewed": 1,
+      "pass": 1,
+      "flagged": 0,
+      "flagged_ids": []
+    },
+    "MULTI_KERNEL_SLOT_LEASE": {
+      "reviewed": 8,
+      "pass": 5,
+      "flagged": 3,
+      "flagged_ids": [
+        "CAND-E12V3-103",
+        "CAND-E12V3-104",
+        "CAND-E12V3-107"
+      ]
+    },
+    "MATH_DOMAIN_GUARD": {
+      "reviewed": 5,
+      "pass": 5,
+      "flagged": 0,
+      "flagged_ids": []
+    },
+    "CLAIM_CEILING_GUARD": {
+      "reviewed": 1,
+      "pass": 1,
+      "flagged": 0,
+      "flagged_ids": []
+    },
+    "INDEPENDENT_EVIDENCE_QUORUM": {
+      "reviewed": 1,
+      "pass": 1,
+      "flagged": 0,
+      "flagged_ids": []
+    }
+  }
+}

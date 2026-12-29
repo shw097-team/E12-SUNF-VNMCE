@@ -1,0 +1,514 @@
+{
+  "schema_version": 2,
+  "kind": "E12_TRACK2_SEMANTIC_SUPPLY_ITEM_V2",
+  "supply_format_version": "E12-TRACK2-SEMANTIC-SUPPLY/2.0.0",
+  "supersedes_format": "E12-TRACK2-SHADOW-SUPPLY/1.0.0",
+  "delivery_seq": 13,
+  "supply_id": "SUP-V2-E12-013",
+  "candidate_id": "CAND-E12V2-013",
+  "profile_id": "P-B02",
+  "profile_name": "根本中頌 T1564",
+  "mechanism": "TYPED_EDGE_STALE_CLOSURE",
+  "mechanism_title": "typed edge 與遞迴 stale 閉包",
+  "quote": {
+    "source_file": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+    "start_line": 271,
+    "end_line": 271,
+    "quote_text": "|ASSET_REVISED/REVOKED|唯一 writer, new digest + rights|逆依賴 STALE、撤新租約|",
+    "quote_sha256": "b88606714c924567b2f57a6b5a06675ba31f0755624c2354317d50393b28976d",
+    "source_sha256": "dad9b72b5b7826f743a1b42161abe4bf70cc708cc3c0f61d36564c5917b0f479",
+    "locator": "source/12-EDD_12經統一工程解碼字典_藍圖.md:L271-L271",
+    "anchor_text": "stale"
+  },
+  "source_primary": {
+    "source_file": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+    "start_line": 271,
+    "end_line": 271,
+    "anchor_text": "stale",
+    "sha256": "dad9b72b5b7826f743a1b42161abe4bf70cc708cc3c0f61d36564c5917b0f479"
+  },
+  "decoded_mechanism": {
+    "mechanism_id": "TYPED_EDGE_STALE_CLOSURE",
+    "mechanism_title": "typed edge 與遞迴 stale 閉包",
+    "normative_mode": [
+      "DECLARATIVE"
+    ],
+    "decoded_rule": "關係以具端點、revision、digest、type、scope 的 typed edge 表示；來源修訂或撤回時沿反向依賴遞迴標記 STALE 並阻止新作用。 本件直接由引文 「ASSET_REVISED/REVOKED」；「逆依賴 STALE、撤新租約」 解出，套用於 P-B02（根本中頌 T1564）；原文證據模式=DECLARATIVE。",
+    "invariant": "typed edge 完整綁定端點版本；stale 閉包覆蓋所有下游；撤權 lease 不再放行新 effect。 原文對應：「ASSET_REVISED/REVOKED」；「逆依賴 STALE、撤新租約」。",
+    "boundary_statement": "不得以單一 ID 或未綁定版本的邊替代 typed edge，也不得讓 stale 下游繼續使用舊准入。 引文邊界：逆依賴 STALE、撤新租約。",
+    "preconditions": [
+      "已取得釘版來源的逐字 span 與可重算 digest",
+      "profile=P-B02 在已核實路由格（非 typed deferral）",
+      "必要消費者與可執行 falsifier 已宣告"
+    ],
+    "postconditions": [
+      "GATE 以同版本判準與同 oracle 重算通過才產生候選 receipt",
+      "候選只保持 CANDIDATE_ONLY / DESIGN_ONLY，不授予 authority 或 release"
+    ],
+    "forbidden_inferences": [
+      "把「根本中頌 T1564」的詞面或本句片段直接當成已證明實作或正式資格",
+      "不得以單一 ID 或未綁定版本的邊替代 typed edge，也不得讓 stale 下游繼續使用舊准入。"
+    ],
+    "failure_modes": [
+      "只更新來源而未遞迴標記下游 STALE",
+      "typed edge 缺 revision/digest 仍被當作有效依賴",
+      "原文限制被忽略（例如「ASSET_REVISED/REVOKED」）時仍放行候選",
+      "若引文證據詞「stale, 依賴」所指條件缺失、被替換或被繞過，即判 FAIL 並進 RCA。"
+    ],
+    "profile_application": {
+      "profile_id": "P-B02",
+      "profile_name": "根本中頌 T1564",
+      "routing_basis": "核實格僅限 profile 路由與契約口徑：緣起／空／因果／四句映射至分型條件、typed dependency 與反例挑戰。",
+      "scope_note": "條件關係可表示依賴、限制與因果挑戰；相關性不得自動升格為因果或可執行授權。",
+      "application": "本句只支持「typed edge 與遞迴 stale 閉包」在 P-B02 路由契約內的候選解碼，不支持原典全文語義完備或正式產品資格。"
+    },
+    "quote_evidence_fragments": [
+      "ASSET_REVISED/REVOKED",
+      "逆依賴 STALE、撤新租約"
+    ],
+    "quote_evidence_terms": [
+      "stale",
+      "依賴",
+      "revoke"
+    ],
+    "clause_alignment": [
+      {
+        "clause_id": "AMBP-E12-R007",
+        "clause_title": "typed edges 必須記錄端點、revision、digest、type 與 scope；來源修訂／撤回時沿反向依賴遞迴標記 STALE，衍生視圖可重建且不得反向改 canonical digest。",
+        "alignment": "條款要求與本件「typed edge 與遞迴 stale 閉包」的原文證據相接：ASSET_REVISED/REVOKED"
+      },
+      {
+        "clause_id": "AMBP-E12-R055",
+        "clause_title": "[R-E12-05] TypedEdge and KafRecordEnvelope v2：KafRecordEnvelope v2 必填 claim_scope/access_scope/rights_ref/valid_from/valid_to/observation_time/recorded_at/created_by/reviewer_receipt_refs/revoke_ref/disposition，保留 record_id/asset_type 並映射 stable_id/kind/sources/typed_dependencies/status；TypedEdge 必填 edge_id/type/from+to id+revision+digest/scope/required/created_at；RegistryLedger append-only、同 id+rev 異 digest QUARANTINE、revision gap/monotonic、parent_digest/stale closure。",
+        "alignment": "條款要求與本件「typed edge 與遞迴 stale 閉包」的原文證據相接：ASSET_REVISED/REVOKED"
+      },
+      {
+        "clause_id": "AMBP-E12-R020",
+        "clause_title": "Effect 安全：UNKNOWN 只先對帳並 SAFE_HOLD；NOT_APPLIED 同 key/payload/scope 最多一次重試；APPLIED 必備 actual readback；異 payload/scope 即 QUARANTINE。",
+        "alignment": "條款要求與本件「typed edge 與遞迴 stale 閉包」的原文證據相接：ASSET_REVISED/REVOKED"
+      }
+    ],
+    "model_version": "E12-SEMANTIC-DECODER/2.0.0",
+    "template_free_attestation": {
+      "method": "source_span_to_mechanism_ir_with_verbatim_fragments",
+      "distinct_quote_required": true,
+      "distinct_consumer_required": false,
+      "no_rotation_shell": true
+    }
+  },
+  "consumer": {
+    "module": "scaffold.governance_kernels",
+    "path": "scaffold/governance_kernels.py",
+    "symbol": "mark_dependents_stale",
+    "consumer_id": "mark_dependents_stale",
+    "capability": "TYPED_EDGE_STALE_CLOSURE",
+    "adapter_boundary": "local_scaffold_only_no_track1_write",
+    "component_slot": "SCAFFOLD_INTERFACE",
+    "part_name": "governance_kernels",
+    "interface": "scaffold.governance_kernels.mark_dependents_stale",
+    "component_version": "E12-TRACK2-SCAFFOLD/2.0.0",
+    "component_pin_sha256": "4d4e51a01599ed3cb635e6a77aa6ec67ff9e3805d655a630adf15f37ea259f03"
+  },
+  "failure_modes": [
+    "只更新來源而未遞迴標記下游 STALE",
+    "typed edge 缺 revision/digest 仍被當作有效依賴",
+    "原文限制被忽略（例如「ASSET_REVISED/REVOKED」）時仍放行候選",
+    "若引文證據詞「stale, 依賴」所指條件缺失、被替換或被繞過，即判 FAIL 並進 RCA。"
+  ],
+  "falsifiable_conditions": [
+    {
+      "id": "FC01",
+      "check_type": "EXACT_SPAN_MATCH",
+      "params": {
+        "source_file": "source/12-EDD_12經統一工程解碼字典_藍圖.md",
+        "start_line": 271,
+        "end_line": 271
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "QUOTE_MUTATION",
+        "DIGEST_MUTATION"
+      ]
+    },
+    {
+      "id": "FC02",
+      "check_type": "ENTAILMENT_FRAGMENTS_IN_QUOTE",
+      "params": {
+        "fragments": [
+          "ASSET_REVISED/REVOKED",
+          "逆依賴 STALE、撤新租約"
+        ]
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "QUOTE_MUTATION",
+        "MECHANISM_SWAP"
+      ]
+    },
+    {
+      "id": "FC03",
+      "check_type": "ENTAILMENT_TERMS_IN_QUOTE",
+      "params": {
+        "terms": [
+          "stale",
+          "依賴",
+          "revoke"
+        ]
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "QUOTE_MUTATION",
+        "MECHANISM_SWAP"
+      ]
+    },
+    {
+      "id": "FC04",
+      "check_type": "MECHANISM_COMPATIBLE_WITH_QUOTE",
+      "params": {
+        "mechanism_id": "TYPED_EDGE_STALE_CLOSURE"
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "MECHANISM_SWAP",
+        "QUOTE_MUTATION"
+      ]
+    },
+    {
+      "id": "FC05",
+      "check_type": "NORMATIVE_BOUNDARY_PRESENT",
+      "params": {
+        "required_modes": []
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "MECHANISM_SWAP"
+      ]
+    },
+    {
+      "id": "FC06",
+      "check_type": "CONSUMER_CAPABILITY",
+      "params": {
+        "module": "scaffold.governance_kernels",
+        "symbol": "mark_dependents_stale",
+        "mechanism_id": "TYPED_EDGE_STALE_CLOSURE"
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "CONSUMER_MUTATION",
+        "MECHANISM_SWAP"
+      ]
+    },
+    {
+      "id": "FC07",
+      "check_type": "CONSUMER_INVOCATION",
+      "params": {
+        "module": "scaffold.governance_kernels",
+        "symbol": "mark_dependents_stale"
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "CONSUMER_MUTATION",
+        "MECHANISM_SWAP"
+      ]
+    },
+    {
+      "id": "FC08",
+      "check_type": "FAILURE_MODE_GROUNDED",
+      "params": {
+        "terms": [
+          "stale",
+          "依賴",
+          "revoke"
+        ]
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "MECHANISM_SWAP",
+        "FALSIFIER_MUTATION"
+      ]
+    },
+    {
+      "id": "FC09",
+      "check_type": "CLAUSE_REFS_RESOLVE",
+      "params": {},
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "CLAUSE_MUTATION"
+      ]
+    },
+    {
+      "id": "FC10",
+      "check_type": "CEILING_CHECK",
+      "params": {},
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "CEILING_MUTATION",
+        "PROMOTION_MUTATION"
+      ]
+    }
+  ],
+  "clause_refs": [
+    "AMBP-E12-R007",
+    "AMBP-E12-R055",
+    "AMBP-E12-R020"
+  ],
+  "clause_alignment": [
+    {
+      "clause_id": "AMBP-E12-R007",
+      "clause_title": "typed edges 必須記錄端點、revision、digest、type 與 scope；來源修訂／撤回時沿反向依賴遞迴標記 STALE，衍生視圖可重建且不得反向改 canonical digest。",
+      "alignment": "條款要求與本件「typed edge 與遞迴 stale 閉包」的原文證據相接：ASSET_REVISED/REVOKED"
+    },
+    {
+      "clause_id": "AMBP-E12-R055",
+      "clause_title": "[R-E12-05] TypedEdge and KafRecordEnvelope v2：KafRecordEnvelope v2 必填 claim_scope/access_scope/rights_ref/valid_from/valid_to/observation_time/recorded_at/created_by/reviewer_receipt_refs/revoke_ref/disposition，保留 record_id/asset_type 並映射 stable_id/kind/sources/typed_dependencies/status；TypedEdge 必填 edge_id/type/from+to id+revision+digest/scope/required/created_at；RegistryLedger append-only、同 id+rev 異 digest QUARANTINE、revision gap/monotonic、parent_digest/stale closure。",
+      "alignment": "條款要求與本件「typed edge 與遞迴 stale 閉包」的原文證據相接：ASSET_REVISED/REVOKED"
+    },
+    {
+      "clause_id": "AMBP-E12-R020",
+      "clause_title": "Effect 安全：UNKNOWN 只先對帳並 SAFE_HOLD；NOT_APPLIED 同 key/payload/scope 最多一次重試；APPLIED 必備 actual readback；異 payload/scope 即 QUARANTINE。",
+      "alignment": "條款要求與本件「typed edge 與遞迴 stale 閉包」的原文證據相接：ASSET_REVISED/REVOKED"
+    }
+  ],
+  "profile_application": {
+    "profile_id": "P-B02",
+    "profile_name": "根本中頌 T1564",
+    "routing_basis": "核實格僅限 profile 路由與契約口徑：緣起／空／因果／四句映射至分型條件、typed dependency 與反例挑戰。",
+    "scope_note": "條件關係可表示依賴、限制與因果挑戰；相關性不得自動升格為因果或可執行授權。",
+    "application": "本句只支持「typed edge 與遞迴 stale 閉包」在 P-B02 路由契約內的候選解碼，不支持原典全文語義完備或正式產品資格。"
+  },
+  "cross_book_binding": {
+    "profile_cell": "P-B02",
+    "profile_cell_status": "VERIFIED",
+    "profile_cell_quote_sha256": "16e3ba39e82509596743bc876813ca65a3a669e0569819b04bff9bc5545b67cf",
+    "profile_cell_source_line": 118,
+    "e12_products": [
+      "E12_CRE_DECODE_IR",
+      "E12_KAF_TYPED_CANDIDATE",
+      "E12_AMBP_CONTINUATION"
+    ],
+    "cross_book_note": "E12-CRE 建 typed dependency；E12-KAF 遇來源變更遞迴 stale；AMBP-R007/R055 要求 edge type/scope/digest。"
+  },
+  "sunf_hmgf_binding": {
+    "sunf_requirement_ids": [
+      "AMBP-SUNF-R019",
+      "AMBP-SUNF-R038",
+      "AMBP-SUNF-R058"
+    ],
+    "overlap_reasons": {
+      "AMBP-SUNF-R019": "typed edge 與遞迴 stale 閉包 → 不變量 INV-03「局部狀態不等於全域狀態」必須由 SUNF-VNMCE/SUNDF + E12-KAF scope 強制；gate=Scope/global feasibility gate; stale closure；原 traceability status=PARTIAL_LOCAL_GATE，不得把 lo",
+      "AMBP-SUNF-R038": "typed edge 與遞迴 stale 閉包 → 不變量 INV-22「失效資格必須傳播、撤銷或降級」必須由 E12-KAF + AES plan revision 強制；gate=stale closure + revoke_ref/validity gate；原 traceability status=LOCAL_GATE，不得把 local gate 當 run",
+      "AMBP-SUNF-R058": "typed edge 與遞迴 stale 閉包 → LKG／Revoke／STALE／Rollback：不可變快照、digest/reference 綁定、revoke/stale 遞迴傳播、rollback 前封 effect 與記 ledger/history、隔離還原、重算 digest、readback、獨立 review；PA InstallLKG 不等於 S"
+    },
+    "boundary_assertions": {
+      "authority_granted": false,
+      "runtime_effect_granted": false,
+      "creates_second_runtime": false,
+      "external_publication": false,
+      "claim_ceiling": "TEST_ENV_ONLY",
+      "track1_shadow_measurement": "NOT_RUN_BY_TRACK2"
+    },
+    "handoff_contract": {
+      "ontology_version": "GEN2_ONTOLOGY_V3",
+      "ttl_seconds": 86400,
+      "mapped_types": [
+        "E12_DECODE_CANDIDATE",
+        "E12_SPAN_RECEIPT",
+        "E12_SEMANTIC_GATE_RECEIPT"
+      ],
+      "authority_granted": false,
+      "track2_does_not_run_shadow": true
+    }
+  },
+  "value_field_guard": {
+    "applicable": false,
+    "clause_refs": [],
+    "k0_floor": null,
+    "utility_override_forbidden": null,
+    "authority_backing_forbidden": null,
+    "philosophy_religion_authority_weight": 0,
+    "dynamics_crosswalk_checked": null,
+    "names_are_not_dynamics": true,
+    "dynamics_crosswalk": null,
+    "deduction_rules": [],
+    "gate_fail_on_absence": true,
+    "reviewer_fail_rule": "Reviewer must fail any supply item that uses value-field/德勢 terms without this guard or uses them as authority/promotion."
+  },
+  "trace": {
+    "source_to_mechanism": {
+      "source_locator": "source/12-EDD_12經統一工程解碼字典_藍圖.md:L271-L271",
+      "quote_sha256": "b88606714c924567b2f57a6b5a06675ba31f0755624c2354317d50393b28976d",
+      "fragments": [
+        "ASSET_REVISED/REVOKED",
+        "逆依賴 STALE、撤新租約"
+      ],
+      "mechanism_id": "TYPED_EDGE_STALE_CLOSURE",
+      "consumer_id": "mark_dependents_stale"
+    },
+    "mechanism_to_consumer": {
+      "consumer_module": "scaffold.governance_kernels",
+      "consumer_symbol": "mark_dependents_stale",
+      "capability": "TYPED_EDGE_STALE_CLOSURE"
+    },
+    "consumer_to_receipt": "ledger/RECEIPTS.jsonl#GATE-V2-CAND-E12V2-013"
+  },
+  "oracle_frozen_before_run": true,
+  "self_proof_forbidden": true,
+  "revision": 1,
+  "epistemic_state": "CANDIDATE",
+  "promotion_state": "CANDIDATE_ONLY",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "promotion_claim_ceiling": "DESIGN_ONLY",
+  "owner_acceptance": "PENDING_OWNER",
+  "dual_promotion_allowed": false,
+  "authority_granted": false,
+  "release_eligible": false,
+  "formal_qualification": false,
+  "production_release": false,
+  "shadow_only": true,
+  "track2_shadow_measurement": "NOT_RUN_BY_TRACK2",
+  "track2_interception": "NOT_RUN_BY_TRACK2",
+  "g4_anchor_status": "NO_EXTERNAL_ANCHOR",
+  "consumer_input_projection": {
+    "candidate_id": "CAND-E12V2-013",
+    "profile_id": "P-B02",
+    "mechanism_id": "TYPED_EDGE_STALE_CLOSURE",
+    "claim_ceiling": "TEST_ENV_ONLY",
+    "declared_claim_ceiling": "DESIGN_ONLY",
+    "owner_acceptance": "PENDING_OWNER",
+    "dual_promotion_allowed": false,
+    "authority_granted": false,
+    "release_eligible": false,
+    "formal_qualification": false,
+    "production_release": false,
+    "epistemic_state": "CANDIDATE",
+    "promotion_state": "CANDIDATE_ONLY",
+    "revision": 1,
+    "quotes_fingerprint": "b88606714c924567b2f57a6b5a06675ba31f0755624c2354317d50393b28976d",
+    "policy_context": {
+      "creates_second_runtime": false,
+      "creates_second_registry": false,
+      "creates_second_scheduler": false,
+      "self_approves_release": false
+    },
+    "rights_context": {
+      "private_raw_embedded": false,
+      "rights_ref": "LOCAL_PINNED_SOURCE_TEST_ENV_ONLY",
+      "public_release": false
+    },
+    "revision_context": {
+      "overwrites_prior_record": false,
+      "parent_digest": null,
+      "atomic_pointer_update": true
+    },
+    "lineage_context": {
+      "typed_edges": [
+        {
+          "from": "source:P-B02",
+          "to": "CAND-E12V2-013",
+          "type": "supports_candidate"
+        }
+      ],
+      "reverse_stale_closure": true,
+      "revoked_lease_blocks_new_effects": true
+    },
+    "effect_context": {
+      "state": "NOT_APPLIED",
+      "unique_effect_id": true,
+      "readback_required": true,
+      "retry_on_unknown": false,
+      "safe_hold": true,
+      "retry_count": 0
+    },
+    "multi_kernel_context": {
+      "slots": [
+        {
+          "lease_id": "LEASE-P-B02",
+          "owner": "E12-TRACK2",
+          "receiver": "TRACK1_SHADOW_INTAKE"
+        }
+      ],
+      "slot_drift": false,
+      "multiple_writes": false,
+      "revoked_or_expired_blocked": true
+    },
+    "resource_context": {
+      "priority_order": [
+        "verified_profile",
+        "typed_deferral",
+        "research_only"
+      ],
+      "reservation_atomic": true,
+      "timeout_is_safe_hold": true,
+      "unknown_is_not_success": true,
+      "budget_units": 0
+    },
+    "federation_context": {
+      "local_autonomy": true,
+      "requires_receiver_admission": true,
+      "rights_union_forbidden": true,
+      "disconnected_scope": "NO_DEAL",
+      "no_global_omniscience_claim": true
+    },
+    "procedure_context": {
+      "initial_state": "OBSERVED",
+      "transitions": [
+        {
+          "from": "OBSERVED",
+          "to": "VERIFIED",
+          "guard": "span_digest_ok"
+        }
+      ],
+      "invariant": "candidate_never_grants_authority",
+      "compensation_is_not_undo": true,
+      "readback_observed": true
+    },
+    "math_context": {
+      "domain": "pinned_source_span",
+      "codomain": "typed_mechanism_candidate",
+      "assumptions": [
+        "source_bytes_match_open_pin",
+        "profile_is_verified_route"
+      ],
+      "qualification": "CANDIDATE",
+      "q_profile_isolation": true
+    },
+    "handoff_context": {
+      "ontology_version": "GEN2_ONTOLOGY_V3",
+      "authority_granted": false,
+      "mapped_types": [
+        "E12_DECODE_CANDIDATE"
+      ],
+      "ttl_seconds": 86400,
+      "track2_does_not_run_shadow": true
+    },
+    "evidence_context": {
+      "independent_sources": [
+        "pinned:P-B02",
+        "clause_library_sealed"
+      ],
+      "counterevidence_checked": true,
+      "strong_anchor": false
+    }
+  },
+  "generated_at_utc": "2026-12-28T15:58:20.355728Z",
+  "gate_version": "E12-TRACK2-SEMANTIC-GATE/2.0.0",
+  "supersedes": {
+    "prior_supply_manifest": "track2-e12-decode-2026-12-28/supply/SUPPLY-MANIFEST.json",
+    "prior_supply_manifest_sha256": "91d8eba53dc2be8405ff1f5e60c908e4e508582512f57d1d53fdca733cb6f20b",
+    "prior_supply_receipt_sha256": "a3ad863231c7f84fd9c5bdbc4dfe874affe526332d1ccdf228d5210cc9fca8e4",
+    "v1_preserved": true,
+    "v1_status_after_supersede": "SUPERSEDED_BY_V2",
+    "v1_shadow_usage_scope": "TRACK1_SHADOW_PIPELINE_SMOKE_ONLY"
+  }
+}

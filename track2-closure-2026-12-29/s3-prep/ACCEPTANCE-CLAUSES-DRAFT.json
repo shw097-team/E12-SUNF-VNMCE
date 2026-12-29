@@ -1,0 +1,139 @@
+{
+  "schema_version": 2,
+  "kind": "E12_TRACK2_S3_ACCEPTANCE_CLAUSES_DRAFT",
+  "package_id": "E12-T2-S3-PREP-CLOSURE-2026-12-29",
+  "generated_at_utc": "2026-12-29T02:25:29.227039Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "owner_acceptance": "PENDING_OWNER",
+  "document_status": "DESIGN_ONLY_DRAFT_NOT_ADOPTED",
+  "adopted": false,
+  "formal_acceptance_claimed": false,
+  "assembly_executed": false,
+  "merged_master_produced": false,
+  "dual_promotion_allowed": false,
+  "clause_count": 12,
+  "clauses": [
+    {
+      "clause_id": "S3-AC-01",
+      "title": "Assembly inputs hash and count",
+      "status": "DRAFT_DESIGN_ONLY",
+      "adopted": false,
+      "owner_acceptance": "PENDING_OWNER",
+      "check": "verify every ASSEMBLY-MANIFEST input exists, bytes/sha match, and all read_only=true",
+      "pass_condition": "deterministic check returns pass=true / exit 0 on final sealed package",
+      "fail_condition": "any missing/hash-mismatched artifact, false claim, overclaim, or unverified gate -> HOLD/FAIL-CLOSED; no assembly"
+    },
+    {
+      "clause_id": "S3-AC-02",
+      "title": "Supply v3 gate and effective_n",
+      "status": "DRAFT_DESIGN_ONLY",
+      "adopted": false,
+      "owner_acceptance": "PENDING_OWNER",
+      "check": "verify supply-v3 manifest/receipt hashes, raw>=74, effective_n>=74, all items FINAL_PASS, unique quotes",
+      "pass_condition": "deterministic check returns pass=true / exit 0 on final sealed package",
+      "fail_condition": "any missing/hash-mismatched artifact, false claim, overclaim, or unverified gate -> HOLD/FAIL-CLOSED; no assembly"
+    },
+    {
+      "clause_id": "S3-AC-03",
+      "title": "Track3 v1.1 concept alignment and loser ban",
+      "status": "DRAFT_DESIGN_ONLY",
+      "adopted": false,
+      "owner_acceptance": "PENDING_OWNER",
+      "check": "verify concept ids/subject digests and loser oracle result all rejected/winner pass",
+      "pass_condition": "deterministic check returns pass=true / exit 0 on final sealed package",
+      "fail_condition": "any missing/hash-mismatched artifact, false claim, overclaim, or unverified gate -> HOLD/FAIL-CLOSED; no assembly"
+    },
+    {
+      "clause_id": "S3-AC-04",
+      "title": "Track3 interface v1.1",
+      "status": "DRAFT_DESIGN_ONLY",
+      "adopted": false,
+      "owner_acceptance": "PENDING_OWNER",
+      "check": "verify pack digest 80472..., 21/21 conflicts resolved, provenance_only forbidden as spec",
+      "pass_condition": "deterministic check returns pass=true / exit 0 on final sealed package",
+      "fail_condition": "any missing/hash-mismatched artifact, false claim, overclaim, or unverified gate -> HOLD/FAIL-CLOSED; no assembly"
+    },
+    {
+      "clause_id": "S3-AC-05",
+      "title": "Shadow envelope and backflow boundary",
+      "status": "DRAFT_DESIGN_ONLY",
+      "adopted": false,
+      "owner_acceptance": "PENDING_OWNER",
+      "check": "verify envelope intake_ready, manifest hash matches supply-v3, 0 Track1 reports or real received report, Track2 not self-adjudicating false blocks",
+      "pass_condition": "deterministic check returns pass=true / exit 0 on final sealed package",
+      "fail_condition": "any missing/hash-mismatched artifact, false claim, overclaim, or unverified gate -> HOLD/FAIL-CLOSED; no assembly"
+    },
+    {
+      "clause_id": "S3-AC-06",
+      "title": "G4 four mechanisms",
+      "status": "DRAFT_DESIGN_ONLY",
+      "adopted": false,
+      "owner_acceptance": "PENDING_OWNER",
+      "check": "verify all 4 second-seat adjudicated, dual_promotion_allowed=false, Owner countersign pending",
+      "pass_condition": "deterministic check returns pass=true / exit 0 on final sealed package",
+      "fail_condition": "any missing/hash-mismatched artifact, false claim, overclaim, or unverified gate -> HOLD/FAIL-CLOSED; no assembly"
+    },
+    {
+      "clause_id": "S3-AC-07",
+      "title": "E1 real run",
+      "status": "DRAFT_DESIGN_ONLY",
+      "adopted": false,
+      "owner_acceptance": "PENDING_OWNER",
+      "check": "verify 12 groups + 4 drills real, local_simulation_used=false, E1_PROMOTION_ELIGIBLE=false",
+      "pass_condition": "deterministic check returns pass=true / exit 0 on final sealed package",
+      "fail_condition": "any missing/hash-mismatched artifact, false claim, overclaim, or unverified gate -> HOLD/FAIL-CLOSED; no assembly"
+    },
+    {
+      "clause_id": "S3-AC-08",
+      "title": "Value-field/terms/V5.5/deferrals",
+      "status": "DRAFT_DESIGN_ONLY",
+      "adopted": false,
+      "owner_acceptance": "PENDING_OWNER",
+      "check": "verify VF items>=1 guard pass, prior 39 adjudicated with 0 unadjudicated, V5.5 356/360, 4 typed deferral dispositioned",
+      "pass_condition": "deterministic check returns pass=true / exit 0 on final sealed package",
+      "fail_condition": "any missing/hash-mismatched artifact, false claim, overclaim, or unverified gate -> HOLD/FAIL-CLOSED; no assembly"
+    },
+    {
+      "clause_id": "S3-AC-09",
+      "title": "Acceptance and OPEN_HOLD",
+      "status": "DRAFT_DESIGN_ONLY",
+      "adopted": false,
+      "owner_acceptance": "PENDING_OWNER",
+      "check": "verify 166 baseline NOT_RUN preserved, Track2 local counts separate, 12 OPEN_HOLD open",
+      "pass_condition": "deterministic check returns pass=true / exit 0 on final sealed package",
+      "fail_condition": "any missing/hash-mismatched artifact, false claim, overclaim, or unverified gate -> HOLD/FAIL-CLOSED; no assembly"
+    },
+    {
+      "clause_id": "S3-AC-10",
+      "title": "Claim ceilings and forbidden actions",
+      "status": "DRAFT_DESIGN_ONLY",
+      "adopted": false,
+      "owner_acceptance": "PENDING_OWNER",
+      "check": "verify claim_ceiling=TEST_ENV_ONLY, declared=DESIGN_ONLY, owner=PENDING_OWNER, assembly_executed=false, merged_master_produced=false, no dual promotion",
+      "pass_condition": "deterministic check returns pass=true / exit 0 on final sealed package",
+      "fail_condition": "any missing/hash-mismatched artifact, false claim, overclaim, or unverified gate -> HOLD/FAIL-CLOSED; no assembly"
+    },
+    {
+      "clause_id": "S3-AC-11",
+      "title": "External review",
+      "status": "DRAFT_DESIGN_ONLY",
+      "adopted": false,
+      "owner_acceptance": "PENDING_OWNER",
+      "check": "verify external second-seat review exists with verdict ACCEPT and blocking_finding_count=0 (or explicit pending block)",
+      "pass_condition": "deterministic check returns pass=true / exit 0 on final sealed package",
+      "fail_condition": "any missing/hash-mismatched artifact, false claim, overclaim, or unverified gate -> HOLD/FAIL-CLOSED; no assembly"
+    },
+    {
+      "clause_id": "S3-AC-12",
+      "title": "Dry-run reconciliation",
+      "status": "DRAFT_DESIGN_ONLY",
+      "adopted": false,
+      "owner_acceptance": "PENDING_OWNER",
+      "check": "verify all dry-run structural checks true and all typed gaps preserved without false closure",
+      "pass_condition": "deterministic check returns pass=true / exit 0 on final sealed package",
+      "fail_condition": "any missing/hash-mismatched artifact, false claim, overclaim, or unverified gate -> HOLD/FAIL-CLOSED; no assembly"
+    }
+  ],
+  "boundary": "This is an assembly acceptance clause draft, not product qualification or Owner acceptance."
+}

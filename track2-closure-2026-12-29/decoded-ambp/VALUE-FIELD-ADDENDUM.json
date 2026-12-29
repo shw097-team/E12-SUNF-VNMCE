@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "kind": "E12_TRACK2_VALUE_FIELD_ADDENDUM",
+  "recorded_at_local": "2026-12-28T23:50:00+08:00",
+  "owner_rule": "哲學宗教不作權威背書/工程權重，不等於刪除德勢場架構；名稱承接不等於動力學承接。",
+  "sealed_library_check": {
+    "has_explicit_value_field_req_or_ac": false,
+    "matches": [],
+    "near_matches": ["AMBP-SUNF-R027", "AMBP-SUNF-R044"],
+    "result": "NO_EXPLICIT_REQ_AC_FOUND_ADDITIVE_REQUIRED"
+  },
+  "additive_clause_refs": ["AMBP-E12-ADD-R001", "AMBP-E12-ADD-R002", "AMBP-E12-ADD-R003"],
+  "gate_compilation": {
+    "consumer": "scaffold.profile_policy_kernel.enforce_value_field",
+    "gate_axis": "value_field_guard_applicable -> required fields; any missing -> fail",
+    "deduction_rules": [
+      {"id": "VF-DEDUCT-1", "condition": "missing k0_floor or utility_override_allowed", "deduction": 100, "disposition": "FAIL"},
+      {"id": "VF-DEDUCT-2", "condition": "authority_backing_used_for_philosophy_or_religion", "deduction": 100, "disposition": "FAIL"},
+      {"id": "VF-DEDUCT-3", "condition": "name_continuity_claimed_without_dynamics_crosswalk", "deduction": 60, "disposition": "FAIL_PENDING_REPAIR"}
+    ],
+    "reviewer_fail_condition": "任何供需件把德／勢用作權威、升格或不可反駁主張，或未帶 value_field_guard 即引用 value field，審查者直接判 fail。"
+  },
+  "batch_crosswalk_required_fields": ["source", "scope", "value_flow", "decay_or_dissipation", "observability", "counterexample"],
+  "dictionary_terms": ["德", "勢", "價值協議", "value field", "Phi_德"],
+  "philosophy_religion_authority_weight": 0,
+  "claim_ceiling": "TEST_ENV_ONLY"
+}

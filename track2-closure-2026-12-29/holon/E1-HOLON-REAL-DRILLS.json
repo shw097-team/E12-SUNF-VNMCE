@@ -1,0 +1,196 @@
+{
+  "schema_version": 1,
+  "kind": "E12_TRACK2_E1_HOLON_REAL_DRILLS",
+  "generated_at_utc": "2026-12-29T01:59:02.312912Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "real_exercise_not_model_simulation": true,
+  "drills_total": 4,
+  "drills_passed": 4,
+  "drills": [
+    {
+      "drill_id": "D1_TYPED_429_STOP_DISPATCH",
+      "title": "typed 429 stop-dispatch",
+      "executed_real": true,
+      "passed": true,
+      "typed": true,
+      "typed_disposition": "STOP_DISPATCH_TYPED_429",
+      "disposition_detail": {
+        "code": "LAFE_BREAKER_OPEN_429",
+        "phase": "QUOTA",
+        "subject_ref": "E1-REAL-DRILL-429",
+        "reason": "request-count circuit breaker open for workorder E1-REAL-DRILL-429: 2/2 requests already issued",
+        "evidence_ref": "",
+        "retryable": false,
+        "http_status": 429,
+        "resets_at": "BREAKER_MANUAL_RESET_OR_NEW_WORKORDER",
+        "details": {
+          "workorder_id": "E1-REAL-DRILL-429",
+          "requests": 2,
+          "limit": 2
+        }
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "outcome": "ALLOWED_REAL_LOCAL_CONTROL",
+          "charge": {
+            "schema": "LAFE-QUOTA-CHARGE/1",
+            "claim_ceiling": "TEST_ENV_ONLY",
+            "ok": true,
+            "pool": "daily",
+            "amount": 0.25,
+            "off_peak": false,
+            "daily_draw": 0.25,
+            "borrowed_from_trial": 0.0,
+            "debt_outstanding": 0.0,
+            "remaining": {
+              "daily": 54.75,
+              "checker": 20.0,
+              "trial": 15.0,
+              "reserve": 10.0
+            },
+            "reserve_untouched": true,
+            "workorder_id": "E1-REAL-DRILL-429",
+            "subject_ref": "dispatch-attempt-1",
+            "request_id": "E1-DRILL-REQ-1"
+          }
+        },
+        {
+          "attempt": 2,
+          "outcome": "ALLOWED_REAL_LOCAL_CONTROL",
+          "charge": {
+            "schema": "LAFE-QUOTA-CHARGE/1",
+            "claim_ceiling": "TEST_ENV_ONLY",
+            "ok": true,
+            "pool": "daily",
+            "amount": 0.25,
+            "off_peak": false,
+            "daily_draw": 0.25,
+            "borrowed_from_trial": 0.0,
+            "debt_outstanding": 0.0,
+            "remaining": {
+              "daily": 54.5,
+              "checker": 20.0,
+              "trial": 15.0,
+              "reserve": 10.0
+            },
+            "reserve_untouched": true,
+            "workorder_id": "E1-REAL-DRILL-429",
+            "subject_ref": "dispatch-attempt-2",
+            "request_id": "E1-DRILL-REQ-2"
+          }
+        },
+        {
+          "attempt": 3,
+          "outcome": "STOP_DISPATCH_TYPED_429",
+          "refusal": {
+            "code": "LAFE_BREAKER_OPEN_429",
+            "phase": "QUOTA",
+            "subject_ref": "E1-REAL-DRILL-429",
+            "reason": "request-count circuit breaker open for workorder E1-REAL-DRILL-429: 2/2 requests already issued",
+            "evidence_ref": "",
+            "retryable": false,
+            "http_status": 429,
+            "resets_at": "BREAKER_MANUAL_RESET_OR_NEW_WORKORDER",
+            "details": {
+              "workorder_id": "E1-REAL-DRILL-429",
+              "requests": 2,
+              "limit": 2
+            }
+          }
+        }
+      ],
+      "reserve_untouched": true,
+      "local_work_units": 0.5,
+      "shared_go_quota_used": 0.0,
+      "owner_touches": 0,
+      "external_side_effects": false
+    },
+    {
+      "drill_id": "D2_CHECKER_UNAVAILABLE_BLOCKS_HIGH_RISK",
+      "title": "checker unavailable blocks high-risk dispatch",
+      "executed_real": true,
+      "passed": true,
+      "typed": true,
+      "typed_disposition": "BLOCK_HIGH_RISK_TYPED_CHECKER_UNAVAILABLE",
+      "disposition_detail": {
+        "allowed": false,
+        "code": "E1_CHECKER_UNAVAILABLE_HIGH_RISK_BLOCK",
+        "phase": "DISPATCH_GATE",
+        "degrade": "FALLBACK_AND_WAIT_CHECKER_NO_SELF_APPROVAL"
+      },
+      "control_with_checker_available": {
+        "allowed": true,
+        "code": "PASS"
+      },
+      "local_work_units": 0.1,
+      "shared_go_quota_used": 0.0,
+      "owner_touches": 0,
+      "external_side_effects": false
+    },
+    {
+      "drill_id": "D3_MID_SESSION_CRASH_COLD_START_DIGEST_RECOVERY",
+      "title": "mid-session crash cold-start digest recovery (real file + subprocess)",
+      "executed_real": true,
+      "passed": true,
+      "typed": true,
+      "typed_disposition": "COLD_START_DIGEST_RECOVERED",
+      "disposition_detail": {
+        "snapshot_path": "C:/Projects/Agent_Workspace/E12 & SUNF-VNMCE_Workspace/AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/track2-closure-2026-12-29/holon/real-run/D3-COLD-START-SNAPSHOT.json",
+        "reload_probe": {
+          "digest_ok": true,
+          "recomputed": "397ad6e9c78467bfb1b5cda7c044fb0fb958fb1d70d155723d4af36d633e287b"
+        },
+        "tamper_probe": {
+          "digest_ok": false,
+          "recomputed": "d90beed2aab218a31ac62b12d43c15c70a7686e1221d26c423a10dc303e82952"
+        },
+        "tamper_rejected": true
+      },
+      "local_work_units": 0.25,
+      "shared_go_quota_used": 0.0,
+      "owner_touches": 0,
+      "external_side_effects": false
+    },
+    {
+      "drill_id": "D4_OPENCODE_EXIT_DRILL",
+      "title": "OpenCode paper-only seat dispatch refusal and clean exit",
+      "executed_real": true,
+      "passed": true,
+      "typed": true,
+      "typed_disposition": "OPENCODE_PAPER_ONLY_EXIT_CLEAN",
+      "disposition_detail": {
+        "code": "LAFE_SEAT_PAPER_ONLY",
+        "phase": "DISPATCH",
+        "subject_ref": "SEAT-3",
+        "reason": "seat SEAT-3 (OpenCode+DSH) is paper-only and cannot be dispatched",
+        "evidence_ref": "",
+        "retryable": false,
+        "http_status": 403
+      },
+      "before": {
+        "lafe_resident": 1,
+        "total_resident": 1,
+        "seat_count": 3
+      },
+      "after": {
+        "lafe_resident": 1,
+        "total_resident": 1,
+        "seat_count": 3
+      },
+      "exit_plan": {
+        "refuse_dispatch_to_paper_only_seat": true,
+        "no_resident_change": true,
+        "external_side_effects": false,
+        "exit_receipt_emitted": true
+      },
+      "local_work_units": 0.15,
+      "shared_go_quota_used": 0.0,
+      "owner_touches": 0,
+      "external_side_effects": false
+    }
+  ],
+  "shared_go_quota_used": 0.0,
+  "owner_touches": 0,
+  "external_side_effects": false
+}
