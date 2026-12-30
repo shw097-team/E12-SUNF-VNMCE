@@ -1,0 +1,66 @@
+{
+  "schema": "TICKET57-DERIVED-LAYER-RECONCILIATION/1",
+  "generated_at_utc": "2026-12-29T15:20:20.397558Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "status": "DERIVED_CLAIMS_VERIFIED_WHERE_RECOMPUTED_ELSE_DOWNGRADED",
+  "verified_claims": [
+    {
+      "claim": "baseline-v1.1 pack digest = sha256:80472a...",
+      "verdict": "VERIFIED",
+      "evidence": "recomputed from 17 baseline files excluding manifest/PACK/VERSION"
+    },
+    {
+      "claim": "baseline-v1.1 manifest sha256 = dcc90b0d...",
+      "verdict": "VERIFIED",
+      "evidence": "raw sha256 of BASELINE-MANIFEST.json"
+    },
+    {
+      "claim": "source archive 5,985 files, tree_digest 9d520147...",
+      "verdict": "VERIFIED",
+      "evidence": "manifest+receipt+full read-only rehash"
+    },
+    {
+      "claim": "Track2 closure supply v3 manifest sha256 = 92db40b0...",
+      "verdict": "VERIFIED_AS_FILE_PIN",
+      "evidence": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25\\track2-closure-2026-12-29\\supply-v3\\SUPPLY-MANIFEST.json"
+    },
+    {
+      "claim": "dual-promotion amendment 127 supply labels active with triplet",
+      "verdict": "VERIFIED",
+      "evidence": "127 SUPPLY-LABELS.jsonl rows checked; item hashes matched"
+    },
+    {
+      "claim": "track2 house additive 12 items, new top 1/12, combined 38/127, mutation 432/432, shuffle 48/48",
+      "verdict": "VERIFIED_AS_RECORDED_TRUTH",
+      "evidence": "recomputed source receipts and reports; not re-run here"
+    }
+  ],
+  "stale_or_unverified_claims": [
+    {
+      "claim": "public repo current remote contents include amendment/card17/ticket57",
+      "verdict": "UNVERIFIED",
+      "reason": "local readback snapshot is 2026-12-29T03:59Z commit 816110ac..., predates amendment acceptance 12:06Z and card17 14:49Z; no fresh network readback performed in preflight"
+    },
+    {
+      "claim": "evidence/acceptance-card.json current status",
+      "verdict": "DOWNGRADED_STALE_STATUS",
+      "reason": "pre-acceptance JSON status; post-acceptance OWNER-ACCEPTANCE-RECEIPT.json is newer truth; pack digest unchanged"
+    },
+    {
+      "claim": "PACK-DIGEST.json/BASELINE-MANIFEST.json status fields",
+      "verdict": "UNVERIFIED_DERIVED_STATUS",
+      "reason": "status fields pre-acceptance; digest values verified"
+    },
+    {
+      "claim": "card17 TRACK3-BASELINE-ACTIVATION owner acceptance",
+      "verdict": "PENDING_OWNER_UNVERIFIED_ACCEPTANCE",
+      "reason": "EXIT-GATE.json/HANDOFF/ACCEPTANCE-CARD all record PENDING_OWNER"
+    },
+    {
+      "claim": "G4 reference-only labels are implementation proof",
+      "verdict": "REJECTED_OVERCLAIM",
+      "reason": "G4-LABELS implementation_proven=false, runtime_consumption_allowed=false, forbidden uses bind"
+    }
+  ],
+  "freshness_policy": "DERIVED_FILES_NOT_SELF_AUTHENTICATING; TRUTH_LAYER_AND_RECOMPUTED_DIGESTS_WIN; STALE_STATUS_DOWNGRADED"
+}

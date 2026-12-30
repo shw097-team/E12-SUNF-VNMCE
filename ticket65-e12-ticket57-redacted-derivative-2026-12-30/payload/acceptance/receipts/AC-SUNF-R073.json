@@ -1,0 +1,60 @@
+{
+  "schema": "TICKET57-AC166-FORMAL-RECEIPT/1",
+  "run_id": "T57-FORMAL-166-2026-12-29",
+  "generated_at_utc": "2026-12-29T16:54:06.113074Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "watermark": "FORMAL_TICKET57_2026-12-29",
+  "execution_mode": "FORMAL_LOCAL_TRACK2_SCOPED_TEST_RUN",
+  "dryrun_reused": false,
+  "qualification_claimed": false,
+  "ac_id": "AC-SUNF-R073",
+  "requirement_id": "AMBP-SUNF-R073",
+  "test_id": "T57-PRODUCT-R073",
+  "prior_scope_class": "NOT_IN_TRACK2_SCOPE",
+  "track2_applicable_prior_freeze": false,
+  "fixture_ref": "acceptance/fixtures/AC-SUNF-R073.json",
+  "fixture_file_sha256": "a3c4dedbd12b89cb5d1725e14fcf354488bacd191c07eb24df086698bbcaeabe",
+  "fixture_digest_declared": "b48f08220345bbbd49f2875700b374c2c3942586f6b81903b37e122852908d0c",
+  "fixture_canonical_digest_recomputed": "b48f08220345bbbd49f2875700b374c2c3942586f6b81903b37e122852908d0c",
+  "source_locator": "SUNF v4 remediation annex A7; SUNF_v4_REMEDIATION_ANNEX.md::A7",
+  "required_positive_outcome": "七欄逐項缺漏負例、lossless 錯誤標記、維度混算與五 Runtime 化全部拒絕。",
+  "oracle": "AMBP-SUNF-R073::Annex A7 executable contract check TEST-AC-SUNF-R073; verify required fields/enums/state transitions and all listed negative controls.; fixture=AC-SUNF-R073; required raw receipt digest match.; subject_statement=[A7] BoundaryMapSpec and mixed math profiles：混合數學五剖面共用資料型別但不得成五個 Runtime；BoundaryMapSpec 七必要欄 source_chart/target_chart/domain/codomain/invariants_preserved/information_loss/reversibility；缺欄拒收，不可逆投影標 lossless 即違約；Atlas 與 Boundary Map 分離。; negatives=3",
+  "oracle_sha256": "c51a30723b64c507021bb90444a5e91b20d04910aa5ad65619d0aec3569b86c0",
+  "negative_controls": [
+    "BOUNDARY_MAP_FIELD_MISSING",
+    "IRREVERSIBLE_CLAIMED_LOSSLESS",
+    "PROFILE_AS_RUNTIME"
+  ],
+  "execution_method": "ADJUDICATED_PRODUCT_SCOPE_HOLD_OH-03",
+  "result": "HOLD",
+  "hold_reason": "Blocked by open typed hold OH-03: SUNF product Runtime / actual provider effect+readback / RuntimeLKG; no closure evidence supplied.",
+  "rerun_result": "NO_RERUN_HOLD_TYPED_TRIGGER",
+  "checks": [
+    {
+      "name": "fixture_integrity",
+      "ok": true,
+      "detail": {
+        "fixture_ref": "acceptance/fixtures/AC-SUNF-R073.json",
+        "file_sha256": "a3c4dedbd12b89cb5d1725e14fcf354488bacd191c07eb24df086698bbcaeabe",
+        "declared_digest": "b48f08220345bbbd49f2875700b374c2c3942586f6b81903b37e122852908d0c",
+        "canonical_digest": "b48f08220345bbbd49f2875700b374c2c3942586f6b81903b37e122852908d0c"
+      }
+    },
+    {
+      "name": "scope_hold_adjudication",
+      "ok": true,
+      "detail": {
+        "prior_scope_class": "NOT_IN_TRACK2_SCOPE",
+        "hold_id": "OH-03",
+        "hold_reason": "Blocked by open typed hold OH-03: SUNF product Runtime / actual provider effect+readback / RuntimeLKG; no closure evidence supplied.",
+        "fixture_integrity_ok": true,
+        "counts_as_pass": false
+      }
+    }
+  ],
+  "evidence_paths": [
+    "acceptance/fixtures/AC-SUNF-R073.json",
+    "../AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/track2-house-full-2026-12-29/acceptance/OPEN-HOLD-DISPOSITIONS.json"
+  ]
+}

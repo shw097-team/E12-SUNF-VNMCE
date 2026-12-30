@@ -1,0 +1,60 @@
+{
+  "schema": "TICKET57-AC166-FORMAL-RECEIPT/1",
+  "run_id": "T57-FORMAL-166-2026-12-29",
+  "generated_at_utc": "2026-12-29T16:54:06.113074Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "watermark": "FORMAL_TICKET57_2026-12-29",
+  "execution_mode": "FORMAL_LOCAL_TRACK2_SCOPED_TEST_RUN",
+  "dryrun_reused": false,
+  "qualification_claimed": false,
+  "ac_id": "AC-SUNF-R086",
+  "requirement_id": "AMBP-SUNF-R086",
+  "test_id": "T57-PRODUCT-R086",
+  "prior_scope_class": "NOT_IN_TRACK2_SCOPE",
+  "track2_applicable_prior_freeze": false,
+  "fixture_ref": "acceptance/fixtures/AC-SUNF-R086.json",
+  "fixture_file_sha256": "91c532aea8ad405bcbf3b76914468d47b4599faebf23578f319c4aa6a6d03a9b",
+  "fixture_digest_declared": "2c415aec988db418a4db5842b7cf9a37ade6534c3e903883a575cfb0f10b3a5a",
+  "fixture_canonical_digest_recomputed": "2c415aec988db418a4db5842b7cf9a37ade6534c3e903883a575cfb0f10b3a5a",
+  "source_locator": "SUNF v4 remediation annex A20; SUNF_v4_REMEDIATION_ANNEX.md::A20",
+  "required_positive_outcome": "不得稱 AAT-01..10 全通過；legacy primary 檢出即拒絕；AAT-07/08 保持 NOT_RUN。",
+  "oracle": "AMBP-SUNF-R086::Annex A20 executable contract check TEST-AC-SUNF-R086; verify required fields/enums/state transitions and all listed negative controls.; fixture=AC-SUNF-R086; required raw receipt digest match.; subject_statement=[A20] Anti-anchoring AAT boundaries：AAT-01/02/03/04/05/06/09/10 可作 schema/heading/issuer/domain/alias/claim-ceiling local tests；AAT-07 clean-room 生成與 AAT-08 legacy migration 行為驗收仍 NOT_RUN；legacy term 出現在 primary ontology 即 LEGACY_PRIMARY_ONTOLOGY_REJECTED，白名單只限附錄/adapter/history。; negatives=3",
+  "oracle_sha256": "7d6f9f6e57d6dd7c806144d64ab4377bfe26731239a8eb3b96ddbe86be036541",
+  "negative_controls": [
+    "AAT_07_08_OVERCLAIM",
+    "LEGACY_PRIMARY_ONTOLOGY_REJECTED",
+    "ALLOWLIST_ESCAPE"
+  ],
+  "execution_method": "ADJUDICATED_PRODUCT_SCOPE_HOLD_OH-09",
+  "result": "HOLD",
+  "hold_reason": "Blocked by open typed hold OH-09: AAT-07/08 behavioural validation; no closure evidence supplied.",
+  "rerun_result": "NO_RERUN_HOLD_TYPED_TRIGGER",
+  "checks": [
+    {
+      "name": "fixture_integrity",
+      "ok": true,
+      "detail": {
+        "fixture_ref": "acceptance/fixtures/AC-SUNF-R086.json",
+        "file_sha256": "91c532aea8ad405bcbf3b76914468d47b4599faebf23578f319c4aa6a6d03a9b",
+        "declared_digest": "2c415aec988db418a4db5842b7cf9a37ade6534c3e903883a575cfb0f10b3a5a",
+        "canonical_digest": "2c415aec988db418a4db5842b7cf9a37ade6534c3e903883a575cfb0f10b3a5a"
+      }
+    },
+    {
+      "name": "scope_hold_adjudication",
+      "ok": true,
+      "detail": {
+        "prior_scope_class": "NOT_IN_TRACK2_SCOPE",
+        "hold_id": "OH-09",
+        "hold_reason": "Blocked by open typed hold OH-09: AAT-07/08 behavioural validation; no closure evidence supplied.",
+        "fixture_integrity_ok": true,
+        "counts_as_pass": false
+      }
+    }
+  ],
+  "evidence_paths": [
+    "acceptance/fixtures/AC-SUNF-R086.json",
+    "../AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/track2-house-full-2026-12-29/acceptance/OPEN-HOLD-DISPOSITIONS.json"
+  ]
+}

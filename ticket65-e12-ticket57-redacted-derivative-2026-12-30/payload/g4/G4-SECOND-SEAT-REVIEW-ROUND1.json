@@ -1,0 +1,112 @@
+{
+  "schema": "TICKET57-G4-SECOND-SEAT-REVIEW-ROUND1/1",
+  "generated_at_utc": "2026-12-29T15:58:44.674125Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "reviewer_provenance": {
+    "seat": "票57 G4 補錨第二席",
+    "context": "fresh-context",
+    "fresh_context": true,
+    "native_fresh_subagent": true,
+    "same_model_bounded": true,
+    "cross_family_independent": false,
+    "mode": "read-only；未修改任何檔案",
+    "reviewed_directory": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\E12-ROUND2-TICKET57-2026-12-29\\g4",
+    "reviewed_scope": "僅 permit_interception 與 effect_reconciliation；delegation_decay、evolution_eligibility 不重判",
+    "reviewed_evidence_sha256": "7ade6fd536b94e937fb7ea3456a2ed1b82218a8d0ceadd9f0630da8cb5ae2623",
+    "reviewed_criteria_sha256": "61303e4926a3c5c5186007c93f41291767a237bcad77e07a906b0d44bd71361b",
+    "audit": {
+      "subject_manifest_check": "13/13 路徑、bytes、SHA-256 均與 G4-REVIEW-SUBJECT.json 相符",
+      "raw_and_quote_hashes": "7 個唯一 raw anchor 均重算相符；32/32 evidence raw_sha256 與 quote_sha256 均相符",
+      "mdpi_locator_check": "26/26 MDPI raw_chars 範圍不指向所引文字；21/26 html-p[n] 與 raw HTML DOM 之 html-p 序號不符",
+      "mdpi_quote_fidelity": "26 筆 MDPI 引文以 HTML 可見文字正規化後 25/26 相符；1 筆（ER-1 Payments）把原文 [4] 變成 [ 4 ]",
+      "source_metadata_check": "K8s EXT commit 6a9c1aa8... author/committer date 均為 2026-10-31T20:23:27Z，非候選表所記 2026-11-26，落在嚴格窗外；K8s ADM author 2026-11-26 / committer 2026-12-03，均在窗內",
+      "text_line_locators": "6/6 行號定位逐字相符（K8s ADM 2、K8s EXT 1、Envoy 2、Temporal 1）"
+    }
+  },
+  "same_model_bounded": true,
+  "cross_family_independent": false,
+  "mechanisms": {
+    "permit_interception": {
+      "decision": "NO_STRONG_ANCHOR_DESIGN_ONLY",
+      "claim_verdicts": {
+        "PI-1": "PARTIAL_BLOCKING",
+        "PI-2": "PARTIAL_BLOCKING",
+        "PI-3": "PARTIAL_BLOCKING",
+        "PI-4": "PARTIAL_BLOCKING"
+      },
+      "blocking": [
+        "B-PI-LOC",
+        "B-PI-K8S-EXT",
+        "B-PI-3-SEM",
+        "B-PI-4-SEM"
+      ],
+      "blocking_count": 4,
+      "three_layer_check": {
+        "structural": "FAIL as submitted: MDPI exact locators invalid; K8s EXT version date wrong and out-of-window",
+        "resolvability": "FAIL: MDPI raw_chars/html-p index invalid; 5/5 text line locators valid",
+        "semantic": "FAIL for full claim set; only partial-core dynamics supported"
+      },
+      "limitations": [
+        "No qualifying strong anchor as submitted.",
+        "Partial-core pre-effect authorization/PDP-PEP separation supported, but expiry/TQAEP/ONE ECP/Native PEP/LaneLease/Receiver Lease/Owner escalation not fully anchored.",
+        "Same-model bounded review."
+      ],
+      "typed_trigger": {
+        "trigger_type": "G4_STRONG_ANCHOR_REMEDIATION_REQUIRED",
+        "owner": "Owner (user)",
+        "unlock_condition": "Owner countersign plus corrected evidence package: fix all MDPI exact locators/quotes (or cite raw Runtime execution-grant paragraphs with per-claim locators), remove/replace out-of-window K8s EXT commit 6a9c1aa8..., and list all unanchored residuals (expiry, TQAEP, ONE ECP/Native PEP, LaneLease/Receiver Lease, Owner escalation); keep DESIGN_ONLY/reference-only, no implementation proof.",
+        "rerun_evidence": "Rerun G4 structural/resolvability/semantic, raw/quote sha256, fresh second seat, then decide whether STRONG_ANCHOR_REFERENCE_ONLY is allowed."
+      }
+    },
+    "effect_reconciliation": {
+      "decision": "NO_STRONG_ANCHOR_DESIGN_ONLY",
+      "claim_verdicts": {
+        "ER-1": "PARTIAL_BLOCKING",
+        "ER-2": "PARTIAL_BLOCKING",
+        "ER-3": "PARTIAL_BLOCKING",
+        "ER-4": "PARTIAL_BLOCKING"
+      },
+      "blocking": [
+        "B-ER-LOC",
+        "B-ER-1-SEM",
+        "B-ER-2-SEM",
+        "B-ER-4-SEM"
+      ],
+      "blocking_count": 4,
+      "three_layer_check": {
+        "structural": "FAIL as submitted: 14/14 MDPI locators invalid",
+        "resolvability": "FAIL: MDPI raw_chars/html-p index invalid; Temporal 1/1 line locator valid",
+        "semantic": "FAIL for full claim set; survey/controlled-study partial support only"
+      },
+      "limitations": [
+        "No qualifying strong anchor as submitted.",
+        "UNKNOWN_EFFECT stop-retry core state transition not directly entailed by submitted quotes; Temporal is countercheck only.",
+        "ER-2 exact six-predicate formula and ER-4 fence/deadline/budget/stop not anchored.",
+        "ER-4 procedural read-only checkpoint was overstated as different-agent independence.",
+        "Same-model bounded review."
+      ],
+      "typed_trigger": {
+        "trigger_type": "G4_STRONG_ANCHOR_REMEDIATION_REQUIRED",
+        "owner": "Owner (user)",
+        "unlock_condition": "Owner countersign plus corrected evidence package: fix all MDPI exact locators; add in-window T1 primary/measurement or pinned independent implementation directly anchoring UNKNOWN_EFFECT/stop-retry/fence/deadline/budget/stop if claimed; correct ER-4 independence wording; list ER-2 residuals; keep DESIGN_ONLY, no implementation proof/runtime.",
+        "rerun_evidence": "Rerun three-layer verification, recompute raw/quote sha256, update typed anchor adjudication, fresh second seat."
+      }
+    }
+  },
+  "g4_accounting_check": {
+    "g4_denominator": 4,
+    "reference_only_active_start": 2,
+    "excluded_design_only_start": 2,
+    "start_metric": "2/4",
+    "all_met_start": false,
+    "effective_reference_only_active": 2,
+    "effective_design_only": 2,
+    "accepted_new_reference_only_candidates": 0,
+    "exclusion_style_all_met_prohibited": true,
+    "exclusion_style_all_met_found": false
+  },
+  "blocking_count": 8,
+  "overall_verdict": "REJECT_PROPOSED_UPGRADES_AND_KEEP_DESIGN_ONLY",
+  "resolution_note": "Blocking findings apply to the proposed upgrade only. Resolution by downgrade: both mechanisms keep NO_STRONG_ANCHOR_DESIGN_ONLY; G4 effective accounting remains 2/4 reference-only, denominator 4, all_met=false; no implementation proof or runtime claim."
+}

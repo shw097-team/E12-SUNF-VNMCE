@@ -1,0 +1,61 @@
+{
+  "schema": "TICKET57-AC166-FORMAL-RECEIPT/1",
+  "run_id": "T57-FORMAL-166-2026-12-29",
+  "generated_at_utc": "2026-12-29T16:54:06.113074Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "watermark": "FORMAL_TICKET57_2026-12-29",
+  "execution_mode": "FORMAL_LOCAL_TRACK2_SCOPED_TEST_RUN",
+  "dryrun_reused": false,
+  "qualification_claimed": false,
+  "ac_id": "AC-SUNF-R047",
+  "requirement_id": "AMBP-SUNF-R047",
+  "test_id": "T57-PRODUCT-R047",
+  "prior_scope_class": "NOT_IN_TRACK2_SCOPE",
+  "track2_applicable_prior_freeze": false,
+  "fixture_ref": "acceptance/fixtures/AC-SUNF-R047.json",
+  "fixture_file_sha256": "eecd4b677fc25cb7adc7ea2e6096a1061e4dbc29363228a31e39286ef08ad4d4",
+  "fixture_digest_declared": "f63a403ce6fc7f43f5256ab524f245477cda5a440489e2aba9b47ff8cd05966c",
+  "fixture_canonical_digest_recomputed": "f63a403ce6fc7f43f5256ab524f245477cda5a440489e2aba9b47ff8cd05966c",
+  "source_locator": "SUNF v4 §9.3 / remediation/SUNF-12-EVENT-TRACEABILITY.json#/events/EffectObserved",
+  "required_positive_outcome": "EffectObserved 保有唯一 writer candidate、ID/scope/version/source/causal-parent/time/evidence/idempotency 八欄與重播負例。",
+  "oracle": "AMBP-SUNF-R047::event schema validate + unique-writer/replay oracle for EffectObserved; duplicate writer/replayed ID/collision must return exact reject code.; fixture=AC-SUNF-R047; required raw receipt digest match.; subject_statement=事件 EffectObserved 必須由 Provider/Native Host 承載，唯一 writer candidate=PROVIDER；責任=provider readback；最小欄位=actual readback triple；狀態=CANDIDATE，authority-bearing 部分在 Owner ADR 前 HOLD。; negatives=4",
+  "oracle_sha256": "a71ecddd6e0bc1c9d08ab67e8c49a7851318374662204f885fc7aa880ce87d1a",
+  "negative_controls": [
+    "AUTHORITY_WRITER_REJECTED",
+    "REPLAY_OR_IDEMPOTENCY_REJECTED",
+    "MISSING_REQUIRED_FIELD",
+    "LEGACY_AUTHORITY_REJECTED"
+  ],
+  "execution_method": "ADJUDICATED_PRODUCT_SCOPE_HOLD_OH-04",
+  "result": "HOLD",
+  "hold_reason": "Blocked by open typed hold OH-04: E12-KAF product Registry / SQLite transaction / migrations; no closure evidence supplied.",
+  "rerun_result": "NO_RERUN_HOLD_TYPED_TRIGGER",
+  "checks": [
+    {
+      "name": "fixture_integrity",
+      "ok": true,
+      "detail": {
+        "fixture_ref": "acceptance/fixtures/AC-SUNF-R047.json",
+        "file_sha256": "eecd4b677fc25cb7adc7ea2e6096a1061e4dbc29363228a31e39286ef08ad4d4",
+        "declared_digest": "f63a403ce6fc7f43f5256ab524f245477cda5a440489e2aba9b47ff8cd05966c",
+        "canonical_digest": "f63a403ce6fc7f43f5256ab524f245477cda5a440489e2aba9b47ff8cd05966c"
+      }
+    },
+    {
+      "name": "scope_hold_adjudication",
+      "ok": true,
+      "detail": {
+        "prior_scope_class": "NOT_IN_TRACK2_SCOPE",
+        "hold_id": "OH-04",
+        "hold_reason": "Blocked by open typed hold OH-04: E12-KAF product Registry / SQLite transaction / migrations; no closure evidence supplied.",
+        "fixture_integrity_ok": true,
+        "counts_as_pass": false
+      }
+    }
+  ],
+  "evidence_paths": [
+    "acceptance/fixtures/AC-SUNF-R047.json",
+    "../AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/track2-house-full-2026-12-29/acceptance/OPEN-HOLD-DISPOSITIONS.json"
+  ]
+}

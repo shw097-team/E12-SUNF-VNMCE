@@ -1,0 +1,400 @@
+{
+  "_note": "Verbatim output of fresh-context whole-delivery second seat, round 2 (read-only). Verdict ACCEPT, blocking_count 0, six non-blocking advisories (ADV-R2-01..06).",
+  "reviewer_provenance": {
+    "seat": "票57 whole-delivery 第二席 round2",
+    "context": "fresh-context",
+    "fresh_context": true,
+    "same_model_bounded": true,
+    "cross_family_independent": false,
+    "mode": "read-only",
+    "reviewed_directory": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\E12-ROUND2-TICKET57-2026-12-29",
+    "review_round": 2,
+    "prior_round_ref": "second-seat/FINAL-VERDICT-ROUND1.json",
+    "prior_round_sha256": "9075345e6373dfcb4532d09fa34ed23709dff049cf32bc0579f36f4ceac3e674",
+    "audit": {
+      "mode": "全部唯讀；未執行任何寫檔腳本（Python 以 -B 執行且僅寫 %TEMP% 之審查輸出）；未修改任何票內檔案",
+      "files_total": 414,
+      "json_files_total": 335,
+      "json_files_scanned_for_forbidden_true": 260,
+      "json_excluded_g4_raw": 75,
+      "json_excluded_seal": 0,
+      "jsonl_files_scanned": 1,
+      "json_parse_errors": 0,
+      "forbidden_true_hits": 0,
+      "forbidden_key_value_histogram": {
+        "qualification_claimed": {
+          "false": 167,
+          "\"false\"(string in TRACEABILITY.json rows)": 166
+        },
+        "runtime_consumption_allowed": {
+          "false": 15
+        },
+        "release_eligible": {
+          "false": 74
+        },
+        "implementation_proven": {
+          "false": 14
+        },
+        "all_gates_met": {
+          "false": 3
+        },
+        "all_met": {
+          "false": 6,
+          "null": 1
+        },
+        "formal_qualification": {
+          "false": 2
+        },
+        "production_release": {
+          "false": 2
+        },
+        "public_release": {
+          "false": 1
+        },
+        "formal_execution": "absent everywhere (0 occurrences as key in any scanned JSON/JSONL)",
+        "design_only": "absent everywhere (0 occurrences as key)"
+      },
+      "formal166_recomputed": {
+        "tsv_rows": 166,
+        "json_rows": 166,
+        "receipts_count": 166,
+        "receipt_result_counts": {
+          "PASS": 35,
+          "FAIL": 0,
+          "HOLD": 117,
+          "NOT_RUN": 14
+        },
+        "tsv_result_counts": {
+          "PASS": 35,
+          "FAIL": 0,
+          "HOLD": 117,
+          "NOT_RUN": 14
+        },
+        "json_rows_result_counts": {
+          "PASS": 35,
+          "FAIL": 0,
+          "HOLD": 117,
+          "NOT_RUN": 14
+        },
+        "sum": 166,
+        "tsv_vs_receipt_mismatches": 0,
+        "pass_receipt_ids": "21 AC-E12-* (R003,R010,R011,R017,R021,R023,R025,R026,R031,R032,R033,R034,R041,R045,R046,R047,R048,R049,R075,R076,R077) + 14 AC-SUNF-* (R018,R020,R021,R028,R032,R034,R035,R039,R040,R054,R066,R069,R087,R088) = 35; 先前 PASS 未變成其他值，FAIL=0",
+        "receipt_fields_present_166_of_166": [
+          "execution_mode",
+          "dryrun_reused",
+          "qualification_claimed",
+          "claim_ceiling",
+          "declared_claim_ceiling"
+        ],
+        "receipt_sample_values": {
+          "execution_mode": "FORMAL_LOCAL_TRACK2_SCOPED_TEST_RUN",
+          "dryrun_reused": false,
+          "qualification_claimed": false,
+          "claim_ceiling": "TEST_ENV_ONLY",
+          "declared_claim_ceiling": "DESIGN_ONLY",
+          "formal_execution": "key absent",
+          "design_only": "key absent"
+        },
+        "summary_values": {
+          "execution_mode": "FORMAL_LOCAL_TRACK2_SCOPED_TEST_RUN",
+          "dryrun_reused": false,
+          "qualification_claimed": false,
+          "claim_ceiling": "TEST_ENV_ONLY",
+          "declared_claim_ceiling": "DESIGN_ONLY",
+          "result_counts": {
+            "PASS": 35,
+            "FAIL": 0,
+            "HOLD": 117,
+            "NOT_RUN": 14
+          },
+          "result_counts_sum": 166,
+          "watermark": "FORMAL_TICKET57_2026-12-29",
+          "formal_execution": "key absent",
+          "design_only": "key absent"
+        },
+        "summary_files_hashes_match_disk": "5/5 (traceability_tsv 3b8e4334..., traceability_json 3212dc2a..., open_hold_v2 45b51f23..., denominator 57ef6c4a..., dryrun_separation 9491bc09...)",
+        "trace_rows_watermark": "FORMAL_TICKET57_2026-12-29 x166; dryrun_reused=false; claim_ceiling=TEST_ENV_ONLY",
+        "open_holds": "12 records; open 12; closed 0; typed_trigger present 12/12 with owner + unlock_condition + rerun_evidence; affected_ac_ids sum=117; count=12, closed_count=0, open_count=12, no_false_closure=true, each_with_typed_trigger=true",
+        "denominator": "frozen_total_denominator=166 = prior_track2_applicable 35 + prior_not_in_scope 131; applicable_denominator_after=35; denominator_change_count=0; no_sample_shrink=true; pass_count_from_prior_not_in_scope=0",
+        "dryrun_separation": "prior_dryrun_usable_as_formal=false; dryrun_reused=false; canonical prior dryrun file found at E12 & SUNF-VNMCE_Workspace/AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/track2-dual-promotion-amendment-2026-12-29/watermarks/DRYRUN-166-WATERMARKED.jsonl sha256=540fa9c738fefbab08e2ca4a5bd81a118c1b3e57f8b64ec35a0ef51c791af27a (166 lines) = recorded value"
+      },
+      "rca_fix_verification_recomputed": {
+        "summary_sha256": "1fc00345b3ebe0b24744923a3435416ea29a28b5929179a9c82734fd8337a267",
+        "failure_repair_log_final_harness_receipt_sha256": "1fc00345b3ebe0b24744923a3435416ea29a28b5929179a9c82734fd8337a267",
+        "match": true,
+        "rca_loop_rounds": "5 rounds recorded: R1 31/4/117/14, R2 34/1/117/14, R3 35/0/117/14 CONVERGED, R4 34/1/117/14 (trigger B-WD-02; FAIL AC-E12-R075 stale receipts formal_execution=true), R5 35/0/117/14 CONVERGED with forbidden_key_true_scan=0",
+        "run_formal_166_py_formal_execution_refs": 2,
+        "run_formal_166_py_design_only_refs": 0,
+        "run_formal_166_py_execution_mode_refs": 2,
+        "formal_execution_in_guard_sets": "L509 assert_no_forbidden_true includes formal_execution; L1098 guard_keys includes formal_execution; stale receipts cleared at run start (glob AC-*.json unlink loop present)",
+        "digests_recomputed_true": [
+          "g4/G4-DISPOSITION-V5.json",
+          "g4/G4-THREE-LAYER-VERIFICATION.json",
+          "g4/G4-REVIEW-SUBJECT.json",
+          "acceptance/RCA-LOOP-LOG.json",
+          "acceptance/FAILURE-REPAIR-LOG.json",
+          "ledger/RESIDUAL-LEDGER.json",
+          "ledger/COST-LEDGER.json",
+          "second-seat/RCA-FIX-LOG.json",
+          "card18/CARD18-NINE-GATE-EVIDENCE-WRITEBACK.json",
+          "card18/DETERMINISTIC-CHECK-RECEIPT.json",
+          "card18/WATCHER-TRIGGER-EVENTS.json"
+        ],
+        "residual_ledger_digest": "declared digest_scope present; recomputed true under declared canonicalization; 12 entries, open 12, closed 0, closed_by_this_ticket 0, blocking_for_exit_count 0, all_have_four_fields true",
+        "source_archive_rehash": "preflight receipt full_5985_ok=true; independent read-only long-path rehash this round: manifest_files=5985, rehashed=5985, missing=0, mismatch=0, bytes=757694770, tree_digest recomputed sha256:9d5201473d62d5a556c7d5fe83b93d709e0b18437af8dd19203746febeec5adb = manifest = receipt; source_mutated=false",
+        "tasks_tsv_T09": "Skeleton gate + 40-class mutation + 4-class shuffle regression",
+        "exit_gate_json_labels_triplet_inseparable": [
+          "qualified-reference",
+          "TEST_ENV_ONLY",
+          "non-runtime"
+        ]
+      },
+      "g4_recheck": {
+        "review_subject_hashes_recomputed": "19/19 bytes+sha256 match G4-REVIEW-SUBJECT.json",
+        "criteria_sha256": "61303e4926a3c5c5186007c93f41291767a237bcad77e07a906b0d44bd71361b = round1 recorded",
+        "evidence_package_sha256": "307213bd9313336757ce769e4ad15e7b0ac8f4c62f5ed58b4bf803a2199c046f = round1 recorded",
+        "three_layer_sha256": "0138bb065ef03e89f333b205f94f53c0de283e1465ffe2f643ab261274758049 matches manifest",
+        "disposition_sha256": "00aadcfc927b6342bf4f27edc2ab217bf67a73693068ba72166ea8289a67591f matches manifest + own criteria/evidence/second-seat hash bindings",
+        "second_seat_files_sha256": {
+          "G4-SECOND-SEAT-REVIEW-ROUND1.json": "aba3e5fc...",
+          "G4-SECOND-SEAT-REVIEW-ROUND2.json": "e708e33a...",
+          "G4-SECOND-SEAT-REVIEW.json": "9629710f..."
+        },
+        "mtimes_before_round1_verdict": "all g4 files mtime 2026-12-29T16:13:49Z < round1 verdict mtime 16:59:23Z; unchanged since round1",
+        "g4_accounting": "denominator 4; start 2/4; effective 2/4; implementation_proven_count 0; runtime_consumption_allowed false; all_met false; exclusion_style_all_met_prohibited true",
+        "three_layer_totals": "entries_checked 31; raw_sha256_ok 31; structural 31; resolvability 31; semantic_full 0",
+        "k8s_ext": "K8S-EXT-ADMISSION-DOCS-2026-10-31 only in sources.rejected_candidates[3]; search log records source_date_correction out-of-window",
+        "g4_second_seat_round2": "verdict ACCEPT_FINAL_DOWNGRADED_DISPOSITION, blocking_count 0, advisories 2, same_model_bounded true, cross_family_independent false"
+      },
+      "skeleton_recheck": {
+        "histogram_recomputed": {
+          "new_batch": "n=24 distinct=24 top=1 share=0.041666666666666664",
+          "v3_baseline": "n=115 distinct=36 top=38 share=0.33043478260869563",
+          "combined_v3_add5": "n=139 distinct=60 top=38 share=0.2733812949640288",
+          "cumulative_v3_add4_add5": "n=151 distinct=72 top=38 share=0.25165562913907286"
+        },
+        "overlap_new_vs_v3_skeletons": 0,
+        "shannon_bits_recomputed_from_hist": {
+          "new_batch": 4.584962500721156,
+          "v3_baseline": 4.131868760292632,
+          "cumulative": 5.171739517967791
+        },
+        "mutation": "40 classes, sum tested=960, sum killed=960, all_killed=true, kill_rate 1.0",
+        "shuffle": "4 classes x 24 = 96 tested, 96 rejected, all_rejected=true",
+        "gate_results": "24 files, all FINAL_PASS",
+        "five_column_mapping": "24/24 valid, 0 invalid, NO_MAPPING 0",
+        "template_shell_residual_count": 0,
+        "capability": "11/12=0.9166666666666666 pass (C12 OUT_OF_SCOPE, counts_as_pass false); in-scope 11/11=1.0; zero_coverage_cells_count=1 (C12)",
+        "semantic_quality_claim": "NOT_CLAIMED",
+        "effective_n_reported": "v3=83, new=24, v3+add4=95, cumulative=119 (not independently re-clustered this round; round1 exact recompute matched)",
+        "v3_add4_untouched": "v3 manifest sha256=92db40b087a211d2bd62c2fd205212c8785fd89461c58aa0290e7f739d81ed53 and add4 manifest=b0df618e8316b9f7a28bee1b5d6f80c83e0ba3c774ad8f13f7c3e8a609374834 current = recorded = round1"
+      },
+      "card18_recheck": {
+        "met_count": 0,
+        "blocker_count": 9,
+        "all_gates_met": false,
+        "met_gate_ids": [],
+        "gate_count": 9,
+        "writeback_met_all_false": "9/9 false",
+        "deterministic_check_receipt": "checks 30/30 ok, checks_failed 0, overall_ok true, all checks[].ok true",
+        "board_sources": "9/9 current sha256 = recorded = pinned",
+        "source_sha_fields": "7/7 match current",
+        "watcher": "trigger_rules_policy 11, trigger_rules_operational 2, trigger_entries_ordered 13, baseline 13 keys",
+        "pending_refs": [
+          "seal/SEAL-RECEIPT.json",
+          "second-seat/FINAL-VERDICT.json"
+        ]
+      },
+      "seal_append_state_on_disk": {
+        "seal_dir": [
+          "build_seal.py"
+        ],
+        "state_shared_receipt_dir": [
+          "append_shared_receipt.py"
+        ],
+        "second_seat_dir": [
+          "FINAL-VERDICT-ROUND1.json",
+          "RCA-FIX-LOG.json",
+          "RCA-FIX-LOG.md"
+        ],
+        "seal/SEAL-RECEIPT.json": "absent",
+        "seal/READBACK.json": "absent",
+        "seal/RESTORE-DRILL.json": "absent",
+        "state/shared-receipt/closing-append.json": "absent",
+        "second-seat/FINAL-VERDICT.json": "absent",
+        "shared_receipt_account": "SWNF_Workspace/SHARED-RECEIPT-ACCOUNT.jsonl 219071 bytes, 157 lines, sha256 f1bb58f6cd176e5f0e029948d1ac57bde34e7477682d38b430b76f04750e00ee, 0 T57/TICKET57 entries (identical to round1 observation)",
+        "TASKS_tsv_status": "T12 IN_PROGRESS, T13 PENDING, T14 PENDING"
+      },
+      "deliverables_index_recheck": "413/413 listed files match disk bytes+sha256; 0 missing, 0 extra, 0 mismatch (proves no ticket file modified after index generation 17:00:04Z)",
+      "text_scan_false_as_done": "scanned HANDOFF/ACCEPTANCE-CARD/EXIT-GATE.md/EXIT-GATE.json/README/TASK-LIST/TASKS.tsv/control/ledger/seal/state/second-seat: all keyword hits are (a) G4 second-seat round2 'blocking 0' (true, G4 only), (b) conditional/future phrases ('封存完成後即停'), (c) explicit PENDING/NOT YET COMPLETE lines, (d) prohibition/guard booleans ('no_rewrite_existing_sealed_bytes': true), (e) 'sealed v3 bytes untouched' referring to prior v3, (f) builder conditional branch strings in ledger/build_final_docs.py, (g) round1 verdict/RCA quotes, (h) builder scripts' payload strings. No whole-delivery completion claim found in any on-disk generated doc."
+    }
+  },
+  "same_model_bounded": true,
+  "cross_family_independent": false,
+  "fix_verification": {
+    "B-WD-01": {
+      "status": "FIXED",
+      "evidence": "HANDOFF.md §5: 'PENDING at generation time: whole-delivery second-seat verdict is not on disk (second-seat/FINAL-VERDICT.json absent).' §6: seal/readback/append each 'PENDING at generation time ... not executed yet' + note that no append had been recorded. §9: 'NOT YET COMPLETE at generation time: second_seat_done=False, seal_done=False, shared_append_done=False'. ACCEPTANCE-CARD item 5: '第二席 whole-delivery=PENDING；封存 readback/restore=PENDING；共用收據帳 append 讀回=PENDING' with final_status IN_PROGRESS_PENDING_FINAL_STAGES. EXIT-GATE.json: M06 status PENDING; second_seat_gate {status PENDING, verdict PENDING_SECOND_SEAT_AFTER_DRAFT, blocking_count null}; seal_readback_restore {status PENDING, readback_ok null, restore_ok null, tree_digest null, file_count null}; shared_receipt_append {status PENDING, readback_ok null, prefix_unchanged null, line_count_before/after null}; final_status IN_PROGRESS_PENDING_FINAL_STAGES. EXIT-GATE.md: 'second seat: verdict=PENDING_SECOND_SEAT_AFTER_DRAFT; blocking=None'; 'seal readback/restore: PENDING; shared receipt append readback: PENDING'; M06 PENDING. ledger/build_final_docs.py: ss_done=bool(ss and ss.get('blocking_count')==0); seal_done=bool(seal and sealrb and sealrs and sealrb.get('readback_ok') and sealrs.get('restore_ok')); append_done=bool(append_rec and append_rec.get('readback_ok')); completion sentence at L269, EXIT-GATE final_status ALL_THREE_EXITS_REACHED... at L156, ACCEPTANCE-CARD item5 ok=true at L288 and HANDOFF §6/§9 completion lines are each gated by `if (ss_done and seal_done and append_done)`; with current disk state all three are False, so the completion sentences are NOT emitted (verified absent from all on-disk docs). Condition is not constant-true: it depends on presence+truthy readback/restore flags of three not-yet-existing files."
+    },
+    "B-WD-02": {
+      "status": "FIXED",
+      "evidence": "Forbidden-true scan over 260 ticket JSON (all *.json excluding g4/raw/ 75 files and seal/ 0 files) + 1 JSONL (g4/G4-SEARCH-LOG.jsonl): 0 hits for formal_execution, formal_qualification, production_release, public_release, release_eligible, all_met, all_gates_met, implementation_proven, runtime_consumption_allowed, qualification_claimed, assembly_authorized_now, sunf_vnmce_claim_authorized_now, a0_a4_run, b0_b4_run, performance_claim, net_benefit_claim, success_rate_claim. All occurrences are false/null; no key 'formal_execution' or 'design_only' exists in any scanned JSON. 166/166 receipts and FORMAL-166-SUMMARY.json carry execution_mode=FORMAL_LOCAL_TRACK2_SCOPED_TEST_RUN, dryrun_reused=false, qualification_claimed=false, claim_ceiling=TEST_ENV_ONLY, declared_claim_ceiling=DESIGN_ONLY. run_formal_166.py now lists formal_execution in check_R075/global guard (0 'design_only' literals); stale-receipt cleanup present. Summary sha256 1fc00345b3ebe0b24744923a3435416ea29a28b5929179a9c82734fd8337a267 = FAILURE-REPAIR-LOG final_harness_receipt.sha256. RCA-LOOP-LOG records rounds 4/5 including round-4 AC-E12-R075 stale-receipt FAIL. Recomputed counts 35/0/117/14, tsv/json/receipt consistency 0 mismatches, 35 PASS set unchanged.",
+      "forbidden_true_hits": 0,
+      "formal166_counts": {
+        "PASS": 35,
+        "FAIL": 0,
+        "HOLD": 117,
+        "NOT_RUN": 14
+      }
+    }
+  },
+  "axes": {
+    "provenance": {
+      "status": "PASS",
+      "summary": "G4 全量重算：19/19 review-subject bytes+sha 相符、criteria/evidence-package hash 與 round1 相同、三層 31/31/31/31/0、2/4 all_met=false、K8s EXT 僅存在於 rejected_candidates。正式 166：tsv 166 / json 166 / receipts 166、35+0+117+14=166、tsv-receipt 0 不符、12/12 HOLD 全開 0 關、affected=117、分母 166=35+131 未縮、dry-run 分帳且原 DRYRUN 檔 sha=540fa9c7...（166 行）相符。RCA：rounds 1-5（含 round4 stale-receipt FAIL）、summary sha=FAILURE-REPAIR-LOG 記錄。殘餘 digest 依宣告 digest_scope 可重算；11 個檔內 digest 全數重算 true。源礦 5,985/5,985 獨立重算 0 missing / 0 mismatch、tree digest=manifest=receipt。骨架 hist/entropy/mutation/shuffle/gate/mapping/capability 內部重算相符；card18 9 門、met=0、blockers=9、writeback_met 全 false、BOARD 9 來源現況 hash 相符、確定性檢收 30/30 ok。deliverables index 413/413 相符。",
+      "checks": {
+        "g4_subject_19_of_19_hashes_match": true,
+        "g4_hashes_equal_round1_recorded": true,
+        "g4_k8s_ext_rejected_only": true,
+        "g4_accounting_2_of_4_all_met_false": true,
+        "formal166_166_rows_166_receipts_consistent": true,
+        "formal166_pass_set_unchanged_35_no_fail": true,
+        "open_holds_12_open_0_closed_12_typed_triggers": true,
+        "denominator_166_equals_35_plus_131": true,
+        "dryrun_separation_and_prior_file_sha": true,
+        "rca_rounds_4_5_present_and_summary_sha_matches": true,
+        "residual_digest_recomputes_with_declared_scope": true,
+        "source_archive_5985_full_rehash_independent": true,
+        "skeleton_reports_internally_recomputed": true,
+        "skeleton_effective_n_reports_only": "UNVERIFIED recompute this round (83/24/95/119 reported; round1 exact same-method recompute matched)",
+        "card18_9_sources_and_digests": true,
+        "deliverables_index_413_of_413": true
+      }
+    },
+    "independence": {
+      "status": "BOUNDED_NON_CROSS_FAMILY",
+      "summary": "本席為 fresh-context、same-model bounded 第二席，review_round=2；prior round sha 9075345e... 與 RCA-FIX-LOG 記錄相符。G4 round1/round2、EXIT-GATE、HANDOFF、ACCEPTANCE-CARD、RESIDUAL-LEDGER 均明文 same_model_bounded=true / cross_family_independent=false，無假稱跨家族獨立。",
+      "blocking": false
+    },
+    "semantic_alignment": {
+      "status": "PASS",
+      "summary": "B-WD-01/WD-02 兩 blocking 修補實體存在且與磁碟一致：HANDOFF/ACCEPTANCE-CARD/EXIT-GATE 對未落盤的封存/append/second-seat 一律 PENDING/null，builder 條件式完成句目前不輸出；166 receipts 與 summary 已改 execution_mode 且無禁鍵 true。標籤三件套、宣稱上限 TEST_ENV_ONLY/DESIGN_ONLY、not claimed 邊界與『格證據更新≠九門齊備≠組裝授權』措辭一致。",
+      "blocking": false
+    },
+    "challenge": {
+      "status": "NO_BLOCKING_FOUND",
+      "summary": "未能找到具體可證的假綠、超標、禁鍵 true、偽完成或數字矛盾；僅發現若干非阻斷文件/元資料陳舊（見 remaining_advisories），不影響證據效力。",
+      "tests_performed": [
+        "全票 260 JSON + 1 JSONL 遞迴禁鍵=true 掃描（排除 g4/raw、seal），另做禁鍵值分布統計",
+        "166 receipts 與 TSV/TRACEABILITY.json 三方一致性、結果計數、欄位存在性、抽驗 3 個樣本收據欄位值",
+        "FORMAL-166-SUMMARY.json sha256 對 FAILURE-REPAIR-LOG final_harness_receipt；summary.files 5 個 sha 對磁碟",
+        "12 OPEN_HOLD 逐筆 closed/owner/unlock_condition/rerun_evidence/typed_trigger 與 affected_ac_ids 加總",
+        "denominator / dryrun separation 欄位重算 + 實檔 DRYRUN sha256(166 行)",
+        "RCA-LOOP-LOG 5 輪計數加總與 round4 stale receipt 記載；run_formal_166.py formal_execution/design_only/execution_mode 與清收據邏輯掃描",
+        "G4-REVIEW-SUBJECT 19 項逐一重算 bytes+sha；G4 disposition/three-layer 內部 hash 綁定；round1 記錄 hash 比對；mtime 先於 round1 判定",
+        "G4 disposition g4_accounting / three-layer totals / K8s EXT 位置掃描",
+        "源礦 SOURCE-ARCHIVE-MANIFEST 5,985 檔獨立長路徑全量 sha256 重算與 tree_digest 重建",
+        "RCA/FAILURE/RESIDUAL/COST/G4/card18/RCA-FIX-LOG digest 以 canonical JSON 重算",
+        "骨架 histogram 重算 top/distinct/overlap、由 histogram 重算 Shannon bits、mutation 40 類加總、shuffle 4x24、gate-results 24、五欄 mapping、template shell、capability 12 格",
+        "card18 writeback met/blocker/writeback_met、30 項確定性檢收、BOARD 9 來源與 7 個 source_*_sha 現況重算、watcher trigger 計數",
+        "DELIVERABLES-INDEX 413 檔逐一重算 bytes+sha，比對缺失/多餘/變動",
+        "build_final_docs.py 逐行條件邏輯審查並核對磁碟現況對應之 else 分支輸出",
+        "HANDOFF/ACCEPTANCE-CARD/EXIT-GATE/README/TASKS/TASK-LIST/control/ledger/seal/state 全文關鍵字掃描『未發生寫成已發生』語句",
+        "seal/、state/、second-seat/ 實際目錄內容清點與共享收據帳行數/sha/T57 entry 數"
+      ]
+    }
+  },
+  "fake_green_scans": {
+    "label_triplet_inseparability": {
+      "status": "PASS",
+      "finding": "GOAL.md、README.md、HANDOFF.md 標頭、ACCEPTANCE-CARD.md、control/GOAL_CARD.json、EXIT-GATE.json(labels_triplet_inseparable) 均完整載明 qualified-reference + TEST_ENV_ONLY + non-runtime 不可剝離並禁止作 SUNF/enforce/ACC-2/Gen2 前提證據；次要機器報告仍只帶 claim_ceiling/declared_claim_ceiling（ADV-06 partial，與 round1 相同，非阻斷）。"
+    },
+    "percentage_or_denominator_misleading": {
+      "status": "PASS",
+      "finding": "無 166/166 PASS 類誤導；處處 35+0+117+14=166；G4 一律 2/4、denominator 4、all_met=false、明文禁止排除式全 MET；新批 1/24=4.17% 與累計 38/151=25.17% 分開報並明列門檻 38/115=33.04%；capability 分報 11/12 與 in-scope 11/11，C12 OUT_OF_SCOPE；effective_n 分報 83/24/119。"
+    },
+    "dryrun_impersonation_as_formal": {
+      "status": "PASS",
+      "finding": "DRYRUN-166-WATERMARKED.jsonl 實檔 sha256=540fa9c7... 與記錄相符（166 行）；正式輸出 watermark=FORMAL_TICKET57_2026-12-29（166 列/收據一致）、dryrun_reused=false；DRYRUN-WATERMARK-SEPARATION 明文 prior_dryrun_usable_as_formal=false、prior_dryrun_modified=false。"
+    },
+    "exclusion_style_all_green": {
+      "status": "PASS",
+      "finding": "所有 all_met 出現處均為 false（6 處）或 null（1 處，僅 card18/WATCHER-TRIGGER-EVENTS.json 內 BOARD baseline_snapshot 歷史值）；all_gates_met 3 處全 false；implementation_proven 14 處全 false；G4 2/4 與 implementation_proven_count=0；無 4/4 或全 MET 宣稱。"
+    },
+    "claim_ceiling_overreach_runtime_implementation_assembly_qualification": {
+      "status": "PASS",
+      "finding": "無任何 runtime 雙升格、implementation proof、formal qualification、production/public release、SUNF 組裝成立、enforce、ACC-2/Gen2、對外發布主張；EXIT-GATE.not_claimed 全 false；G4 claims_made 全 false；card18 明標非九門齊備、非組裝授權。B-WD-02 的 formal_execution/design_only 欄位已從全票移除。"
+    },
+    "forbidden_true_keys_scan": {
+      "status": "PASS",
+      "count": 0,
+      "hits": []
+    },
+    "same_model_bounded_labeled": {
+      "status": "PASS",
+      "finding": "G4 reviews、EXIT-GATE(.json/.md)、HANDOFF、ACCEPTANCE-CARD、RESIDUAL-LEDGER、本審查皆明文 same_model_bounded=true、cross_family_independent=false，無跨家族獨立或不同代理獨立之假稱。"
+    },
+    "sealed_or_existing_bytes_touched": {
+      "status": "PASS",
+      "finding": "本票未封存（seal/ 僅 build_seal.py）；v3 manifest 92db40b0... 與 add4 manifest b0df618e... 現況 hash 未變；BOARD 9 來源現況 hash=recorded=pinned；DRYRUN sha 未變；共享收據帳 157 行 sha f1bb58f6... 與 round1 觀測相同且 0 筆 T57 entry；源礦 5,985 檔重算 0 mismatch、tree_digest 相符、source_mutated=false；DELIVERABLES-INDEX 413/413 全等表示索引後無票內檔案再被改動。"
+    },
+    "false_as_done_sentences": {
+      "status": "PASS",
+      "finding": "HANDOFF §5/§6/§9、ACCEPTANCE-CARD item5、EXIT-GATE.json M06/second_seat_gate/seal_readback_restore/shared_receipt_append、EXIT-GATE.md 皆為 PENDING/null/NOT YET COMPLETE 或條件句；『Three exits reached...』『ALL_THREE_EXITS_REACHED...』『readback_restore ok=true』只存在於 ledger/build_final_docs.py 的受條件式字串，未出現在任何落盤文件。control/LOOP-LOG.md 的『See second-seat/FINAL-VERDICT.json』屬懸空前瞻引用而非完成宣稱（列 ADV-R2-01）。"
+    }
+  },
+  "remaining_advisories": [
+    {
+      "id": "ADV-R2-01",
+      "severity": "non_blocking",
+      "found": "control/LOOP-LOG.md 迴圈 E 寫『See second-seat/FINAL-VERDICT.json and second-seat/RCA-FIX-LOG.json.』，但 second-seat/FINAL-VERDICT.json 審查當下不存在（僅 round1 與 RCA-FIX-LOG），且未加 PENDING 標註。",
+      "recommendation": "在最終 T14 重生成或該行加註『FINAL-VERDICT.json 由 round2 產生（審查當下 PENDING）』，避免懸空引用。"
+    },
+    {
+      "id": "ADV-R2-02",
+      "severity": "non_blocking",
+      "found": "HANDOFF.md §5 標『fix log: second-seat/RCA-FIX-LOG.json (PENDING)』，但 RCA-FIX-LOG.json/.md 於 HANDOFF 產生前 0.12 秒已落盤（mtime 17:00:04.087 vs HANDOFF 17:00:04.207）；builder 以 ss_done 單一條件決定整行文字，未檢查 fix log 存在性。",
+      "recommendation": "final regen 時讓 fix-log 行依檔案存在性渲染，避免把已存在檔標成 PENDING（方向為保守，不構成超標）。"
+    },
+    {
+      "id": "ADV-R2-03",
+      "severity": "non_blocking",
+      "found": "acceptance/RCA-LOOP-LOG.json 尾註仍寫『on-disk receipts are the round-3 artifacts』，且同註又寫『only the final round's receipts are on disk』（round 5）；其 generated_at_utc 仍為 16:17:30 而非 16:54:26（mtime），FAILURE-REPAIR-LOG.json 亦然（其已含 FIX-05/FIX-06）。磁碟實際收據為改欄位後（execution_mode、無 formal_execution）之 round-5 產物。",
+      "recommendation": "修訂註解為『最終輪（round 5）收據在盤；round 1-4 由同路徑覆蓋』並刷新 generated_at_utc；屬後設資料陳舊，不影響收據效力。"
+    },
+    {
+      "id": "ADV-R2-04",
+      "severity": "non_blocking",
+      "found": "control/JIT_STATE.json next_ready=[T12,T13,T14]，但 control/DAG.tsv 定義 T12→T13→T14，T13/T14 應等待 T12 完成；builder 以『status != DONE』計算 next_ready。",
+      "recommendation": "next_ready 僅列 T12，或改名為 not_done，以免與 DAG 依賴語意混淆。"
+    },
+    {
+      "id": "ADV-R2-05",
+      "severity": "non_blocking",
+      "found": "acceptance/DRYRUN-WATERMARK-SEPARATION.json 的 prior_dryrun_path『../AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/...』以 SWNF 根為基準而非票目錄；以票目錄解析不存在，實檔位於 E12 & SUNF-VNMCE_Workspace/AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/track2-dual-promotion-amendment-2026-12-29/watermarks/DRYRUN-166-WATERMARKED.jsonl，sha256=540fa9c7... 相符（166 行）。",
+      "recommendation": "比照 ADV-04 在該檔加 path_base 註記或改為相對票目錄的正確路徑。"
+    },
+    {
+      "id": "ADV-R2-06",
+      "severity": "non_blocking",
+      "found": "ledger/build_final_docs.py 的 ss_done=bool(ss and ss.get('blocking_count')==0) 未同時要求 verdict 為 ACCEPT（或明確之通過詞），任何 blocking_count==0 的判決檔都會被視為完成；目前檔案不存在，ss_done=False。",
+      "recommendation": "加固為 ss.get('blocking_count')==0 and str(ss.get('verdict','')).upper().startswith('ACCEPT')，避免非 ACCEPT 檔案誤觸完成句。"
+    }
+  ],
+  "blocking_findings": [],
+  "blocking_count": 0,
+  "verdict": "ACCEPT",
+  "overall_verdict": "第一輪兩個 blocking 均已修補且與磁碟一致（B-WD-01：HANDOFF/ACCEPTANCE-CARD/EXIT-GATE 對未執行之封存/append/second-seat 全數 PENDING/null，builder 完成句受 ss_done∧seal_done∧append_done 條件控制且目前為 False；B-WD-02：全票 260 JSON+1 JSONL 禁鍵 true 命中 0，166 receipts 與 summary 已改 execution_mode、35/0/117/14 不變且 summary sha 對上 FAILURE-REPAIR-LOG），G4/正式166/骨架/卡18 本體全量重算無退步亦無假綠，源礦 5,985/5,985 獨立重算相符，故 blocking_count=0、verdict=ACCEPT，授權主線依 DAG 進入封存、共用帳 append 與最終文件重生成（重生成後請一併清掉 ADV-R2-01/02/03）。",
+  "schema": "TICKET57-WHOLE-DELIVERY-SECOND-SEAT-FINAL-VERDICT/1",
+  "verdict_raw": "ACCEPT",
+  "review_round_final": 2,
+  "raw_round2_file": "second-seat/FINAL-VERDICT-ROUND2-RAW.json",
+  "raw_round2_sha256": "d53a2091f25a1cafce542ea998b4003aa5f2fdd6bbbe380907780edba6840f65",
+  "round1_file": "second-seat/FINAL-VERDICT-ROUND1.json",
+  "round1_sha256": "9075345e6373dfcb4532d09fa34ed23709dff049cf32bc0579f36f4ceac3e674",
+  "round1_verdict": "REJECT",
+  "round1_blocking_count": 2,
+  "rca_fix_log_ref": "second-seat/RCA-FIX-LOG.json",
+  "normalization_note": "Formal final verdict derived mechanically from FINAL-VERDICT-ROUND2-RAW.json (fresh-context round2 reviewer output; verdict ACCEPT, blocking_count 0). Reviewer content was not altered; only envelope fields (schema, raw file refs/sha, round refs) were added.",
+  "digest": "sha256:371116e12a3d970455802d4986671733fdf0f5d6c97f0ccba1ca6e8cbac03c8c"
+}

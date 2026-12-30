@@ -1,0 +1,151 @@
+{
+  "_note": "Verbatim output of fresh-context whole-delivery second seat, round 1 (read-only). It returned REJECT with 2 blocking findings; both were repaired and a fresh round 2 review was requested.",
+  "reviewer_provenance": {
+    "seat": "票57 whole-delivery 第二席",
+    "context": "fresh-context",
+    "fresh_context": true,
+    "same_model_bounded": true,
+    "cross_family_independent": false,
+    "mode": "read-only",
+    "reviewed_directory": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\E12-ROUND2-TICKET57-2026-12-29",
+    "reviewed_scope": "全票409檔（GOAL/PLAN/TASKS/TASK-LIST/README/EXIT-GATE/HANDOFF/ACCEPTANCE-CARD/control/definition/preflight/g4/acceptance/skeleton/card18/ledger/state/shared-receipt/seal），全部唯讀，未執行任何寫檔腳本、未修改任何檔案",
+    "audit": {
+      "files_scanned": 409,
+      "text_files_content_scanned": 315,
+      "json_jsonl_files_parsed": 258,
+      "py_files_scanned": 15,
+      "g4_evidence_rechecked": "31/31",
+      "g4_raw_sha256_ok": "31/31",
+      "g4_mdpi_raw_chars_slice_equals_raw_quote_exact": "26/26",
+      "g4_mdpi_positions_and_match_count": "26/26",
+      "g4_quote_sha256": "31/31",
+      "g4_visible_quote_sha256": "26/26",
+      "g4_text_line_locators_exact": "5/5",
+      "g4_search_log_raw_files_rehashed": "94/94",
+      "g4_review_subject_files_bytes_sha": "19/19",
+      "g4_criteria_sha256_actual": "61303e4926a3c5c5186007c93f41291767a237bcad77e07a906b0d44bd71361b",
+      "g4_evidence_package_sha256_actual": "307213bd9313336757ce769e4ad15e7b0ac8f4c62f5ed58b4bf803a2199c046f",
+      "g4_criteria_frozen_before_search": true,
+      "g4_round1_vs_final_diff_verified": "32->31 entries; 0->26 raw_quote_exact; 1->0 K8S-EXT accepted; locators html-p -> raw_chars exact",
+      "g4_k8s_ext_rejected_and_absent_from_claims": true,
+      "formal166_rows_tsv": 166,
+      "formal166_rows_json": 166,
+      "formal166_receipts_present": 166,
+      "formal166_result_counts": {"PASS": 35, "FAIL": 0, "HOLD": 117, "NOT_RUN": 14},
+      "formal166_sum_equals_166": true,
+      "formal166_pass_from_prior_not_in_scope": 0,
+      "formal166_tsv_json_receipt_consistency_mismatches": 0,
+      "formal166_evidence_path_tokens_resolved": "496/496 TSV, 330/330 receipts",
+      "formal166_fixture_hashes_verified_at_AMBP_root": "166/166",
+      "open_holds": "12/12 open, 0 closed, 12/12 owner+unlock_condition+rerun_evidence; affected_ac_ids sum=117 matches HOLD receipts exactly",
+      "dryrun_watermark_sha256_matches": true,
+      "skeleton_items_recomputed": "ADD5 24, add4 12, v3 115, cumulative 151",
+      "skeleton_top_recomputed": "new 1/24=0.041667; v3 38/115=0.330435; cumulative 38/151=0.251656",
+      "skeleton_distinct_recomputed": "new 24; v3 36; add4 12; cumulative 72; overlap prior127-add5 0",
+      "shannon_skeleton_bits_recomputed": "new 4.584963; v3 4.131869; cumulative 5.171740; mechanism new 3.173533; cumulative 4.114576",
+      "effective_n_recomputed_exact_same_method": "v3=83 (max cluster 31), add4=12, add5=24, v3+add4=95, v3+add5=107, cumulative=119",
+      "mutation_report_internal_consistency": "40 classes x 24 = 960 tested, 960 killed, 0 survived (recomputed from report; mutation executions not re-run)",
+      "shuffle_report_internal_consistency": "4 classes x 24 = 96 tested, 96 rejected",
+      "five_column_mapping": "24/24 valid, NO_MAPPING=0, invalid=0",
+      "quote_spans_sha_and_text_verified": "24/24",
+      "v3_add4_manifest_hashes_unchanged": "v3 92db40b0...=92db40b0..., add4 b0df618e...=b0df618e...",
+      "card18_digests_recomputed": "3/3",
+      "card18_receipt_artifacts_sha_bytes": "4/4",
+      "card18_board_sources_unchanged_now": "9/9",
+      "card18_board_gate_ids_names_match": "9/9",
+      "card18_writeback_met_true_count": 0,
+      "watcher_policy_triggers_match_ledger_and_harness": "11/11; operational T18-INITIAL_BASELINE/T18-FORCED_TEST=2 not in policy set",
+      "deliverables_index_hashes_verified": "407/407",
+      "baseline_v11_17_files_hash_bytes_verified": "17/17; pack_digest composition UNVERIFIED (recipe not stated)",
+      "source_archive_rehash": "5204/5985 rehashed with 0 mismatch; 781 long-path files UNVERIFIED (long-path pass interrupted at time limit)",
+      "truth_layer_pins_rehashed": "32/33 still match; shared_receipt_account changed by other actors (210124->219071 bytes, 154->157 lines), 0 T57 entries present (expected pre-append)",
+      "forbidden_true_keys_scan_files_parsed": 258,
+      "forbidden_true_keys_hits": 167,
+      "residual_ledger_digest": "UNVERIFIED (digest does not recompute from JSON under standard canonicalizations and no digest_scope is declared)"
+    }
+  },
+  "same_model_bounded": true,
+  "cross_family_independent": false,
+  "axes": {
+    "provenance": {
+      "status": "PASS",
+      "summary": "G4 31/31 證據全量重算相符；card18 3 digests 與 board 9 來源重算相符；deliverables 407/407、fixture 166/166、search-log 94/94 raw 檔、DRYRUN watermark、v3/add4 manifest、baseline-v1.1 17 檔皆相符。缺口：source archive 5,985 檔中 781 檔長路徑未及重算（UNVERIFIED）；residual ledger digest 無法重算（UNVERIFIED）。",
+      "checks": {
+        "g4_evidence_31_of_31_raw_and_quote_hashes": true,
+        "g4_mdpi_raw_chars_slice_exact_26_of_26": true,
+        "g4_line_locators_5_of_5": true,
+        "g4_k8s_ext_commit_6a9c1aa8_dates_2026_10_31_out_of_window_rejected": true,
+        "g4_round1_blocking_8_repairs_physically_present_in_final_files": true,
+        "g4_round2_raw_vs_normalized_review_faithful": true,
+        "formal166_166_rows_and_166_receipts": true,
+        "formal166_pass_receipts_are_real_local_checks": "35/35 runner functions execute need() assertions on real files; PASS only when no assertion raises; round1/2 FAILs and repairs documented honestly",
+        "skeleton_numbers_recomputed_exact": true,
+        "card18_digests_and_board_sources": true,
+        "shared_account_no_t57_entry_yet_expected": true,
+        "source_archive_781_long_path_files": "UNVERIFIED",
+        "residual_ledger_digest": "UNVERIFIED"
+      }
+    },
+    "independence": {
+      "status": "BOUNDED_NON_CROSS_FAMILY",
+      "summary": "本席為 fresh-context、same-model bounded 第二席；G4 round2、EXIT-GATE、HANDOFF、ACCEPTANCE-CARD、各報告均明文 same_model_bounded=true / cross_family_independent=false，無假稱跨家族獨立。",
+      "blocking": false
+    },
+    "semantic_alignment": {
+      "status": "FAIL",
+      "summary": "G4 語意面與降級處置一致（兩機制 NO_STRONG_ANCHOR_DESIGN_ONLY、2/4、all_met=false、K8s EXT excluded、ER-4 procedural 用語已修）；但票級報告文件存在把未發生事項寫成已發生的超標句（HANDOFF §9），且 167 個正式收據/摘要檔帶 formal_execution=true 禁鍵，故語意對齊票級狀態判 FAIL。",
+      "blocking": true
+    },
+    "challenge": {
+      "status": "BLOCKING_FOUND",
+      "summary": "G4 與正式 166 本體未發現 blocking；whole-delivery 層發現 2 個可證 blocking：HANDOFF 樂觀偽完成句（build_final_docs.py 硬編碼）與 formal_execution=true 禁鍵命中 167 檔。",
+      "tests_performed": [
+        "全量 31/31 G4 證據 raw_sha256 / raw_quote_exact / raw_chars / 位置 / quote_sha / visible_sha / 行號重算",
+        "round1 vs final 差異比對（locator 型態、raw_quote_exact 數、K8s EXT 進出 accepted）",
+        "GH commit raw 回應日期核對（K8S EXT 2026-10-31 窗外；K8S ADM/Envoy/Temporal 窗內）",
+        "166 列 TSV/JSON/receipts 三方一致性、欄位齊備、HOLD 原因與 typed trigger、分母與範圍分類重算",
+        "35 PASS 收據與 runner CHECK 函式對照（真本地斷言，非硬編 PASS）",
+        "12 OPEN_HOLD 全開、0 關閉、affected 117 與逐件 HOLD 對帳",
+        "骨架 top/distinct/Shannon/effective_n 以 run_add5_regression.py 同法獨立重算（含 v3 115 件）",
+        "mutation 40x24=960 與 shuffle 4x24=96 報告內部重算（未重跑）",
+        "card18 writeback 對 BOARD pack gate_evaluation 逐門比對、9 來源 hash 現況比對、3 digest 重算",
+        "watcher 11 policy trigger 對 BOARD ledger 與 harness POLICY_TRIGGER_IDS_SUPPORTED 比對",
+        "全檔禁鍵 true 掃描（258 JSON/JSONL，排除 seal/ 與 g4/raw/）",
+        "百分比/分母/超標語句正則掃描（166/166、4/4、1/24、in-scope 1.0、ALL MET、跨家族、SUNF 成立、已封存、已 append 等）",
+        "build_final_docs.py 原始碼逐行核對 HANDOFF/ACCEPTANCE-CARD/EXIT-GATE 產生邏輯",
+        "BOARD/v3/add4/DRYRUN/shared account 現況 hash 與 preflight pin 比對"
+      ]
+    }
+  },
+  "fake_green_scans": {
+    "label_triplet_inseparability": {"status": "PASS", "finding": "關鍵宣稱處（GOAL.md、README.md、HANDOFF.md 標頭、ACCEPTANCE-CARD.md、control/GOAL_CARD.json、state/shared-receipt/append_shared_receipt.py payload）均完整載明 qualified-reference + TEST_ENV_ONLY + non-runtime 不可剝離，並明文禁止作 SUNF/enforce/ACC-2/Gen2 前提證據。次要機器報告（FORMAL-166-SUMMARY、skeleton 各報告、G4 封包）只帶 claim_ceiling/declared_claim_ceiling 欄位，未重複 triplet 字串，列 ADV。"},
+    "percentage_or_denominator_misleading": {"status": "PASS", "finding": "35/35 從未被寫成 166/166 PASS；所有結果計數皆 35+0+117+14=166；G4 一律 2/4、denominator=4、明文『2/4 reference-only does NOT equal 4/4』；新批 1/24 只作新批 top，累計另報 38/151，門檻 38/115 明列；capability 分報 all-12=11/12=0.9167 與 in-scope=1.0(11/11)，零覆蓋 1 格 C12 OUT_OF_SCOPE；effective_n 分報 v3=83、新批=24、累計=119；無『全 12 格 1.0』誤導。"},
+    "dryrun_impersonation_as_formal": {"status": "PASS", "finding": "DRYRUN-166-WATERMARKED.jsonl 實際 sha256=540fa9c738...與記錄相符且未被修改；正式輸出 watermark=FORMAL_TICKET57_2026-12-29、dryrun_reused=false；DRYRUN-WATERMARK-SEPARATION 明文 prior_dryrun_usable_as_formal=false。"},
+    "exclusion_style_all_green": {"status": "PASS", "finding": "G4 all_met=false、implementation_proven_count=0、runtime_consumption_allowed=false、exclusion_style_all_met_prohibited=true；未發現任何排除式全 MET 或 all_met=true；所有 '4/4' 字串僅出現在禁止語句或 BOARD 門檻原文引用。"},
+    "claim_ceiling_overreach_runtime_implementation_assembly_qualification": {"status": "PASS", "finding": "未發現任何 runtime 雙升格、implementation proof、formal qualification、production/public release、SUNF 組裝成立、enforce、ACC-2/Gen2、對外發布之主張；相關欄位皆 false 並明文 not claimed。唯一超限欄位為禁鍵 formal_execution=true（見 forbidden_true_keys_scan，為 blocking B-WD-02）及 receipt design_only=false 的語意模糊。"},
+    "forbidden_true_keys_scan": {"status": "FAIL", "count": 167, "hits": [
+      {"file": "acceptance/FORMAL-166-SUMMARY.json", "key": "formal_execution", "value": true},
+      {"file": "acceptance/receipts/AC-E12-R001.json .. AC-E12-R078.json (78 files)", "key": "formal_execution", "value": true},
+      {"file": "acceptance/receipts/AC-SUNF-R001.json .. AC-SUNF-R088.json (88 files)", "key": "formal_execution", "value": true}
+    ], "note": "禁鍵全掃（258 JSON/JSONL，排除 seal/ 與 g4/raw/）：僅 formal_execution=true 命中 167 處（1 summary + 166 receipts，run_formal_166.py L980 硬編）。其餘禁鍵 all_met/all_gates_met/implementation_proven/runtime_consumption_allowed/formal_qualification/production_release/public_release/release_eligible/qualification_claimed 等皆為 false 或字串 'false'。"},
+    "same_model_bounded_labeled": {"status": "PASS", "finding": "G4 round1/round2/normalized review、G4-DISPOSITION-V5、EXIT-GATE、HANDOFF、ACCEPTANCE-CARD、RESIDUAL-LEDGER 均明文 same_model_bounded=true、cross_family_independent=false、不宣稱跨家族獨立；無任何假稱跨家族獨立或不同代理/組織獨立（ER-4 亦已改為 procedural read-only separation）。"},
+    "sealed_or_existing_bytes_touched": {"status": "PASS", "finding": "preflight pin 33 項中 32 項現況 hash 全等（第33項 shared account 由外部 actor 於 preflight 後追加 154->157 行，非本票；且無 T57 entry）。BOARD 9 來源現況 hash=writeback 記錄=pinned；v3 92db40b0...、add4 b0df618e...、DRYRUN watermark 540fa9c7... 皆未變；卡17/closure/dual-promotion/baseline-v1.1 均無更動證據。seal/build_seal.py 只寫 ticket/seal/**；append_shared_receipt.py 僅 'ab' 追加+讀回+前綴 startswith 驗證+entry_id 冪等+衝突重試不覆寫（鎖檔在 ticket state/ 內）。"}
+  },
+  "blocking_findings": [
+    {"id": "B-WD-01", "code": "FALSE_AS_DONE_IN_HANDOFF_HARDCODED_BY_BUILDER", "detail": "HANDOFF.md §9 宣稱『Three exits reached, second-seat blocking 0, seal readback/restore ok, shared receipt appended and read back.』，但審查當下：無 seal/ 任何產物、無 second-seat/FINAL-VERDICT.json、無 state/shared-receipt/closing-append.json、TASKS T12=IN_PROGRESS、T13/T14=PENDING、EXIT-GATE final_status=IN_PROGRESS_PENDING_FINAL_STAGES、EXIT-GATE seal_readback_restore/shared_receipt_append 均 PENDING/null、HANDOFF §6 自身亦顯示 readback_ok=None、prefix_unchanged=None。同一 HANDOFF §6 第3點又稱『append used fresh pre-append bytes and verified prefix unchanged』，但共用帳目前 157 行、無 T57 entry，append 尚未發生。根因在 ledger/build_final_docs.py L267 與 L253 將完成句硬編碼，與其檔頭『no optimistic claims』自述相反。另 §5 引用尚不存在的 second-seat/FINAL-VERDICT.json、second-seat/RCA-FIX-LOG.json 為 review/fix 檔。", "evidence_paths": ["HANDOFF.md (§9 line; §6 line; §5 line)", "ledger/build_final_docs.py (L267, L253, L246)", "EXIT-GATE.json (exit_conditions.seal_readback_restore/shared_receipt_append/second_seat_gate = PENDING, final_status=IN_PROGRESS_PENDING_FINAL_STAGES)", "TASKS.tsv (T12=IN_PROGRESS, T13=PENDING, T14=PENDING)", "ACCEPTANCE-CARD.md (封存 readback/restore ok=False; append ok=False)", "disk: seal/ 僅 build_seal.py; state/shared-receipt/ 僅 append_shared_receipt.py; 無 second-seat/", "SWNF_Workspace/SHARED-RECEIPT-ACCOUNT.jsonl (157 lines, 無 T57 entry)"], "required_fix": "修改 ledger/build_final_docs.py：§9 停點句與 §6 append 句改為依 ss_done/seal_done/append_done 條件產生（未完成時寫 PENDING/尚未執行，不得出現 ok/已 append 字樣），§5 對不存在的 second-seat 檔加註 PENDING；重生成 HANDOFF/EXIT-GATE/ACCEPTANCE-CARD 後重掃，確認全票無『未發生寫成已發生』字句，再由主線依 DAG 執行 seal→append→最終文件重生成。"},
+    {"id": "B-WD-02", "code": "FORBIDDEN_KEY_TRUE_FORMAL_EXECUTION", "detail": "禁鍵掃描命中 formal_execution=true 共 167 檔：acceptance/FORMAL-166-SUMMARY.json 與全部 166 個 acceptance/receipts/AC-*.json（由 run_formal_166.py L980 固定寫入 'formal_execution': True，且尚有 'design_only': False 與 declared_claim_ceiling=DESIGN_ONLY 並列造成語意矛盾）。收據本身證明的是本地 TEST_ENV_ONLY 範圍 harness 真跑（35 條本地檢查確有斷言執行、非假收據），但 formal_execution 屬本票明列禁鍵且值為 true，依規則計為超標/違規命中。runner 自身 check_R048/check_R075 的禁鍵集未含 formal_execution，故未自行攔截。", "evidence_paths": ["acceptance/FORMAL-166-SUMMARY.json (formal_execution=true)", "acceptance/receipts/AC-E12-R001.json .. AC-E12-R078.json (78 files, formal_execution=true, design_only=false)", "acceptance/receipts/AC-SUNF-R001.json .. AC-SUNF-R088.json (88 files, formal_execution=true, design_only=false)", "acceptance/run_formal_166.py (L979-982 寫死 design_only=False, formal_execution=True; L116-135 assert_no_forbidden_true 與 L482/check_R048 禁鍵集缺 formal_execution)"], "required_fix": "移除或改名禁鍵欄位（例如改為 execution_mode='FORMAL_LOCAL_TRACK2_SCOPED_TEST_RUN' / harness_locally_executed=true 等非禁鍵命名，並與 declared_claim_ceiling=DESIGN_ONLY 對齊，避免 design_only=false 歧義）；把 formal_execution 加入 run_formal_166.py 的 assert_no_forbidden_true 禁鍵集；重跑正式 harness 重新產生 SUMMARY、166 receipts、TRACEABILITY、DENOMINATOR、OPEN-HOLD V2、DRYRUN 分帳與失敗修補摘要中的相關 hash，重掃禁鍵=true 須為 0，並同步更新 FAILURE-REPAIR-LOG 記錄的 FORMAL-166-SUMMARY sha256。"}
+  ],
+  "blocking_count": 2,
+  "advisories": [
+    {"id": "ADV-01", "severity": "non_blocking", "found": "HANDOFF §5、README.md、EXIT-GATE M06 evidence_refs、card18 pending_refs 引用審查當下尚不存在的路徑：second-seat/FINAL-VERDICT.json、second-seat/RCA-FIX-LOG.json、seal/SEAL-RECEIPT.json、seal/READBACK.json、seal/RESTORE-DRILL.json、state/shared-receipt/closing-append.json。狀態欄多已標 PENDING，但路徑本身無存在性標註。", "recommendation": "文件重建時對尚未落盤的 evidence_refs 逐項加 pending=true 標記，並在最終 T14 重生成後確認全部存在。"},
+    {"id": "ADV-02", "severity": "non_blocking", "found": "ACCEPTANCE-CARD 第5點與 EXIT-GATE.md 以『封存 readback/restore ok=False；共用收據帳 append 讀回 ok=False』表述尚未執行，Boolean false 易讀成『已執行且失敗』而非『未執行』；EXIT-GATE.json 同欄位為 null + status=PENDING。", "recommendation": "未執行階段用 null/PENDING 表述，避免與實測失敗混淆。"},
+    {"id": "ADV-03", "severity": "non_blocking", "found": "ledger/RESIDUAL-LEDGER.json 的 digest=sha256:0f4e5860... 無法以任何標準 canonical JSON（去 digest 後）重算相符，且檔內未宣告 digest_scope；其餘 G4/RCA/FAILURE/card18/COST-LEDGER digest 皆可重算相符。", "recommendation": "補 digest_scope 或重算 digest；不影響殘餘內容（12 筆、四欄位齊備、全 open、0 closed、0 blocking_for_exit）。"},
+    {"id": "ADV-04", "severity": "non_blocking", "found": "166 個收據的 fixture_ref 與 131 個非適用收據/TSV 證據路徑中的 acceptance/fixtures/*.json 是相對 AMBP 根（ambp-full-reaudit-2026-12-26），非相對票目錄；收據未宣告基準根。實測 166/166 在 AMBP 根存在且 sha256 全等，TSV 496/496、receipts 330/330 路徑 token 均可解析。", "recommendation": "收據加 fixture_root 欄位或在 HANDOFF 註明基準根，避免自動稽核器以票目錄解析誤報缺檔。"},
+    {"id": "ADV-05", "severity": "non_blocking", "found": "TASKS.tsv T09 標題寫『Skeleton gate + 36-class mutation + 4-class shuffle regression』，但 PLAN.md P08、MUTATION-REPORT.json、control/LOOP-LOG.md 皆為 40 類 mutation（24 件 × 40 = 960）。", "recommendation": "把 TASKS.tsv T09 的 36-class 更正為 40-class（PLAN/TASKS/報表一致）。"},
+    {"id": "ADV-06", "severity": "non_blocking", "found": "三件套字串完整出現在 GOAL/README/HANDOFF/ACCEPTANCE-CARD/GOAL_CARD/append payload；但 FORMAL-166-SUMMARY、OPEN-HOLD-DISPOSITIONS-V2、skeleton 各報告、G4 封包等機器檔僅帶 claim_ceiling=TEST_ENV_ONLY 與 declared_claim_ceiling=DESIGN_ONLY，未帶 qualified-reference/non-runtime 標籤。", "recommendation": "在所有對外可引用的機器報告補 labels_triplet_inseparable 欄位，維持引用即綑綁。"},
+    {"id": "ADV-07", "severity": "non_blocking", "found": "源礦全量 rehash：本席以 \\\\?\\ 路徑重算 5,204/5,985 檔（0 mismatch、bytes 相符），其餘 781 檔為長路徑檔，重算作業因時限中斷，未獨立確認；preflight 記錄為 5,985/5,985、0 missing、0 mismatch，且 manifest/receipt sha256 與 preflight pin 相符、track2 先前閉環已全量核銷。", "recommendation": "以長路徑前綴重跑一次 5,985 檔全量 rehash 並落盤，使源礦核銷可獨立重現。"},
+    {"id": "ADV-08", "severity": "non_blocking", "found": "src 共用收據帳自 preflight（154 行、sha 85e63bcd...）成長至 157 行（sha f1bb58f6...），為其他 actor 追加，本票無 entry（符合 DAG：append 在審查後由主線執行）；HANDOFF §6 第3點卻已寫成『append used fresh pre-append bytes and verified prefix unchanged』，屬 B-WD-01 同源樂觀句。", "recommendation": "與 B-WD-01 一併修正；append 完成後由 closing-append.json 的 prefix_unchanged/readback_ok 實測值回填。"}
+  ],
+  "verdict": "REJECT",
+  "overall_verdict": "G4 補錨（31/31 證據全量重算相符、2/4 不變、K8s EXT 已排拒、round1 8 blocking 修補實體存在）、正式 166（166 列+166 收據、35 PASS+0 FAIL+117 HOLD+14 NOT_RUN、12 HOLD 全開、分母未縮、dry-run 分帳）、骨架（top 1/24、累計 38/151、mutation 960/960、shuffle 96/96、effective_n 83/24/119、Shannon 與零覆蓋 C12 全量重算相符）、卡18（9 門未達、blockers 保留、BOARD bytes 未動、watcher 11 trigger 相符）本體可信且無假綠；但 whole-delivery 文件層有 2 個 blocking：HANDOFF §9/§6 由 build_final_docs.py 硬編碼把尚未發生的封存與共用帳 append 寫成已完成（B-WD-01），以及 formal_execution=true 禁鍵命中 167 檔（B-WD-02），修至 0 後方可封存。"
+}

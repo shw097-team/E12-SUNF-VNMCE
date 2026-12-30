@@ -1,0 +1,899 @@
+{
+  "schema": "TICKET57-G4-EVIDENCE-PACKAGE/1",
+  "generated_at_utc": "2026-12-29T15:43:21.679851Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "criteria_ref": "g4/G4-CRITERIA-FREEZE.json",
+  "criteria_sha256": "61303e4926a3c5c5186007c93f41291767a237bcad77e07a906b0d44bd71361b",
+  "search_log_ref": "g4/G4-SEARCH-LOG.jsonl",
+  "search_log_sha256": "c963eef91ec4a861759a6362e3e20a4ffcc6cf319f14705ab638356adde23c37",
+  "starting_account": {
+    "g4_denominator": 4,
+    "reference_only_active_start": 2,
+    "excluded_design_only_start": 2,
+    "start_metric": "2/4",
+    "all_met_start": false
+  },
+  "sources": {
+    "T1_peer_reviewed_in_window_full_text": {
+      "MDPI-ELECTRONICS-2026-RUNTIME-ENF-ALAYED": {
+        "title": "Counterfactual Reasoning and Risk-Aware Runtime Enforcement for Secure Multi-Agent AI Systems",
+        "authors": [
+          "Walaa M. Alayed",
+          "Hassam Ahmed Tahir",
+          "Waqar Ul Hassan"
+        ],
+        "journal": "Electronics",
+        "volume": "15",
+        "issue": "24",
+        "article": "5831",
+        "published": "2026-12-11",
+        "doi": "10.3390/electronics15245831",
+        "publisher": "MDPI AG",
+        "source_type": "T1_PEER_REVIEWED_JOURNAL_ARTICLE",
+        "evidence_level": "FULL_HTML_OPEN_ACCESS",
+        "url": "https://www.mdpi.com/2079-9292/15/24/5831",
+        "raw_file": "raw/DOI-MDPI-RUNTIME-ENF-PUB.html",
+        "raw_sha256": "4a66d0ae37af1e079bf5ef9e6e091479b2fd61fc56c6bb1026672e3d57c0eb91",
+        "bytes": 735606,
+        "responsible_party": "Authors: Walaa M. Alayed, Hassam Ahmed Tahir, Waqar Ul Hassan; Publisher: MDPI AG; Journal: Electronics",
+        "admissibility": "ADMISSIBLE_PRIMARY_T1_IN_WINDOW"
+      },
+      "MDPI-ELECTRONICS-2026-GOVERNED-POBLETE": {
+        "title": "A Governed Human–AI–Agent Workflow for Specialized Data and Data Engineering Agents: Authorization, Verification, and Provenance",
+        "authors": [
+          "Héctor Poblete",
+          "Ania Cravero",
+          "Ninoska Diaz"
+        ],
+        "journal": "Electronics",
+        "volume": "15",
+        "issue": "21",
+        "article": "5135",
+        "published": "2026-11-05",
+        "doi": "10.3390/electronics15215135",
+        "publisher": "MDPI AG",
+        "source_type": "T1_PEER_REVIEWED_JOURNAL_ARTICLE",
+        "evidence_level": "FULL_HTML_OPEN_ACCESS",
+        "url": "https://www.mdpi.com/2079-9292/15/21/5135",
+        "raw_file": "raw/DOI-MDPI-GOVERNED-PUB.html",
+        "raw_sha256": "2b056c7d7fbe1613bfadb476ff01de5162d8f70020fa21a850ac1514410aa181",
+        "bytes": 778043,
+        "responsible_party": "Authors: Héctor Poblete, Ania Cravero, Ninoska Diaz; Publisher: MDPI AG; Journal: Electronics",
+        "admissibility": "ADMISSIBLE_PRIMARY_T1_IN_WINDOW"
+      },
+      "MDPI-ELECTRONICS-2026-PAYMENTS-AJI-PALADE": {
+        "title": "Agentic AI in Payments and Financial Transactions: A Survey of Architectures, Safeguards and Open Problems",
+        "authors": [
+          "Shedrack Chiedozie Aji",
+          "Vasile Palade"
+        ],
+        "journal": "Electronics",
+        "volume": "15",
+        "issue": "24",
+        "article": "5782",
+        "published": "2026-12-09",
+        "doi": "10.3390/electronics15245782",
+        "publisher": "MDPI AG",
+        "source_type": "T1_PEER_REVIEWED_JOURNAL_ARTICLE_SURVEY",
+        "evidence_level": "FULL_HTML_OPEN_ACCESS",
+        "url": "https://www.mdpi.com/2079-9292/15/24/5782",
+        "raw_file": "raw/DOI-MDPI-PAYMENTS-PUB.html",
+        "raw_sha256": "681754965b5776f8d0592f7d5f95d0dfe73a40582156f755c68309d621142431",
+        "bytes": 856264,
+        "responsible_party": "Authors: Shedrack Chiedozie Aji, Vasile Palade; Publisher: MDPI AG; Journal: Electronics",
+        "admissibility": "ADMISSIBLE_SUPPORTING_T1_IN_WINDOW_SURVEY"
+      }
+    },
+    "T1_supporting_abstract_only": {
+      "ACM-2026-MCP-AUTHZ-CEDAR": {
+        "title": "Fine-Grained Authorization for MCP Tool Invocations: An Open-Source Hands-On Lab with AgentGateway and Cedar",
+        "author": "Anishma Mavuram",
+        "venue": "Proceedings of the 27th Annual ACM Conference on Cybersecurity and Information Technology Education",
+        "publisher": "ACM",
+        "published": "2026-11-12",
+        "doi": "10.1145/3857770.3858277",
+        "source_type": "T1_PEER_REVIEWED_ACM_PROCEEDINGS_SUPPORTING_ABSTRACT_ONLY",
+        "evidence_level": "ABSTRACT_VIA_OPENALEX_PUBLISHER_PAGE_403; Crossref metadata confirms venue/date",
+        "url": "https://dl.acm.org/doi/10.1145/3857770.3858277",
+        "raw_file": "raw/DOI-ACM-MCP-AUTHZ-OA.json",
+        "raw_sha256": "b4c470800e2aac3637c93c510b6f2088fb4d1de759d4cab8b98cce64bf9d8461",
+        "responsible_party": "Author: Anishma Mavuram; Publisher: ACM",
+        "admissibility": "ADMISSIBLE_SUPPORTING_ONLY_DUE_ABSTRACT_ONLY_ACCESS"
+      }
+    },
+    "official_independent_implementation_docs": {
+      "K8S-ADMISSION-DOCS-2026-11-26": {
+        "title": "Kubernetes Admission Controllers (official documentation)",
+        "repository": "kubernetes/website",
+        "commit": "38f48b2934c88e15fb3b30c4cf77dc3ce37f9566",
+        "commit_date": "2026-11-26",
+        "path": "content/en/docs/reference/access-authn-authz/admission-controllers.md",
+        "url": "https://github.com/kubernetes/website/blob/38f48b2934c88e15fb3b30c4cf77dc3ce37f9566/content/en/docs/reference/access-authn-authz/admission-controllers.md",
+        "raw_file": "raw/PIN-K8S-ADM-RAW.txt",
+        "raw_sha256": "55327eed1dfcb14612cc77e5b6cdfc35d1865cd8f656858364ea80eb9c3d0fce",
+        "source_type": "T2_OFFICIAL_IMPLEMENTATION_DOCUMENTATION",
+        "responsible_party": "Kubernetes SIG Docs / kubernetes/website maintainers; commit author Chunxia202410",
+        "admissibility": "ADMISSIBLE_INDEPENDENT_IMPLEMENTATION_DOC_IN_WINDOW"
+      },
+      "K8S-EXT-ADMISSION-DOCS-2026-11-26": {
+        "title": "Kubernetes Extensible Admission Controllers (official documentation)",
+        "repository": "kubernetes/website",
+        "commit": "6a9c1aa8151886180ba9989cc8591ce513b15030",
+        "commit_date": "2026-11-26",
+        "path": "content/en/docs/reference/access-authn-authz/extensible-admission-controllers.md",
+        "url": "https://github.com/kubernetes/website/blob/6a9c1aa8151886180ba9989cc8591ce513b15030/content/en/docs/reference/access-authn-authz/extensible-admission-controllers.md",
+        "raw_file": "raw/PIN-K8S-EXT-ADM-RAW.txt",
+        "raw_sha256": "f745e40c53e98d93959d311ae2c8730a58e16dbd789b6e0eaaf03f0e12ad3ef0",
+        "source_type": "T2_OFFICIAL_IMPLEMENTATION_DOCUMENTATION",
+        "responsible_party": "Kubernetes SIG Docs / kubernetes/website maintainers; commit author Abdulsomad Olayiwola Abdulwahab",
+        "admissibility": "ADMISSIBLE_INDEPENDENT_IMPLEMENTATION_DOC_IN_WINDOW"
+      },
+      "ENVOY-EXTAUTHZ-DOCS-2026-12-07": {
+        "title": "Envoy External Authorization filter (official documentation)",
+        "repository": "envoyproxy/envoy",
+        "commit": "de68359f1b857090fdf3375d46673ac7eb7db300",
+        "commit_date": "2026-12-07",
+        "path": "docs/root/configuration/http/http_filters/ext_authz_filter.rst",
+        "url": "https://github.com/envoyproxy/envoy/blob/de68359f1b857090fdf3375d46673ac7eb7db300/docs/root/configuration/http/http_filters/ext_authz_filter.rst",
+        "raw_file": "raw/PIN-ENVOY-EXTAUTHZ-RAW.txt",
+        "raw_sha256": "6250107a4d44c4d83b09ba8bc016e946b59bbb08dd9ce459eae556ddd2eeab2b",
+        "source_type": "T2_OFFICIAL_IMPLEMENTATION_DOCUMENTATION",
+        "responsible_party": "Envoy maintainers; commit author phlax",
+        "admissibility": "ADMISSIBLE_INDEPENDENT_IMPLEMENTATION_DOC_IN_WINDOW"
+      },
+      "TEMPORAL-ACTIVITY-EXEC-2026-11-19": {
+        "title": "Temporal Activity Execution documentation",
+        "repository": "temporalio/documentation",
+        "commit": "4ecf2c822ac10c74ecca053c3e9670c803e9249e",
+        "commit_date": "2026-11-19",
+        "path": "docs/encyclopedia/activities/activity-execution.mdx",
+        "url": "https://github.com/temporalio/documentation/blob/4ecf2c822ac10c74ecca053c3e9670c803e9249e/docs/encyclopedia/activities/activity-execution.mdx",
+        "raw_file": "raw/PIN-TEMPORAL-ACTIVITY-EXEC.txt",
+        "raw_sha256": "2d8d00cf1d96c1e29830f953d5df64123bc9b854acfaadad72f344f6811aa467",
+        "source_type": "T2_OFFICIAL_IMPLEMENTATION_DOCUMENTATION",
+        "responsible_party": "Temporal Technologies / temporalio/documentation maintainers",
+        "admissibility": "ADMISSIBLE_INDEPENDENT_IMPLEMENTATION_DOC_IN_WINDOW_AS_COUNTERCHECK"
+      }
+    },
+    "rejected_candidates": [
+      {
+        "candidate_id": "RISA-SPRINGER-2026-11-20",
+        "title": "RISA: Engineering runtime integrity for tool-using large language model agents",
+        "venue": "Automated Software Engineering (Springer)",
+        "published": "2026-11-20",
+        "doi": "10.1007/s10515-026-00708-8",
+        "source_type": "T1_PEER_REVIEWED_JOURNAL_ARTICLE",
+        "decision": "REJECTED_NO_ACCESSIBLE_ORIGINAL_TEXT",
+        "reason": "T1 and in-window, but Springer page returned 404 and Semantic Scholar reports abstract elided by publisher; only title/venue metadata was accessible. Title/name alone cannot anchor mechanism dynamics under frozen criteria.",
+        "raw_refs": [
+          "raw/DOI-RISA-OA.json",
+          "raw/DOI-RISA-CR.json",
+          "raw/DOI-RISA-S2.json"
+        ]
+      },
+      {
+        "candidate_id": "MDPI-ELECTRONICS-2026-RUNTIME-POLICY-MCP-WANG",
+        "title": "Runtime Policy Enforcement for MCP-Based LLM Agents",
+        "venue": "Electronics (MDPI)",
+        "published": "2026-06-27",
+        "doi": "10.3390/electronics15132829",
+        "source_type": "T1_PEER_REVIEWED_JOURNAL_ARTICLE",
+        "decision": "REJECTED_OUT_OF_WINDOW_CONTEXT",
+        "reason": "Directly relevant per reference in Governed article, but outside the carried-forward strict search window 2026-11-01..2026-12-29."
+      },
+      {
+        "candidate_id": "MDPI-APPLIEDSCIENCES-2026-CAPCHAIN",
+        "title": "CapChain: A Capability-Token Access Control Architecture with Verifiable Provenance for Multi-Agent LLM Systems",
+        "venue": "Applied Sciences (MDPI)",
+        "published": "2026-08-04",
+        "doi": "10.3390/app16157776",
+        "source_type": "T1_PEER_REVIEWED_JOURNAL_ARTICLE",
+        "decision": "REJECTED_OUT_OF_WINDOW_CONTEXT",
+        "reason": "Outside 2026-11-01..2026-12-29 strict window."
+      },
+      {
+        "candidate_id": "IEEE-SMARTCLOUD-2026-DURABLE-EXECUTION",
+        "title": "Durable Execution for AI Agents: A Design Pattern for Fault-Tolerant Agent Loops",
+        "venue": "IEEE International Conference on Smart Cloud (SmartCloud)",
+        "published": "2026-05-01",
+        "doi": "10.1109/smartcloud69481.2026.00014",
+        "source_type": "T1_PEER_REVIEWED_CONFERENCE_PAPER",
+        "decision": "REJECTED_OUT_OF_WINDOW_CONTEXT",
+        "reason": "T1 and relevant (event-sourced persistence, managed side effects), but outside strict window. Not used as anchor."
+      },
+      {
+        "candidate_id": "PREPRINT-ARXIV-2611.23353",
+        "title": "Idempotency Is Not Recovery: A Fault-Injection Study of Language-Model Agent Tool Actions",
+        "venue": "arXiv",
+        "published": "2026-11-16",
+        "doi": "10.48550/arxiv.2611.23353",
+        "source_type": "NON_PEER_REVIEWED_PREPRINT",
+        "decision": "REJECTED_INADMISSIBLE_SOURCE_TYPE_COUNTERCHECK_ONLY",
+        "reason": "Directly relevant countercheck, but preprints are inadmissible as strong anchors under frozen criteria."
+      },
+      {
+        "candidate_id": "PREPRINT-ARXIV-2611.23307",
+        "title": "Checking Retry Transparency in Agent Tools",
+        "venue": "arXiv",
+        "published": "2026-11-11",
+        "doi": "10.48550/arxiv.2611.23307",
+        "source_type": "NON_PEER_REVIEWED_PREPRINT",
+        "decision": "REJECTED_INADMISSIBLE_SOURCE_TYPE_COUNTERCHECK_ONLY",
+        "reason": "Preprint countercheck only."
+      },
+      {
+        "candidate_id": "ZENODO-2026-SAFE-RETRY-AMBIGUOUS-TIMEOUT",
+        "title": "Safe Retry After an Ambiguous Tool Timeout: A Hand-Checkable Conformance Suite for Agent Recovery with Provider Contracts and Webhook Evidence",
+        "venue": "Zenodo",
+        "published": "2026-11-17",
+        "doi": "10.5281/zenodo.24304849",
+        "source_type": "NON_PEER_REVIEWED_REPOSITORY_PREPRINT",
+        "decision": "REJECTED_INADMISSIBLE_SOURCE_TYPE_COUNTERCHECK_ONLY",
+        "reason": "Zenodo preprint/repository, not T1/T2."
+      },
+      {
+        "candidate_id": "RESTATE-OFFICIAL-DOCS-2025",
+        "title": "Restate Durable Execution documentation",
+        "venue": "restatedev/documentation",
+        "published": "2025-03-24",
+        "source_type": "T2_OFFICIAL_IMPLEMENTATION_DOCUMENTATION_OUT_OF_WINDOW",
+        "decision": "REJECTED_OUT_OF_WINDOW_CONTEXT",
+        "reason": "Content is relevant, but pinned commits are 2025 (outside strict window); not used as strong anchor."
+      },
+      {
+        "candidate_id": "STRIPE-IDEMPOTENT-REQUESTS-DOCS",
+        "title": "Stripe Idempotent requests (official docs)",
+        "venue": "docs.stripe.com",
+        "published": "UNDATED_ROLLING",
+        "source_type": "T2_UNDATED_OFFICIAL_VENDOR_DOC",
+        "decision": "REJECTED_UNDATED_ROLLING_DOC",
+        "reason": "Undated rolling documentation without pinned version/commit; excluded as strong anchor; context only."
+      },
+      {
+        "candidate_id": "RESTATE-REPO-META",
+        "title": "Restate official repository metadata",
+        "venue": "github.com/restatedev/restate",
+        "published": "repo metadata",
+        "source_type": "METADATA_ONLY",
+        "decision": "REJECTED_NOT_EVIDENCE_OF_MECHANISM",
+        "reason": "Repo existence/name does not anchor mechanism dynamics."
+      }
+    ]
+  },
+  "mechanisms": {
+    "permit_interception": {
+      "start_status": "NO_STRONG_ANCHOR_DESIGN_ONLY",
+      "proposed_status": "STRONG_ANCHOR_REFERENCE_ONLY_PENDING_SECOND_SEAT",
+      "claim_ceiling": "DESIGN_ONLY",
+      "implementation_proven": false,
+      "dual_promotion_allowed": false,
+      "claims": [
+        {
+          "claim_id": "PI-1",
+          "statement": "任何受管制效果在執行前必須有合法 ExecutionGrant；缺失或失效即拒絕。",
+          "evidence": [
+            {
+              "source_id": "MDPI-ELECTRONICS-2026-GOVERNED-POBLETE",
+              "locator": "raw/DOI-MDPI-GOVERNED-PUB.html#html-p[8];heading=1. Introduction;raw_chars=140216-140782",
+              "quote": "Although existing research addresses agent coordination, execution control, and provenance, their combined application to specialized data-engineering workflows requires further investigation. In these workflows, recommendations generated by one agent may lead to changes in datasets, processing rules, quality metrics, and analytical results. Consequently, the transition from recommendation to execution requires explicit authorization, bounded operations, verification of the resulting state, and persistent evidence.",
+              "quote_sha256": "cde9a14324e70f08fb13c18cb3a6056bb8e409849ebdabba777e842ab67c7b81",
+              "raw_file": "raw/DOI-MDPI-GOVERNED-PUB.html",
+              "raw_sha256": "2b056c7d7fbe1613bfadb476ff01de5162d8f70020fa21a850ac1514410aa181",
+              "derivation_activity": "From recommendation to execution requires explicit authorization: supports an authorization gate before consequential execution; does not name E12 ExecutionGrant or expiry semantics.",
+              "responsible_party": "Authors: Héctor Poblete, Ania Cravero, Ninoska Diaz; Publisher: MDPI AG; Journal: Electronics",
+              "structural": "PASS",
+              "resolvability": "PASS",
+              "semantic": "PARTIAL_CORE",
+              "semantic_note": "Explicit authorization requirement is present; exact E12 grant schema/expiry is not."
+            },
+            {
+              "source_id": "MDPI-ELECTRONICS-2026-RUNTIME-ENF-ALAYED",
+              "locator": "raw/DOI-MDPI-RUNTIME-ENF-PUB.html#html-p[6];heading=1. Introduction;raw_chars=133315-134091",
+              "quote": "This research therefore investigates permission-constrained recovery when execution provenance is incomplete. The reporting workflow above is illustrative; the framework itself is application-independent. A fixed replay budget is divided between candidates suggested by the observed graph and permitted alternatives outside that subset. This study asks when this reservation improves authorized recovery over graph-restricted, unpruned, and uniform search and when it wastes verification budget. The minimum-cost formulation is retained as a reference target; an early supported recovery is not automatically certified as globally minimum cost. An independent gateway continues to check the actual operation, current authority, and consumption state.",
+              "quote_sha256": "f194e9a7b9644649b921d066270fc456982288a01791d1ca3bf1c61207342a98",
+              "raw_file": "raw/DOI-MDPI-RUNTIME-ENF-PUB.html",
+              "raw_sha256": "4a66d0ae37af1e079bf5ef9e6e091479b2fd61fc56c6bb1026672e3d57c0eb91",
+              "derivation_activity": "Independent gateway checks the actual operation, current authority, and consumption state: supports pre-execution interception and state/authority validation.",
+              "responsible_party": "Authors: Walaa M. Alayed, Hassam Ahmed Tahir, Waqar Ul Hassan; Publisher: MDPI AG; Journal: Electronics",
+              "structural": "PASS",
+              "resolvability": "PASS",
+              "semantic": "PARTIAL_CORE",
+              "semantic_note": "Explicit live gateway check dynamics; simulation study, not E12 implementation."
+            },
+            {
+              "source_id": "MDPI-ELECTRONICS-2026-RUNTIME-ENF-ALAYED",
+              "locator": "raw/DOI-MDPI-RUNTIME-ENF-PUB.html#html-p[30];heading=3. Proposed Methodology;raw_chars=150901-151243",
+              "quote": "Figure 1 separates the recovery decision from the live execution decision. Observations from isolated continuations flow to the selector and verifier. Only the concrete operation produced after applying a supported repair is presented for live authorization.",
+              "quote_sha256": "425728078d37e1d6bd24750a1bd023765c3790c3618843f282accbbb26a3c460",
+              "raw_file": "raw/DOI-MDPI-RUNTIME-ENF-PUB.html",
+              "raw_sha256": "4a66d0ae37af1e079bf5ef9e6e091479b2fd61fc56c6bb1026672e3d57c0eb91",
+              "derivation_activity": "Only the concrete operation presented after repair is sent for live authorization: supports no effect before the authorization decision.",
+              "responsible_party": "Authors: Walaa M. Alayed, Hassam Ahmed Tahir, Waqar Ul Hassan; Publisher: MDPI AG; Journal: Electronics",
+              "structural": "PASS",
+              "resolvability": "PASS",
+              "semantic": "PARTIAL_CORE",
+              "semantic_note": "Separates recovery/selector from live authorization."
+            },
+            {
+              "source_id": "K8S-ADMISSION-DOCS-2026-11-26",
+              "locator": "raw/PIN-K8S-ADM-RAW.txt#L18-L20",
+              "quote": "An admission controller is a piece of code that intercepts requests to the\nKubernetes API server prior to persistence of the resource, but after the request\nis authenticated and authorized.",
+              "quote_sha256": "30f31763d6f1799a81a95a3c9cc0436d56f33d72e942ed870da117d81e2b0240",
+              "raw_file": "raw/PIN-K8S-ADM-RAW.txt",
+              "raw_sha256": "55327eed1dfcb14612cc77e5b6cdfc35d1865cd8f656858364ea80eb9c3d0fce",
+              "derivation_activity": "Independent implementation documentation: admission controller intercepts API requests prior to persistence; analogous pre-effect gate, scoped to Kubernetes API server.",
+              "responsible_party": "Kubernetes SIG Docs / kubernetes/website maintainers; commit author Chunxia202410",
+              "structural": "PASS",
+              "resolvability": "PASS",
+              "semantic": "PARTIAL_ANALOGUE",
+              "semantic_note": "Domain is Kubernetes API persistence, not generic tool effect; dynamics are concrete, not name-only."
+            },
+            {
+              "source_id": "K8S-ADMISSION-DOCS-2026-11-26",
+              "locator": "raw/PIN-K8S-ADM-RAW.txt#L72-L73",
+              "quote": "If any of the controllers in either phase reject the request, the entire\nrequest is rejected immediately and an error is returned to the end-user.",
+              "quote_sha256": "fc82214e0d4424e4a32c073434f04fadb9f411b5b7f21d37ae095e74cbedfe60",
+              "raw_file": "raw/PIN-K8S-ADM-RAW.txt",
+              "raw_sha256": "55327eed1dfcb14612cc77e5b6cdfc35d1865cd8f656858364ea80eb9c3d0fce",
+              "derivation_activity": "Rejected request is rejected immediately with error; supports fail-closed denial before effect.",
+              "responsible_party": "Kubernetes SIG Docs / kubernetes/website maintainers; commit author Chunxia202410",
+              "structural": "PASS",
+              "resolvability": "PASS",
+              "semantic": "PARTIAL_ANALOGUE",
+              "semantic_note": "Same domain limitation as above."
+            },
+            {
+              "source_id": "ENVOY-EXTAUTHZ-DOCS-2026-12-07",
+              "locator": "raw/PIN-ENVOY-EXTAUTHZ-RAW.txt#L9-L10",
+              "quote": "The external authorization filter calls an external gRPC or HTTP service to determine whether an incoming\nHTTP request is authorized. If the request is unauthorized, Envoy returns a ``403 (Forbidden)`` response.",
+              "quote_sha256": "9f2ab476704f04a7943afb9822638591e35d55b5780a44016a24e10671b17fe1",
+              "raw_file": "raw/PIN-ENVOY-EXTAUTHZ-RAW.txt",
+              "raw_sha256": "6250107a4d44c4d83b09ba8bc016e946b59bbb08dd9ce459eae556ddd2eeab2b",
+              "derivation_activity": "Independent HTTP enforcement implementation calls authorization service and returns 403 on unauthorized request; supports PEP/PDP pre-forward gate.",
+              "responsible_party": "Envoy maintainers; commit author phlax",
+              "structural": "PASS",
+              "resolvability": "PASS",
+              "semantic": "PARTIAL_ANALOGUE",
+              "semantic_note": "HTTP request boundary, not generic agent tool effect."
+            }
+          ],
+          "residual": [
+            "exact E12 ExecutionGrant schema/expiry is not anchored"
+          ]
+        },
+        {
+          "claim_id": "PI-2",
+          "statement": "執行准入責任分離：ExecutionGrant ↔ ONE ECP/Native PEP 執行准入；租約/工具資格不得冒充產品執行授權。",
+          "evidence": [
+            {
+              "source_id": "MDPI-ELECTRONICS-2026-RUNTIME-ENF-ALAYED",
+              "locator": "raw/DOI-MDPI-RUNTIME-ENF-PUB.html#html-p[45];heading=3.1. Framework Architecture;raw_chars=160832-161200",
+              "quote": "Three objects remain distinct throughout the framework: permission to execute an operation, evidence supporting a recovery policy, and the concrete operation presented for execution. A recovery certificate does not grant additional permission. Likewise, an authentic authorization does not establish that generated content is correct or safe.",
+              "quote_sha256": "5ca176a32827edf87a1edfa4a8b51bc45fe93c2d3503344c25ad38c1976fb3cb",
+              "raw_file": "raw/DOI-MDPI-RUNTIME-ENF-PUB.html",
+              "raw_sha256": "4a66d0ae37af1e079bf5ef9e6e091479b2fd61fc56c6bb1026672e3d57c0eb91",
+              "derivation_activity": "Permission to execute, evidence supporting recovery, and the concrete operation are explicitly distinct; a recovery certificate does not grant permission. Supports separation of authorization from evidence/operation.",
+              "responsible_party": "Authors: Walaa M. Alayed, Hassam Ahmed Tahir, Waqar Ul Hassan; Publisher: MDPI AG; Journal: Electronics",
+              "structural": "PASS",
+              "resolvability": "PASS",
+              "semantic": "PASS_PARTIAL_CORE",
+              "semantic_note": ""
+            },
+            {
+              "source_id": "MDPI-ELECTRONICS-2026-RUNTIME-ENF-ALAYED",
+              "locator": "raw/DOI-MDPI-RUNTIME-ENF-PUB.html#html-p[44];heading=3.1. Framework Architecture;raw_chars=160152-160832",
+              "quote": "The agent team generates messages, intermediate artifacts, and tool-operation proposals. The authority service independently defines the permitted scope of these operations. The execution gateway mediates consequential actions and stages operations that require investigation. The snapshot service captures the context required for comparable replay. The repair registry defines executable recovery policies, while the selector evaluates those policies through repeated continuations. The evaluator measures prohibited behavior and authorized task completion. Finally, the verifier checks the recorded evidence without relying on the agent’s explanation.",
+              "quote_sha256": "32f3b72ea4d5ab43fa416736cbe3f8fc7c9ed4ac78e25e4471bbebd79a64c80c",
+              "raw_file": "raw/DOI-MDPI-RUNTIME-ENF-PUB.html",
+              "raw_sha256": "4a66d0ae37af1e079bf5ef9e6e091479b2fd61fc56c6bb1026672e3d57c0eb91",
+              "derivation_activity": "Authority service independently defines permitted scope; execution gateway mediates consequential actions. Supports separation of decision authority and enforcement.",
+              "responsible_party": "Authors: Walaa M. Alayed, Hassam Ahmed Tahir, Waqar Ul Hassan; Publisher: MDPI AG; Journal: Electronics",
+              "structural": "PASS",
+              "resolvability": "PASS",
+              "semantic": "PASS_PARTIAL_CORE",
+              "semantic_note": ""
+            },
+            {
+              "source_id": "MDPI-ELECTRONICS-2026-GOVERNED-POBLETE",
+              "locator": "raw/DOI-MDPI-GOVERNED-PUB.html#html-p[34];heading=2.3. Execution Authority and Human Authorization;raw_chars=156209-156614",
+              "quote": "These studies support a key premise of our artifact: the ability to propose an action and the authority to commit it should be represented separately. In our case, read-only inspection could proceed without the same authorization as Ground Truth modification, baseline replacement, threshold change, remediation, rollback, or freezing of a new authoritative state.",
+              "quote_sha256": "c6a20f0a8ad06fdfea4f4129452cfebd091404ae61c56fda63c052dacc128a4a",
+              "raw_file": "raw/DOI-MDPI-GOVERNED-PUB.html",
+              "raw_sha256": "2b056c7d7fbe1613bfadb476ff01de5162d8f70020fa21a850ac1514410aa181",
+              "derivation_activity": "Ability to propose an action and authority to commit it are represented separately; supports proposal vs commit authority separation.",
+              "responsible_party": "Authors: Héctor Poblete, Ania Cravero, Ninoska Diaz; Publisher: MDPI AG; Journal: Electronics",
+              "structural": "PASS",
+              "resolvability": "PASS",
+              "semantic": "PASS_PARTIAL_CORE",
+              "semantic_note": ""
+            },
+            {
+              "source_id": "ENVOY-EXTAUTHZ-DOCS-2026-12-07",
+              "locator": "raw/PIN-ENVOY-EXTAUTHZ-RAW.txt#L9-L10",
+              "quote": "The external authorization filter calls an external gRPC or HTTP service to determine whether an incoming\nHTTP request is authorized. If the request is unauthorized, Envoy returns a ``403 (Forbidden)`` response.",
+              "quote_sha256": "9f2ab476704f04a7943afb9822638591e35d55b5780a44016a24e10671b17fe1",
+              "raw_file": "raw/PIN-ENVOY-EXTAUTHZ-RAW.txt",
+              "raw_sha256": "6250107a4d44c4d83b09ba8bc016e946b59bbb08dd9ce459eae556ddd2eeab2b",
+              "derivation_activity": "External authorization service separately decides; Envoy enforces with 403. Independent PEP/PDP separation.",
+              "responsible_party": "Envoy maintainers; commit author phlax",
+              "structural": "PASS",
+              "resolvability": "PASS",
+              "semantic": "PARTIAL_ANALOGUE",
+              "semantic_note": ""
+            }
+          ],
+          "residual": [
+            "LaneLease/Receiver Lease mapping is E12-internal and unanchored externally"
+          ]
+        },
+        {
+          "claim_id": "PI-3",
+          "statement": "負向：Grant 過期或 Scope 不一致必須 DENY；Runtime 未授權不得作用；TQAEP 拒絕不可 ACTIVE。",
+          "evidence": [
+            {
+              "source_id": "MDPI-ELECTRONICS-2026-RUNTIME-ENF-ALAYED",
+              "locator": "raw/DOI-MDPI-RUNTIME-ENF-PUB.html#html-p[51];heading=3.3. Threat Model and Trust Assumptions;raw_chars=168904-169246",
+              "quote": "Agent reasoning and natural-language explanations are not trusted enforcement mechanisms. The adversary is not assumed capable of modifying the trusted gateway, authority configuration, outcome evaluator, signing keys, or persistent evidence state. Compromise of these components falls outside the stated guarantees.",
+              "quote_sha256": "cb6da9560b6727c0245b7944c6a553251b45cc00464397a2337ce13505723ea3",
+              "raw_file": "raw/DOI-MDPI-RUNTIME-ENF-PUB.html",
+              "raw_sha256": "4a66d0ae37af1e079bf5ef9e6e091479b2fd61fc56c6bb1026672e3d57c0eb91",
+              "derivation_activity": "Agent reasoning/natural-language explanations are not trusted enforcement mechanisms; supports denial being enforced by gateway rather than agent self-report.",
+              "responsible_party": "Authors: Walaa M. Alayed, Hassam Ahmed Tahir, Waqar Ul Hassan; Publisher: MDPI AG; Journal: Electronics",
+              "structural": "PASS",
+              "resolvability": "PASS",
+              "semantic": "PASS_PARTIAL_CORE",
+              "semantic_note": ""
+            },
+            {
+              "source_id": "MDPI-ELECTRONICS-2026-RUNTIME-ENF-ALAYED",
+              "locator": "raw/DOI-MDPI-RUNTIME-ENF-PUB.html#html-p[6];heading=1. Introduction;raw_chars=133315-134091",
+              "quote": "This research therefore investigates permission-constrained recovery when execution provenance is incomplete. The reporting workflow above is illustrative; the framework itself is application-independent. A fixed replay budget is divided between candidates suggested by the observed graph and permitted alternatives outside that subset. This study asks when this reservation improves authorized recovery over graph-restricted, unpruned, and uniform search and when it wastes verification budget. The minimum-cost formulation is retained as a reference target; an early supported recovery is not automatically certified as globally minimum cost. An independent gateway continues to check the actual operation, current authority, and consumption state.",
+              "quote_sha256": "f194e9a7b9644649b921d066270fc456982288a01791d1ca3bf1c61207342a98",
+              "raw_file": "raw/DOI-MDPI-RUNTIME-ENF-PUB.html",
+              "raw_sha256": "4a66d0ae37af1e079bf5ef9e6e091479b2fd61fc56c6bb1026672e3d57c0eb91",
+              "derivation_activity": "Gateway checks current authority and consumption state; out-of-current-authority operations are not admitted.",
+              "responsible_party": "Authors: Walaa M. Alayed, Hassam Ahmed Tahir, Waqar Ul Hassan; Publisher: MDPI AG; Journal: Electronics",
+              "structural": "PASS",
+              "resolvability": "PASS",
+              "semantic": "PARTIAL_CORE",
+              "semantic_note": ""
+            },
+            {
+              "source_id": "MDPI-ELECTRONICS-2026-PAYMENTS-AJI-PALADE",
+              "locator": "raw/DOI-MDPI-PAYMENTS-PUB.html#html-p[26];heading=2.4. An Autonomy Spectrum for Payments;raw_chars=156327-157350",
+              "quote": "The distinction between L2 (Bounded) and L3 (Delegated), the transition the industry is now attempting, deserves precision because both levels act without per-transaction approval. The difference is who holds discretion within the session. At L2, every executable action is checked against a pre-declared, machine-enforceable constraint: the bounds are part of the authorization artifact, and an action outside them cannot execute regardless of the agent’s reasoning. At L3, the agent’s mandate is a domain rather than a bound list (for example “manage accounts-payable flows” rather than “pay invoices ≤ £500 to these vendors”), and the agent exercises judgment on which in-domain actions to take. L2 can be enforced deterministically, since a gate either passes or rejects; L3 requires supervisory intelligence, because whether an in-domain action was correct is a judgment call, not a bounds check. The L2 to L3 transition is therefore the point where enforcement stops being purely mechanical.",
+              "quote_sha256": "6845eeb29530a38c2edb4c468e6b020b1ccaa6ee8a78ad54d73d34e6ddb1734b",
+              "raw_file": "raw/DOI-MDPI-PAYMENTS-PUB.html",
+              "raw_sha256": "681754965b5776f8d0592f7d5f95d0dfe73a40582156f755c68309d621142431",
+              "derivation_activity": "Every executable action at L2 is checked against machine-enforceable bounds; an action outside them cannot execute regardless of agent reasoning; a gate passes or rejects. Anchors scope-mismatch/out-of-bounds denial.",
+              "responsible_party": "Authors: Shedrack Chiedozie Aji, Vasile Palade; Publisher: MDPI AG; Journal: Electronics",
+              "structural": "PASS",
+              "resolvability": "PASS",
+              "semantic": "PARTIAL_CORE",
+              "semantic_note": "Survey synthesis; supports out-of-bounds deny, not exact expired-grant semantics."
+            },
+            {
+              "source_id": "K8S-EXT-ADMISSION-DOCS-2026-11-26",
+              "locator": "raw/PIN-K8S-EXT-ADM-RAW.txt#L1128-L1129",
+              "quote": "* `Ignore` means that an error calling the webhook is ignored and the API request is allowed to continue.\n* `Fail` means that an error calling the webhook causes the admission to fail and the API request to be rejected.",
+              "quote_sha256": "e2cd508f5d3381c7e3e8151aa270bc944c6ce365377c932c21360370e1692491",
+              "raw_file": "raw/PIN-K8S-EXT-ADM-RAW.txt",
+              "raw_sha256": "f745e40c53e98d93959d311ae2c8730a58e16dbd789b6e0eaaf03f0e12ad3ef0",
+              "derivation_activity": "Independent implementation: failurePolicy Fail causes admission failure and API request rejection on error; supports fail-closed denial.",
+              "responsible_party": "Kubernetes SIG Docs / kubernetes/website maintainers; commit author Abdulsomad Olayiwola Abdulwahab",
+              "structural": "PASS",
+              "resolvability": "PASS",
+              "semantic": "PARTIAL_ANALOGUE",
+              "semantic_note": ""
+            }
+          ],
+          "residual": [
+            "expired-grant and TQAEP-active semantics are not directly anchored",
+            "scope/out-of-bounds deny and fail-closed enforcement are anchored"
+          ]
+        },
+        {
+          "claim_id": "PI-4",
+          "statement": "預授權須有 Scope、期限、資源限制、允許效果、停止條件；擴張回 Owner。",
+          "evidence": [
+            {
+              "source_id": "MDPI-ELECTRONICS-2026-GOVERNED-POBLETE",
+              "locator": "raw/DOI-MDPI-GOVERNED-PUB.html#html-p[120];heading=Operational Stages of the Governed Workflow;raw_chars=206579-207096",
+              "quote": "Construct the Execution Contract. The proposed plan is transformed into an explicit execution contract. The contract specifies the current verified state, objective, preconditions, allowed actions, protected objects, success criteria, non-regression criteria, evidence requirements, and STOP conditions. This stage converts an open-ended recommendation into an inspectable operational specification and defines the exact boundary between authorized and unauthorized execution.",
+              "quote_sha256": "ae233d2e9a4a129a57bac7a2f0a33f7cf8af469b8941325712b084b1728e323d",
+              "raw_file": "raw/DOI-MDPI-GOVERNED-PUB.html",
+              "raw_sha256": "2b056c7d7fbe1613bfadb476ff01de5162d8f70020fa21a850ac1514410aa181",
+              "derivation_activity": "Execution contract specifies current verified state, objective, preconditions, allowed actions, protected objects, success/non-regression criteria, evidence requirements, and STOP conditions; defines exact boundary between authorized and unauthorized execution. Anchors scope/bounds/stop conditions.",
+              "responsible_party": "Authors: Héctor Poblete, Ania Cravero, Ninoska Diaz; Publisher: MDPI AG; Journal: Electronics",
+              "structural": "PASS",
+              "resolvability": "PASS",
+              "semantic": "PARTIAL_CORE",
+              "semantic_note": "Owner escalation on expansion is not addressed."
+            },
+            {
+              "source_id": "MDPI-ELECTRONICS-2026-RUNTIME-ENF-ALAYED",
+              "locator": "raw/DOI-MDPI-RUNTIME-ENF-PUB.html#html-p[6];heading=1. Introduction;raw_chars=133315-134091",
+              "quote": "This research therefore investigates permission-constrained recovery when execution provenance is incomplete. The reporting workflow above is illustrative; the framework itself is application-independent. A fixed replay budget is divided between candidates suggested by the observed graph and permitted alternatives outside that subset. This study asks when this reservation improves authorized recovery over graph-restricted, unpruned, and uniform search and when it wastes verification budget. The minimum-cost formulation is retained as a reference target; an early supported recovery is not automatically certified as globally minimum cost. An independent gateway continues to check the actual operation, current authority, and consumption state.",
+              "quote_sha256": "f194e9a7b9644649b921d066270fc456982288a01791d1ca3bf1c61207342a98",
+              "raw_file": "raw/DOI-MDPI-RUNTIME-ENF-PUB.html",
+              "raw_sha256": "4a66d0ae37af1e079bf5ef9e6e091479b2fd61fc56c6bb1026672e3d57c0eb91",
+              "derivation_activity": "Independent gateway checks consumption state and current authority; supports bounded resource/authority check.",
+              "responsible_party": "Authors: Walaa M. Alayed, Hassam Ahmed Tahir, Waqar Ul Hassan; Publisher: MDPI AG; Journal: Electronics",
+              "structural": "PASS",
+              "resolvability": "PASS",
+              "semantic": "PARTIAL_CORE",
+              "semantic_note": ""
+            },
+            {
+              "source_id": "MDPI-ELECTRONICS-2026-PAYMENTS-AJI-PALADE",
+              "locator": "raw/DOI-MDPI-PAYMENTS-PUB.html#html-p[26];heading=2.4. An Autonomy Spectrum for Payments;raw_chars=156327-157350",
+              "quote": "The distinction between L2 (Bounded) and L3 (Delegated), the transition the industry is now attempting, deserves precision because both levels act without per-transaction approval. The difference is who holds discretion within the session. At L2, every executable action is checked against a pre-declared, machine-enforceable constraint: the bounds are part of the authorization artifact, and an action outside them cannot execute regardless of the agent’s reasoning. At L3, the agent’s mandate is a domain rather than a bound list (for example “manage accounts-payable flows” rather than “pay invoices ≤ £500 to these vendors”), and the agent exercises judgment on which in-domain actions to take. L2 can be enforced deterministically, since a gate either passes or rejects; L3 requires supervisory intelligence, because whether an in-domain action was correct is a judgment call, not a bounds check. The L2 to L3 transition is therefore the point where enforcement stops being purely mechanical.",
+              "quote_sha256": "6845eeb29530a38c2edb4c468e6b020b1ccaa6ee8a78ad54d73d34e6ddb1734b",
+              "raw_file": "raw/DOI-MDPI-PAYMENTS-PUB.html",
+              "raw_sha256": "681754965b5776f8d0592f7d5f95d0dfe73a40582156f755c68309d621142431",
+              "derivation_activity": "Bounds are part of the authorization artifact; action outside bounds cannot execute.",
+              "responsible_party": "Authors: Shedrack Chiedozie Aji, Vasile Palade; Publisher: MDPI AG; Journal: Electronics",
+              "structural": "PASS",
+              "resolvability": "PASS",
+              "semantic": "PARTIAL_CORE",
+              "semantic_note": ""
+            }
+          ],
+          "residual": [
+            "Owner escalation on expansion is not anchored in external source"
+          ]
+        }
+      ],
+      "counterchecks": [
+        {
+          "source_id": "MDPI-ELECTRONICS-2026-RUNTIME-ENF-ALAYED",
+          "note": "Study is simulation; live-agent effectiveness and superiority remain unestablished per abstract."
+        },
+        {
+          "source_id": "K8S-ENVOY",
+          "note": "Independent implementations are scoped to Kubernetes API admission / HTTP request authorization, not generic tool effects."
+        },
+        {
+          "source_id": "TEMPORAL-ACTIVITY-EXEC-2026-11-19",
+          "note": "Mature durable execution may retry on timeout; no inference that runtime implementation is safe without explicit interception."
+        }
+      ],
+      "limitations": [
+        "No E12 implementation proof; all sources are reference-only and external.",
+        "Exact ExecutionGrant expiry/revocation/TQAEP semantics are not directly anchored.",
+        "Some evidence is a simulation study, a controlled lab study, a survey, or domain-specific official implementation docs.",
+        "Strong anchor is partial-core; unanchored subclaims remain residual and cannot be used to claim full coverage."
+      ],
+      "structural_resolvability_semantic": {
+        "structural": {
+          "status": "PASS",
+          "summary": "All primary sources have responsible party, venue, date, DOI/commit, raw bytes and SHA-256; supporting official implementation documents pinned to 2026 commits."
+        },
+        "resolvability": {
+          "status": "PASS",
+          "summary": "All raw files stored locally and rehashable; DOI/commit URLs recorded; MDPI raw HTML includes meta citation fields; Kubernetes/Envoy raw docs match pinned commits."
+        },
+        "semantic": {
+          "status": "PASS_PARTIAL_CORE",
+          "summary": "Quotes bind actual interception/gate/enforcement dynamics, not names, but exact E12 schema/expiry semantics remain unanchored."
+        }
+      },
+      "typed_trigger_on_failure_or_limitation": {
+        "owner": "Owner (user)",
+        "unlock_condition": "Separate Owner countersign plus new T1/T2 source anchoring expired/revoked ExecutionGrant, TQAEP rejection, and Owner escalation; preserve reference-only/non-runtime unless later Owner authorizes more.",
+        "rerun_evidence": "Fresh G4 search + three-layer verification + second seat on the new source; rerun any gate claims against updated evidence."
+      }
+    },
+    "effect_reconciliation": {
+      "start_status": "NO_STRONG_ANCHOR_DESIGN_ONLY",
+      "proposed_status": "STRONG_ANCHOR_REFERENCE_ONLY_PENDING_SECOND_SEAT",
+      "claim_ceiling": "DESIGN_ONLY",
+      "implementation_proven": false,
+      "dual_promotion_allowed": false,
+      "claims": [
+        {
+          "claim_id": "ER-1",
+          "statement": "未通過准入的作用不得進入正式執行；運行中不明效果進入 UNKNOWN_EFFECT 對帳，不得假定失敗自動重做。",
+          "evidence": [
+            {
+              "source_id": "MDPI-ELECTRONICS-2026-GOVERNED-POBLETE",
+              "locator": "raw/DOI-MDPI-GOVERNED-PUB.html#html-p[3];heading=1. Introduction;raw_chars=136553-137185",
+              "quote": "The use of AI agents in data engineering introduces specific governance challenges. Agents can generate SQL queries, execute notebooks, modify transformation rules, and update datasets or metadata. However, the successful execution of an operation does not guarantee that it was authorized or that its results are correct. For example, an agent may modify a protected dataset, apply an incorrect rule, or improve one quality metric while introducing errors elsewhere. Therefore, technical execution and acceptance of the resulting data state must be treated as separate activities.",
+              "quote_sha256": "f3aac8eeb9d4a7974b2ae2e96f0d3157939bebf043d645341633b738132aa56c",
+              "raw_file": "raw/DOI-MDPI-GOVERNED-PUB.html",
+              "raw_sha256": "2b056c7d7fbe1613bfadb476ff01de5162d8f70020fa21a850ac1514410aa181",
+              "derivation_activity": "Successful execution does not guarantee correct result; execution and acceptance of resulting data state are separate: supports no automatic acceptance of effect from tool success.",
+              "responsible_party": "Authors: Héctor Poblete, Ania Cravero, Ninoska Diaz; Publisher: MDPI AG; Journal: Electronics",
+              "structural": "PASS",
+              "resolvability": "PASS",
+              "semantic": "PARTIAL_CORE",
+              "semantic_note": ""
+            },
+            {
+              "source_id": "MDPI-ELECTRONICS-2026-GOVERNED-POBLETE",
+              "locator": "raw/DOI-MDPI-GOVERNED-PUB.html#html-p[90];heading=4. Failure-Informed Design Requirements;raw_chars=187484-187943",
+              "quote": "Two episodes were particularly influential in shaping the artifact. First, repeated execution demonstrated that an operation may complete successfully while invalidating the experimental state. The resulting requirement was therefore not merely to improve prompting, but to ensure recoverability through an authoritative frozen baseline, explicit checkpoint identity, and bounded preconditions before further mutation.",
+              "quote_sha256": "c417cadfb5588c589ca03dfd0fc97cb6f6390537d9470b8331fcad4a8861bf0d",
+              "raw_file": "raw/DOI-MDPI-GOVERNED-PUB.html",
+              "raw_sha256": "2b056c7d7fbe1613bfadb476ff01de5162d8f70020fa21a850ac1514410aa181",
+              "derivation_activity": "Repeated execution completed successfully while invalidating state; requirement includes bounded preconditions before further mutation. Supports stopping/blocks further mutation until state is recoverable.",
+              "responsible_party": "Authors: Héctor Poblete, Ania Cravero, Ninoska Diaz; Publisher: MDPI AG; Journal: Electronics",
+              "structural": "PASS",
+              "resolvability": "PASS",
+              "semantic": "PARTIAL_CORE",
+              "semantic_note": ""
+            },
+            {
+              "source_id": "MDPI-ELECTRONICS-2026-GOVERNED-POBLETE",
+              "locator": "raw/DOI-MDPI-GOVERNED-PUB.html#html-p[235];heading=9.2. Execution Success vs. Verified State;raw_chars=257676-258060",
+              "quote": "The first intervention completed and improved F1, yet verification revealed 49 false negatives. This is a concrete example of why tool success, code completion, or a single aggregate metric cannot be used as a proxy for correctness. A state becomes authoritative only after verification against declared invariants and non-regression criteria.",
+              "quote_sha256": "b1201db56898e779cc929d27629c74745d510056556d0dac81f10966babb539a",
+              "raw_file": "raw/DOI-MDPI-GOVERNED-PUB.html",
+              "raw_sha256": "2b056c7d7fbe1613bfadb476ff01de5162d8f70020fa21a850ac1514410aa181",
+              "derivation_activity": "Tool success cannot be proxy for correctness; state becomes authoritative only after verification against invariants/non-regression criteria.",
+              "responsible_party": "Authors: Héctor Poblete, Ania Cravero, Ninoska Diaz; Publisher: MDPI AG; Journal: Electronics",
+              "structural": "PASS",
+              "resolvability": "PASS",
+              "semantic": "PARTIAL_CORE",
+              "semantic_note": ""
+            },
+            {
+              "source_id": "MDPI-ELECTRONICS-2026-PAYMENTS-AJI-PALADE",
+              "locator": "raw/DOI-MDPI-PAYMENTS-PUB.html#html-p[63];heading=6.1. Idempotency Is a Convention, Not a Guarantee;raw_chars=182267-182809",
+              "quote": "An agent that interprets a timeout as a signal to adjust its request produces a second, semantically different transaction that passes a different idempotency key and settles twice. The Formance analysis articulates the consequence [ 4 ]: correctness properties enforced by convention must be re-engineered as correctness properties enforced by structure when initiation becomes autonomous.",
+              "quote_sha256": "60af0cfe3a3a0fe1a45d8cf083aa36fa36cdc91563cbe2010112035960bb7d5a",
+              "raw_file": "raw/DOI-MDPI-PAYMENTS-PUB.html",
+              "raw_sha256": "681754965b5776f8d0592f7d5f95d0dfe73a40582156f755c68309d621142431",
+              "derivation_activity": "An agent interpreting timeout as signal to adjust request can pass a different idempotency key and settle twice. Directly supports not assuming timeout=failure and not blind-retrying mutated effects.",
+              "responsible_party": "Authors: Shedrack Chiedozie Aji, Vasile Palade; Publisher: MDPI AG; Journal: Electronics",
+              "structural": "PASS",
+              "resolvability": "PASS",
+              "semantic": "PARTIAL_CORE",
+              "semantic_note": "Survey synthesis; specific E12 UNKNOWN_EFFECT state name not present."
+            },
+            {
+              "source_id": "TEMPORAL-ACTIVITY-EXEC-2026-11-19",
+              "locator": "raw/PIN-TEMPORAL-ACTIVITY-EXEC.txt#L119-L121",
+              "quote": "Temporal doesn't detect task loss directly. It relies on\n[Start-To-Close timeout](/encyclopedia/detecting-activity-failures#start-to-close-timeout). If the Activity Task times\nout, the Activity Execution will be retried according to the Activity Execution Retry Policy.",
+              "quote_sha256": "a72ea18be9341f3707cf92cc016bf120e464a545653cdf918e3cf0c90898e66d",
+              "raw_file": "raw/PIN-TEMPORAL-ACTIVITY-EXEC.txt",
+              "raw_sha256": "2d8d00cf1d96c1e29830f953d5df64123bc9b854acfaadad72f344f6811aa467",
+              "derivation_activity": "Countercheck: a mature durable-execution implementation retries an Activity on timeout by default. This does NOT prove E12 stop-retry/reconcile; it shows blind timeout retry is a real default risk and supports need for explicit reconciliation.",
+              "responsible_party": "Temporal Technologies / temporalio/documentation maintainers",
+              "structural": "PASS",
+              "resolvability": "PASS",
+              "semantic": "COUNTERCHECK",
+              "semantic_note": "Used against overclaim, not as affirmative anchor."
+            }
+          ],
+          "residual": [
+            "exact E12 UNKNOWN_EFFECT state machine and no-auto-retry semantics not anchored by a single in-window primary implementation; anchored through verification-before-acceptance and timeout-retry countercheck"
+          ]
+        },
+        {
+          "claim_id": "ER-2",
+          "statement": "Admit(a, X_t) 條件：Authorized ∧ Ready ∧ ResourceSafe ∧ PolicyValid ∧ Fresh ∧ Bounded。",
+          "evidence": [
+            {
+              "source_id": "MDPI-ELECTRONICS-2026-GOVERNED-POBLETE",
+              "locator": "raw/DOI-MDPI-GOVERNED-PUB.html#html-p[120];heading=Operational Stages of the Governed Workflow;raw_chars=206579-207096",
+              "quote": "Construct the Execution Contract. The proposed plan is transformed into an explicit execution contract. The contract specifies the current verified state, objective, preconditions, allowed actions, protected objects, success criteria, non-regression criteria, evidence requirements, and STOP conditions. This stage converts an open-ended recommendation into an inspectable operational specification and defines the exact boundary between authorized and unauthorized execution.",
+              "quote_sha256": "ae233d2e9a4a129a57bac7a2f0a33f7cf8af469b8941325712b084b1728e323d",
+              "raw_file": "raw/DOI-MDPI-GOVERNED-PUB.html",
+              "raw_sha256": "2b056c7d7fbe1613bfadb476ff01de5162d8f70020fa21a850ac1514410aa181",
+              "derivation_activity": "Execution contract fields cover preconditions, allowed actions, protected objects, success/non-regression criteria, evidence requirements, STOP conditions: partial mapping to Authorized/Ready/ResourceSafe/PolicyValid/Bounded.",
+              "responsible_party": "Authors: Héctor Poblete, Ania Cravero, Ninoska Diaz; Publisher: MDPI AG; Journal: Electronics",
+              "structural": "PASS",
+              "resolvability": "PASS",
+              "semantic": "PARTIAL_MAPPING_ONLY",
+              "semantic_note": "Exact six-predicate formula and Fresh condition not found."
+            },
+            {
+              "source_id": "MDPI-ELECTRONICS-2026-PAYMENTS-AJI-PALADE",
+              "locator": "raw/DOI-MDPI-PAYMENTS-PUB.html#html-p[26];heading=2.4. An Autonomy Spectrum for Payments;raw_chars=156327-157350",
+              "quote": "The distinction between L2 (Bounded) and L3 (Delegated), the transition the industry is now attempting, deserves precision because both levels act without per-transaction approval. The difference is who holds discretion within the session. At L2, every executable action is checked against a pre-declared, machine-enforceable constraint: the bounds are part of the authorization artifact, and an action outside them cannot execute regardless of the agent’s reasoning. At L3, the agent’s mandate is a domain rather than a bound list (for example “manage accounts-payable flows” rather than “pay invoices ≤ £500 to these vendors”), and the agent exercises judgment on which in-domain actions to take. L2 can be enforced deterministically, since a gate either passes or rejects; L3 requires supervisory intelligence, because whether an in-domain action was correct is a judgment call, not a bounds check. The L2 to L3 transition is therefore the point where enforcement stops being purely mechanical.",
+              "quote_sha256": "6845eeb29530a38c2edb4c468e6b020b1ccaa6ee8a78ad54d73d34e6ddb1734b",
+              "raw_file": "raw/DOI-MDPI-PAYMENTS-PUB.html",
+              "raw_sha256": "681754965b5776f8d0592f7d5f95d0dfe73a40582156f755c68309d621142431",
+              "derivation_activity": "Pre-declared machine-enforceable bounds part of authorization artifact; partial mapping to Authorized/Bounded/PolicyValid.",
+              "responsible_party": "Authors: Shedrack Chiedozie Aji, Vasile Palade; Publisher: MDPI AG; Journal: Electronics",
+              "structural": "PASS",
+              "resolvability": "PASS",
+              "semantic": "PARTIAL_MAPPING_ONLY",
+              "semantic_note": "Survey; no exact E12 Admit predicate."
+            }
+          ],
+          "residual": [
+            "exact six-predicate formula and Fresh condition unanchored"
+          ]
+        },
+        {
+          "claim_id": "ER-3",
+          "statement": "未收成功回報先記錄意圖與 idempotency key，重啟後核對效果；未對帳停止重試。",
+          "evidence": [
+            {
+              "source_id": "MDPI-ELECTRONICS-2026-PAYMENTS-AJI-PALADE",
+              "locator": "raw/DOI-MDPI-PAYMENTS-PUB.html#html-p[64];heading=6.1. Idempotency Is a Convention, Not a Guarantee;raw_chars=182809-183884",
+              "quote": "Concretely, the idempotency contract is simple: the first request carrying a given key is executed and its response stored; later requests carrying the same key return the stored response without re-executing. Three properties make this fragile under autonomous initiation. First, the key binds request identity, not intent: an agent that retries with a mutated payload (a corrected amount, a reformatted reference, a “clarified” instruction) is, from the provider’s perspective, a new transaction. Deduplication cannot fire because the requests are genuinely different, yet from the user’s perspective the agent has paid twice. Second, mutation is adaptive rather than random: a model reasoning that “the first attempt failed, so parameters should be adjusted” will systematically vary the very fields most likely to defeat deduplication. Third, multi-step workflows compound the problem: an agent orchestrating a reserve, authorize, capture sequence that mutates a payload mid-flight leaves provider state consistent with neither request history.",
+              "quote_sha256": "7c9643a7cb584e0ee74c66c58bf1cd78ff66cc659ebb5b75faae1ee8df5425a9",
+              "raw_file": "raw/DOI-MDPI-PAYMENTS-PUB.html",
+              "raw_sha256": "681754965b5776f8d0592f7d5f95d0dfe73a40582156f755c68309d621142431",
+              "derivation_activity": "Idempotency stores response of first request and later requests return stored response without re-executing: supports persisted outcome/receipt and no duplicate execution.",
+              "responsible_party": "Authors: Shedrack Chiedozie Aji, Vasile Palade; Publisher: MDPI AG; Journal: Electronics",
+              "structural": "PASS",
+              "resolvability": "PASS",
+              "semantic": "PARTIAL_CORE",
+              "semantic_note": ""
+            },
+            {
+              "source_id": "MDPI-ELECTRONICS-2026-PAYMENTS-AJI-PALADE",
+              "locator": "raw/DOI-MDPI-PAYMENTS-PUB.html#html-p[67];heading=6.1. Idempotency Is a Convention, Not a Guarantee;raw_chars=184721-185147",
+              "quote": "Separated transaction identity. Assign the logical operation a stable identifier at intent time (an intent identifier distinct from the request identifier), deduplicate on that identifier across mutated retries, and store the decided outcome for replay: a retried request returns the stored decision rather than reserving again. The agent is free to mutate presentation; it cannot mutate consequence.",
+              "quote_sha256": "44b8cb2c456e1d4cdf669581c91ef1aadbf9a649ff69f895876e844c32a0caf6",
+              "raw_file": "raw/DOI-MDPI-PAYMENTS-PUB.html",
+              "raw_sha256": "681754965b5776f8d0592f7d5f95d0dfe73a40582156f755c68309d621142431",
+              "derivation_activity": "Assign stable logical operation identifier at intent time, deduplicate across mutated retries, store decided outcome for replay; retried request returns stored decision rather than reserving again.",
+              "responsible_party": "Authors: Shedrack Chiedozie Aji, Vasile Palade; Publisher: MDPI AG; Journal: Electronics",
+              "structural": "PASS",
+              "resolvability": "PASS",
+              "semantic": "PASS_PARTIAL_CORE",
+              "semantic_note": ""
+            },
+            {
+              "source_id": "MDPI-ELECTRONICS-2026-PAYMENTS-AJI-PALADE",
+              "locator": "raw/DOI-MDPI-PAYMENTS-PUB.html#html-p[68];heading=6.1. Idempotency Is a Convention, Not a Guarantee;raw_chars=185156-185487",
+              "quote": "Checkpointed workflow state. Treat the workflow, not the request, as the idempotency unit. A state machine persisting each step’s outcome lets a retried step resume where the first attempt stopped rather than execute twice, converting “did my retry run?” from a deduplication question into a state lookup.",
+              "quote_sha256": "65731f36b581a04ddbc1c9283058efdce2db58a128f15a4cef4b66eab13f4aa3",
+              "raw_file": "raw/DOI-MDPI-PAYMENTS-PUB.html",
+              "raw_sha256": "681754965b5776f8d0592f7d5f95d0dfe73a40582156f755c68309d621142431",
+              "derivation_activity": "Persist each step's outcome so retried step resumes rather than executes twice; turns 'did my retry run?' into state lookup. Closest anchor for reconcile-before-retry dynamics.",
+              "responsible_party": "Authors: Shedrack Chiedozie Aji, Vasile Palade; Publisher: MDPI AG; Journal: Electronics",
+              "structural": "PASS",
+              "resolvability": "PASS",
+              "semantic": "PASS_PARTIAL_CORE",
+              "semantic_note": ""
+            },
+            {
+              "source_id": "MDPI-ELECTRONICS-2026-GOVERNED-POBLETE",
+              "locator": "raw/DOI-MDPI-GOVERNED-PUB.html#html-p[111];heading=5. Governed Human–AI–Agent Workflow;raw_chars=203307-203767",
+              "quote": "Persistent evidence is another important component of the workflow. Execution results are stored as manifests, Ground Truth references, logs, fingerprints, metrics, and validation results. This evidence supports subsequent analysis and verification. The Data Engineering Agent performs verification in a separate read-only checkpoint, and the Human Orchestrator reviews the results before accepting the resulting data state.",
+              "quote_sha256": "02bd1bd81f3cb05c6756391ae8cda8e4d8941261b29cea1b7738c5564fd8f6ac",
+              "raw_file": "raw/DOI-MDPI-GOVERNED-PUB.html",
+              "raw_sha256": "2b056c7d7fbe1613bfadb476ff01de5162d8f70020fa21a850ac1514410aa181",
+              "derivation_activity": "Execution results stored as manifests, logs, fingerprints, metrics, validation results; supports persistent evidence ledger readback.",
+              "responsible_party": "Authors: Héctor Poblete, Ania Cravero, Ninoska Diaz; Publisher: MDPI AG; Journal: Electronics",
+              "structural": "PASS",
+              "resolvability": "PASS",
+              "semantic": "PARTIAL_CORE",
+              "semantic_note": ""
+            }
+          ],
+          "residual": [
+            "sources are peer-reviewed synthesis/controlled study; no in-window independent implementation anchoring exact E12 stop-retry state machine"
+          ]
+        },
+        {
+          "claim_id": "ER-4",
+          "statement": "Target Readback、Effect Receipt、獨立驗收；每次作用核對 grant/scope/fence；Deadline/Budget/Stop。",
+          "evidence": [
+            {
+              "source_id": "MDPI-ELECTRONICS-2026-GOVERNED-POBLETE",
+              "locator": "raw/DOI-MDPI-GOVERNED-PUB.html#html-p[125];heading=Operational Stages of the Governed Workflow;raw_chars=209301-209894",
+              "quote": "The verification step recomputes the relevant measures from persisted data and canonical Ground Truth rather than relying only on values reported during execution. It may classify the resulting state as acceptable, failed, partially effective, or requiring further diagnosis, but it is not authorized to remediate, tune, rebuild, or otherwise alter the state being verified. Invariants and non-regression criteria are evaluated against the authoritative baseline, protected objects, and the expected outcome defined in the execution contract.",
+              "quote_sha256": "8b9ec08dcef731f99e19648739dc93ec26aef560a7e2ee0a32a10dedfd2d637b",
+              "raw_file": "raw/DOI-MDPI-GOVERNED-PUB.html",
+              "raw_sha256": "2b056c7d7fbe1613bfadb476ff01de5162d8f70020fa21a850ac1514410aa181",
+              "derivation_activity": "Verification recomputes relevant measures from persisted data and canonical Ground Truth, not execution-reported values; classifies acceptable/failed/partially effective/needs diagnosis; cannot remediate. Anchors independent readback and failure classification.",
+              "responsible_party": "Authors: Héctor Poblete, Ania Cravero, Ninoska Diaz; Publisher: MDPI AG; Journal: Electronics",
+              "structural": "PASS",
+              "resolvability": "PASS",
+              "semantic": "PASS_PARTIAL_CORE",
+              "semantic_note": ""
+            },
+            {
+              "source_id": "MDPI-ELECTRONICS-2026-GOVERNED-POBLETE",
+              "locator": "raw/DOI-MDPI-GOVERNED-PUB.html#html-p[111];heading=5. Governed Human–AI–Agent Workflow;raw_chars=203307-203767",
+              "quote": "Persistent evidence is another important component of the workflow. Execution results are stored as manifests, Ground Truth references, logs, fingerprints, metrics, and validation results. This evidence supports subsequent analysis and verification. The Data Engineering Agent performs verification in a separate read-only checkpoint, and the Human Orchestrator reviews the results before accepting the resulting data state.",
+              "quote_sha256": "02bd1bd81f3cb05c6756391ae8cda8e4d8941261b29cea1b7738c5564fd8f6ac",
+              "raw_file": "raw/DOI-MDPI-GOVERNED-PUB.html",
+              "raw_sha256": "2b056c7d7fbe1613bfadb476ff01de5162d8f70020fa21a850ac1514410aa181",
+              "derivation_activity": "Verification is performed in a separate read-only checkpoint by a different agent before human acceptance; supports independent verification and evidence receipt.",
+              "responsible_party": "Authors: Héctor Poblete, Ania Cravero, Ninoska Diaz; Publisher: MDPI AG; Journal: Electronics",
+              "structural": "PASS",
+              "resolvability": "PASS",
+              "semantic": "PARTIAL_CORE",
+              "semantic_note": ""
+            },
+            {
+              "source_id": "MDPI-ELECTRONICS-2026-PAYMENTS-AJI-PALADE",
+              "locator": "raw/DOI-MDPI-PAYMENTS-PUB.html#html-p[71];heading=6.3. Ledger Correctness at Machine Speed;raw_chars=187038-187750",
+              "quote": "Human-initiated payments generate reconciliation workloads sized for human throughput. Agents change the rate: an agent retry-looping through a payment API can issue thousands of instructions inside the error window a human would spend on one support call. Batch reconciliation, the daily ledger-matching cycle most systems still run, cannot detect machine-speed integrity violations within the window in which they compound. The structural response mirrors high-frequency trading infrastructure: continuous reconciliation, event-sourced ledgers in which every state transition is an auditable fact, and anomaly detection applied to agent behaviour rather than transaction values alone.",
+              "quote_sha256": "ee532fe20c40d0ab573f9d73cd4059be784acdfe81d23c0815fbfe5d641ffc45",
+              "raw_file": "raw/DOI-MDPI-PAYMENTS-PUB.html",
+              "raw_sha256": "681754965b5776f8d0592f7d5f95d0dfe73a40582156f755c68309d621142431",
+              "derivation_activity": "Continuous reconciliation and event-sourced ledgers where every state transition is an auditable fact; supports ledger-level reconciliation and audit trail.",
+              "responsible_party": "Authors: Shedrack Chiedozie Aji, Vasile Palade; Publisher: MDPI AG; Journal: Electronics",
+              "structural": "PASS",
+              "resolvability": "PASS",
+              "semantic": "PARTIAL_CORE",
+              "semantic_note": ""
+            },
+            {
+              "source_id": "MDPI-ELECTRONICS-2026-RUNTIME-ENF-ALAYED",
+              "locator": "raw/DOI-MDPI-RUNTIME-ENF-PUB.html#html-p[6];heading=1. Introduction;raw_chars=133315-134091",
+              "quote": "This research therefore investigates permission-constrained recovery when execution provenance is incomplete. The reporting workflow above is illustrative; the framework itself is application-independent. A fixed replay budget is divided between candidates suggested by the observed graph and permitted alternatives outside that subset. This study asks when this reservation improves authorized recovery over graph-restricted, unpruned, and uniform search and when it wastes verification budget. The minimum-cost formulation is retained as a reference target; an early supported recovery is not automatically certified as globally minimum cost. An independent gateway continues to check the actual operation, current authority, and consumption state.",
+              "quote_sha256": "f194e9a7b9644649b921d066270fc456982288a01791d1ca3bf1c61207342a98",
+              "raw_file": "raw/DOI-MDPI-RUNTIME-ENF-PUB.html",
+              "raw_sha256": "4a66d0ae37af1e079bf5ef9e6e091479b2fd61fc56c6bb1026672e3d57c0eb91",
+              "derivation_activity": "Gateway checks actual operation/current authority/consumption state; supports each-effect grant/scope/consumption check (not exact fence token).",
+              "responsible_party": "Authors: Walaa M. Alayed, Hassam Ahmed Tahir, Waqar Ul Hassan; Publisher: MDPI AG; Journal: Electronics",
+              "structural": "PASS",
+              "resolvability": "PASS",
+              "semantic": "PARTIAL_CORE",
+              "semantic_note": ""
+            }
+          ],
+          "residual": [
+            "exact fence-token and deadline/budget semantics not directly anchored"
+          ]
+        }
+      ],
+      "counterchecks": [
+        {
+          "source_id": "TEMPORAL-ACTIVITY-EXEC-2026-11-19",
+          "note": "Temporal retries Activity Execution on timeout by default; this is a countercheck against blindly relying on durable execution for stop-retry reconciliation."
+        },
+        {
+          "source_id": "MDPI-ELECTRONICS-2026-PAYMENTS-AJI-PALADE",
+          "note": "Survey reports idempotency/finality/reconciliation are enforced largely by convention rather than structure; this limits any claim that general payment practice satisfies E12."
+        },
+        {
+          "source_id": "MDPI-ELECTRONICS-2026-GOVERNED-POBLETE",
+          "note": "Controlled academic lab scenario only; independent evaluation across other datasets/platforms remains necessary."
+        }
+      ],
+      "limitations": [
+        "No E12 implementation proof; all sources are reference-only and external.",
+        "No in-window T1 primary implementation/measurement anchors the exact UNKNOWN_EFFECT + NOT_APPLIED bounded retry state machine.",
+        "Key source is a peer-reviewed survey and a controlled academic study; Temporal docs are used as countercheck, not proof.",
+        "Strong anchor is partial-core; unanchored subclaims remain residual and cannot be used to claim full coverage."
+      ],
+      "structural_resolvability_semantic": {
+        "structural": {
+          "status": "PASS",
+          "summary": "All primary sources have responsible party, venue, date, DOI/commit, raw bytes and SHA-256; Temporal official docs pinned to 2026 commit used as countercheck."
+        },
+        "resolvability": {
+          "status": "PASS",
+          "summary": "Raw MDPI HTML and Temporal raw docs stored locally and rehashable; DOI/commit URLs recorded."
+        },
+        "semantic": {
+          "status": "PASS_PARTIAL_CORE",
+          "summary": "Quotes bind verification-before-acceptance, operation-level idempotency/state lookup, persistent evidence and timeout-retry danger, not mere names; exact UNKNOWN_EFFECT state machine remains residual."
+        }
+      },
+      "typed_trigger_on_failure_or_limitation": {
+        "owner": "Owner (user)",
+        "unlock_condition": "Separate Owner countersign plus new in-window T1 primary study or independent implementation anchoring UNKNOWN_EFFECT reconciliation, NOT_APPLIED bounded retry, target readback and fence semantics.",
+        "rerun_evidence": "Fresh G4 search + three-layer verification + second seat; rerun all claim mappings against updated raw evidence."
+      }
+    }
+  },
+  "not_rejudged": {
+    "delegation_decay": "CARRY_FORWARD_ONLY_NOT_REJUDGED_REFERENCE_ONLY_NOT_IMPLEMENTATION_PROVEN",
+    "evolution_eligibility": "CARRY_FORWARD_ONLY_NOT_REJUDGED_REFERENCE_ONLY_NOT_IMPLEMENTATION_PROVEN"
+  },
+  "g4_accounting": {
+    "denominator": 4,
+    "start_reference_only_active": 2,
+    "start_metric": "2/4",
+    "proposed_new_reference_only_candidates": 2,
+    "proposed_total_reference_only_candidates": 4,
+    "owner_acceptance_on_new_candidates": "PENDING_OWNER",
+    "implementation_proven_count": 0,
+    "runtime_consumption_allowed": false,
+    "all_met": false,
+    "note": "4/4 reference-only evidence candidates is NOT all-met for implementation/qualification/runtime; Owner countersign and cross-family second seat for runtime remain absent. No exclusion-style all-met."
+  }
+}

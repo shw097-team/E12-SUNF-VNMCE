@@ -1,0 +1,60 @@
+{
+  "schema": "TICKET57-AC166-FORMAL-RECEIPT/1",
+  "run_id": "T57-FORMAL-166-2026-12-29",
+  "generated_at_utc": "2026-12-29T16:54:06.113074Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "watermark": "FORMAL_TICKET57_2026-12-29",
+  "execution_mode": "FORMAL_LOCAL_TRACK2_SCOPED_TEST_RUN",
+  "dryrun_reused": false,
+  "qualification_claimed": false,
+  "ac_id": "AC-E12-R069",
+  "requirement_id": "AMBP-E12-R069",
+  "test_id": "T57-PRODUCT-R069",
+  "prior_scope_class": "NOT_IN_TRACK2_SCOPE",
+  "track2_applicable_prior_freeze": false,
+  "fixture_ref": "acceptance/fixtures/AC-E12-R069.json",
+  "fixture_file_sha256": "a5e2f46b63cce1f9ef719c4b43856f49b035ef3b1c8924525e2a74f5abc841fc",
+  "fixture_digest_declared": "e76d049a2f44aed92d567d34b9ce0217e1819e34bb735692ee15f1aa38f0008c",
+  "fixture_canonical_digest_recomputed": "e76d049a2f44aed92d567d34b9ce0217e1819e34bb735692ee15f1aa38f0008c",
+  "source_locator": "E12 v2 remediation annex R-E12-19; E12_v2_REMEDIATION_ANNEX.md::R-E12-19",
+  "required_positive_outcome": "167 列與上游逐欄相等；缺 TRC 欄、改名/降級/升格、Polars、REJECT_AS_CORE 啟用均拒絕。",
+  "oracle": "AMBP-E12-R069::Annex R-E12-19 executable contract check TEST-AC-E12-R069; verify exact fields/enums/state transitions and all listed negative controls.; fixture=AC-E12-R069; required raw receipt digest match.; subject_statement=[R-E12-19] 167-row tool matrix and state machine：167 列完整保留 id/term/source_locator/role/status/anti_downgrade/repair/residual_hold/owner_gate；狀態限六值；未 probe 不得 QUALIFIED；TRC 缺 version/license/CVE/rollback 即 HOLD；LightRAG/Graphiti 不建議同時全量；Polars 不在來源不得加入；逐列提供 gate mode/TRC 命令/oracle/WP 綁定。; negatives=3",
+  "oracle_sha256": "71789f9d58f82c8d951c21f8a463ddf346033606dd0d50627542f6b6095e6576",
+  "negative_controls": [
+    "TOOL_MATRIX_DRIFT",
+    "TRC_MISSING",
+    "REJECT_AS_CORE_USED"
+  ],
+  "execution_method": "ADJUDICATED_PRODUCT_SCOPE_HOLD_OH-05",
+  "result": "HOLD",
+  "hold_reason": "Blocked by open typed hold OH-05: Source editions / rights / 11+1 roster / PRIOR namespace; no closure evidence supplied.",
+  "rerun_result": "NO_RERUN_HOLD_TYPED_TRIGGER",
+  "checks": [
+    {
+      "name": "fixture_integrity",
+      "ok": true,
+      "detail": {
+        "fixture_ref": "acceptance/fixtures/AC-E12-R069.json",
+        "file_sha256": "a5e2f46b63cce1f9ef719c4b43856f49b035ef3b1c8924525e2a74f5abc841fc",
+        "declared_digest": "e76d049a2f44aed92d567d34b9ce0217e1819e34bb735692ee15f1aa38f0008c",
+        "canonical_digest": "e76d049a2f44aed92d567d34b9ce0217e1819e34bb735692ee15f1aa38f0008c"
+      }
+    },
+    {
+      "name": "scope_hold_adjudication",
+      "ok": true,
+      "detail": {
+        "prior_scope_class": "NOT_IN_TRACK2_SCOPE",
+        "hold_id": "OH-05",
+        "hold_reason": "Blocked by open typed hold OH-05: Source editions / rights / 11+1 roster / PRIOR namespace; no closure evidence supplied.",
+        "fixture_integrity_ok": true,
+        "counts_as_pass": false
+      }
+    }
+  ],
+  "evidence_paths": [
+    "acceptance/fixtures/AC-E12-R069.json",
+    "../AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/track2-house-full-2026-12-29/acceptance/OPEN-HOLD-DISPOSITIONS.json"
+  ]
+}

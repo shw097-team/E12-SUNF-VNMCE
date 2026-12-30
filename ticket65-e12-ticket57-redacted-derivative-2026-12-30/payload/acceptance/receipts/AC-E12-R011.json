@@ -1,0 +1,57 @@
+{
+  "schema": "TICKET57-AC166-FORMAL-RECEIPT/1",
+  "run_id": "T57-FORMAL-166-2026-12-29",
+  "generated_at_utc": "2026-12-29T16:54:06.113074Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "watermark": "FORMAL_TICKET57_2026-12-29",
+  "execution_mode": "FORMAL_LOCAL_TRACK2_SCOPED_TEST_RUN",
+  "dryrun_reused": false,
+  "qualification_claimed": false,
+  "ac_id": "AC-E12-R011",
+  "requirement_id": "AMBP-E12-R011",
+  "test_id": "T57-AC-003",
+  "prior_scope_class": "TRACK2_APPLICABLE",
+  "track2_applicable_prior_freeze": true,
+  "fixture_ref": "acceptance/fixtures/AC-E12-R011.json",
+  "fixture_file_sha256": "56777aad0f2f4e4dc2ed62869c10ba3939a892c603417d0de4183433e6dc14a8",
+  "fixture_digest_declared": "73c46febfd9a8a6500f735c1177139aecf0f9cc8a0d058903856159d68028c26",
+  "fixture_canonical_digest_recomputed": "73c46febfd9a8a6500f735c1177139aecf0f9cc8a0d058903856159d68028c26",
+  "source_locator": "source/E12-CRE V2.0 x E12-KAF_討論.md；source/SUNF-VNMCE V2.0-HMGF_討論.md；AES_CKRS_LOOP_GLOBAL_UPGRADE_2026-12-23/deliverables/exports/CANONICAL_PLAN_E12_SUNF_V2_UPGRADED.md",
+  "required_positive_outcome": "無來源即無規範：每個 requirement、claim、mapping 與 gate 必須有可重算 source locator 或明列缺失並隔離。；驗收：strict contract/正例/缺欄/錯型/越權負例成立，未實作前 NOT_RUN。",
+  "oracle": "AMBP-E12-R011::contract-conformance + negative-control-errors(MISSING_REQUIRED_FIELD::無來源即無規範 契約負例, TYPE_INVALID::每個 契約負例, UNKNOWN_FIELD::requirement 契約負例); fixture=AC-E12-R011; raw PASS only.; subject_statement=無來源即無規範：每個 requirement、claim、mapping 與 gate 必須有可重算 source locator 或明列缺失並隔離。; negatives=5",
+  "oracle_sha256": "618818d783cb58610e507620d1e7f0dd33588fe3c14ab936bbe43910d9eb76c1",
+  "negative_controls": [
+    "MISSING_REQUIRED_FIELD",
+    "TYPE_INVALID",
+    "UNKNOWN_FIELD",
+    "CLAIM_UPGRADE_REJECTED",
+    "AUTHORITY_WRITER_REJECTED"
+  ],
+  "execution_method": "FORMAL_LOCAL_TRACK2_SCOPED_TEST:T57-AC-003",
+  "result": "PASS",
+  "hold_reason": "",
+  "rerun_result": "PASS_FIRST_FORMAL_RUN:2026-12-29T16:54:06.113074Z",
+  "checks": [
+    {
+      "name": "T57-AC-003",
+      "ok": true,
+      "detail": {
+        "fixtures_checked": 166,
+        "missing_locator": 0,
+        "g4_claim_evidence_ok": true,
+        "nine_dim_anchors_ok": true,
+        "negative_probes": [
+          {
+            "name": "missing_locator",
+            "rejected": true
+          }
+        ]
+      }
+    }
+  ],
+  "evidence_paths": [
+    "g4/G4-EVIDENCE-PACKAGE.json",
+    "definition/NINE-DIM-BASELINE.json"
+  ]
+}

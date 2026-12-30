@@ -1,0 +1,61 @@
+{
+  "schema": "TICKET57-AC166-FORMAL-RECEIPT/1",
+  "run_id": "T57-FORMAL-166-2026-12-29",
+  "generated_at_utc": "2026-12-29T16:54:06.113074Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "watermark": "FORMAL_TICKET57_2026-12-29",
+  "execution_mode": "FORMAL_LOCAL_TRACK2_SCOPED_TEST_RUN",
+  "dryrun_reused": false,
+  "qualification_claimed": false,
+  "ac_id": "AC-SUNF-R060",
+  "requirement_id": "AMBP-SUNF-R060",
+  "test_id": "T57-PRODUCT-R060",
+  "prior_scope_class": "NOT_IN_TRACK2_SCOPE",
+  "track2_applicable_prior_freeze": false,
+  "fixture_ref": "acceptance/fixtures/AC-SUNF-R060.json",
+  "fixture_file_sha256": "2a7c8c8f712601dc9030d74de0ab0101e10a1471b30236e64468e957e06bc508",
+  "fixture_digest_declared": "c223742a5c8e8be429626da19282b129149b822931069f3b23e5340a066e17e3",
+  "fixture_canonical_digest_recomputed": "c223742a5c8e8be429626da19282b129149b822931069f3b23e5340a066e17e3",
+  "source_locator": "SUNF v4 §13.1-§13.5；SUNF_v4_REMEDIATION_ANNEX.md A17-A20",
+  "required_positive_outcome": "未執行或無 preregistered protocol/holdout/Owner threshold 者維持 NOT_RUN，不得外推成功率、成本節省或飛輪收益。",
+  "oracle": "AMBP-SUNF-R060::Deterministic gate TEST-060 maps to 'NEGATIVE_AND_EVALUATION'; all conjuncts exact bool true AND negative controls reject.; fixture=AC-SUNF-R060; required raw receipt digest match.; subject_statement=評測與反例：A0–A4／B0–B4 未跑前一律 NOT_RUN 且不得填改善率；T01–T20 必要反例與 AAT-01..10 之定義、執行、結果分離。; negatives=4",
+  "oracle_sha256": "ad3df832d06a673af0f8bbf1101997cac6b2c4ec649e89bc8165c682861c1a61",
+  "negative_controls": [
+    "NEGATIVE_AND_EVALUATION_VIOLATION",
+    "INDEPENDENT_REVIEW_REQUIRED",
+    "SCOPE_VIOLATION",
+    "CLAIM_UPGRADE_REJECTED"
+  ],
+  "execution_method": "ADJUDICATED_PRODUCT_SCOPE_HOLD_OH-08",
+  "result": "HOLD",
+  "hold_reason": "Blocked by open typed hold OH-08: A0-A4 / B0-B4 evaluation and performance claims; no closure evidence supplied.",
+  "rerun_result": "NO_RERUN_HOLD_TYPED_TRIGGER",
+  "checks": [
+    {
+      "name": "fixture_integrity",
+      "ok": true,
+      "detail": {
+        "fixture_ref": "acceptance/fixtures/AC-SUNF-R060.json",
+        "file_sha256": "2a7c8c8f712601dc9030d74de0ab0101e10a1471b30236e64468e957e06bc508",
+        "declared_digest": "c223742a5c8e8be429626da19282b129149b822931069f3b23e5340a066e17e3",
+        "canonical_digest": "c223742a5c8e8be429626da19282b129149b822931069f3b23e5340a066e17e3"
+      }
+    },
+    {
+      "name": "scope_hold_adjudication",
+      "ok": true,
+      "detail": {
+        "prior_scope_class": "NOT_IN_TRACK2_SCOPE",
+        "hold_id": "OH-08",
+        "hold_reason": "Blocked by open typed hold OH-08: A0-A4 / B0-B4 evaluation and performance claims; no closure evidence supplied.",
+        "fixture_integrity_ok": true,
+        "counts_as_pass": false
+      }
+    }
+  ],
+  "evidence_paths": [
+    "acceptance/fixtures/AC-SUNF-R060.json",
+    "../AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/track2-house-full-2026-12-29/acceptance/OPEN-HOLD-DISPOSITIONS.json"
+  ]
+}

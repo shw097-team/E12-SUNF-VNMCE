@@ -1,0 +1,58 @@
+{
+  "schema": "TICKET57-AC166-FORMAL-RECEIPT/1",
+  "run_id": "T57-FORMAL-166-2026-12-29",
+  "generated_at_utc": "2026-12-29T16:54:06.113074Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "watermark": "FORMAL_TICKET57_2026-12-29",
+  "execution_mode": "FORMAL_LOCAL_TRACK2_SCOPED_TEST_RUN",
+  "dryrun_reused": false,
+  "qualification_claimed": false,
+  "ac_id": "AC-SUNF-R054",
+  "requirement_id": "AMBP-SUNF-R054",
+  "test_id": "T57-AC-031",
+  "prior_scope_class": "TRACK2_APPLICABLE",
+  "track2_applicable_prior_freeze": true,
+  "fixture_ref": "acceptance/fixtures/AC-SUNF-R054.json",
+  "fixture_file_sha256": "9e38ee2ebb5b0d489d54679cd7ad56216493f86d7b95a6247894b56c4c57e5db",
+  "fixture_digest_declared": "a5ce867d1b2f2f13df2224cb11cc46cef21b5a0895de2bdc4f93536c5d56ef3a",
+  "fixture_canonical_digest_recomputed": "a5ce867d1b2f2f13df2224cb11cc46cef21b5a0895de2bdc4f93536c5d56ef3a",
+  "source_locator": "SUNF v4 §4.1-§4.6；SUNF_v4_REMEDIATION_ANNEX.md A0",
+  "required_positive_outcome": "任何第二 grant、lease、ledger、terminal writer、issuer 或 Runtime 都被拒收。",
+  "oracle": "AMBP-SUNF-R054::Deterministic gate TEST-054 maps to 'UNIQUE_AUTHORITY'; all conjuncts exact bool true AND negative controls reject.; fixture=AC-SUNF-R054; required raw receipt digest match.; subject_statement=責任邊界：只有一個 Runtime─SUNF-VNMCE；AES 功能承接 ECP/TQAEP 作為唯一工程控制與保證核心，不建立第二 Runtime／ECP／TQAEP；E12-KAF 是單一知識 Registry。; negatives=4",
+  "oracle_sha256": "4b2d23a62571aff82b36cfc272c50ad737105ef341d9353b1aa0978e6207453d",
+  "negative_controls": [
+    "UNIQUE_AUTHORITY_VIOLATION",
+    "INDEPENDENT_REVIEW_REQUIRED",
+    "SCOPE_VIOLATION",
+    "CLAIM_UPGRADE_REJECTED"
+  ],
+  "execution_method": "FORMAL_LOCAL_TRACK2_SCOPED_TEST:T57-AC-031",
+  "result": "PASS",
+  "hold_reason": "",
+  "rerun_result": "PASS_FIRST_FORMAL_RUN:2026-12-29T16:54:06.113074Z",
+  "checks": [
+    {
+      "name": "T57-AC-031",
+      "ok": true,
+      "detail": {
+        "single_shared_receipt": true,
+        "parallel_authority_markers": 0,
+        "negative_probes": [
+          {
+            "name": "second_ledger",
+            "rejected": true
+          },
+          {
+            "name": "parallel_authority",
+            "rejected": true
+          }
+        ]
+      }
+    }
+  ],
+  "evidence_paths": [
+    "definition/FIVE-DOMAIN-RESPONSIBILITY-TICKET57.json",
+    "GOAL.md"
+  ]
+}

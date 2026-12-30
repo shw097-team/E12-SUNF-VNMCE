@@ -1,0 +1,24 @@
+from	to	reason
+T00	T01	preflight and freeze before G4 criteria
+T01	T02	criteria freeze before search
+T02	T03	raw search before three-layer verification
+T03	T04	G4 disposition before G4 second seat
+T00	T05	truth baseline before formal 166
+T05	T06	formal receipts before hold disposition
+T05	T07	failures routed to RCA loop
+T06	T07	hold boundaries feed RCA loop
+T00	T08	corpus index and baseline before additive batch
+T08	T09	items before gate/mutation/shuffle
+T09	T10	gate results before diversity/capability report
+T03	T11	G4 evidence feeds card18 evidence field
+T04	T11	G4 second-seat evidence feeds card18 evidence field
+T05	T11	formal 166 evidence feeds card18 evidence field
+T06	T11	hold disposition evidence feeds card18 evidence field
+T07	T11	RCA evidence feeds card18 evidence field
+T10	T11	skeleton evidence feeds card18 evidence field
+T08	T12	skeleton subject for whole-delivery review
+T09	T12	skeleton regression subject for whole-delivery review
+T10	T12	skeleton diversity subject for whole-delivery review
+T11	T12	card18 writeback subject for whole-delivery review
+T12	T13	blocking zero before seal
+T13	T14	seal readback before final docs

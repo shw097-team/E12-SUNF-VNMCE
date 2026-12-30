@@ -1,0 +1,49 @@
+{
+  "schema": "TICKET57-AC166-FORMAL-RECEIPT/1",
+  "run_id": "T57-FORMAL-166-2026-12-29",
+  "generated_at_utc": "2026-12-29T16:54:06.113074Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "watermark": "FORMAL_TICKET57_2026-12-29",
+  "execution_mode": "FORMAL_LOCAL_TRACK2_SCOPED_TEST_RUN",
+  "dryrun_reused": false,
+  "qualification_claimed": false,
+  "ac_id": "AC-SUNF-R035",
+  "requirement_id": "AMBP-SUNF-R035",
+  "test_id": "T57-AC-028",
+  "prior_scope_class": "TRACK2_APPLICABLE",
+  "track2_applicable_prior_freeze": true,
+  "fixture_ref": "acceptance/fixtures/AC-SUNF-R035.json",
+  "fixture_file_sha256": "e1f202e1cd2d1a1e00847432343010bdc6bf1ef24fd7a596bc90a65163cfc545",
+  "fixture_digest_declared": "e08ad5a78e85bf875a20c6c3abfa8309b4df1574b43a027e7f5ad9af06c7c797",
+  "fixture_canonical_digest_recomputed": "e08ad5a78e85bf875a20c6c3abfa8309b4df1574b43a027e7f5ad9af06c7c797",
+  "source_locator": "SUNF v4 §9.2 / remediation/sunf-24-invariant-traceability.json#/invariants/INV-19",
+  "required_positive_outcome": "INV-19 有 deterministic gate、正例與反例，且遵守原狀態 PARTIAL_LOCAL_GATE 的 claim ceiling。",
+  "oracle": "AMBP-SUNF-R035::Execute deterministic invariant gate 'Oracle digest in GateReceipt + no mutation path'; positive=accept, all negative mutations=reject; raw result must exist.; fixture=AC-SUNF-R035; required raw receipt digest match.; subject_statement=不變量 INV-19「不得自行修改 Frozen Oracle」必須由 Owner / AES oracle digest binding 強制；gate=Oracle digest in GateReceipt + no mutation path；原 traceability status=PARTIAL_LOCAL_GATE，不得把 local gate 當 runtime qualification。; negatives=4",
+  "oracle_sha256": "0613d6b91c552534e3697596a02bbdbe90c3f5799ebe2b90b49095010f45ddb7",
+  "negative_controls": [
+    "GATE_SKIPPED_REJECTED",
+    "HARD_CONSTRAINT_COMPENSATED",
+    "STALE_RECEIPT_REJECTED",
+    "CLAIM_UPGRADE_REJECTED"
+  ],
+  "execution_method": "FORMAL_LOCAL_TRACK2_SCOPED_TEST:T57-AC-028",
+  "result": "PASS",
+  "hold_reason": "",
+  "rerun_result": "PASS_FIRST_FORMAL_RUN:2026-12-29T16:54:06.113074Z",
+  "checks": [
+    {
+      "name": "T57-AC-028",
+      "ok": true,
+      "detail": {
+        "g4_criteria_sha256": "61303e4926a3c5c5186007c93f41291767a237bcad77e07a906b0d44bd71361b",
+        "gate_receipts": 24,
+        "frozen_threshold": "38/115"
+      }
+    }
+  ],
+  "evidence_paths": [
+    "g4/G4-EVIDENCE-PACKAGE.json",
+    "skeleton/gate-results/"
+  ]
+}

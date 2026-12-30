@@ -1,0 +1,54 @@
+{
+  "schema": "TICKET57-AC166-FORMAL-RECEIPT/1",
+  "run_id": "T57-FORMAL-166-2026-12-29",
+  "generated_at_utc": "2026-12-29T16:54:06.113074Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "watermark": "FORMAL_TICKET57_2026-12-29",
+  "execution_mode": "FORMAL_LOCAL_TRACK2_SCOPED_TEST_RUN",
+  "dryrun_reused": false,
+  "qualification_claimed": false,
+  "ac_id": "AC-E12-R076",
+  "requirement_id": "AMBP-E12-R076",
+  "test_id": "T57-AC-020",
+  "prior_scope_class": "TRACK2_APPLICABLE",
+  "track2_applicable_prior_freeze": true,
+  "fixture_ref": "acceptance/fixtures/AC-E12-R076.json",
+  "fixture_file_sha256": "338d2d20ed2499f149daa2863d79875411a929ae21d391d92cc3fb0e4fd5ea80",
+  "fixture_digest_declared": "cfda6a6f673fbaf9498972a2d697e5e92a3d58697f0d4c3deacbd263c7cec809",
+  "fixture_canonical_digest_recomputed": "cfda6a6f673fbaf9498972a2d697e5e92a3d58697f0d4c3deacbd263c7cec809",
+  "source_locator": "original intent / E12 v2 / E12_v2_REMEDIATION_ANNEX.md related; intent INT-01",
+  "required_positive_outcome": "量增不等於質增；無 evidence/qualification lineage 的成長指標不得標合格或產品成果。",
+  "oracle": "AMBP-E12-R076::Intent-pillar executable check TEST-AC-E12-R076; verify exact positive/negative behavior and lineage receipt.; fixture=AC-E12-R076; required raw receipt digest match.; subject_statement=[INT-01] E12-KAF growth is qualified knowledge/capability growth：E12-KAF 自成長只限合格知識與能力增長，不得以文件數量、筆數或索引大小替代；任何成長指標需 qualification/evidence lineage，不得自動升格。; negatives=3",
+  "oracle_sha256": "7a652d049d01e01ff17dcb66bee3b41cee031e6831973af42450ebdd66dd7621",
+  "negative_controls": [
+    "COUNT_AS_QUALIFICATION",
+    "UNQUALIFIED_GROWTH_CLAIM",
+    "NO_EVIDENCE_LINEAGE"
+  ],
+  "execution_method": "FORMAL_LOCAL_TRACK2_SCOPED_TEST:T57-AC-020",
+  "result": "PASS",
+  "hold_reason": "",
+  "rerun_result": "PASS_FIRST_FORMAL_RUN:2026-12-29T16:54:06.113074Z",
+  "checks": [
+    {
+      "name": "T57-AC-020",
+      "ok": true,
+      "detail": {
+        "semantic_quality_claim": "NOT_CLAIMED",
+        "valid_items": 24,
+        "no_mapping": 0,
+        "negative_probes": [
+          {
+            "name": "missing_lineage",
+            "rejected": true
+          }
+        ]
+      }
+    }
+  ],
+  "evidence_paths": [
+    "skeleton/SKELETON-DIVERSITY-REPORT-V2.json",
+    "skeleton/FIVE-COLUMN-MAPPING-VALIDATION.json"
+  ]
+}

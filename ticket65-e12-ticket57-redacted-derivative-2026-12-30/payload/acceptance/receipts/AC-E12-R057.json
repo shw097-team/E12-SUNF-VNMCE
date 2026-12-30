@@ -1,0 +1,60 @@
+{
+  "schema": "TICKET57-AC166-FORMAL-RECEIPT/1",
+  "run_id": "T57-FORMAL-166-2026-12-29",
+  "generated_at_utc": "2026-12-29T16:54:06.113074Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "watermark": "FORMAL_TICKET57_2026-12-29",
+  "execution_mode": "FORMAL_LOCAL_TRACK2_SCOPED_TEST_RUN",
+  "dryrun_reused": false,
+  "qualification_claimed": false,
+  "ac_id": "AC-E12-R057",
+  "requirement_id": "AMBP-E12-R057",
+  "test_id": "T57-PRODUCT-R057",
+  "prior_scope_class": "NOT_IN_TRACK2_SCOPE",
+  "track2_applicable_prior_freeze": false,
+  "fixture_ref": "acceptance/fixtures/AC-E12-R057.json",
+  "fixture_file_sha256": "7c0018df9d06b51317d7feef24cf153893349926c512e576d67aca796d205b11",
+  "fixture_digest_declared": "053d06b21e1fc3cf6c94538727e4aecf7f8b8bc96b7cec25320882a4f6d57e9d",
+  "fixture_canonical_digest_recomputed": "053d06b21e1fc3cf6c94538727e4aecf7f8b8bc96b7cec25320882a4f6d57e9d",
+  "source_locator": "E12 v2 remediation annex R-E12-07; E12_v2_REMEDIATION_ANNEX.md::R-E12-07",
+  "required_positive_outcome": "D0+IR4 等 stage/IR 不一致、缺任一 proof、bridge=false 全拒絕。",
+  "oracle": "AMBP-E12-R057::Annex R-E12-07 executable contract check TEST-AC-E12-R057; verify exact fields/enums/state transitions and all listed negative controls.; fixture=AC-E12-R057; required raw receipt digest match.; subject_statement=[R-E12-07] IR4 approved bridge and coherence：CompileStageRecord v2 加 approved_bridge/cp_ref/tp_ref/tni_ref/independent_review_ref/math_guard_ref/bridge_ref/profile_level；ir_level=4 需 approved_bridge=true 且 proof refs 非空；stage↔IR coherence 固定；缺任一即 CTFE_IR4_INSUFFICIENT_BRIDGE；IR4/HQMCF HOLD。; negatives=3",
+  "oracle_sha256": "ff52be321aab606d126f69876d18b5c743ee11089e7707c1660900a236d490ba",
+  "negative_controls": [
+    "CTFE_IR4_INSUFFICIENT_BRIDGE",
+    "CTFE_STAGE_IR_INCOHERENT",
+    "IR5_FORBIDDEN"
+  ],
+  "execution_method": "ADJUDICATED_PRODUCT_SCOPE_HOLD_OH-07",
+  "result": "HOLD",
+  "hold_reason": "Blocked by open typed hold OH-07: HQMCF gates / IR4 bridge / QF labels; no closure evidence supplied.",
+  "rerun_result": "NO_RERUN_HOLD_TYPED_TRIGGER",
+  "checks": [
+    {
+      "name": "fixture_integrity",
+      "ok": true,
+      "detail": {
+        "fixture_ref": "acceptance/fixtures/AC-E12-R057.json",
+        "file_sha256": "7c0018df9d06b51317d7feef24cf153893349926c512e576d67aca796d205b11",
+        "declared_digest": "053d06b21e1fc3cf6c94538727e4aecf7f8b8bc96b7cec25320882a4f6d57e9d",
+        "canonical_digest": "053d06b21e1fc3cf6c94538727e4aecf7f8b8bc96b7cec25320882a4f6d57e9d"
+      }
+    },
+    {
+      "name": "scope_hold_adjudication",
+      "ok": true,
+      "detail": {
+        "prior_scope_class": "NOT_IN_TRACK2_SCOPE",
+        "hold_id": "OH-07",
+        "hold_reason": "Blocked by open typed hold OH-07: HQMCF gates / IR4 bridge / QF labels; no closure evidence supplied.",
+        "fixture_integrity_ok": true,
+        "counts_as_pass": false
+      }
+    }
+  ],
+  "evidence_paths": [
+    "acceptance/fixtures/AC-E12-R057.json",
+    "../AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/track2-house-full-2026-12-29/acceptance/OPEN-HOLD-DISPOSITIONS.json"
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "schema": "TICKET57-AC166-FORMAL-RECEIPT/1",
+  "run_id": "T57-FORMAL-166-2026-12-29",
+  "generated_at_utc": "2026-12-29T16:54:06.113074Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "watermark": "FORMAL_TICKET57_2026-12-29",
+  "execution_mode": "FORMAL_LOCAL_TRACK2_SCOPED_TEST_RUN",
+  "dryrun_reused": false,
+  "qualification_claimed": false,
+  "ac_id": "AC-E12-R015",
+  "requirement_id": "AMBP-E12-R015",
+  "test_id": "T57-PRODUCT-R015",
+  "prior_scope_class": "NOT_IN_TRACK2_SCOPE",
+  "track2_applicable_prior_freeze": false,
+  "fixture_ref": "acceptance/fixtures/AC-E12-R015.json",
+  "fixture_file_sha256": "d8d67fb6c18e99395c064ac545ddd41f09511ab9027122526cdfe78bb7b21a84",
+  "fixture_digest_declared": "4f427cb05d05bf253b2669967b9e2ae96ad7115cec6a09b0a0411594fff14260",
+  "fixture_canonical_digest_recomputed": "4f427cb05d05bf253b2669967b9e2ae96ad7115cec6a09b0a0411594fff14260",
+  "source_locator": "source/E12-CRE V2.0 x E12-KAF_討論.md；source/SUNF-VNMCE V2.0-HMGF_討論.md；AES_CKRS_LOOP_GLOBAL_UPGRADE_2026-12-23/deliverables/exports/CANONICAL_PLAN_E12_SUNF_V2_UPGRADED.md",
+  "required_positive_outcome": "Engineering Navigator 必須依需求導向決策 REUSE、ADAPT、COMPOSE、EXTEND、RESEARCH、REJECT；非強制六階段漏斗，無合法映射可 REJECT。；驗收：strict contract/正例/缺欄/錯型/越權負例成立，未實作前 NOT_RUN。",
+  "oracle": "AMBP-E12-R015::contract-conformance + negative-control-errors(MISSING_REQUIRED_FIELD::Engineering 契約負例, TYPE_INVALID::Navigator 契約負例, UNKNOWN_FIELD::必須依需求導向決策 契約負例); fixture=AC-E12-R015; raw PASS only.; subject_statement=Engineering Navigator 必須依需求導向決策 REUSE、ADAPT、COMPOSE、EXTEND、RESEARCH、REJECT；非強制六階段漏斗，無合法映射可 REJECT。; negatives=5",
+  "oracle_sha256": "c7a100db01c4f3b2a0d6645fca0378d12d18a5eacd41112b02e55f00b2d894d8",
+  "negative_controls": [
+    "MISSING_REQUIRED_FIELD",
+    "TYPE_INVALID",
+    "UNKNOWN_FIELD",
+    "CLAIM_UPGRADE_REJECTED",
+    "AUTHORITY_WRITER_REJECTED"
+  ],
+  "execution_method": "ADJUDICATED_PRODUCT_SCOPE_NOT_RUN",
+  "result": "NOT_RUN",
+  "hold_reason": "Prior non-Track2-scope product clause; no executable harness in this TEST_ENV_ONLY ticket; retained in 166 denominator and not counted PASS.",
+  "rerun_result": "NO_RERUN_NO_EXECUTABLE_SCOPE",
+  "checks": [
+    {
+      "name": "fixture_integrity",
+      "ok": true,
+      "detail": {
+        "fixture_ref": "acceptance/fixtures/AC-E12-R015.json",
+        "file_sha256": "d8d67fb6c18e99395c064ac545ddd41f09511ab9027122526cdfe78bb7b21a84",
+        "declared_digest": "4f427cb05d05bf253b2669967b9e2ae96ad7115cec6a09b0a0411594fff14260",
+        "canonical_digest": "4f427cb05d05bf253b2669967b9e2ae96ad7115cec6a09b0a0411594fff14260"
+      }
+    },
+    {
+      "name": "scope_hold_adjudication",
+      "ok": true,
+      "detail": {
+        "prior_scope_class": "NOT_IN_TRACK2_SCOPE",
+        "hold_id": null,
+        "hold_reason": "Prior non-Track2-scope product clause; no executable harness in this TEST_ENV_ONLY ticket; retained in 166 denominator and not counted PASS.",
+        "fixture_integrity_ok": true,
+        "counts_as_pass": false
+      }
+    }
+  ],
+  "evidence_paths": [
+    "acceptance/fixtures/AC-E12-R015.json",
+    "../AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/track2-house-full-2026-12-29/acceptance/OPEN-HOLD-DISPOSITIONS.json"
+  ]
+}

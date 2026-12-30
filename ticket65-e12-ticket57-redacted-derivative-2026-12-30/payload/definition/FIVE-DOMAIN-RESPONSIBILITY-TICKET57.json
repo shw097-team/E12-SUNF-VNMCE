@@ -1,0 +1,42 @@
+{
+  "schema": "TICKET57-FIVE-DOMAIN-RESPONSIBILITY/1",
+  "generated_at_utc": "2026-12-29T15:52:29.981935Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "basis_ref": "track2-closure-2026-12-29/fabric/FIVE-DOMAIN-RESPONSIBILITY-MAP.json",
+  "ticket_components": {
+    "Knowledge": [
+      "preflight/TRUTH-LAYER-BASELINE.json",
+      "definition/RAW-COMPARISON-AND-NINE-DIM.md",
+      "g4/G4-EVIDENCE-PACKAGE.json"
+    ],
+    "Algorithm": [
+      "acceptance/run_formal_166.py",
+      "g4/build_g4_evidence.py",
+      "skeleton/run_add5_regression.py"
+    ],
+    "Function": [
+      "skeleton/consumers.py",
+      "g4/G4-CRITERIA-FREEZE.json"
+    ],
+    "Code": [
+      "acceptance/run_formal_166.py",
+      "skeleton/build_add5_supply.py"
+    ],
+    "Data": [
+      "skeleton/items/",
+      "acceptance/receipts/",
+      "ledger/"
+    ]
+  },
+  "explicitly_not_built": [
+    "generic research platform",
+    "new agent OS or multi-agent framework",
+    "second scheduler",
+    "new scheduler (no second scheduler / scheduler service)",
+    "second Runtime (no new Runtime, ECP or TQAEP)",
+    "GraphRAG or large vector platform",
+    "SUNF initial implementation"
+  ],
+  "no_new_general_agent_platform": true,
+  "note": "All new code is ticket-local evidence/runner/gate logic; no product platform or second authority."
+}

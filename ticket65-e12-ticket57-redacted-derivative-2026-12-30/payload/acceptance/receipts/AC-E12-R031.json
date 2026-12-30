@@ -1,0 +1,50 @@
+{
+  "schema": "TICKET57-AC166-FORMAL-RECEIPT/1",
+  "run_id": "T57-FORMAL-166-2026-12-29",
+  "generated_at_utc": "2026-12-29T16:54:06.113074Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "watermark": "FORMAL_TICKET57_2026-12-29",
+  "execution_mode": "FORMAL_LOCAL_TRACK2_SCOPED_TEST_RUN",
+  "dryrun_reused": false,
+  "qualification_claimed": false,
+  "ac_id": "AC-E12-R031",
+  "requirement_id": "AMBP-E12-R031",
+  "test_id": "T57-AC-009",
+  "prior_scope_class": "TRACK2_APPLICABLE",
+  "track2_applicable_prior_freeze": true,
+  "fixture_ref": "acceptance/fixtures/AC-E12-R031.json",
+  "fixture_file_sha256": "b09d1580ffab6d6ea9f0219a2fe6881f4ffb8e7084d9f452c699fdc2121f514c",
+  "fixture_digest_declared": "462d5d1951bc68e5c4e510154b8c2c7fa5375e1e0ecb13fd2144396ca72b9e05",
+  "fixture_canonical_digest_recomputed": "462d5d1951bc68e5c4e510154b8c2c7fa5375e1e0ecb13fd2144396ca72b9e05",
+  "source_locator": "source/E12-CRE V2.0 x E12-KAF_討論.md；source/SUNF-VNMCE V2.0-HMGF_討論.md；AES_CKRS_LOOP_GLOBAL_UPGRADE_2026-12-23/deliverables/exports/CANONICAL_PLAN_E12_SUNF_V2_UPGRADED.md",
+  "required_positive_outcome": "A0–A4 評測在實跑前全部 NOT_RUN；不得捏造成本節省、成功率、品質改善或飛輪淨收益百分比。；驗收：strict contract/正例/缺欄/錯型/越權負例成立，未實作前 NOT_RUN。",
+  "oracle": "AMBP-E12-R031::contract-conformance + negative-control-errors(MISSING_REQUIRED_FIELD::A0–A4 契約負例, TYPE_INVALID::評測在實跑前全部 契約負例, UNKNOWN_FIELD::NOT_RUN 契約負例); fixture=AC-E12-R031; raw PASS only.; subject_statement=A0–A4 評測在實跑前全部 NOT_RUN；不得捏造成本節省、成功率、品質改善或飛輪淨收益百分比。; negatives=5",
+  "oracle_sha256": "9f0b695cd2db1b4798b5744ea373062e452bbde1ac41e8b0ef44a5b6a81b0b05",
+  "negative_controls": [
+    "MISSING_REQUIRED_FIELD",
+    "TYPE_INVALID",
+    "UNKNOWN_FIELD",
+    "CLAIM_UPGRADE_REJECTED",
+    "AUTHORITY_WRITER_REJECTED"
+  ],
+  "execution_method": "FORMAL_LOCAL_TRACK2_SCOPED_TEST:T57-AC-009",
+  "result": "PASS",
+  "hold_reason": "",
+  "rerun_result": "PASS_FIRST_FORMAL_RUN:2026-12-29T16:54:06.113074Z",
+  "checks": [
+    {
+      "name": "T57-AC-009",
+      "ok": true,
+      "detail": {
+        "a0_a4_b0_b4": "NOT_RUN",
+        "oh08_open": true,
+        "forbidden_performance_claims": 0
+      }
+    }
+  ],
+  "evidence_paths": [
+    "../AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/ambp-full-reaudit-2026-12-26/deliverables/E12-CRE × E12-KAF_AMBP_v1.1.md",
+    "../AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/track2-house-full-2026-12-29/acceptance/OPEN-HOLD-DISPOSITIONS.json"
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "schema": "TICKET57-AC166-FORMAL-RECEIPT/1",
+  "run_id": "T57-FORMAL-166-2026-12-29",
+  "generated_at_utc": "2026-12-29T16:54:06.113074Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "watermark": "FORMAL_TICKET57_2026-12-29",
+  "execution_mode": "FORMAL_LOCAL_TRACK2_SCOPED_TEST_RUN",
+  "dryrun_reused": false,
+  "qualification_claimed": false,
+  "ac_id": "AC-SUNF-R039",
+  "requirement_id": "AMBP-SUNF-R039",
+  "test_id": "T57-AC-029",
+  "prior_scope_class": "TRACK2_APPLICABLE",
+  "track2_applicable_prior_freeze": true,
+  "fixture_ref": "acceptance/fixtures/AC-SUNF-R039.json",
+  "fixture_file_sha256": "a2c48e9b1238e1027205f688055e546e5edf8ea2d3292c63aa64cf511ef55415",
+  "fixture_digest_declared": "3792e95e0b164a186f09e83b685924cb47140495a10d961a5a83155158120752",
+  "fixture_canonical_digest_recomputed": "3792e95e0b164a186f09e83b685924cb47140495a10d961a5a83155158120752",
+  "source_locator": "SUNF v4 §9.2 / remediation/sunf-24-invariant-traceability.json#/invariants/INV-23",
+  "required_positive_outcome": "INV-23 有 deterministic gate、正例與反例，且遵守原狀態 PARTIAL_LOCAL_GATE 的 claim ceiling。",
+  "oracle": "AMBP-SUNF-R039::Execute deterministic invariant gate 'Revision monotonic + parent digest + rollback refs'; positive=accept, all negative mutations=reject; raw result must exist.; fixture=AC-SUNF-R039; required raw receipt digest match.; subject_statement=不變量 INV-23「正式演化必須具備版本及回退」必須由 AES delivery + SUNF LKG + KAF append-only 強制；gate=Revision monotonic + parent digest + rollback refs；原 traceability status=PARTIAL_LOCAL_GATE，不得把 local gate 當 runtime qualification。; negatives=4",
+  "oracle_sha256": "fe23179c02bf14aa906c849e678cc7a30c078fb762411fc375ca1ef6a4a4a0ba",
+  "negative_controls": [
+    "GATE_SKIPPED_REJECTED",
+    "HARD_CONSTRAINT_COMPENSATED",
+    "STALE_RECEIPT_REJECTED",
+    "CLAIM_UPGRADE_REJECTED"
+  ],
+  "execution_method": "FORMAL_LOCAL_TRACK2_SCOPED_TEST:T57-AC-029",
+  "result": "PASS",
+  "hold_reason": "",
+  "rerun_result": "PASS_FIRST_FORMAL_RUN:2026-12-29T16:54:06.113074Z",
+  "checks": [
+    {
+      "name": "T57-AC-029",
+      "ok": true,
+      "detail": {
+        "v3_modified": false,
+        "prior_additive_modified": false,
+        "negative_mutations_killed": true,
+        "v3_manifest_sha256": "92db40b0...",
+        "add4_manifest_sha256": "b0df618e..."
+      }
+    }
+  ],
+  "evidence_paths": [
+    "skeleton/NEW-ADDITIVE-SUPPLY-MANIFEST.json",
+    "skeleton/MUTATION-REPORT.json"
+  ]
+}

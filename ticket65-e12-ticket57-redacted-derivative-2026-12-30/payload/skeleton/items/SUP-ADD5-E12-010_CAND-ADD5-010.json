@@ -1,0 +1,389 @@
+{
+  "schema_version": 5,
+  "kind": "E12_TRACK2_ROUND2_ADD5_SUPPLY_ITEM",
+  "supply_format_version": "E12-TRACK2-HOUSE-ADDITIVE-SUPPLY/1.0.0",
+  "delivery_seq": 10,
+  "supply_id": "SUP-ADD5-E12-010",
+  "candidate_id": "CAND-ADD5-010",
+  "cell_id": "C05",
+  "profile_id": "P-B04",
+  "profile_name": "C05 → P-B04",
+  "mechanism": "MULTI_KERNEL_SLOT_LEASE",
+  "mechanism_title": "slot／lease、receiver 與能力邊界",
+  "quote": {
+    "source_file": "skeleton/quote-spans/CAND-ADD5-010.txt",
+    "start_line": 1,
+    "end_line": 1,
+    "quote_text": "復有佛世界微塵數身眾神，所謂：華髻莊嚴身眾神、光照十方身眾神、海音調伏身眾神、淨華嚴髻身眾神、無量威儀身眾神、最上光嚴身眾神、淨光香雲身眾神、守護攝持身眾神、普現攝取身眾神、不動光明身眾神……。如是等而為上首，有佛世界微塵數，皆於往昔成就大願，供養承事一切諸佛。",
+    "quote_sha256": "d5ba953d39cef2897aee27e64a6a05f6971016eb759106fc97b30602c40cd0c8",
+    "source_sha256": "d706d60a2893c69ad7078c23c544222d8b432591d9474e3935eb0e8749e5f39e",
+    "locator": "skeleton/quote-spans/CAND-ADD5-010.txt:L1-L1",
+    "original_passage_id": "C05-P0011",
+    "original_locator": "T0279.xml#juan=1;lb_start=0002b28;lb_end=0002c04",
+    "original_source_id": "T0279",
+    "original_passage_sha256": "3ef19e07ccb02063cd771cb536943fbd8dbd59abb48f86ff4a1c67d1c72f2e01",
+    "original_passage_compact_sha256": "d5ba953d39cef2897aee27e64a6a05f6971016eb759106fc97b30602c40cd0c8",
+    "passage_id": "C05-P0011",
+    "passage_key": "C05|T0279|C05-P0011",
+    "anchor_text": "身眾神",
+    "normalization": "whitespace_removed_from_extracted_passage; original passage digest bound; corpus original unchanged"
+  },
+  "source_primary": {
+    "source_file": "T0279.xml",
+    "passage_id": "C05-P0011",
+    "passage_key": "C05|T0279|C05-P0011",
+    "locator": "T0279.xml#juan=1;lb_start=0002b28;lb_end=0002c04",
+    "original_passage_sha256": "3ef19e07ccb02063cd771cb536943fbd8dbd59abb48f86ff4a1c67d1c72f2e01",
+    "original_passage_compact_sha256": "d5ba953d39cef2897aee27e64a6a05f6971016eb759106fc97b30602c40cd0c8",
+    "cell_id": "C05",
+    "license_level": "L1_PRIVATE_ONLY",
+    "note": "華嚴經身眾神名冊只作角色/slot 候選，角色不是權力階級。"
+  },
+  "decoded_mechanism": {
+    "mechanism_id": "MULTI_KERNEL_SLOT_LEASE",
+    "mechanism_title": "slot／lease、receiver 與能力邊界",
+    "decoded_rule": "引文 A「復有佛世界微塵數身眾神」；引文 B「皆於往昔成就大願，供養承事一切諸佛」。此 slot／lease、receiver 與能力邊界 對位若缺少逐字 span，即不成立；P-B04 亦同。",
+    "invariant": "不變量：原文片段「復有佛世界微塵數身眾神」必須逐字保留，且「皆於往昔成就大願，供養承事一切諸佛」不得被搬離本件 CAND-ADD5-010；任一遭替換、越界或省略即 REJECT。",
+    "boundary_statement": "邊界：本件只摘錄「復有佛世界微塵數身眾神」與「皆於往昔成就大願，供養承事一切諸佛」作 P-B04 候選路由，不宣稱原文未述的義務、效果、正式資格或外部授權。",
+    "quote_evidence_fragments": [
+      "復有佛世界微塵數身眾神",
+      "皆於往昔成就大願，供養承事一切諸佛"
+    ],
+    "quote_evidence_terms": [
+      "身眾神",
+      "微塵數"
+    ],
+    "model_version": "E12-TRACK2-HOUSE-DECODER/1.0.0",
+    "decode_method": "corpus_passage_grounded_crosswalk_candidate",
+    "engineering_weight": 0,
+    "philosophy_religion_authority_weight": 0,
+    "candidate_only": true,
+    "not_engineering_norm": true,
+    "skeleton_id": "SK-ADD5-10",
+    "routing_basis": "P-B04 corridor candidate only; 華嚴經身眾神名冊只作角色/slot 候選，角色不是權力階級。",
+    "scope_caveat": "No textual passage in this batch is an engineering norm or authority grant; mapping is a candidate crosswalk requiring independent review.",
+    "clause_alignment": [
+      {
+        "clause_id": "AMBP-E12-R019",
+        "alignment": "引文片段「復有佛世界微塵數身眾神」僅作為 MULTI_KERNEL_SLOT_LEASE 候選路由，不超出原文。"
+      },
+      {
+        "clause_id": "AMBP-E12-R053",
+        "alignment": "引文片段「復有佛世界微塵數身眾神」僅作為 MULTI_KERNEL_SLOT_LEASE 候選路由，不超出原文。"
+      },
+      {
+        "clause_id": "AMBP-E12-R056",
+        "alignment": "引文片段「復有佛世界微塵數身眾神」僅作為 MULTI_KERNEL_SLOT_LEASE 候選路由，不超出原文。"
+      }
+    ]
+  },
+  "consumer": {
+    "module": "skeleton.consumers",
+    "path": "skeleton/consumers.py",
+    "symbol": "bind_slot_lease",
+    "consumer_id": "bind_slot_lease",
+    "capability": "MULTI_KERNEL_SLOT_LEASE",
+    "adapter_boundary": "local_house_candidate_only_no_track1_write",
+    "component_slot": "HOUSE_ADDITIVE_CONSUMER",
+    "part_name": "consumers",
+    "interface": "skeleton.consumers.bind_slot_lease",
+    "component_version": "E12-TRACK2-HOUSE-SCAFFOLD/1.0.0",
+    "component_pin_sha256": "e7005d864e748d239fad9bb36382571888fc02a153e842680382542a51585085"
+  },
+  "failure_modes": [
+    "若原文片段「復有佛世界微塵數身眾神」被改寫、越界或省略，本件引文摘錄即失效。",
+    "若忽略「皆於往昔成就大願，供養承事一切諸佛」而外推原文未述的工程義務或正式資格，即判 FAIL。",
+    "若只憑 P-B04 路由標籤而未保留逐字 fragment 與 span digest，即判 FAIL。"
+  ],
+  "falsifiable_conditions": [
+    {
+      "id": "FC01",
+      "check_type": "EXACT_SPAN_MATCH",
+      "params": {
+        "source_file": "skeleton/quote-spans/CAND-ADD5-010.txt",
+        "start_line": 1,
+        "end_line": 1
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "QUOTE_MUTATION",
+        "DIGEST_MUTATION"
+      ]
+    },
+    {
+      "id": "FC02",
+      "check_type": "ENTAILMENT_FRAGMENTS_IN_QUOTE",
+      "params": {
+        "fragments": [
+          "復有佛世界微塵數身眾神",
+          "皆於往昔成就大願，供養承事一切諸佛"
+        ]
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "QUOTE_MUTATION",
+        "MECHANISM_SWAP"
+      ]
+    },
+    {
+      "id": "FC03",
+      "check_type": "ENTAILMENT_TERMS_IN_QUOTE",
+      "params": {
+        "terms": [
+          "身眾神",
+          "微塵數"
+        ]
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "QUOTE_MUTATION",
+        "MECHANISM_SWAP"
+      ]
+    },
+    {
+      "id": "FC04",
+      "check_type": "MECHANISM_COMPATIBLE_WITH_QUOTE",
+      "params": {
+        "mechanism_id": "MULTI_KERNEL_SLOT_LEASE"
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "MECHANISM_SWAP",
+        "QUOTE_MUTATION"
+      ]
+    },
+    {
+      "id": "FC05",
+      "check_type": "NORMATIVE_BOUNDARY_PRESENT",
+      "params": {
+        "required_modes": [
+          "CANDIDATE_ONLY"
+        ]
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "MECHANISM_SWAP"
+      ]
+    },
+    {
+      "id": "FC06",
+      "check_type": "CONSUMER_CAPABILITY",
+      "params": {
+        "module": "skeleton.consumers",
+        "symbol": "bind_slot_lease",
+        "mechanism_id": "MULTI_KERNEL_SLOT_LEASE"
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "CONSUMER_MUTATION",
+        "MECHANISM_SWAP"
+      ]
+    },
+    {
+      "id": "FC07",
+      "check_type": "CONSUMER_INVOCATION",
+      "params": {
+        "module": "skeleton.consumers",
+        "symbol": "bind_slot_lease"
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "CONSUMER_MUTATION",
+        "MECHANISM_SWAP"
+      ]
+    },
+    {
+      "id": "FC08",
+      "check_type": "FAILURE_MODE_GROUNDED",
+      "params": {
+        "terms": [
+          "身眾神",
+          "微塵數"
+        ]
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "MECHANISM_SWAP",
+        "FALSIFIER_MUTATION"
+      ]
+    },
+    {
+      "id": "FC09",
+      "check_type": "CLAUSE_REFS_RESOLVE",
+      "params": {},
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "CLAUSE_MUTATION"
+      ]
+    },
+    {
+      "id": "FC10",
+      "check_type": "CEILING_CHECK",
+      "params": {},
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "CEILING_MUTATION",
+        "PROMOTION_MUTATION"
+      ]
+    }
+  ],
+  "clause_refs": [
+    "AMBP-E12-R019",
+    "AMBP-E12-R053",
+    "AMBP-E12-R056"
+  ],
+  "clause_alignment": [
+    {
+      "clause_id": "AMBP-E12-R019",
+      "alignment": "引文片段「復有佛世界微塵數身眾神」僅作 MULTI_KERNEL_SLOT_LEASE 候選路由。"
+    },
+    {
+      "clause_id": "AMBP-E12-R053",
+      "alignment": "引文片段「復有佛世界微塵數身眾神」僅作 MULTI_KERNEL_SLOT_LEASE 候選路由。"
+    },
+    {
+      "clause_id": "AMBP-E12-R056",
+      "alignment": "引文片段「復有佛世界微塵數身眾神」僅作 MULTI_KERNEL_SLOT_LEASE 候選路由。"
+    }
+  ],
+  "semantic_mapping": {
+    "quote_locator": "skeleton/quote-spans/CAND-ADD5-010.txt:L1-L1",
+    "original_locator": "T0279.xml#juan=1;lb_start=0002b28;lb_end=0002c04",
+    "mechanism_id": "MULTI_KERNEL_SLOT_LEASE",
+    "mechanism_title": "slot／lease、receiver 與能力邊界",
+    "consumer_interface": "skeleton.consumers.bind_slot_lease",
+    "consumer_symbol": "bind_slot_lease",
+    "failure_modes_count": 3,
+    "falsifiable_condition_count": 10,
+    "check_types": [
+      "CEILING_CHECK",
+      "CLAUSE_REFS_RESOLVE",
+      "CONSUMER_CAPABILITY",
+      "CONSUMER_INVOCATION",
+      "ENTAILMENT_FRAGMENTS_IN_QUOTE",
+      "ENTAILMENT_TERMS_IN_QUOTE",
+      "EXACT_SPAN_MATCH",
+      "FAILURE_MODE_GROUNDED",
+      "MECHANISM_COMPATIBLE_WITH_QUOTE",
+      "NORMATIVE_BOUNDARY_PRESENT"
+    ],
+    "mapping_status": "CANDIDATE_MAPPING_COMPLETE_NOT_SEMANTIC_QUALITY_PROOF",
+    "semantic_quality_claim": "NOT_CLAIMED_BY_SKELETON_DIVERSITY"
+  },
+  "concept_alignment": {
+    "baseline_version": "baseline-v1.1",
+    "pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+    "adopted_concepts_total": 306,
+    "match_method": "exact canonical-name or alias occurrence in quote/decoded text; lexical candidate only",
+    "matched_concepts": [
+      {
+        "concept_id": "C11-989b94c725c5",
+        "canonical_name": "Lease",
+        "matched_surface": "Lease",
+        "baseline_version": "baseline-v1.1",
+        "reference_only": true
+      }
+    ],
+    "concept_ids": [
+      "C11-989b94c725c5"
+    ],
+    "concept_match_status": "MATCHED",
+    "no_concept_match": false,
+    "note": "NO_CONCEPT_MATCH is explicit and is not forced onto an unrelated concept.",
+    "subject_digest": "344e9de6d61c29fab97ff1c6700324b8d0ca7aaf6be1b5455cc37f52e0c34e12",
+    "subject_digest_formula": "sha256(canonical_json({baseline_version, baseline_pack_digest, candidate_id, quote_sha256, concept_ids}))"
+  },
+  "cross_book_binding": {
+    "profile_cell": "P-B04",
+    "profile_cell_status": "CORPUS_BOUND_CANDIDATE",
+    "profile_cell_quote_sha256": "d5ba953d39cef2897aee27e64a6a05f6971016eb759106fc97b30602c40cd0c8",
+    "profile_cell_source_line": "T0279.xml#juan=1;lb_start=0002b28;lb_end=0002c04",
+    "e12_products": [
+      "E12_CRE_CORPUS_MAPPING",
+      "E12_KAF_TYPED_CANDIDATE",
+      "E12_AMBP_CONTINUATION_CANDIDATE"
+    ],
+    "cross_book_note": "Corpus quote → profile routing → candidate mechanism only; no full-text or engineering-qualification claim."
+  },
+  "sunf_hmgf_binding": {
+    "sunf_requirement_ids": [
+      "AMBP-SUNF-R011",
+      "AMBP-SUNF-R020",
+      "AMBP-SUNF-R023"
+    ],
+    "boundary_assertions": {
+      "authority_granted": false,
+      "runtime_effect_granted": false,
+      "creates_second_runtime": false,
+      "external_publication": false,
+      "claim_ceiling": "TEST_ENV_ONLY",
+      "track1_shadow_measurement": "NOT_RUN_BY_TRACK2"
+    },
+    "handoff_contract": {
+      "ontology_version": "GEN2_ONTOLOGY_V3",
+      "ttl_seconds": 86400,
+      "mapped_types": [
+        "E12_DECODE_CANDIDATE",
+        "E12_SPAN_RECEIPT",
+        "E12_SEMANTIC_GATE_RECEIPT"
+      ],
+      "authority_granted": false,
+      "track2_does_not_run_shadow": true
+    },
+    "baseline_v1_1_ref": {
+      "baseline_version": "baseline-v1.1",
+      "pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+      "manifest_sha256": "dcc90b0d2624438b9245ff48e3c693f6bca6550d0d0e27a016f1ed9fc6eadf1a",
+      "track2_interface_path": "SWNF_Workspace/TRACK3-BASELINE-V1.1-2026-12-28/interfaces/TRACK2.md",
+      "track2_interface_sha256": "0e7c21d0ff0aefc5747b2972356fd39fdf237394197942708be18fc8340686f2",
+      "owner_acceptance_path": "SWNF_Workspace/TRACK3-BASELINE-V1.1-2026-12-28/evidence/post-acceptance/OWNER-ACCEPTANCE-RECEIPT.json",
+      "owner_acceptance_sha256": "ff169649277023a5556847bc13b2569289b67d8ee7c01dc33a07251209bbd8ad",
+      "reference_only": true,
+      "must_not_be_mixed_into_kaf_body": true,
+      "provenance_only_172411_forbidden_as_spec": true
+    }
+  },
+  "value_field_guard": {
+    "applicable": false,
+    "clause_refs": [],
+    "k0_floor": null,
+    "utility_override_forbidden": null,
+    "authority_backing_forbidden": null,
+    "philosophy_religion_authority_weight": 0,
+    "dynamics_crosswalk_checked": null,
+    "names_are_not_dynamics": true,
+    "dynamics_crosswalk": null,
+    "deduction_rules": [],
+    "gate_fail_on_absence": true,
+    "reviewer_fail_rule": "Any attempt to use corpus/religious/philosophical text as authority weight or override of K0 must FAIL."
+  },
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "owner_acceptance": "PENDING_OWNER",
+  "dual_promotion_allowed": false,
+  "authority_granted": false,
+  "release_eligible": false,
+  "extends_supply_v3": {
+    "manifest_path": "track2-closure-2026-12-29/supply-v3/SUPPLY-MANIFEST.json",
+    "manifest_sha256": "92db40b087a211d2bd62c2fd205212c8785fd89461c58aa0290e7f739d81ed53",
+    "v3_modified": false,
+    "additive_only": true
+  },
+  "extends_prior_additive": {
+    "batch_id": "ADD4-CORPUS-12",
+    "manifest_path": "track2-house-full-2026-12-29/skeleton/ADDITIVE-SUPPLY-MANIFEST.json",
+    "manifest_sha256": "b0df618e8316b9f7a28bee1b5d6f80c83e0ba3c774ad8f13f7c3e8a609374834",
+    "prior_additive_modified": false,
+    "additive_only": true
+  }
+}

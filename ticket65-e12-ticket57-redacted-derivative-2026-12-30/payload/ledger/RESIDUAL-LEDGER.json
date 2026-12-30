@@ -1,0 +1,310 @@
+{
+  "schema": "TICKET57-RESIDUAL-LEDGER/1",
+  "schema_version": 1,
+  "kind": "E12_ROUND2_TICKET57_RESIDUAL_LEDGER",
+  "ledger_id": "E12-T57-RESIDUAL-LEDGER-20261229-V1",
+  "generated_at_utc": "2026-12-29T16:17:30.420327Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "owner_acceptance": "PENDING_OWNER",
+  "formal_qualification": false,
+  "production_release": false,
+  "runtime_consumption_allowed": false,
+  "required_four_fields": [
+    "impact",
+    "trigger",
+    "due_date",
+    "compensation"
+  ],
+  "named_residual_items": [
+    "皇極正文",
+    "未補錨機制",
+    "未關 HOLD",
+    "骨架殘餘",
+    "同模型 bounded"
+  ],
+  "summary": {
+    "total_entries": 12,
+    "open_entries": 12,
+    "closed_entries": 0,
+    "closed_by_this_ticket": 0,
+    "blocking_for_exit_count": 0,
+    "all_have_four_fields": true,
+    "note": "11 inherited/standing boundary residuals plus 1 mapping observation; none closed by this ticket; none blocking for this ticket exit."
+  },
+  "residuals": [
+    {
+      "id": "R-T57-01",
+      "name": "皇極正文 (P-D10 / C11 main text)",
+      "category": "TYPED_DEFERRAL_OPEN",
+      "impact": "皇極經世正文（C11/P-D10）隔離未取得，僅數表結構/提要與卷十三隔離樣本；本票新批 ADD5 的 C11 件仍僅 STRUCTURE_ONLY，未取得正文。",
+      "trigger": "Owner/代理授權完整皇極經世指定版本（其餘卷）之權利快照、digest 與逐字 span；解鎖前 C11 維持 STRUCTURE_ONLY。",
+      "due_date": "2027-01-15",
+      "compensation": "C11 標 STRUCTURE_ONLY 且正文隔離；不宣稱全量或 edition-wide；不堵其他 11 格；不重下語料。",
+      "status": "OPEN_NOT_CLOSED_BY_TICKET57",
+      "closed": false,
+      "blocking_for_exit": false,
+      "evidence_refs": [
+        {
+          "path": "skeleton/SKELETON-DIVERSITY-REPORT-V2.json",
+          "exists": true,
+          "sha256": "c821eb540fd96bfeb9b9d4c28c7686e15bff56b1617033f6cab3ba526806a217"
+        },
+        {
+          "path": "skeleton/NEW-ADDITIVE-SUPPLY-MANIFEST.json",
+          "exists": true,
+          "sha256": "d054b1add36be09603b2e30858779360087f0ca341d53b72ba18429df31dc476"
+        }
+      ]
+    },
+    {
+      "id": "R-T57-02",
+      "name": "未補錨機制 (G4 unanchored mechanisms)",
+      "category": "NO_STRONG_ANCHOR",
+      "impact": "permit_interception 與 effect_reconciliation 在第二輪補錨後仍為 NO_STRONG_ANCHOR_DESIGN_ONLY：三層核銷中 structural/resolvability 全過（31/31），但語意層 0 筆 FULL，所有 claim 僅 PARTIAL；名稱承接與降標準未被接受。G4 實效維持 2/4 reference-only active（另兩件只承接、未重判、非 implementation-proven），分母 4、all_met=false、implementation_proven_count=0、runtime_consumption_allowed=false。",
+      "trigger": "Owner countersign 加上窗內 T1 primary/measurement 或 pinned independent implementation 的直接錨點，再跑 fresh 第二席；未達成前維持 DESIGN_ONLY 並保留 typed trigger（不擋本票結案、擋升格宣稱）。",
+      "due_date": "2027-01-15",
+      "compensation": "G4 兩機制排除於 runtime/enforce/qualification；禁止排除式全 MET；references only, non-runtime。",
+      "status": "OPEN_TYPED_TRIGGER_RECORDED",
+      "closed": false,
+      "blocking_for_exit": false,
+      "evidence_refs": [
+        {
+          "path": "g4/G4-DISPOSITION-V5.json",
+          "exists": true,
+          "sha256": "00aadcfc927b6342bf4f27edc2ab217bf67a73693068ba72166ea8289a67591f"
+        },
+        {
+          "path": "g4/G4-THREE-LAYER-VERIFICATION.json",
+          "exists": true,
+          "sha256": "0138bb065ef03e89f333b205f94f53c0de283e1465ffe2f643ab261274758049"
+        },
+        {
+          "path": "g4/G4-SECOND-SEAT-REVIEW.json",
+          "exists": true,
+          "sha256": "9629710fb18e9b9bba64ce75d4c26d65374557b5c9286ebc16ed290e34afb624"
+        }
+      ]
+    },
+    {
+      "id": "R-T57-03",
+      "name": "未關 HOLD (12 OPEN_HOLD)",
+      "category": "INHERITED_OPEN_HOLD",
+      "impact": "12 個 OPEN_HOLD 全部仍開（closed=0）：OH-01 0 件、OH-02 5、OH-03 20、OH-04 41、OH-05 11、OH-06 5、OH-07 16、OH-08 3、OH-09 2、OH-10 3、OH-11 2、OH-12 9 條正式 AC 受影響；正式 166 中 117 件 HOLD、14 件 NOT_RUN，無一件被計為 PASS。",
+      "trigger": "各 hold 的 unlock_condition（Owner 簽核/ADR/權利/密碼學/外部工具等）；每條已記 owner/解除條件/重跑證據 typed trigger。",
+      "due_date": "2027-01-15",
+      "compensation": "未解除者不計 PASS、不移出分母；分母凍結 166（35 prior-applicable + 131 prior-not-in-scope）事後不縮小；HOLD 逐條列 typed trigger。",
+      "status": "OPEN_12_OF_12_TYPED_TRIGGERS_RECORDED",
+      "closed": false,
+      "blocking_for_exit": false,
+      "evidence_refs": [
+        {
+          "path": "acceptance/OPEN-HOLD-DISPOSITIONS-V2.json",
+          "exists": true,
+          "sha256": "8efd9e14b6c0aee3dd9e3868a683bb7db2b412da747656a5b6ca1bf9deb72453"
+        },
+        {
+          "path": "acceptance/FORMAL-166-SUMMARY.json",
+          "exists": true,
+          "sha256": "8b26b95ffa3d65cca9e0f1dd66816fd196faf474700c8782585cf320459a97c9"
+        }
+      ]
+    },
+    {
+      "id": "R-T57-04",
+      "name": "骨架殘餘 (skeleton residual)",
+      "category": "ENV_LIMITATION_V3_PRESERVED",
+      "impact": "封存 v3 的 top skeleton 38/115=33.04% 保留未改（不改封存 bytes）；本票新批 ADD5（24 件）top skeleton 1/24=4.17%，累計 151 件 top 38/151=25.17% 已低於 38/115 水準；但骨架多樣性不等於語意品質；C12 零供給（OUT_OF_SCOPE 照實標）、C11 僅 STRUCTURE_ONLY；effective_n 沿用結案口徑（v3 83、新批 24、累計 119）。",
+      "trigger": "若 Owner 要求 v3 本體降骨架，需另授權新版本重產（本票禁止重產 v3）；語意品質主張需另案五欄語意審查與評測。",
+      "due_date": "2027-01-15",
+      "compensation": "只 additive 入帳不回寫 v3；語意品質 NOT_CLAIMED；零覆蓋格逐格標 NO_SUPPLY/NO_ANCHOR/OUT_OF_SCOPE/UNVERIFIED。",
+      "status": "ADDITIVE_BATCH_PASS_V3_RESIDUAL_RETAINED",
+      "closed": false,
+      "blocking_for_exit": false,
+      "evidence_refs": [
+        {
+          "path": "skeleton/SKELETON-DIVERSITY-REPORT-V2.json",
+          "exists": true,
+          "sha256": "c821eb540fd96bfeb9b9d4c28c7686e15bff56b1617033f6cab3ba526806a217"
+        },
+        {
+          "path": "skeleton/CAPABILITY-QUESTION-REPORT.json",
+          "exists": true,
+          "sha256": "af4186253ca96ae0669e06638469970455bea49e0d0cd4f179f3f65343c9f0a7"
+        }
+      ]
+    },
+    {
+      "id": "R-T57-05",
+      "name": "同模型 bounded (same-model bounded)",
+      "category": "ENV_LIMITATION",
+      "impact": "G4 第二席（round1/round2）與本票 whole-delivery 第二席均為 fresh-context native subagent，same-model bounded=true、cross_family_independent=false；非跨家族獨立，也不是 Owner 密碼學 countersign。",
+      "trigger": "Owner 另行安排跨家族外部審查（含 cross-family checker）。",
+      "due_date": "2027-01-15",
+      "compensation": "所有 review 明文標 SAME_MODEL_BOUNDED；不宣稱 cross-family independent；不當作 formal qualification。",
+      "status": "OPEN_LABELED",
+      "closed": false,
+      "blocking_for_exit": false,
+      "evidence_refs": [
+        {
+          "path": "g4/G4-SECOND-SEAT-REVIEW.json",
+          "exists": true,
+          "sha256": "9629710fb18e9b9bba64ce75d4c26d65374557b5c9286ebc16ed290e34afb624"
+        },
+        {
+          "path": "second-seat/FINAL-VERDICT.json",
+          "exists": false,
+          "sha256": null
+        }
+      ]
+    },
+    {
+      "id": "R-T57-06",
+      "name": "卡18 九門全部未達 (evidence-column writeback only)",
+      "category": "CARD18_GATES_UNMET",
+      "impact": "BOARD Card18 gate_evaluation 仍 all_gates_met=false、0/9 met、9 blockers；本票只更新證據欄形狀與 watcher 觸發事件清單，未改門定義、未改 BOARD bytes、不宣稱九門齊備或組裝授權。",
+      "trigger": "Owner 採納 9 門草案、各門各自門檻達成（S3、G4 countersign、166 formal/HOLD、AMBP-2/3、外部消費、30 天重判、鷹架、五件驗收、最終組裝證據）。",
+      "due_date": "2027-01-15",
+      "compensation": "writeback_met 全 false；not_an_assembly_authorization=true；no_sunf_vnmce_claim=true；票內 second-seat/seal 不充當 G18-09 final assembly evidence。",
+      "status": "WRITEBACK_ONLY_NOT_MET",
+      "closed": false,
+      "blocking_for_exit": false,
+      "evidence_refs": [
+        {
+          "path": "card18/CARD18-NINE-GATE-EVIDENCE-WRITEBACK.json",
+          "exists": false,
+          "sha256": null
+        }
+      ]
+    },
+    {
+      "id": "R-T57-07",
+      "name": "166 正式跑為本地 TEST_ENV_ONLY 範圍 (not product-level acceptance)",
+      "category": "SCOPE_LIMIT",
+      "impact": "正式 166 的 35 件 PASS 僅為本地 deterministic 檢查（T57-AC-001..035）在 TEST_ENV_ONLY 範圍；另 131 件非 Track2 範圍為 HOLD/NOT_RUN。這不是產品級 166 驗收，也不是 SUNF 組裝證據；卡18 G18-03 仍 NOT_MET。",
+      "trigger": "Owner 授權正式產品執行環境、解鎖 12 HOLD、並要求產品級驗收。",
+      "due_date": "2027-01-15",
+      "compensation": "所有收據標 TEST_ENV_ONLY/DESIGN_ONLY、watermark FORMAL_TICKET57_2026-12-29（與舊 dry-run 分帳）；不組裝、不宣稱 SUNF 成立、不開 ACC-2/Gen2、不代簽 owner_acceptance。",
+      "status": "LOCAL_SCOPED_FORMAL_RUN_DONE",
+      "closed": false,
+      "blocking_for_exit": false,
+      "evidence_refs": [
+        {
+          "path": "acceptance/FORMAL-166-SUMMARY.json",
+          "exists": true,
+          "sha256": "8b26b95ffa3d65cca9e0f1dd66816fd196faf474700c8782585cf320459a97c9"
+        },
+        {
+          "path": "acceptance/DENOMINATOR-RECONCILIATION.json",
+          "exists": true,
+          "sha256": "2be10078ca6174df66bfb93e9a754b37fc59764de29671c7cae5eaf37dba0a2d"
+        }
+      ]
+    },
+    {
+      "id": "R-T57-08",
+      "name": "卡17 activation 仍待 Owner；baseline-v1.1 stale 欄位未改",
+      "category": "OWNER_DECISION_PENDING",
+      "impact": "卡17 TRACK3-BASELINE-ACTIVATION 仍 PENDING_OWNER；baseline-v1.1 的 PACK-DIGEST/MANIFEST/acceptance-card 等 pre-acceptance 欄位屬 stale，本票只讀不改 bytes。",
+      "trigger": "Owner 接受卡17；Owner 或後續票決定是否修補 stale 狀態檔（另開票，勿改封存 bytes）。",
+      "due_date": "2027-01-15",
+      "compensation": "原 bytes 保留；stale 已登記於 preflight/CONFLICT-SUPERSEDE-REGISTER.json。",
+      "status": "OPEN_REGISTERED",
+      "closed": false,
+      "blocking_for_exit": false,
+      "evidence_refs": [
+        {
+          "path": "preflight/CONFLICT-SUPERSEDE-REGISTER.json",
+          "exists": true,
+          "sha256": "049efbb46938c1c98f7898f90c8b32627303d4532cfc8d3656ef1fafeba88b18"
+        }
+      ]
+    },
+    {
+      "id": "R-T57-09",
+      "name": "對外發布/上推未授權；遠端 repo 狀態本地 UNVERIFIED",
+      "category": "PUBLICATION_BOUNDARY",
+      "impact": "本票未對外發布、未上推；公開 repo 現況以本地回執為限（commit 816110ac... 早於 amendment/card17），本次未連網確認遠端狀態；新證據全部本機保存。",
+      "trigger": "Owner 明示授權公開且完成 secret/L1 exclusion scan 後另案處理。",
+      "due_date": "2027-01-15",
+      "compensation": "不宣稱已發布；L1 私有語料與 L3 永不進公開 repo；本票目錄不外傳。",
+      "status": "OPEN_BOUNDARY",
+      "closed": false,
+      "blocking_for_exit": false,
+      "evidence_refs": [
+        {
+          "path": "preflight/DERIVED-LAYER-RECONCILIATION.json",
+          "exists": true,
+          "sha256": "8227ba927c163dad3fd013d947a2e2899362d208825e5cae984cd57aef343d78"
+        }
+      ]
+    },
+    {
+      "id": "R-T57-10",
+      "name": "G4 非 blocking advisories 未在封包中改名 (reviewed hash frozen)",
+      "category": "ADVISORY_OPEN",
+      "impact": "ADV-QUOTE-HASH-LABEL（quote_sha256 實際對 raw_quote_exact 計算、visible_quote_sha256 才是正規化可見引文）與 ADV-CEILING-LABEL（claim_ceiling=TEST_ENV_ONLY 為凍結上限、宣告為 DESIGN_ONLY）為第二席非 blocking advisory；因封包已在第二輪被接受並綁定 sha256，本票未再改動封包。",
+      "trigger": "後續版本 G4 evidence package schema 明列 raw/visible hash 欄名與 ceiling 註解。",
+      "due_date": "2027-01-15",
+      "compensation": "advisory 原文保留在 G4-SECOND-SEAT-REVIEW.json；解釋已寫入三層核銷與 HANDOFF，不影響任何升格或宣稱。",
+      "status": "OPEN_NON_BLOCKING_ADVISORY",
+      "closed": false,
+      "blocking_for_exit": false,
+      "evidence_refs": [
+        {
+          "path": "g4/G4-SECOND-SEAT-REVIEW.json",
+          "exists": true,
+          "sha256": "9629710fb18e9b9bba64ce75d4c26d65374557b5c9286ebc16ed290e34afb624"
+        }
+      ]
+    },
+    {
+      "id": "R-T57-11",
+      "name": "成本儀器缺失 (no native token cost instrument)",
+      "category": "COST_UNINSTRUMENTED",
+      "impact": "本票無 instrumented token cost/usage 量測器；真錢支出=0（僅公開資料抓取與本地運算）。Native goal token aggregate 若可得才報，per-module token cost UNKNOWN。",
+      "trigger": "接入 instrumented cost meter 後另案量測。",
+      "due_date": "2027-01-15",
+      "compensation": "只記錄可觀測量（檔案數、bytes、digest、run 次數）；不捏造 token/金錢數字。",
+      "status": "UNKNOWN_RECORDED",
+      "closed": false,
+      "blocking_for_exit": false,
+      "evidence_refs": [
+        {
+          "path": "ledger/COST-LEDGER.json",
+          "exists": false,
+          "sha256": null
+        }
+      ]
+    },
+    {
+      "id": "R-T57-12",
+      "name": "OH-01 無以關鍵字對應之正式 AC (mapping observation)",
+      "category": "MAPPING_OBSERVATION",
+      "impact": "OH-01（Owner ACK / K0 / Frozen Oracle / repo baseline / budget）是 Owner 範圍門檻，無單一 residual product AC 以關鍵字對應，故 affected_ac_ids=[]；其他 11 個 HOLD 共對應 117 件 HOLD。",
+      "trigger": "Owner 範圍/預算簽核；或後續票以明確 AC 對應表重新映射（不得縮分母）。",
+      "due_date": "2027-01-15",
+      "compensation": "OH-01 仍逐條列 typed trigger 並保留在 12 OPEN_HOLD；未關閉、不計 PASS。",
+      "status": "OBSERVATION_RECORDED",
+      "closed": false,
+      "blocking_for_exit": false,
+      "evidence_refs": [
+        {
+          "path": "acceptance/OPEN-HOLD-DISPOSITIONS-V2.json",
+          "exists": true,
+          "sha256": "8efd9e14b6c0aee3dd9e3868a683bb7db2b412da747656a5b6ca1bf9deb72453"
+        }
+      ]
+    }
+  ],
+  "forbidden_inferences": [
+    "G4 reference-only or partial-core evidence is not implementation proof or runtime qualification",
+    "local TEST_ENV_ONLY 166 PASS is not product-level acceptance or SUNF assembly evidence",
+    "ADD5 skeleton diversity does not establish semantic quality",
+    "card18 writeback is not nine-gate readiness or assembly authorization",
+    "same-model bounded review is not cross-family independence or Owner countersign"
+  ],
+  "non_exit_rule": "Residuals do not block closing this ticket; they permanently block upgrade/runtime/assembly/qualification claims until their typed triggers clear.",
+  "digest_scope": "sha256 over canonical JSON (json.dumps(sort_keys=True, separators=(',',':'), ensure_ascii=False)) of this object without the digest key",
+  "digest": "sha256:bb669797b8b36bc2fcf3b29b8047ee2e99130d12b0ba358c2f5ec6dbd8dc7ce9"
+}

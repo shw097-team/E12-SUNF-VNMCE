@@ -1,0 +1,61 @@
+{
+  "schema": "TICKET57-AC166-FORMAL-RECEIPT/1",
+  "run_id": "T57-FORMAL-166-2026-12-29",
+  "generated_at_utc": "2026-12-29T16:54:06.113074Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "watermark": "FORMAL_TICKET57_2026-12-29",
+  "execution_mode": "FORMAL_LOCAL_TRACK2_SCOPED_TEST_RUN",
+  "dryrun_reused": false,
+  "qualification_claimed": false,
+  "ac_id": "AC-SUNF-R059",
+  "requirement_id": "AMBP-SUNF-R059",
+  "test_id": "T57-PRODUCT-R059",
+  "prior_scope_class": "NOT_IN_TRACK2_SCOPE",
+  "track2_applicable_prior_freeze": false,
+  "fixture_ref": "acceptance/fixtures/AC-SUNF-R059.json",
+  "fixture_file_sha256": "7ee999877cf9cc3e889d8550f38045054d04610f0a7159eb27143db749685fbe",
+  "fixture_digest_declared": "abffe4718ba18035f87fbd6458758b61da780e0d8075b61760be9257230f5e5c",
+  "fixture_canonical_digest_recomputed": "abffe4718ba18035f87fbd6458758b61da780e0d8075b61760be9257230f5e5c",
+  "source_locator": "SUNF v4 §12.1-§12.6；CANONICAL PLAN §00.4",
+  "required_positive_outcome": "最終 DAG 覆蓋 P0-P7 全量階段；任一 requirement 無 phase/acceptance/WP/rollback 映射即阻斷。",
+  "oracle": "AMBP-SUNF-R059::Deterministic gate TEST-059 maps to 'DAG_COMPLETENESS'; all conjuncts exact bool true AND negative controls reject.; fixture=AC-SUNF-R059; required raw receipt digest match.; subject_statement=三種 DAG 與 JIT 邊界：CKRS O0–O8 研究 DAG、FO spawn/DAG construction、Loop runtime map 不得混算；施工 DAG 必須完整全量，M3 垂直切片只是早期驗證里程碑而非最終範圍縮減。; negatives=4",
+  "oracle_sha256": "51a7fe74dd2779da307a5120e87648cb5c3d263c9308c4ac74ea30e8a055af12",
+  "negative_controls": [
+    "DAG_COMPLETENESS_VIOLATION",
+    "INDEPENDENT_REVIEW_REQUIRED",
+    "SCOPE_VIOLATION",
+    "CLAIM_UPGRADE_REJECTED"
+  ],
+  "execution_method": "ADJUDICATED_PRODUCT_SCOPE_HOLD_OH-03",
+  "result": "HOLD",
+  "hold_reason": "Blocked by open typed hold OH-03: SUNF product Runtime / actual provider effect+readback / RuntimeLKG; no closure evidence supplied.",
+  "rerun_result": "NO_RERUN_HOLD_TYPED_TRIGGER",
+  "checks": [
+    {
+      "name": "fixture_integrity",
+      "ok": true,
+      "detail": {
+        "fixture_ref": "acceptance/fixtures/AC-SUNF-R059.json",
+        "file_sha256": "7ee999877cf9cc3e889d8550f38045054d04610f0a7159eb27143db749685fbe",
+        "declared_digest": "abffe4718ba18035f87fbd6458758b61da780e0d8075b61760be9257230f5e5c",
+        "canonical_digest": "abffe4718ba18035f87fbd6458758b61da780e0d8075b61760be9257230f5e5c"
+      }
+    },
+    {
+      "name": "scope_hold_adjudication",
+      "ok": true,
+      "detail": {
+        "prior_scope_class": "NOT_IN_TRACK2_SCOPE",
+        "hold_id": "OH-03",
+        "hold_reason": "Blocked by open typed hold OH-03: SUNF product Runtime / actual provider effect+readback / RuntimeLKG; no closure evidence supplied.",
+        "fixture_integrity_ok": true,
+        "counts_as_pass": false
+      }
+    }
+  ],
+  "evidence_paths": [
+    "acceptance/fixtures/AC-SUNF-R059.json",
+    "../AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/track2-house-full-2026-12-29/acceptance/OPEN-HOLD-DISPOSITIONS.json"
+  ]
+}

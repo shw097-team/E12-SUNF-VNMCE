@@ -1,0 +1,98 @@
+{
+  "schema": "TICKET57-CONFLICT-REGISTER/1",
+  "generated_at_utc": "2026-12-29T15:20:20.395556Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "conflicts": [
+    {
+      "id": "CF-T57-01",
+      "topic": "track2 house HANDOFF owner_decision=PENDING_OWNER vs later acceptance",
+      "status": "SUPERSEDED",
+      "truth": "track2-acceptance-2026-12-29/OWNER-ACCEPTANCE-RECEIPT.json records Owner ACCEPT 2026-12-29",
+      "anchor": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25\\track2-acceptance-2026-12-29\\OWNER-ACCEPTANCE-RECEIPT.json",
+      "rule": "later Owner acceptance supersedes earlier pending status; prior sealed bytes read-only",
+      "anchor_sha256": "8662f2ddc18b7423b1a6cadcbf8e7ec6164b9cac4011f8e2dd013062e34c2850"
+    },
+    {
+      "id": "CF-T57-02",
+      "topic": "track2 house G4 2 ref-only/2 no-anchor DESIGN_ONLY vs amendment label state",
+      "status": "SUPERSEDED_STATE_NOT_CONTRADICTION",
+      "truth": "amendment LABEL-STATE.json: 2 reference-only active, 2 excluded DESIGN_ONLY, G4 all_met=false, runtime false",
+      "anchor": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25\\track2-dual-promotion-amendment-2026-12-29\\labels\\LABEL-STATE.json",
+      "rule": "reference-only active is non-runtime and not implementation-proven; denominator remains 4",
+      "anchor_sha256": "d7a1fb3ee47df4d8754407533047c83341b3bcdc8d8fa72d4522328a0a6be3a3"
+    },
+    {
+      "id": "CF-T57-03",
+      "topic": "dual-promotion request package says not yet promoted/pending Owner vs amendment applied",
+      "status": "SUPERSEDED",
+      "truth": "OWNER-ACCEPTANCE-AMENDMENT.json + LABEL-STATE.json promotion_applied=true; 127 labels active triplet; forbidden uses bind",
+      "anchor": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25\\track2-dual-promotion-amendment-2026-12-29\\acceptance\\OWNER-ACCEPTANCE-AMENDMENT.json",
+      "rule": "amendment acceptance supersedes request pending text; no runtime/assembly/SUNF authority",
+      "anchor_sha256": "bad9fb3e7f2c0d1205b121a9b809867d1d72c274c3f693d7ac2ae56c706c04b2"
+    },
+    {
+      "id": "CF-T57-04",
+      "topic": "baseline-v1.1 evidence/acceptance-card.json and PACK-DIGEST/BASELINE-MANIFEST status fields say TECHNICAL_PASS_AWAITING_OWNER_ACCEPTANCE",
+      "status": "STALE_STATUS_BYTES_NOT_CHANGED",
+      "truth": "post-acceptance OWNER-ACCEPTANCE-RECEIPT.json records OWNER_ACCEPTED; pack digest still recomputes to sha256:80472...; ACCEPTANCE-CARD.md says OWNER_ACCEPTED",
+      "anchor": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\TRACK3-BASELINE-V1.1-2026-12-28\\evidence\\post-acceptance\\OWNER-ACCEPTANCE-RECEIPT.json",
+      "rule": "do not rewrite stale status bytes; use acceptance receipt and recomputed pack digest as truth; register stale status as UNVERIFIED_DERIVED_STATUS",
+      "anchor_sha256": "ff169649277023a5556847bc13b2569289b67d8ee7c01dc33a07251209bbd8ad"
+    },
+    {
+      "id": "CF-T57-05",
+      "topic": "public repo local readback commit 816110... at 2026-12-29T03:59Z predates amendment (12:06Z) and card17 acceptance card (14:49Z)",
+      "status": "DERIVED_PUBLIC_SNAPSHOT_STALE",
+      "truth": "local readback proves that earlier additive push only; current remote public state not verified in this preflight",
+      "anchor": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25\\track2-acceptance-2026-12-29\\PUSH-READBACK-RECEIPT.json",
+      "rule": "public repo current state marked UNVERIFIED unless fresh network readback; never claim amendment/card17 published",
+      "anchor_sha256": "91f17fc642ec7ef3f5f4fcf8b19f38ee5b35c28f597038a28d92bccca057c1ba"
+    },
+    {
+      "id": "CF-T57-06",
+      "topic": "track2 house dual-promotion request says G4 reference-only not implementation proof; G4-DISPOSITION says declared DESIGN_ONLY",
+      "status": "RECONCILED_SEMANTIC_NOT_CONTRADICTION",
+      "truth": "G4 labels distinguish reference-only metadata-reviewed (2 active) from excluded DESIGN_ONLY (2); all implementation_proven=false; runtime forbidden",
+      "anchor": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25\\track2-dual-promotion-amendment-2026-12-29\\labels\\G4-LABELS.json",
+      "rule": "reference-only label is not implementation proof or runtime qualification",
+      "anchor_sha256": "210d3a56f5abeb7f8e6019638f845ce2f68c10d1ba297ad2124906f362483f02"
+    },
+    {
+      "id": "CF-T57-07",
+      "topic": "card17 Track3 baseline acceptance still PENDING_OWNER vs Track2 baseline accepted",
+      "status": "SEPARATE_TRUTH_OBJECTS",
+      "truth": "Track2 acceptance is ACCEPTED; card17 TRACK3-BASELINE-ACTIVATION acceptance is PENDING_OWNER",
+      "anchor": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\TRACK3-BASELINE-ACTIVATION-2026-12-29\\EXIT-GATE.json",
+      "rule": "do not transfer Track2 acceptance to card17; do not claim card17 accepted",
+      "anchor_sha256": "ffccb76a9c44e1f3105694a9437fe786829969dbed245e98713323afa21f9c40"
+    },
+    {
+      "id": "CF-T57-08",
+      "topic": "source archive receipt binds baseline-v1 digest 7394... while current derived baseline is v1.1 80472...",
+      "status": "HISTORICAL_BINDING_NOT_CONFLICT",
+      "truth": "source archive file set/tree digest unchanged; v1.1 still references v1 source archive read-only; v1 bytes not rewritten",
+      "anchor": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\TRACK3-EXTRACTION-BASELINE-2026-12-28\\source-archive\\SOURCE-ARCHIVE-RECEIPT.json",
+      "rule": "source archive is provenance only, never current spec; v1.1 is separate derived baseline",
+      "anchor_sha256": "2a214f75740a62fd33c9cd07b62fba8f09ccb3a0270cbb56b2b0d67610ff9a2e"
+    },
+    {
+      "id": "CF-T57-09",
+      "topic": "BOARD-STANDING-AUTH Card18 draft records G4 2/4 / 166 formal NOT_RUN / 9 blockers before ticket57",
+      "status": "PRE_TICKET_SNAPSHOT",
+      "truth": "recorded as pre-ticket baseline; ticket57 may update evidence columns only, not gate definitions or nine-gate-met claim",
+      "anchor": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\BOARD-STANDING-AUTH-2026-12-29\\gates\\CARD18-GATE-CRITERIA-DRAFT-9.json",
+      "rule": "cell evidence update != nine gates met != assembly authorization",
+      "anchor_sha256": "7896da7f2ac79a1a147562c3a2dc4dfd7256e7b0fe2b3c88a2368e310af4bc1e"
+    },
+    {
+      "id": "CF-T57-10",
+      "topic": "track2 house additive supply receipt owner_acceptance=PENDING_OWNER vs amendment acceptance",
+      "status": "SUPERSEDED_BY_AMENDMENT",
+      "truth": "amendment acceptance covers reference layer 127 labels; additive batch remains candidate/supply with TEST_ENV_ONLY/non-runtime",
+      "anchor": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25\\track2-dual-promotion-amendment-2026-12-29\\acceptance\\OWNER-ACCEPTANCE-AMENDMENT.json",
+      "rule": "no promotion to runtime or assembly",
+      "anchor_sha256": "bad9fb3e7f2c0d1205b121a9b809867d1d72c274c3f693d7ac2ae56c706c04b2"
+    }
+  ],
+  "count": 10
+}

@@ -1,0 +1,60 @@
+{
+  "schema": "TICKET57-AC166-FORMAL-RECEIPT/1",
+  "run_id": "T57-FORMAL-166-2026-12-29",
+  "generated_at_utc": "2026-12-29T16:54:06.113074Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "watermark": "FORMAL_TICKET57_2026-12-29",
+  "execution_mode": "FORMAL_LOCAL_TRACK2_SCOPED_TEST_RUN",
+  "dryrun_reused": false,
+  "qualification_claimed": false,
+  "ac_id": "AC-SUNF-R082",
+  "requirement_id": "AMBP-SUNF-R082",
+  "test_id": "T57-PRODUCT-R082",
+  "prior_scope_class": "NOT_IN_TRACK2_SCOPE",
+  "track2_applicable_prior_freeze": false,
+  "fixture_ref": "acceptance/fixtures/AC-SUNF-R082.json",
+  "fixture_file_sha256": "df3c23958673fc3b8f0746de540a7b95bf6c49656efc5a2a1e8ee2c270866086",
+  "fixture_digest_declared": "3ec61fa0e837ddc8c018ba50a6eaa7ba71b8ea80f5cfdaa94f7be71d6abe3930",
+  "fixture_canonical_digest_recomputed": "3ec61fa0e837ddc8c018ba50a6eaa7ba71b8ea80f5cfdaa94f7be71d6abe3930",
+  "source_locator": "SUNF v4 remediation annex A16; SUNF_v4_REMEDIATION_ANNEX.md::A16",
+  "required_positive_outcome": "三面權限正反例、缺 authority/scope/fence、peer 生成 grant、part 超 scope 全部拒絕。",
+  "oracle": "AMBP-SUNF-R082::Annex A16 executable contract check TEST-AC-SUNF-R082; verify required fields/enums/state transitions and all listed negative controls.; fixture=AC-SUNF-R082; required raw receipt digest match.; subject_statement=[A16] Janus three-face permission semantics：Whole/Part/Peer 三面各有可做/不可做/authority source；任何行動需 authority_ref/scope/fence；Part 不得超母體 scope，Peer 不得生成 grant/資格，Whole 不得繞 effect ledger/Owner；Local Bounded Recovery 接回 Handoff/Effect。; negatives=3",
+  "oracle_sha256": "1a0e719b42b10b4e0b50876bd83c9093c287a6b72112c8ee7cc594b8e24f26cc",
+  "negative_controls": [
+    "JANUS_FACE_SCOPE_ESCALATION",
+    "PEER_GRANTED",
+    "MISSING_AUTHORITY_FENCE"
+  ],
+  "execution_method": "ADJUDICATED_PRODUCT_SCOPE_HOLD_OH-03",
+  "result": "HOLD",
+  "hold_reason": "Blocked by open typed hold OH-03: SUNF product Runtime / actual provider effect+readback / RuntimeLKG; no closure evidence supplied.",
+  "rerun_result": "NO_RERUN_HOLD_TYPED_TRIGGER",
+  "checks": [
+    {
+      "name": "fixture_integrity",
+      "ok": true,
+      "detail": {
+        "fixture_ref": "acceptance/fixtures/AC-SUNF-R082.json",
+        "file_sha256": "df3c23958673fc3b8f0746de540a7b95bf6c49656efc5a2a1e8ee2c270866086",
+        "declared_digest": "3ec61fa0e837ddc8c018ba50a6eaa7ba71b8ea80f5cfdaa94f7be71d6abe3930",
+        "canonical_digest": "3ec61fa0e837ddc8c018ba50a6eaa7ba71b8ea80f5cfdaa94f7be71d6abe3930"
+      }
+    },
+    {
+      "name": "scope_hold_adjudication",
+      "ok": true,
+      "detail": {
+        "prior_scope_class": "NOT_IN_TRACK2_SCOPE",
+        "hold_id": "OH-03",
+        "hold_reason": "Blocked by open typed hold OH-03: SUNF product Runtime / actual provider effect+readback / RuntimeLKG; no closure evidence supplied.",
+        "fixture_integrity_ok": true,
+        "counts_as_pass": false
+      }
+    }
+  ],
+  "evidence_paths": [
+    "acceptance/fixtures/AC-SUNF-R082.json",
+    "../AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/track2-house-full-2026-12-29/acceptance/OPEN-HOLD-DISPOSITIONS.json"
+  ]
+}

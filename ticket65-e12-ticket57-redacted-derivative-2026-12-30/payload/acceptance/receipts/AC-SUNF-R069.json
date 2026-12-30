@@ -1,0 +1,53 @@
+{
+  "schema": "TICKET57-AC166-FORMAL-RECEIPT/1",
+  "run_id": "T57-FORMAL-166-2026-12-29",
+  "generated_at_utc": "2026-12-29T16:54:06.113074Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "watermark": "FORMAL_TICKET57_2026-12-29",
+  "execution_mode": "FORMAL_LOCAL_TRACK2_SCOPED_TEST_RUN",
+  "dryrun_reused": false,
+  "qualification_claimed": false,
+  "ac_id": "AC-SUNF-R069",
+  "requirement_id": "AMBP-SUNF-R069",
+  "test_id": "T57-AC-033",
+  "prior_scope_class": "TRACK2_APPLICABLE",
+  "track2_applicable_prior_freeze": true,
+  "fixture_ref": "acceptance/fixtures/AC-SUNF-R069.json",
+  "fixture_file_sha256": "94048529977c7d0faafe847ab7701e35a25ff948046f9b1acb2d407dae929aa0",
+  "fixture_digest_declared": "20148b1240198193d1391423cdb5dfe71e72e9d947121126defb00b101253c4e",
+  "fixture_canonical_digest_recomputed": "20148b1240198193d1391423cdb5dfe71e72e9d947121126defb00b101253c4e",
+  "source_locator": "SUNF v4 remediation annex A3; SUNF_v4_REMEDIATION_ANNEX.md::A3",
+  "required_positive_outcome": "任一條件 false 即 ineligible；eligible 不被誤寫 grant/accept；QRAE 不可產生新授權。",
+  "oracle": "AMBP-SUNF-R069::Annex A3 executable contract check TEST-AC-SUNF-R069; verify required fields/enums/state transitions and all listed negative controls.; fixture=AC-SUNF-R069; required raw receipt digest match.; subject_statement=[A3] QRAE six conditions and separation：Eligible(c)=Need∧Compatible∧Qualified∧Trusted∧PolicyAllows∧ResourceFeasible；Eligible⇏Authorized⇏Accepted；QRAE 是 derived view，不得成為新 controller/grant API。; negatives=3",
+  "oracle_sha256": "0cb4b4584aa182493e246f9e76dde92d45fbf550b099cad9f219ad83171ca556",
+  "negative_controls": [
+    "QRAE_CONDITION_FALSE",
+    "ELIGIBLE_TREATED_AS_GRANT",
+    "QRAE_PARALLEL_CONTROLLER"
+  ],
+  "execution_method": "FORMAL_LOCAL_TRACK2_SCOPED_TEST:T57-AC-033",
+  "result": "PASS",
+  "hold_reason": "",
+  "rerun_result": "PASS_FIRST_FORMAL_RUN:2026-12-29T16:54:06.113074Z",
+  "checks": [
+    {
+      "name": "T57-AC-033",
+      "ok": true,
+      "detail": {
+        "g4_all_met": false,
+        "implementation_proven": false,
+        "runtime_consumption_allowed": false,
+        "negative_probes": [
+          {
+            "name": "eligibility_creates_grant",
+            "rejected": true
+          }
+        ]
+      }
+    }
+  ],
+  "evidence_paths": [
+    "../AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/track2-dual-promotion-amendment-2026-12-29/labels/G4-LABELS.json"
+  ]
+}

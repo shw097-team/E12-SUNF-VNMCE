@@ -1,0 +1,57 @@
+{
+  "schema": "TICKET57-AC166-FORMAL-RECEIPT/1",
+  "run_id": "T57-FORMAL-166-2026-12-29",
+  "generated_at_utc": "2026-12-29T16:54:06.113074Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "watermark": "FORMAL_TICKET57_2026-12-29",
+  "execution_mode": "FORMAL_LOCAL_TRACK2_SCOPED_TEST_RUN",
+  "dryrun_reused": false,
+  "qualification_claimed": false,
+  "ac_id": "AC-E12-R021",
+  "requirement_id": "AMBP-E12-R021",
+  "test_id": "T57-AC-005",
+  "prior_scope_class": "TRACK2_APPLICABLE",
+  "track2_applicable_prior_freeze": true,
+  "fixture_ref": "acceptance/fixtures/AC-E12-R021.json",
+  "fixture_file_sha256": "9b19a5c5042d48fce4fb2ae5ad3e3e2223e24690369cfc1ff8072b73e6f6b5c1",
+  "fixture_digest_declared": "5df27213f21571ec64ba321510646c76cd69ac849aceadf1771b4885f1bc5316",
+  "fixture_canonical_digest_recomputed": "5df27213f21571ec64ba321510646c76cd69ac849aceadf1771b4885f1bc5316",
+  "source_locator": "source/E12-CRE V2.0 x E12-KAF_討論.md；source/SUNF-VNMCE V2.0-HMGF_討論.md；AES_CKRS_LOOP_GLOBAL_UPGRADE_2026-12-23/deliverables/exports/CANONICAL_PLAN_E12_SUNF_V2_UPGRADED.md",
+  "required_positive_outcome": "獨立保證必須分離 provenance／independence／semantic_alignment／challenge 四軸、exact-set 與 fresh context；不得以平均分或作者自簽替代。；驗收：strict contract/正例/缺欄/錯型/越權負例成立，未實作前 NOT_RUN。",
+  "oracle": "AMBP-E12-R021::contract-conformance + negative-control-errors(MISSING_REQUIRED_FIELD::獨立保證必須分離 契約負例, TYPE_INVALID::provenance 契約負例, UNKNOWN_FIELD::independence 契約負例); fixture=AC-E12-R021; raw PASS only.; subject_statement=獨立保證必須分離 provenance／independence／semantic_alignment／challenge 四軸、exact-set 與 fresh context；不得以平均分或作者自簽替代。; negatives=5",
+  "oracle_sha256": "fbddd8492c787d6f296105f08cb87438e8384bdef9fb6e759afbddf90085cb55",
+  "negative_controls": [
+    "MISSING_REQUIRED_FIELD",
+    "TYPE_INVALID",
+    "UNKNOWN_FIELD",
+    "CLAIM_UPGRADE_REJECTED",
+    "AUTHORITY_WRITER_REJECTED"
+  ],
+  "execution_method": "FORMAL_LOCAL_TRACK2_SCOPED_TEST:T57-AC-005",
+  "result": "PASS",
+  "hold_reason": "",
+  "rerun_result": "PASS_FIRST_FORMAL_RUN:2026-12-29T16:54:06.113074Z",
+  "checks": [
+    {
+      "name": "T57-AC-005",
+      "ok": true,
+      "detail": {
+        "g4_second_seat_blocking": 0,
+        "g4_axes": [
+          "challenge",
+          "independence",
+          "provenance",
+          "semantic_alignment"
+        ],
+        "prior_track2_second_seat": "ACCEPT",
+        "same_model_bounded": true,
+        "cross_family_independent": false
+      }
+    }
+  ],
+  "evidence_paths": [
+    "g4/G4-SECOND-SEAT-REVIEW.json",
+    "../AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/track2-house-full-2026-12-29/review/INDEPENDENT-SECOND-SEAT-REVIEW.json"
+  ]
+}

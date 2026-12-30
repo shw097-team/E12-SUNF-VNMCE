@@ -1,0 +1,96 @@
+{
+  "schema": "TICKET57-G4-STRONG-ANCHOR-CRITERIA-FREEZE/1",
+  "criteria_id": "G4-T57-STRONG-ANCHOR/1",
+  "frozen_at_utc": "2026-12-29T15:20:00Z",
+  "frozen_before_search": true,
+  "prior_standard_forward_carry": {
+    "source": "track2-house-full-2026-12-29/g4/G4-DISPOSITION-V4.json (existing truth baseline)",
+    "strict_search_window": "2026-11-01..2026-12-29 inclusive",
+    "source_types_admissible": [
+      "T1 peer-reviewed paper / independent measurement",
+      "T2 final standard or official normative documentation",
+      "independent implementation at pinned commit/tag with commit/version in-window and current content hash"
+    ],
+    "inadmissible": [
+      "arXiv/Zenodo/Figshare/SSRN/preprint",
+      "individual Internet-Draft / non-final draft",
+      "undated page or blog",
+      "community prototype or self-evaluation"
+    ],
+    "do_not_relax": true,
+    "note": "Ticket57 does not relax the prior frozen G4 standard; it adds the per-claim locator/quote/hash/derivation/responsible-party and three-layer requirements on top of it."
+  },
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "scope": {
+    "mechanisms_re_evaluated": [
+      "permit_interception",
+      "effect_reconciliation"
+    ],
+    "mechanisms_not_re_judged": [
+      "delegation_decay",
+      "evolution_eligibility"
+    ],
+    "note": "Only the two currently DESIGN_ONLY mechanisms are re-evaluated. The two existing reference-only mechanisms are not re-judged and must not be cited as implementation-proven."
+  },
+  "starting_account": {
+    "g4_denominator": 4,
+    "reference_only_active_start": 2,
+    "excluded_design_only_start": 2,
+    "start_metric": "2/4",
+    "all_met_start": false,
+    "rule": "G4 starts at 2/4; denominator stays 4; exclusion of unanchored mechanisms NEVER counts as all_met."
+  },
+  "core_claim_sources_internal": {
+    "permit_interception": {
+      "candidate_ref": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\SWNF GENIE_Workspace\\gen1\\artifacts\\e12\\candidates\\CAND-E12-PERMIT-INTERCEPTION-001.json",
+      "claims": [
+        {"id": "PI-1", "statement": "任何受管制效果在執行前必須有合法 ExecutionGrant；缺失或失效即拒絕。", "locator": "source/E12-CRE V2.0 x E12-KAF_討論.md:L1148-L1149"},
+        {"id": "PI-2", "statement": "執行准入責任分離：ExecutionGrant ↔ ONE ECP/Native PEP 執行准入；租約/工具資格不得冒充產品執行授權。", "locator": "source/E12-CRE V2.0 x E12-KAF_討論.md:L1364-L1378"},
+        {"id": "PI-3", "statement": "負向：Grant 過期或 Scope 不一致必須 DENY；Runtime 未授權不得作用；TQAEP 拒絕不可 ACTIVE。", "locator": "source/E12-CRE V2.0 x E12-KAF_討論.md:L1632-L1647"},
+        {"id": "PI-4", "statement": "預授權須有 Scope、期限、資源限制、允許效果、停止條件；擴張回 Owner。", "locator": "source/E12-CRE V2.0 x E12-KAF_討論.md:L2575-L2587"}
+      ]
+    },
+    "effect_reconciliation": {
+      "candidate_ref": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\SWNF GENIE_Workspace\\gen1\\artifacts\\e12\\candidates\\CAND-E12-EFFECT-RECONCILIATION-001.json",
+      "claims": [
+        {"id": "ER-1", "statement": "未通過准入的作用不得進入正式執行；運行中不明效果進入 UNKNOWN_EFFECT 對帳，不得假定失敗自動重做。", "locator": "source/12-EDD × HY-LTK × SUNF-VNMCE/12-EDD × HY-LTK × SUNF-VNMCE_全域工程整合藍圖.md:L1242-L1244"},
+        {"id": "ER-2", "statement": "Admit(a, X_t) 條件：Authorized ∧ Ready ∧ ResourceSafe ∧ PolicyValid ∧ Fresh ∧ Bounded。", "locator": "source/12-EDD × HY-LTK × SUNF-VNMCE/12-EDD × HY-LTK × SUNF-VNMCE_全域工程整合藍圖.md:L1230-L1241"},
+        {"id": "ER-3", "statement": "未收成功回報先記錄意圖與 idempotency key，重啟後核對效果；未對帳停止重試。", "locator": "source/12-EDD × HY-LTK × SUNF-VNMCE/12-EDD × HY-LTK × SUNF-VNMCE_全域工程整合藍圖.md:L1275-L1283"},
+        {"id": "ER-4", "statement": "Target Readback、Effect Receipt、獨立驗收；每次作用核對 grant/scope/fence；Deadline/Budget/Stop。", "locator": "source/12-EDD × HY-LTK × SUNF-VNMCE/12-EDD × HY-LTK × SUNF-VNMCE_全域工程整合藍圖.md:L1268-L1270"}
+      ]
+    }
+  },
+  "strong_anchor_definition": [
+    "Source class must be a primary source with identified responsible party and version/date (final standard/specification, official normative documentation, peer-reviewed publication) OR an independent implementation with pinned repository tag/commit and file-level locator. Undated rolling pages, marketing pages, preprints, community blogs, self-evaluations, or bare name matches do not qualify.",
+    "The anchor must bind the core mechanism dynamics, not merely share a name, term, acronym, or high-level domain. A source that only uses words like policy enforcement point, reconciliation, or idempotency without describing the pre-effect interception/reconciliation dynamics is rejected.",
+    "Each core claim must have: original-source locator, verbatim quotation, version/tag/commit plus content hash, explicit derivation activity showing how the quotation supports the claim, and responsible party. Claims not anchored must be listed as residual.",
+    "Three-layer verification: (1) STRUCTURAL: provenance, responsible party, primary/independent-implementation status, exact locator and raw bytes hash; (2) RESOLVABILITY: locator/URL/version resolves and archived raw bytes are preserved and rehashable; (3) SEMANTIC: quotation entails the asserted mechanism dynamics, counterchecks considered, and no name-only or overbroad inference.",
+    "Independent implementation must expose the mechanism in executable code or pinned official behavior documentation, and the quote must identify the enforcement/reconciliation path, not just a module name.",
+    "Reference-only strong anchor is NOT E12 implementation proof, runtime qualification, formal qualification, or permission to promote to runtime. All claims remain TEST_ENV_ONLY/DESIGN_ONLY/non-runtime unless a later Owner action explicitly changes it."
+  ],
+  "blocking_rules": [
+    "NAME_CARRYOVER_WITHOUT_DYNAMICS",
+    "STANDARD_RELAXATION_TO_FORCE_PASS",
+    "NO_PER_CLAIM_LOCATOR_OR_QUOTE",
+    "NO_VERSION_OR_HASH_OR_RESPONSIBLE_PARTY",
+    "UNDATED_ROLLING_DOC_OR_PREPRINT_AS_STRONG_ANCHOR",
+    "IMPLEMENTATION_ANCHOR_CLAIMED_AS_E12_IMPLEMENTATION_PROOF",
+    "EXCLUSION_STYLE_ALL_MET",
+    "REFERENCE_ONLY_TO_RUNTIME_PROMOTION"
+  ],
+  "fallback_rule": "If a mechanism has no qualifying strong anchor, it remains DESIGN_ONLY, is explicitly excluded from dual promotion, and receives an updated typed trigger with owner, unlock condition, and rerun evidence; this does not block ticket closure but blocks any promotion/implementation-proven claim.",
+  "output_required": {
+    "per_mechanism": [
+      "search_queries",
+      "raw_source_paths_and_sha256",
+      "candidate_adjudications",
+      "per_claim_mapping",
+      "structural_resolvability_semantic_results",
+      "counterchecks",
+      "second_seat_review",
+      "claim_ceiling",
+      "typed_trigger"
+    ]
+  }
+}

@@ -1,0 +1,152 @@
+{
+  "schema": "TICKET57-G4-SECOND-SEAT-REVIEW-RAW/1",
+  "seat_note": "Verbatim reviewer output captured from a fresh-context native sub-agent (same-model bounded; not cross-family independent). No reviewer content was edited in this raw file.",
+  "reviewer_provenance": {
+    "seat": "票57 G4 第二席",
+    "context": "fresh-context",
+    "fresh_context": true,
+    "same_model_bounded": true,
+    "cross_family_independent": false,
+    "mode": "read-only；未修改任何檔案",
+    "reviewed_directory": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\E12-ROUND2-TICKET57-2026-12-29\\g4",
+    "reviewed_files": [
+      "G4-CRITERIA-FREEZE.json",
+      "G4-SECOND-SEAT-REVIEW-ROUND1.json",
+      "G4-EVIDENCE-PACKAGE.json",
+      "G4-CANDIDATES.json",
+      "G4-SEARCH-LOG.jsonl"
+    ],
+    "reviewed_sha256": {
+      "G4-CRITERIA-FREEZE.json": "61303e4926a3c5c5186007c93f41291767a237bcad77e07a906b0d44bd71361b",
+      "G4-SECOND-SEAT-REVIEW-ROUND1.json": "aba3e5fc294ade21794741e58d4ef4be5ada8d329fc072e636930dd8f3bba3a5",
+      "G4-EVIDENCE-PACKAGE.json": "307213bd9313336757ce769e4ad15e7b0ac8f4c62f5ed58b4bf803a2199c046f",
+      "G4-CANDIDATES.json": "549d1fc15f5170b248304db24c5cd1d81803a0423df1ea61df7841b887bfb5eb",
+      "G4-SEARCH-LOG.jsonl": "1631a8c4e81760cb9177de00b5233aaf6ea217f72df4df2e19f5377f825a9ccb"
+    }
+  },
+  "same_model_bounded": true,
+  "cross_family_independent": false,
+  "axes": {
+    "provenance": {
+      "status": "PASS",
+      "summary": "全量重算 31 筆證據；MDPI raw exact substring、raw_chars 範圍、match positions、raw SHA-256、quote hashes 均可重算相符；5 筆文字行定位亦逐字相符。",
+      "checks": {
+        "declared_criteria_sha256_matches_actual": true,
+        "declared_search_log_sha256_matches_actual": true,
+        "source_raw_files_checked": 7,
+        "source_raw_sha256_or_size_failures": 0,
+        "unique_evidence_raw_anchors": 6,
+        "evidence_entries_checked": 31,
+        "evidence_raw_sha256_matches": "31/31",
+        "mdpi_html_evidence_entries": 26,
+        "mdpi_raw_quote_exact_in_decoded_raw_text": "26/26",
+        "mdpi_raw_quote_exact_utf8_bytes_found_in_raw_bytes": "26/26",
+        "mdpi_raw_chars_slice_equals_raw_quote_exact": "26/26",
+        "mdpi_raw_match_count_and_positions_match_all_occurrences": "26/26",
+        "mdpi_raw_match_count_value": 2,
+        "text_line_evidence_entries": 5,
+        "text_line_locator_and_quote_exact": "5/5",
+        "quote_sha256_matches_intended_payload": "31/31",
+        "mdpi_visible_quote_sha256_matches_normalized_quote": "26/26",
+        "criteria_and_search_log_hashes_consistent_with_package": true,
+        "k8s_ext_commit": "6a9c1aa8151886180ba9989cc8591ce513b15030",
+        "k8s_ext_author_date": "2026-10-31T20:23:27Z",
+        "k8s_ext_committer_date": "2026-10-31T20:23:27Z",
+        "accepted_pinned_commits_in_window": {
+          "K8S-ADMISSION-DOCS-2026-11-26": "author 2026-11-26T10:24:03Z; committer 2026-12-03T02:15:44Z",
+          "ENVOY-EXTAUTHZ-DOCS-2026-12-07": "2026-12-07T13:57:10Z",
+          "TEMPORAL-ACTIVITY-EXEC-2026-11-19": "2026-11-19T23:26:21Z"
+        }
+      }
+    },
+    "independence": {
+      "status": "BOUNDED_NON_CROSS_FAMILY",
+      "summary": "本席為 fresh-context、same-model bounded 第二席，不宣稱跨家族獨立稽核。外部證據來源為第三方 T1/T2，但此點不等於跨家族審查獨立性；ER-4 僅宣稱程序性 read-only separation，不宣稱不同代理或組織獨立。",
+      "reviewer_cross_family_independent": false,
+      "er4_source_wording_check": "原文明確區分 procedural separation 與 organizational/distinct-agent independence；修正後描述與原文相符。",
+      "blocking": false
+    },
+    "semantic_alignment": {
+      "status": "PASS_FOR_FINAL_DOWNGRADED_DISPOSITION",
+      "summary": "現行封包已將兩個機制都維持 NO_STRONG_ANCHOR_DESIGN_ONLY；所有 claim 均標示 partial/countercheck 並保留 residual，未宣稱完整 coverage 或強錨升級。",
+      "mechanism_final_statuses": {
+        "permit_interception": "NO_STRONG_ANCHOR_DESIGN_ONLY",
+        "effect_reconciliation": "NO_STRONG_ANCHOR_DESIGN_ONLY"
+      },
+      "all_claim_semantics_partial_or_countercheck": true,
+      "semantic_layer_status_both_mechanisms": "PARTIAL_CORE_NOT_FULL",
+      "k8s_ext_absent_from_claims_and_accepted_sources": true,
+      "k8s_ext_listed_rejected": true,
+      "k8s_ext_correction_logged": true,
+      "er4_procedural_wording_corrected": true,
+      "no_upgrade_claim_found": true,
+      "no_all_met_claim_found": true,
+      "no_implementation_proof_or_runtime_claim_found": true,
+      "blocking": false
+    },
+    "challenge": {
+      "status": "NO_BLOCKING_FOUND",
+      "summary": "全量而非抽樣重算；嘗試以 raw bytes、Unicode character offset、hash 重算、commit 日期、來源使用清單與正向宣稱掃描反駁，未發現足以否定降級 DESIGN_ONLY 最終處置的 blocking 或超標。",
+      "tests_performed": [
+        "全量 31/31 證據 raw_sha256 與 raw quote 重算",
+        "26/26 MDPI raw_quote_exact 對 UTF-8 解碼字元切片與 raw bytes 雙重比對",
+        "26/26 raw_match_count/raw_match_positions 全 occurrence 比對",
+        "26/26 raw/visible quote hash 與 5/5 line quote hash 重算",
+        "K8s EXT commit 原始回應日期核對及 accepted/evidence 使用排查",
+        "ER-4 原文上下文核對，確認 procedural read-only separation 表述",
+        "掃描 upgrade、all_met=true、implementation_proven、runtime promotion、cross-family/agent independence 等正向宣稱"
+      ],
+      "scope_not_rejudged": [
+        "delegation_decay",
+        "evolution_eligibility"
+      ]
+    }
+  },
+  "final_disposition_check": {
+    "permit_interception_final_proposed_status": "NO_STRONG_ANCHOR_DESIGN_ONLY",
+    "effect_reconciliation_final_proposed_status": "NO_STRONG_ANCHOR_DESIGN_ONLY",
+    "mechanism_claim_ceiling": "DESIGN_ONLY",
+    "top_level_declared_claim_ceiling": "DESIGN_ONLY",
+    "top_level_claim_ceiling": "TEST_ENV_ONLY",
+    "g4_denominator": 4,
+    "g4_start_metric": "2/4",
+    "g4_effective_metric": "2/4",
+    "reference_only_active_start": 2,
+    "effective_reference_only_active": 2,
+    "effective_design_only": 2,
+    "second_seat_accepted_new_reference_only_candidates": 0,
+    "all_met": false,
+    "implementation_proven": false,
+    "implementation_proven_count": 0,
+    "dual_promotion_allowed": false,
+    "runtime_consumption_allowed": false,
+    "k8s_ext_rejected": true,
+    "k8s_ext_used_as_evidence": false,
+    "search_log_correction_appended": true,
+    "er4_procedural_wording_corrected": true,
+    "upgrade_claimed": false,
+    "all_met_claimed": false,
+    "implementation_proof_or_runtime_claimed": false
+  },
+  "blocking_count": 0,
+  "blocking_findings": [],
+  "advisories": [
+    {
+      "id": "ADV-QUOTE-HASH-LABEL",
+      "severity": "non_blocking",
+      "area": "provenance/quote_hash_naming",
+      "finding": "26 筆 HTML 證據中，quote_sha256 實際對 raw_quote_exact 計算，visible_quote_sha256 才是對正規化可見 quote 計算。4 筆含 &nbsp; 的 Governed 引文（PI-1、PI-4、ER-1、ER-2）若直接以 quote_sha256 對 quote 欄位重算會看似不符；改以 raw_quote_exact 重算為 26/26 相符，visible_quote_sha256 對 quote 亦為 26/26 相符。",
+      "impact": "不影響證據完整性或降級處置，但缺乏 schema 註記時可能造成自動稽核器誤判。",
+      "recommendation": "後續版本明列 raw/visible hash 定義，或將欄位命名為 raw_quote_sha256 與 visible_quote_sha256。"
+    },
+    {
+      "id": "ADV-CEILING-LABEL",
+      "severity": "non_blocking",
+      "area": "claim_ceiling_labeling",
+      "finding": "封包頂層同時存在 claim_ceiling=TEST_ENV_ONLY 與 declared_claim_ceiling=DESIGN_ONLY；兩個機制的 claim_ceiling 均為 DESIGN_ONLY，且未宣稱 runtime 或 implementation proof。",
+      "impact": "現行內容無超標，僅欄位語意可能讓讀者誤將 TEST_ENV_ONLY 理解為目前實際宣稱。",
+      "recommendation": "後續保留註解，明確標示 TEST_ENV_ONLY 僅為凍結上限，現行實際宣告為 DESIGN_ONLY。"
+    }
+  ],
+  "verdict": "ACCEPT_FINAL_DOWNGRADED_DISPOSITION"
+}

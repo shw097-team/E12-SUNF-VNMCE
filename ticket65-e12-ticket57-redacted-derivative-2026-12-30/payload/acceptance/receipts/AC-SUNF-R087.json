@@ -1,0 +1,51 @@
+{
+  "schema": "TICKET57-AC166-FORMAL-RECEIPT/1",
+  "run_id": "T57-FORMAL-166-2026-12-29",
+  "generated_at_utc": "2026-12-29T16:54:06.113074Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "watermark": "FORMAL_TICKET57_2026-12-29",
+  "execution_mode": "FORMAL_LOCAL_TRACK2_SCOPED_TEST_RUN",
+  "dryrun_reused": false,
+  "qualification_claimed": false,
+  "ac_id": "AC-SUNF-R087",
+  "requirement_id": "AMBP-SUNF-R087",
+  "test_id": "T57-AC-034",
+  "prior_scope_class": "TRACK2_APPLICABLE",
+  "track2_applicable_prior_freeze": true,
+  "fixture_ref": "acceptance/fixtures/AC-SUNF-R087.json",
+  "fixture_file_sha256": "6f239760705c101e4b5495273125e331ef010220ab7f8f11482cfbaf9906060e",
+  "fixture_digest_declared": "a4df6ef981f2f1bc968f19ffc568be94949d78dc5f83c6348076ceb49e4f7ce8",
+  "fixture_canonical_digest_recomputed": "a4df6ef981f2f1bc968f19ffc568be94949d78dc5f83c6348076ceb49e4f7ce8",
+  "source_locator": "SUNF v4 remediation annex A21; SUNF_v4_REMEDIATION_ANNEX.md::A21",
+  "required_positive_outcome": "來源/tree digest 改變或舊 receipt 重用即 STALE_SOURCE；不同 variant 不得互比。",
+  "oracle": "AMBP-SUNF-R087::Annex A21 executable contract check TEST-AC-SUNF-R087; verify required fields/enums/state transitions and all listed negative controls.; fixture=AC-SUNF-R087; required raw receipt digest match.; subject_statement=[A21] Snapshot validity and external drift：可變來源需 snapshot_id/as_of/bytes/lines/SHA 與 tree variant；current receipt 只認本輪；mutable source/live plugin drift→STALE_SOURCE；不得沿用舊 PASS；AES/CKRS/Compiler/FDE live version/doctor/tree 需重讀或 fail-closed。; negatives=3",
+  "oracle_sha256": "2205f485331c14ec0a29e13e596ebd54240c154a2a6feb9ccff3599535046dbd",
+  "negative_controls": [
+    "STALE_SOURCE",
+    "RECEIPT_REUSE_AFTER_DRIFT",
+    "TREE_VARIANT_MISMATCH"
+  ],
+  "execution_method": "FORMAL_LOCAL_TRACK2_SCOPED_TEST:T57-AC-034",
+  "result": "PASS",
+  "hold_reason": "",
+  "rerun_result": "PASS_FIRST_FORMAL_RUN:2026-12-29T16:54:06.113074Z",
+  "checks": [
+    {
+      "name": "T57-AC-034",
+      "ok": true,
+      "detail": {
+        "baseline_pack_verified": true,
+        "stale_conflicts_registered": true,
+        "negative_probe": {
+          "stale": true
+        },
+        "dryrun_reused_as_formal": false
+      }
+    }
+  ],
+  "evidence_paths": [
+    "preflight/TRUTH-LAYER-BASELINE.json",
+    "acceptance/DRYRUN-WATERMARK-SEPARATION.json"
+  ]
+}

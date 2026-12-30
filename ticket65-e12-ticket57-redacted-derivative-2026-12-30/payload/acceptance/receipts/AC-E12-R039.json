@@ -1,0 +1,61 @@
+{
+  "schema": "TICKET57-AC166-FORMAL-RECEIPT/1",
+  "run_id": "T57-FORMAL-166-2026-12-29",
+  "generated_at_utc": "2026-12-29T16:54:06.113074Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "watermark": "FORMAL_TICKET57_2026-12-29",
+  "execution_mode": "FORMAL_LOCAL_TRACK2_SCOPED_TEST_RUN",
+  "dryrun_reused": false,
+  "qualification_claimed": false,
+  "ac_id": "AC-E12-R039",
+  "requirement_id": "AMBP-E12-R039",
+  "test_id": "T57-PRODUCT-R039",
+  "prior_scope_class": "NOT_IN_TRACK2_SCOPE",
+  "track2_applicable_prior_freeze": false,
+  "fixture_ref": "acceptance/fixtures/AC-E12-R039.json",
+  "fixture_file_sha256": "3292756c41203e60f5b11a3d33d53bca19ea34d7cf60f286e502e2c88f8a969e",
+  "fixture_digest_declared": "287f00104a724f88b0fbe58a82e1a134fc9e36e86f63dfaabd18e762963f9732",
+  "fixture_canonical_digest_recomputed": "287f00104a724f88b0fbe58a82e1a134fc9e36e86f63dfaabd18e762963f9732",
+  "source_locator": "global-integration-audit-2026-12-25/deliverables/remediation/requirements_remediated.json#/requirements/REQ-GAUD-005",
+  "required_positive_outcome": "補丁需求 REQ-GAUD-005 有 requirement→WP→acceptance→oracle→rollback 全鏈、negative test 與 regression receipt。；上游 criterion=98 raw gaps have unified disposition",
+  "oracle": "REQ-GAUD-005::requirement-WP-AC-oracle-regression; fixture=AC-E12-R039; missing link or NOT_RUN => HOLD.; subject_statement=所有 lane gaps 合併為單一 ledger，逐筆 disposition、root cause、oracle、residual hold。; negatives=4",
+  "oracle_sha256": "dbeba25ff2b5bb51d95fe4fa86776bd69860c82942c5f429e3511ba5dfabab37",
+  "negative_controls": [
+    "TRACEABILITY_LINK_MISSING",
+    "REQUIREMENT_NOT_VERBATIM",
+    "REGRESSION_NOT_RUN",
+    "CLAIM_UPGRADE_REJECTED"
+  ],
+  "execution_method": "ADJUDICATED_PRODUCT_SCOPE_NOT_RUN",
+  "result": "NOT_RUN",
+  "hold_reason": "Prior non-Track2-scope product clause; no executable harness in this TEST_ENV_ONLY ticket; retained in 166 denominator and not counted PASS.",
+  "rerun_result": "NO_RERUN_NO_EXECUTABLE_SCOPE",
+  "checks": [
+    {
+      "name": "fixture_integrity",
+      "ok": true,
+      "detail": {
+        "fixture_ref": "acceptance/fixtures/AC-E12-R039.json",
+        "file_sha256": "3292756c41203e60f5b11a3d33d53bca19ea34d7cf60f286e502e2c88f8a969e",
+        "declared_digest": "287f00104a724f88b0fbe58a82e1a134fc9e36e86f63dfaabd18e762963f9732",
+        "canonical_digest": "287f00104a724f88b0fbe58a82e1a134fc9e36e86f63dfaabd18e762963f9732"
+      }
+    },
+    {
+      "name": "scope_hold_adjudication",
+      "ok": true,
+      "detail": {
+        "prior_scope_class": "NOT_IN_TRACK2_SCOPE",
+        "hold_id": null,
+        "hold_reason": "Prior non-Track2-scope product clause; no executable harness in this TEST_ENV_ONLY ticket; retained in 166 denominator and not counted PASS.",
+        "fixture_integrity_ok": true,
+        "counts_as_pass": false
+      }
+    }
+  ],
+  "evidence_paths": [
+    "acceptance/fixtures/AC-E12-R039.json",
+    "../AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/track2-house-full-2026-12-29/acceptance/OPEN-HOLD-DISPOSITIONS.json"
+  ]
+}

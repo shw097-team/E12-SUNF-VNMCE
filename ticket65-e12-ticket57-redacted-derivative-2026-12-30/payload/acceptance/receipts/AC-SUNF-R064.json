@@ -1,0 +1,61 @@
+{
+  "schema": "TICKET57-AC166-FORMAL-RECEIPT/1",
+  "run_id": "T57-FORMAL-166-2026-12-29",
+  "generated_at_utc": "2026-12-29T16:54:06.113074Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "watermark": "FORMAL_TICKET57_2026-12-29",
+  "execution_mode": "FORMAL_LOCAL_TRACK2_SCOPED_TEST_RUN",
+  "dryrun_reused": false,
+  "qualification_claimed": false,
+  "ac_id": "AC-SUNF-R064",
+  "requirement_id": "AMBP-SUNF-R064",
+  "test_id": "T57-PRODUCT-R064",
+  "prior_scope_class": "NOT_IN_TRACK2_SCOPE",
+  "track2_applicable_prior_freeze": false,
+  "fixture_ref": "acceptance/fixtures/AC-SUNF-R064.json",
+  "fixture_file_sha256": "967ed7f2614554ca263501aca662b95bd30615d476a8062bac3c52800d985ef8",
+  "fixture_digest_declared": "d3b972d70901d3807b4ff0d4d94c3e3d5ce0fe8074ee9afb6694940666a8660f",
+  "fixture_canonical_digest_recomputed": "d3b972d70901d3807b4ff0d4d94c3e3d5ce0fe8074ee9afb6694940666a8660f",
+  "source_locator": "source/SUNF-VNMCE V2.0-HMGF_討論.md L14573；SUNF v4 §2.6/§4.6",
+  "required_positive_outcome": "普通任務 RSI 修改核心被拒；Architecture Proposal 只可為候選且需 Owner/ADR/獨立審查。",
+  "oracle": "AMBP-SUNF-R064::Deterministic gate TEST-064 maps to 'CORE_PROPOSAL_GOVERNANCE'; all conjuncts exact bool true AND negative controls reject.; fixture=AC-SUNF-R064; required raw receipt digest match.; subject_statement=Holon 核心提案分權：Holon 可提出 Architecture Proposal，但普通任務 RSI 權限不可直接修改核心；核心變更需 Owner 批准、獨立 review、回滾與版本 lineage。; negatives=4",
+  "oracle_sha256": "d9ea7f8a3a1b9e484ab99f53f8298c2048fee44261babc4b166d28c7608fff75",
+  "negative_controls": [
+    "CORE_PROPOSAL_GOVERNANCE_VIOLATION",
+    "INDEPENDENT_REVIEW_REQUIRED",
+    "SCOPE_VIOLATION",
+    "CLAIM_UPGRADE_REJECTED"
+  ],
+  "execution_method": "ADJUDICATED_PRODUCT_SCOPE_HOLD_OH-03",
+  "result": "HOLD",
+  "hold_reason": "Blocked by open typed hold OH-03: SUNF product Runtime / actual provider effect+readback / RuntimeLKG; no closure evidence supplied.",
+  "rerun_result": "NO_RERUN_HOLD_TYPED_TRIGGER",
+  "checks": [
+    {
+      "name": "fixture_integrity",
+      "ok": true,
+      "detail": {
+        "fixture_ref": "acceptance/fixtures/AC-SUNF-R064.json",
+        "file_sha256": "967ed7f2614554ca263501aca662b95bd30615d476a8062bac3c52800d985ef8",
+        "declared_digest": "d3b972d70901d3807b4ff0d4d94c3e3d5ce0fe8074ee9afb6694940666a8660f",
+        "canonical_digest": "d3b972d70901d3807b4ff0d4d94c3e3d5ce0fe8074ee9afb6694940666a8660f"
+      }
+    },
+    {
+      "name": "scope_hold_adjudication",
+      "ok": true,
+      "detail": {
+        "prior_scope_class": "NOT_IN_TRACK2_SCOPE",
+        "hold_id": "OH-03",
+        "hold_reason": "Blocked by open typed hold OH-03: SUNF product Runtime / actual provider effect+readback / RuntimeLKG; no closure evidence supplied.",
+        "fixture_integrity_ok": true,
+        "counts_as_pass": false
+      }
+    }
+  ],
+  "evidence_paths": [
+    "acceptance/fixtures/AC-SUNF-R064.json",
+    "../AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/track2-house-full-2026-12-29/acceptance/OPEN-HOLD-DISPOSITIONS.json"
+  ]
+}

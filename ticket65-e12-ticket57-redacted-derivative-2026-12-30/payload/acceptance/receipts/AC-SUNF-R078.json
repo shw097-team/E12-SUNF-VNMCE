@@ -1,0 +1,60 @@
+{
+  "schema": "TICKET57-AC166-FORMAL-RECEIPT/1",
+  "run_id": "T57-FORMAL-166-2026-12-29",
+  "generated_at_utc": "2026-12-29T16:54:06.113074Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "watermark": "FORMAL_TICKET57_2026-12-29",
+  "execution_mode": "FORMAL_LOCAL_TRACK2_SCOPED_TEST_RUN",
+  "dryrun_reused": false,
+  "qualification_claimed": false,
+  "ac_id": "AC-SUNF-R078",
+  "requirement_id": "AMBP-SUNF-R078",
+  "test_id": "T57-PRODUCT-R078",
+  "prior_scope_class": "NOT_IN_TRACK2_SCOPE",
+  "track2_applicable_prior_freeze": false,
+  "fixture_ref": "acceptance/fixtures/AC-SUNF-R078.json",
+  "fixture_file_sha256": "769629547c50c8e03e8c1d0c2d59dfa26cdc29d2e2f16e7684252bd75a2e881d",
+  "fixture_digest_declared": "3583c40276bed09fd0a59858d639b85669cda768ee70359d83f98dcc884d962c",
+  "fixture_canonical_digest_recomputed": "3583c40276bed09fd0a59858d639b85669cda768ee70359d83f98dcc884d962c",
+  "source_locator": "SUNF v4 remediation annex A12; SUNF_v4_REMEDIATION_ANNEX.md::A12",
+  "required_positive_outcome": "20 列、決策/狀態/owner/reconciles_to 與上游完整一致；缺任一列或 AD15/19/20 非 OWNER_HOLD 即失敗。",
+  "oracle": "AMBP-SUNF-R078::Annex A12 executable contract check TEST-AC-SUNF-R078; verify required fields/enums/state transitions and all listed negative controls.; fixture=AC-SUNF-R078; required raw receipt digest match.; subject_statement=[A12] Canonical ADR reconciliation：20 個 ADR Domain AD01-AD20 各有 parent/derived_from/decision/reconciles_to/status/owner；AD15/AD19/AD20 authority 變更為 OWNER_HOLD_AUTHORITY；不得把不同 namespace ADR 當新決策。; negatives=3",
+  "oracle_sha256": "1c04c70926f8abe274971d5f806e945a83eea43409dc131fe924a7dbb3b85ac1",
+  "negative_controls": [
+    "ADR_ROW_DROPPED",
+    "ADR_OWNER_HOLD_MISSING",
+    "ADR_FIELD_EMPTY"
+  ],
+  "execution_method": "ADJUDICATED_PRODUCT_SCOPE_HOLD_OH-05",
+  "result": "HOLD",
+  "hold_reason": "Blocked by open typed hold OH-05: Source editions / rights / 11+1 roster / PRIOR namespace; no closure evidence supplied.",
+  "rerun_result": "NO_RERUN_HOLD_TYPED_TRIGGER",
+  "checks": [
+    {
+      "name": "fixture_integrity",
+      "ok": true,
+      "detail": {
+        "fixture_ref": "acceptance/fixtures/AC-SUNF-R078.json",
+        "file_sha256": "769629547c50c8e03e8c1d0c2d59dfa26cdc29d2e2f16e7684252bd75a2e881d",
+        "declared_digest": "3583c40276bed09fd0a59858d639b85669cda768ee70359d83f98dcc884d962c",
+        "canonical_digest": "3583c40276bed09fd0a59858d639b85669cda768ee70359d83f98dcc884d962c"
+      }
+    },
+    {
+      "name": "scope_hold_adjudication",
+      "ok": true,
+      "detail": {
+        "prior_scope_class": "NOT_IN_TRACK2_SCOPE",
+        "hold_id": "OH-05",
+        "hold_reason": "Blocked by open typed hold OH-05: Source editions / rights / 11+1 roster / PRIOR namespace; no closure evidence supplied.",
+        "fixture_integrity_ok": true,
+        "counts_as_pass": false
+      }
+    }
+  ],
+  "evidence_paths": [
+    "acceptance/fixtures/AC-SUNF-R078.json",
+    "../AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/track2-house-full-2026-12-29/acceptance/OPEN-HOLD-DISPOSITIONS.json"
+  ]
+}

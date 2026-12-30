@@ -1,0 +1,61 @@
+{
+  "schema": "TICKET57-AC166-FORMAL-RECEIPT/1",
+  "run_id": "T57-FORMAL-166-2026-12-29",
+  "generated_at_utc": "2026-12-29T16:54:06.113074Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "watermark": "FORMAL_TICKET57_2026-12-29",
+  "execution_mode": "FORMAL_LOCAL_TRACK2_SCOPED_TEST_RUN",
+  "dryrun_reused": false,
+  "qualification_claimed": false,
+  "ac_id": "AC-SUNF-R057",
+  "requirement_id": "AMBP-SUNF-R057",
+  "test_id": "T57-PRODUCT-R057",
+  "prior_scope_class": "NOT_IN_TRACK2_SCOPE",
+  "track2_applicable_prior_freeze": false,
+  "fixture_ref": "acceptance/fixtures/AC-SUNF-R057.json",
+  "fixture_file_sha256": "fd21c56dacda2aa49a30def5162bb41e7f7a2a9a48f0690fa9d41d0c0c8da815",
+  "fixture_digest_declared": "97c5472585140d402df2f8436752e77074d22bb221987407120af54ece1ff61f",
+  "fixture_canonical_digest_recomputed": "97c5472585140d402df2f8436752e77074d22bb221987407120af54ece1ff61f",
+  "source_locator": "SUNF v4 §7.1-§7.6；SUNF_v4_REMEDIATION_ANNEX.md A0、A18",
+  "required_positive_outcome": "任一必要 gate=false、self-review、缺案、skip、stale、foreign receipt 或平均分抵銷皆 FAIL_CLOSED。",
+  "oracle": "AMBP-SUNF-R057::Deterministic gate TEST-057 maps to 'AND_GATE_NEGATIVE'; all conjuncts exact bool true AND negative controls reject.; fixture=AC-SUNF-R057; required raw receipt digest match.; subject_statement=執行准入與獨立保證：AES-EAG 七項硬 AND、AES-IAG exact-set、RRR/ABAR/FSAR、reviewer context ≠ maker、非自審、verify_accept(MISSION) 與 final gate；四軸證據不得平均抵銷。; negatives=4",
+  "oracle_sha256": "9854a7f4f82fec24c77317486810ae8a45899895f7bbf2b9ca14af40829d8f92",
+  "negative_controls": [
+    "AND_GATE_NEGATIVE_VIOLATION",
+    "INDEPENDENT_REVIEW_REQUIRED",
+    "SCOPE_VIOLATION",
+    "CLAIM_UPGRADE_REJECTED"
+  ],
+  "execution_method": "ADJUDICATED_PRODUCT_SCOPE_HOLD_OH-12",
+  "result": "HOLD",
+  "hold_reason": "Blocked by open typed hold OH-12: Mutable external drift / re-snapshot / tree variant attestation; no closure evidence supplied.",
+  "rerun_result": "NO_RERUN_HOLD_TYPED_TRIGGER",
+  "checks": [
+    {
+      "name": "fixture_integrity",
+      "ok": true,
+      "detail": {
+        "fixture_ref": "acceptance/fixtures/AC-SUNF-R057.json",
+        "file_sha256": "fd21c56dacda2aa49a30def5162bb41e7f7a2a9a48f0690fa9d41d0c0c8da815",
+        "declared_digest": "97c5472585140d402df2f8436752e77074d22bb221987407120af54ece1ff61f",
+        "canonical_digest": "97c5472585140d402df2f8436752e77074d22bb221987407120af54ece1ff61f"
+      }
+    },
+    {
+      "name": "scope_hold_adjudication",
+      "ok": true,
+      "detail": {
+        "prior_scope_class": "NOT_IN_TRACK2_SCOPE",
+        "hold_id": "OH-12",
+        "hold_reason": "Blocked by open typed hold OH-12: Mutable external drift / re-snapshot / tree variant attestation; no closure evidence supplied.",
+        "fixture_integrity_ok": true,
+        "counts_as_pass": false
+      }
+    }
+  ],
+  "evidence_paths": [
+    "acceptance/fixtures/AC-SUNF-R057.json",
+    "../AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/track2-house-full-2026-12-29/acceptance/OPEN-HOLD-DISPOSITIONS.json"
+  ]
+}

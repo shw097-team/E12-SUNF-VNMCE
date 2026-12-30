@@ -1,0 +1,291 @@
+{
+  "schema": "TICKET57-G4-THREE-LAYER-VERIFICATION/1",
+  "generated_at_utc": "2026-12-29T16:13:49.267329Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "package_ref": "g4/G4-EVIDENCE-PACKAGE.json",
+  "package_sha256": "307213bd9313336757ce769e4ad15e7b0ac8f4c62f5ed58b4bf803a2199c046f",
+  "criteria_ref": "g4/G4-CRITERIA-FREEZE.json",
+  "criteria_sha256": "61303e4926a3c5c5186007c93f41291767a237bcad77e07a906b0d44bd71361b",
+  "second_seat_ref": "g4/G4-SECOND-SEAT-REVIEW.json",
+  "layer_definition": {
+    "structural": "source has responsible party, venue/date/DOI-or-commit, stored raw bytes, sha256, derivation activity, verbatim quote",
+    "resolvability": "quote resolves to exact raw bytes (raw_chars/raw_quote_exact) or exact text line range in the stored raw file",
+    "semantic": "quote entails the core mechanism claim (not name-only); FULL required for a strong anchor, otherwise PARTIAL_* or COUNTERCHECK"
+  },
+  "raw_files_rechecked": {
+    "raw/DOI-MDPI-GOVERNED-PUB.html": {
+      "sha256_actual": "2b056c7d7fbe1613bfadb476ff01de5162d8f70020fa21a850ac1514410aa181",
+      "bytes": 778043
+    },
+    "raw/DOI-MDPI-PAYMENTS-PUB.html": {
+      "sha256_actual": "681754965b5776f8d0592f7d5f95d0dfe73a40582156f755c68309d621142431",
+      "bytes": 856264
+    },
+    "raw/DOI-MDPI-RUNTIME-ENF-PUB.html": {
+      "sha256_actual": "4a66d0ae37af1e079bf5ef9e6e091479b2fd61fc56c6bb1026672e3d57c0eb91",
+      "bytes": 735606
+    },
+    "raw/PIN-ENVOY-EXTAUTHZ-RAW.txt": {
+      "sha256_actual": "6250107a4d44c4d83b09ba8bc016e946b59bbb08dd9ce459eae556ddd2eeab2b",
+      "bytes": 12883
+    },
+    "raw/PIN-K8S-ADM-RAW.txt": {
+      "sha256_actual": "55327eed1dfcb14612cc77e5b6cdfc35d1865cd8f656858364ea80eb9c3d0fce",
+      "bytes": 44028
+    },
+    "raw/PIN-TEMPORAL-ACTIVITY-EXEC.txt": {
+      "sha256_actual": "2d8d00cf1d96c1e29830f953d5df64123bc9b854acfaadad72f344f6811aa467",
+      "bytes": 13978
+    }
+  },
+  "totals": {
+    "entries_checked": 31,
+    "raw_sha256_ok": 31,
+    "structural_layer_pass": 31,
+    "resolvability_layer_pass": 31,
+    "semantic_full_count": 0
+  },
+  "mechanisms": {
+    "permit_interception": {
+      "proposed_status": "NO_STRONG_ANCHOR_DESIGN_ONLY",
+      "final_status": "NO_STRONG_ANCHOR_DESIGN_ONLY",
+      "claim_ceiling": "DESIGN_ONLY",
+      "implementation_proven": false,
+      "dual_promotion_allowed": false,
+      "claims": [
+        {
+          "claim_id": "PI-1",
+          "statement": "任何受管制效果在執行前必須有合法 ExecutionGrant；缺失或失效即拒絕。",
+          "evidence_count": 6,
+          "structural": {
+            "status": "PASS",
+            "pass": 6,
+            "of": 6
+          },
+          "resolvability": {
+            "status": "PASS",
+            "pass": 6,
+            "of": 6
+          },
+          "semantic": {
+            "status": "PARTIAL_CORE_NOT_FULL",
+            "partial_or_partial_core": 6,
+            "countercheck": 0,
+            "full": 0,
+            "of": 6
+          },
+          "residual": [
+            "exact E12 ExecutionGrant schema/expiry is not anchored"
+          ],
+          "strong_anchor_claim_accepted": false,
+          "claim_acceptance": "PARTIAL_SUPPORT_ONLY_NOT_ACCEPTED_AS_STRONG_ANCHOR"
+        },
+        {
+          "claim_id": "PI-2",
+          "statement": "執行准入責任分離：ExecutionGrant ↔ ONE ECP/Native PEP 執行准入；租約/工具資格不得冒充產品執行授權。",
+          "evidence_count": 4,
+          "structural": {
+            "status": "PASS",
+            "pass": 4,
+            "of": 4
+          },
+          "resolvability": {
+            "status": "PASS",
+            "pass": 4,
+            "of": 4
+          },
+          "semantic": {
+            "status": "PARTIAL_CORE_NOT_FULL",
+            "partial_or_partial_core": 4,
+            "countercheck": 0,
+            "full": 0,
+            "of": 4
+          },
+          "residual": [
+            "LaneLease/Receiver Lease mapping is E12-internal and unanchored externally"
+          ],
+          "strong_anchor_claim_accepted": false,
+          "claim_acceptance": "PARTIAL_SUPPORT_ONLY_NOT_ACCEPTED_AS_STRONG_ANCHOR"
+        },
+        {
+          "claim_id": "PI-3",
+          "statement": "負向：Grant 過期或 Scope 不一致必須 DENY；Runtime 未授權不得作用；TQAEP 拒絕不可 ACTIVE。",
+          "evidence_count": 3,
+          "structural": {
+            "status": "PASS",
+            "pass": 3,
+            "of": 3
+          },
+          "resolvability": {
+            "status": "PASS",
+            "pass": 3,
+            "of": 3
+          },
+          "semantic": {
+            "status": "PARTIAL_CORE_NOT_FULL",
+            "partial_or_partial_core": 3,
+            "countercheck": 0,
+            "full": 0,
+            "of": 3
+          },
+          "residual": [
+            "expired-grant and TQAEP-active semantics are not directly anchored",
+            "scope/out-of-bounds deny and fail-closed enforcement are anchored"
+          ],
+          "strong_anchor_claim_accepted": false,
+          "claim_acceptance": "PARTIAL_SUPPORT_ONLY_NOT_ACCEPTED_AS_STRONG_ANCHOR"
+        },
+        {
+          "claim_id": "PI-4",
+          "statement": "預授權須有 Scope、期限、資源限制、允許效果、停止條件；擴張回 Owner。",
+          "evidence_count": 3,
+          "structural": {
+            "status": "PASS",
+            "pass": 3,
+            "of": 3
+          },
+          "resolvability": {
+            "status": "PASS",
+            "pass": 3,
+            "of": 3
+          },
+          "semantic": {
+            "status": "PARTIAL_CORE_NOT_FULL",
+            "partial_or_partial_core": 3,
+            "countercheck": 0,
+            "full": 0,
+            "of": 3
+          },
+          "residual": [
+            "Owner escalation on expansion is not anchored in external source"
+          ],
+          "strong_anchor_claim_accepted": false,
+          "claim_acceptance": "PARTIAL_SUPPORT_ONLY_NOT_ACCEPTED_AS_STRONG_ANCHOR"
+        }
+      ],
+      "strong_anchor_accepted": false
+    },
+    "effect_reconciliation": {
+      "proposed_status": "NO_STRONG_ANCHOR_DESIGN_ONLY",
+      "final_status": "NO_STRONG_ANCHOR_DESIGN_ONLY",
+      "claim_ceiling": "DESIGN_ONLY",
+      "implementation_proven": false,
+      "dual_promotion_allowed": false,
+      "claims": [
+        {
+          "claim_id": "ER-1",
+          "statement": "未通過准入的作用不得進入正式執行；運行中不明效果進入 UNKNOWN_EFFECT 對帳，不得假定失敗自動重做。",
+          "evidence_count": 5,
+          "structural": {
+            "status": "PASS",
+            "pass": 5,
+            "of": 5
+          },
+          "resolvability": {
+            "status": "PASS",
+            "pass": 5,
+            "of": 5
+          },
+          "semantic": {
+            "status": "PARTIAL_CORE_NOT_FULL",
+            "partial_or_partial_core": 4,
+            "countercheck": 1,
+            "full": 0,
+            "of": 5
+          },
+          "residual": [
+            "exact E12 UNKNOWN_EFFECT state machine and no-auto-retry semantics not anchored by a single in-window primary implementation; anchored through verification-before-acceptance and timeout-retry countercheck"
+          ],
+          "strong_anchor_claim_accepted": false,
+          "claim_acceptance": "PARTIAL_SUPPORT_ONLY_NOT_ACCEPTED_AS_STRONG_ANCHOR"
+        },
+        {
+          "claim_id": "ER-2",
+          "statement": "Admit(a, X_t) 條件：Authorized ∧ Ready ∧ ResourceSafe ∧ PolicyValid ∧ Fresh ∧ Bounded。",
+          "evidence_count": 2,
+          "structural": {
+            "status": "PASS",
+            "pass": 2,
+            "of": 2
+          },
+          "resolvability": {
+            "status": "PASS",
+            "pass": 2,
+            "of": 2
+          },
+          "semantic": {
+            "status": "PARTIAL_CORE_NOT_FULL",
+            "partial_or_partial_core": 2,
+            "countercheck": 0,
+            "full": 0,
+            "of": 2
+          },
+          "residual": [
+            "exact six-predicate formula and Fresh condition unanchored"
+          ],
+          "strong_anchor_claim_accepted": false,
+          "claim_acceptance": "PARTIAL_SUPPORT_ONLY_NOT_ACCEPTED_AS_STRONG_ANCHOR"
+        },
+        {
+          "claim_id": "ER-3",
+          "statement": "未收成功回報先記錄意圖與 idempotency key，重啟後核對效果；未對帳停止重試。",
+          "evidence_count": 4,
+          "structural": {
+            "status": "PASS",
+            "pass": 4,
+            "of": 4
+          },
+          "resolvability": {
+            "status": "PASS",
+            "pass": 4,
+            "of": 4
+          },
+          "semantic": {
+            "status": "PARTIAL_CORE_NOT_FULL",
+            "partial_or_partial_core": 4,
+            "countercheck": 0,
+            "full": 0,
+            "of": 4
+          },
+          "residual": [
+            "sources are peer-reviewed synthesis/controlled study; no in-window independent implementation anchoring exact E12 stop-retry state machine"
+          ],
+          "strong_anchor_claim_accepted": false,
+          "claim_acceptance": "PARTIAL_SUPPORT_ONLY_NOT_ACCEPTED_AS_STRONG_ANCHOR"
+        },
+        {
+          "claim_id": "ER-4",
+          "statement": "Target Readback、Effect Receipt、獨立驗收；每次作用核對 grant/scope/fence；Deadline/Budget/Stop。",
+          "evidence_count": 4,
+          "structural": {
+            "status": "PASS",
+            "pass": 4,
+            "of": 4
+          },
+          "resolvability": {
+            "status": "PASS",
+            "pass": 4,
+            "of": 4
+          },
+          "semantic": {
+            "status": "PARTIAL_CORE_NOT_FULL",
+            "partial_or_partial_core": 4,
+            "countercheck": 0,
+            "full": 0,
+            "of": 4
+          },
+          "residual": [
+            "exact fence-token and deadline/budget semantics not directly anchored"
+          ],
+          "strong_anchor_claim_accepted": false,
+          "claim_acceptance": "PARTIAL_SUPPORT_ONLY_NOT_ACCEPTED_AS_STRONG_ANCHOR"
+        }
+      ],
+      "strong_anchor_accepted": false
+    }
+  },
+  "outcome": "NO_STRONG_ANCHOR_FOR_EITHER_MECHANISM_ALL_CLAIMS_PARTIAL_OR_COUNTERCHECK",
+  "note": "Even where structural and resolvability layers pass, the semantic layer does not reach full entailment for any claim; therefore no strong anchor is accepted and both mechanisms stay NO_STRONG_ANCHOR_DESIGN_ONLY.",
+  "digest": "sha256:113f84d46c4d397bc226db0adacff5082d1745c4a1fbc25a63be35221c45e425"
+}

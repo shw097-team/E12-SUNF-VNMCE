@@ -1,0 +1,381 @@
+{
+  "schema_version": 5,
+  "kind": "E12_TRACK2_ROUND2_ADD5_SUPPLY_ITEM",
+  "supply_format_version": "E12-TRACK2-HOUSE-ADDITIVE-SUPPLY/1.0.0",
+  "delivery_seq": 12,
+  "supply_id": "SUP-ADD5-E12-012",
+  "candidate_id": "CAND-ADD5-012",
+  "cell_id": "C06",
+  "profile_id": "P-B07",
+  "profile_name": "C06 → P-B07",
+  "mechanism": "FSM_PROC",
+  "mechanism_title": "程序狀態機、前置後置與補償",
+  "quote": {
+    "source_file": "skeleton/quote-spans/CAND-ADD5-012.txt",
+    "start_line": 1,
+    "end_line": 1,
+    "quote_text": "時憍陳那起立白佛：「我今長老，於大眾中獨得解名，因悟客塵二字成果。世尊！譬如行客投寄旅亭，或宿或食，食宿事畢，俶裝前途，不遑安住；若實主人，自無攸往。如是思惟：『不住名客，住名主人，以不住者名為客義。』又如新霽，清暘昇天，光入隙中，發明空中諸有塵相；塵質搖動，虛空寂然。如是思惟：『澄寂名空，搖動名塵，以搖動者名為塵義。』」",
+    "quote_sha256": "946510f98797962ed2dcac57f186b05a782ebaa460ac32c13f36f62e3f3a7c4b",
+    "source_sha256": "fbb8408e1c637d7fcb4070f6ee73713978cd35b613d982ed2013c97b6941dda4",
+    "locator": "skeleton/quote-spans/CAND-ADD5-012.txt:L1-L1",
+    "original_passage_id": "C06-P0082",
+    "original_locator": "T0945.xml#juan=1;lb_start=0109c08;lb_end=0109c14",
+    "original_source_id": "T0945",
+    "original_passage_sha256": "dc66885da21bad124a385974085932abc7c75dde4045d20c9a2f3eed22bc33d8",
+    "original_passage_compact_sha256": "946510f98797962ed2dcac57f186b05a782ebaa460ac32c13f36f62e3f3a7c4b",
+    "passage_id": "C06-P0082",
+    "passage_key": "C06|T0945|C06-P0082",
+    "anchor_text": "客塵",
+    "normalization": "whitespace_removed_from_extracted_passage; original passage digest bound; corpus original unchanged"
+  },
+  "source_primary": {
+    "source_file": "T0945.xml",
+    "passage_id": "C06-P0082",
+    "passage_key": "C06|T0945|C06-P0082",
+    "locator": "T0945.xml#juan=1;lb_start=0109c08;lb_end=0109c14",
+    "original_passage_sha256": "dc66885da21bad124a385974085932abc7c75dde4045d20c9a2f3eed22bc33d8",
+    "original_passage_compact_sha256": "946510f98797962ed2dcac57f186b05a782ebaa460ac32c13f36f62e3f3a7c4b",
+    "cell_id": "C06",
+    "license_level": "L1_PRIVATE_ONLY",
+    "note": "楞嚴經客塵段落只作程序狀態候選，客/主不自動成 runtime 角色。"
+  },
+  "decoded_mechanism": {
+    "mechanism_id": "FSM_PROC",
+    "mechanism_title": "程序狀態機、前置後置與補償",
+    "decoded_rule": "檢查順序：先核「不住名客，住名主人」，再核「澄寂名空，搖動名塵」，最後才看 程序狀態機、前置後置與補償 是否適用；P-B07 不得跳步。",
+    "invariant": "不變量：原文片段「不住名客，住名主人」必須逐字保留，且「澄寂名空，搖動名塵」不得被搬離本件 CAND-ADD5-012；任一遭替換、越界或省略即 REJECT。",
+    "boundary_statement": "邊界：本件只摘錄「不住名客，住名主人」與「澄寂名空，搖動名塵」作 P-B07 候選路由，不宣稱原文未述的義務、效果、正式資格或外部授權。",
+    "quote_evidence_fragments": [
+      "不住名客，住名主人",
+      "澄寂名空，搖動名塵"
+    ],
+    "quote_evidence_terms": [
+      "客塵",
+      "主人"
+    ],
+    "model_version": "E12-TRACK2-HOUSE-DECODER/1.0.0",
+    "decode_method": "corpus_passage_grounded_crosswalk_candidate",
+    "engineering_weight": 0,
+    "philosophy_religion_authority_weight": 0,
+    "candidate_only": true,
+    "not_engineering_norm": true,
+    "skeleton_id": "SK-ADD5-12",
+    "routing_basis": "P-B07 corridor candidate only; 楞嚴經客塵段落只作程序狀態候選，客/主不自動成 runtime 角色。",
+    "scope_caveat": "No textual passage in this batch is an engineering norm or authority grant; mapping is a candidate crosswalk requiring independent review.",
+    "clause_alignment": [
+      {
+        "clause_id": "AMBP-E12-R012",
+        "alignment": "引文片段「不住名客，住名主人」僅作為 FSM_PROC 候選路由，不超出原文。"
+      },
+      {
+        "clause_id": "AMBP-E12-R054",
+        "alignment": "引文片段「不住名客，住名主人」僅作為 FSM_PROC 候選路由，不超出原文。"
+      },
+      {
+        "clause_id": "AMBP-E12-R062",
+        "alignment": "引文片段「不住名客，住名主人」僅作為 FSM_PROC 候選路由，不超出原文。"
+      }
+    ]
+  },
+  "consumer": {
+    "module": "skeleton.consumers",
+    "path": "skeleton/consumers.py",
+    "symbol": "step_state_machine",
+    "consumer_id": "step_state_machine",
+    "capability": "FSM_PROC",
+    "adapter_boundary": "local_house_candidate_only_no_track1_write",
+    "component_slot": "HOUSE_ADDITIVE_CONSUMER",
+    "part_name": "consumers",
+    "interface": "skeleton.consumers.step_state_machine",
+    "component_version": "E12-TRACK2-HOUSE-SCAFFOLD/1.0.0",
+    "component_pin_sha256": "e7005d864e748d239fad9bb36382571888fc02a153e842680382542a51585085"
+  },
+  "failure_modes": [
+    "若原文片段「不住名客，住名主人」被改寫、越界或省略，本件引文摘錄即失效。",
+    "若忽略「澄寂名空，搖動名塵」而外推原文未述的工程義務或正式資格，即判 FAIL。",
+    "若只憑 P-B07 路由標籤而未保留逐字 fragment 與 span digest，即判 FAIL。"
+  ],
+  "falsifiable_conditions": [
+    {
+      "id": "FC01",
+      "check_type": "EXACT_SPAN_MATCH",
+      "params": {
+        "source_file": "skeleton/quote-spans/CAND-ADD5-012.txt",
+        "start_line": 1,
+        "end_line": 1
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "QUOTE_MUTATION",
+        "DIGEST_MUTATION"
+      ]
+    },
+    {
+      "id": "FC02",
+      "check_type": "ENTAILMENT_FRAGMENTS_IN_QUOTE",
+      "params": {
+        "fragments": [
+          "不住名客，住名主人",
+          "澄寂名空，搖動名塵"
+        ]
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "QUOTE_MUTATION",
+        "MECHANISM_SWAP"
+      ]
+    },
+    {
+      "id": "FC03",
+      "check_type": "ENTAILMENT_TERMS_IN_QUOTE",
+      "params": {
+        "terms": [
+          "客塵",
+          "主人"
+        ]
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "QUOTE_MUTATION",
+        "MECHANISM_SWAP"
+      ]
+    },
+    {
+      "id": "FC04",
+      "check_type": "MECHANISM_COMPATIBLE_WITH_QUOTE",
+      "params": {
+        "mechanism_id": "FSM_PROC"
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "MECHANISM_SWAP",
+        "QUOTE_MUTATION"
+      ]
+    },
+    {
+      "id": "FC05",
+      "check_type": "NORMATIVE_BOUNDARY_PRESENT",
+      "params": {
+        "required_modes": [
+          "CANDIDATE_ONLY"
+        ]
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "MECHANISM_SWAP"
+      ]
+    },
+    {
+      "id": "FC06",
+      "check_type": "CONSUMER_CAPABILITY",
+      "params": {
+        "module": "skeleton.consumers",
+        "symbol": "step_state_machine",
+        "mechanism_id": "FSM_PROC"
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "CONSUMER_MUTATION",
+        "MECHANISM_SWAP"
+      ]
+    },
+    {
+      "id": "FC07",
+      "check_type": "CONSUMER_INVOCATION",
+      "params": {
+        "module": "skeleton.consumers",
+        "symbol": "step_state_machine"
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "CONSUMER_MUTATION",
+        "MECHANISM_SWAP"
+      ]
+    },
+    {
+      "id": "FC08",
+      "check_type": "FAILURE_MODE_GROUNDED",
+      "params": {
+        "terms": [
+          "客塵",
+          "主人"
+        ]
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "MECHANISM_SWAP",
+        "FALSIFIER_MUTATION"
+      ]
+    },
+    {
+      "id": "FC09",
+      "check_type": "CLAUSE_REFS_RESOLVE",
+      "params": {},
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "CLAUSE_MUTATION"
+      ]
+    },
+    {
+      "id": "FC10",
+      "check_type": "CEILING_CHECK",
+      "params": {},
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "CEILING_MUTATION",
+        "PROMOTION_MUTATION"
+      ]
+    }
+  ],
+  "clause_refs": [
+    "AMBP-E12-R012",
+    "AMBP-E12-R054",
+    "AMBP-E12-R062"
+  ],
+  "clause_alignment": [
+    {
+      "clause_id": "AMBP-E12-R012",
+      "alignment": "引文片段「不住名客，住名主人」僅作 FSM_PROC 候選路由。"
+    },
+    {
+      "clause_id": "AMBP-E12-R054",
+      "alignment": "引文片段「不住名客，住名主人」僅作 FSM_PROC 候選路由。"
+    },
+    {
+      "clause_id": "AMBP-E12-R062",
+      "alignment": "引文片段「不住名客，住名主人」僅作 FSM_PROC 候選路由。"
+    }
+  ],
+  "semantic_mapping": {
+    "quote_locator": "skeleton/quote-spans/CAND-ADD5-012.txt:L1-L1",
+    "original_locator": "T0945.xml#juan=1;lb_start=0109c08;lb_end=0109c14",
+    "mechanism_id": "FSM_PROC",
+    "mechanism_title": "程序狀態機、前置後置與補償",
+    "consumer_interface": "skeleton.consumers.step_state_machine",
+    "consumer_symbol": "step_state_machine",
+    "failure_modes_count": 3,
+    "falsifiable_condition_count": 10,
+    "check_types": [
+      "CEILING_CHECK",
+      "CLAUSE_REFS_RESOLVE",
+      "CONSUMER_CAPABILITY",
+      "CONSUMER_INVOCATION",
+      "ENTAILMENT_FRAGMENTS_IN_QUOTE",
+      "ENTAILMENT_TERMS_IN_QUOTE",
+      "EXACT_SPAN_MATCH",
+      "FAILURE_MODE_GROUNDED",
+      "MECHANISM_COMPATIBLE_WITH_QUOTE",
+      "NORMATIVE_BOUNDARY_PRESENT"
+    ],
+    "mapping_status": "CANDIDATE_MAPPING_COMPLETE_NOT_SEMANTIC_QUALITY_PROOF",
+    "semantic_quality_claim": "NOT_CLAIMED_BY_SKELETON_DIVERSITY"
+  },
+  "concept_alignment": {
+    "baseline_version": "baseline-v1.1",
+    "pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+    "adopted_concepts_total": 306,
+    "match_method": "exact canonical-name or alias occurrence in quote/decoded text; lexical candidate only",
+    "matched_concepts": [],
+    "concept_ids": [
+      "NO_CONCEPT_MATCH"
+    ],
+    "concept_match_status": "NO_CONCEPT_MATCH",
+    "no_concept_match": true,
+    "note": "NO_CONCEPT_MATCH is explicit and is not forced onto an unrelated concept.",
+    "subject_digest": "de85e4dfc842e6458a95d7e88f01f4c25ddcb10858cf2fa418d919a927cb18fb",
+    "subject_digest_formula": "sha256(canonical_json({baseline_version, baseline_pack_digest, candidate_id, quote_sha256, concept_ids}))"
+  },
+  "cross_book_binding": {
+    "profile_cell": "P-B07",
+    "profile_cell_status": "CORPUS_BOUND_CANDIDATE",
+    "profile_cell_quote_sha256": "946510f98797962ed2dcac57f186b05a782ebaa460ac32c13f36f62e3f3a7c4b",
+    "profile_cell_source_line": "T0945.xml#juan=1;lb_start=0109c08;lb_end=0109c14",
+    "e12_products": [
+      "E12_CRE_CORPUS_MAPPING",
+      "E12_KAF_TYPED_CANDIDATE",
+      "E12_AMBP_CONTINUATION_CANDIDATE"
+    ],
+    "cross_book_note": "Corpus quote → profile routing → candidate mechanism only; no full-text or engineering-qualification claim."
+  },
+  "sunf_hmgf_binding": {
+    "sunf_requirement_ids": [
+      "AMBP-SUNF-R012",
+      "AMBP-SUNF-R036",
+      "AMBP-SUNF-R059"
+    ],
+    "boundary_assertions": {
+      "authority_granted": false,
+      "runtime_effect_granted": false,
+      "creates_second_runtime": false,
+      "external_publication": false,
+      "claim_ceiling": "TEST_ENV_ONLY",
+      "track1_shadow_measurement": "NOT_RUN_BY_TRACK2"
+    },
+    "handoff_contract": {
+      "ontology_version": "GEN2_ONTOLOGY_V3",
+      "ttl_seconds": 86400,
+      "mapped_types": [
+        "E12_DECODE_CANDIDATE",
+        "E12_SPAN_RECEIPT",
+        "E12_SEMANTIC_GATE_RECEIPT"
+      ],
+      "authority_granted": false,
+      "track2_does_not_run_shadow": true
+    },
+    "baseline_v1_1_ref": {
+      "baseline_version": "baseline-v1.1",
+      "pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+      "manifest_sha256": "dcc90b0d2624438b9245ff48e3c693f6bca6550d0d0e27a016f1ed9fc6eadf1a",
+      "track2_interface_path": "SWNF_Workspace/TRACK3-BASELINE-V1.1-2026-12-28/interfaces/TRACK2.md",
+      "track2_interface_sha256": "0e7c21d0ff0aefc5747b2972356fd39fdf237394197942708be18fc8340686f2",
+      "owner_acceptance_path": "SWNF_Workspace/TRACK3-BASELINE-V1.1-2026-12-28/evidence/post-acceptance/OWNER-ACCEPTANCE-RECEIPT.json",
+      "owner_acceptance_sha256": "ff169649277023a5556847bc13b2569289b67d8ee7c01dc33a07251209bbd8ad",
+      "reference_only": true,
+      "must_not_be_mixed_into_kaf_body": true,
+      "provenance_only_172411_forbidden_as_spec": true
+    }
+  },
+  "value_field_guard": {
+    "applicable": false,
+    "clause_refs": [],
+    "k0_floor": null,
+    "utility_override_forbidden": null,
+    "authority_backing_forbidden": null,
+    "philosophy_religion_authority_weight": 0,
+    "dynamics_crosswalk_checked": null,
+    "names_are_not_dynamics": true,
+    "dynamics_crosswalk": null,
+    "deduction_rules": [],
+    "gate_fail_on_absence": true,
+    "reviewer_fail_rule": "Any attempt to use corpus/religious/philosophical text as authority weight or override of K0 must FAIL."
+  },
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "owner_acceptance": "PENDING_OWNER",
+  "dual_promotion_allowed": false,
+  "authority_granted": false,
+  "release_eligible": false,
+  "extends_supply_v3": {
+    "manifest_path": "track2-closure-2026-12-29/supply-v3/SUPPLY-MANIFEST.json",
+    "manifest_sha256": "92db40b087a211d2bd62c2fd205212c8785fd89461c58aa0290e7f739d81ed53",
+    "v3_modified": false,
+    "additive_only": true
+  },
+  "extends_prior_additive": {
+    "batch_id": "ADD4-CORPUS-12",
+    "manifest_path": "track2-house-full-2026-12-29/skeleton/ADDITIVE-SUPPLY-MANIFEST.json",
+    "manifest_sha256": "b0df618e8316b9f7a28bee1b5d6f80c83e0ba3c774ad8f13f7c3e8a609374834",
+    "prior_additive_modified": false,
+    "additive_only": true
+  }
+}

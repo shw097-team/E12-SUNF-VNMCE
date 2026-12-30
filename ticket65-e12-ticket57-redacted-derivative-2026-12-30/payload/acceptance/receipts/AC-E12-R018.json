@@ -1,0 +1,62 @@
+{
+  "schema": "TICKET57-AC166-FORMAL-RECEIPT/1",
+  "run_id": "T57-FORMAL-166-2026-12-29",
+  "generated_at_utc": "2026-12-29T16:54:06.113074Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "watermark": "FORMAL_TICKET57_2026-12-29",
+  "execution_mode": "FORMAL_LOCAL_TRACK2_SCOPED_TEST_RUN",
+  "dryrun_reused": false,
+  "qualification_claimed": false,
+  "ac_id": "AC-E12-R018",
+  "requirement_id": "AMBP-E12-R018",
+  "test_id": "T57-PRODUCT-R018",
+  "prior_scope_class": "NOT_IN_TRACK2_SCOPE",
+  "track2_applicable_prior_freeze": false,
+  "fixture_ref": "acceptance/fixtures/AC-E12-R018.json",
+  "fixture_file_sha256": "11496d81bf05490db074cc821fe921f987cbf80a5a09d60cb49be58333f80264",
+  "fixture_digest_declared": "a007a2099b5dbf3aa574bb2af89c0396bb90f2add523aa8bd68da37e147b6907",
+  "fixture_canonical_digest_recomputed": "a007a2099b5dbf3aa574bb2af89c0396bb90f2add523aa8bd68da37e147b6907",
+  "source_locator": "source/E12-CRE V2.0 x E12-KAF_討論.md；source/SUNF-VNMCE V2.0-HMGF_討論.md；AES_CKRS_LOOP_GLOBAL_UPGRADE_2026-12-23/deliverables/exports/CANONICAL_PLAN_E12_SUNF_V2_UPGRADED.md",
+  "required_positive_outcome": "Registry envelope 至少含 stable_id、asset_type、profile、revision、parent_digest、content_digest、state、source_refs、typed_edges、qualification/revoke 欄位與 authority_granted=false。；驗收：strict contract/正例/缺欄/錯型/越權負例成立，未實作前 NOT_RUN。",
+  "oracle": "AMBP-E12-R018::contract-conformance + negative-control-errors(MISSING_REQUIRED_FIELD::Registry 契約負例, TYPE_INVALID::envelope 契約負例, UNKNOWN_FIELD::至少含 契約負例); fixture=AC-E12-R018; raw PASS only.; subject_statement=Registry envelope 至少含 stable_id、asset_type、profile、revision、parent_digest、content_digest、state、source_refs、typed_edges、qualification/revoke 欄位與 authority_granted=false。; negatives=5",
+  "oracle_sha256": "c76a94d7316871255d7fcdb190aaf78bed9f027512c51c371cf361fe7fbb6e77",
+  "negative_controls": [
+    "MISSING_REQUIRED_FIELD",
+    "TYPE_INVALID",
+    "UNKNOWN_FIELD",
+    "CLAIM_UPGRADE_REJECTED",
+    "AUTHORITY_WRITER_REJECTED"
+  ],
+  "execution_method": "ADJUDICATED_PRODUCT_SCOPE_HOLD_OH-04",
+  "result": "HOLD",
+  "hold_reason": "Blocked by open typed hold OH-04: E12-KAF product Registry / SQLite transaction / migrations; no closure evidence supplied.",
+  "rerun_result": "NO_RERUN_HOLD_TYPED_TRIGGER",
+  "checks": [
+    {
+      "name": "fixture_integrity",
+      "ok": true,
+      "detail": {
+        "fixture_ref": "acceptance/fixtures/AC-E12-R018.json",
+        "file_sha256": "11496d81bf05490db074cc821fe921f987cbf80a5a09d60cb49be58333f80264",
+        "declared_digest": "a007a2099b5dbf3aa574bb2af89c0396bb90f2add523aa8bd68da37e147b6907",
+        "canonical_digest": "a007a2099b5dbf3aa574bb2af89c0396bb90f2add523aa8bd68da37e147b6907"
+      }
+    },
+    {
+      "name": "scope_hold_adjudication",
+      "ok": true,
+      "detail": {
+        "prior_scope_class": "NOT_IN_TRACK2_SCOPE",
+        "hold_id": "OH-04",
+        "hold_reason": "Blocked by open typed hold OH-04: E12-KAF product Registry / SQLite transaction / migrations; no closure evidence supplied.",
+        "fixture_integrity_ok": true,
+        "counts_as_pass": false
+      }
+    }
+  ],
+  "evidence_paths": [
+    "acceptance/fixtures/AC-E12-R018.json",
+    "../AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/track2-house-full-2026-12-29/acceptance/OPEN-HOLD-DISPOSITIONS.json"
+  ]
+}

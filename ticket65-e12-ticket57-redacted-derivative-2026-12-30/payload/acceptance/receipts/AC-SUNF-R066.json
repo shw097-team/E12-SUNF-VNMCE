@@ -1,0 +1,62 @@
+{
+  "schema": "TICKET57-AC166-FORMAL-RECEIPT/1",
+  "run_id": "T57-FORMAL-166-2026-12-29",
+  "generated_at_utc": "2026-12-29T16:54:06.113074Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "watermark": "FORMAL_TICKET57_2026-12-29",
+  "execution_mode": "FORMAL_LOCAL_TRACK2_SCOPED_TEST_RUN",
+  "dryrun_reused": false,
+  "qualification_claimed": false,
+  "ac_id": "AC-SUNF-R066",
+  "requirement_id": "AMBP-SUNF-R066",
+  "test_id": "T57-AC-032",
+  "prior_scope_class": "TRACK2_APPLICABLE",
+  "track2_applicable_prior_freeze": true,
+  "fixture_ref": "acceptance/fixtures/AC-SUNF-R066.json",
+  "fixture_file_sha256": "8a60b80df4f2171f8f7761ddce960a24fb634dc4b76248ce04b415be242480f7",
+  "fixture_digest_declared": "b923d39fe9c77f4952385d577634a5f05bd460c1edc74ead0985e9b8452fc942",
+  "fixture_canonical_digest_recomputed": "b923d39fe9c77f4952385d577634a5f05bd460c1edc74ead0985e9b8452fc942",
+  "source_locator": "SUNF v4 remediation annex A0; SUNF_v4_REMEDIATION_ANNEX.md::A0",
+  "required_positive_outcome": "所有 authority/legacy alias 測試：未核准 override、parallel authority、RUNTIME_EFFECT effect 均拒收/HOLD。",
+  "oracle": "AMBP-SUNF-R066::Annex A0 executable contract check TEST-AC-SUNF-R066; verify required fields/enums/state transitions and all listed negative controls.; fixture=AC-SUNF-R066; required raw receipt digest match.; subject_statement=[A0] Authority Supersession & RUNTIME_EFFECT hold：ASC-SUNF-E12-001 保持 CANDIDATE_OWNER_HOLD；未經 Owner ADR 不得宣稱 AES 取代上位 ECP/Native PEP/TQAEP；RUNTIME_EFFECT 一律 HOLD，legacy 只能為 alias，不得成為第二終審或第二 authority。; negatives=3",
+  "oracle_sha256": "8690363ff3989934515da69c7b656ebd865184b86ca254de7dc5b638174457a9",
+  "negative_controls": [
+    "AUTHORITY_UNRATIFIED_HOLD",
+    "PARALLEL_AUTHORITY_FORBIDDEN",
+    "RUNTIME_EFFECT_UNAUTHORIZED"
+  ],
+  "execution_method": "FORMAL_LOCAL_TRACK2_SCOPED_TEST:T57-AC-032",
+  "result": "PASS",
+  "hold_reason": "",
+  "rerun_result": "PASS_FIRST_FORMAL_RUN:2026-12-29T16:54:06.113074Z",
+  "checks": [
+    {
+      "name": "T57-AC-032",
+      "ok": true,
+      "detail": {
+        "runtime_effect": false,
+        "parallel_authority": false,
+        "unapproved_override": false,
+        "negative_probes": [
+          {
+            "name": "runtime_effect",
+            "rejected": true
+          },
+          {
+            "name": "parallel_authority",
+            "rejected": true
+          },
+          {
+            "name": "override",
+            "rejected": true
+          }
+        ]
+      }
+    }
+  ],
+  "evidence_paths": [
+    "g4/G4-EVIDENCE-PACKAGE.json",
+    "../AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/track2-dual-promotion-amendment-2026-12-29/guardrails/VERIFICATION-RESULT-FINAL.json"
+  ]
+}

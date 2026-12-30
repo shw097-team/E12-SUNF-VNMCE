@@ -1,0 +1,51 @@
+{
+  "schema": "TICKET57-AC166-FORMAL-RECEIPT/1",
+  "run_id": "T57-FORMAL-166-2026-12-29",
+  "generated_at_utc": "2026-12-29T16:54:06.113074Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "watermark": "FORMAL_TICKET57_2026-12-29",
+  "execution_mode": "FORMAL_LOCAL_TRACK2_SCOPED_TEST_RUN",
+  "dryrun_reused": false,
+  "qualification_claimed": false,
+  "ac_id": "AC-E12-R047",
+  "requirement_id": "AMBP-E12-R047",
+  "test_id": "T57-AC-016",
+  "prior_scope_class": "TRACK2_APPLICABLE",
+  "track2_applicable_prior_freeze": true,
+  "fixture_ref": "acceptance/fixtures/AC-E12-R047.json",
+  "fixture_file_sha256": "ed7627657bf261713adf9721f86f38a970d15989d0cf1c5338d3bb5476ea86e1",
+  "fixture_digest_declared": "6ffb1a9cfebdd10844fe4dc8bf8e6c09a0be803ce3b8d13f0fd2e879407fdcc9",
+  "fixture_canonical_digest_recomputed": "6ffb1a9cfebdd10844fe4dc8bf8e6c09a0be803ce3b8d13f0fd2e879407fdcc9",
+  "source_locator": "global-integration-audit-2026-12-25/deliverables/remediation/requirements_remediated.json#/requirements/REQ-GAUD-013",
+  "required_positive_outcome": "補丁需求 REQ-GAUD-013 有 requirement→WP→acceptance→oracle→rollback 全鏈、negative test 與 regression receipt。；上游 criterion=regression/negative/source-reverse tests pass",
+  "oracle": "REQ-GAUD-013::requirement-WP-AC-oracle-regression; fixture=AC-E12-R047; missing link or NOT_RUN => HOLD.; subject_statement=破壞性缺漏／47 redteam mutations 與跨文件回歸由 deterministic tests 與 verifier 檢出。; negatives=4",
+  "oracle_sha256": "25a4800018022fe2f1d5b5b1531442bda28c262596eee14715749ccc6dfd03d8",
+  "negative_controls": [
+    "TRACEABILITY_LINK_MISSING",
+    "REQUIREMENT_NOT_VERBATIM",
+    "REGRESSION_NOT_RUN",
+    "CLAIM_UPGRADE_REJECTED"
+  ],
+  "execution_method": "FORMAL_LOCAL_TRACK2_SCOPED_TEST:T57-AC-016",
+  "result": "PASS",
+  "hold_reason": "",
+  "rerun_result": "PASS_FIRST_FORMAL_RUN:2026-12-29T16:54:06.113074Z",
+  "checks": [
+    {
+      "name": "T57-AC-016",
+      "ok": true,
+      "detail": {
+        "add5_mutation": "960/960",
+        "add5_shuffle": "96/96",
+        "prior_add4_mutation": "432/432",
+        "prior_add4_shuffle": "48/48"
+      }
+    }
+  ],
+  "evidence_paths": [
+    "skeleton/MUTATION-REPORT.json",
+    "skeleton/SHUFFLE-REPORT.json",
+    "../AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/track2-house-full-2026-12-29/skeleton/MUTATION-REPORT.json"
+  ]
+}

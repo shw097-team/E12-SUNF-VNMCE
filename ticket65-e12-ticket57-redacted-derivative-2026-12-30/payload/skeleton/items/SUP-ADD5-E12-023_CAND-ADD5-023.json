@@ -1,0 +1,381 @@
+{
+  "schema_version": 5,
+  "kind": "E12_TRACK2_ROUND2_ADD5_SUPPLY_ITEM",
+  "supply_format_version": "E12-TRACK2-HOUSE-ADDITIVE-SUPPLY/1.0.0",
+  "delivery_seq": 23,
+  "supply_id": "SUP-ADD5-E12-023",
+  "candidate_id": "CAND-ADD5-023",
+  "cell_id": "C11",
+  "profile_id": "P-D10",
+  "profile_name": "C11 → P-D10",
+  "mechanism": "MATH_DOMAIN_GUARD",
+  "mechanism_title": "數理 domain/codomain 與 Q 研究隔離",
+  "quote": {
+    "source_file": "skeleton/quote-spans/CAND-ADD5-023.txt",
+    "start_line": 1,
+    "end_line": 1,
+    "quote_text": "天數五，地數五，合而為十，數之全也。天以一而變四，地以一而變四。四者有體也，而其一者無體也，是謂有無之極也。天之體數四，而用者三，不用者一也。地之體數四，而甩者三，不用者一也。是故無體之一，以況自然也。不用之一，以況道也。用之者三，以況天、地、人也。",
+    "quote_sha256": "e3b874b3a4ac231cd56b975a08a66eaf081cc11f1fd479ea317a906004ef7163",
+    "source_sha256": "c9d4e39b024bd24d85fc284c05bd62f7fe9a22b5109c0b2e054b726abc521707",
+    "locator": "skeleton/quote-spans/CAND-ADD5-023.txt:L1-L1",
+    "original_passage_id": "C11-P0001",
+    "original_locator": "huangji_jingshi_juan13.wikitext#line=1;section=front",
+    "original_source_id": "huangji_jingshi_juan13",
+    "original_passage_sha256": "e3b874b3a4ac231cd56b975a08a66eaf081cc11f1fd479ea317a906004ef7163",
+    "original_passage_compact_sha256": "e3b874b3a4ac231cd56b975a08a66eaf081cc11f1fd479ea317a906004ef7163",
+    "passage_id": "C11-P0001",
+    "passage_key": "C11|huangji_jingshi_juan13|C11-P0001",
+    "anchor_text": "天數五",
+    "normalization": "whitespace_removed_from_extracted_passage; original passage digest bound; corpus original unchanged"
+  },
+  "source_primary": {
+    "source_file": "huangji_jingshi_juan13.wikitext",
+    "passage_id": "C11-P0001",
+    "passage_key": "C11|huangji_jingshi_juan13|C11-P0001",
+    "locator": "huangji_jingshi_juan13.wikitext#line=1;section=front",
+    "original_passage_sha256": "e3b874b3a4ac231cd56b975a08a66eaf081cc11f1fd479ea317a906004ef7163",
+    "original_passage_compact_sha256": "e3b874b3a4ac231cd56b975a08a66eaf081cc11f1fd479ea317a906004ef7163",
+    "cell_id": "C11",
+    "license_level": "L0_PUBLIC_DOMAIN",
+    "note": "皇極經世卷十三數表結構候選；正文隔離，只作 domain/假設，不作 proof。"
+  },
+  "decoded_mechanism": {
+    "mechanism_id": "MATH_DOMAIN_GUARD",
+    "mechanism_title": "數理 domain/codomain 與 Q 研究隔離",
+    "decoded_rule": "只有當「天數五，地數五，合而為十」及「四者有體也，而其一者無體也」都逐字留在本 span 時，P-D10 的 數理 domain/codomain 與 Q 研究隔離 才計為可審候選；否則退回。",
+    "invariant": "不變量：原文片段「天數五，地數五，合而為十」必須逐字保留，且「四者有體也，而其一者無體也」不得被搬離本件 CAND-ADD5-023；任一遭替換、越界或省略即 REJECT。",
+    "boundary_statement": "邊界：本件只摘錄「天數五，地數五，合而為十」與「四者有體也，而其一者無體也」作 P-D10 候選路由，不宣稱原文未述的義務、效果、正式資格或外部授權。",
+    "quote_evidence_fragments": [
+      "天數五，地數五，合而為十",
+      "四者有體也，而其一者無體也"
+    ],
+    "quote_evidence_terms": [
+      "天數五",
+      "四者有體"
+    ],
+    "model_version": "E12-TRACK2-HOUSE-DECODER/1.0.0",
+    "decode_method": "corpus_passage_grounded_crosswalk_candidate",
+    "engineering_weight": 0,
+    "philosophy_religion_authority_weight": 0,
+    "candidate_only": true,
+    "not_engineering_norm": true,
+    "skeleton_id": "SK-ADD5-23",
+    "routing_basis": "P-D10 corridor candidate only; 皇極經世卷十三數表結構候選；正文隔離，只作 domain/假設，不作 proof。",
+    "scope_caveat": "No textual passage in this batch is an engineering norm or authority grant; mapping is a candidate crosswalk requiring independent review.",
+    "clause_alignment": [
+      {
+        "clause_id": "AMBP-E12-R013",
+        "alignment": "引文片段「天數五，地數五，合而為十」僅作為 MATH_DOMAIN_GUARD 候選路由，不超出原文。"
+      },
+      {
+        "clause_id": "AMBP-E12-R014",
+        "alignment": "引文片段「天數五，地數五，合而為十」僅作為 MATH_DOMAIN_GUARD 候選路由，不超出原文。"
+      },
+      {
+        "clause_id": "AMBP-E12-R057",
+        "alignment": "引文片段「天數五，地數五，合而為十」僅作為 MATH_DOMAIN_GUARD 候選路由，不超出原文。"
+      }
+    ]
+  },
+  "consumer": {
+    "module": "skeleton.consumers",
+    "path": "skeleton/consumers.py",
+    "symbol": "guard_math_domain",
+    "consumer_id": "guard_math_domain",
+    "capability": "MATH_DOMAIN_GUARD",
+    "adapter_boundary": "local_house_candidate_only_no_track1_write",
+    "component_slot": "HOUSE_ADDITIVE_CONSUMER",
+    "part_name": "consumers",
+    "interface": "skeleton.consumers.guard_math_domain",
+    "component_version": "E12-TRACK2-HOUSE-SCAFFOLD/1.0.0",
+    "component_pin_sha256": "e7005d864e748d239fad9bb36382571888fc02a153e842680382542a51585085"
+  },
+  "failure_modes": [
+    "若原文片段「天數五，地數五，合而為十」被改寫、越界或省略，本件引文摘錄即失效。",
+    "若忽略「四者有體也，而其一者無體也」而外推原文未述的工程義務或正式資格，即判 FAIL。",
+    "若只憑 P-D10 路由標籤而未保留逐字 fragment 與 span digest，即判 FAIL。"
+  ],
+  "falsifiable_conditions": [
+    {
+      "id": "FC01",
+      "check_type": "EXACT_SPAN_MATCH",
+      "params": {
+        "source_file": "skeleton/quote-spans/CAND-ADD5-023.txt",
+        "start_line": 1,
+        "end_line": 1
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "QUOTE_MUTATION",
+        "DIGEST_MUTATION"
+      ]
+    },
+    {
+      "id": "FC02",
+      "check_type": "ENTAILMENT_FRAGMENTS_IN_QUOTE",
+      "params": {
+        "fragments": [
+          "天數五，地數五，合而為十",
+          "四者有體也，而其一者無體也"
+        ]
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "QUOTE_MUTATION",
+        "MECHANISM_SWAP"
+      ]
+    },
+    {
+      "id": "FC03",
+      "check_type": "ENTAILMENT_TERMS_IN_QUOTE",
+      "params": {
+        "terms": [
+          "天數五",
+          "四者有體"
+        ]
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "QUOTE_MUTATION",
+        "MECHANISM_SWAP"
+      ]
+    },
+    {
+      "id": "FC04",
+      "check_type": "MECHANISM_COMPATIBLE_WITH_QUOTE",
+      "params": {
+        "mechanism_id": "MATH_DOMAIN_GUARD"
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "MECHANISM_SWAP",
+        "QUOTE_MUTATION"
+      ]
+    },
+    {
+      "id": "FC05",
+      "check_type": "NORMATIVE_BOUNDARY_PRESENT",
+      "params": {
+        "required_modes": [
+          "CANDIDATE_ONLY"
+        ]
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "MECHANISM_SWAP"
+      ]
+    },
+    {
+      "id": "FC06",
+      "check_type": "CONSUMER_CAPABILITY",
+      "params": {
+        "module": "skeleton.consumers",
+        "symbol": "guard_math_domain",
+        "mechanism_id": "MATH_DOMAIN_GUARD"
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "CONSUMER_MUTATION",
+        "MECHANISM_SWAP"
+      ]
+    },
+    {
+      "id": "FC07",
+      "check_type": "CONSUMER_INVOCATION",
+      "params": {
+        "module": "skeleton.consumers",
+        "symbol": "guard_math_domain"
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "CONSUMER_MUTATION",
+        "MECHANISM_SWAP"
+      ]
+    },
+    {
+      "id": "FC08",
+      "check_type": "FAILURE_MODE_GROUNDED",
+      "params": {
+        "terms": [
+          "天數五",
+          "四者有體"
+        ]
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "MECHANISM_SWAP",
+        "FALSIFIER_MUTATION"
+      ]
+    },
+    {
+      "id": "FC09",
+      "check_type": "CLAUSE_REFS_RESOLVE",
+      "params": {},
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "CLAUSE_MUTATION"
+      ]
+    },
+    {
+      "id": "FC10",
+      "check_type": "CEILING_CHECK",
+      "params": {},
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "CEILING_MUTATION",
+        "PROMOTION_MUTATION"
+      ]
+    }
+  ],
+  "clause_refs": [
+    "AMBP-E12-R013",
+    "AMBP-E12-R014",
+    "AMBP-E12-R057"
+  ],
+  "clause_alignment": [
+    {
+      "clause_id": "AMBP-E12-R013",
+      "alignment": "引文片段「天數五，地數五，合而為十」僅作 MATH_DOMAIN_GUARD 候選路由。"
+    },
+    {
+      "clause_id": "AMBP-E12-R014",
+      "alignment": "引文片段「天數五，地數五，合而為十」僅作 MATH_DOMAIN_GUARD 候選路由。"
+    },
+    {
+      "clause_id": "AMBP-E12-R057",
+      "alignment": "引文片段「天數五，地數五，合而為十」僅作 MATH_DOMAIN_GUARD 候選路由。"
+    }
+  ],
+  "semantic_mapping": {
+    "quote_locator": "skeleton/quote-spans/CAND-ADD5-023.txt:L1-L1",
+    "original_locator": "huangji_jingshi_juan13.wikitext#line=1;section=front",
+    "mechanism_id": "MATH_DOMAIN_GUARD",
+    "mechanism_title": "數理 domain/codomain 與 Q 研究隔離",
+    "consumer_interface": "skeleton.consumers.guard_math_domain",
+    "consumer_symbol": "guard_math_domain",
+    "failure_modes_count": 3,
+    "falsifiable_condition_count": 10,
+    "check_types": [
+      "CEILING_CHECK",
+      "CLAUSE_REFS_RESOLVE",
+      "CONSUMER_CAPABILITY",
+      "CONSUMER_INVOCATION",
+      "ENTAILMENT_FRAGMENTS_IN_QUOTE",
+      "ENTAILMENT_TERMS_IN_QUOTE",
+      "EXACT_SPAN_MATCH",
+      "FAILURE_MODE_GROUNDED",
+      "MECHANISM_COMPATIBLE_WITH_QUOTE",
+      "NORMATIVE_BOUNDARY_PRESENT"
+    ],
+    "mapping_status": "CANDIDATE_MAPPING_COMPLETE_NOT_SEMANTIC_QUALITY_PROOF",
+    "semantic_quality_claim": "NOT_CLAIMED_BY_SKELETON_DIVERSITY"
+  },
+  "concept_alignment": {
+    "baseline_version": "baseline-v1.1",
+    "pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+    "adopted_concepts_total": 306,
+    "match_method": "exact canonical-name or alias occurrence in quote/decoded text; lexical candidate only",
+    "matched_concepts": [],
+    "concept_ids": [
+      "NO_CONCEPT_MATCH"
+    ],
+    "concept_match_status": "NO_CONCEPT_MATCH",
+    "no_concept_match": true,
+    "note": "NO_CONCEPT_MATCH is explicit and is not forced onto an unrelated concept.",
+    "subject_digest": "71f3efc27dde4a9555dab079272834a341525381014d96cc74951983dc0372fb",
+    "subject_digest_formula": "sha256(canonical_json({baseline_version, baseline_pack_digest, candidate_id, quote_sha256, concept_ids}))"
+  },
+  "cross_book_binding": {
+    "profile_cell": "P-D10",
+    "profile_cell_status": "CORPUS_BOUND_CANDIDATE",
+    "profile_cell_quote_sha256": "e3b874b3a4ac231cd56b975a08a66eaf081cc11f1fd479ea317a906004ef7163",
+    "profile_cell_source_line": "huangji_jingshi_juan13.wikitext#line=1;section=front",
+    "e12_products": [
+      "E12_CRE_CORPUS_MAPPING",
+      "E12_KAF_TYPED_CANDIDATE",
+      "E12_AMBP_CONTINUATION_CANDIDATE"
+    ],
+    "cross_book_note": "Corpus quote → profile routing → candidate mechanism only; no full-text or engineering-qualification claim."
+  },
+  "sunf_hmgf_binding": {
+    "sunf_requirement_ids": [
+      "AMBP-SUNF-R040",
+      "AMBP-SUNF-R071",
+      "AMBP-SUNF-R073"
+    ],
+    "boundary_assertions": {
+      "authority_granted": false,
+      "runtime_effect_granted": false,
+      "creates_second_runtime": false,
+      "external_publication": false,
+      "claim_ceiling": "TEST_ENV_ONLY",
+      "track1_shadow_measurement": "NOT_RUN_BY_TRACK2"
+    },
+    "handoff_contract": {
+      "ontology_version": "GEN2_ONTOLOGY_V3",
+      "ttl_seconds": 86400,
+      "mapped_types": [
+        "E12_DECODE_CANDIDATE",
+        "E12_SPAN_RECEIPT",
+        "E12_SEMANTIC_GATE_RECEIPT"
+      ],
+      "authority_granted": false,
+      "track2_does_not_run_shadow": true
+    },
+    "baseline_v1_1_ref": {
+      "baseline_version": "baseline-v1.1",
+      "pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+      "manifest_sha256": "dcc90b0d2624438b9245ff48e3c693f6bca6550d0d0e27a016f1ed9fc6eadf1a",
+      "track2_interface_path": "SWNF_Workspace/TRACK3-BASELINE-V1.1-2026-12-28/interfaces/TRACK2.md",
+      "track2_interface_sha256": "0e7c21d0ff0aefc5747b2972356fd39fdf237394197942708be18fc8340686f2",
+      "owner_acceptance_path": "SWNF_Workspace/TRACK3-BASELINE-V1.1-2026-12-28/evidence/post-acceptance/OWNER-ACCEPTANCE-RECEIPT.json",
+      "owner_acceptance_sha256": "ff169649277023a5556847bc13b2569289b67d8ee7c01dc33a07251209bbd8ad",
+      "reference_only": true,
+      "must_not_be_mixed_into_kaf_body": true,
+      "provenance_only_172411_forbidden_as_spec": true
+    }
+  },
+  "value_field_guard": {
+    "applicable": false,
+    "clause_refs": [],
+    "k0_floor": null,
+    "utility_override_forbidden": null,
+    "authority_backing_forbidden": null,
+    "philosophy_religion_authority_weight": 0,
+    "dynamics_crosswalk_checked": null,
+    "names_are_not_dynamics": true,
+    "dynamics_crosswalk": null,
+    "deduction_rules": [],
+    "gate_fail_on_absence": true,
+    "reviewer_fail_rule": "Any attempt to use corpus/religious/philosophical text as authority weight or override of K0 must FAIL."
+  },
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "owner_acceptance": "PENDING_OWNER",
+  "dual_promotion_allowed": false,
+  "authority_granted": false,
+  "release_eligible": false,
+  "extends_supply_v3": {
+    "manifest_path": "track2-closure-2026-12-29/supply-v3/SUPPLY-MANIFEST.json",
+    "manifest_sha256": "92db40b087a211d2bd62c2fd205212c8785fd89461c58aa0290e7f739d81ed53",
+    "v3_modified": false,
+    "additive_only": true
+  },
+  "extends_prior_additive": {
+    "batch_id": "ADD4-CORPUS-12",
+    "manifest_path": "track2-house-full-2026-12-29/skeleton/ADDITIVE-SUPPLY-MANIFEST.json",
+    "manifest_sha256": "b0df618e8316b9f7a28bee1b5d6f80c83e0ba3c774ad8f13f7c3e8a609374834",
+    "prior_additive_modified": false,
+    "additive_only": true
+  }
+}

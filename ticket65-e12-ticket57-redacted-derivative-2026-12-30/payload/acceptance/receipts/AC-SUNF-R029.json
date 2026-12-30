@@ -1,0 +1,61 @@
+{
+  "schema": "TICKET57-AC166-FORMAL-RECEIPT/1",
+  "run_id": "T57-FORMAL-166-2026-12-29",
+  "generated_at_utc": "2026-12-29T16:54:06.113074Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "watermark": "FORMAL_TICKET57_2026-12-29",
+  "execution_mode": "FORMAL_LOCAL_TRACK2_SCOPED_TEST_RUN",
+  "dryrun_reused": false,
+  "qualification_claimed": false,
+  "ac_id": "AC-SUNF-R029",
+  "requirement_id": "AMBP-SUNF-R029",
+  "test_id": "T57-PRODUCT-R029",
+  "prior_scope_class": "NOT_IN_TRACK2_SCOPE",
+  "track2_applicable_prior_freeze": false,
+  "fixture_ref": "acceptance/fixtures/AC-SUNF-R029.json",
+  "fixture_file_sha256": "dbd91c313570758fa32fe6f342d7ca6283f4f92f8e719af86576e66b17196e10",
+  "fixture_digest_declared": "c22efbbab02e567ea173da69ee83c87342f2cd34e2ab7b6911a73831e2fab089",
+  "fixture_canonical_digest_recomputed": "c22efbbab02e567ea173da69ee83c87342f2cd34e2ab7b6911a73831e2fab089",
+  "source_locator": "SUNF v4 §9.2 / remediation/sunf-24-invariant-traceability.json#/invariants/INV-13",
+  "required_positive_outcome": "INV-13 有 deterministic gate、正例與反例，且遵守原狀態 LOCAL_GATE 的 claim ceiling。",
+  "oracle": "AMBP-SUNF-R029::Execute deterministic invariant gate 'EffectReceipt APPLIED readback triple'; positive=accept, all negative mutations=reject; raw result must exist.; fixture=AC-SUNF-R029; required raw receipt digest match.; subject_statement=不變量 INV-13「預測不等於實際效果」必須由 AES RoundGuard / Native Host Provider 強制；gate=EffectReceipt APPLIED readback triple；原 traceability status=LOCAL_GATE，不得把 local gate 當 runtime qualification。; negatives=4",
+  "oracle_sha256": "1b21bc3b1b45a72f10631ab30b379c6a4edabf804fb409f6a3fdfb68ef92e0c1",
+  "negative_controls": [
+    "GATE_SKIPPED_REJECTED",
+    "HARD_CONSTRAINT_COMPENSATED",
+    "STALE_RECEIPT_REJECTED",
+    "CLAIM_UPGRADE_REJECTED"
+  ],
+  "execution_method": "ADJUDICATED_PRODUCT_SCOPE_HOLD_OH-03",
+  "result": "HOLD",
+  "hold_reason": "Blocked by open typed hold OH-03: SUNF product Runtime / actual provider effect+readback / RuntimeLKG; no closure evidence supplied.",
+  "rerun_result": "NO_RERUN_HOLD_TYPED_TRIGGER",
+  "checks": [
+    {
+      "name": "fixture_integrity",
+      "ok": true,
+      "detail": {
+        "fixture_ref": "acceptance/fixtures/AC-SUNF-R029.json",
+        "file_sha256": "dbd91c313570758fa32fe6f342d7ca6283f4f92f8e719af86576e66b17196e10",
+        "declared_digest": "c22efbbab02e567ea173da69ee83c87342f2cd34e2ab7b6911a73831e2fab089",
+        "canonical_digest": "c22efbbab02e567ea173da69ee83c87342f2cd34e2ab7b6911a73831e2fab089"
+      }
+    },
+    {
+      "name": "scope_hold_adjudication",
+      "ok": true,
+      "detail": {
+        "prior_scope_class": "NOT_IN_TRACK2_SCOPE",
+        "hold_id": "OH-03",
+        "hold_reason": "Blocked by open typed hold OH-03: SUNF product Runtime / actual provider effect+readback / RuntimeLKG; no closure evidence supplied.",
+        "fixture_integrity_ok": true,
+        "counts_as_pass": false
+      }
+    }
+  ],
+  "evidence_paths": [
+    "acceptance/fixtures/AC-SUNF-R029.json",
+    "../AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/track2-house-full-2026-12-29/acceptance/OPEN-HOLD-DISPOSITIONS.json"
+  ]
+}

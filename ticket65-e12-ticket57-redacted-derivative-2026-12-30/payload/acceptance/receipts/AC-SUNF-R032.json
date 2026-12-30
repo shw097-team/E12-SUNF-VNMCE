@@ -1,0 +1,55 @@
+{
+  "schema": "TICKET57-AC166-FORMAL-RECEIPT/1",
+  "run_id": "T57-FORMAL-166-2026-12-29",
+  "generated_at_utc": "2026-12-29T16:54:06.113074Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "watermark": "FORMAL_TICKET57_2026-12-29",
+  "execution_mode": "FORMAL_LOCAL_TRACK2_SCOPED_TEST_RUN",
+  "dryrun_reused": false,
+  "qualification_claimed": false,
+  "ac_id": "AC-SUNF-R032",
+  "requirement_id": "AMBP-SUNF-R032",
+  "test_id": "T57-AC-026",
+  "prior_scope_class": "TRACK2_APPLICABLE",
+  "track2_applicable_prior_freeze": true,
+  "fixture_ref": "acceptance/fixtures/AC-SUNF-R032.json",
+  "fixture_file_sha256": "4aac41485037a5ec5189b20c05d93bdd93109796d5ed8b7af37797226c521901",
+  "fixture_digest_declared": "37d68c448488636779112f191b2577ad65aff052e6bb8df49c5c8c301068514a",
+  "fixture_canonical_digest_recomputed": "37d68c448488636779112f191b2577ad65aff052e6bb8df49c5c8c301068514a",
+  "source_locator": "SUNF v4 §9.2 / remediation/sunf-24-invariant-traceability.json#/invariants/INV-16",
+  "required_positive_outcome": "INV-16 有 deterministic gate、正例與反例，且遵守原狀態 LOCAL_GATE 的 claim ceiling。",
+  "oracle": "AMBP-SUNF-R032::Execute deterministic invariant gate 'Qualification vs task receipt separation'; positive=accept, all negative mutations=reject; raw result must exist.; fixture=AC-SUNF-R032; required raw receipt digest match.; subject_statement=不變量 INV-16「任務成功不等於能力合格」必須由 AES-IAG / PA assure 強制；gate=Qualification vs task receipt separation；原 traceability status=LOCAL_GATE，不得把 local gate 當 runtime qualification。; negatives=4",
+  "oracle_sha256": "29a0a728e657f9392f67fc0e8e4f46f46500412e00ae568a0da44ca41b08d5f8",
+  "negative_controls": [
+    "GATE_SKIPPED_REJECTED",
+    "HARD_CONSTRAINT_COMPENSATED",
+    "STALE_RECEIPT_REJECTED",
+    "CLAIM_UPGRADE_REJECTED"
+  ],
+  "execution_method": "FORMAL_LOCAL_TRACK2_SCOPED_TEST:T57-AC-026",
+  "result": "PASS",
+  "hold_reason": "",
+  "rerun_result": "PASS_FIRST_FORMAL_RUN:2026-12-29T16:54:06.113074Z",
+  "checks": [
+    {
+      "name": "T57-AC-026",
+      "ok": true,
+      "detail": {
+        "task_success_claimed_as_capability": false,
+        "capability_question_pass_rate_all_12": 0.9166666666666666,
+        "semantic_quality_claim": "NOT_CLAIMED",
+        "negative_probes": [
+          {
+            "name": "task_success_as_capability",
+            "rejected": true
+          }
+        ]
+      }
+    }
+  ],
+  "evidence_paths": [
+    "skeleton/CAPABILITY-QUESTION-REPORT.json",
+    "skeleton/SKELETON-DIVERSITY-REPORT-V2.json"
+  ]
+}

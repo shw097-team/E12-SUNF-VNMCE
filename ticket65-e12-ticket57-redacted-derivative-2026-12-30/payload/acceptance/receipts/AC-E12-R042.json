@@ -1,0 +1,61 @@
+{
+  "schema": "TICKET57-AC166-FORMAL-RECEIPT/1",
+  "run_id": "T57-FORMAL-166-2026-12-29",
+  "generated_at_utc": "2026-12-29T16:54:06.113074Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "watermark": "FORMAL_TICKET57_2026-12-29",
+  "execution_mode": "FORMAL_LOCAL_TRACK2_SCOPED_TEST_RUN",
+  "dryrun_reused": false,
+  "qualification_claimed": false,
+  "ac_id": "AC-E12-R042",
+  "requirement_id": "AMBP-E12-R042",
+  "test_id": "T57-PRODUCT-R042",
+  "prior_scope_class": "NOT_IN_TRACK2_SCOPE",
+  "track2_applicable_prior_freeze": false,
+  "fixture_ref": "acceptance/fixtures/AC-E12-R042.json",
+  "fixture_file_sha256": "5fccc7440f4cf47a0bb060135a807a6a8d26495df4f1d55b7bb943e2c2545ce3",
+  "fixture_digest_declared": "04c594b247f04a8239b70c689f9586c48828005bf931dc43db4ed27280d9a66e",
+  "fixture_canonical_digest_recomputed": "04c594b247f04a8239b70c689f9586c48828005bf931dc43db4ed27280d9a66e",
+  "source_locator": "global-integration-audit-2026-12-25/deliverables/remediation/requirements_remediated.json#/requirements/REQ-GAUD-008",
+  "required_positive_outcome": "補丁需求 REQ-GAUD-008 有 requirement→WP→acceptance→oracle→rollback 全鏈、negative test 與 regression receipt。；上游 criterion=16/24 traceability matrix complete and honest",
+  "oracle": "REQ-GAUD-008::requirement-WP-AC-oracle-regression; fixture=AC-E12-R042; missing link or NOT_RUN => HOLD.; subject_statement=SUNF 16 共同契約與 24 不變量逐項映射 owner/carrier/schema/gate/test/status；不得以名稱存在冒充實作。; negatives=4",
+  "oracle_sha256": "2fa91661209b5b2c5023893102ef036468d832b11bc8747a40c007e3cc10d791",
+  "negative_controls": [
+    "TRACEABILITY_LINK_MISSING",
+    "REQUIREMENT_NOT_VERBATIM",
+    "REGRESSION_NOT_RUN",
+    "CLAIM_UPGRADE_REJECTED"
+  ],
+  "execution_method": "ADJUDICATED_PRODUCT_SCOPE_HOLD_OH-04",
+  "result": "HOLD",
+  "hold_reason": "Blocked by open typed hold OH-04: E12-KAF product Registry / SQLite transaction / migrations; no closure evidence supplied.",
+  "rerun_result": "NO_RERUN_HOLD_TYPED_TRIGGER",
+  "checks": [
+    {
+      "name": "fixture_integrity",
+      "ok": true,
+      "detail": {
+        "fixture_ref": "acceptance/fixtures/AC-E12-R042.json",
+        "file_sha256": "5fccc7440f4cf47a0bb060135a807a6a8d26495df4f1d55b7bb943e2c2545ce3",
+        "declared_digest": "04c594b247f04a8239b70c689f9586c48828005bf931dc43db4ed27280d9a66e",
+        "canonical_digest": "04c594b247f04a8239b70c689f9586c48828005bf931dc43db4ed27280d9a66e"
+      }
+    },
+    {
+      "name": "scope_hold_adjudication",
+      "ok": true,
+      "detail": {
+        "prior_scope_class": "NOT_IN_TRACK2_SCOPE",
+        "hold_id": "OH-04",
+        "hold_reason": "Blocked by open typed hold OH-04: E12-KAF product Registry / SQLite transaction / migrations; no closure evidence supplied.",
+        "fixture_integrity_ok": true,
+        "counts_as_pass": false
+      }
+    }
+  ],
+  "evidence_paths": [
+    "acceptance/fixtures/AC-E12-R042.json",
+    "../AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/track2-house-full-2026-12-29/acceptance/OPEN-HOLD-DISPOSITIONS.json"
+  ]
+}

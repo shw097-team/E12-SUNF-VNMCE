@@ -1,0 +1,60 @@
+{
+  "schema": "TICKET57-AC166-FORMAL-RECEIPT/1",
+  "run_id": "T57-FORMAL-166-2026-12-29",
+  "generated_at_utc": "2026-12-29T16:54:06.113074Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "watermark": "FORMAL_TICKET57_2026-12-29",
+  "execution_mode": "FORMAL_LOCAL_TRACK2_SCOPED_TEST_RUN",
+  "dryrun_reused": false,
+  "qualification_claimed": false,
+  "ac_id": "AC-E12-R063",
+  "requirement_id": "AMBP-E12-R063",
+  "test_id": "T57-PRODUCT-R063",
+  "prior_scope_class": "NOT_IN_TRACK2_SCOPE",
+  "track2_applicable_prior_freeze": false,
+  "fixture_ref": "acceptance/fixtures/AC-E12-R063.json",
+  "fixture_file_sha256": "7c53f62a441f300b75a4cfe963336985fd70aabe8fa016d25a6a1820cd4e37a4",
+  "fixture_digest_declared": "d480d54948c1b4b21493d4f55384dc52b263d7d7004818efe6bbc2201df28596",
+  "fixture_canonical_digest_recomputed": "d480d54948c1b4b21493d4f55384dc52b263d7d7004818efe6bbc2201df28596",
+  "source_locator": "E12 v2 remediation annex R-E12-13; E12_v2_REMEDIATION_ANNEX.md::R-E12-13",
+  "required_positive_outcome": "重複 ID、alias 進入 task_id/執行平面、Main 非唯一 writer 即拒絕。",
+  "oracle": "AMBP-E12-R063::Annex R-E12-13 executable contract check TEST-AC-E12-R063; verify exact fields/enums/state transitions and all listed negative controls.; fixture=AC-E12-R063; required raw receipt digest match.; subject_statement=[R-E12-13] Work-package namespace collision repair：CRE-W00..W11、KAF-W00..W19、HY-WP01..05、AUD-W00..W11 僅作 lineage/alias；唯一執行平面是 KAF 主 DAG 加本輪新增的全量 E2E 包；原 HY KAF-W09–W11/W18/W19 標 LEGACY_LABEL_COLLISION_REPAIRED，alias 不可進 DAG/排程。; negatives=3",
+  "oracle_sha256": "a84cf9c1a43657afa6510baca59d4c8ff5f2511f65b3ce90158146624ffe5ffb",
+  "negative_controls": [
+    "WP_ID_COLLISION",
+    "ALIAS_IN_EXECUTION_DAG",
+    "SECOND_SCHEDULER"
+  ],
+  "execution_method": "ADJUDICATED_PRODUCT_SCOPE_HOLD_OH-05",
+  "result": "HOLD",
+  "hold_reason": "Blocked by open typed hold OH-05: Source editions / rights / 11+1 roster / PRIOR namespace; no closure evidence supplied.",
+  "rerun_result": "NO_RERUN_HOLD_TYPED_TRIGGER",
+  "checks": [
+    {
+      "name": "fixture_integrity",
+      "ok": true,
+      "detail": {
+        "fixture_ref": "acceptance/fixtures/AC-E12-R063.json",
+        "file_sha256": "7c53f62a441f300b75a4cfe963336985fd70aabe8fa016d25a6a1820cd4e37a4",
+        "declared_digest": "d480d54948c1b4b21493d4f55384dc52b263d7d7004818efe6bbc2201df28596",
+        "canonical_digest": "d480d54948c1b4b21493d4f55384dc52b263d7d7004818efe6bbc2201df28596"
+      }
+    },
+    {
+      "name": "scope_hold_adjudication",
+      "ok": true,
+      "detail": {
+        "prior_scope_class": "NOT_IN_TRACK2_SCOPE",
+        "hold_id": "OH-05",
+        "hold_reason": "Blocked by open typed hold OH-05: Source editions / rights / 11+1 roster / PRIOR namespace; no closure evidence supplied.",
+        "fixture_integrity_ok": true,
+        "counts_as_pass": false
+      }
+    }
+  ],
+  "evidence_paths": [
+    "acceptance/fixtures/AC-E12-R063.json",
+    "../AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/track2-house-full-2026-12-29/acceptance/OPEN-HOLD-DISPOSITIONS.json"
+  ]
+}

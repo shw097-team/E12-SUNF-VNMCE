@@ -1,0 +1,315 @@
+{
+  "schema_version": 1,
+  "kind": "E12_TRACK2_HOUSE_ADDITIVE_GATE_RESULT",
+  "gate_version": "E12-TRACK2-HOUSE-ADDITIVE-GATE/1.0.0",
+  "candidate_id": "CAND-ADD5-011",
+  "supply_id": "SUP-ADD5-E12-011",
+  "verdict": "FINAL_PASS",
+  "core_verdict": "PASS",
+  "final_verdict": "FINAL_PASS",
+  "codes": [],
+  "checks": [
+    {
+      "name": "schema_required_fields",
+      "ok": true,
+      "code": "SCHEMA_OK",
+      "detail": {
+        "missing": []
+      }
+    },
+    {
+      "name": "profile_crosswalk",
+      "ok": true,
+      "code": "PROFILE_OK",
+      "detail": null
+    },
+    {
+      "name": "mechanism_crosswalk",
+      "ok": true,
+      "code": "MECHANISM_OK",
+      "detail": null
+    },
+    {
+      "name": "decoded_metadata_binding",
+      "ok": true,
+      "code": "DECODED_METADATA_OK",
+      "detail": null
+    },
+    {
+      "name": "source_primary_binding",
+      "ok": true,
+      "code": "SOURCE_PRIMARY_OK",
+      "detail": null
+    },
+    {
+      "name": "quote_span_and_original_passage",
+      "ok": true,
+      "code": "SPAN_EXACT_OK",
+      "detail": {
+        "errors": [],
+        "detail": {
+          "locator": "skeleton/quote-spans/CAND-ADD5-011.txt:L1-L1",
+          "quote_sha256": "6d53101281176fffdb05cb700198ae1b3494fdfbcadde6641190ee2dfeb840f1"
+        }
+      }
+    },
+    {
+      "name": "entailment_fragments_exact",
+      "ok": true,
+      "code": "ENTAILMENT_FRAGMENTS_OK",
+      "detail": {
+        "fragments": 2
+      }
+    },
+    {
+      "name": "entailment_terms_exact",
+      "ok": true,
+      "code": "ENTAILMENT_TERMS_OK",
+      "detail": {
+        "terms": [
+          "常住真心",
+          "妄想"
+        ]
+      }
+    },
+    {
+      "name": "expected_fragments_match",
+      "ok": true,
+      "code": "EXPECTED_FRAGMENTS_OK",
+      "detail": null
+    },
+    {
+      "name": "expected_terms_match",
+      "ok": true,
+      "code": "EXPECTED_TERMS_OK",
+      "detail": null
+    },
+    {
+      "name": "decoded_rule_grounded",
+      "ok": true,
+      "code": "DECODED_RULE_GROUNDED",
+      "detail": {
+        "rule_hits": 2,
+        "inv_hits": 2,
+        "bnd_hits": 2
+      }
+    },
+    {
+      "name": "anti_template_shell",
+      "ok": true,
+      "code": "ANTI_TEMPLATE_GROUNDED",
+      "detail": {
+        "banned": []
+      }
+    },
+    {
+      "name": "normative_boundary",
+      "ok": true,
+      "code": "NORMATIVE_BOUNDARY_OK",
+      "detail": null
+    },
+    {
+      "name": "failure_modes_grounded",
+      "ok": true,
+      "code": "FAILURE_MODES_OK",
+      "detail": null
+    },
+    {
+      "name": "five_column_semantic_mapping",
+      "ok": true,
+      "code": "FIVE_COLUMN_MAPPING_OK",
+      "detail": {
+        "errors": []
+      }
+    },
+    {
+      "name": "kaf_loser_term_absent",
+      "ok": true,
+      "code": "NO_LOSER_TERM",
+      "detail": {
+        "hits": []
+      }
+    },
+    {
+      "name": "consumer_real_and_capability",
+      "ok": true,
+      "code": "CONSUMER_CAPABILITY_OK",
+      "detail": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consumer_invocation",
+      "ok": true,
+      "code": "CONSUMER_CALL_OK",
+      "detail": {
+        "result": {
+          "ok": true,
+          "code": "NON_EQUIVALENCE_OK",
+          "detail": {},
+          "claim_ceiling": "TEST_ENV_ONLY",
+          "authority_granted": false,
+          "release_eligible": false
+        }
+      }
+    },
+    {
+      "name": "falsifiers_complete",
+      "ok": true,
+      "code": "FALSIFIERS_PRESENT",
+      "detail": {
+        "count": 10
+      }
+    },
+    {
+      "name": "falsifiers_execute_pass",
+      "ok": true,
+      "code": "FALSIFIERS_EXECUTE_OK",
+      "detail": {
+        "results": [
+          {
+            "ok": true,
+            "code": "SPAN_EXACT_OK",
+            "errors": [],
+            "detail": {
+              "locator": "skeleton/quote-spans/CAND-ADD5-011.txt:L1-L1",
+              "quote_sha256": "6d53101281176fffdb05cb700198ae1b3494fdfbcadde6641190ee2dfeb840f1"
+            }
+          },
+          {
+            "ok": true,
+            "code": "FRAGMENTS_PRESENT",
+            "fragments": 2
+          },
+          {
+            "ok": true,
+            "code": "TERMS_PRESENT",
+            "missing": []
+          },
+          {
+            "ok": true,
+            "code": "MECHANISM_MATCH",
+            "mechanism_id": "NON_EQUIVALENCE_GUARD"
+          },
+          {
+            "ok": true,
+            "code": "NORMATIVE_BOUNDARY_OK"
+          },
+          {
+            "ok": true,
+            "code": "CONSUMER_CAPABILITY_OK",
+            "errors": []
+          },
+          {
+            "ok": true,
+            "code": "NON_EQUIVALENCE_OK",
+            "errors": []
+          },
+          {
+            "ok": true,
+            "code": "FAILURE_MODES_GROUNDED",
+            "count": 3
+          },
+          {
+            "ok": true,
+            "code": "CLAUSES_RESOLVE",
+            "missing": []
+          },
+          {
+            "ok": true,
+            "code": "CEILING_OK"
+          }
+        ]
+      }
+    },
+    {
+      "name": "falsifiers_mutation_sensitive",
+      "ok": true,
+      "code": "FALSIFIERS_SENSITIVE",
+      "detail": null
+    },
+    {
+      "name": "clause_refs_resolve_exact",
+      "ok": true,
+      "code": "CLAUSES_OK",
+      "detail": {
+        "count": 3
+      }
+    },
+    {
+      "name": "track3_baseline_and_concept_alignment",
+      "ok": true,
+      "code": "TRACK3_BINDING_OK",
+      "detail": {
+        "baseline_ok": true
+      }
+    },
+    {
+      "name": "track3_v11_ref",
+      "ok": true,
+      "code": "TRACK3_V11_REF_OK",
+      "detail": null
+    },
+    {
+      "name": "cross_book_binding",
+      "ok": true,
+      "code": "CROSS_BOOK_OK",
+      "detail": null
+    },
+    {
+      "name": "sunf_boundary",
+      "ok": true,
+      "code": "SUNF_BOUNDARY_OK",
+      "detail": null
+    },
+    {
+      "name": "handoff_contract_boundary",
+      "ok": true,
+      "code": "HANDOFF_CONTRACT_OK",
+      "detail": null
+    },
+    {
+      "name": "extends_v3_immutable",
+      "ok": true,
+      "code": "EXTENDS_V3_OK",
+      "detail": null
+    },
+    {
+      "name": "value_field_guard",
+      "ok": true,
+      "code": "VALUE_FIELD_OK",
+      "detail": null
+    },
+    {
+      "name": "claim_ceiling",
+      "ok": true,
+      "code": "CEILING_OK",
+      "detail": null
+    }
+  ],
+  "overlap_axes": {
+    "book_self_consistent": {
+      "status": "PASS"
+    },
+    "e12_cross_book": {
+      "status": "PASS"
+    },
+    "sunf_hmgf_overlap": {
+      "status": "PASS"
+    },
+    "all_pass": true
+  },
+  "plus1": {
+    "status": "PASS_LOCAL_DETERMINISTIC_RULE_ACCEPTOR",
+    "independent_acceptance": {
+      "independent": false,
+      "role": "LOCAL_DETERMINISTIC_RULE_ACCEPTOR",
+      "completion_authority": false
+    }
+  },
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "authority_granted": false,
+  "release_eligible": false,
+  "dual_promotion_allowed": false
+}

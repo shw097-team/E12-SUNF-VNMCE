@@ -1,0 +1,65 @@
+{
+  "schema": "T65_T57_REDACTION_STATS/1",
+  "source_package": "E12-ROUND2-TICKET57-2026-12-29",
+  "derivative": true,
+  "not_original_bytes": true,
+  "email_classification": {
+    "unit": "unique_addresses",
+    "buckets": {
+      "noreply_or_system_non_personal": 10,
+      "owner_self": 0,
+      "third_party": 6,
+      "undetermined": 4
+    },
+    "total_unique": 20
+  },
+  "email_occurrences_before_redaction": {
+    "buckets": {
+      "noreply_or_system_non_personal": 65,
+      "owner_self": 0,
+      "third_party": 21,
+      "undetermined": 9
+    },
+    "total_occurrences": 95,
+    "files_with_email": 31
+  },
+  "redaction": {
+    "method": "consistent opaque token substitution, one token per unique email",
+    "token_pattern": "REDACTED_EMAIL_NNN",
+    "mapping_publication": "WITHHELD_LOCAL_ONLY",
+    "encoded_forms_handled": [
+      "plain",
+      "percent-encoded %40",
+      "double-encoded %2540",
+      "html decimal/hex entity",
+      "unicode escape \\u0040"
+    ],
+    "occurrences_replaced": 95
+  },
+  "denominator": {
+    "original_manifest_entries": 407,
+    "unchanged_pushed": 374,
+    "modified_pushed": 31,
+    "withheld": 2,
+    "reconciled": true
+  },
+  "scan": {
+    "layers": [
+      "raw byte strings ascii/utf16",
+      "decoded text",
+      "encoding-restored rescan",
+      "base64-decoded rescan",
+      "archive unpack"
+    ],
+    "archives_found_in_source": 0,
+    "true_hits_after_redaction": 0,
+    "post_redaction_email_hits": 0,
+    "known_false_positives": [
+      {
+        "rule": "taiwan_national_id",
+        "distinct_count": 2,
+        "basis": "OpenAlex concept URI substrings in two DOI JSON files (values masked; not national IDs); both source files prudentially WITHHELD from the public derivative"
+      }
+    ]
+  }
+}

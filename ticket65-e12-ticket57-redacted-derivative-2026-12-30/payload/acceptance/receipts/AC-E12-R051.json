@@ -1,0 +1,60 @@
+{
+  "schema": "TICKET57-AC166-FORMAL-RECEIPT/1",
+  "run_id": "T57-FORMAL-166-2026-12-29",
+  "generated_at_utc": "2026-12-29T16:54:06.113074Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "watermark": "FORMAL_TICKET57_2026-12-29",
+  "execution_mode": "FORMAL_LOCAL_TRACK2_SCOPED_TEST_RUN",
+  "dryrun_reused": false,
+  "qualification_claimed": false,
+  "ac_id": "AC-E12-R051",
+  "requirement_id": "AMBP-E12-R051",
+  "test_id": "T57-PRODUCT-R051",
+  "prior_scope_class": "NOT_IN_TRACK2_SCOPE",
+  "track2_applicable_prior_freeze": false,
+  "fixture_ref": "acceptance/fixtures/AC-E12-R051.json",
+  "fixture_file_sha256": "f30b5629e9db60e05e3bc8d6c5aa9a69d6c16271ba613b2219b71037fc05af87",
+  "fixture_digest_declared": "1c6ce2cba7826e337f32b321ec2a1bebcb84d8422a67b09a2f6bdd7a13ec0734",
+  "fixture_canonical_digest_recomputed": "1c6ce2cba7826e337f32b321ec2a1bebcb84d8422a67b09a2f6bdd7a13ec0734",
+  "source_locator": "E12 v2 remediation annex R-E12-01; E12_v2_REMEDIATION_ANNEX.md::R-E12-01",
+  "required_positive_outcome": "無第二主迴圈/planner；缺 AES binding 或 RUNTIME_EFFECT grant 即 HOLD；本地證據不稱 host attestation。",
+  "oracle": "AMBP-E12-R051::Annex R-E12-01 executable contract check TEST-AC-E12-R051; verify exact fields/enums/state transitions and all listed negative controls.; fixture=AC-E12-R051; required raw receipt digest match.; subject_statement=[R-E12-01] Codex Native Host binding：接受 ASC-SUNF-E12-001 為 CANDIDATE_OWNER_HOLD；未經 Owner ADR，RUNTIME_EFFECT 全 HOLD。Codex Goals 只作原生控制外殼，必須綁 AES Goal/Plan/Grant/Lease；CLI/SDK/app-server 執行，MCP/Skills 工具面，Native Host effect boundary，所有結果經 AES receipt/manifest，限 TEST_ENV_ONLY。; negatives=3",
+  "oracle_sha256": "455ad66052926bb309bd82d3e71c900921e146517bcffa1db759a578e9cf8c53",
+  "negative_controls": [
+    "NATIVE_HOST_PLANNER_DUPLICATE",
+    "RUNTIME_EFFECT_WITHOUT_ADR",
+    "HOST_ATTESTATION_OVERCLAIM"
+  ],
+  "execution_method": "ADJUDICATED_PRODUCT_SCOPE_HOLD_OH-11",
+  "result": "HOLD",
+  "hold_reason": "Blocked by open typed hold OH-11: Cryptographic signatures / principal registry / COI / trust anchor; no closure evidence supplied.",
+  "rerun_result": "NO_RERUN_HOLD_TYPED_TRIGGER",
+  "checks": [
+    {
+      "name": "fixture_integrity",
+      "ok": true,
+      "detail": {
+        "fixture_ref": "acceptance/fixtures/AC-E12-R051.json",
+        "file_sha256": "f30b5629e9db60e05e3bc8d6c5aa9a69d6c16271ba613b2219b71037fc05af87",
+        "declared_digest": "1c6ce2cba7826e337f32b321ec2a1bebcb84d8422a67b09a2f6bdd7a13ec0734",
+        "canonical_digest": "1c6ce2cba7826e337f32b321ec2a1bebcb84d8422a67b09a2f6bdd7a13ec0734"
+      }
+    },
+    {
+      "name": "scope_hold_adjudication",
+      "ok": true,
+      "detail": {
+        "prior_scope_class": "NOT_IN_TRACK2_SCOPE",
+        "hold_id": "OH-11",
+        "hold_reason": "Blocked by open typed hold OH-11: Cryptographic signatures / principal registry / COI / trust anchor; no closure evidence supplied.",
+        "fixture_integrity_ok": true,
+        "counts_as_pass": false
+      }
+    }
+  ],
+  "evidence_paths": [
+    "acceptance/fixtures/AC-E12-R051.json",
+    "../AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/track2-house-full-2026-12-29/acceptance/OPEN-HOLD-DISPOSITIONS.json"
+  ]
+}

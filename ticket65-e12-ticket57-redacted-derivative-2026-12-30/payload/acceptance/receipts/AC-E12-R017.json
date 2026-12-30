@@ -1,0 +1,67 @@
+{
+  "schema": "TICKET57-AC166-FORMAL-RECEIPT/1",
+  "run_id": "T57-FORMAL-166-2026-12-29",
+  "generated_at_utc": "2026-12-29T16:54:06.113074Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "watermark": "FORMAL_TICKET57_2026-12-29",
+  "execution_mode": "FORMAL_LOCAL_TRACK2_SCOPED_TEST_RUN",
+  "dryrun_reused": false,
+  "qualification_claimed": false,
+  "ac_id": "AC-E12-R017",
+  "requirement_id": "AMBP-E12-R017",
+  "test_id": "T57-AC-004",
+  "prior_scope_class": "TRACK2_APPLICABLE",
+  "track2_applicable_prior_freeze": true,
+  "fixture_ref": "acceptance/fixtures/AC-E12-R017.json",
+  "fixture_file_sha256": "0eff2ffe3f3d1a2a378c277b1786462c60192d16101b4fa26fcaed785eb6ad23",
+  "fixture_digest_declared": "cfb5dbe9fe22c75d78ba23311c0a8cc73bd8f8afd6167956643c7c3d54c7d8f6",
+  "fixture_canonical_digest_recomputed": "cfb5dbe9fe22c75d78ba23311c0a8cc73bd8f8afd6167956643c7c3d54c7d8f6",
+  "source_locator": "source/E12-CRE V2.0 x E12-KAF_討論.md；source/SUNF-VNMCE V2.0-HMGF_討論.md；AES_CKRS_LOOP_GLOBAL_UPGRADE_2026-12-23/deliverables/exports/CANONICAL_PLAN_E12_SUNF_V2_UPGRADED.md",
+  "required_positive_outcome": "Profile namespace 必須隔離 E10-10T、E12-11+1、PRIOR-11+1、HY-LTK、HQMCF-QFC、GENERAL；名冊未凍結不得混算。；驗收：strict contract/正例/缺欄/錯型/越權負例成立，未實作前 NOT_RUN。",
+  "oracle": "AMBP-E12-R017::contract-conformance + negative-control-errors(MISSING_REQUIRED_FIELD::Profile 契約負例, TYPE_INVALID::namespace 契約負例, UNKNOWN_FIELD::必須隔離 契約負例); fixture=AC-E12-R017; raw PASS only.; subject_statement=Profile namespace 必須隔離 E10-10T、E12-11+1、PRIOR-11+1、HY-LTK、HQMCF-QFC、GENERAL；名冊未凍結不得混算。; negatives=5",
+  "oracle_sha256": "f2e22345464fdaeeab63129906748ea49e664241532eb89ac047a62eb56b0674",
+  "negative_controls": [
+    "MISSING_REQUIRED_FIELD",
+    "TYPE_INVALID",
+    "UNKNOWN_FIELD",
+    "CLAIM_UPGRADE_REJECTED",
+    "AUTHORITY_WRITER_REJECTED"
+  ],
+  "execution_method": "FORMAL_LOCAL_TRACK2_SCOPED_TEST:T57-AC-004",
+  "result": "PASS",
+  "hold_reason": "",
+  "rerun_result": "PASS_FIRST_FORMAL_RUN:2026-12-29T16:54:06.113074Z",
+  "checks": [
+    {
+      "name": "T57-AC-004",
+      "ok": true,
+      "detail": {
+        "cells": 12,
+        "unique_profiles": 12,
+        "profile_namespaces": [
+          "P-B01",
+          "P-B02",
+          "P-B03",
+          "P-B04",
+          "P-B05",
+          "P-B06",
+          "P-B07",
+          "P-B08",
+          "P-D09",
+          "P-D10",
+          "P-D11",
+          "P-S12"
+        ],
+        "deferral_rows": 4,
+        "closed_by_evidence": 3,
+        "typed_open": 1,
+        "false_closure": 0
+      }
+    }
+  ],
+  "evidence_paths": [
+    "../AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/track2-house-full-2026-12-29/deferrals/DEFERRAL-DISPOSITION-V4.json",
+    "skeleton/CROSSWALK.json"
+  ]
+}

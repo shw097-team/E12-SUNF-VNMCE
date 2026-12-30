@@ -1,0 +1,60 @@
+{
+  "schema": "TICKET57-AC166-FORMAL-RECEIPT/1",
+  "run_id": "T57-FORMAL-166-2026-12-29",
+  "generated_at_utc": "2026-12-29T16:54:06.113074Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "watermark": "FORMAL_TICKET57_2026-12-29",
+  "execution_mode": "FORMAL_LOCAL_TRACK2_SCOPED_TEST_RUN",
+  "dryrun_reused": false,
+  "qualification_claimed": false,
+  "ac_id": "AC-E12-R070",
+  "requirement_id": "AMBP-E12-R070",
+  "test_id": "T57-PRODUCT-R070",
+  "prior_scope_class": "NOT_IN_TRACK2_SCOPE",
+  "track2_applicable_prior_freeze": false,
+  "fixture_ref": "acceptance/fixtures/AC-E12-R070.json",
+  "fixture_file_sha256": "ef58ccb773d29af820396fc58dcac13b629a536f338f9c4ff24d18db60582595",
+  "fixture_digest_declared": "ff431500a7f1522431f09eb2b9a56fc379cf87ee1a0f6a2e997d9c92735bf2d3",
+  "fixture_canonical_digest_recomputed": "ff431500a7f1522431f09eb2b9a56fc379cf87ee1a0f6a2e997d9c92735bf2d3",
+  "source_locator": "E12 v2 remediation annex R-E12-20; E12_v2_REMEDIATION_ANNEX.md::R-E12-20",
+  "required_positive_outcome": "缺 ledger、外部資料升格 proof/benchmark、無日期/限制即拒絕。",
+  "oracle": "AMBP-E12-R070::Annex R-E12-20 executable contract check TEST-AC-E12-R070; verify exact fields/enums/state transitions and all listed negative controls.; fixture=AC-E12-R070; required raw receipt digest match.; subject_statement=[R-E12-20] 2026 external research and counter-risk ledger：EXTERNAL_RESEARCH_LEDGER 含 ARIS、SuperARIS、Lab-Games、PhysClosureBench、OpenAI 監督風險、Jaynes/歷史研究邊界等，每列 source date/role/can support/cannot support/status=RESEARCH_EVIDENCE_ONLY/NOT_RUN；只作方法/反證，不作 benchmark/物理/歷史/意識證明或改善率。; negatives=3",
+  "oracle_sha256": "061028d08664a3e13ee65fbad4e3185a0a2fbba89380338ee77cbde0c2d0f214",
+  "negative_controls": [
+    "EXTERNAL_SOURCE_OVERCLAIM",
+    "RESEARCH_LEDGER_MISSING",
+    "PHYSICAL_HISTORICAL_PROOF_CLAIM"
+  ],
+  "execution_method": "ADJUDICATED_PRODUCT_SCOPE_NOT_RUN",
+  "result": "NOT_RUN",
+  "hold_reason": "Prior non-Track2-scope product clause; no executable harness in this TEST_ENV_ONLY ticket; retained in 166 denominator and not counted PASS.",
+  "rerun_result": "NO_RERUN_NO_EXECUTABLE_SCOPE",
+  "checks": [
+    {
+      "name": "fixture_integrity",
+      "ok": true,
+      "detail": {
+        "fixture_ref": "acceptance/fixtures/AC-E12-R070.json",
+        "file_sha256": "ef58ccb773d29af820396fc58dcac13b629a536f338f9c4ff24d18db60582595",
+        "declared_digest": "ff431500a7f1522431f09eb2b9a56fc379cf87ee1a0f6a2e997d9c92735bf2d3",
+        "canonical_digest": "ff431500a7f1522431f09eb2b9a56fc379cf87ee1a0f6a2e997d9c92735bf2d3"
+      }
+    },
+    {
+      "name": "scope_hold_adjudication",
+      "ok": true,
+      "detail": {
+        "prior_scope_class": "NOT_IN_TRACK2_SCOPE",
+        "hold_id": null,
+        "hold_reason": "Prior non-Track2-scope product clause; no executable harness in this TEST_ENV_ONLY ticket; retained in 166 denominator and not counted PASS.",
+        "fixture_integrity_ok": true,
+        "counts_as_pass": false
+      }
+    }
+  ],
+  "evidence_paths": [
+    "acceptance/fixtures/AC-E12-R070.json",
+    "../AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/track2-house-full-2026-12-29/acceptance/OPEN-HOLD-DISPOSITIONS.json"
+  ]
+}

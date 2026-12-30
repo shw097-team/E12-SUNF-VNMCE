@@ -1,0 +1,132 @@
+{
+  "schema": "TICKET57-WHOLE-DELIVERY-SECOND-SEAT-RCA-FIX-LOG/1",
+  "generated_at_utc": "2026-12-29T17:11:30.786599Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "review_rounds": [
+    {
+      "round": 1,
+      "review_file": "second-seat/FINAL-VERDICT-ROUND1.json",
+      "review_sha256": "9075345e6373dfcb4532d09fa34ed23709dff049cf32bc0579f36f4ceac3e674",
+      "verdict": "REJECT",
+      "blocking_count": 2,
+      "same_model_bounded": true,
+      "cross_family_independent": false,
+      "note": "Technical bodies (G4, formal 166, skeleton, card18) passed full recomputation with no false green; 2 blocking findings were in the delivery docs and one forbidden-true key."
+    },
+    {
+      "round": 2,
+      "review_file": "second-seat/FINAL-VERDICT-ROUND2-RAW.json",
+      "review_sha256": "d53a2091f25a1cafce542ea998b4003aa5f2fdd6bbbe380907780edba6840f65",
+      "verdict": "ACCEPT",
+      "blocking_count": 0,
+      "same_model_bounded": true,
+      "cross_family_independent": false,
+      "note": "Fresh-context round2 confirmed B-WD-01 and B-WD-02 FIXED; forbidden_true_hits=0; formal166 counts 35/0/117/14 unchanged; 6 non-blocking remaining advisories (ADV-R2-01..06)."
+    }
+  ],
+  "fixes": [
+    {
+      "id": "FIX-WD-01",
+      "blocking_id": "B-WD-01",
+      "code": "FALSE_AS_DONE_IN_HANDOFF_HARDCODED_BY_BUILDER",
+      "root_cause": "ledger/build_final_docs.py hard-coded completion sentences in HANDOFF section 9 and section 6 (seal/append) irrespective of on-disk state, and did not mark absent second-seat files as pending.",
+      "repair": "Rewrote HANDOFF sections 5/6/9 generation to be conditional on ss_done/seal_done/append_done; absent items render as PENDING/NOT YET COMPLETE. ACCEPTANCE-CARD item 5 and EXIT-GATE.md now render PENDING (ADV-02). Added fixture path-base note (ADV-04). Added labels_triplet_inseparable to EXIT-GATE.json (ADV-06 partial).",
+      "files": [
+        "ledger/build_final_docs.py",
+        "HANDOFF.md",
+        "ACCEPTANCE-CARD.md",
+        "EXIT-GATE.json",
+        "EXIT-GATE.md"
+      ],
+      "verification": "Regenerated docs (pre-seal) contain 'NOT YET COMPLETE at generation time', 'PENDING at generation time'; the completion sentence 'Three exits reached...' is absent until ss_done and seal_done and append_done are all true. Final regeneration after seal+append is expected to emit it with real receipts.",
+      "status": "FIXED_CONFIRMED_ROUND2"
+    },
+    {
+      "id": "FIX-WD-02",
+      "blocking_id": "B-WD-02",
+      "code": "FORBIDDEN_KEY_TRUE_FORMAL_EXECUTION",
+      "root_cause": "acceptance/run_formal_166.py wrote formal_execution=True and design_only=False into all 166 receipts and the summary; the ticket forbidden-key scan (R075) did not include formal_execution.",
+      "repair": "Removed formal_execution and design_only from receipts and summary; replaced by execution_mode=FORMAL_LOCAL_TRACK2_SCOPED_TEST_RUN while keeping declared_claim_ceiling=DESIGN_ONLY, claim_ceiling=TEST_ENV_ONLY, dryrun_reused=false, qualification_claimed=false. Added formal_execution to check_R075 forbidden-true set and added a global forbidden-true guard at the end of the runner. Cleared stale acceptance/receipts/AC-*.json at run start so mid-loop scans never read prior-round receipts (found during rerun round 4: AC-E12-R075 FAIL caused by stale receipts; fixed; round 5 converged).",
+      "files": [
+        "acceptance/run_formal_166.py",
+        "acceptance/FORMAL-166-SUMMARY.json",
+        "acceptance/FORMAL-166-TRACEABILITY.tsv",
+        "acceptance/FORMAL-166-TRACEABILITY.json",
+        "acceptance/receipts/*.json (166)",
+        "acceptance/OPEN-HOLD-DISPOSITIONS-V2.json",
+        "acceptance/OPEN-HOLD-DISPOSITIONS-V2.tsv",
+        "acceptance/DENOMINATOR-RECONCILIATION.json",
+        "acceptance/DRYRUN-WATERMARK-SEPARATION.json",
+        "acceptance/RCA-LOOP-LOG.json",
+        "acceptance/FAILURE-REPAIR-LOG.json"
+      ],
+      "verification": "Post-fix formal run: PASS 35 + FAIL 0 + HOLD 117 + NOT_RUN 14 = 166 (exit 0). Forbidden-true scan across all ticket JSON outside g4/raw and seal: 0 hits. Updated FAILURE-REPAIR-LOG final_harness_receipt sha256 = 1fc00345b3ebe0b24744923a3435416ea29a28b5929179a9c82734fd8337a267. RCA-LOOP-LOG records rounds 4 and 5 honestly.",
+      "status": "FIXED_CONFIRMED_ROUND2"
+    }
+  ],
+  "advisories_from_round1": [
+    {
+      "id": "ADV-01",
+      "resolution": "PARTIAL: docs rebuilt; PENDING status labels present. Final regeneration after seal/append will confirm all referenced paths exist. Reviewer confirmed existence of every evidence path at round2."
+    },
+    {
+      "id": "ADV-02",
+      "resolution": "FIXED: PENDING text used instead of ok=False for not-yet-executed stages."
+    },
+    {
+      "id": "ADV-03",
+      "resolution": "FIXED: ledger/RESIDUAL-LEDGER.json digest recomputed after content normalization and digest_scope declared; recompute verified true."
+    },
+    {
+      "id": "ADV-04",
+      "resolution": "FIXED: HANDOFF section 2 adds path-base note that acceptance/fixtures/*.json refs are relative to AMBP root ambp-full-reaudit-2026-12-26."
+    },
+    {
+      "id": "ADV-05",
+      "resolution": "FIXED: TASKS.tsv T09 now says 40-class mutation."
+    },
+    {
+      "id": "ADV-06",
+      "resolution": "PARTIAL (documented): EXIT-GATE.json carries labels_triplet_inseparable; machine reports (G4 package, skeleton reports, 166 summary/receipts) were left byte-frozen because their hashes are already bound in G4/Track2 acceptance chains and the whole-delivery review; they carry claim_ceiling=TEST_ENV_ONLY + declared_claim_ceiling=DESIGN_ONLY. Accepted as non-blocking."
+    },
+    {
+      "id": "ADV-07",
+      "resolution": "FIXED: preflight/rehash_source_archive.py executed a full long-path read-only rehash of all 5,985 source-archive files: rehashed=5985, missing=0, mismatch=0, tree_digest matches manifest and receipt. Receipt: preflight/SOURCE-ARCHIVE-REHASH-RECHECK.json."
+    },
+    {
+      "id": "ADV-08",
+      "resolution": "FIXED as part of B-WD-01: optimistic append sentence removed from the generic generator; actual append readback values are written only after append occurs."
+    }
+  ],
+  "second_seat_round": 2,
+  "round2_fresh_context_required": true,
+  "note": "Round 2 fresh-context whole-delivery review is requested after these repairs; FINAL-VERDICT.json is written from that round.",
+  "remaining_advisories_round2": [
+    {
+      "id": "ADV-R2-01",
+      "resolution": "FIXED: control/LOOP-LOG.md loop E now records round1 REJECT -> fixes -> round2 ACCEPT and references FINAL-VERDICT.json + FINAL-VERDICT-ROUND2-RAW.json."
+    },
+    {
+      "id": "ADV-R2-02",
+      "resolution": "FIXED: build_final_docs.py renders review/fix-log lines by file existence (and verdict/blocking checks) instead of a single ss_done flag."
+    },
+    {
+      "id": "ADV-R2-03",
+      "resolution": "FIXED: RCA-LOOP-LOG.json and FAILURE-REPAIR-LOG.json notes refreshed: on-disk receipts are the final round (round 5) artifacts; rounds 1-4 were overwritten at the same deterministic paths; generated_at_utc refreshed; digests recomputed."
+    },
+    {
+      "id": "ADV-R2-04",
+      "resolution": "FIXED: JIT_STATE next_ready now follows the T12 -> T13 -> T14 DAG order (only the first not-done task is listed)."
+    },
+    {
+      "id": "ADV-R2-05",
+      "resolution": "DOCUMENTED: DRYRUN-WATERMARK-SEPARATION.json prior_dryrun_path is relative to the SWNF root (frozen by run_formal_166); HANDOFF section 2 states the path base and the verified sha256."
+    },
+    {
+      "id": "ADV-R2-06",
+      "resolution": "FIXED: build_final_docs.py ss_done now requires blocking_count==0 AND verdict starting with ACCEPT."
+    }
+  ],
+  "digest": "sha256:ac05617c5902f5afc0bcb0f68072c8f163dc0a42de3db58e78e40b67ff2b70eb"
+}

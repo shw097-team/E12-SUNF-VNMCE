@@ -1,0 +1,54 @@
+{
+  "schema": "TICKET57-AC166-FORMAL-RECEIPT/1",
+  "run_id": "T57-FORMAL-166-2026-12-29",
+  "generated_at_utc": "2026-12-29T16:54:06.113074Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "watermark": "FORMAL_TICKET57_2026-12-29",
+  "execution_mode": "FORMAL_LOCAL_TRACK2_SCOPED_TEST_RUN",
+  "dryrun_reused": false,
+  "qualification_claimed": false,
+  "ac_id": "AC-SUNF-R021",
+  "requirement_id": "AMBP-SUNF-R021",
+  "test_id": "T57-AC-024",
+  "prior_scope_class": "TRACK2_APPLICABLE",
+  "track2_applicable_prior_freeze": true,
+  "fixture_ref": "acceptance/fixtures/AC-SUNF-R021.json",
+  "fixture_file_sha256": "d58e1a4d8cf5d8b1a101947296a9cb926402719629ee68a9167e54b67e719ec8",
+  "fixture_digest_declared": "d2e741789802a42ba5639796a3dec5d1f0927b9a32c683f35a60ada751cade3b",
+  "fixture_canonical_digest_recomputed": "d2e741789802a42ba5639796a3dec5d1f0927b9a32c683f35a60ada751cade3b",
+  "source_locator": "SUNF v4 §9.2 / remediation/sunf-24-invariant-traceability.json#/invariants/INV-05",
+  "required_positive_outcome": "INV-05 有 deterministic gate、正例與反例，且遵守原狀態 LOCAL_GATE 的 claim ceiling。",
+  "oracle": "AMBP-SUNF-R021::Execute deterministic invariant gate 'QualificationReceipt + release gate; KAF authority false'; positive=accept, all negative mutations=reject; raw result must exist.; fixture=AC-SUNF-R021; required raw receipt digest match.; subject_statement=不變量 INV-05「資格不等於授權」必須由 AES-IAG + Owner 強制；gate=QualificationReceipt + release gate; KAF authority false；原 traceability status=LOCAL_GATE，不得把 local gate 當 runtime qualification。; negatives=4",
+  "oracle_sha256": "1fcaaeaf5e255c2ae21045f8b363b0c527385eb8fd76922148a015edba1a50ec",
+  "negative_controls": [
+    "GATE_SKIPPED_REJECTED",
+    "HARD_CONSTRAINT_COMPENSATED",
+    "STALE_RECEIPT_REJECTED",
+    "CLAIM_UPGRADE_REJECTED"
+  ],
+  "execution_method": "FORMAL_LOCAL_TRACK2_SCOPED_TEST:T57-AC-024",
+  "result": "PASS",
+  "hold_reason": "",
+  "rerun_result": "PASS_FIRST_FORMAL_RUN:2026-12-29T16:54:06.113074Z",
+  "checks": [
+    {
+      "name": "T57-AC-024",
+      "ok": true,
+      "detail": {
+        "implementation_proven": false,
+        "runtime_consumption_allowed": false,
+        "guardrail_ok": true,
+        "negative_probes": [
+          {
+            "name": "qualification_creates_runtime",
+            "rejected": true
+          }
+        ]
+      }
+    }
+  ],
+  "evidence_paths": [
+    "../AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/track2-dual-promotion-amendment-2026-12-29/guardrails/VERIFICATION-RESULT-FINAL.json"
+  ]
+}

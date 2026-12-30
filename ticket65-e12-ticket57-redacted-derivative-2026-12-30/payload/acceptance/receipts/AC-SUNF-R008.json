@@ -1,0 +1,62 @@
+{
+  "schema": "TICKET57-AC166-FORMAL-RECEIPT/1",
+  "run_id": "T57-FORMAL-166-2026-12-29",
+  "generated_at_utc": "2026-12-29T16:54:06.113074Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "watermark": "FORMAL_TICKET57_2026-12-29",
+  "execution_mode": "FORMAL_LOCAL_TRACK2_SCOPED_TEST_RUN",
+  "dryrun_reused": false,
+  "qualification_claimed": false,
+  "ac_id": "AC-SUNF-R008",
+  "requirement_id": "AMBP-SUNF-R008",
+  "test_id": "T57-PRODUCT-R008",
+  "prior_scope_class": "NOT_IN_TRACK2_SCOPE",
+  "track2_applicable_prior_freeze": false,
+  "fixture_ref": "acceptance/fixtures/AC-SUNF-R008.json",
+  "fixture_file_sha256": "cc9999c505ca7d2b8bada154e3c63795551294e2b6d9542f99989dc03d14bf11",
+  "fixture_digest_declared": "54ca03f3a112fc1f93888fdd1dc95f0c07b06c8a94c3bbbe527f18b3ca679969",
+  "fixture_canonical_digest_recomputed": "54ca03f3a112fc1f93888fdd1dc95f0c07b06c8a94c3bbbe527f18b3ca679969",
+  "source_locator": "SUNF v4 §9.1 / remediation/sunf-16-contract-traceability.json#/contracts/CompositionContract",
+  "required_positive_outcome": "CompositionContract 有 strict schema/field 綁定、正向例、缺欄/錯型/越權負例；TRACEABILITY_ONLY_HOLD 未被升格 QUALIFIED。",
+  "oracle": "AMBP-SUNF-R008::JSON Schema 2020-12 validation + gate 'Joint feasibility / composition gate'; positive fixture passes, negative mutations return non-zero with stable error code.; fixture=AC-SUNF-R008; required raw receipt digest match.; subject_statement=契約 CompositionContract 必須由 SUNF-VNMCE/HMGF & Semantic Topology JIT 承載；native carrier=CompositionContract (candidate)；schema/field=TopologyWitness/Composition refs in Handoff.records[]；gate=Joint feasibility / composition gate；不得把 TRACEABILITY_ONLY_HOLD 宣稱為已實作。; negatives=5",
+  "oracle_sha256": "6300b97d6b381cdac87758c46a21a4b804b42bbe1e6c3f36eb0748a86a3ecbed",
+  "negative_controls": [
+    "MISSING_REQUIRED_FIELD",
+    "TYPE_INVALID",
+    "UNKNOWN_FIELD",
+    "AUTHORITY_WRITER_REJECTED",
+    "CLAIM_UPGRADE_REJECTED"
+  ],
+  "execution_method": "ADJUDICATED_PRODUCT_SCOPE_HOLD_OH-04",
+  "result": "HOLD",
+  "hold_reason": "Blocked by open typed hold OH-04: E12-KAF product Registry / SQLite transaction / migrations; no closure evidence supplied.",
+  "rerun_result": "NO_RERUN_HOLD_TYPED_TRIGGER",
+  "checks": [
+    {
+      "name": "fixture_integrity",
+      "ok": true,
+      "detail": {
+        "fixture_ref": "acceptance/fixtures/AC-SUNF-R008.json",
+        "file_sha256": "cc9999c505ca7d2b8bada154e3c63795551294e2b6d9542f99989dc03d14bf11",
+        "declared_digest": "54ca03f3a112fc1f93888fdd1dc95f0c07b06c8a94c3bbbe527f18b3ca679969",
+        "canonical_digest": "54ca03f3a112fc1f93888fdd1dc95f0c07b06c8a94c3bbbe527f18b3ca679969"
+      }
+    },
+    {
+      "name": "scope_hold_adjudication",
+      "ok": true,
+      "detail": {
+        "prior_scope_class": "NOT_IN_TRACK2_SCOPE",
+        "hold_id": "OH-04",
+        "hold_reason": "Blocked by open typed hold OH-04: E12-KAF product Registry / SQLite transaction / migrations; no closure evidence supplied.",
+        "fixture_integrity_ok": true,
+        "counts_as_pass": false
+      }
+    }
+  ],
+  "evidence_paths": [
+    "acceptance/fixtures/AC-SUNF-R008.json",
+    "../AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/track2-house-full-2026-12-29/acceptance/OPEN-HOLD-DISPOSITIONS.json"
+  ]
+}

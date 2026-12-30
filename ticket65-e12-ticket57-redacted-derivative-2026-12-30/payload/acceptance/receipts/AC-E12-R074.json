@@ -1,0 +1,61 @@
+{
+  "schema": "TICKET57-AC166-FORMAL-RECEIPT/1",
+  "run_id": "T57-FORMAL-166-2026-12-29",
+  "generated_at_utc": "2026-12-29T16:54:06.113074Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "watermark": "FORMAL_TICKET57_2026-12-29",
+  "execution_mode": "FORMAL_LOCAL_TRACK2_SCOPED_TEST_RUN",
+  "dryrun_reused": false,
+  "qualification_claimed": false,
+  "ac_id": "AC-E12-R074",
+  "requirement_id": "AMBP-E12-R074",
+  "test_id": "T57-PRODUCT-R074",
+  "prior_scope_class": "NOT_IN_TRACK2_SCOPE",
+  "track2_applicable_prior_freeze": false,
+  "fixture_ref": "acceptance/fixtures/AC-E12-R074.json",
+  "fixture_file_sha256": "e19a097208b46a81e72193f3477229218b84a15643ae582831cfbb86fdb26ccc",
+  "fixture_digest_declared": "ecbefcf88c2656049ef643910ace0b3e095b6a593d5c25b99d6d718bcc0ef704",
+  "fixture_canonical_digest_recomputed": "ecbefcf88c2656049ef643910ace0b3e095b6a593d5c25b99d6d718bcc0ef704",
+  "source_locator": "E12 v2 remediation annex R-E12-24; E12_v2_REMEDIATION_ANNEX.md::R-E12-24",
+  "required_positive_outcome": "斷鏈 ref、越界 locator、未知 schema keyword、舊 receipt 當新、legacy issuer/fake ref 均拒絕。",
+  "oracle": "AMBP-E12-R074::Annex R-E12-24 executable contract check TEST-AC-E12-R074; verify exact fields/enums/state transitions and all listed negative controls.; fixture=AC-E12-R074; required raw receipt digest match.; subject_statement=[R-E12-24] Cross-file schema/verifier/acceptance/numeric repair：四軸 hard AND；requirements/acceptance/intent trace refs 全部存在一致；source reverse locator 存在/行號/quote 有效；numeric ledger 單一來源；schema subset validator 支援 allOf/anyOf/not/if-then 並未知 keyword fail-closed；verifier 重算 live toolchain/manifest/matrix/traceability/counts 且拒 STALE_RECEIPT；release 防護拒 legacy issuer/fake refs。; negatives=4",
+  "oracle_sha256": "80bbd2b2737d7f94cadd3847400b294cab59caee7b2da6807f149405793b467d",
+  "negative_controls": [
+    "BROKEN_REFERENCE",
+    "UNSUPPORTED_SCHEMA_KEYWORD",
+    "STALE_RECEIPT",
+    "LEGACY_ISSUER_REJECTED"
+  ],
+  "execution_method": "ADJUDICATED_PRODUCT_SCOPE_HOLD_OH-12",
+  "result": "HOLD",
+  "hold_reason": "Blocked by open typed hold OH-12: Mutable external drift / re-snapshot / tree variant attestation; no closure evidence supplied.",
+  "rerun_result": "NO_RERUN_HOLD_TYPED_TRIGGER",
+  "checks": [
+    {
+      "name": "fixture_integrity",
+      "ok": true,
+      "detail": {
+        "fixture_ref": "acceptance/fixtures/AC-E12-R074.json",
+        "file_sha256": "e19a097208b46a81e72193f3477229218b84a15643ae582831cfbb86fdb26ccc",
+        "declared_digest": "ecbefcf88c2656049ef643910ace0b3e095b6a593d5c25b99d6d718bcc0ef704",
+        "canonical_digest": "ecbefcf88c2656049ef643910ace0b3e095b6a593d5c25b99d6d718bcc0ef704"
+      }
+    },
+    {
+      "name": "scope_hold_adjudication",
+      "ok": true,
+      "detail": {
+        "prior_scope_class": "NOT_IN_TRACK2_SCOPE",
+        "hold_id": "OH-12",
+        "hold_reason": "Blocked by open typed hold OH-12: Mutable external drift / re-snapshot / tree variant attestation; no closure evidence supplied.",
+        "fixture_integrity_ok": true,
+        "counts_as_pass": false
+      }
+    }
+  ],
+  "evidence_paths": [
+    "acceptance/fixtures/AC-E12-R074.json",
+    "../AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/track2-house-full-2026-12-29/acceptance/OPEN-HOLD-DISPOSITIONS.json"
+  ]
+}

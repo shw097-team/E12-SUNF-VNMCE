@@ -1,0 +1,60 @@
+{
+  "schema": "TICKET57-AC166-FORMAL-RECEIPT/1",
+  "run_id": "T57-FORMAL-166-2026-12-29",
+  "generated_at_utc": "2026-12-29T16:54:06.113074Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "watermark": "FORMAL_TICKET57_2026-12-29",
+  "execution_mode": "FORMAL_LOCAL_TRACK2_SCOPED_TEST_RUN",
+  "dryrun_reused": false,
+  "qualification_claimed": false,
+  "ac_id": "AC-SUNF-R074",
+  "requirement_id": "AMBP-SUNF-R074",
+  "test_id": "T57-PRODUCT-R074",
+  "prior_scope_class": "NOT_IN_TRACK2_SCOPE",
+  "track2_applicable_prior_freeze": false,
+  "fixture_ref": "acceptance/fixtures/AC-SUNF-R074.json",
+  "fixture_file_sha256": "b1466fdcbd1e359bd676fcd40e3806c11002b63ea6f70851f4dbcdf58c3fc1ed",
+  "fixture_digest_declared": "39be2581598cc6c53bae4651fd170d69667b83a8c9ceb99a3cdec66c1df6a129",
+  "fixture_canonical_digest_recomputed": "39be2581598cc6c53bae4651fd170d69667b83a8c9ceb99a3cdec66c1df6a129",
+  "source_locator": "SUNF v4 remediation annex A8; SUNF_v4_REMEDIATION_ANNEX.md::A8",
+  "required_positive_outcome": "任集合缺失、以分數補償硬限制、無界/超時求解均不可進入可行集。",
+  "oracle": "AMBP-SUNF-R074::Annex A8 executable contract check TEST-AC-SUNF-R074; verify required fields/enums/state transitions and all listed negative controls.; fixture=AC-SUNF-R074; required raw receipt digest match.; subject_statement=[A8] Semantic Topology JIT seven-set hard intersection：Feasible(c)=Spec∩Capability∩Boundary∩Resource∩Authority∩Value∩Risk；先硬篩再做 J(c) 比較；權利/同意/硬資源/風險不得被收益平均抵銷；缺任一集合或超時即 SAFE_HOLD/BLOCKED。; negatives=3",
+  "oracle_sha256": "62ce5f6b0f6f8f55680012e99b0b0a1379a7de32aacd8d6bb4eb4298af1ab31c",
+  "negative_controls": [
+    "SEVEN_SET_MISSING",
+    "HARD_CONSTRAINT_COMPENSATED",
+    "UNBOUNDED_SOLVER_BLOCKED"
+  ],
+  "execution_method": "ADJUDICATED_PRODUCT_SCOPE_HOLD_OH-05",
+  "result": "HOLD",
+  "hold_reason": "Blocked by open typed hold OH-05: Source editions / rights / 11+1 roster / PRIOR namespace; no closure evidence supplied.",
+  "rerun_result": "NO_RERUN_HOLD_TYPED_TRIGGER",
+  "checks": [
+    {
+      "name": "fixture_integrity",
+      "ok": true,
+      "detail": {
+        "fixture_ref": "acceptance/fixtures/AC-SUNF-R074.json",
+        "file_sha256": "b1466fdcbd1e359bd676fcd40e3806c11002b63ea6f70851f4dbcdf58c3fc1ed",
+        "declared_digest": "39be2581598cc6c53bae4651fd170d69667b83a8c9ceb99a3cdec66c1df6a129",
+        "canonical_digest": "39be2581598cc6c53bae4651fd170d69667b83a8c9ceb99a3cdec66c1df6a129"
+      }
+    },
+    {
+      "name": "scope_hold_adjudication",
+      "ok": true,
+      "detail": {
+        "prior_scope_class": "NOT_IN_TRACK2_SCOPE",
+        "hold_id": "OH-05",
+        "hold_reason": "Blocked by open typed hold OH-05: Source editions / rights / 11+1 roster / PRIOR namespace; no closure evidence supplied.",
+        "fixture_integrity_ok": true,
+        "counts_as_pass": false
+      }
+    }
+  ],
+  "evidence_paths": [
+    "acceptance/fixtures/AC-SUNF-R074.json",
+    "../AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/track2-house-full-2026-12-29/acceptance/OPEN-HOLD-DISPOSITIONS.json"
+  ]
+}

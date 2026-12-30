@@ -1,0 +1,62 @@
+{
+  "schema": "TICKET57-AC166-FORMAL-RECEIPT/1",
+  "run_id": "T57-FORMAL-166-2026-12-29",
+  "generated_at_utc": "2026-12-29T16:54:06.113074Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "watermark": "FORMAL_TICKET57_2026-12-29",
+  "execution_mode": "FORMAL_LOCAL_TRACK2_SCOPED_TEST_RUN",
+  "dryrun_reused": false,
+  "qualification_claimed": false,
+  "ac_id": "AC-E12-R022",
+  "requirement_id": "AMBP-E12-R022",
+  "test_id": "T57-PRODUCT-R022",
+  "prior_scope_class": "NOT_IN_TRACK2_SCOPE",
+  "track2_applicable_prior_freeze": false,
+  "fixture_ref": "acceptance/fixtures/AC-E12-R022.json",
+  "fixture_file_sha256": "f300c028130cf3d5154ee840edd67161f4601a17c29d3eb4ccecf654b4c3ba13",
+  "fixture_digest_declared": "0d1b0472a15c0ee4de1af3050c2617a308135e3ee9d9bde79c870ba5c4907989",
+  "fixture_canonical_digest_recomputed": "0d1b0472a15c0ee4de1af3050c2617a308135e3ee9d9bde79c870ba5c4907989",
+  "source_locator": "source/E12-CRE V2.0 x E12-KAF_討論.md；source/SUNF-VNMCE V2.0-HMGF_討論.md；AES_CKRS_LOOP_GLOBAL_UPGRADE_2026-12-23/deliverables/exports/CANONICAL_PLAN_E12_SUNF_V2_UPGRADED.md",
+  "required_positive_outcome": "LKG 必須區分 PA local InstallLKG 與 SUNF production RuntimeLKG；未具 restore drill、effect-ledger checkpoint 與 Owner ACK 不得稱 production LKG。；驗收：strict contract/正例/缺欄/錯型/越權負例成立，未實作前 NOT_RUN。",
+  "oracle": "AMBP-E12-R022::contract-conformance + negative-control-errors(MISSING_REQUIRED_FIELD::LKG 契約負例, TYPE_INVALID::必須區分 契約負例, UNKNOWN_FIELD::PA 契約負例); fixture=AC-E12-R022; raw PASS only.; subject_statement=LKG 必須區分 PA local InstallLKG 與 SUNF production RuntimeLKG；未具 restore drill、effect-ledger checkpoint 與 Owner ACK 不得稱 production LKG。; negatives=5",
+  "oracle_sha256": "f1154d17a3b84353311bd05310403a5bff713adbf97503d5315c9bee758d9355",
+  "negative_controls": [
+    "MISSING_REQUIRED_FIELD",
+    "TYPE_INVALID",
+    "UNKNOWN_FIELD",
+    "CLAIM_UPGRADE_REJECTED",
+    "AUTHORITY_WRITER_REJECTED"
+  ],
+  "execution_method": "ADJUDICATED_PRODUCT_SCOPE_HOLD_OH-03",
+  "result": "HOLD",
+  "hold_reason": "Blocked by open typed hold OH-03: SUNF product Runtime / actual provider effect+readback / RuntimeLKG; no closure evidence supplied.",
+  "rerun_result": "NO_RERUN_HOLD_TYPED_TRIGGER",
+  "checks": [
+    {
+      "name": "fixture_integrity",
+      "ok": true,
+      "detail": {
+        "fixture_ref": "acceptance/fixtures/AC-E12-R022.json",
+        "file_sha256": "f300c028130cf3d5154ee840edd67161f4601a17c29d3eb4ccecf654b4c3ba13",
+        "declared_digest": "0d1b0472a15c0ee4de1af3050c2617a308135e3ee9d9bde79c870ba5c4907989",
+        "canonical_digest": "0d1b0472a15c0ee4de1af3050c2617a308135e3ee9d9bde79c870ba5c4907989"
+      }
+    },
+    {
+      "name": "scope_hold_adjudication",
+      "ok": true,
+      "detail": {
+        "prior_scope_class": "NOT_IN_TRACK2_SCOPE",
+        "hold_id": "OH-03",
+        "hold_reason": "Blocked by open typed hold OH-03: SUNF product Runtime / actual provider effect+readback / RuntimeLKG; no closure evidence supplied.",
+        "fixture_integrity_ok": true,
+        "counts_as_pass": false
+      }
+    }
+  ],
+  "evidence_paths": [
+    "acceptance/fixtures/AC-E12-R022.json",
+    "../AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/track2-house-full-2026-12-29/acceptance/OPEN-HOLD-DISPOSITIONS.json"
+  ]
+}

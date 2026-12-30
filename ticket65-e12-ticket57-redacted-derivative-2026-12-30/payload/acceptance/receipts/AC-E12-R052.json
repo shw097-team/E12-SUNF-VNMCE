@@ -1,0 +1,60 @@
+{
+  "schema": "TICKET57-AC166-FORMAL-RECEIPT/1",
+  "run_id": "T57-FORMAL-166-2026-12-29",
+  "generated_at_utc": "2026-12-29T16:54:06.113074Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "watermark": "FORMAL_TICKET57_2026-12-29",
+  "execution_mode": "FORMAL_LOCAL_TRACK2_SCOPED_TEST_RUN",
+  "dryrun_reused": false,
+  "qualification_claimed": false,
+  "ac_id": "AC-E12-R052",
+  "requirement_id": "AMBP-E12-R052",
+  "test_id": "T57-PRODUCT-R052",
+  "prior_scope_class": "NOT_IN_TRACK2_SCOPE",
+  "track2_applicable_prior_freeze": false,
+  "fixture_ref": "acceptance/fixtures/AC-E12-R052.json",
+  "fixture_file_sha256": "2779689845c1ade1c7dfbc6c39376b718a7accc418b9f18e850e840a0a45a4a8",
+  "fixture_digest_declared": "71c66b776333837af6faefd6feb0b577a72dcfd2df63eb64f98e1e1e0b03a108",
+  "fixture_canonical_digest_recomputed": "71c66b776333837af6faefd6feb0b577a72dcfd2df63eb64f98e1e1e0b03a108",
+  "source_locator": "E12 v2 remediation annex R-E12-02; E12_v2_REMEDIATION_ANNEX.md::R-E12-02",
+  "required_positive_outcome": "14/14 能力具名並有 trigger/拒收/狀態；未知能力、虛構已執行或 CEE 越界 superiority 宣告均拒絕。",
+  "oracle": "AMBP-E12-R052::Annex R-E12-02 executable contract check TEST-AC-E12-R052; verify exact fields/enums/state transitions and all listed negative controls.; fixture=AC-E12-R052; required raw receipt digest match.; subject_statement=[R-E12-02] 14 AES capabilities × named PA-ASES tools：14 能力 ckrs_knowledge_search、ckrs_research、ckrs_aikd、ckrs_technical_investigation、ckrs_evidence_verification、ckrs_rca_research、pa_oirp、pa_sbb、pa_compiler、pa_rca_specialist、fde_execute、fde_assure、fde_deliver、aes_cee 全具名；每項記 input/output/trigger/TRC/拒收；考慮不等於執行，未實跑一律 NOT_RUN/HOLD。; negatives=3",
+  "oracle_sha256": "7874dd087f30152b70839b4d32024dee008b3eb3b73cf74302b3b04229acdd8c",
+  "negative_controls": [
+    "CAPABILITY_NOT_NAMED",
+    "UNRUN_CAPABILITY_CLAIMED",
+    "CEE_SUPERIORITY_CLAIM"
+  ],
+  "execution_method": "ADJUDICATED_PRODUCT_SCOPE_HOLD_OH-10",
+  "result": "HOLD",
+  "hold_reason": "Blocked by open typed hold OH-10: External tools / TRC / Lean / pytest / remote CI; no closure evidence supplied.",
+  "rerun_result": "NO_RERUN_HOLD_TYPED_TRIGGER",
+  "checks": [
+    {
+      "name": "fixture_integrity",
+      "ok": true,
+      "detail": {
+        "fixture_ref": "acceptance/fixtures/AC-E12-R052.json",
+        "file_sha256": "2779689845c1ade1c7dfbc6c39376b718a7accc418b9f18e850e840a0a45a4a8",
+        "declared_digest": "71c66b776333837af6faefd6feb0b577a72dcfd2df63eb64f98e1e1e0b03a108",
+        "canonical_digest": "71c66b776333837af6faefd6feb0b577a72dcfd2df63eb64f98e1e1e0b03a108"
+      }
+    },
+    {
+      "name": "scope_hold_adjudication",
+      "ok": true,
+      "detail": {
+        "prior_scope_class": "NOT_IN_TRACK2_SCOPE",
+        "hold_id": "OH-10",
+        "hold_reason": "Blocked by open typed hold OH-10: External tools / TRC / Lean / pytest / remote CI; no closure evidence supplied.",
+        "fixture_integrity_ok": true,
+        "counts_as_pass": false
+      }
+    }
+  ],
+  "evidence_paths": [
+    "acceptance/fixtures/AC-E12-R052.json",
+    "../AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/track2-house-full-2026-12-29/acceptance/OPEN-HOLD-DISPOSITIONS.json"
+  ]
+}

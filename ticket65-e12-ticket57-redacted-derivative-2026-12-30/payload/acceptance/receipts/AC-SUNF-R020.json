@@ -1,0 +1,55 @@
+{
+  "schema": "TICKET57-AC166-FORMAL-RECEIPT/1",
+  "run_id": "T57-FORMAL-166-2026-12-29",
+  "generated_at_utc": "2026-12-29T16:54:06.113074Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "watermark": "FORMAL_TICKET57_2026-12-29",
+  "execution_mode": "FORMAL_LOCAL_TRACK2_SCOPED_TEST_RUN",
+  "dryrun_reused": false,
+  "qualification_claimed": false,
+  "ac_id": "AC-SUNF-R020",
+  "requirement_id": "AMBP-SUNF-R020",
+  "test_id": "T57-AC-023",
+  "prior_scope_class": "TRACK2_APPLICABLE",
+  "track2_applicable_prior_freeze": true,
+  "fixture_ref": "acceptance/fixtures/AC-SUNF-R020.json",
+  "fixture_file_sha256": "af573c3a096953a6d8f767888980ffcb892f4b8c38e02456451300745a3f06b4",
+  "fixture_digest_declared": "8b6ea924150f0a7b394b9500c2505a5027c715ce441aa18bc1fa998070657693",
+  "fixture_canonical_digest_recomputed": "8b6ea924150f0a7b394b9500c2505a5027c715ce441aa18bc1fa998070657693",
+  "source_locator": "SUNF v4 §9.2 / remediation/sunf-24-invariant-traceability.json#/invariants/INV-04",
+  "required_positive_outcome": "INV-04 有 deterministic gate、正例與反例，且遵守原狀態 LOCAL_GATE 的 claim ceiling。",
+  "oracle": "AMBP-SUNF-R020::Execute deterministic invariant gate 'Handoff authority_granted=false + verify-grant'; positive=accept, all negative mutations=reject; raw result must exist.; fixture=AC-SUNF-R020; required raw receipt digest match.; subject_statement=不變量 INV-04「能力不等於權限」必須由 AES-EAG + Owner 強制；gate=Handoff authority_granted=false + verify-grant；原 traceability status=LOCAL_GATE，不得把 local gate 當 runtime qualification。; negatives=4",
+  "oracle_sha256": "0965b5fb70debda5885d61334c416e41967c6b0577121f0c26ba421dfec60db3",
+  "negative_controls": [
+    "GATE_SKIPPED_REJECTED",
+    "HARD_CONSTRAINT_COMPENSATED",
+    "STALE_RECEIPT_REJECTED",
+    "CLAIM_UPGRADE_REJECTED"
+  ],
+  "execution_method": "FORMAL_LOCAL_TRACK2_SCOPED_TEST:T57-AC-023",
+  "result": "PASS",
+  "hold_reason": "",
+  "rerun_result": "PASS_FIRST_FORMAL_RUN:2026-12-29T16:54:06.113074Z",
+  "checks": [
+    {
+      "name": "T57-AC-023",
+      "ok": true,
+      "detail": {
+        "authority_granted": false,
+        "release_eligible": false,
+        "consumer_boundary": "local_house_candidate_only_no_track1_write",
+        "negative_probes": [
+          {
+            "name": "capability_creates_authority",
+            "rejected": true
+          }
+        ]
+      }
+    }
+  ],
+  "evidence_paths": [
+    "skeleton/items/",
+    "skeleton/gate-results/"
+  ]
+}

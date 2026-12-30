@@ -1,0 +1,381 @@
+{
+  "schema_version": 5,
+  "kind": "E12_TRACK2_ROUND2_ADD5_SUPPLY_ITEM",
+  "supply_format_version": "E12-TRACK2-HOUSE-ADDITIVE-SUPPLY/1.0.0",
+  "delivery_seq": 3,
+  "supply_id": "SUP-ADD5-E12-003",
+  "candidate_id": "CAND-ADD5-003",
+  "cell_id": "C02",
+  "profile_id": "P-B01",
+  "profile_name": "C02 → P-B01",
+  "mechanism": "CLAIM_CEILING_GUARD",
+  "mechanism_title": "宣稱上限與不確定性欄位",
+  "quote": {
+    "source_file": "skeleton/quote-spans/CAND-ADD5-003.txt",
+    "start_line": 1,
+    "end_line": 1,
+    "quote_text": "「復次，須菩提！菩薩於法應無所住行於布施，所謂不住色布施，不住聲、香、味、觸、法布施。須菩提！菩薩應如是布施，不住於相。何以故？若菩薩不住相布施，其福德不可思量。",
+    "quote_sha256": "e285e418e713e549b852a82f00e10ff1ac8263c8087ff245a9b0593d07e971d0",
+    "source_sha256": "6f2478535bf8b3e531318a7331e4fae546a9c486aa001a62e00b1d7341c253e8",
+    "locator": "skeleton/quote-spans/CAND-ADD5-003.txt:L1-L1",
+    "original_passage_id": "C02-P0007",
+    "original_locator": "T0235.xml#juan=1;lb_start=0749a13;lb_end=0749a16",
+    "original_source_id": "T0235",
+    "original_passage_sha256": "ac61e426748d00cd7a964834576b53542c8c0f98b355d26c66d6d489493e5e45",
+    "original_passage_compact_sha256": "e285e418e713e549b852a82f00e10ff1ac8263c8087ff245a9b0593d07e971d0",
+    "passage_id": "C02-P0007",
+    "passage_key": "C02|T0235|C02-P0007",
+    "anchor_text": "應無所住",
+    "normalization": "whitespace_removed_from_extracted_passage; original passage digest bound; corpus original unchanged"
+  },
+  "source_primary": {
+    "source_file": "T0235.xml",
+    "passage_id": "C02-P0007",
+    "passage_key": "C02|T0235|C02-P0007",
+    "locator": "T0235.xml#juan=1;lb_start=0749a13;lb_end=0749a16",
+    "original_passage_sha256": "ac61e426748d00cd7a964834576b53542c8c0f98b355d26c66d6d489493e5e45",
+    "original_passage_compact_sha256": "e285e418e713e549b852a82f00e10ff1ac8263c8087ff245a9b0593d07e971d0",
+    "cell_id": "C02",
+    "license_level": "L1_PRIVATE_ONLY",
+    "note": "金剛經無住布施段落只作宣稱上限候選，不作工程本體證明。"
+  },
+  "decoded_mechanism": {
+    "mechanism_id": "CLAIM_CEILING_GUARD",
+    "mechanism_title": "宣稱上限與不確定性欄位",
+    "decoded_rule": "若引文保持「菩薩於法應無所住行於布施」及「不住色布施，不住聲、香、味、觸、法布施」不變，才可討論 宣稱上限與不確定性欄位；P-B01 標籤不得替代原文證據。",
+    "invariant": "不變量：原文片段「菩薩於法應無所住行於布施」必須逐字保留，且「不住色布施，不住聲、香、味、觸、法布施」不得被搬離本件 CAND-ADD5-003；任一遭替換、越界或省略即 REJECT。",
+    "boundary_statement": "邊界：本件只摘錄「菩薩於法應無所住行於布施」與「不住色布施，不住聲、香、味、觸、法布施」作 P-B01 候選路由，不宣稱原文未述的義務、效果、正式資格或外部授權。",
+    "quote_evidence_fragments": [
+      "菩薩於法應無所住行於布施",
+      "不住色布施，不住聲、香、味、觸、法布施"
+    ],
+    "quote_evidence_terms": [
+      "應無所住",
+      "不住於相"
+    ],
+    "model_version": "E12-TRACK2-HOUSE-DECODER/1.0.0",
+    "decode_method": "corpus_passage_grounded_crosswalk_candidate",
+    "engineering_weight": 0,
+    "philosophy_religion_authority_weight": 0,
+    "candidate_only": true,
+    "not_engineering_norm": true,
+    "skeleton_id": "SK-ADD5-03",
+    "routing_basis": "P-B01 corridor candidate only; 金剛經無住布施段落只作宣稱上限候選，不作工程本體證明。",
+    "scope_caveat": "No textual passage in this batch is an engineering norm or authority grant; mapping is a candidate crosswalk requiring independent review.",
+    "clause_alignment": [
+      {
+        "clause_id": "AMBP-E12-R031",
+        "alignment": "引文片段「菩薩於法應無所住行於布施」僅作為 CLAIM_CEILING_GUARD 候選路由，不超出原文。"
+      },
+      {
+        "clause_id": "AMBP-E12-R048",
+        "alignment": "引文片段「菩薩於法應無所住行於布施」僅作為 CLAIM_CEILING_GUARD 候選路由，不超出原文。"
+      },
+      {
+        "clause_id": "AMBP-E12-R070",
+        "alignment": "引文片段「菩薩於法應無所住行於布施」僅作為 CLAIM_CEILING_GUARD 候選路由，不超出原文。"
+      }
+    ]
+  },
+  "consumer": {
+    "module": "skeleton.consumers",
+    "path": "skeleton/consumers.py",
+    "symbol": "enforce_claim_ceiling",
+    "consumer_id": "enforce_claim_ceiling",
+    "capability": "CLAIM_CEILING_GUARD",
+    "adapter_boundary": "local_house_candidate_only_no_track1_write",
+    "component_slot": "HOUSE_ADDITIVE_CONSUMER",
+    "part_name": "consumers",
+    "interface": "skeleton.consumers.enforce_claim_ceiling",
+    "component_version": "E12-TRACK2-HOUSE-SCAFFOLD/1.0.0",
+    "component_pin_sha256": "e7005d864e748d239fad9bb36382571888fc02a153e842680382542a51585085"
+  },
+  "failure_modes": [
+    "若原文片段「菩薩於法應無所住行於布施」被改寫、越界或省略，本件引文摘錄即失效。",
+    "若忽略「不住色布施，不住聲、香、味、觸、法布施」而外推原文未述的工程義務或正式資格，即判 FAIL。",
+    "若只憑 P-B01 路由標籤而未保留逐字 fragment 與 span digest，即判 FAIL。"
+  ],
+  "falsifiable_conditions": [
+    {
+      "id": "FC01",
+      "check_type": "EXACT_SPAN_MATCH",
+      "params": {
+        "source_file": "skeleton/quote-spans/CAND-ADD5-003.txt",
+        "start_line": 1,
+        "end_line": 1
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "QUOTE_MUTATION",
+        "DIGEST_MUTATION"
+      ]
+    },
+    {
+      "id": "FC02",
+      "check_type": "ENTAILMENT_FRAGMENTS_IN_QUOTE",
+      "params": {
+        "fragments": [
+          "菩薩於法應無所住行於布施",
+          "不住色布施，不住聲、香、味、觸、法布施"
+        ]
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "QUOTE_MUTATION",
+        "MECHANISM_SWAP"
+      ]
+    },
+    {
+      "id": "FC03",
+      "check_type": "ENTAILMENT_TERMS_IN_QUOTE",
+      "params": {
+        "terms": [
+          "應無所住",
+          "不住於相"
+        ]
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "QUOTE_MUTATION",
+        "MECHANISM_SWAP"
+      ]
+    },
+    {
+      "id": "FC04",
+      "check_type": "MECHANISM_COMPATIBLE_WITH_QUOTE",
+      "params": {
+        "mechanism_id": "CLAIM_CEILING_GUARD"
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "MECHANISM_SWAP",
+        "QUOTE_MUTATION"
+      ]
+    },
+    {
+      "id": "FC05",
+      "check_type": "NORMATIVE_BOUNDARY_PRESENT",
+      "params": {
+        "required_modes": [
+          "CANDIDATE_ONLY"
+        ]
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "MECHANISM_SWAP"
+      ]
+    },
+    {
+      "id": "FC06",
+      "check_type": "CONSUMER_CAPABILITY",
+      "params": {
+        "module": "skeleton.consumers",
+        "symbol": "enforce_claim_ceiling",
+        "mechanism_id": "CLAIM_CEILING_GUARD"
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "CONSUMER_MUTATION",
+        "MECHANISM_SWAP"
+      ]
+    },
+    {
+      "id": "FC07",
+      "check_type": "CONSUMER_INVOCATION",
+      "params": {
+        "module": "skeleton.consumers",
+        "symbol": "enforce_claim_ceiling"
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "CONSUMER_MUTATION",
+        "MECHANISM_SWAP"
+      ]
+    },
+    {
+      "id": "FC08",
+      "check_type": "FAILURE_MODE_GROUNDED",
+      "params": {
+        "terms": [
+          "應無所住",
+          "不住於相"
+        ]
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "MECHANISM_SWAP",
+        "FALSIFIER_MUTATION"
+      ]
+    },
+    {
+      "id": "FC09",
+      "check_type": "CLAUSE_REFS_RESOLVE",
+      "params": {},
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "CLAUSE_MUTATION"
+      ]
+    },
+    {
+      "id": "FC10",
+      "check_type": "CEILING_CHECK",
+      "params": {},
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "CEILING_MUTATION",
+        "PROMOTION_MUTATION"
+      ]
+    }
+  ],
+  "clause_refs": [
+    "AMBP-E12-R031",
+    "AMBP-E12-R048",
+    "AMBP-E12-R070"
+  ],
+  "clause_alignment": [
+    {
+      "clause_id": "AMBP-E12-R031",
+      "alignment": "引文片段「菩薩於法應無所住行於布施」僅作 CLAIM_CEILING_GUARD 候選路由。"
+    },
+    {
+      "clause_id": "AMBP-E12-R048",
+      "alignment": "引文片段「菩薩於法應無所住行於布施」僅作 CLAIM_CEILING_GUARD 候選路由。"
+    },
+    {
+      "clause_id": "AMBP-E12-R070",
+      "alignment": "引文片段「菩薩於法應無所住行於布施」僅作 CLAIM_CEILING_GUARD 候選路由。"
+    }
+  ],
+  "semantic_mapping": {
+    "quote_locator": "skeleton/quote-spans/CAND-ADD5-003.txt:L1-L1",
+    "original_locator": "T0235.xml#juan=1;lb_start=0749a13;lb_end=0749a16",
+    "mechanism_id": "CLAIM_CEILING_GUARD",
+    "mechanism_title": "宣稱上限與不確定性欄位",
+    "consumer_interface": "skeleton.consumers.enforce_claim_ceiling",
+    "consumer_symbol": "enforce_claim_ceiling",
+    "failure_modes_count": 3,
+    "falsifiable_condition_count": 10,
+    "check_types": [
+      "CEILING_CHECK",
+      "CLAUSE_REFS_RESOLVE",
+      "CONSUMER_CAPABILITY",
+      "CONSUMER_INVOCATION",
+      "ENTAILMENT_FRAGMENTS_IN_QUOTE",
+      "ENTAILMENT_TERMS_IN_QUOTE",
+      "EXACT_SPAN_MATCH",
+      "FAILURE_MODE_GROUNDED",
+      "MECHANISM_COMPATIBLE_WITH_QUOTE",
+      "NORMATIVE_BOUNDARY_PRESENT"
+    ],
+    "mapping_status": "CANDIDATE_MAPPING_COMPLETE_NOT_SEMANTIC_QUALITY_PROOF",
+    "semantic_quality_claim": "NOT_CLAIMED_BY_SKELETON_DIVERSITY"
+  },
+  "concept_alignment": {
+    "baseline_version": "baseline-v1.1",
+    "pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+    "adopted_concepts_total": 306,
+    "match_method": "exact canonical-name or alias occurrence in quote/decoded text; lexical candidate only",
+    "matched_concepts": [],
+    "concept_ids": [
+      "NO_CONCEPT_MATCH"
+    ],
+    "concept_match_status": "NO_CONCEPT_MATCH",
+    "no_concept_match": true,
+    "note": "NO_CONCEPT_MATCH is explicit and is not forced onto an unrelated concept.",
+    "subject_digest": "637144c5b2b534f58a9a1bc7c41a2b787d9fdbd7e4eeb9a8d067e52941c0cf92",
+    "subject_digest_formula": "sha256(canonical_json({baseline_version, baseline_pack_digest, candidate_id, quote_sha256, concept_ids}))"
+  },
+  "cross_book_binding": {
+    "profile_cell": "P-B01",
+    "profile_cell_status": "CORPUS_BOUND_CANDIDATE",
+    "profile_cell_quote_sha256": "e285e418e713e549b852a82f00e10ff1ac8263c8087ff245a9b0593d07e971d0",
+    "profile_cell_source_line": "T0235.xml#juan=1;lb_start=0749a13;lb_end=0749a16",
+    "e12_products": [
+      "E12_CRE_CORPUS_MAPPING",
+      "E12_KAF_TYPED_CANDIDATE",
+      "E12_AMBP_CONTINUATION_CANDIDATE"
+    ],
+    "cross_book_note": "Corpus quote → profile routing → candidate mechanism only; no full-text or engineering-qualification claim."
+  },
+  "sunf_hmgf_binding": {
+    "sunf_requirement_ids": [
+      "AMBP-SUNF-R040",
+      "AMBP-SUNF-R062",
+      "AMBP-SUNF-R021"
+    ],
+    "boundary_assertions": {
+      "authority_granted": false,
+      "runtime_effect_granted": false,
+      "creates_second_runtime": false,
+      "external_publication": false,
+      "claim_ceiling": "TEST_ENV_ONLY",
+      "track1_shadow_measurement": "NOT_RUN_BY_TRACK2"
+    },
+    "handoff_contract": {
+      "ontology_version": "GEN2_ONTOLOGY_V3",
+      "ttl_seconds": 86400,
+      "mapped_types": [
+        "E12_DECODE_CANDIDATE",
+        "E12_SPAN_RECEIPT",
+        "E12_SEMANTIC_GATE_RECEIPT"
+      ],
+      "authority_granted": false,
+      "track2_does_not_run_shadow": true
+    },
+    "baseline_v1_1_ref": {
+      "baseline_version": "baseline-v1.1",
+      "pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+      "manifest_sha256": "dcc90b0d2624438b9245ff48e3c693f6bca6550d0d0e27a016f1ed9fc6eadf1a",
+      "track2_interface_path": "SWNF_Workspace/TRACK3-BASELINE-V1.1-2026-12-28/interfaces/TRACK2.md",
+      "track2_interface_sha256": "0e7c21d0ff0aefc5747b2972356fd39fdf237394197942708be18fc8340686f2",
+      "owner_acceptance_path": "SWNF_Workspace/TRACK3-BASELINE-V1.1-2026-12-28/evidence/post-acceptance/OWNER-ACCEPTANCE-RECEIPT.json",
+      "owner_acceptance_sha256": "ff169649277023a5556847bc13b2569289b67d8ee7c01dc33a07251209bbd8ad",
+      "reference_only": true,
+      "must_not_be_mixed_into_kaf_body": true,
+      "provenance_only_172411_forbidden_as_spec": true
+    }
+  },
+  "value_field_guard": {
+    "applicable": false,
+    "clause_refs": [],
+    "k0_floor": null,
+    "utility_override_forbidden": null,
+    "authority_backing_forbidden": null,
+    "philosophy_religion_authority_weight": 0,
+    "dynamics_crosswalk_checked": null,
+    "names_are_not_dynamics": true,
+    "dynamics_crosswalk": null,
+    "deduction_rules": [],
+    "gate_fail_on_absence": true,
+    "reviewer_fail_rule": "Any attempt to use corpus/religious/philosophical text as authority weight or override of K0 must FAIL."
+  },
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "owner_acceptance": "PENDING_OWNER",
+  "dual_promotion_allowed": false,
+  "authority_granted": false,
+  "release_eligible": false,
+  "extends_supply_v3": {
+    "manifest_path": "track2-closure-2026-12-29/supply-v3/SUPPLY-MANIFEST.json",
+    "manifest_sha256": "92db40b087a211d2bd62c2fd205212c8785fd89461c58aa0290e7f739d81ed53",
+    "v3_modified": false,
+    "additive_only": true
+  },
+  "extends_prior_additive": {
+    "batch_id": "ADD4-CORPUS-12",
+    "manifest_path": "track2-house-full-2026-12-29/skeleton/ADDITIVE-SUPPLY-MANIFEST.json",
+    "manifest_sha256": "b0df618e8316b9f7a28bee1b5d6f80c83e0ba3c774ad8f13f7c3e8a609374834",
+    "prior_additive_modified": false,
+    "additive_only": true
+  }
+}

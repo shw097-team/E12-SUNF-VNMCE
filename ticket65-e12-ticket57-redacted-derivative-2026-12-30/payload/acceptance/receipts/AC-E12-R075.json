@@ -1,0 +1,65 @@
+{
+  "schema": "TICKET57-AC166-FORMAL-RECEIPT/1",
+  "run_id": "T57-FORMAL-166-2026-12-29",
+  "generated_at_utc": "2026-12-29T16:54:06.113074Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "watermark": "FORMAL_TICKET57_2026-12-29",
+  "execution_mode": "FORMAL_LOCAL_TRACK2_SCOPED_TEST_RUN",
+  "dryrun_reused": false,
+  "qualification_claimed": false,
+  "ac_id": "AC-E12-R075",
+  "requirement_id": "AMBP-E12-R075",
+  "test_id": "T57-AC-019",
+  "prior_scope_class": "TRACK2_APPLICABLE",
+  "track2_applicable_prior_freeze": true,
+  "fixture_ref": "acceptance/fixtures/AC-E12-R075.json",
+  "fixture_file_sha256": "33d21047c0c29baa806fed8cb16f2ec514c6ea4541be020fd9f850ed86db5e41",
+  "fixture_digest_declared": "d32f9c19fe5699ac21e78bbb9352c56f1dbfed87e151a304e2b5f6f51f71edee",
+  "fixture_canonical_digest_recomputed": "d32f9c19fe5699ac21e78bbb9352c56f1dbfed87e151a304e2b5f6f51f71edee",
+  "source_locator": "E12 v2 remediation annex R-E12-25; E12_v2_REMEDIATION_ANNEX.md::R-E12-25",
+  "required_positive_outcome": "任一 HOLD 被關閉、local PASS 冒充 qualification/release、缺授權 effect 均 FAIL_CLOSED。",
+  "oracle": "AMBP-E12-R075::Annex R-E12-25 executable contract check TEST-AC-E12-R075; verify exact fields/enums/state transitions and all listed negative controls.; fixture=AC-E12-R075; required raw receipt digest match.; subject_statement=[R-E12-25] True OPEN_HOLD preservation：Owner ACK/K0/Oracle/rights、KAF 實際 Registry、E12-CRE runtime、SUNF Runtime/product LKG、actual provider effect/readback、cryptographic principal/trust anchor、HY private corpus/L3-L5、HQMCF gates/IR4、A0-A4/B0-B4、工具 TRC/Lean/pytest、11+1 rights 全保持 OPEN_HOLD；文件/harness local PASS 不升格產品 qualification/release。; negatives=3",
+  "oracle_sha256": "129732b96369e6b180c243728ae5008fae61b9d29a9e35c395a98eb8f5cb0e35",
+  "negative_controls": [
+    "HOLD_CLOSED_FORBIDDEN",
+    "LOCAL_PASS_AS_QUALIFICATION",
+    "UNAUTHORIZED_EFFECT"
+  ],
+  "execution_method": "FORMAL_LOCAL_TRACK2_SCOPED_TEST:T57-AC-019",
+  "result": "PASS",
+  "hold_reason": "",
+  "rerun_result": "PASS_FIRST_FORMAL_RUN:2026-12-29T16:54:06.113074Z",
+  "checks": [
+    {
+      "name": "T57-AC-019",
+      "ok": true,
+      "detail": {
+        "negative_probes": [
+          {
+            "name": "hold_closed_without_owner_evidence",
+            "rejected": true
+          },
+          {
+            "name": "local_pass_as_qualification",
+            "rejected": true
+          },
+          {
+            "name": "missing_authorization_effect",
+            "rejected": true
+          },
+          {
+            "name": "release_claim",
+            "rejected": true
+          }
+        ],
+        "local_pass_promoted": false,
+        "hold_false_closure": false
+      }
+    }
+  ],
+  "evidence_paths": [
+    "acceptance/OPEN-HOLD-DISPOSITIONS-V2.json",
+    "control/GOAL_CARD.json"
+  ]
+}

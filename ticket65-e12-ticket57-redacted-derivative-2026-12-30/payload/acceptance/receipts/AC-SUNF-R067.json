@@ -1,0 +1,60 @@
+{
+  "schema": "TICKET57-AC166-FORMAL-RECEIPT/1",
+  "run_id": "T57-FORMAL-166-2026-12-29",
+  "generated_at_utc": "2026-12-29T16:54:06.113074Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "watermark": "FORMAL_TICKET57_2026-12-29",
+  "execution_mode": "FORMAL_LOCAL_TRACK2_SCOPED_TEST_RUN",
+  "dryrun_reused": false,
+  "qualification_claimed": false,
+  "ac_id": "AC-SUNF-R067",
+  "requirement_id": "AMBP-SUNF-R067",
+  "test_id": "T57-PRODUCT-R067",
+  "prior_scope_class": "NOT_IN_TRACK2_SCOPE",
+  "track2_applicable_prior_freeze": false,
+  "fixture_ref": "acceptance/fixtures/AC-SUNF-R067.json",
+  "fixture_file_sha256": "87c4b07715704f8cfa5c5ec1150a3be6589fbae120d32a250dfe49902c9f9253",
+  "fixture_digest_declared": "d7a34bfdbff5ea0d2872b678f130dfca31c70c09a88eac5ec8efe5aac8d73bab",
+  "fixture_canonical_digest_recomputed": "d7a34bfdbff5ea0d2872b678f130dfca31c70c09a88eac5ec8efe5aac8d73bab",
+  "source_locator": "SUNF v4 remediation annex A1; SUNF_v4_REMEDIATION_ANNEX.md::A1",
+  "required_positive_outcome": "七狀態各有 strict enum、合法/非法 transition 正反例；無 reconcile evidence 的升格全部拒絕。",
+  "oracle": "AMBP-SUNF-R067::Annex A1 executable contract check TEST-AC-SUNF-R067; verify required fields/enums/state transitions and all listed negative controls.; fixture=AC-SUNF-R067; required raw receipt digest match.; subject_statement=[A1] SUNDF seven states：SUNDF 區分 Canonical/Local/Candidate/Predicted/Observed/Reconciled/Historical；Candidate/Predicted/Local/Observed 不得直進 Canonical；Observed→Canonical 必須先有 Reconcile evidence，UNKNOWN 未結即 SAFE_HOLD。; negatives=3",
+  "oracle_sha256": "00d3b351e1d7ed6503c57e4dbe79b102848045590dac2c6e288632dc66747288",
+  "negative_controls": [
+    "ILLEGAL_STATE_TRANSITION",
+    "UNRECONCILED_OBSERVED_TO_CANONICAL",
+    "UNKNOWN_NOT_SETTLED"
+  ],
+  "execution_method": "ADJUDICATED_PRODUCT_SCOPE_NOT_RUN",
+  "result": "NOT_RUN",
+  "hold_reason": "Prior non-Track2-scope product clause; no executable harness in this TEST_ENV_ONLY ticket; retained in 166 denominator and not counted PASS.",
+  "rerun_result": "NO_RERUN_NO_EXECUTABLE_SCOPE",
+  "checks": [
+    {
+      "name": "fixture_integrity",
+      "ok": true,
+      "detail": {
+        "fixture_ref": "acceptance/fixtures/AC-SUNF-R067.json",
+        "file_sha256": "87c4b07715704f8cfa5c5ec1150a3be6589fbae120d32a250dfe49902c9f9253",
+        "declared_digest": "d7a34bfdbff5ea0d2872b678f130dfca31c70c09a88eac5ec8efe5aac8d73bab",
+        "canonical_digest": "d7a34bfdbff5ea0d2872b678f130dfca31c70c09a88eac5ec8efe5aac8d73bab"
+      }
+    },
+    {
+      "name": "scope_hold_adjudication",
+      "ok": true,
+      "detail": {
+        "prior_scope_class": "NOT_IN_TRACK2_SCOPE",
+        "hold_id": null,
+        "hold_reason": "Prior non-Track2-scope product clause; no executable harness in this TEST_ENV_ONLY ticket; retained in 166 denominator and not counted PASS.",
+        "fixture_integrity_ok": true,
+        "counts_as_pass": false
+      }
+    }
+  ],
+  "evidence_paths": [
+    "acceptance/fixtures/AC-SUNF-R067.json",
+    "../AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/track2-house-full-2026-12-29/acceptance/OPEN-HOLD-DISPOSITIONS.json"
+  ]
+}

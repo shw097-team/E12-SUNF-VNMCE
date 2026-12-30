@@ -1,0 +1,381 @@
+{
+  "schema_version": 5,
+  "kind": "E12_TRACK2_ROUND2_ADD5_SUPPLY_ITEM",
+  "supply_format_version": "E12-TRACK2-HOUSE-ADDITIVE-SUPPLY/1.0.0",
+  "delivery_seq": 6,
+  "supply_id": "SUP-ADD5-E12-006",
+  "candidate_id": "CAND-ADD5-006",
+  "cell_id": "C03",
+  "profile_id": "P-B02",
+  "profile_name": "C03 → P-B02",
+  "mechanism": "TYPED_CONTRACT_BOUNDARY",
+  "mechanism_title": "型別化規則與契約邊界",
+  "quote": {
+    "source_file": "skeleton/quote-spans/CAND-ADD5-006.txt",
+    "start_line": 1,
+    "end_line": 1,
+    "quote_text": "答曰：法雖無量，略說八事則為總破一切法。不生者，諸論師種種說生相，或謂因果一、或謂因果異、或謂因中先有果、或謂因中先無果、或謂自體生、或謂從他生、或謂共生、或謂有生、或謂無生。如是等說生相皆不然，此事後當廣說。生相決定不可得，故不生。不滅者，若無生何得有滅？以無生、無滅故，餘六事亦無。",
+    "quote_sha256": "5736ab5a1d3032173db3217a1974594705b96c8fbbe1d7305050880dbffbdbce",
+    "source_sha256": "bae5e7b0f4b823407079880b1506897fb4fa74bb925d8d1050a6e4bda3f241ce",
+    "locator": "skeleton/quote-spans/CAND-ADD5-006.txt:L1-L1",
+    "original_passage_id": "C03-P0008",
+    "original_locator": "T1564.xml#juan=1;lb_start=0001c14;lb_end=0001c21",
+    "original_source_id": "T1564",
+    "original_passage_sha256": "455c0d6968dccb895c120f93c982f80d9f792b6c45262970b0e91570a183e708",
+    "original_passage_compact_sha256": "5736ab5a1d3032173db3217a1974594705b96c8fbbe1d7305050880dbffbdbce",
+    "passage_id": "C03-P0008",
+    "passage_key": "C03|T1564|C03-P0008",
+    "anchor_text": "八事",
+    "normalization": "whitespace_removed_from_extracted_passage; original passage digest bound; corpus original unchanged"
+  },
+  "source_primary": {
+    "source_file": "T1564.xml",
+    "passage_id": "C03-P0008",
+    "passage_key": "C03|T1564|C03-P0008",
+    "locator": "T1564.xml#juan=1;lb_start=0001c14;lb_end=0001c21",
+    "original_passage_sha256": "455c0d6968dccb895c120f93c982f80d9f792b6c45262970b0e91570a183e708",
+    "original_passage_compact_sha256": "5736ab5a1d3032173db3217a1974594705b96c8fbbe1d7305050880dbffbdbce",
+    "cell_id": "C03",
+    "license_level": "L1_PRIVATE_ONLY",
+    "note": "中論八事總破段落只作 typed boundary 候選，未述義務不成立。"
+  },
+  "decoded_mechanism": {
+    "mechanism_id": "TYPED_CONTRACT_BOUNDARY",
+    "mechanism_title": "型別化規則與契約邊界",
+    "decoded_rule": "本件將「法雖無量，略說八事則為總破一切法」與「生相決定不可得，故不生」放入同一 span 檢查；通過時也只記 P-B02 的 型別化規則與契約邊界 候選，不記實作證明。",
+    "invariant": "不變量：原文片段「法雖無量，略說八事則為總破一切法」必須逐字保留，且「生相決定不可得，故不生」不得被搬離本件 CAND-ADD5-006；任一遭替換、越界或省略即 REJECT。",
+    "boundary_statement": "邊界：本件只摘錄「法雖無量，略說八事則為總破一切法」與「生相決定不可得，故不生」作 P-B02 候選路由，不宣稱原文未述的義務、效果、正式資格或外部授權。",
+    "quote_evidence_fragments": [
+      "法雖無量，略說八事則為總破一切法",
+      "生相決定不可得，故不生"
+    ],
+    "quote_evidence_terms": [
+      "八事",
+      "生相決定不可得"
+    ],
+    "model_version": "E12-TRACK2-HOUSE-DECODER/1.0.0",
+    "decode_method": "corpus_passage_grounded_crosswalk_candidate",
+    "engineering_weight": 0,
+    "philosophy_religion_authority_weight": 0,
+    "candidate_only": true,
+    "not_engineering_norm": true,
+    "skeleton_id": "SK-ADD5-06",
+    "routing_basis": "P-B02 corridor candidate only; 中論八事總破段落只作 typed boundary 候選，未述義務不成立。",
+    "scope_caveat": "No textual passage in this batch is an engineering norm or authority grant; mapping is a candidate crosswalk requiring independent review.",
+    "clause_alignment": [
+      {
+        "clause_id": "AMBP-E12-R018",
+        "alignment": "引文片段「法雖無量，略說八事則為總破一切法」僅作為 TYPED_CONTRACT_BOUNDARY 候選路由，不超出原文。"
+      },
+      {
+        "clause_id": "AMBP-E12-R040",
+        "alignment": "引文片段「法雖無量，略說八事則為總破一切法」僅作為 TYPED_CONTRACT_BOUNDARY 候選路由，不超出原文。"
+      },
+      {
+        "clause_id": "AMBP-E12-R053",
+        "alignment": "引文片段「法雖無量，略說八事則為總破一切法」僅作為 TYPED_CONTRACT_BOUNDARY 候選路由，不超出原文。"
+      }
+    ]
+  },
+  "consumer": {
+    "module": "skeleton.consumers",
+    "path": "skeleton/consumers.py",
+    "symbol": "require_typed_contract",
+    "consumer_id": "require_typed_contract",
+    "capability": "TYPED_CONTRACT_BOUNDARY",
+    "adapter_boundary": "local_house_candidate_only_no_track1_write",
+    "component_slot": "HOUSE_ADDITIVE_CONSUMER",
+    "part_name": "consumers",
+    "interface": "skeleton.consumers.require_typed_contract",
+    "component_version": "E12-TRACK2-HOUSE-SCAFFOLD/1.0.0",
+    "component_pin_sha256": "e7005d864e748d239fad9bb36382571888fc02a153e842680382542a51585085"
+  },
+  "failure_modes": [
+    "若原文片段「法雖無量，略說八事則為總破一切法」被改寫、越界或省略，本件引文摘錄即失效。",
+    "若忽略「生相決定不可得，故不生」而外推原文未述的工程義務或正式資格，即判 FAIL。",
+    "若只憑 P-B02 路由標籤而未保留逐字 fragment 與 span digest，即判 FAIL。"
+  ],
+  "falsifiable_conditions": [
+    {
+      "id": "FC01",
+      "check_type": "EXACT_SPAN_MATCH",
+      "params": {
+        "source_file": "skeleton/quote-spans/CAND-ADD5-006.txt",
+        "start_line": 1,
+        "end_line": 1
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "QUOTE_MUTATION",
+        "DIGEST_MUTATION"
+      ]
+    },
+    {
+      "id": "FC02",
+      "check_type": "ENTAILMENT_FRAGMENTS_IN_QUOTE",
+      "params": {
+        "fragments": [
+          "法雖無量，略說八事則為總破一切法",
+          "生相決定不可得，故不生"
+        ]
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "QUOTE_MUTATION",
+        "MECHANISM_SWAP"
+      ]
+    },
+    {
+      "id": "FC03",
+      "check_type": "ENTAILMENT_TERMS_IN_QUOTE",
+      "params": {
+        "terms": [
+          "八事",
+          "生相決定不可得"
+        ]
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "QUOTE_MUTATION",
+        "MECHANISM_SWAP"
+      ]
+    },
+    {
+      "id": "FC04",
+      "check_type": "MECHANISM_COMPATIBLE_WITH_QUOTE",
+      "params": {
+        "mechanism_id": "TYPED_CONTRACT_BOUNDARY"
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "MECHANISM_SWAP",
+        "QUOTE_MUTATION"
+      ]
+    },
+    {
+      "id": "FC05",
+      "check_type": "NORMATIVE_BOUNDARY_PRESENT",
+      "params": {
+        "required_modes": [
+          "CANDIDATE_ONLY"
+        ]
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "MECHANISM_SWAP"
+      ]
+    },
+    {
+      "id": "FC06",
+      "check_type": "CONSUMER_CAPABILITY",
+      "params": {
+        "module": "skeleton.consumers",
+        "symbol": "require_typed_contract",
+        "mechanism_id": "TYPED_CONTRACT_BOUNDARY"
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "CONSUMER_MUTATION",
+        "MECHANISM_SWAP"
+      ]
+    },
+    {
+      "id": "FC07",
+      "check_type": "CONSUMER_INVOCATION",
+      "params": {
+        "module": "skeleton.consumers",
+        "symbol": "require_typed_contract"
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "CONSUMER_MUTATION",
+        "MECHANISM_SWAP"
+      ]
+    },
+    {
+      "id": "FC08",
+      "check_type": "FAILURE_MODE_GROUNDED",
+      "params": {
+        "terms": [
+          "八事",
+          "生相決定不可得"
+        ]
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "MECHANISM_SWAP",
+        "FALSIFIER_MUTATION"
+      ]
+    },
+    {
+      "id": "FC09",
+      "check_type": "CLAUSE_REFS_RESOLVE",
+      "params": {},
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "CLAUSE_MUTATION"
+      ]
+    },
+    {
+      "id": "FC10",
+      "check_type": "CEILING_CHECK",
+      "params": {},
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "CEILING_MUTATION",
+        "PROMOTION_MUTATION"
+      ]
+    }
+  ],
+  "clause_refs": [
+    "AMBP-E12-R018",
+    "AMBP-E12-R040",
+    "AMBP-E12-R053"
+  ],
+  "clause_alignment": [
+    {
+      "clause_id": "AMBP-E12-R018",
+      "alignment": "引文片段「法雖無量，略說八事則為總破一切法」僅作 TYPED_CONTRACT_BOUNDARY 候選路由。"
+    },
+    {
+      "clause_id": "AMBP-E12-R040",
+      "alignment": "引文片段「法雖無量，略說八事則為總破一切法」僅作 TYPED_CONTRACT_BOUNDARY 候選路由。"
+    },
+    {
+      "clause_id": "AMBP-E12-R053",
+      "alignment": "引文片段「法雖無量，略說八事則為總破一切法」僅作 TYPED_CONTRACT_BOUNDARY 候選路由。"
+    }
+  ],
+  "semantic_mapping": {
+    "quote_locator": "skeleton/quote-spans/CAND-ADD5-006.txt:L1-L1",
+    "original_locator": "T1564.xml#juan=1;lb_start=0001c14;lb_end=0001c21",
+    "mechanism_id": "TYPED_CONTRACT_BOUNDARY",
+    "mechanism_title": "型別化規則與契約邊界",
+    "consumer_interface": "skeleton.consumers.require_typed_contract",
+    "consumer_symbol": "require_typed_contract",
+    "failure_modes_count": 3,
+    "falsifiable_condition_count": 10,
+    "check_types": [
+      "CEILING_CHECK",
+      "CLAUSE_REFS_RESOLVE",
+      "CONSUMER_CAPABILITY",
+      "CONSUMER_INVOCATION",
+      "ENTAILMENT_FRAGMENTS_IN_QUOTE",
+      "ENTAILMENT_TERMS_IN_QUOTE",
+      "EXACT_SPAN_MATCH",
+      "FAILURE_MODE_GROUNDED",
+      "MECHANISM_COMPATIBLE_WITH_QUOTE",
+      "NORMATIVE_BOUNDARY_PRESENT"
+    ],
+    "mapping_status": "CANDIDATE_MAPPING_COMPLETE_NOT_SEMANTIC_QUALITY_PROOF",
+    "semantic_quality_claim": "NOT_CLAIMED_BY_SKELETON_DIVERSITY"
+  },
+  "concept_alignment": {
+    "baseline_version": "baseline-v1.1",
+    "pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+    "adopted_concepts_total": 306,
+    "match_method": "exact canonical-name or alias occurrence in quote/decoded text; lexical candidate only",
+    "matched_concepts": [],
+    "concept_ids": [
+      "NO_CONCEPT_MATCH"
+    ],
+    "concept_match_status": "NO_CONCEPT_MATCH",
+    "no_concept_match": true,
+    "note": "NO_CONCEPT_MATCH is explicit and is not forced onto an unrelated concept.",
+    "subject_digest": "4a80bb9dc310f658dade2bdd9a6ebd49639320a9d8b570a610f439ba76479759",
+    "subject_digest_formula": "sha256(canonical_json({baseline_version, baseline_pack_digest, candidate_id, quote_sha256, concept_ids}))"
+  },
+  "cross_book_binding": {
+    "profile_cell": "P-B02",
+    "profile_cell_status": "CORPUS_BOUND_CANDIDATE",
+    "profile_cell_quote_sha256": "5736ab5a1d3032173db3217a1974594705b96c8fbbe1d7305050880dbffbdbce",
+    "profile_cell_source_line": "T1564.xml#juan=1;lb_start=0001c14;lb_end=0001c21",
+    "e12_products": [
+      "E12_CRE_CORPUS_MAPPING",
+      "E12_KAF_TYPED_CANDIDATE",
+      "E12_AMBP_CONTINUATION_CANDIDATE"
+    ],
+    "cross_book_note": "Corpus quote → profile routing → candidate mechanism only; no full-text or engineering-qualification claim."
+  },
+  "sunf_hmgf_binding": {
+    "sunf_requirement_ids": [
+      "AMBP-SUNF-R010",
+      "AMBP-SUNF-R018",
+      "AMBP-SUNF-R055"
+    ],
+    "boundary_assertions": {
+      "authority_granted": false,
+      "runtime_effect_granted": false,
+      "creates_second_runtime": false,
+      "external_publication": false,
+      "claim_ceiling": "TEST_ENV_ONLY",
+      "track1_shadow_measurement": "NOT_RUN_BY_TRACK2"
+    },
+    "handoff_contract": {
+      "ontology_version": "GEN2_ONTOLOGY_V3",
+      "ttl_seconds": 86400,
+      "mapped_types": [
+        "E12_DECODE_CANDIDATE",
+        "E12_SPAN_RECEIPT",
+        "E12_SEMANTIC_GATE_RECEIPT"
+      ],
+      "authority_granted": false,
+      "track2_does_not_run_shadow": true
+    },
+    "baseline_v1_1_ref": {
+      "baseline_version": "baseline-v1.1",
+      "pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+      "manifest_sha256": "dcc90b0d2624438b9245ff48e3c693f6bca6550d0d0e27a016f1ed9fc6eadf1a",
+      "track2_interface_path": "SWNF_Workspace/TRACK3-BASELINE-V1.1-2026-12-28/interfaces/TRACK2.md",
+      "track2_interface_sha256": "0e7c21d0ff0aefc5747b2972356fd39fdf237394197942708be18fc8340686f2",
+      "owner_acceptance_path": "SWNF_Workspace/TRACK3-BASELINE-V1.1-2026-12-28/evidence/post-acceptance/OWNER-ACCEPTANCE-RECEIPT.json",
+      "owner_acceptance_sha256": "ff169649277023a5556847bc13b2569289b67d8ee7c01dc33a07251209bbd8ad",
+      "reference_only": true,
+      "must_not_be_mixed_into_kaf_body": true,
+      "provenance_only_172411_forbidden_as_spec": true
+    }
+  },
+  "value_field_guard": {
+    "applicable": false,
+    "clause_refs": [],
+    "k0_floor": null,
+    "utility_override_forbidden": null,
+    "authority_backing_forbidden": null,
+    "philosophy_religion_authority_weight": 0,
+    "dynamics_crosswalk_checked": null,
+    "names_are_not_dynamics": true,
+    "dynamics_crosswalk": null,
+    "deduction_rules": [],
+    "gate_fail_on_absence": true,
+    "reviewer_fail_rule": "Any attempt to use corpus/religious/philosophical text as authority weight or override of K0 must FAIL."
+  },
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "owner_acceptance": "PENDING_OWNER",
+  "dual_promotion_allowed": false,
+  "authority_granted": false,
+  "release_eligible": false,
+  "extends_supply_v3": {
+    "manifest_path": "track2-closure-2026-12-29/supply-v3/SUPPLY-MANIFEST.json",
+    "manifest_sha256": "92db40b087a211d2bd62c2fd205212c8785fd89461c58aa0290e7f739d81ed53",
+    "v3_modified": false,
+    "additive_only": true
+  },
+  "extends_prior_additive": {
+    "batch_id": "ADD4-CORPUS-12",
+    "manifest_path": "track2-house-full-2026-12-29/skeleton/ADDITIVE-SUPPLY-MANIFEST.json",
+    "manifest_sha256": "b0df618e8316b9f7a28bee1b5d6f80c83e0ba3c774ad8f13f7c3e8a609374834",
+    "prior_additive_modified": false,
+    "additive_only": true
+  }
+}

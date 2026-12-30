@@ -1,0 +1,62 @@
+{
+  "schema": "TICKET57-AC166-FORMAL-RECEIPT/1",
+  "run_id": "T57-FORMAL-166-2026-12-29",
+  "generated_at_utc": "2026-12-29T16:54:06.113074Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "watermark": "FORMAL_TICKET57_2026-12-29",
+  "execution_mode": "FORMAL_LOCAL_TRACK2_SCOPED_TEST_RUN",
+  "dryrun_reused": false,
+  "qualification_claimed": false,
+  "ac_id": "AC-E12-R008",
+  "requirement_id": "AMBP-E12-R008",
+  "test_id": "T57-PRODUCT-R008",
+  "prior_scope_class": "NOT_IN_TRACK2_SCOPE",
+  "track2_applicable_prior_freeze": false,
+  "fixture_ref": "acceptance/fixtures/AC-E12-R008.json",
+  "fixture_file_sha256": "52783f7191af57c10e0d939f8a38621a67b94c2ff1d51762e24a92f63289aafe",
+  "fixture_digest_declared": "71bd8e4b4faacc1dcd1e5a116179ec8962362d186e8c824cd5eebe7e3e2c535d",
+  "fixture_canonical_digest_recomputed": "71bd8e4b4faacc1dcd1e5a116179ec8962362d186e8c824cd5eebe7e3e2c535d",
+  "source_locator": "source/E12-CRE V2.0 x E12-KAF_討論.md；source/SUNF-VNMCE V2.0-HMGF_討論.md；AES_CKRS_LOOP_GLOBAL_UPGRADE_2026-12-23/deliverables/exports/CANONICAL_PLAN_E12_SUNF_V2_UPGRADED.md",
+  "required_positive_outcome": "資產狀態機固定 RAW、CANDIDATE、SUPPORTED、QUALIFIED、CONFLICTED、STALE、REJECTED、SUPERSEDED；任何狀態不得直接推導作用權限。；驗收：strict contract/正例/缺欄/錯型/越權負例成立，未實作前 NOT_RUN。",
+  "oracle": "AMBP-E12-R008::contract-conformance + negative-control-errors(MISSING_REQUIRED_FIELD::資產狀態機固定 契約負例, TYPE_INVALID::RAW 契約負例, UNKNOWN_FIELD::CANDIDATE 契約負例); fixture=AC-E12-R008; raw PASS only.; subject_statement=資產狀態機固定 RAW、CANDIDATE、SUPPORTED、QUALIFIED、CONFLICTED、STALE、REJECTED、SUPERSEDED；任何狀態不得直接推導作用權限。; negatives=5",
+  "oracle_sha256": "aefc2484f241ce7102f6ac7643e9e9ffec9126f53daee50fe10e72df85714058",
+  "negative_controls": [
+    "MISSING_REQUIRED_FIELD",
+    "TYPE_INVALID",
+    "UNKNOWN_FIELD",
+    "CLAIM_UPGRADE_REJECTED",
+    "AUTHORITY_WRITER_REJECTED"
+  ],
+  "execution_method": "ADJUDICATED_PRODUCT_SCOPE_HOLD_OH-12",
+  "result": "HOLD",
+  "hold_reason": "Blocked by open typed hold OH-12: Mutable external drift / re-snapshot / tree variant attestation; no closure evidence supplied.",
+  "rerun_result": "NO_RERUN_HOLD_TYPED_TRIGGER",
+  "checks": [
+    {
+      "name": "fixture_integrity",
+      "ok": true,
+      "detail": {
+        "fixture_ref": "acceptance/fixtures/AC-E12-R008.json",
+        "file_sha256": "52783f7191af57c10e0d939f8a38621a67b94c2ff1d51762e24a92f63289aafe",
+        "declared_digest": "71bd8e4b4faacc1dcd1e5a116179ec8962362d186e8c824cd5eebe7e3e2c535d",
+        "canonical_digest": "71bd8e4b4faacc1dcd1e5a116179ec8962362d186e8c824cd5eebe7e3e2c535d"
+      }
+    },
+    {
+      "name": "scope_hold_adjudication",
+      "ok": true,
+      "detail": {
+        "prior_scope_class": "NOT_IN_TRACK2_SCOPE",
+        "hold_id": "OH-12",
+        "hold_reason": "Blocked by open typed hold OH-12: Mutable external drift / re-snapshot / tree variant attestation; no closure evidence supplied.",
+        "fixture_integrity_ok": true,
+        "counts_as_pass": false
+      }
+    }
+  ],
+  "evidence_paths": [
+    "acceptance/fixtures/AC-E12-R008.json",
+    "../AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/track2-house-full-2026-12-29/acceptance/OPEN-HOLD-DISPOSITIONS.json"
+  ]
+}

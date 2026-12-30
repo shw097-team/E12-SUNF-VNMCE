@@ -1,0 +1,60 @@
+{
+  "schema": "TICKET57-AC166-FORMAL-RECEIPT/1",
+  "run_id": "T57-FORMAL-166-2026-12-29",
+  "generated_at_utc": "2026-12-29T16:54:06.113074Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "watermark": "FORMAL_TICKET57_2026-12-29",
+  "execution_mode": "FORMAL_LOCAL_TRACK2_SCOPED_TEST_RUN",
+  "dryrun_reused": false,
+  "qualification_claimed": false,
+  "ac_id": "AC-SUNF-R070",
+  "requirement_id": "AMBP-SUNF-R070",
+  "test_id": "T57-PRODUCT-R070",
+  "prior_scope_class": "NOT_IN_TRACK2_SCOPE",
+  "track2_applicable_prior_freeze": false,
+  "fixture_ref": "acceptance/fixtures/AC-SUNF-R070.json",
+  "fixture_file_sha256": "dfcf67900f7fc6bf00dfab614adec403e27d3d61019fc37f818a893e34e8861c",
+  "fixture_digest_declared": "5578cbcce9a4689a9109c04429cfee2e64c3996b2964b06b7526f44d11c80533",
+  "fixture_canonical_digest_recomputed": "5578cbcce9a4689a9109c04429cfee2e64c3996b2964b06b7526f44d11c80533",
+  "source_locator": "SUNF v4 remediation annex A4; SUNF_v4_REMEDIATION_ANNEX.md::A4",
+  "required_positive_outcome": "缺任一輸入不產候選；缺 owner/observability/rollback 不 SPAWN/ACTIVE；原典映射不升格真值。",
+  "oracle": "AMBP-SUNF-R070::Annex A4 executable contract check TEST-AC-SUNF-R070; verify required fields/enums/state transitions and all listed negative controls.; fixture=AC-SUNF-R070; required raw receipt digest match.; subject_statement=[A4] HFP × TY-UFP generation：候選選擇式 c*=Select(Ω_t,T_t,X_t,Γ_t,B_t)，任一輸入缺不得產生候選；HFP 合格需 bounded scope、owner、capability/boundary、可觀測 effect/readback、可回退 history；太乙映射只作受權利約束候選。; negatives=3",
+  "oracle_sha256": "1a3cc733e0c88a0f5c75e6407eb2b45cd289a914354bdd4e1944174e535dca93",
+  "negative_controls": [
+    "HFP_INPUT_MISSING",
+    "HFP_UNQUALIFIED_SPAWN",
+    "ANALOGY_PROMOTED_TO_TRUTH"
+  ],
+  "execution_method": "ADJUDICATED_PRODUCT_SCOPE_HOLD_OH-05",
+  "result": "HOLD",
+  "hold_reason": "Blocked by open typed hold OH-05: Source editions / rights / 11+1 roster / PRIOR namespace; no closure evidence supplied.",
+  "rerun_result": "NO_RERUN_HOLD_TYPED_TRIGGER",
+  "checks": [
+    {
+      "name": "fixture_integrity",
+      "ok": true,
+      "detail": {
+        "fixture_ref": "acceptance/fixtures/AC-SUNF-R070.json",
+        "file_sha256": "dfcf67900f7fc6bf00dfab614adec403e27d3d61019fc37f818a893e34e8861c",
+        "declared_digest": "5578cbcce9a4689a9109c04429cfee2e64c3996b2964b06b7526f44d11c80533",
+        "canonical_digest": "5578cbcce9a4689a9109c04429cfee2e64c3996b2964b06b7526f44d11c80533"
+      }
+    },
+    {
+      "name": "scope_hold_adjudication",
+      "ok": true,
+      "detail": {
+        "prior_scope_class": "NOT_IN_TRACK2_SCOPE",
+        "hold_id": "OH-05",
+        "hold_reason": "Blocked by open typed hold OH-05: Source editions / rights / 11+1 roster / PRIOR namespace; no closure evidence supplied.",
+        "fixture_integrity_ok": true,
+        "counts_as_pass": false
+      }
+    }
+  ],
+  "evidence_paths": [
+    "acceptance/fixtures/AC-SUNF-R070.json",
+    "../AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/track2-house-full-2026-12-29/acceptance/OPEN-HOLD-DISPOSITIONS.json"
+  ]
+}

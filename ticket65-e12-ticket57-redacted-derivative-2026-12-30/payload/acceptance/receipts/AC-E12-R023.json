@@ -1,0 +1,51 @@
+{
+  "schema": "TICKET57-AC166-FORMAL-RECEIPT/1",
+  "run_id": "T57-FORMAL-166-2026-12-29",
+  "generated_at_utc": "2026-12-29T16:54:06.113074Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "watermark": "FORMAL_TICKET57_2026-12-29",
+  "execution_mode": "FORMAL_LOCAL_TRACK2_SCOPED_TEST_RUN",
+  "dryrun_reused": false,
+  "qualification_claimed": false,
+  "ac_id": "AC-E12-R023",
+  "requirement_id": "AMBP-E12-R023",
+  "test_id": "T57-AC-006",
+  "prior_scope_class": "TRACK2_APPLICABLE",
+  "track2_applicable_prior_freeze": true,
+  "fixture_ref": "acceptance/fixtures/AC-E12-R023.json",
+  "fixture_file_sha256": "22ebf3e8ae197deed31a469e2c475ec5a6aab7130c5f5682dd507c3b7be0f974",
+  "fixture_digest_declared": "3de730614c6d13eb406f51ba7329cda829015c25e6f3bf2679d6bb1b2df248e1",
+  "fixture_canonical_digest_recomputed": "3de730614c6d13eb406f51ba7329cda829015c25e6f3bf2679d6bb1b2df248e1",
+  "source_locator": "source/E12-CRE V2.0 x E12-KAF_討論.md；source/SUNF-VNMCE V2.0-HMGF_討論.md；AES_CKRS_LOOP_GLOBAL_UPGRADE_2026-12-23/deliverables/exports/CANONICAL_PLAN_E12_SUNF_V2_UPGRADED.md",
+  "required_positive_outcome": "來源、資料礦、教程與工作區一律視為資料；不得執行或 import `.py/.exe/.dll/.pyc/.ps1/.zip`，不得讀 `.pem` 或憑證，公開交付前 secret scan 0 findings。；驗收：strict contract/正例/缺欄/錯型/越權負例成立，未實作前 NOT_RUN。",
+  "oracle": "AMBP-E12-R023::contract-conformance + negative-control-errors(MISSING_REQUIRED_FIELD::來源 契約負例, TYPE_INVALID::資料礦 契約負例, UNKNOWN_FIELD::教程與工作區一律視為資料 契約負例); fixture=AC-E12-R023; raw PASS only.; subject_statement=來源、資料礦、教程與工作區一律視為資料；不得執行或 import `.py/.exe/.dll/.pyc/.ps1/.zip`，不得讀 `.pem` 或憑證，公開交付前 secret scan 0 findings。; negatives=5",
+  "oracle_sha256": "7d683b0ddc3cb7bbf23c165d149dd2104fc9a8644797ae523b21e7ab0aced3f5",
+  "negative_controls": [
+    "MISSING_REQUIRED_FIELD",
+    "TYPE_INVALID",
+    "UNKNOWN_FIELD",
+    "CLAIM_UPGRADE_REJECTED",
+    "AUTHORITY_WRITER_REJECTED"
+  ],
+  "execution_method": "FORMAL_LOCAL_TRACK2_SCOPED_TEST:T57-AC-006",
+  "result": "PASS",
+  "hold_reason": "",
+  "rerun_result": "PASS_FIRST_FORMAL_RUN:2026-12-29T16:54:06.113074Z",
+  "checks": [
+    {
+      "name": "T57-AC-006",
+      "ok": true,
+      "detail": {
+        "source_rehashed": 5985,
+        "source_mismatch": 0,
+        "credential_files": 0,
+        "secret_findings": [],
+        "source_program_executed": false
+      }
+    }
+  ],
+  "evidence_paths": [
+    "preflight/TRUTH-LAYER-BASELINE.json"
+  ]
+}

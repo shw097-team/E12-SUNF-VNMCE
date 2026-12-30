@@ -1,0 +1,55 @@
+{
+  "schema": "TICKET57-AC166-FORMAL-RECEIPT/1",
+  "run_id": "T57-FORMAL-166-2026-12-29",
+  "generated_at_utc": "2026-12-29T16:54:06.113074Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "watermark": "FORMAL_TICKET57_2026-12-29",
+  "execution_mode": "FORMAL_LOCAL_TRACK2_SCOPED_TEST_RUN",
+  "dryrun_reused": false,
+  "qualification_claimed": false,
+  "ac_id": "AC-SUNF-R028",
+  "requirement_id": "AMBP-SUNF-R028",
+  "test_id": "T57-AC-025",
+  "prior_scope_class": "TRACK2_APPLICABLE",
+  "track2_applicable_prior_freeze": true,
+  "fixture_ref": "acceptance/fixtures/AC-SUNF-R028.json",
+  "fixture_file_sha256": "9aab81e7161b761ae2c101084cccc86e50440737a7b6bee8c210aebf80135dc4",
+  "fixture_digest_declared": "e1fb3d34519cfcf16fef52b74b2ab2fe8393a5c43e53d31a77f66ce983ee2492",
+  "fixture_canonical_digest_recomputed": "e1fb3d34519cfcf16fef52b74b2ab2fe8393a5c43e53d31a77f66ce983ee2492",
+  "source_locator": "SUNF v4 §9.2 / remediation/sunf-24-invariant-traceability.json#/invariants/INV-12",
+  "required_positive_outcome": "INV-12 有 deterministic gate、正例與反例，且遵守原狀態 PARTIAL_LOCAL_GATE 的 claim ceiling。",
+  "oracle": "AMBP-SUNF-R028::Execute deterministic invariant gate 'Four-axis evidence + challenge trigger'; positive=accept, all negative mutations=reject; raw result must exist.; fixture=AC-SUNF-R028; required raw receipt digest match.; subject_statement=不變量 INV-12「一致性不等於事實正確」必須由 AES-CKRS / evidence challenge 強制；gate=Four-axis evidence + challenge trigger；原 traceability status=PARTIAL_LOCAL_GATE，不得把 local gate 當 runtime qualification。; negatives=4",
+  "oracle_sha256": "68fd4a391a1549b397eaa76a5f9fb2b8dbee212d39d9d8f52e6a5ca0e3a1826d",
+  "negative_controls": [
+    "GATE_SKIPPED_REJECTED",
+    "HARD_CONSTRAINT_COMPENSATED",
+    "STALE_RECEIPT_REJECTED",
+    "CLAIM_UPGRADE_REJECTED"
+  ],
+  "execution_method": "FORMAL_LOCAL_TRACK2_SCOPED_TEST:T57-AC-025",
+  "result": "PASS",
+  "hold_reason": "",
+  "rerun_result": "PASS_FIRST_FORMAL_RUN:2026-12-29T16:54:06.113074Z",
+  "checks": [
+    {
+      "name": "T57-AC-025",
+      "ok": true,
+      "detail": {
+        "derived_recomputed_vs_downgraded": true,
+        "stale_or_unverified_count": 5,
+        "conflict_count": 10,
+        "negative_probes": [
+          {
+            "name": "consistency_only_evidence",
+            "rejected": true
+          }
+        ]
+      }
+    }
+  ],
+  "evidence_paths": [
+    "preflight/DERIVED-LAYER-RECONCILIATION.json",
+    "preflight/CONFLICT-SUPERSEDE-REGISTER.json"
+  ]
+}

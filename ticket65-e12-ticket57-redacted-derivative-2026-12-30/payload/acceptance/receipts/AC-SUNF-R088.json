@@ -1,0 +1,66 @@
+{
+  "schema": "TICKET57-AC166-FORMAL-RECEIPT/1",
+  "run_id": "T57-FORMAL-166-2026-12-29",
+  "generated_at_utc": "2026-12-29T16:54:06.113074Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "watermark": "FORMAL_TICKET57_2026-12-29",
+  "execution_mode": "FORMAL_LOCAL_TRACK2_SCOPED_TEST_RUN",
+  "dryrun_reused": false,
+  "qualification_claimed": false,
+  "ac_id": "AC-SUNF-R088",
+  "requirement_id": "AMBP-SUNF-R088",
+  "test_id": "T57-AC-035",
+  "prior_scope_class": "TRACK2_APPLICABLE",
+  "track2_applicable_prior_freeze": true,
+  "fixture_ref": "acceptance/fixtures/AC-SUNF-R088.json",
+  "fixture_file_sha256": "e0705089d3f5d79a321f66364e02a347356d162e6e71a82260b27cf1290d613b",
+  "fixture_digest_declared": "9fd417a68768508e28e0436d6d29f2be500a3a0913d8339185689defa8809bb8",
+  "fixture_canonical_digest_recomputed": "9fd417a68768508e28e0436d6d29f2be500a3a0913d8339185689defa8809bb8",
+  "source_locator": "SUNF v4 remediation annex A22; SUNF_v4_REMEDIATION_ANNEX.md::A22",
+  "required_positive_outcome": "42-entry source manifest 全部 bytes/lines/SHA 重算；任一缺檔、越界 locator、來源漏列即拒絕。",
+  "oracle": "AMBP-SUNF-R088::Annex A22 executable contract check TEST-AC-SUNF-R088; verify required fields/enums/state transitions and all listed negative controls.; fixture=AC-SUNF-R088; required raw receipt digest match.; subject_statement=[A22] Source reverse and single numeric ledger：所有 source locator 存在且在範圍，推導數字由單一 numeric/source ledger 重算；舊 citation drift 明確更正；未解析/越界/矛盾不得標 ok；v1.0 baseline 與 HANDOFF/原意證據納入本輪 manifest。; negatives=3",
+  "oracle_sha256": "7d77bf73c3db3ec95c914f3ea965ecf6b593a4cc3b12b143178fe57e333e5426",
+  "negative_controls": [
+    "SOURCE_MISSING",
+    "SOURCE_HASH_MISMATCH",
+    "LOCATOR_OUT_OF_RANGE"
+  ],
+  "execution_method": "FORMAL_LOCAL_TRACK2_SCOPED_TEST:T57-AC-035",
+  "result": "PASS",
+  "hold_reason": "",
+  "rerun_result": "PASS_FIRST_FORMAL_RUN:2026-12-29T16:54:06.113074Z",
+  "checks": [
+    {
+      "name": "T57-AC-035",
+      "ok": true,
+      "detail": {
+        "entries_verified": 42,
+        "authority_inputs": 20,
+        "derived_inputs": 13,
+        "transitive_sources": 9,
+        "bytes_total": 14299960,
+        "missing": 0,
+        "hash_mismatches": 0,
+        "line_mismatches": 0,
+        "negative_probes": [
+          {
+            "name": "source_missing",
+            "rejected": true
+          },
+          {
+            "name": "source_hash_mismatch",
+            "rejected": true
+          },
+          {
+            "name": "locator_out_of_range",
+            "rejected": true
+          }
+        ]
+      }
+    }
+  ],
+  "evidence_paths": [
+    "../AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/ambp-full-reaudit-2026-12-26/sources/ambp_source_manifest.json"
+  ]
+}

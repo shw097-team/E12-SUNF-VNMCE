@@ -1,0 +1,61 @@
+{
+  "schema": "TICKET57-AC166-FORMAL-RECEIPT/1",
+  "run_id": "T57-FORMAL-166-2026-12-29",
+  "generated_at_utc": "2026-12-29T16:54:06.113074Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "watermark": "FORMAL_TICKET57_2026-12-29",
+  "execution_mode": "FORMAL_LOCAL_TRACK2_SCOPED_TEST_RUN",
+  "dryrun_reused": false,
+  "qualification_claimed": false,
+  "ac_id": "AC-SUNF-R062",
+  "requirement_id": "AMBP-SUNF-R062",
+  "test_id": "T57-PRODUCT-R062",
+  "prior_scope_class": "NOT_IN_TRACK2_SCOPE",
+  "track2_applicable_prior_freeze": false,
+  "fixture_ref": "acceptance/fixtures/AC-SUNF-R062.json",
+  "fixture_file_sha256": "d169225835434c195a45debd4774c0468056b286d69acb9f2e374ddaa349bc1a",
+  "fixture_digest_declared": "9757ff187f19a89d757ad48b2b466066cfdabdbd09fccd042197f3971db4c489",
+  "fixture_canonical_digest_recomputed": "9757ff187f19a89d757ad48b2b466066cfdabdbd09fccd042197f3971db4c489",
+  "source_locator": "SUNF v4 TOOL_REGISTER；SUNF_v4_REMEDIATION_ANNEX.md A9；tool-technology-coverage-matrix.json",
+  "required_positive_outcome": "167/167 名稱全數保留且防降級；缺任一工具、隱性降級、local PASS 冒充 release 皆 FAIL_CLOSED。",
+  "oracle": "AMBP-SUNF-R062::Deterministic gate TEST-062 maps to 'TOOL_COVERAGE_AND_CLAIM_GUARD'; all conjuncts exact bool true AND negative controls reject.; fixture=AC-SUNF-R062; required raw receipt digest match.; subject_statement=工具與 claim ceiling：全 167 個具名工具、技術、工作流、開源項目/架構構件保留名稱、責任、狀態與防降級處置；TRC/SBB 未完成者不得稱 Qualified/Active；所有本地收據限 TEST_ENV_ONLY，正式 release 是所有必要 gate＋Owner ACK 的 AND。; negatives=4",
+  "oracle_sha256": "5928fefdf1c4428fedb4f3e4252ed4fd630747a8585174b86c57e189e07e3b29",
+  "negative_controls": [
+    "TOOL_COVERAGE_AND_CLAIM_GUARD_VIOLATION",
+    "INDEPENDENT_REVIEW_REQUIRED",
+    "SCOPE_VIOLATION",
+    "CLAIM_UPGRADE_REJECTED"
+  ],
+  "execution_method": "ADJUDICATED_PRODUCT_SCOPE_HOLD_OH-10",
+  "result": "HOLD",
+  "hold_reason": "Blocked by open typed hold OH-10: External tools / TRC / Lean / pytest / remote CI; no closure evidence supplied.",
+  "rerun_result": "NO_RERUN_HOLD_TYPED_TRIGGER",
+  "checks": [
+    {
+      "name": "fixture_integrity",
+      "ok": true,
+      "detail": {
+        "fixture_ref": "acceptance/fixtures/AC-SUNF-R062.json",
+        "file_sha256": "d169225835434c195a45debd4774c0468056b286d69acb9f2e374ddaa349bc1a",
+        "declared_digest": "9757ff187f19a89d757ad48b2b466066cfdabdbd09fccd042197f3971db4c489",
+        "canonical_digest": "9757ff187f19a89d757ad48b2b466066cfdabdbd09fccd042197f3971db4c489"
+      }
+    },
+    {
+      "name": "scope_hold_adjudication",
+      "ok": true,
+      "detail": {
+        "prior_scope_class": "NOT_IN_TRACK2_SCOPE",
+        "hold_id": "OH-10",
+        "hold_reason": "Blocked by open typed hold OH-10: External tools / TRC / Lean / pytest / remote CI; no closure evidence supplied.",
+        "fixture_integrity_ok": true,
+        "counts_as_pass": false
+      }
+    }
+  ],
+  "evidence_paths": [
+    "acceptance/fixtures/AC-SUNF-R062.json",
+    "../AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/track2-house-full-2026-12-29/acceptance/OPEN-HOLD-DISPOSITIONS.json"
+  ]
+}

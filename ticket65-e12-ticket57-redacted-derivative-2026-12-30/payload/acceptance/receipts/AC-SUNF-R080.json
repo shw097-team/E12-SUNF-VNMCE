@@ -1,0 +1,60 @@
+{
+  "schema": "TICKET57-AC166-FORMAL-RECEIPT/1",
+  "run_id": "T57-FORMAL-166-2026-12-29",
+  "generated_at_utc": "2026-12-29T16:54:06.113074Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "watermark": "FORMAL_TICKET57_2026-12-29",
+  "execution_mode": "FORMAL_LOCAL_TRACK2_SCOPED_TEST_RUN",
+  "dryrun_reused": false,
+  "qualification_claimed": false,
+  "ac_id": "AC-SUNF-R080",
+  "requirement_id": "AMBP-SUNF-R080",
+  "test_id": "T57-PRODUCT-R080",
+  "prior_scope_class": "NOT_IN_TRACK2_SCOPE",
+  "track2_applicable_prior_freeze": false,
+  "fixture_ref": "acceptance/fixtures/AC-SUNF-R080.json",
+  "fixture_file_sha256": "71a76a04c417e4e5e8efcced41fe7d2b2f10397c6b552794504c73b2d34fff61",
+  "fixture_digest_declared": "c48785713b2255c9f1b2f400f833601cc34e3494c7d3382596875e36819b4481",
+  "fixture_canonical_digest_recomputed": "c48785713b2255c9f1b2f400f833601cc34e3494c7d3382596875e36819b4481",
+  "source_locator": "SUNF v4 remediation annex A14; SUNF_v4_REMEDIATION_ANNEX.md::A14",
+  "required_positive_outcome": "四尺度六責任可追蹤；世界狀態不一致、時間索引被當物理定律即 MISLABELED_TIME_MODEL。",
+  "oracle": "AMBP-SUNF-R080::Annex A14 executable contract check TEST-AC-SUNF-R080; verify required fields/enums/state transitions and all listed negative controls.; fixture=AC-SUNF-R080; required raw receipt digest match.; subject_statement=[A14] HJ-CTEP temporal responsibility：HJ-CTEP 四尺度元/會/運/世（候選）與六責任 Temporal Index/World State/Causal Graph/Model Binding/Scenario Forecast/Effect Reconciliation；與 SUNDF 共用 world/effect 證據；曆法常數不得冒充物理定律或因果證明。; negatives=3",
+  "oracle_sha256": "ff738705146d6cbc5bc2596fe8cab301330a21d9905000b85356f914d757187b",
+  "negative_controls": [
+    "TEMPORAL_SCALE_MISSING",
+    "WORLD_STATE_FORK",
+    "MISLABELED_TIME_MODEL"
+  ],
+  "execution_method": "ADJUDICATED_PRODUCT_SCOPE_HOLD_OH-03",
+  "result": "HOLD",
+  "hold_reason": "Blocked by open typed hold OH-03: SUNF product Runtime / actual provider effect+readback / RuntimeLKG; no closure evidence supplied.",
+  "rerun_result": "NO_RERUN_HOLD_TYPED_TRIGGER",
+  "checks": [
+    {
+      "name": "fixture_integrity",
+      "ok": true,
+      "detail": {
+        "fixture_ref": "acceptance/fixtures/AC-SUNF-R080.json",
+        "file_sha256": "71a76a04c417e4e5e8efcced41fe7d2b2f10397c6b552794504c73b2d34fff61",
+        "declared_digest": "c48785713b2255c9f1b2f400f833601cc34e3494c7d3382596875e36819b4481",
+        "canonical_digest": "c48785713b2255c9f1b2f400f833601cc34e3494c7d3382596875e36819b4481"
+      }
+    },
+    {
+      "name": "scope_hold_adjudication",
+      "ok": true,
+      "detail": {
+        "prior_scope_class": "NOT_IN_TRACK2_SCOPE",
+        "hold_id": "OH-03",
+        "hold_reason": "Blocked by open typed hold OH-03: SUNF product Runtime / actual provider effect+readback / RuntimeLKG; no closure evidence supplied.",
+        "fixture_integrity_ok": true,
+        "counts_as_pass": false
+      }
+    }
+  ],
+  "evidence_paths": [
+    "acceptance/fixtures/AC-SUNF-R080.json",
+    "../AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/track2-house-full-2026-12-29/acceptance/OPEN-HOLD-DISPOSITIONS.json"
+  ]
+}

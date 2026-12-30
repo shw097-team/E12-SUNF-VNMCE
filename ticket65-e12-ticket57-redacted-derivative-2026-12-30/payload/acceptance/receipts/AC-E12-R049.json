@@ -1,0 +1,50 @@
+{
+  "schema": "TICKET57-AC166-FORMAL-RECEIPT/1",
+  "run_id": "T57-FORMAL-166-2026-12-29",
+  "generated_at_utc": "2026-12-29T16:54:06.113074Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "watermark": "FORMAL_TICKET57_2026-12-29",
+  "execution_mode": "FORMAL_LOCAL_TRACK2_SCOPED_TEST_RUN",
+  "dryrun_reused": false,
+  "qualification_claimed": false,
+  "ac_id": "AC-E12-R049",
+  "requirement_id": "AMBP-E12-R049",
+  "test_id": "T57-AC-018",
+  "prior_scope_class": "TRACK2_APPLICABLE",
+  "track2_applicable_prior_freeze": true,
+  "fixture_ref": "acceptance/fixtures/AC-E12-R049.json",
+  "fixture_file_sha256": "86d87375fcf3ef1c694fe47ddaffd3d51fd1bde0b3f0097ae1b20535f08cdc8e",
+  "fixture_digest_declared": "c19afb2ccbe2b80b630e1582e601d66afbfba6ffd7a4d87cd2c61b47742049ee",
+  "fixture_canonical_digest_recomputed": "c19afb2ccbe2b80b630e1582e601d66afbfba6ffd7a4d87cd2c61b47742049ee",
+  "source_locator": "global-integration-audit-2026-12-25/deliverables/remediation/requirements_remediated.json#/requirements/REQ-GAUD-015",
+  "required_positive_outcome": "補丁需求 REQ-GAUD-015 有 requirement→WP→acceptance→oracle→rollback 全鏈、negative test 與 regression receipt。；上游 criterion=OPEN_HOLD register exists with no false closure",
+  "oracle": "REQ-GAUD-015::requirement-WP-AC-oracle-regression; fixture=AC-E12-R049; missing link or NOT_RUN => HOLD.; subject_statement=殘餘 runtime/Owner/rights/tool 實作缺口明列 OPEN_HOLD，不以文件修補冒充。; negatives=4",
+  "oracle_sha256": "a23935f8657ecfb20f3d252f566b7ad4ead0b574050727b8ff854954c884c2c0",
+  "negative_controls": [
+    "TRACEABILITY_LINK_MISSING",
+    "REQUIREMENT_NOT_VERBATIM",
+    "REGRESSION_NOT_RUN",
+    "CLAIM_UPGRADE_REJECTED"
+  ],
+  "execution_method": "FORMAL_LOCAL_TRACK2_SCOPED_TEST:T57-AC-018",
+  "result": "PASS",
+  "hold_reason": "",
+  "rerun_result": "PASS_FIRST_FORMAL_RUN:2026-12-29T16:54:06.113074Z",
+  "checks": [
+    {
+      "name": "T57-AC-018",
+      "ok": true,
+      "detail": {
+        "open_holds": 12,
+        "closed": 0,
+        "no_false_closure": true,
+        "affected_ac_ids_itemized": true
+      }
+    }
+  ],
+  "evidence_paths": [
+    "acceptance/OPEN-HOLD-DISPOSITIONS-V2.json",
+    "../AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/track2-closure-2026-12-29/acceptance/OPEN-HOLD-INVENTORY.json"
+  ]
+}

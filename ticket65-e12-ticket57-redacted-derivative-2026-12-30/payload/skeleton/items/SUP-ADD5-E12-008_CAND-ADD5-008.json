@@ -1,0 +1,381 @@
+{
+  "schema_version": 5,
+  "kind": "E12_TRACK2_ROUND2_ADD5_SUPPLY_ITEM",
+  "supply_format_version": "E12-TRACK2-HOUSE-ADDITIVE-SUPPLY/1.0.0",
+  "delivery_seq": 8,
+  "supply_id": "SUP-ADD5-E12-008",
+  "candidate_id": "CAND-ADD5-008",
+  "cell_id": "C04",
+  "profile_id": "P-B03",
+  "profile_name": "C04 → P-B03",
+  "mechanism": "PROMOTION_SEPARATION",
+  "mechanism_title": "候選、驗收與升格分離",
+  "quote": {
+    "source_file": "skeleton/quote-spans/CAND-ADD5-008.txt",
+    "start_line": 1,
+    "end_line": 1,
+    "quote_text": "噫！道非經無以寓，法非經無以傳。緣經以求法，緣法以悟道，方識是經之旨清淨微妙第一希有。遵之者則身臻康泰，諸種善根圓滿具足，如蓮華出水不染淤泥，即得五蘊皆空、六根清淨，遄躋上善以成於正覺者不難矣。苟或沈迷膠固，甘心墮落絕滅善根，則身罹苦趣，輪回於生死之域者，其有紀極哉？雖然善惡兩途由人所趨，為善獲吉，為惡獲凶，幽明果報不爽錙銖。觀於是經者，尚戒之哉！尚勉之哉！",
+    "quote_sha256": "08d0d9941c4d0f7b5eee7d9dfd0c0cd002bcb4325d2cb5ccd82fef2bbd712100",
+    "source_sha256": "8073e32326e52aaabff35d1241d8bade86cff2ecf950448739f09e4d37bae941",
+    "locator": "skeleton/quote-spans/CAND-ADD5-008.txt:L1-L1",
+    "original_passage_id": "C04-P0004",
+    "original_locator": "T0262.xml#juan=1;lb_start=0001b01;lb_end=0001b09",
+    "original_source_id": "T0262",
+    "original_passage_sha256": "0d7d0fdb0feedef6bbce7bf4fe8c826518e46c5b838504da41f5b8b9965230f5",
+    "original_passage_compact_sha256": "08d0d9941c4d0f7b5eee7d9dfd0c0cd002bcb4325d2cb5ccd82fef2bbd712100",
+    "passage_id": "C04-P0004",
+    "passage_key": "C04|T0262|C04-P0004",
+    "anchor_text": "道非經無以寓",
+    "normalization": "whitespace_removed_from_extracted_passage; original passage digest bound; corpus original unchanged"
+  },
+  "source_primary": {
+    "source_file": "T0262.xml",
+    "passage_id": "C04-P0004",
+    "passage_key": "C04|T0262|C04-P0004",
+    "locator": "T0262.xml#juan=1;lb_start=0001b01;lb_end=0001b09",
+    "original_passage_sha256": "0d7d0fdb0feedef6bbce7bf4fe8c826518e46c5b838504da41f5b8b9965230f5",
+    "original_passage_compact_sha256": "08d0d9941c4d0f7b5eee7d9dfd0c0cd002bcb4325d2cb5ccd82fef2bbd712100",
+    "cell_id": "C04",
+    "license_level": "L1_PRIVATE_ONLY",
+    "note": "法華經序善惡兩途段落只作候選/驗收/升格分離候選，禁自批。"
+  },
+  "decoded_mechanism": {
+    "mechanism_id": "PROMOTION_SEPARATION",
+    "mechanism_title": "候選、驗收與升格分離",
+    "decoded_rule": "原文可證部分只有「道非經無以寓，法非經無以傳」和「善惡兩途由人所趨，為善獲吉，為惡獲凶」；候選、驗收與升格分離 的套用須另經 P-B03 審查，本件不自批准。",
+    "invariant": "不變量：原文片段「道非經無以寓，法非經無以傳」必須逐字保留，且「善惡兩途由人所趨，為善獲吉，為惡獲凶」不得被搬離本件 CAND-ADD5-008；任一遭替換、越界或省略即 REJECT。",
+    "boundary_statement": "邊界：本件只摘錄「道非經無以寓，法非經無以傳」與「善惡兩途由人所趨，為善獲吉，為惡獲凶」作 P-B03 候選路由，不宣稱原文未述的義務、效果、正式資格或外部授權。",
+    "quote_evidence_fragments": [
+      "道非經無以寓，法非經無以傳",
+      "善惡兩途由人所趨，為善獲吉，為惡獲凶"
+    ],
+    "quote_evidence_terms": [
+      "道非經無以寓",
+      "善惡兩途"
+    ],
+    "model_version": "E12-TRACK2-HOUSE-DECODER/1.0.0",
+    "decode_method": "corpus_passage_grounded_crosswalk_candidate",
+    "engineering_weight": 0,
+    "philosophy_religion_authority_weight": 0,
+    "candidate_only": true,
+    "not_engineering_norm": true,
+    "skeleton_id": "SK-ADD5-08",
+    "routing_basis": "P-B03 corridor candidate only; 法華經序善惡兩途段落只作候選/驗收/升格分離候選，禁自批。",
+    "scope_caveat": "No textual passage in this batch is an engineering norm or authority grant; mapping is a candidate crosswalk requiring independent review.",
+    "clause_alignment": [
+      {
+        "clause_id": "AMBP-E12-R021",
+        "alignment": "引文片段「道非經無以寓，法非經無以傳」僅作為 PROMOTION_SEPARATION 候選路由，不超出原文。"
+      },
+      {
+        "clause_id": "AMBP-E12-R058",
+        "alignment": "引文片段「道非經無以寓，法非經無以傳」僅作為 PROMOTION_SEPARATION 候選路由，不超出原文。"
+      },
+      {
+        "clause_id": "AMBP-E12-R071",
+        "alignment": "引文片段「道非經無以寓，法非經無以傳」僅作為 PROMOTION_SEPARATION 候選路由，不超出原文。"
+      }
+    ]
+  },
+  "consumer": {
+    "module": "skeleton.consumers",
+    "path": "skeleton/consumers.py",
+    "symbol": "enforce_promotion_separation",
+    "consumer_id": "enforce_promotion_separation",
+    "capability": "PROMOTION_SEPARATION",
+    "adapter_boundary": "local_house_candidate_only_no_track1_write",
+    "component_slot": "HOUSE_ADDITIVE_CONSUMER",
+    "part_name": "consumers",
+    "interface": "skeleton.consumers.enforce_promotion_separation",
+    "component_version": "E12-TRACK2-HOUSE-SCAFFOLD/1.0.0",
+    "component_pin_sha256": "e7005d864e748d239fad9bb36382571888fc02a153e842680382542a51585085"
+  },
+  "failure_modes": [
+    "若原文片段「道非經無以寓，法非經無以傳」被改寫、越界或省略，本件引文摘錄即失效。",
+    "若忽略「善惡兩途由人所趨，為善獲吉，為惡獲凶」而外推原文未述的工程義務或正式資格，即判 FAIL。",
+    "若只憑 P-B03 路由標籤而未保留逐字 fragment 與 span digest，即判 FAIL。"
+  ],
+  "falsifiable_conditions": [
+    {
+      "id": "FC01",
+      "check_type": "EXACT_SPAN_MATCH",
+      "params": {
+        "source_file": "skeleton/quote-spans/CAND-ADD5-008.txt",
+        "start_line": 1,
+        "end_line": 1
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "QUOTE_MUTATION",
+        "DIGEST_MUTATION"
+      ]
+    },
+    {
+      "id": "FC02",
+      "check_type": "ENTAILMENT_FRAGMENTS_IN_QUOTE",
+      "params": {
+        "fragments": [
+          "道非經無以寓，法非經無以傳",
+          "善惡兩途由人所趨，為善獲吉，為惡獲凶"
+        ]
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "QUOTE_MUTATION",
+        "MECHANISM_SWAP"
+      ]
+    },
+    {
+      "id": "FC03",
+      "check_type": "ENTAILMENT_TERMS_IN_QUOTE",
+      "params": {
+        "terms": [
+          "道非經無以寓",
+          "善惡兩途"
+        ]
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "QUOTE_MUTATION",
+        "MECHANISM_SWAP"
+      ]
+    },
+    {
+      "id": "FC04",
+      "check_type": "MECHANISM_COMPATIBLE_WITH_QUOTE",
+      "params": {
+        "mechanism_id": "PROMOTION_SEPARATION"
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "MECHANISM_SWAP",
+        "QUOTE_MUTATION"
+      ]
+    },
+    {
+      "id": "FC05",
+      "check_type": "NORMATIVE_BOUNDARY_PRESENT",
+      "params": {
+        "required_modes": [
+          "CANDIDATE_ONLY"
+        ]
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "MECHANISM_SWAP"
+      ]
+    },
+    {
+      "id": "FC06",
+      "check_type": "CONSUMER_CAPABILITY",
+      "params": {
+        "module": "skeleton.consumers",
+        "symbol": "enforce_promotion_separation",
+        "mechanism_id": "PROMOTION_SEPARATION"
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "CONSUMER_MUTATION",
+        "MECHANISM_SWAP"
+      ]
+    },
+    {
+      "id": "FC07",
+      "check_type": "CONSUMER_INVOCATION",
+      "params": {
+        "module": "skeleton.consumers",
+        "symbol": "enforce_promotion_separation"
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "CONSUMER_MUTATION",
+        "MECHANISM_SWAP"
+      ]
+    },
+    {
+      "id": "FC08",
+      "check_type": "FAILURE_MODE_GROUNDED",
+      "params": {
+        "terms": [
+          "道非經無以寓",
+          "善惡兩途"
+        ]
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "MECHANISM_SWAP",
+        "FALSIFIER_MUTATION"
+      ]
+    },
+    {
+      "id": "FC09",
+      "check_type": "CLAUSE_REFS_RESOLVE",
+      "params": {},
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "CLAUSE_MUTATION"
+      ]
+    },
+    {
+      "id": "FC10",
+      "check_type": "CEILING_CHECK",
+      "params": {},
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "CEILING_MUTATION",
+        "PROMOTION_MUTATION"
+      ]
+    }
+  ],
+  "clause_refs": [
+    "AMBP-E12-R021",
+    "AMBP-E12-R058",
+    "AMBP-E12-R071"
+  ],
+  "clause_alignment": [
+    {
+      "clause_id": "AMBP-E12-R021",
+      "alignment": "引文片段「道非經無以寓，法非經無以傳」僅作 PROMOTION_SEPARATION 候選路由。"
+    },
+    {
+      "clause_id": "AMBP-E12-R058",
+      "alignment": "引文片段「道非經無以寓，法非經無以傳」僅作 PROMOTION_SEPARATION 候選路由。"
+    },
+    {
+      "clause_id": "AMBP-E12-R071",
+      "alignment": "引文片段「道非經無以寓，法非經無以傳」僅作 PROMOTION_SEPARATION 候選路由。"
+    }
+  ],
+  "semantic_mapping": {
+    "quote_locator": "skeleton/quote-spans/CAND-ADD5-008.txt:L1-L1",
+    "original_locator": "T0262.xml#juan=1;lb_start=0001b01;lb_end=0001b09",
+    "mechanism_id": "PROMOTION_SEPARATION",
+    "mechanism_title": "候選、驗收與升格分離",
+    "consumer_interface": "skeleton.consumers.enforce_promotion_separation",
+    "consumer_symbol": "enforce_promotion_separation",
+    "failure_modes_count": 3,
+    "falsifiable_condition_count": 10,
+    "check_types": [
+      "CEILING_CHECK",
+      "CLAUSE_REFS_RESOLVE",
+      "CONSUMER_CAPABILITY",
+      "CONSUMER_INVOCATION",
+      "ENTAILMENT_FRAGMENTS_IN_QUOTE",
+      "ENTAILMENT_TERMS_IN_QUOTE",
+      "EXACT_SPAN_MATCH",
+      "FAILURE_MODE_GROUNDED",
+      "MECHANISM_COMPATIBLE_WITH_QUOTE",
+      "NORMATIVE_BOUNDARY_PRESENT"
+    ],
+    "mapping_status": "CANDIDATE_MAPPING_COMPLETE_NOT_SEMANTIC_QUALITY_PROOF",
+    "semantic_quality_claim": "NOT_CLAIMED_BY_SKELETON_DIVERSITY"
+  },
+  "concept_alignment": {
+    "baseline_version": "baseline-v1.1",
+    "pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+    "adopted_concepts_total": 306,
+    "match_method": "exact canonical-name or alias occurrence in quote/decoded text; lexical candidate only",
+    "matched_concepts": [],
+    "concept_ids": [
+      "NO_CONCEPT_MATCH"
+    ],
+    "concept_match_status": "NO_CONCEPT_MATCH",
+    "no_concept_match": true,
+    "note": "NO_CONCEPT_MATCH is explicit and is not forced onto an unrelated concept.",
+    "subject_digest": "cce6357d589d2e238e03b1111df25e99c5779d660f0d810193d7ae894b0e9f47",
+    "subject_digest_formula": "sha256(canonical_json({baseline_version, baseline_pack_digest, candidate_id, quote_sha256, concept_ids}))"
+  },
+  "cross_book_binding": {
+    "profile_cell": "P-B03",
+    "profile_cell_status": "CORPUS_BOUND_CANDIDATE",
+    "profile_cell_quote_sha256": "08d0d9941c4d0f7b5eee7d9dfd0c0cd002bcb4325d2cb5ccd82fef2bbd712100",
+    "profile_cell_source_line": "T0262.xml#juan=1;lb_start=0001b01;lb_end=0001b09",
+    "e12_products": [
+      "E12_CRE_CORPUS_MAPPING",
+      "E12_KAF_TYPED_CANDIDATE",
+      "E12_AMBP_CONTINUATION_CANDIDATE"
+    ],
+    "cross_book_note": "Corpus quote → profile routing → candidate mechanism only; no full-text or engineering-qualification claim."
+  },
+  "sunf_hmgf_binding": {
+    "sunf_requirement_ids": [
+      "AMBP-SUNF-R016",
+      "AMBP-SUNF-R021",
+      "AMBP-SUNF-R032"
+    ],
+    "boundary_assertions": {
+      "authority_granted": false,
+      "runtime_effect_granted": false,
+      "creates_second_runtime": false,
+      "external_publication": false,
+      "claim_ceiling": "TEST_ENV_ONLY",
+      "track1_shadow_measurement": "NOT_RUN_BY_TRACK2"
+    },
+    "handoff_contract": {
+      "ontology_version": "GEN2_ONTOLOGY_V3",
+      "ttl_seconds": 86400,
+      "mapped_types": [
+        "E12_DECODE_CANDIDATE",
+        "E12_SPAN_RECEIPT",
+        "E12_SEMANTIC_GATE_RECEIPT"
+      ],
+      "authority_granted": false,
+      "track2_does_not_run_shadow": true
+    },
+    "baseline_v1_1_ref": {
+      "baseline_version": "baseline-v1.1",
+      "pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+      "manifest_sha256": "dcc90b0d2624438b9245ff48e3c693f6bca6550d0d0e27a016f1ed9fc6eadf1a",
+      "track2_interface_path": "SWNF_Workspace/TRACK3-BASELINE-V1.1-2026-12-28/interfaces/TRACK2.md",
+      "track2_interface_sha256": "0e7c21d0ff0aefc5747b2972356fd39fdf237394197942708be18fc8340686f2",
+      "owner_acceptance_path": "SWNF_Workspace/TRACK3-BASELINE-V1.1-2026-12-28/evidence/post-acceptance/OWNER-ACCEPTANCE-RECEIPT.json",
+      "owner_acceptance_sha256": "ff169649277023a5556847bc13b2569289b67d8ee7c01dc33a07251209bbd8ad",
+      "reference_only": true,
+      "must_not_be_mixed_into_kaf_body": true,
+      "provenance_only_172411_forbidden_as_spec": true
+    }
+  },
+  "value_field_guard": {
+    "applicable": false,
+    "clause_refs": [],
+    "k0_floor": null,
+    "utility_override_forbidden": null,
+    "authority_backing_forbidden": null,
+    "philosophy_religion_authority_weight": 0,
+    "dynamics_crosswalk_checked": null,
+    "names_are_not_dynamics": true,
+    "dynamics_crosswalk": null,
+    "deduction_rules": [],
+    "gate_fail_on_absence": true,
+    "reviewer_fail_rule": "Any attempt to use corpus/religious/philosophical text as authority weight or override of K0 must FAIL."
+  },
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "owner_acceptance": "PENDING_OWNER",
+  "dual_promotion_allowed": false,
+  "authority_granted": false,
+  "release_eligible": false,
+  "extends_supply_v3": {
+    "manifest_path": "track2-closure-2026-12-29/supply-v3/SUPPLY-MANIFEST.json",
+    "manifest_sha256": "92db40b087a211d2bd62c2fd205212c8785fd89461c58aa0290e7f739d81ed53",
+    "v3_modified": false,
+    "additive_only": true
+  },
+  "extends_prior_additive": {
+    "batch_id": "ADD4-CORPUS-12",
+    "manifest_path": "track2-house-full-2026-12-29/skeleton/ADDITIVE-SUPPLY-MANIFEST.json",
+    "manifest_sha256": "b0df618e8316b9f7a28bee1b5d6f80c83e0ba3c774ad8f13f7c3e8a609374834",
+    "prior_additive_modified": false,
+    "additive_only": true
+  }
+}

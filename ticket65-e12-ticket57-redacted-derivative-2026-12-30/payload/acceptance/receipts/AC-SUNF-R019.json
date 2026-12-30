@@ -1,0 +1,61 @@
+{
+  "schema": "TICKET57-AC166-FORMAL-RECEIPT/1",
+  "run_id": "T57-FORMAL-166-2026-12-29",
+  "generated_at_utc": "2026-12-29T16:54:06.113074Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "watermark": "FORMAL_TICKET57_2026-12-29",
+  "execution_mode": "FORMAL_LOCAL_TRACK2_SCOPED_TEST_RUN",
+  "dryrun_reused": false,
+  "qualification_claimed": false,
+  "ac_id": "AC-SUNF-R019",
+  "requirement_id": "AMBP-SUNF-R019",
+  "test_id": "T57-PRODUCT-R019",
+  "prior_scope_class": "NOT_IN_TRACK2_SCOPE",
+  "track2_applicable_prior_freeze": false,
+  "fixture_ref": "acceptance/fixtures/AC-SUNF-R019.json",
+  "fixture_file_sha256": "72f86c3ec766d3fecae724890909cf5e403984e5a04fd8a90b2c32b5cc82a9d1",
+  "fixture_digest_declared": "3c2aaf6a33bf541bfc54502bc4022867999215eec15ce737371254d058342a7c",
+  "fixture_canonical_digest_recomputed": "3c2aaf6a33bf541bfc54502bc4022867999215eec15ce737371254d058342a7c",
+  "source_locator": "SUNF v4 §9.2 / remediation/sunf-24-invariant-traceability.json#/invariants/INV-03",
+  "required_positive_outcome": "INV-03 有 deterministic gate、正例與反例，且遵守原狀態 PARTIAL_LOCAL_GATE 的 claim ceiling。",
+  "oracle": "AMBP-SUNF-R019::Execute deterministic invariant gate 'Scope/global feasibility gate; stale closure'; positive=accept, all negative mutations=reject; raw result must exist.; fixture=AC-SUNF-R019; required raw receipt digest match.; subject_statement=不變量 INV-03「局部狀態不等於全域狀態」必須由 SUNF-VNMCE/SUNDF + E12-KAF scope 強制；gate=Scope/global feasibility gate; stale closure；原 traceability status=PARTIAL_LOCAL_GATE，不得把 local gate 當 runtime qualification。; negatives=4",
+  "oracle_sha256": "3d50b5028557463bf0875330edf68ad201d0eb11a807d4c22028fb173d26f925",
+  "negative_controls": [
+    "GATE_SKIPPED_REJECTED",
+    "HARD_CONSTRAINT_COMPENSATED",
+    "STALE_RECEIPT_REJECTED",
+    "CLAIM_UPGRADE_REJECTED"
+  ],
+  "execution_method": "ADJUDICATED_PRODUCT_SCOPE_HOLD_OH-12",
+  "result": "HOLD",
+  "hold_reason": "Blocked by open typed hold OH-12: Mutable external drift / re-snapshot / tree variant attestation; no closure evidence supplied.",
+  "rerun_result": "NO_RERUN_HOLD_TYPED_TRIGGER",
+  "checks": [
+    {
+      "name": "fixture_integrity",
+      "ok": true,
+      "detail": {
+        "fixture_ref": "acceptance/fixtures/AC-SUNF-R019.json",
+        "file_sha256": "72f86c3ec766d3fecae724890909cf5e403984e5a04fd8a90b2c32b5cc82a9d1",
+        "declared_digest": "3c2aaf6a33bf541bfc54502bc4022867999215eec15ce737371254d058342a7c",
+        "canonical_digest": "3c2aaf6a33bf541bfc54502bc4022867999215eec15ce737371254d058342a7c"
+      }
+    },
+    {
+      "name": "scope_hold_adjudication",
+      "ok": true,
+      "detail": {
+        "prior_scope_class": "NOT_IN_TRACK2_SCOPE",
+        "hold_id": "OH-12",
+        "hold_reason": "Blocked by open typed hold OH-12: Mutable external drift / re-snapshot / tree variant attestation; no closure evidence supplied.",
+        "fixture_integrity_ok": true,
+        "counts_as_pass": false
+      }
+    }
+  ],
+  "evidence_paths": [
+    "acceptance/fixtures/AC-SUNF-R019.json",
+    "../AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/track2-house-full-2026-12-29/acceptance/OPEN-HOLD-DISPOSITIONS.json"
+  ]
+}

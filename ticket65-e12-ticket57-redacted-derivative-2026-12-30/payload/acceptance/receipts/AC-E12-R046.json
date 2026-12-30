@@ -1,0 +1,51 @@
+{
+  "schema": "TICKET57-AC166-FORMAL-RECEIPT/1",
+  "run_id": "T57-FORMAL-166-2026-12-29",
+  "generated_at_utc": "2026-12-29T16:54:06.113074Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "watermark": "FORMAL_TICKET57_2026-12-29",
+  "execution_mode": "FORMAL_LOCAL_TRACK2_SCOPED_TEST_RUN",
+  "dryrun_reused": false,
+  "qualification_claimed": false,
+  "ac_id": "AC-E12-R046",
+  "requirement_id": "AMBP-E12-R046",
+  "test_id": "T57-AC-015",
+  "prior_scope_class": "TRACK2_APPLICABLE",
+  "track2_applicable_prior_freeze": true,
+  "fixture_ref": "acceptance/fixtures/AC-E12-R046.json",
+  "fixture_file_sha256": "7459fae424a9683a74d14c8890c8b6a3c91e3f2015d6bfd1585e367f0054e6ae",
+  "fixture_digest_declared": "429b7d24d36daecf5253e7b15419e206569819e8a3d2f8ab4277455daf553c87",
+  "fixture_canonical_digest_recomputed": "429b7d24d36daecf5253e7b15419e206569819e8a3d2f8ab4277455daf553c87",
+  "source_locator": "global-integration-audit-2026-12-25/deliverables/remediation/requirements_remediated.json#/requirements/REQ-GAUD-012",
+  "required_positive_outcome": "補丁需求 REQ-GAUD-012 有 requirement→WP→acceptance→oracle→rollback 全鏈、negative test 與 regression receipt。；上游 criterion=source reverse audit has zero broken/unresolved",
+  "oracle": "REQ-GAUD-012::requirement-WP-AC-oracle-regression; fixture=AC-E12-R046; missing link or NOT_RUN => HOLD.; subject_statement=Source reverse 檢查不得有 broken/out-of-range locator；舊 citation drift 要明確更正。; negatives=4",
+  "oracle_sha256": "60c962df02a6543c137d0b8cae2adb2cf7ced6fb99d462fe332c73407360e31f",
+  "negative_controls": [
+    "TRACEABILITY_LINK_MISSING",
+    "REQUIREMENT_NOT_VERBATIM",
+    "REGRESSION_NOT_RUN",
+    "CLAIM_UPGRADE_REJECTED"
+  ],
+  "execution_method": "FORMAL_LOCAL_TRACK2_SCOPED_TEST:T57-AC-015",
+  "result": "PASS",
+  "hold_reason": "",
+  "rerun_result": "PASS_FIRST_FORMAL_RUN:2026-12-29T16:54:06.113074Z",
+  "checks": [
+    {
+      "name": "T57-AC-015",
+      "ok": true,
+      "detail": {
+        "corpus_files_verified": 55,
+        "corpus_mismatches": 0,
+        "add5_locators_resolved": 24,
+        "unresolved": 0,
+        "corpus_manifest_digest": "73061ead06679abcbceef02b20ed83c50aa1e1f1e9fe29e492d92c5f8d692d1b"
+      }
+    }
+  ],
+  "evidence_paths": [
+    "../AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/track2-house-full-2026-12-29/corpus/manifest/CORPUS-MANIFEST.json",
+    "skeleton/CROSSWALK.json"
+  ]
+}

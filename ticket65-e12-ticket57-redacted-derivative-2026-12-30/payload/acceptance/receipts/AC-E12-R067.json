@@ -1,0 +1,60 @@
+{
+  "schema": "TICKET57-AC166-FORMAL-RECEIPT/1",
+  "run_id": "T57-FORMAL-166-2026-12-29",
+  "generated_at_utc": "2026-12-29T16:54:06.113074Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "watermark": "FORMAL_TICKET57_2026-12-29",
+  "execution_mode": "FORMAL_LOCAL_TRACK2_SCOPED_TEST_RUN",
+  "dryrun_reused": false,
+  "qualification_claimed": false,
+  "ac_id": "AC-E12-R067",
+  "requirement_id": "AMBP-E12-R067",
+  "test_id": "T57-PRODUCT-R067",
+  "prior_scope_class": "NOT_IN_TRACK2_SCOPE",
+  "track2_applicable_prior_freeze": false,
+  "fixture_ref": "acceptance/fixtures/AC-E12-R067.json",
+  "fixture_file_sha256": "07fa16c0c0fae6752ad6012ea5cfb07a628ca805a261b21ac890eb33e6835b47",
+  "fixture_digest_declared": "4eef534b4592b4e648826538382fa4ff0d365f7745a92bad0eca1959feff85a9",
+  "fixture_canonical_digest_recomputed": "4eef534b4592b4e648826538382fa4ff0d365f7745a92bad0eca1959feff85a9",
+  "source_locator": "E12 v2 remediation annex R-E12-17; E12_v2_REMEDIATION_ANNEX.md::R-E12-17",
+  "required_positive_outcome": "缺 L01-L08 映射、private 入庫、local test 升 L5、stale pattern 未阻斷即拒絕。",
+  "oracle": "AMBP-E12-R067::Annex R-E12-17 executable contract check TEST-AC-E12-R067; verify exact fields/enums/state transitions and all listed negative controls.; fixture=AC-E12-R067; required raw receipt digest match.; subject_statement=[R-E12-17] HY L01-L08 mapping and denominators：HY L01 Source Corpus→Data/Knowledge metadata only、L02 Lexicon→Knowledge、L03 Mapping→edge、L04 Relation/Rule→Knowledge/Algorithm、L05 Hypothesis/ADR→ResearchDecision、L06 Counterexample→negative evidence、L07 Validation→Code/Receipt refs、L08 Artifact Index→refs；private raw 不入庫；419+161→533 effective/580 revisions；44 tests 僅 shape-only；10 stale patterns 阻斷；不得混算 E12-11+1。; negatives=3",
+  "oracle_sha256": "611ebccaad6c41b9ba77b1dbf3abfa64e0b5913c8ec769146ef34790ba42d205",
+  "negative_controls": [
+    "HY_MAPPING_GAP",
+    "HY_STALE_PATTERN_UNBLOCKED",
+    "HY_COUNT_MISMATCH"
+  ],
+  "execution_method": "ADJUDICATED_PRODUCT_SCOPE_HOLD_OH-06",
+  "result": "HOLD",
+  "hold_reason": "Blocked by open typed hold OH-06: HY private corpus / trusted issuer / L3-L5 / adapter; no closure evidence supplied.",
+  "rerun_result": "NO_RERUN_HOLD_TYPED_TRIGGER",
+  "checks": [
+    {
+      "name": "fixture_integrity",
+      "ok": true,
+      "detail": {
+        "fixture_ref": "acceptance/fixtures/AC-E12-R067.json",
+        "file_sha256": "07fa16c0c0fae6752ad6012ea5cfb07a628ca805a261b21ac890eb33e6835b47",
+        "declared_digest": "4eef534b4592b4e648826538382fa4ff0d365f7745a92bad0eca1959feff85a9",
+        "canonical_digest": "4eef534b4592b4e648826538382fa4ff0d365f7745a92bad0eca1959feff85a9"
+      }
+    },
+    {
+      "name": "scope_hold_adjudication",
+      "ok": true,
+      "detail": {
+        "prior_scope_class": "NOT_IN_TRACK2_SCOPE",
+        "hold_id": "OH-06",
+        "hold_reason": "Blocked by open typed hold OH-06: HY private corpus / trusted issuer / L3-L5 / adapter; no closure evidence supplied.",
+        "fixture_integrity_ok": true,
+        "counts_as_pass": false
+      }
+    }
+  ],
+  "evidence_paths": [
+    "acceptance/fixtures/AC-E12-R067.json",
+    "../AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/track2-house-full-2026-12-29/acceptance/OPEN-HOLD-DISPOSITIONS.json"
+  ]
+}

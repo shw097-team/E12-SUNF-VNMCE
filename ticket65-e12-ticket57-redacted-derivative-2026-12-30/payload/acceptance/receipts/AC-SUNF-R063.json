@@ -1,0 +1,61 @@
+{
+  "schema": "TICKET57-AC166-FORMAL-RECEIPT/1",
+  "run_id": "T57-FORMAL-166-2026-12-29",
+  "generated_at_utc": "2026-12-29T16:54:06.113074Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "watermark": "FORMAL_TICKET57_2026-12-29",
+  "execution_mode": "FORMAL_LOCAL_TRACK2_SCOPED_TEST_RUN",
+  "dryrun_reused": false,
+  "qualification_claimed": false,
+  "ac_id": "AC-SUNF-R063",
+  "requirement_id": "AMBP-SUNF-R063",
+  "test_id": "T57-PRODUCT-R063",
+  "prior_scope_class": "NOT_IN_TRACK2_SCOPE",
+  "track2_applicable_prior_freeze": false,
+  "fixture_ref": "acceptance/fixtures/AC-SUNF-R063.json",
+  "fixture_file_sha256": "cee928ff95a5cf2755f394282747350e8a8819981c420b4937d87339a16ac573",
+  "fixture_digest_declared": "0cd5ec6f61bbf5d39e2c36b4f85a0f1beda34b7af42fb4d8f3d37a0f80d0f3ec",
+  "fixture_canonical_digest_recomputed": "0cd5ec6f61bbf5d39e2c36b4f85a0f1beda34b7af42fb4d8f3d37a0f80d0f3ec",
+  "source_locator": "source/SUNF-VNMCE V2.0-HMGF_討論.md L15047, L14070；SUNF v4 §2.1",
+  "required_positive_outcome": "任務需求/語境/世界狀態/資源/價值/契約六輸入可追；不得以高級 AI 偏好或固定平台取代最小充分選擇。",
+  "oracle": "AMBP-SUNF-R063::Deterministic gate TEST-063 maps to 'INTENT_AND_MINIMAL_SUFFICIENT'; all conjuncts exact bool true AND negative controls reject.; fixture=AC-SUNF-R063; required raw receipt digest match.; subject_statement=最小充分動態生成：依任務、語境、世界狀態、資源、價值及契約，動態生成最小充分的運算整體；模式選擇依任務需求，不依系統對『更高級 AI』偏好；不得新增第二固定 Agent OS/排程器。; negatives=4",
+  "oracle_sha256": "6490fa598f1e6d0064e136a715fa17c75cb38004056ddd1bc15d605730c22bc7",
+  "negative_controls": [
+    "INTENT_AND_MINIMAL_SUFFICIENT_VIOLATION",
+    "INDEPENDENT_REVIEW_REQUIRED",
+    "SCOPE_VIOLATION",
+    "CLAIM_UPGRADE_REJECTED"
+  ],
+  "execution_method": "ADJUDICATED_PRODUCT_SCOPE_NOT_RUN",
+  "result": "NOT_RUN",
+  "hold_reason": "Prior non-Track2-scope product clause; no executable harness in this TEST_ENV_ONLY ticket; retained in 166 denominator and not counted PASS.",
+  "rerun_result": "NO_RERUN_NO_EXECUTABLE_SCOPE",
+  "checks": [
+    {
+      "name": "fixture_integrity",
+      "ok": true,
+      "detail": {
+        "fixture_ref": "acceptance/fixtures/AC-SUNF-R063.json",
+        "file_sha256": "cee928ff95a5cf2755f394282747350e8a8819981c420b4937d87339a16ac573",
+        "declared_digest": "0cd5ec6f61bbf5d39e2c36b4f85a0f1beda34b7af42fb4d8f3d37a0f80d0f3ec",
+        "canonical_digest": "0cd5ec6f61bbf5d39e2c36b4f85a0f1beda34b7af42fb4d8f3d37a0f80d0f3ec"
+      }
+    },
+    {
+      "name": "scope_hold_adjudication",
+      "ok": true,
+      "detail": {
+        "prior_scope_class": "NOT_IN_TRACK2_SCOPE",
+        "hold_id": null,
+        "hold_reason": "Prior non-Track2-scope product clause; no executable harness in this TEST_ENV_ONLY ticket; retained in 166 denominator and not counted PASS.",
+        "fixture_integrity_ok": true,
+        "counts_as_pass": false
+      }
+    }
+  ],
+  "evidence_paths": [
+    "acceptance/fixtures/AC-SUNF-R063.json",
+    "../AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/track2-house-full-2026-12-29/acceptance/OPEN-HOLD-DISPOSITIONS.json"
+  ]
+}

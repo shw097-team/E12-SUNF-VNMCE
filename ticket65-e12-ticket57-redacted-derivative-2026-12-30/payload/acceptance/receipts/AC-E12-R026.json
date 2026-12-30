@@ -1,0 +1,52 @@
+{
+  "schema": "TICKET57-AC166-FORMAL-RECEIPT/1",
+  "run_id": "T57-FORMAL-166-2026-12-29",
+  "generated_at_utc": "2026-12-29T16:54:06.113074Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "watermark": "FORMAL_TICKET57_2026-12-29",
+  "execution_mode": "FORMAL_LOCAL_TRACK2_SCOPED_TEST_RUN",
+  "dryrun_reused": false,
+  "qualification_claimed": false,
+  "ac_id": "AC-E12-R026",
+  "requirement_id": "AMBP-E12-R026",
+  "test_id": "T57-AC-008",
+  "prior_scope_class": "TRACK2_APPLICABLE",
+  "track2_applicable_prior_freeze": true,
+  "fixture_ref": "acceptance/fixtures/AC-E12-R026.json",
+  "fixture_file_sha256": "bfb14b227fed8d76623dea2317dae9f0d4c462764b1b6d4f518cd8699f6c0dd0",
+  "fixture_digest_declared": "0919be43a246f432394b345262ba535239ceb68d1d9fb5977644c3fde7562db8",
+  "fixture_canonical_digest_recomputed": "0919be43a246f432394b345262ba535239ceb68d1d9fb5977644c3fde7562db8",
+  "source_locator": "source/E12-CRE V2.0 x E12-KAF_討論.md；source/SUNF-VNMCE V2.0-HMGF_討論.md；AES_CKRS_LOOP_GLOBAL_UPGRADE_2026-12-23/deliverables/exports/CANONICAL_PLAN_E12_SUNF_V2_UPGRADED.md",
+  "required_positive_outcome": "施工必須先做單一垂直切片（授權 span→claim→候選→KAF record→負例→review），再擴域；不得先鋪全量平台。；驗收：strict contract/正例/缺欄/錯型/越權負例成立，未實作前 NOT_RUN。",
+  "oracle": "AMBP-E12-R026::contract-conformance + negative-control-errors(MISSING_REQUIRED_FIELD::施工必須先做單一垂直切片 契約負例, TYPE_INVALID::授權 契約負例, UNKNOWN_FIELD::span→claim→候選→KAF 契約負例); fixture=AC-E12-R026; raw PASS only.; subject_statement=施工必須先做單一垂直切片（授權 span→claim→候選→KAF record→負例→review），再擴域；不得先鋪全量平台。; negatives=5",
+  "oracle_sha256": "598f09d7c597aea586b91dedff4afbd42a1ede9fbf413035a4dabb2759e7f3ac",
+  "negative_controls": [
+    "MISSING_REQUIRED_FIELD",
+    "TYPE_INVALID",
+    "UNKNOWN_FIELD",
+    "CLAIM_UPGRADE_REJECTED",
+    "AUTHORITY_WRITER_REJECTED"
+  ],
+  "execution_method": "FORMAL_LOCAL_TRACK2_SCOPED_TEST:T57-AC-008",
+  "result": "PASS",
+  "hold_reason": "",
+  "rerun_result": "PASS_FIRST_FORMAL_RUN:2026-12-29T16:54:06.113074Z",
+  "checks": [
+    {
+      "name": "T57-AC-008",
+      "ok": true,
+      "detail": {
+        "e2e_v3_ok": true,
+        "item_bytes_identical": true,
+        "gate_output_identical": true,
+        "deferred_profile_fail_closed": true,
+        "add5_slice_present": true
+      }
+    }
+  ],
+  "evidence_paths": [
+    "../AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/track2-closure-2026-12-29/evidence/E2E-RUN-V3.json",
+    "skeleton/NEW-ADDITIVE-SUPPLY-MANIFEST.json"
+  ]
+}

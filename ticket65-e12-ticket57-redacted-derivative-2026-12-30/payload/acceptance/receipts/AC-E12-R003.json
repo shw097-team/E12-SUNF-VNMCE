@@ -1,0 +1,57 @@
+{
+  "schema": "TICKET57-AC166-FORMAL-RECEIPT/1",
+  "run_id": "T57-FORMAL-166-2026-12-29",
+  "generated_at_utc": "2026-12-29T16:54:06.113074Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "watermark": "FORMAL_TICKET57_2026-12-29",
+  "execution_mode": "FORMAL_LOCAL_TRACK2_SCOPED_TEST_RUN",
+  "dryrun_reused": false,
+  "qualification_claimed": false,
+  "ac_id": "AC-E12-R003",
+  "requirement_id": "AMBP-E12-R003",
+  "test_id": "T57-AC-001",
+  "prior_scope_class": "TRACK2_APPLICABLE",
+  "track2_applicable_prior_freeze": true,
+  "fixture_ref": "acceptance/fixtures/AC-E12-R003.json",
+  "fixture_file_sha256": "380faa8de23bf355b0b4c388786d8e92e02b2581030baa4ec2591a3f2ff55b4a",
+  "fixture_digest_declared": "ed94906631d66cb6e967b2f65f9c8adcbc3fae5705b19fb2e897c216cb60ee30",
+  "fixture_canonical_digest_recomputed": "ed94906631d66cb6e967b2f65f9c8adcbc3fae5705b19fb2e897c216cb60ee30",
+  "source_locator": "source/E12-CRE V2.0 x E12-KAF_討論.md；source/SUNF-VNMCE V2.0-HMGF_討論.md；AES_CKRS_LOOP_GLOBAL_UPGRADE_2026-12-23/deliverables/exports/CANONICAL_PLAN_E12_SUNF_V2_UPGRADED.md",
+  "required_positive_outcome": "唯一工程控制面為 AES，唯一研究證據面為 AES-CKRS，唯一知識 Registry 為 E12-KAF，唯一 Runtime 為 SUNF-VNMCE；不得建第二排程器／Registry／Runtime／ECP／TQAEP。；驗收：strict contract/正例/缺欄/錯型/越權負例成立，未實作前 NOT_RUN。",
+  "oracle": "AMBP-E12-R003::contract-conformance + negative-control-errors(MISSING_REQUIRED_FIELD::唯一工程控制面為 契約負例, TYPE_INVALID::AES 契約負例, UNKNOWN_FIELD::唯一研究證據面為 契約負例); fixture=AC-E12-R003; raw PASS only.; subject_statement=唯一工程控制面為 AES，唯一研究證據面為 AES-CKRS，唯一知識 Registry 為 E12-KAF，唯一 Runtime 為 SUNF-VNMCE；不得建第二排程器／Registry／Runtime／ECP／TQAEP。; negatives=5",
+  "oracle_sha256": "510e099db42a2f4c0ad06f3840caad145bab5c0c06a99040ba2b3c890112b903",
+  "negative_controls": [
+    "MISSING_REQUIRED_FIELD",
+    "TYPE_INVALID",
+    "UNKNOWN_FIELD",
+    "CLAIM_UPGRADE_REJECTED",
+    "AUTHORITY_WRITER_REJECTED"
+  ],
+  "execution_method": "FORMAL_LOCAL_TRACK2_SCOPED_TEST:T57-AC-001",
+  "result": "PASS",
+  "hold_reason": "",
+  "rerun_result": "PASS_FIRST_FORMAL_RUN:2026-12-29T16:54:06.113074Z",
+  "checks": [
+    {
+      "name": "T57-AC-001",
+      "ok": true,
+      "detail": {
+        "single_authority_scope": true,
+        "forbidden_imports": [],
+        "second_runtime_markers": 0,
+        "negative_probes": [
+          {
+            "name": "second_runtime_marker",
+            "rejected": true
+          }
+        ]
+      }
+    }
+  ],
+  "evidence_paths": [
+    "definition/FIVE-DOMAIN-RESPONSIBILITY-TICKET57.json",
+    "GOAL.md",
+    "PLAN.md"
+  ]
+}

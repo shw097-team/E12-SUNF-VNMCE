@@ -1,0 +1,54 @@
+{
+  "schema": "TICKET57-AC166-FORMAL-RECEIPT/1",
+  "run_id": "T57-FORMAL-166-2026-12-29",
+  "generated_at_utc": "2026-12-29T16:54:06.113074Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "watermark": "FORMAL_TICKET57_2026-12-29",
+  "execution_mode": "FORMAL_LOCAL_TRACK2_SCOPED_TEST_RUN",
+  "dryrun_reused": false,
+  "qualification_claimed": false,
+  "ac_id": "AC-SUNF-R040",
+  "requirement_id": "AMBP-SUNF-R040",
+  "test_id": "T57-AC-030",
+  "prior_scope_class": "TRACK2_APPLICABLE",
+  "track2_applicable_prior_freeze": true,
+  "fixture_ref": "acceptance/fixtures/AC-SUNF-R040.json",
+  "fixture_file_sha256": "d78682aa5e0b11943fd78eca2ce68961c3823ebaace6bbd09db5df80f3bebe59",
+  "fixture_digest_declared": "a224d1540b0013e917333277a3880ea2fdf731123876df4de03ee7ce7f232dbe",
+  "fixture_canonical_digest_recomputed": "a224d1540b0013e917333277a3880ea2fdf731123876df4de03ee7ce7f232dbe",
+  "source_locator": "SUNF v4 §9.2 / remediation/sunf-24-invariant-traceability.json#/invariants/INV-24",
+  "required_positive_outcome": "INV-24 有 deterministic gate、正例與反例，且遵守原狀態 LOCAL_GATE 的 claim ceiling。",
+  "oracle": "AMBP-SUNF-R040::Execute deterministic invariant gate 'Maturity/claim ceiling gate + A0–A4 NOT_RUN'; positive=accept, all negative mutations=reject; raw result must exist.; fixture=AC-SUNF-R040; required raw receipt digest match.; subject_statement=不變量 INV-24「研究假說不得直接升格為物理事實」必須由 Owner / CKRS claim ceiling 強制；gate=Maturity/claim ceiling gate + A0–A4 NOT_RUN；原 traceability status=LOCAL_GATE，不得把 local gate 當 runtime qualification。; negatives=4",
+  "oracle_sha256": "fcd3bcb0059c13bcf4b226273177e4e374a6d789d533bc1caa364ea854291275",
+  "negative_controls": [
+    "GATE_SKIPPED_REJECTED",
+    "HARD_CONSTRAINT_COMPENSATED",
+    "STALE_RECEIPT_REJECTED",
+    "CLAIM_UPGRADE_REJECTED"
+  ],
+  "execution_method": "FORMAL_LOCAL_TRACK2_SCOPED_TEST:T57-AC-030",
+  "result": "PASS",
+  "hold_reason": "",
+  "rerun_result": "PASS_FIRST_FORMAL_RUN:2026-12-29T16:54:06.113074Z",
+  "checks": [
+    {
+      "name": "T57-AC-030",
+      "ok": true,
+      "detail": {
+        "g4_claim_ceiling": "DESIGN_ONLY",
+        "add5_candidates_only": 24,
+        "negative_probes": [
+          {
+            "name": "candidate_as_proof",
+            "rejected": true
+          }
+        ]
+      }
+    }
+  ],
+  "evidence_paths": [
+    "g4/G4-EVIDENCE-PACKAGE.json",
+    "skeleton/items/"
+  ]
+}

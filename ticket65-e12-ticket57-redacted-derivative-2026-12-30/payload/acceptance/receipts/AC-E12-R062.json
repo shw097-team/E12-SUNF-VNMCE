@@ -1,0 +1,60 @@
+{
+  "schema": "TICKET57-AC166-FORMAL-RECEIPT/1",
+  "run_id": "T57-FORMAL-166-2026-12-29",
+  "generated_at_utc": "2026-12-29T16:54:06.113074Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "watermark": "FORMAL_TICKET57_2026-12-29",
+  "execution_mode": "FORMAL_LOCAL_TRACK2_SCOPED_TEST_RUN",
+  "dryrun_reused": false,
+  "qualification_claimed": false,
+  "ac_id": "AC-E12-R062",
+  "requirement_id": "AMBP-E12-R062",
+  "test_id": "T57-PRODUCT-R062",
+  "prior_scope_class": "NOT_IN_TRACK2_SCOPE",
+  "track2_applicable_prior_freeze": false,
+  "fixture_ref": "acceptance/fixtures/AC-E12-R062.json",
+  "fixture_file_sha256": "7f685c660a0eb146cb0b4f9bf3ea6294db387e10dc500ced6c7d83fc2b4df777",
+  "fixture_digest_declared": "5bceacb3d6ba75109e86db2862d83d04d7417598b9b0214b95ff5b184c57969c",
+  "fixture_canonical_digest_recomputed": "5bceacb3d6ba75109e86db2862d83d04d7417598b9b0214b95ff5b184c57969c",
+  "source_locator": "E12 v2 remediation annex R-E12-12; E12_v2_REMEDIATION_ANNEX.md::R-E12-12",
+  "required_positive_outcome": "類比升格證明、缺回鏈、常駐 daemon/第二 Runtime 或未跑稱完成均拒絕。",
+  "oracle": "AMBP-E12-R062::Annex R-E12-12 executable contract check TEST-AC-E12-R062; verify exact fields/enums/state transitions and all listed negative controls.; fixture=AC-E12-R062; required raw receipt digest match.; subject_statement=[R-E12-12] Three-way translation and four research loops：典籍↔數理/理論↔AFC 工程三向，每向有 source→claim→IR/AFC→test/evidence 回鏈；研究/實驗/工程/Runtime feedback 四閉環按需啟動、完成即停，不建常駐 daemon/第二 Runtime；無實跑全 NOT_RUN。; negatives=3",
+  "oracle_sha256": "96852a615d7c8f8dfc3c7ce8a724b2571f0ffc05f2afc4df0ee83d919c3f6884",
+  "negative_controls": [
+    "TRANSLATION_LOOP_UNCLOSED",
+    "ANALOGY_AS_PROOF",
+    "RESIDENT_DAEMON_FORBIDDEN"
+  ],
+  "execution_method": "ADJUDICATED_PRODUCT_SCOPE_HOLD_OH-07",
+  "result": "HOLD",
+  "hold_reason": "Blocked by open typed hold OH-07: HQMCF gates / IR4 bridge / QF labels; no closure evidence supplied.",
+  "rerun_result": "NO_RERUN_HOLD_TYPED_TRIGGER",
+  "checks": [
+    {
+      "name": "fixture_integrity",
+      "ok": true,
+      "detail": {
+        "fixture_ref": "acceptance/fixtures/AC-E12-R062.json",
+        "file_sha256": "7f685c660a0eb146cb0b4f9bf3ea6294db387e10dc500ced6c7d83fc2b4df777",
+        "declared_digest": "5bceacb3d6ba75109e86db2862d83d04d7417598b9b0214b95ff5b184c57969c",
+        "canonical_digest": "5bceacb3d6ba75109e86db2862d83d04d7417598b9b0214b95ff5b184c57969c"
+      }
+    },
+    {
+      "name": "scope_hold_adjudication",
+      "ok": true,
+      "detail": {
+        "prior_scope_class": "NOT_IN_TRACK2_SCOPE",
+        "hold_id": "OH-07",
+        "hold_reason": "Blocked by open typed hold OH-07: HQMCF gates / IR4 bridge / QF labels; no closure evidence supplied.",
+        "fixture_integrity_ok": true,
+        "counts_as_pass": false
+      }
+    }
+  ],
+  "evidence_paths": [
+    "acceptance/fixtures/AC-E12-R062.json",
+    "../AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/track2-house-full-2026-12-29/acceptance/OPEN-HOLD-DISPOSITIONS.json"
+  ]
+}

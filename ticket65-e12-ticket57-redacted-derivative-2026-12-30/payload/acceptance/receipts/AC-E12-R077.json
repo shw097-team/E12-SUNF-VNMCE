@@ -1,0 +1,59 @@
+{
+  "schema": "TICKET57-AC166-FORMAL-RECEIPT/1",
+  "run_id": "T57-FORMAL-166-2026-12-29",
+  "generated_at_utc": "2026-12-29T16:54:06.113074Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "watermark": "FORMAL_TICKET57_2026-12-29",
+  "execution_mode": "FORMAL_LOCAL_TRACK2_SCOPED_TEST_RUN",
+  "dryrun_reused": false,
+  "qualification_claimed": false,
+  "ac_id": "AC-E12-R077",
+  "requirement_id": "AMBP-E12-R077",
+  "test_id": "T57-AC-021",
+  "prior_scope_class": "TRACK2_APPLICABLE",
+  "track2_applicable_prior_freeze": true,
+  "fixture_ref": "acceptance/fixtures/AC-E12-R077.json",
+  "fixture_file_sha256": "1b5b3834a6f70fbd3b85fae000cea06ab0b4d56cf31fc2374e619e9949ad1aba",
+  "fixture_digest_declared": "497e1ce248307a448a8afdf1259ce20c603222cbe413c7ae8221dbfef5f6a681",
+  "fixture_canonical_digest_recomputed": "497e1ce248307a448a8afdf1259ce20c603222cbe413c7ae8221dbfef5f6a681",
+  "source_locator": "original intent / E12 v2 / E12_v2_REMEDIATION_ANNEX.md related; intent INT-02",
+  "required_positive_outcome": "新增自研件需對應五類專域責任；通用研究/Agent/排程器重造即拒絕。",
+  "oracle": "AMBP-E12-R077::Intent-pillar executable check TEST-AC-E12-R077; verify exact positive/negative behavior and lineage receipt.; fixture=AC-E12-R077; required raw receipt digest match.; subject_statement=[INT-02] E12 proprietary scope boundary：E12 自研邊界集中於資產身份、語義映射、算法資格、跨資產依賴與 SUNF 承接契約；不得重造通用研究平台、Agent OS、排程器或第二平台。; negatives=3",
+  "oracle_sha256": "cd7467df5d8ee01d5ed2d931ca6df35df37757a4de5183aaa86310ed7ab931fe",
+  "negative_controls": [
+    "NON_DOMAIN_SELF_BUILD",
+    "SECOND_AGENT_PLATFORM",
+    "SECOND_SCHEDULER"
+  ],
+  "execution_method": "FORMAL_LOCAL_TRACK2_SCOPED_TEST:T57-AC-021",
+  "result": "PASS",
+  "hold_reason": "",
+  "rerun_result": "PASS_FIRST_FORMAL_RUN:2026-12-29T16:54:06.113074Z",
+  "checks": [
+    {
+      "name": "T57-AC-021",
+      "ok": true,
+      "detail": {
+        "five_domains": [
+          "Knowledge",
+          "Algorithm",
+          "Function",
+          "Code",
+          "Data"
+        ],
+        "no_new_general_agent_platform": true,
+        "negative_probes": [
+          {
+            "name": "new_scheduler_platform",
+            "rejected": true
+          }
+        ]
+      }
+    }
+  ],
+  "evidence_paths": [
+    "definition/FIVE-DOMAIN-RESPONSIBILITY-TICKET57.json",
+    "../AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/track2-closure-2026-12-29/fabric/FIVE-DOMAIN-RESPONSIBILITY-MAP.json"
+  ]
+}

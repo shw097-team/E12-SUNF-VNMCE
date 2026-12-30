@@ -1,0 +1,61 @@
+{
+  "schema": "TICKET57-AC166-FORMAL-RECEIPT/1",
+  "run_id": "T57-FORMAL-166-2026-12-29",
+  "generated_at_utc": "2026-12-29T16:54:06.113074Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "watermark": "FORMAL_TICKET57_2026-12-29",
+  "execution_mode": "FORMAL_LOCAL_TRACK2_SCOPED_TEST_RUN",
+  "dryrun_reused": false,
+  "qualification_claimed": false,
+  "ac_id": "AC-SUNF-R023",
+  "requirement_id": "AMBP-SUNF-R023",
+  "test_id": "T57-PRODUCT-R023",
+  "prior_scope_class": "NOT_IN_TRACK2_SCOPE",
+  "track2_applicable_prior_freeze": false,
+  "fixture_ref": "acceptance/fixtures/AC-SUNF-R023.json",
+  "fixture_file_sha256": "8892246f14bc97405da0544ebe645ffa8d5921238c0bad5e5b87b7697720cb66",
+  "fixture_digest_declared": "f34f8a908101d7c7084453b5f93e726ecb4469807f4b4b396b52ed68cd940a58",
+  "fixture_canonical_digest_recomputed": "f34f8a908101d7c7084453b5f93e726ecb4469807f4b4b396b52ed68cd940a58",
+  "source_locator": "SUNF v4 §9.2 / remediation/sunf-24-invariant-traceability.json#/invariants/INV-07",
+  "required_positive_outcome": "INV-07 有 deterministic gate、正例與反例，且遵守原狀態 PARTIAL_LOCAL_GATE 的 claim ceiling。",
+  "oracle": "AMBP-SUNF-R023::Execute deterministic invariant gate 'scope containment + parent lease/fence gate'; positive=accept, all negative mutations=reject; raw result must exist.; fixture=AC-SUNF-R023; required raw receipt digest match.; subject_statement=不變量 INV-07「子 Cell 委派權限不得超越母體」必須由 AES-EAG / CoordinationLease 強制；gate=scope containment + parent lease/fence gate；原 traceability status=PARTIAL_LOCAL_GATE，不得把 local gate 當 runtime qualification。; negatives=4",
+  "oracle_sha256": "b56356d4b0caa5f51435b851b9b42211dfe79f2998f7d11e89cdf46b16940cdc",
+  "negative_controls": [
+    "GATE_SKIPPED_REJECTED",
+    "HARD_CONSTRAINT_COMPENSATED",
+    "STALE_RECEIPT_REJECTED",
+    "CLAIM_UPGRADE_REJECTED"
+  ],
+  "execution_method": "ADJUDICATED_PRODUCT_SCOPE_HOLD_OH-02",
+  "result": "HOLD",
+  "hold_reason": "Blocked by open typed hold OH-02: RUNTIME_EFFECT authority supersession / AES-EAG/IAG adoption; no closure evidence supplied.",
+  "rerun_result": "NO_RERUN_HOLD_TYPED_TRIGGER",
+  "checks": [
+    {
+      "name": "fixture_integrity",
+      "ok": true,
+      "detail": {
+        "fixture_ref": "acceptance/fixtures/AC-SUNF-R023.json",
+        "file_sha256": "8892246f14bc97405da0544ebe645ffa8d5921238c0bad5e5b87b7697720cb66",
+        "declared_digest": "f34f8a908101d7c7084453b5f93e726ecb4469807f4b4b396b52ed68cd940a58",
+        "canonical_digest": "f34f8a908101d7c7084453b5f93e726ecb4469807f4b4b396b52ed68cd940a58"
+      }
+    },
+    {
+      "name": "scope_hold_adjudication",
+      "ok": true,
+      "detail": {
+        "prior_scope_class": "NOT_IN_TRACK2_SCOPE",
+        "hold_id": "OH-02",
+        "hold_reason": "Blocked by open typed hold OH-02: RUNTIME_EFFECT authority supersession / AES-EAG/IAG adoption; no closure evidence supplied.",
+        "fixture_integrity_ok": true,
+        "counts_as_pass": false
+      }
+    }
+  ],
+  "evidence_paths": [
+    "acceptance/fixtures/AC-SUNF-R023.json",
+    "../AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/track2-house-full-2026-12-29/acceptance/OPEN-HOLD-DISPOSITIONS.json"
+  ]
+}

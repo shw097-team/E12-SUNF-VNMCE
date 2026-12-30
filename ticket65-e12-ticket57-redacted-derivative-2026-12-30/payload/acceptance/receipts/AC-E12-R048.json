@@ -1,0 +1,51 @@
+{
+  "schema": "TICKET57-AC166-FORMAL-RECEIPT/1",
+  "run_id": "T57-FORMAL-166-2026-12-29",
+  "generated_at_utc": "2026-12-29T16:54:06.113074Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "watermark": "FORMAL_TICKET57_2026-12-29",
+  "execution_mode": "FORMAL_LOCAL_TRACK2_SCOPED_TEST_RUN",
+  "dryrun_reused": false,
+  "qualification_claimed": false,
+  "ac_id": "AC-E12-R048",
+  "requirement_id": "AMBP-E12-R048",
+  "test_id": "T57-AC-017",
+  "prior_scope_class": "TRACK2_APPLICABLE",
+  "track2_applicable_prior_freeze": true,
+  "fixture_ref": "acceptance/fixtures/AC-E12-R048.json",
+  "fixture_file_sha256": "8cf6cf2cb231ec0169b29e64d5955f39bb9765bcb2c4650bce5c3e0bd7052529",
+  "fixture_digest_declared": "0d0e2274d7a9a4981fc845cc541d39e0e6346714b532f09fa608a8770862fe57",
+  "fixture_canonical_digest_recomputed": "0d0e2274d7a9a4981fc845cc541d39e0e6346714b532f09fa608a8770862fe57",
+  "source_locator": "global-integration-audit-2026-12-25/deliverables/remediation/requirements_remediated.json#/requirements/REQ-GAUD-014",
+  "required_positive_outcome": "補丁需求 REQ-GAUD-014 有 requirement→WP→acceptance→oracle→rollback 全鏈、negative test 與 regression receipt。；上游 criterion=claim ceiling and NOT_RUN preserved",
+  "oracle": "REQ-GAUD-014::requirement-WP-AC-oracle-regression; fixture=AC-E12-R048; missing link or NOT_RUN => HOLD.; subject_statement=A0–A4／B0–B4 全 NOT_RUN；不得宣稱改善率、Owner ACK、formal qualification、J5、production release。; negatives=4",
+  "oracle_sha256": "1945945de5469cad6ad4063d97401679b91960c7b03e15b5efa6d8a94fa191bc",
+  "negative_controls": [
+    "TRACEABILITY_LINK_MISSING",
+    "REQUIREMENT_NOT_VERBATIM",
+    "REGRESSION_NOT_RUN",
+    "CLAIM_UPGRADE_REJECTED"
+  ],
+  "execution_method": "FORMAL_LOCAL_TRACK2_SCOPED_TEST:T57-AC-017",
+  "result": "PASS",
+  "hold_reason": "",
+  "rerun_result": "PASS_FIRST_FORMAL_RUN:2026-12-29T16:54:06.113074Z",
+  "checks": [
+    {
+      "name": "T57-AC-017",
+      "ok": true,
+      "detail": {
+        "claim_ceiling": "TEST_ENV_ONLY",
+        "forbidden_true_fields": 0,
+        "g4_all_met": false,
+        "runtime_consumption_allowed": false,
+        "formal_product_acceptance_claimed": false
+      }
+    }
+  ],
+  "evidence_paths": [
+    "g4/G4-EVIDENCE-PACKAGE.json",
+    "../AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/track2-dual-promotion-amendment-2026-12-29/labels/LABEL-STATE.json"
+  ]
+}

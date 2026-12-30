@@ -1,0 +1,1139 @@
+{
+  "artifacts": [
+    {
+      "bytes": 53397,
+      "digest": "sha256:3e39e8d8d29c7b31caf8d666329cc6ba32b25f827b7ba9a8ce2cb2942936cbcd",
+      "name": "CARD18-NINE-GATE-EVIDENCE-WRITEBACK.json",
+      "sha256": "f0e1b2fcdf736f590102bb5f6dabed3004867c9138ee3c13c682326349017517"
+    },
+    {
+      "bytes": 20377,
+      "name": "CARD18-NINE-GATE-EVIDENCE-WRITEBACK.md",
+      "sha256": "0aea96320f0fb552e1824c481fd9ef08fb010e537258b3fc6c5af42896269d62"
+    },
+    {
+      "bytes": 87103,
+      "digest": "sha256:f857b571256282ce34ffef75b291acb1572c19c12e33d38c3632c1a23a290ffe",
+      "name": "WATCHER-TRIGGER-EVENTS.json",
+      "sha256": "5e4b6ed461849f8c1b3e658ccdc3ed18d06302d3d7f4d6e4b95b77ce5f0f9b4f"
+    },
+    {
+      "bytes": 12602,
+      "name": "WATCHER-TRIGGER-EVENTS.md",
+      "sha256": "c77d50763a255a35606a939bbdda7167c9625440f61f53b0109e0bb1931e5a29"
+    }
+  ],
+  "builder": {
+    "imports": [
+      "hashlib",
+      "json",
+      "re"
+    ],
+    "path": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\E12-ROUND2-TICKET57-2026-12-29\\card18\\build_card18_writeback.py",
+    "reads_only_outside_writable_dir": true,
+    "sha256": "17b8facb9bc612641e840f3795721176d04cd1c6de0f5658d8defca8e743aad7",
+    "spawns_external_program": false,
+    "stdlib_only": true,
+    "writes_only_under": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\E12-ROUND2-TICKET57-2026-12-29\\card18"
+  },
+  "card": "CARD18",
+  "checks": [
+    {
+      "detail": {
+        "count": 9,
+        "pinned_expected_from_truth_brief": 8,
+        "pinned_expected_plus_md_tsv": 9,
+        "sources": [
+          {
+            "match": true,
+            "pinned": "6578472c87192161952e713c231efa55e2bda509f9b9c89c76c864b374e36603",
+            "rel": "gates/CARD18-PROPOSAL-PACK-CURRENT.json",
+            "sha256": "6578472c87192161952e713c231efa55e2bda509f9b9c89c76c864b374e36603"
+          },
+          {
+            "match": true,
+            "pinned": "7896da7f2ac79a1a147562c3a2dc4dfd7256e7b0fe2b3c88a2368e310af4bc1e",
+            "rel": "gates/CARD18-GATE-CRITERIA-DRAFT-9.json",
+            "sha256": "7896da7f2ac79a1a147562c3a2dc4dfd7256e7b0fe2b3c88a2368e310af4bc1e"
+          },
+          {
+            "match": true,
+            "pinned": "a4f2674bf12b54760a00ee333c9ada2e57c54b51ad32ea413dda99351edaf3ac",
+            "rel": "gates/CARD18-GATE-CRITERIA-DRAFT-9.md",
+            "sha256": "a4f2674bf12b54760a00ee333c9ada2e57c54b51ad32ea413dda99351edaf3ac"
+          },
+          {
+            "match": true,
+            "pinned": "138b374ee22fbf2efea6e5c96133575bf9f794f0c6115c10f56b800897b99127",
+            "rel": "gates/CARD18-GATE-CRITERIA-DRAFT-9.tsv",
+            "sha256": "138b374ee22fbf2efea6e5c96133575bf9f794f0c6115c10f56b800897b99127"
+          },
+          {
+            "match": true,
+            "pinned": "9153949a78897ea4a0df91da6a25ebbbabd32aa01a0977cf426e3847ef73ef27",
+            "rel": "gates/ASSEMBLY-EVIDENCE-CONTRACT.json",
+            "sha256": "9153949a78897ea4a0df91da6a25ebbbabd32aa01a0977cf426e3847ef73ef27"
+          },
+          {
+            "match": true,
+            "pinned": "f43fabd0b578625187634813a13b34534dc9b667f03b8fb525c91fc96a09ccb6",
+            "rel": "definition/CLAIM-WORDING-FREEZE.json",
+            "sha256": "f43fabd0b578625187634813a13b34534dc9b667f03b8fb525c91fc96a09ccb6"
+          },
+          {
+            "match": true,
+            "pinned": "54355dbde4bbd5d8e0e52a466ae3dab4ed3f10397f8d5dd24be5184b4ccecec3",
+            "rel": "ledger/CARD18-SUNF-ASSEMBLY-PROPOSAL-STANDING-AUTHORIZATION.json",
+            "sha256": "54355dbde4bbd5d8e0e52a466ae3dab4ed3f10397f8d5dd24be5184b4ccecec3"
+          },
+          {
+            "match": true,
+            "pinned": "7cfdfff1de77e18be1985bee2771fcc28afaf26d1a2478a03de720d92dae3bce",
+            "rel": "state/card18-trigger-baseline.json",
+            "sha256": "7cfdfff1de77e18be1985bee2771fcc28afaf26d1a2478a03de720d92dae3bce"
+          },
+          {
+            "match": true,
+            "pinned": "5dd0fd452a66c202d30f94f407846b7ee9ad5a7062ce748fff975f7a26fb807b",
+            "rel": "harness/card18_proposal.py",
+            "sha256": "5dd0fd452a66c202d30f94f407846b7ee9ad5a7062ce748fff975f7a26fb807b"
+          }
+        ]
+      },
+      "id": "c01_board_primary_sources_sha256_recomputed",
+      "ok": true
+    },
+    {
+      "detail": {
+        "board_live_recorded_not_pinned": [
+          {
+            "exists": true,
+            "rel": "monitoring/MONITOR-REGISTRY.json",
+            "sha256": "8cd707fcd7633fefcecceef951252fd399b6d7ea2fdcbd67c6a95217e051ecc1"
+          },
+          {
+            "exists": true,
+            "rel": "monitoring/heartbeats/W-CARD18-PROPOSAL-DAILY.latest.json",
+            "sha256": "7e3634dfab26f2e3e1b53cf5bc2d99ab1c3bba6079ae5cf169255057b05b4fe9"
+          },
+          {
+            "exists": true,
+            "rel": "monitoring/heartbeats/W-CARD18-PROPOSAL-DAILY.jsonl",
+            "sha256": "7829634ae53273cc445582207ad73865a536a9cd72c155756279f197ef9f83f3"
+          }
+        ],
+        "card5_reference_files": [
+          {
+            "exists": true,
+            "rel": "harness/watcher_runner.py",
+            "sha256": "05361cb07b8e0826d656425ea2ebb0bd70d29c614d58b62a997f54cb14f4919f"
+          },
+          {
+            "exists": true,
+            "rel": "monitoring/scheduled-wrappers/run-W-CARD18-PROPOSAL-DAILY.ps1",
+            "sha256": "48933609534f529d4677b5cdf4851dc6ed643bd06cbfe08b84e16b07c307f524"
+          },
+          {
+            "exists": true,
+            "rel": "monitoring/heartbeats/W-CARD18-PROPOSAL-DAILY.latest.json",
+            "sha256": "e81a50d177779766c7deab9e97679f7ba8c0cbc893f21ef90d1e51b810da68e6"
+          },
+          {
+            "exists": true,
+            "rel": "monitoring/heartbeats/W-CARD18-PROPOSAL-DAILY.jsonl",
+            "sha256": "efe1975b8eb8e23b46bbac617dd24b9b6c597f89545e5076f3ae01fa1fe45381"
+          }
+        ],
+        "pinned_extra": [
+          {
+            "match": true,
+            "pinned": "77c29fd4ee971c031e47e8194d3809f3f5d4a429f99b66a8089c08550f94249e",
+            "rel": "state/card18-proposal-state.json",
+            "sha256": "77c29fd4ee971c031e47e8194d3809f3f5d4a429f99b66a8089c08550f94249e"
+          }
+        ]
+      },
+      "id": "c02_board_secondary_and_live_sources",
+      "ok": true
+    },
+    {
+      "detail": {
+        "digests": [
+          {
+            "claimed": "sha256:13969bc06e95923486dfffb3277fc7bd2bb8a066043bb1ed9b8b3f7a24720382",
+            "match": true,
+            "recomputed": "sha256:13969bc06e95923486dfffb3277fc7bd2bb8a066043bb1ed9b8b3f7a24720382",
+            "rel": "gates/CARD18-PROPOSAL-PACK-CURRENT.json"
+          },
+          {
+            "claimed": "sha256:17867e45361e99112dff6009443f5931f2d1398a3388847dd524dfd7000943ee",
+            "match": true,
+            "recomputed": "sha256:17867e45361e99112dff6009443f5931f2d1398a3388847dd524dfd7000943ee",
+            "rel": "gates/CARD18-GATE-CRITERIA-DRAFT-9.json"
+          },
+          {
+            "claimed": "sha256:f1af8907d14efdb136f86ea02609798817aeb20a8a0f34443cc07bfc6707fed4",
+            "match": true,
+            "recomputed": "sha256:f1af8907d14efdb136f86ea02609798817aeb20a8a0f34443cc07bfc6707fed4",
+            "rel": "definition/CLAIM-WORDING-FREEZE.json"
+          },
+          {
+            "claimed": "sha256:9f1e6ab02e2922c79f56a11debcef7a93acee68bb61be2afb775bb5f55754f0a",
+            "match": true,
+            "recomputed": "sha256:9f1e6ab02e2922c79f56a11debcef7a93acee68bb61be2afb775bb5f55754f0a",
+            "rel": "ledger/CARD18-SUNF-ASSEMBLY-PROPOSAL-STANDING-AUTHORIZATION.json"
+          },
+          {
+            "claimed": "sha256:baee82e8f81e285f616cca27bca51ba4d51df723d725801cebab072720c0aa59",
+            "match": true,
+            "recomputed": "sha256:baee82e8f81e285f616cca27bca51ba4d51df723d725801cebab072720c0aa59",
+            "rel": "monitoring/MONITOR-REGISTRY.json"
+          }
+        ]
+      },
+      "id": "c03_board_internal_digests_recompute_match",
+      "ok": true
+    },
+    {
+      "detail": {
+        "all_gates_met": false,
+        "blocker_count": 9,
+        "blocker_strings_total": 21,
+        "blockers_rows": 9,
+        "gate_count": 9,
+        "gate_ids_in_order": [
+          "G18-01",
+          "G18-02",
+          "G18-03",
+          "G18-04",
+          "G18-05",
+          "G18-06",
+          "G18-07",
+          "G18-08",
+          "G18-09"
+        ],
+        "met_count_computed": 0
+      },
+      "id": "c04_board_pack_gate_evaluation_met0_blocker9",
+      "ok": true
+    },
+    {
+      "detail": {
+        "rows": [
+          {
+            "gate_id": "G18-01",
+            "match": {
+              "board_gate_blockers_origin": true,
+              "board_met_origin": true,
+              "board_status_origin": true,
+              "gate_id": true,
+              "name": true,
+              "recommended_threshold_verbatim": true,
+              "residual_carry_verbatim": true
+            }
+          },
+          {
+            "gate_id": "G18-02",
+            "match": {
+              "board_gate_blockers_origin": true,
+              "board_met_origin": true,
+              "board_status_origin": true,
+              "gate_id": true,
+              "name": true,
+              "recommended_threshold_verbatim": true,
+              "residual_carry_verbatim": true
+            }
+          },
+          {
+            "gate_id": "G18-03",
+            "match": {
+              "board_gate_blockers_origin": true,
+              "board_met_origin": true,
+              "board_status_origin": true,
+              "gate_id": true,
+              "name": true,
+              "recommended_threshold_verbatim": true,
+              "residual_carry_verbatim": true
+            }
+          },
+          {
+            "gate_id": "G18-04",
+            "match": {
+              "board_gate_blockers_origin": true,
+              "board_met_origin": true,
+              "board_status_origin": true,
+              "gate_id": true,
+              "name": true,
+              "recommended_threshold_verbatim": true,
+              "residual_carry_verbatim": true
+            }
+          },
+          {
+            "gate_id": "G18-05",
+            "match": {
+              "board_gate_blockers_origin": true,
+              "board_met_origin": true,
+              "board_status_origin": true,
+              "gate_id": true,
+              "name": true,
+              "recommended_threshold_verbatim": true,
+              "residual_carry_verbatim": true
+            }
+          },
+          {
+            "gate_id": "G18-06",
+            "match": {
+              "board_gate_blockers_origin": true,
+              "board_met_origin": true,
+              "board_status_origin": true,
+              "gate_id": true,
+              "name": true,
+              "recommended_threshold_verbatim": true,
+              "residual_carry_verbatim": true
+            }
+          },
+          {
+            "gate_id": "G18-07",
+            "match": {
+              "board_gate_blockers_origin": true,
+              "board_met_origin": true,
+              "board_status_origin": true,
+              "gate_id": true,
+              "name": true,
+              "recommended_threshold_verbatim": true,
+              "residual_carry_verbatim": true
+            }
+          },
+          {
+            "gate_id": "G18-08",
+            "match": {
+              "board_gate_blockers_origin": true,
+              "board_met_origin": true,
+              "board_status_origin": true,
+              "gate_id": true,
+              "name": true,
+              "recommended_threshold_verbatim": true,
+              "residual_carry_verbatim": true
+            }
+          },
+          {
+            "gate_id": "G18-09",
+            "match": {
+              "board_gate_blockers_origin": true,
+              "board_met_origin": true,
+              "board_status_origin": true,
+              "gate_id": true,
+              "name": true,
+              "recommended_threshold_verbatim": true,
+              "residual_carry_verbatim": true
+            }
+          }
+        ]
+      },
+      "id": "c05_writeback_gate_ids_and_names_verbatim_match_board",
+      "ok": true
+    },
+    {
+      "detail": {
+        "status_mismatch_or_met_claim_gate_ids": [],
+        "writeback_met_true_gate_ids": [],
+        "writeback_status_by_gate": {
+          "G18-01": "NOT_MET_S3_ACTUAL_ASSEMBLY_NOT_EXECUTED",
+          "G18-02": "NOT_MET_G4_OWNER_COUNTERSIGN_PENDING",
+          "G18-03": "NOT_MET_DRYRUN_ONLY_12_HOLDS_OPEN",
+          "G18-04": "NOT_MET_NOT_ISSUED",
+          "G18-05": "NOT_MET_NO_EXTERNAL_CONSUMER",
+          "G18-06": "NOT_MET_30D_REJUDGE_PENDING",
+          "G18-07": "NOT_MET_SCAFFOLD_STATE_RECEIPT_ABSENT",
+          "G18-08": "NOT_MET_FIVE_COMPONENT_ACCEPTANCE_PENDING",
+          "G18-09": "NOT_MET_FINAL_ASSEMBLY_EVIDENCE_ABSENT"
+        }
+      },
+      "id": "c06_writeback_met_all_false_and_status_equals_board_origin",
+      "ok": true
+    },
+    {
+      "detail": {
+        "all_gates_met": false,
+        "blocker_count": 9,
+        "gate_count": 9,
+        "met_count": 0,
+        "met_gate_ids": [],
+        "nine_gate_met_list": [],
+        "unmet_gate_ids": [
+          "G18-01",
+          "G18-02",
+          "G18-03",
+          "G18-04",
+          "G18-05",
+          "G18-06",
+          "G18-07",
+          "G18-08",
+          "G18-09"
+        ]
+      },
+      "id": "c07_met_gate_ids_empty_and_counts_consistent",
+      "ok": true
+    },
+    {
+      "detail": {
+        "card": "CARD18",
+        "claim_ceiling": "TEST_ENV_ONLY",
+        "declared_claim_ceiling": "DESIGN_ONLY",
+        "evidence_column_update_is_not_assembly_authorization": true,
+        "evidence_column_update_is_not_nine_gate_ready": true,
+        "gate_definition_unchanged": true,
+        "generated_at_utc_equals_pack_compiled_at_utc": true,
+        "no_sunf_vnmce_claim": true,
+        "not_an_assembly_authorization": true,
+        "statement": "evidence column update != nine gates ready != assembly authorization",
+        "writeback_only_owner_bytes_untouched": true
+      },
+      "id": "c08_writeback_honesty_flags_and_ceilings",
+      "ok": true
+    },
+    {
+      "detail": {
+        "rows": [
+          {
+            "board_blockers": 1,
+            "gate_id": "G18-01",
+            "new_blockers": 1,
+            "removed": []
+          },
+          {
+            "board_blockers": 1,
+            "gate_id": "G18-02",
+            "new_blockers": 1,
+            "removed": []
+          },
+          {
+            "board_blockers": 2,
+            "gate_id": "G18-03",
+            "new_blockers": 2,
+            "removed": []
+          },
+          {
+            "board_blockers": 3,
+            "gate_id": "G18-04",
+            "new_blockers": 3,
+            "removed": []
+          },
+          {
+            "board_blockers": 2,
+            "gate_id": "G18-05",
+            "new_blockers": 2,
+            "removed": []
+          },
+          {
+            "board_blockers": 1,
+            "gate_id": "G18-06",
+            "new_blockers": 1,
+            "removed": []
+          },
+          {
+            "board_blockers": 1,
+            "gate_id": "G18-07",
+            "new_blockers": 1,
+            "removed": []
+          },
+          {
+            "board_blockers": 5,
+            "gate_id": "G18-08",
+            "new_blockers": 5,
+            "removed": []
+          },
+          {
+            "board_blockers": 5,
+            "gate_id": "G18-09",
+            "new_blockers": 5,
+            "removed": []
+          }
+        ]
+      },
+      "id": "c09_no_board_blocker_removed",
+      "ok": true
+    },
+    {
+      "detail": {
+        "checked": 9,
+        "refs": [
+          {
+            "bad_path": false,
+            "exists": true,
+            "gate_id": "G18-02",
+            "ref": "g4/G4-CRITERIA-FREEZE.json"
+          },
+          {
+            "bad_path": false,
+            "exists": true,
+            "gate_id": "G18-02",
+            "ref": "g4/G4-DISPOSITION-V5.json"
+          },
+          {
+            "bad_path": false,
+            "exists": true,
+            "gate_id": "G18-02",
+            "ref": "g4/G4-EVIDENCE-PACKAGE.json"
+          },
+          {
+            "bad_path": false,
+            "exists": true,
+            "gate_id": "G18-02",
+            "ref": "g4/G4-SECOND-SEAT-REVIEW.json"
+          },
+          {
+            "bad_path": false,
+            "exists": true,
+            "gate_id": "G18-03",
+            "ref": "acceptance/DRYRUN-WATERMARK-SEPARATION.json"
+          },
+          {
+            "bad_path": false,
+            "exists": true,
+            "gate_id": "G18-03",
+            "ref": "acceptance/FORMAL-166-SUMMARY.json"
+          },
+          {
+            "bad_path": false,
+            "exists": true,
+            "gate_id": "G18-03",
+            "ref": "acceptance/FORMAL-166-TRACEABILITY.tsv"
+          },
+          {
+            "bad_path": false,
+            "exists": true,
+            "gate_id": "G18-03",
+            "ref": "acceptance/OPEN-HOLD-DISPOSITIONS-V2.json"
+          },
+          {
+            "bad_path": false,
+            "exists": true,
+            "gate_id": "G18-03",
+            "ref": "acceptance/run_formal_166.py"
+          }
+        ]
+      },
+      "id": "c10_new_evidence_refs_all_exist",
+      "ok": true
+    },
+    {
+      "detail": {
+        "pending_count": 2,
+        "pending_refs": [
+          "seal/SEAL-RECEIPT.json",
+          "second-seat/FINAL-VERDICT.json"
+        ],
+        "rows": [
+          {
+            "also_in_new_refs": false,
+            "exists_now": false,
+            "gate_id": "G18-09",
+            "ref": "seal/SEAL-RECEIPT.json"
+          },
+          {
+            "also_in_new_refs": false,
+            "exists_now": false,
+            "gate_id": "G18-09",
+            "ref": "second-seat/FINAL-VERDICT.json"
+          }
+        ]
+      },
+      "id": "c11_pending_refs_absent_and_not_mixed_into_new_refs",
+      "ok": true
+    },
+    {
+      "detail": {
+        "claimed": "sha256:3e39e8d8d29c7b31caf8d666329cc6ba32b25f827b7ba9a8ce2cb2942936cbcd",
+        "recomputed": "sha256:3e39e8d8d29c7b31caf8d666329cc6ba32b25f827b7ba9a8ce2cb2942936cbcd"
+      },
+      "id": "c12_writeback_digest_recomputes_from_disk",
+      "ok": true
+    },
+    {
+      "detail": {
+        "gate_rows_found": 9,
+        "md_exists": true,
+        "sentences_present": {
+          "all_gates_met=false; 0/9 met; 9 blockers remain": true,
+          "evidence column update != nine gates ready != assembly authorization": true
+        }
+      },
+      "id": "c13_writeback_md_contains_required_honesty_sentences",
+      "ok": true
+    },
+    {
+      "detail": {
+        "forbidden_keys_checked": [
+          "all_gates_met",
+          "all_met",
+          "formal_qualification",
+          "production_release",
+          "public_release",
+          "release_eligible",
+          "formal_execution",
+          "qualification_claimed",
+          "assembly_authorized_now",
+          "sunf_vnmce_claim_authorized_now",
+          "a0_a4_run",
+          "b0_b4_run",
+          "performance_claim",
+          "net_benefit_claim",
+          "success_rate_claim",
+          "runtime_consumption_allowed",
+          "implementation_proven"
+        ],
+        "hits": [],
+        "scanned": [
+          {
+            "file": "CARD18-NINE-GATE-EVIDENCE-WRITEBACK.json",
+            "scope": "on_disk"
+          },
+          {
+            "file": "WATCHER-TRIGGER-EVENTS.json",
+            "scope": "on_disk"
+          },
+          {
+            "file": "DETERMINISTIC-CHECK-RECEIPT.json",
+            "scope": "in_memory_probe_before_digest"
+          }
+        ]
+      },
+      "id": "c14_no_forbidden_key_true_in_card18_json",
+      "ok": true
+    },
+    {
+      "detail": {
+        "files": [
+          "CARD18-NINE-GATE-EVIDENCE-WRITEBACK.md",
+          "WATCHER-TRIGGER-EVENTS.md"
+        ],
+        "forbidden_phrases_checked": [
+          "production release",
+          "ACC-2 production",
+          "Gen2",
+          "formal qualification",
+          "host_authenticity_verified=true",
+          "public release",
+          "SUNF-VNMCE assembled before actual assembly",
+          "qualified reference used as assembly premise",
+          "canary/full enforce status used as SUNF evidence"
+        ],
+        "hits": []
+      },
+      "id": "c15_no_forbidden_claim_wording_in_card18_markdown",
+      "ok": true
+    },
+    {
+      "detail": {
+        "count": 11,
+        "harness_policy_ids_supported": [
+          "T18-166",
+          "T18-AMBP",
+          "T18-DEFERRAL-EXPIRY",
+          "T18-DUAL-30D",
+          "T18-FULL-ENFORCE",
+          "T18-G4",
+          "T18-LABEL-STATE",
+          "T18-OWNER-DUAL-DECISION",
+          "T18-REVIEW-OR-SEAL-MISMATCH",
+          "T18-SOAK-OR-SCAFFOLD",
+          "T18-TRACK3-CONSUMER-OR-MANIFEST"
+        ],
+        "ledger_ids_in_order": [
+          "T18-DUAL-30D",
+          "T18-G4",
+          "T18-166",
+          "T18-AMBP",
+          "T18-DEFERRAL-EXPIRY",
+          "T18-FULL-ENFORCE",
+          "T18-LABEL-STATE",
+          "T18-OWNER-DUAL-DECISION",
+          "T18-TRACK3-CONSUMER-OR-MANIFEST",
+          "T18-SOAK-OR-SCAFFOLD",
+          "T18-REVIEW-OR-SEAL-MISMATCH"
+        ],
+        "watcher_json_policy_ids_in_order": [
+          "T18-DUAL-30D",
+          "T18-G4",
+          "T18-166",
+          "T18-AMBP",
+          "T18-DEFERRAL-EXPIRY",
+          "T18-FULL-ENFORCE",
+          "T18-LABEL-STATE",
+          "T18-OWNER-DUAL-DECISION",
+          "T18-TRACK3-CONSUMER-OR-MANIFEST",
+          "T18-SOAK-OR-SCAFFOLD",
+          "T18-REVIEW-OR-SEAL-MISMATCH"
+        ]
+      },
+      "id": "c16_policy_trigger_ids_11_of_11_match_harness",
+      "ok": true
+    },
+    {
+      "detail": {
+        "rows": [
+          {
+            "pointer": "/trigger_rules/0",
+            "sha_match": true,
+            "title_is_null": true,
+            "trigger_id": "T18-DUAL-30D",
+            "verbatim_match": true
+          },
+          {
+            "pointer": "/trigger_rules/1",
+            "sha_match": true,
+            "title_is_null": true,
+            "trigger_id": "T18-G4",
+            "verbatim_match": true
+          },
+          {
+            "pointer": "/trigger_rules/2",
+            "sha_match": true,
+            "title_is_null": true,
+            "trigger_id": "T18-166",
+            "verbatim_match": true
+          },
+          {
+            "pointer": "/trigger_rules/3",
+            "sha_match": true,
+            "title_is_null": true,
+            "trigger_id": "T18-AMBP",
+            "verbatim_match": true
+          },
+          {
+            "pointer": "/trigger_rules/4",
+            "sha_match": true,
+            "title_is_null": true,
+            "trigger_id": "T18-DEFERRAL-EXPIRY",
+            "verbatim_match": true
+          },
+          {
+            "pointer": "/trigger_rules/5",
+            "sha_match": true,
+            "title_is_null": true,
+            "trigger_id": "T18-FULL-ENFORCE",
+            "verbatim_match": true
+          },
+          {
+            "pointer": "/trigger_rules/6",
+            "sha_match": true,
+            "title_is_null": true,
+            "trigger_id": "T18-LABEL-STATE",
+            "verbatim_match": true
+          },
+          {
+            "pointer": "/trigger_rules/7",
+            "sha_match": true,
+            "title_is_null": true,
+            "trigger_id": "T18-OWNER-DUAL-DECISION",
+            "verbatim_match": true
+          },
+          {
+            "pointer": "/trigger_rules/8",
+            "sha_match": true,
+            "title_is_null": true,
+            "trigger_id": "T18-TRACK3-CONSUMER-OR-MANIFEST",
+            "verbatim_match": true
+          },
+          {
+            "pointer": "/trigger_rules/9",
+            "sha_match": true,
+            "title_is_null": true,
+            "trigger_id": "T18-SOAK-OR-SCAFFOLD",
+            "verbatim_match": true
+          },
+          {
+            "pointer": "/trigger_rules/10",
+            "sha_match": true,
+            "title_is_null": true,
+            "trigger_id": "T18-REVIEW-OR-SEAL-MISMATCH",
+            "verbatim_match": true
+          }
+        ]
+      },
+      "id": "c17_trigger_conditions_verbatim_and_source_pinned",
+      "ok": true
+    },
+    {
+      "detail": {
+        "date_constants_present": {
+          "DEFERRAL_DUE=2027-01-15T23:59:59+08:00": true,
+          "DUAL_30D_FALLBACK=2027-01-28T07:43:00Z": true
+        },
+        "rows": [
+          {
+            "anchors": [
+              "label_state.expires_at_utc"
+            ],
+            "details_in_harness": true,
+            "roots_in_current_baseline": true,
+            "roots_in_harness_compare_fn": true,
+            "trigger_id": "T18-DUAL-30D",
+            "verified": true
+          },
+          {
+            "anchors": [
+              "g4.sha256"
+            ],
+            "details_in_harness": true,
+            "roots_in_current_baseline": true,
+            "roots_in_harness_compare_fn": true,
+            "trigger_id": "T18-G4",
+            "verified": true
+          },
+          {
+            "anchors": [
+              "open_holds.sha256",
+              "formal_166_state"
+            ],
+            "details_in_harness": true,
+            "roots_in_current_baseline": true,
+            "roots_in_harness_compare_fn": true,
+            "trigger_id": "T18-166",
+            "verified": true
+          },
+          {
+            "anchors": [
+              "ambp_docs"
+            ],
+            "details_in_harness": true,
+            "roots_in_current_baseline": true,
+            "roots_in_harness_compare_fn": true,
+            "trigger_id": "T18-AMBP",
+            "verified": true
+          },
+          {
+            "anchors": [
+              "deferral"
+            ],
+            "details_in_harness": true,
+            "roots_in_current_baseline": true,
+            "roots_in_harness_compare_fn": true,
+            "trigger_id": "T18-DEFERRAL-EXPIRY",
+            "verified": true
+          },
+          {
+            "anchors": [
+              "card5_full_enforce_enabled"
+            ],
+            "details_in_harness": true,
+            "roots_in_current_baseline": true,
+            "roots_in_harness_compare_fn": true,
+            "trigger_id": "T18-FULL-ENFORCE",
+            "verified": true
+          },
+          {
+            "anchors": [
+              "label_state.sha256"
+            ],
+            "details_in_harness": true,
+            "roots_in_current_baseline": true,
+            "roots_in_harness_compare_fn": true,
+            "trigger_id": "T18-LABEL-STATE",
+            "verified": true
+          },
+          {
+            "anchors": [
+              "request_package",
+              "owner_dual_decision"
+            ],
+            "details_in_harness": true,
+            "roots_in_current_baseline": true,
+            "roots_in_harness_compare_fn": true,
+            "trigger_id": "T18-OWNER-DUAL-DECISION",
+            "verified": true
+          },
+          {
+            "anchors": [
+              "track3_consumer_manifest"
+            ],
+            "details_in_harness": true,
+            "roots_in_current_baseline": true,
+            "roots_in_harness_compare_fn": true,
+            "trigger_id": "T18-TRACK3-CONSUMER-OR-MANIFEST",
+            "verified": true
+          },
+          {
+            "anchors": [
+              "soak_scaffold"
+            ],
+            "details_in_harness": true,
+            "roots_in_current_baseline": true,
+            "roots_in_harness_compare_fn": true,
+            "trigger_id": "T18-SOAK-OR-SCAFFOLD",
+            "verified": true
+          },
+          {
+            "anchors": [
+              "review_seal_mismatch.signature"
+            ],
+            "details_in_harness": true,
+            "roots_in_current_baseline": true,
+            "roots_in_harness_compare_fn": true,
+            "trigger_id": "T18-REVIEW-OR-SEAL-MISMATCH",
+            "verified": true
+          }
+        ]
+      },
+      "id": "c18_trigger_detections_verified_against_harness_source",
+      "ok": true
+    },
+    {
+      "detail": {
+        "detail_literals_verified": {
+          "T18-FORCED_TEST": true,
+          "T18-INITIAL_BASELINE": true
+        },
+        "entries_total": 13,
+        "operational_ids": [
+          "T18-INITIAL_BASELINE",
+          "T18-FORCED_TEST"
+        ],
+        "policy_count": 11
+      },
+      "id": "c19_operational_triggers_documented_and_not_in_policy_set",
+      "ok": true
+    },
+    {
+      "detail": {
+        "key_count": 13,
+        "keys": [
+          "ambp_docs",
+          "card5_effective_state",
+          "card5_full_enforce_enabled",
+          "deferral",
+          "formal_166_state",
+          "g4",
+          "label_state",
+          "open_holds",
+          "owner_dual_decision",
+          "request_package",
+          "review_seal_mismatch",
+          "soak_scaffold",
+          "track3_consumer_manifest"
+        ],
+        "pinned": [
+          "ambp_docs",
+          "card5_effective_state",
+          "card5_full_enforce_enabled",
+          "deferral",
+          "formal_166_state",
+          "g4",
+          "label_state",
+          "open_holds",
+          "owner_dual_decision",
+          "request_package",
+          "review_seal_mismatch",
+          "soak_scaffold",
+          "track3_consumer_manifest"
+        ]
+      },
+      "id": "c20_baseline_exactly_13_pinned_keys",
+      "ok": true
+    },
+    {
+      "detail": {
+        "computed_diff_shared_keys": [
+          "label_state",
+          "owner_dual_decision",
+          "review_seal_mismatch",
+          "soak_scaffold"
+        ],
+        "computed_missing_in_snapshot": [
+          "formal_166_state"
+        ],
+        "current_key_count": 13,
+        "pack_snapshot_key_count": 12,
+        "recorded": {
+          "diff_keys_shared": [
+            "label_state",
+            "owner_dual_decision",
+            "review_seal_mismatch",
+            "soak_scaffold"
+          ],
+          "missing_keys_vs_current": [
+            "formal_166_state"
+          ],
+          "stale": true
+        }
+      },
+      "id": "c21_baseline_snapshot_staleness_and_diff_recorded",
+      "ok": true
+    },
+    {
+      "detail": {
+        "compared_keys": [
+          "ambp_docs",
+          "card5_full_enforce_enabled",
+          "deferral",
+          "formal_166_state",
+          "g4",
+          "label_state",
+          "open_holds",
+          "owner_dual_decision",
+          "request_package",
+          "review_seal_mismatch",
+          "soak_scaffold",
+          "track3_consumer_manifest"
+        ],
+        "computed_unused_keys": [
+          "card5_effective_state"
+        ],
+        "recorded_unused_keys": [
+          "card5_effective_state"
+        ]
+      },
+      "id": "c22_baseline_key_not_compared_identified",
+      "ok": true
+    },
+    {
+      "detail": {
+        "harness_evidence": {
+          "detect_triggers_calls_compare": true,
+          "detect_triggers_reads_baseline_file": true,
+          "detect_triggers_recomputes_live_baseline": true,
+          "run_watch_appends_event_log_only_on_meaningful": true,
+          "run_watch_calls_detect_only": true
+        },
+        "is_true": true
+      },
+      "id": "c23_watcher_does_not_accept_external_event_json",
+      "ok": true
+    },
+    {
+      "detail": {
+        "board_heartbeat_latest_trigger_source": "manual",
+        "board_registry_binding": {
+          "automation_id": "f3bd077c-51ed-4500-b5f9-3f976afbe4b1",
+          "first_scheduled_heartbeat_observed": false,
+          "name": "BOARD W-CARD18-EXPIRY-DAILY",
+          "status": "BOUND_NATIVE_AUTOMATION"
+        },
+        "card5_heartbeat_kind": "CARD5_WATCHER_HEARTBEAT",
+        "card5_heartbeat_scheduler_task": "SWNF-CARD5-W-CARD18-PROPOSAL-DAILY",
+        "card5_heartbeat_trigger_source": "scheduled",
+        "flags": {
+          "first_scheduled_heartbeat_observed": false,
+          "is_board_card18_trigger_recompile_watcher": false,
+          "is_evidence_of_board_recompile": false
+        }
+      },
+      "id": "c24_card5_wrapper_is_not_board_card18_trigger_evidence",
+      "ok": true
+    },
+    {
+      "detail": {
+        "claimed": "sha256:f857b571256282ce34ffef75b291acb1572c19c12e33d38c3632c1a23a290ffe",
+        "recomputed": "sha256:f857b571256282ce34ffef75b291acb1572c19c12e33d38c3632c1a23a290ffe"
+      },
+      "id": "c25_watcher_trigger_events_digest_recomputes_from_disk",
+      "ok": true
+    },
+    {
+      "detail": {
+        "md_exists": true,
+        "missing_tokens": [],
+        "tokens_checked": 16
+      },
+      "id": "c26_watcher_md_contains_required_sections_and_ids",
+      "ok": true
+    },
+    {
+      "detail": {
+        "card18_import_hits": [],
+        "card18_py_files": [
+          "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\E12-ROUND2-TICKET57-2026-12-29\\card18\\build_card18_writeback.py"
+        ],
+        "card18_substring_hits": [],
+        "note": "tokens are assembled from fragments inside the builder so the builder itself never contains them literally",
+        "ticket_import_hits": [],
+        "ticket_py_file_count": 14,
+        "ticket_substring_hits": [],
+        "tokens_scanned": 13
+      },
+      "id": "c27_python_source_constraint_scan",
+      "ok": true
+    },
+    {
+      "detail": {
+        "dir": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\E12-ROUND2-TICKET57-2026-12-29\\card18",
+        "hits": []
+      },
+      "id": "c28_no_pem_or_key_files_in_card18",
+      "ok": true
+    },
+    {
+      "detail": {
+        "outputs": [
+          {
+            "exists": true,
+            "inside_card18": true,
+            "path": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\E12-ROUND2-TICKET57-2026-12-29\\card18\\build_card18_writeback.py",
+            "sha256": "17b8facb9bc612641e840f3795721176d04cd1c6de0f5658d8defca8e743aad7"
+          },
+          {
+            "exists": true,
+            "inside_card18": true,
+            "path": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\E12-ROUND2-TICKET57-2026-12-29\\card18\\CARD18-NINE-GATE-EVIDENCE-WRITEBACK.json",
+            "sha256": "f0e1b2fcdf736f590102bb5f6dabed3004867c9138ee3c13c682326349017517"
+          },
+          {
+            "exists": true,
+            "inside_card18": true,
+            "path": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\E12-ROUND2-TICKET57-2026-12-29\\card18\\CARD18-NINE-GATE-EVIDENCE-WRITEBACK.md",
+            "sha256": "0aea96320f0fb552e1824c481fd9ef08fb010e537258b3fc6c5af42896269d62"
+          },
+          {
+            "exists": true,
+            "inside_card18": true,
+            "path": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\E12-ROUND2-TICKET57-2026-12-29\\card18\\WATCHER-TRIGGER-EVENTS.json",
+            "sha256": "5e4b6ed461849f8c1b3e658ccdc3ed18d06302d3d7f4d6e4b95b77ce5f0f9b4f"
+          },
+          {
+            "exists": true,
+            "inside_card18": true,
+            "path": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\E12-ROUND2-TICKET57-2026-12-29\\card18\\WATCHER-TRIGGER-EVENTS.md",
+            "sha256": "c77d50763a255a35606a939bbdda7167c9625440f61f53b0109e0bb1931e5a29"
+          }
+        ],
+        "receipt_path": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\E12-ROUND2-TICKET57-2026-12-29\\card18\\DETERMINISTIC-CHECK-RECEIPT.json"
+      },
+      "id": "c29_all_outputs_confined_to_card18",
+      "ok": true
+    },
+    {
+      "detail": {
+        "anchor": "2026-12-29T08:50:10Z",
+        "anchored_to": "BOARD CARD18-PROPOSAL-PACK-CURRENT.json compiled_at_utc",
+        "watcher_generated_at_utc": "2026-12-29T08:50:10Z",
+        "writeback_generated_at_utc": "2026-12-29T08:50:10Z"
+      },
+      "id": "c30_timestamps_are_deterministic_anchor_not_wallclock",
+      "ok": true
+    }
+  ],
+  "checks_failed": 0,
+  "checks_passed": 30,
+  "checks_total": 30,
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "digest": "sha256:57f6404d84832c8985be5bb0f4e5bf94f2d41808644f7736436252dde47b6a97",
+  "digest_scope": {
+    "algorithm": "sha256",
+    "canonical_json": "json.dumps(obj, ensure_ascii=False, sort_keys=True, separators=(',', ':'))",
+    "format": "sha256:<64 lowercase hex>",
+    "input": "utf-8 bytes of canonical JSON of this document with the 'digest' key removed",
+    "recompute_recipe": "load JSON -> drop key 'digest' -> canonical JSON -> sha256 hex -> prefix with 'sha256:'"
+  },
+  "generated_at_utc": "2026-12-29T08:50:10Z",
+  "generated_at_utc_semantics": "deterministic anchor = BOARD CARD18-PROPOSAL-PACK-CURRENT.json compiled_at_utc (the JSON document this writeback is keyed to). The builder never reads the wall clock, so reruns on identical inputs are byte-identical.",
+  "not_covered_here": [
+    "byte-identical rerun across two builder invocations (verified outside by the worker comparing sha256 of both runs; the builder itself cannot observe its own determinism)",
+    "BOARD harness behaviour at run time (builder never executes BOARD harness)",
+    "truth of ticket evidence content other than file existence and sha256"
+  ],
+  "overall_ok": true,
+  "purpose": "由 card18/build_card18_writeback.py 內的唯讀確定性檢查產生；只重算、只比對，不寫 BOARD、不改任何門定義。",
+  "schema": "TICKET57-CARD18-DETERMINISTIC-CHECK-RECEIPT/1"
+}

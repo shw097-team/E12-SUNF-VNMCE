@@ -1,0 +1,61 @@
+{
+  "schema": "TICKET57-AC166-FORMAL-RECEIPT/1",
+  "run_id": "T57-FORMAL-166-2026-12-29",
+  "generated_at_utc": "2026-12-29T16:54:06.113074Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "watermark": "FORMAL_TICKET57_2026-12-29",
+  "execution_mode": "FORMAL_LOCAL_TRACK2_SCOPED_TEST_RUN",
+  "dryrun_reused": false,
+  "qualification_claimed": false,
+  "ac_id": "AC-SUNF-R065",
+  "requirement_id": "AMBP-SUNF-R065",
+  "test_id": "T57-PRODUCT-R065",
+  "prior_scope_class": "NOT_IN_TRACK2_SCOPE",
+  "track2_applicable_prior_freeze": false,
+  "fixture_ref": "acceptance/fixtures/AC-SUNF-R065.json",
+  "fixture_file_sha256": "d661947552b2f0feb6b35fd26a2456c0ab808951b4ea847ca4f6aef8e431545d",
+  "fixture_digest_declared": "ea14c1b37fb4a8820254625ca770b99b465c4a80a0e90133fd8b2948d95852a2",
+  "fixture_canonical_digest_recomputed": "ea14c1b37fb4a8820254625ca770b99b465c4a80a0e90133fd8b2948d95852a2",
+  "source_locator": "source/SUNF-VNMCE V2.0-HMGF_討論.md L13457；原始意圖 SUNF-16",
+  "required_positive_outcome": "候選歷史研究不得升格為物理/歷史證明、Runtime 前提或產品功能必要條件。",
+  "oracle": "AMBP-SUNF-R065::Deterministic gate TEST-065 maps to 'HISTORICAL_CLAIM_CEILING'; all conjuncts exact bool true AND negative controls reject.; fixture=AC-SUNF-R065; required raw receipt digest match.; subject_statement=歷史研究邊界：二分心智、絕地天通、奧德賽、死海文書只保留候選歷史研究視圖，不是已證實古代量子證據，也不是 Runtime 成立前提。; negatives=4",
+  "oracle_sha256": "b7a66abf85d4779faf036ea274e2e8bf8927ae615f3de5916ab57799b4640619",
+  "negative_controls": [
+    "HISTORICAL_CLAIM_CEILING_VIOLATION",
+    "INDEPENDENT_REVIEW_REQUIRED",
+    "SCOPE_VIOLATION",
+    "CLAIM_UPGRADE_REJECTED"
+  ],
+  "execution_method": "ADJUDICATED_PRODUCT_SCOPE_HOLD_OH-07",
+  "result": "HOLD",
+  "hold_reason": "Blocked by open typed hold OH-07: HQMCF gates / IR4 bridge / QF labels; no closure evidence supplied.",
+  "rerun_result": "NO_RERUN_HOLD_TYPED_TRIGGER",
+  "checks": [
+    {
+      "name": "fixture_integrity",
+      "ok": true,
+      "detail": {
+        "fixture_ref": "acceptance/fixtures/AC-SUNF-R065.json",
+        "file_sha256": "d661947552b2f0feb6b35fd26a2456c0ab808951b4ea847ca4f6aef8e431545d",
+        "declared_digest": "ea14c1b37fb4a8820254625ca770b99b465c4a80a0e90133fd8b2948d95852a2",
+        "canonical_digest": "ea14c1b37fb4a8820254625ca770b99b465c4a80a0e90133fd8b2948d95852a2"
+      }
+    },
+    {
+      "name": "scope_hold_adjudication",
+      "ok": true,
+      "detail": {
+        "prior_scope_class": "NOT_IN_TRACK2_SCOPE",
+        "hold_id": "OH-07",
+        "hold_reason": "Blocked by open typed hold OH-07: HQMCF gates / IR4 bridge / QF labels; no closure evidence supplied.",
+        "fixture_integrity_ok": true,
+        "counts_as_pass": false
+      }
+    }
+  ],
+  "evidence_paths": [
+    "acceptance/fixtures/AC-SUNF-R065.json",
+    "../AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/track2-house-full-2026-12-29/acceptance/OPEN-HOLD-DISPOSITIONS.json"
+  ]
+}

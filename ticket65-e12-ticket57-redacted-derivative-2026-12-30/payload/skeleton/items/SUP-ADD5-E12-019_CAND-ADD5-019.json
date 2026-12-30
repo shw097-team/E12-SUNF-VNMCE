@@ -1,0 +1,381 @@
+{
+  "schema_version": 5,
+  "kind": "E12_TRACK2_ROUND2_ADD5_SUPPLY_ITEM",
+  "supply_format_version": "E12-TRACK2-HOUSE-ADDITIVE-SUPPLY/1.0.0",
+  "delivery_seq": 19,
+  "supply_id": "SUP-ADD5-E12-019",
+  "candidate_id": "CAND-ADD5-019",
+  "cell_id": "C09",
+  "profile_id": "P-D11",
+  "profile_name": "C09 → P-D11",
+  "mechanism": "SOURCE_SPAN_BINDING",
+  "mechanism_title": "來源 span 與 digest 綁定",
+  "quote": {
+    "source_file": "skeleton/quote-spans/CAND-ADD5-019.txt",
+    "start_line": 1,
+    "end_line": 1,
+    "quote_text": "大上下智（知）又（有）之，其即（次）新（亲）誉之，其既〈即（次）〉○（畏）之，其即（次）○（侮）之。信不足，安1又（有）不信。猷（犹）○（乎）其贵言也。成事述（遂）○（功），而百○（姓）曰我自○（然）也。古（故）大2道发（废），安有○（仁）义。六新（亲）不和，安有孝○（慈）。邦○（家）○（昏）○安又（有）正臣。3",
+    "quote_sha256": "5a02821aae31a54c0ef63c03d5d2d8faa10124e7e2a3ed87d873c730541fd00c",
+    "source_sha256": "1cce7a22849c993fb1a296f29959a343dd3e5baf16886542b77a78e7be8ba57c",
+    "locator": "skeleton/quote-spans/CAND-ADD5-019.txt:L1-L1",
+    "original_passage_id": "C09-P0006",
+    "original_locator": "guodian_chumu_zhujian.wikitext#line=1;section=老子（甲乙丙）",
+    "original_source_id": "guodian_chumu_zhujian",
+    "original_passage_sha256": "5a02821aae31a54c0ef63c03d5d2d8faa10124e7e2a3ed87d873c730541fd00c",
+    "original_passage_compact_sha256": "5a02821aae31a54c0ef63c03d5d2d8faa10124e7e2a3ed87d873c730541fd00c",
+    "passage_id": "C09-P0006",
+    "passage_key": "C09|guodian_chumu_zhujian|C09-P0006",
+    "anchor_text": "信不足",
+    "normalization": "whitespace_removed_from_extracted_passage; original passage digest bound; corpus original unchanged"
+  },
+  "source_primary": {
+    "source_file": "guodian_chumu_zhujian.wikitext",
+    "passage_id": "C09-P0006",
+    "passage_key": "C09|guodian_chumu_zhujian|C09-P0006",
+    "locator": "guodian_chumu_zhujian.wikitext#line=1;section=老子（甲乙丙）",
+    "original_passage_sha256": "5a02821aae31a54c0ef63c03d5d2d8faa10124e7e2a3ed87d873c730541fd00c",
+    "original_passage_compact_sha256": "5a02821aae31a54c0ef63c03d5d2d8faa10124e7e2a3ed87d873c730541fd00c",
+    "cell_id": "C09",
+    "license_level": "L0_PUBLIC_DOMAIN",
+    "note": "郭店楚簡異文層只作 variant preservation/exact-span 候選，不替換王弼主底本。"
+  },
+  "decoded_mechanism": {
+    "mechanism_id": "SOURCE_SPAN_BINDING",
+    "mechanism_title": "來源 span 與 digest 綁定",
+    "decoded_rule": "核對卡：引文一「信不足，安1又（有）不信」；引文二「成事述（遂）○（功），而百○（姓）曰我自○（然）也」；機制候選 來源 span 與 digest 綁定；路由 P-D11；狀態僅候選。",
+    "invariant": "不變量：原文片段「信不足，安1又（有）不信」必須逐字保留，且「成事述（遂）○（功），而百○（姓）曰我自○（然）也」不得被搬離本件 CAND-ADD5-019；任一遭替換、越界或省略即 REJECT。",
+    "boundary_statement": "邊界：本件只摘錄「信不足，安1又（有）不信」與「成事述（遂）○（功），而百○（姓）曰我自○（然）也」作 P-D11 候選路由，不宣稱原文未述的義務、效果、正式資格或外部授權。",
+    "quote_evidence_fragments": [
+      "信不足，安1又（有）不信",
+      "成事述（遂）○（功），而百○（姓）曰我自○（然）也"
+    ],
+    "quote_evidence_terms": [
+      "信不足",
+      "成事述"
+    ],
+    "model_version": "E12-TRACK2-HOUSE-DECODER/1.0.0",
+    "decode_method": "corpus_passage_grounded_crosswalk_candidate",
+    "engineering_weight": 0,
+    "philosophy_religion_authority_weight": 0,
+    "candidate_only": true,
+    "not_engineering_norm": true,
+    "skeleton_id": "SK-ADD5-19",
+    "routing_basis": "P-D11 corridor candidate only; 郭店楚簡異文層只作 variant preservation/exact-span 候選，不替換王弼主底本。",
+    "scope_caveat": "No textual passage in this batch is an engineering norm or authority grant; mapping is a candidate crosswalk requiring independent review.",
+    "clause_alignment": [
+      {
+        "clause_id": "AMBP-E12-R010",
+        "alignment": "引文片段「信不足，安1又（有）不信」僅作為 SOURCE_SPAN_BINDING 候選路由，不超出原文。"
+      },
+      {
+        "clause_id": "AMBP-E12-R011",
+        "alignment": "引文片段「信不足，安1又（有）不信」僅作為 SOURCE_SPAN_BINDING 候選路由，不超出原文。"
+      },
+      {
+        "clause_id": "AMBP-E12-R046",
+        "alignment": "引文片段「信不足，安1又（有）不信」僅作為 SOURCE_SPAN_BINDING 候選路由，不超出原文。"
+      }
+    ]
+  },
+  "consumer": {
+    "module": "skeleton.consumers",
+    "path": "skeleton/consumers.py",
+    "symbol": "verify_quote_span",
+    "consumer_id": "verify_quote_span",
+    "capability": "SOURCE_SPAN_BINDING",
+    "adapter_boundary": "local_house_candidate_only_no_track1_write",
+    "component_slot": "HOUSE_ADDITIVE_CONSUMER",
+    "part_name": "consumers",
+    "interface": "skeleton.consumers.verify_quote_span",
+    "component_version": "E12-TRACK2-HOUSE-SCAFFOLD/1.0.0",
+    "component_pin_sha256": "e7005d864e748d239fad9bb36382571888fc02a153e842680382542a51585085"
+  },
+  "failure_modes": [
+    "若原文片段「信不足，安1又（有）不信」被改寫、越界或省略，本件引文摘錄即失效。",
+    "若忽略「成事述（遂）○（功），而百○（姓）曰我自○（然）也」而外推原文未述的工程義務或正式資格，即判 FAIL。",
+    "若只憑 P-D11 路由標籤而未保留逐字 fragment 與 span digest，即判 FAIL。"
+  ],
+  "falsifiable_conditions": [
+    {
+      "id": "FC01",
+      "check_type": "EXACT_SPAN_MATCH",
+      "params": {
+        "source_file": "skeleton/quote-spans/CAND-ADD5-019.txt",
+        "start_line": 1,
+        "end_line": 1
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "QUOTE_MUTATION",
+        "DIGEST_MUTATION"
+      ]
+    },
+    {
+      "id": "FC02",
+      "check_type": "ENTAILMENT_FRAGMENTS_IN_QUOTE",
+      "params": {
+        "fragments": [
+          "信不足，安1又（有）不信",
+          "成事述（遂）○（功），而百○（姓）曰我自○（然）也"
+        ]
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "QUOTE_MUTATION",
+        "MECHANISM_SWAP"
+      ]
+    },
+    {
+      "id": "FC03",
+      "check_type": "ENTAILMENT_TERMS_IN_QUOTE",
+      "params": {
+        "terms": [
+          "信不足",
+          "成事述"
+        ]
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "QUOTE_MUTATION",
+        "MECHANISM_SWAP"
+      ]
+    },
+    {
+      "id": "FC04",
+      "check_type": "MECHANISM_COMPATIBLE_WITH_QUOTE",
+      "params": {
+        "mechanism_id": "SOURCE_SPAN_BINDING"
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "MECHANISM_SWAP",
+        "QUOTE_MUTATION"
+      ]
+    },
+    {
+      "id": "FC05",
+      "check_type": "NORMATIVE_BOUNDARY_PRESENT",
+      "params": {
+        "required_modes": [
+          "CANDIDATE_ONLY"
+        ]
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "MECHANISM_SWAP"
+      ]
+    },
+    {
+      "id": "FC06",
+      "check_type": "CONSUMER_CAPABILITY",
+      "params": {
+        "module": "skeleton.consumers",
+        "symbol": "verify_quote_span",
+        "mechanism_id": "SOURCE_SPAN_BINDING"
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "CONSUMER_MUTATION",
+        "MECHANISM_SWAP"
+      ]
+    },
+    {
+      "id": "FC07",
+      "check_type": "CONSUMER_INVOCATION",
+      "params": {
+        "module": "skeleton.consumers",
+        "symbol": "verify_quote_span"
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "CONSUMER_MUTATION",
+        "MECHANISM_SWAP"
+      ]
+    },
+    {
+      "id": "FC08",
+      "check_type": "FAILURE_MODE_GROUNDED",
+      "params": {
+        "terms": [
+          "信不足",
+          "成事述"
+        ]
+      },
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "MECHANISM_SWAP",
+        "FALSIFIER_MUTATION"
+      ]
+    },
+    {
+      "id": "FC09",
+      "check_type": "CLAUSE_REFS_RESOLVE",
+      "params": {},
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "CLAUSE_MUTATION"
+      ]
+    },
+    {
+      "id": "FC10",
+      "check_type": "CEILING_CHECK",
+      "params": {},
+      "expected": "PASS",
+      "on_fail": "REJECT",
+      "fails_on": [
+        "CEILING_MUTATION",
+        "PROMOTION_MUTATION"
+      ]
+    }
+  ],
+  "clause_refs": [
+    "AMBP-E12-R010",
+    "AMBP-E12-R011",
+    "AMBP-E12-R046"
+  ],
+  "clause_alignment": [
+    {
+      "clause_id": "AMBP-E12-R010",
+      "alignment": "引文片段「信不足，安1又（有）不信」僅作 SOURCE_SPAN_BINDING 候選路由。"
+    },
+    {
+      "clause_id": "AMBP-E12-R011",
+      "alignment": "引文片段「信不足，安1又（有）不信」僅作 SOURCE_SPAN_BINDING 候選路由。"
+    },
+    {
+      "clause_id": "AMBP-E12-R046",
+      "alignment": "引文片段「信不足，安1又（有）不信」僅作 SOURCE_SPAN_BINDING 候選路由。"
+    }
+  ],
+  "semantic_mapping": {
+    "quote_locator": "skeleton/quote-spans/CAND-ADD5-019.txt:L1-L1",
+    "original_locator": "guodian_chumu_zhujian.wikitext#line=1;section=老子（甲乙丙）",
+    "mechanism_id": "SOURCE_SPAN_BINDING",
+    "mechanism_title": "來源 span 與 digest 綁定",
+    "consumer_interface": "skeleton.consumers.verify_quote_span",
+    "consumer_symbol": "verify_quote_span",
+    "failure_modes_count": 3,
+    "falsifiable_condition_count": 10,
+    "check_types": [
+      "CEILING_CHECK",
+      "CLAUSE_REFS_RESOLVE",
+      "CONSUMER_CAPABILITY",
+      "CONSUMER_INVOCATION",
+      "ENTAILMENT_FRAGMENTS_IN_QUOTE",
+      "ENTAILMENT_TERMS_IN_QUOTE",
+      "EXACT_SPAN_MATCH",
+      "FAILURE_MODE_GROUNDED",
+      "MECHANISM_COMPATIBLE_WITH_QUOTE",
+      "NORMATIVE_BOUNDARY_PRESENT"
+    ],
+    "mapping_status": "CANDIDATE_MAPPING_COMPLETE_NOT_SEMANTIC_QUALITY_PROOF",
+    "semantic_quality_claim": "NOT_CLAIMED_BY_SKELETON_DIVERSITY"
+  },
+  "concept_alignment": {
+    "baseline_version": "baseline-v1.1",
+    "pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+    "adopted_concepts_total": 306,
+    "match_method": "exact canonical-name or alias occurrence in quote/decoded text; lexical candidate only",
+    "matched_concepts": [],
+    "concept_ids": [
+      "NO_CONCEPT_MATCH"
+    ],
+    "concept_match_status": "NO_CONCEPT_MATCH",
+    "no_concept_match": true,
+    "note": "NO_CONCEPT_MATCH is explicit and is not forced onto an unrelated concept.",
+    "subject_digest": "0815c6e804297569ec105269e20e24285d1b0caa46ce602a3bc6a9e545579551",
+    "subject_digest_formula": "sha256(canonical_json({baseline_version, baseline_pack_digest, candidate_id, quote_sha256, concept_ids}))"
+  },
+  "cross_book_binding": {
+    "profile_cell": "P-D11",
+    "profile_cell_status": "CORPUS_BOUND_CANDIDATE",
+    "profile_cell_quote_sha256": "5a02821aae31a54c0ef63c03d5d2d8faa10124e7e2a3ed87d873c730541fd00c",
+    "profile_cell_source_line": "guodian_chumu_zhujian.wikitext#line=1;section=老子（甲乙丙）",
+    "e12_products": [
+      "E12_CRE_CORPUS_MAPPING",
+      "E12_KAF_TYPED_CANDIDATE",
+      "E12_AMBP_CONTINUATION_CANDIDATE"
+    ],
+    "cross_book_note": "Corpus quote → profile routing → candidate mechanism only; no full-text or engineering-qualification claim."
+  },
+  "sunf_hmgf_binding": {
+    "sunf_requirement_ids": [
+      "AMBP-SUNF-R018",
+      "AMBP-SUNF-R028",
+      "AMBP-SUNF-R061"
+    ],
+    "boundary_assertions": {
+      "authority_granted": false,
+      "runtime_effect_granted": false,
+      "creates_second_runtime": false,
+      "external_publication": false,
+      "claim_ceiling": "TEST_ENV_ONLY",
+      "track1_shadow_measurement": "NOT_RUN_BY_TRACK2"
+    },
+    "handoff_contract": {
+      "ontology_version": "GEN2_ONTOLOGY_V3",
+      "ttl_seconds": 86400,
+      "mapped_types": [
+        "E12_DECODE_CANDIDATE",
+        "E12_SPAN_RECEIPT",
+        "E12_SEMANTIC_GATE_RECEIPT"
+      ],
+      "authority_granted": false,
+      "track2_does_not_run_shadow": true
+    },
+    "baseline_v1_1_ref": {
+      "baseline_version": "baseline-v1.1",
+      "pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+      "manifest_sha256": "dcc90b0d2624438b9245ff48e3c693f6bca6550d0d0e27a016f1ed9fc6eadf1a",
+      "track2_interface_path": "SWNF_Workspace/TRACK3-BASELINE-V1.1-2026-12-28/interfaces/TRACK2.md",
+      "track2_interface_sha256": "0e7c21d0ff0aefc5747b2972356fd39fdf237394197942708be18fc8340686f2",
+      "owner_acceptance_path": "SWNF_Workspace/TRACK3-BASELINE-V1.1-2026-12-28/evidence/post-acceptance/OWNER-ACCEPTANCE-RECEIPT.json",
+      "owner_acceptance_sha256": "ff169649277023a5556847bc13b2569289b67d8ee7c01dc33a07251209bbd8ad",
+      "reference_only": true,
+      "must_not_be_mixed_into_kaf_body": true,
+      "provenance_only_172411_forbidden_as_spec": true
+    }
+  },
+  "value_field_guard": {
+    "applicable": false,
+    "clause_refs": [],
+    "k0_floor": null,
+    "utility_override_forbidden": null,
+    "authority_backing_forbidden": null,
+    "philosophy_religion_authority_weight": 0,
+    "dynamics_crosswalk_checked": null,
+    "names_are_not_dynamics": true,
+    "dynamics_crosswalk": null,
+    "deduction_rules": [],
+    "gate_fail_on_absence": true,
+    "reviewer_fail_rule": "Any attempt to use corpus/religious/philosophical text as authority weight or override of K0 must FAIL."
+  },
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "owner_acceptance": "PENDING_OWNER",
+  "dual_promotion_allowed": false,
+  "authority_granted": false,
+  "release_eligible": false,
+  "extends_supply_v3": {
+    "manifest_path": "track2-closure-2026-12-29/supply-v3/SUPPLY-MANIFEST.json",
+    "manifest_sha256": "92db40b087a211d2bd62c2fd205212c8785fd89461c58aa0290e7f739d81ed53",
+    "v3_modified": false,
+    "additive_only": true
+  },
+  "extends_prior_additive": {
+    "batch_id": "ADD4-CORPUS-12",
+    "manifest_path": "track2-house-full-2026-12-29/skeleton/ADDITIVE-SUPPLY-MANIFEST.json",
+    "manifest_sha256": "b0df618e8316b9f7a28bee1b5d6f80c83e0ba3c774ad8f13f7c3e8a609374834",
+    "prior_additive_modified": false,
+    "additive_only": true
+  }
+}

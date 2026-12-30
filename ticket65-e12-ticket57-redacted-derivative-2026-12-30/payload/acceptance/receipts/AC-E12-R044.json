@@ -1,0 +1,61 @@
+{
+  "schema": "TICKET57-AC166-FORMAL-RECEIPT/1",
+  "run_id": "T57-FORMAL-166-2026-12-29",
+  "generated_at_utc": "2026-12-29T16:54:06.113074Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "watermark": "FORMAL_TICKET57_2026-12-29",
+  "execution_mode": "FORMAL_LOCAL_TRACK2_SCOPED_TEST_RUN",
+  "dryrun_reused": false,
+  "qualification_claimed": false,
+  "ac_id": "AC-E12-R044",
+  "requirement_id": "AMBP-E12-R044",
+  "test_id": "T57-PRODUCT-R044",
+  "prior_scope_class": "NOT_IN_TRACK2_SCOPE",
+  "track2_applicable_prior_freeze": false,
+  "fixture_ref": "acceptance/fixtures/AC-E12-R044.json",
+  "fixture_file_sha256": "0fafdf57fe4eccb91cf48e84b4a5136b579a3c2e05fbeeffa4bfc899767b045a",
+  "fixture_digest_declared": "c0806564e34a7d46ba8d5aa03d0810a4e4a5f802b16fcec1c34b296c53ca38ae",
+  "fixture_canonical_digest_recomputed": "c0806564e34a7d46ba8d5aa03d0810a4e4a5f802b16fcec1c34b296c53ca38ae",
+  "source_locator": "global-integration-audit-2026-12-25/deliverables/remediation/requirements_remediated.json#/requirements/REQ-GAUD-010",
+  "required_positive_outcome": "補丁需求 REQ-GAUD-010 有 requirement→WP→acceptance→oracle→rollback 全鏈、negative test 與 regression receipt。；上游 criterion=HQMCF/HY namespace and state compatibility",
+  "oracle": "REQ-GAUD-010::requirement-WP-AC-oracle-regression; fixture=AC-E12-R044; missing link or NOT_RUN => HOLD.; subject_statement=HQMCF namespace 使用 hqmcf-qfc-mcf；HY 使用合法 KAF state + disposition，private 不入庫。; negatives=4",
+  "oracle_sha256": "1a71e2289423a6d0f4c7e0010f9a4d24e0c9ed1d0758bbc570ab4ad19f290fd2",
+  "negative_controls": [
+    "TRACEABILITY_LINK_MISSING",
+    "REQUIREMENT_NOT_VERBATIM",
+    "REGRESSION_NOT_RUN",
+    "CLAIM_UPGRADE_REJECTED"
+  ],
+  "execution_method": "ADJUDICATED_PRODUCT_SCOPE_HOLD_OH-07",
+  "result": "HOLD",
+  "hold_reason": "Blocked by open typed hold OH-07: HQMCF gates / IR4 bridge / QF labels; no closure evidence supplied.",
+  "rerun_result": "NO_RERUN_HOLD_TYPED_TRIGGER",
+  "checks": [
+    {
+      "name": "fixture_integrity",
+      "ok": true,
+      "detail": {
+        "fixture_ref": "acceptance/fixtures/AC-E12-R044.json",
+        "file_sha256": "0fafdf57fe4eccb91cf48e84b4a5136b579a3c2e05fbeeffa4bfc899767b045a",
+        "declared_digest": "c0806564e34a7d46ba8d5aa03d0810a4e4a5f802b16fcec1c34b296c53ca38ae",
+        "canonical_digest": "c0806564e34a7d46ba8d5aa03d0810a4e4a5f802b16fcec1c34b296c53ca38ae"
+      }
+    },
+    {
+      "name": "scope_hold_adjudication",
+      "ok": true,
+      "detail": {
+        "prior_scope_class": "NOT_IN_TRACK2_SCOPE",
+        "hold_id": "OH-07",
+        "hold_reason": "Blocked by open typed hold OH-07: HQMCF gates / IR4 bridge / QF labels; no closure evidence supplied.",
+        "fixture_integrity_ok": true,
+        "counts_as_pass": false
+      }
+    }
+  ],
+  "evidence_paths": [
+    "acceptance/fixtures/AC-E12-R044.json",
+    "../AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/track2-house-full-2026-12-29/acceptance/OPEN-HOLD-DISPOSITIONS.json"
+  ]
+}

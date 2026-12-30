@@ -1,0 +1,80 @@
+{
+  "schema": "TICKET57-MUST-PASS-FREEZE/1",
+  "goal_id": "G-E12-ROUND2-TICKET57-2026-12-29",
+  "plan_id": "P-E12-ROUND2-TICKET57-R1",
+  "frozen_at_utc": "2026-12-29T15:15:00Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "host_authenticity_verified": false,
+  "change_policy": "ADD_ONLY_STRENGTHEN_NEVER_DELETE_AFTER_FREEZE",
+  "denominators": {
+    "g4_denominator": 4,
+    "g4_start_numerator": 2,
+    "g4_start_metric": "2/4 reference-only active from Owner amended acceptance; 2 excluded DESIGN_ONLY",
+    "formal_166_total": 166,
+    "formal_166_applicable_superset_prior": 35,
+    "formal_166_open_holds": 12,
+    "skeleton_threshold": "38/115",
+    "skeleton_threshold_decimal": 0.33043478260869565,
+    "skeleton_source_v3_raw": 115,
+    "skeleton_source_v3_effective_n": 83,
+    "new_batch_size": 24
+  },
+  "resource_policy": {
+    "token_budget": null,
+    "loop_round_cap": null,
+    "elapsed_stop": false,
+    "cost_only_record": true
+  },
+  "must_pass": [
+    {
+      "id": "M01",
+      "criterion": "開工原始對照＋九維簡表＋真值層核銷",
+      "minimum": "真值層檔案/摘要/源礦 digest 與存在性可重算；九維齊全且逐維附錨點；衍生層主張對照不上降 UNVERIFIED；衝突/supersede 登記。"
+    },
+    {
+      "id": "M02",
+      "criterion": "G4 補錨（只兩件；2/4 起記帳）",
+      "minimum": "先凍結強錨判準；只重評 permit_interception/effect_reconciliation；逐主張附原件定位＋逐字引文＋版本/雜湊＋推導活動＋責任者；structural/resolvability/semantic 三層＋第二席；名稱承接不得冒充動力學承接；補不到維持 DESIGN_ONLY＋typed trigger；禁止排除式全 MET。"
+    },
+    {
+      "id": "M03",
+      "criterion": "正式 166 逐件判定（真跑）",
+      "minimum": "166 列追溯表含 AC_ID/原文錨點/執行方法/證據路徑/結果/HOLD原因/重跑結果；PASS+FAIL+HOLD+NOT_RUN=166；35 條本地真跑收據；131 條逐條 HOLD/NOT_RUN 映射；12 OPEN_HOLD 逐條證據或 typed trigger；分母不縮；dry-run watermark 分帳；失敗件 RCA 修到過或真門 HOLD；不宣稱 SUNF 成立。"
+    },
+    {
+      "id": "M04",
+      "criterion": "骨架多樣性 additive 新批次",
+      "minimum": "新批次 additive、不回寫 v3；最常見骨架佔比 <38/115；mutation 全殺；洗牌全拒；effective_n 與覆蓋空格沿用結案口徑；分開報新/累計、骨架分布、Shannon、能力問題通過率；零覆蓋格分類；五欄語意對位不成立不計有效件；骨架下降不宣稱語意品質。"
+    },
+    {
+      "id": "M05",
+      "criterion": "卡18回寫包",
+      "minimum": "九門證據欄更新形狀＋watcher 確定性觸發事件清單；明標格證據更新≠九門齊備≠組裝授權；不自定門定義；不改 BOARD 檔案。"
+    },
+    {
+      "id": "M06",
+      "criterion": "第二席複核＋封存讀回＋共用帳",
+      "minimum": "whole-delivery fresh-context 審查 blocking 修到 0；含假綠/宣稱超標專項掃描；封存 readback＋restore 通過；共用收據帳原子 append＋讀回＋前綴不變；HANDOFF＋接受卡＋殘餘四欄位；成本只記錄。"
+    }
+  ],
+  "hard_guards": [
+    "WRITE_ONLY_NEW_DIR_AND_SHARED_RECEIPT_APPEND",
+    "NO_REWRITE_EXISTING_SEALED_BYTES",
+    "NO_REBUILD_AMBP",
+    "NO_REPRODUCE_SUPPLY_V3",
+    "NO_REDOWNLOAD_CORPUS",
+    "NO_RERUN_SHADOW_AS_FILL",
+    "NO_REDO_166_TRACEABILITY",
+    "NO_REOPEN_DUAL_PROMOTION",
+    "NO_RERUN_CARD17_CONSUMPTION",
+    "NO_BASELINE_V1_1_INTO_KAF_BODY",
+    "NO_RUNTIME_DUAL_PROMOTION",
+    "NO_SUNF_ASSEMBLY",
+    "NO_ENFORCE",
+    "NO_ACC2_GEN2",
+    "NO_REAL_SPEND",
+    "NO_PUBLICATION_OR_PUSH",
+    "NO_OWNER_SIGNATURE_SUBSTITUTION"
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "schema": "TICKET57-AC166-FORMAL-RECEIPT/1",
+  "run_id": "T57-FORMAL-166-2026-12-29",
+  "generated_at_utc": "2026-12-29T16:54:06.113074Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "watermark": "FORMAL_TICKET57_2026-12-29",
+  "execution_mode": "FORMAL_LOCAL_TRACK2_SCOPED_TEST_RUN",
+  "dryrun_reused": false,
+  "qualification_claimed": false,
+  "ac_id": "AC-E12-R041",
+  "requirement_id": "AMBP-E12-R041",
+  "test_id": "T57-AC-013",
+  "prior_scope_class": "TRACK2_APPLICABLE",
+  "track2_applicable_prior_freeze": true,
+  "fixture_ref": "acceptance/fixtures/AC-E12-R041.json",
+  "fixture_file_sha256": "9a7df1129d8831ffba9d3d85025ee8e52e6648d770164af03e901532b2931a2b",
+  "fixture_digest_declared": "f43484f1a6e146e472411cfae9aea439984af5343af18eb42c038b0afa824424",
+  "fixture_canonical_digest_recomputed": "f43484f1a6e146e472411cfae9aea439984af5343af18eb42c038b0afa824424",
+  "source_locator": "global-integration-audit-2026-12-25/deliverables/remediation/requirements_remediated.json#/requirements/REQ-GAUD-007",
+  "required_positive_outcome": "補丁需求 REQ-GAUD-007 有 requirement→WP→acceptance→oracle→rollback 全鏈、negative test 與 regression receipt。；上游 criterion=deterministic gate tests reject destructive mutations",
+  "oracle": "REQ-GAUD-007::requirement-WP-AC-oracle-regression; fixture=AC-E12-R041; missing link or NOT_RUN => HOLD.; subject_statement=四軸、IR4、Navigator、AFC、Maturity、Registry/Effect ledger 等硬 gate 需有正反例並真實執行。; negatives=4",
+  "oracle_sha256": "b4951816b5f52f9d619965f0c5fed6f5f43b7fbe57eaa332fe1ef87c5e0cd0bb",
+  "negative_controls": [
+    "TRACEABILITY_LINK_MISSING",
+    "REQUIREMENT_NOT_VERBATIM",
+    "REGRESSION_NOT_RUN",
+    "CLAIM_UPGRADE_REJECTED"
+  ],
+  "execution_method": "FORMAL_LOCAL_TRACK2_SCOPED_TEST:T57-AC-013",
+  "result": "PASS",
+  "hold_reason": "",
+  "rerun_result": "PASS_FIRST_FORMAL_RUN:2026-12-29T16:54:06.113074Z",
+  "checks": [
+    {
+      "name": "T57-AC-013",
+      "ok": true,
+      "detail": {
+        "requirement": "REQ-GAUD-007",
+        "wp": "KAF-W05,KAF-W06,KAF-W07",
+        "oracle_rollback_present": true,
+        "negative_regression_receipt": true
+      }
+    }
+  ],
+  "evidence_paths": [
+    "../AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/ambp-full-reaudit-2026-12-26/deliverables/AMBP_REQUIREMENT_TRACEABILITY.tsv",
+    "skeleton/MUTATION-REPORT.json"
+  ]
+}

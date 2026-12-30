@@ -1,0 +1,57 @@
+{
+  "schema": "TICKET57-AC166-FORMAL-RECEIPT/1",
+  "run_id": "T57-FORMAL-166-2026-12-29",
+  "generated_at_utc": "2026-12-29T16:54:06.113074Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "watermark": "FORMAL_TICKET57_2026-12-29",
+  "execution_mode": "FORMAL_LOCAL_TRACK2_SCOPED_TEST_RUN",
+  "dryrun_reused": false,
+  "qualification_claimed": false,
+  "ac_id": "AC-E12-R032",
+  "requirement_id": "AMBP-E12-R032",
+  "test_id": "T57-AC-010",
+  "prior_scope_class": "TRACK2_APPLICABLE",
+  "track2_applicable_prior_freeze": true,
+  "fixture_ref": "acceptance/fixtures/AC-E12-R032.json",
+  "fixture_file_sha256": "a579ddcd2ffc535618b54a957cede57500802022bb1545c156cfe6f79f4b4298",
+  "fixture_digest_declared": "e831079cc2bfc95a350c9add310b365cd5fc3b39219f517787ec3d8d22dafeac",
+  "fixture_canonical_digest_recomputed": "e831079cc2bfc95a350c9add310b365cd5fc3b39219f517787ec3d8d22dafeac",
+  "source_locator": "source/E12-CRE V2.0 x E12-KAF_討論.md；source/SUNF-VNMCE V2.0-HMGF_討論.md；AES_CKRS_LOOP_GLOBAL_UPGRADE_2026-12-23/deliverables/exports/CANONICAL_PLAN_E12_SUNF_V2_UPGRADED.md",
+  "required_positive_outcome": "所有缺口進入 CR/HOLD register；Owner/K0/Oracle/名冊/權利/schema/qualification 未關閉前，正式產品與 release 一律 HOLD／FAIL-CLOSED。；驗收：strict contract/正例/缺欄/錯型/越權負例成立，未實作前 NOT_RUN。",
+  "oracle": "AMBP-E12-R032::contract-conformance + negative-control-errors(MISSING_REQUIRED_FIELD::所有缺口進入 契約負例, TYPE_INVALID::CR 契約負例, UNKNOWN_FIELD::HOLD 契約負例); fixture=AC-E12-R032; raw PASS only.; subject_statement=所有缺口進入 CR/HOLD register；Owner/K0/Oracle/名冊/權利/schema/qualification 未關閉前，正式產品與 release 一律 HOLD／FAIL-CLOSED。; negatives=5",
+  "oracle_sha256": "7c8fe5ef6ea66ac8a1a7bfac81fe08d09b61940c9cf5cb183196eec4f6ba7338",
+  "negative_controls": [
+    "MISSING_REQUIRED_FIELD",
+    "TYPE_INVALID",
+    "UNKNOWN_FIELD",
+    "CLAIM_UPGRADE_REJECTED",
+    "AUTHORITY_WRITER_REJECTED"
+  ],
+  "execution_method": "FORMAL_LOCAL_TRACK2_SCOPED_TEST:T57-AC-010",
+  "result": "PASS",
+  "hold_reason": "",
+  "rerun_result": "PASS_FIRST_FORMAL_RUN:2026-12-29T16:54:06.113074Z",
+  "checks": [
+    {
+      "name": "T57-AC-010",
+      "ok": true,
+      "detail": {
+        "open_holds": 12,
+        "closed": 0,
+        "owner_acceptance": "PENDING_OWNER",
+        "release_claim": false,
+        "negative_probes": [
+          {
+            "name": "release_claim",
+            "rejected": true
+          }
+        ]
+      }
+    }
+  ],
+  "evidence_paths": [
+    "acceptance/OPEN-HOLD-DISPOSITIONS-V2.json",
+    "control/GOAL_CARD.json"
+  ]
+}

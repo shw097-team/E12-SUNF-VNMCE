@@ -1,0 +1,60 @@
+{
+  "schema": "TICKET57-AC166-FORMAL-RECEIPT/1",
+  "run_id": "T57-FORMAL-166-2026-12-29",
+  "generated_at_utc": "2026-12-29T16:54:06.113074Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "watermark": "FORMAL_TICKET57_2026-12-29",
+  "execution_mode": "FORMAL_LOCAL_TRACK2_SCOPED_TEST_RUN",
+  "dryrun_reused": false,
+  "qualification_claimed": false,
+  "ac_id": "AC-E12-R058",
+  "requirement_id": "AMBP-E12-R058",
+  "test_id": "T57-PRODUCT-R058",
+  "prior_scope_class": "NOT_IN_TRACK2_SCOPE",
+  "track2_applicable_prior_freeze": false,
+  "fixture_ref": "acceptance/fixtures/AC-E12-R058.json",
+  "fixture_file_sha256": "7adb15aca3f27366e5563082ad8dad811f7a4eec3a4d226f5a95d7baea37ad39",
+  "fixture_digest_declared": "75fb02185fa0278eb1a3733ec5dda408ee15861653e50a76949beca908753bfa",
+  "fixture_canonical_digest_recomputed": "75fb02185fa0278eb1a3733ec5dda408ee15861653e50a76949beca908753bfa",
+  "source_locator": "E12 v2 remediation annex R-E12-08; E12_v2_REMEDIATION_ANNEX.md::R-E12-08",
+  "required_positive_outcome": "各決策缺前置、UNREVIEWED 計覆蓋、決策生成 grant 全部拒絕。",
+  "oracle": "AMBP-E12-R058::Annex R-E12-08 executable contract check TEST-AC-E12-R058; verify exact fields/enums/state transitions and all listed negative controls.; fixture=AC-E12-R058; required raw receipt digest match.; subject_statement=[R-E12-08] Engineering Navigator decisions and span dispositions：decision 六值與 span_dispositions 五值分欄；REUSE 需合格 current-scope assets，ADAPT 需 adapter_version/scope，COMPOSE 需 constraint_ref，EXTEND 需 gap_ref+negative evidence，RESEARCH 需 evidence_refs 且 selected_assets 空，REJECT 需 reject_reason；UNREVIEWED 不計覆蓋；決策不授權。; negatives=3",
+  "oracle_sha256": "827edcd7ce0003775140c3d75f63fac9ccec6ca347d16d272609179f9e07349e",
+  "negative_controls": [
+    "NAVIGATOR_PRECONDITION_MISSING",
+    "UNREVIEWED_COUNTED",
+    "NAVIGATOR_GRANT_FORBIDDEN"
+  ],
+  "execution_method": "ADJUDICATED_PRODUCT_SCOPE_NOT_RUN",
+  "result": "NOT_RUN",
+  "hold_reason": "Prior non-Track2-scope product clause; no executable harness in this TEST_ENV_ONLY ticket; retained in 166 denominator and not counted PASS.",
+  "rerun_result": "NO_RERUN_NO_EXECUTABLE_SCOPE",
+  "checks": [
+    {
+      "name": "fixture_integrity",
+      "ok": true,
+      "detail": {
+        "fixture_ref": "acceptance/fixtures/AC-E12-R058.json",
+        "file_sha256": "7adb15aca3f27366e5563082ad8dad811f7a4eec3a4d226f5a95d7baea37ad39",
+        "declared_digest": "75fb02185fa0278eb1a3733ec5dda408ee15861653e50a76949beca908753bfa",
+        "canonical_digest": "75fb02185fa0278eb1a3733ec5dda408ee15861653e50a76949beca908753bfa"
+      }
+    },
+    {
+      "name": "scope_hold_adjudication",
+      "ok": true,
+      "detail": {
+        "prior_scope_class": "NOT_IN_TRACK2_SCOPE",
+        "hold_id": null,
+        "hold_reason": "Prior non-Track2-scope product clause; no executable harness in this TEST_ENV_ONLY ticket; retained in 166 denominator and not counted PASS.",
+        "fixture_integrity_ok": true,
+        "counts_as_pass": false
+      }
+    }
+  ],
+  "evidence_paths": [
+    "acceptance/fixtures/AC-E12-R058.json",
+    "../AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/track2-house-full-2026-12-29/acceptance/OPEN-HOLD-DISPOSITIONS.json"
+  ]
+}

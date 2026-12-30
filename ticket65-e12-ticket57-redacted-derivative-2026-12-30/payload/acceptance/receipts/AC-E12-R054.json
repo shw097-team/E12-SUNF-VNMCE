@@ -1,0 +1,60 @@
+{
+  "schema": "TICKET57-AC166-FORMAL-RECEIPT/1",
+  "run_id": "T57-FORMAL-166-2026-12-29",
+  "generated_at_utc": "2026-12-29T16:54:06.113074Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "watermark": "FORMAL_TICKET57_2026-12-29",
+  "execution_mode": "FORMAL_LOCAL_TRACK2_SCOPED_TEST_RUN",
+  "dryrun_reused": false,
+  "qualification_claimed": false,
+  "ac_id": "AC-E12-R054",
+  "requirement_id": "AMBP-E12-R054",
+  "test_id": "T57-PRODUCT-R054",
+  "prior_scope_class": "NOT_IN_TRACK2_SCOPE",
+  "track2_applicable_prior_freeze": false,
+  "fixture_ref": "acceptance/fixtures/AC-E12-R054.json",
+  "fixture_file_sha256": "5ed7b85d63fb3697ee7e9f9b73472d9dbf4018ac7d9db4dbdd9999f200c74d72",
+  "fixture_digest_declared": "b39342a3f6ca11f6ac9a4b009a3469cfe117bd786973022c77cac76a6d3cd43c",
+  "fixture_canonical_digest_recomputed": "b39342a3f6ca11f6ac9a4b009a3469cfe117bd786973022c77cac76a6d3cd43c",
+  "source_locator": "E12 v2 remediation annex R-E12-04; E12_v2_REMEDIATION_ANNEX.md::R-E12-04",
+  "required_positive_outcome": "缺任何 digest/readback/reconcile、UNKNOWN 重試、二次重試、same key 異 payload/scope 全部拒絕。",
+  "oracle": "AMBP-E12-R054::Annex R-E12-04 executable contract check TEST-AC-E12-R054; verify exact fields/enums/state transitions and all listed negative controls.; fixture=AC-E12-R054; required raw receipt digest match.; subject_statement=[R-E12-04] EffectIntent/Attempt/Receipt v2：EffectIntent 需 mission/effect/attempt/idempotency/handoff/aes_manifest/grant/lease/fencing/receiver/payload/scope digests、scope{scope_id,targets,may_effect}；Attempt state∈IN_FLIGHT|APPLIED|NOT_APPLIED|UNKNOWN|RECONCILED|SAFE_HOLD，retry 0-1；Receipt 必填 provider/readback/observed digest/time/reconcile/idempotency/payload/scope/grant/aes_effect；APPLIED 需讀回 triple；UNKNOWN 只 SAFE_HOLD/RECONCILE 且 retry=0；attempt2 只 SAFE_HOLD。; negatives=3",
+  "oracle_sha256": "0369e771ff9731e223548ee713dc53be1f6bf3256356f6423b14fd1b132a43fc",
+  "negative_controls": [
+    "EFFECT_FIELD_MISSING",
+    "UNKNOWN_RETRY_FORBIDDEN",
+    "IDEMPOTENCY_COLLISION"
+  ],
+  "execution_method": "ADJUDICATED_PRODUCT_SCOPE_HOLD_OH-02",
+  "result": "HOLD",
+  "hold_reason": "Blocked by open typed hold OH-02: RUNTIME_EFFECT authority supersession / AES-EAG/IAG adoption; no closure evidence supplied.",
+  "rerun_result": "NO_RERUN_HOLD_TYPED_TRIGGER",
+  "checks": [
+    {
+      "name": "fixture_integrity",
+      "ok": true,
+      "detail": {
+        "fixture_ref": "acceptance/fixtures/AC-E12-R054.json",
+        "file_sha256": "5ed7b85d63fb3697ee7e9f9b73472d9dbf4018ac7d9db4dbdd9999f200c74d72",
+        "declared_digest": "b39342a3f6ca11f6ac9a4b009a3469cfe117bd786973022c77cac76a6d3cd43c",
+        "canonical_digest": "b39342a3f6ca11f6ac9a4b009a3469cfe117bd786973022c77cac76a6d3cd43c"
+      }
+    },
+    {
+      "name": "scope_hold_adjudication",
+      "ok": true,
+      "detail": {
+        "prior_scope_class": "NOT_IN_TRACK2_SCOPE",
+        "hold_id": "OH-02",
+        "hold_reason": "Blocked by open typed hold OH-02: RUNTIME_EFFECT authority supersession / AES-EAG/IAG adoption; no closure evidence supplied.",
+        "fixture_integrity_ok": true,
+        "counts_as_pass": false
+      }
+    }
+  ],
+  "evidence_paths": [
+    "acceptance/fixtures/AC-E12-R054.json",
+    "../AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/track2-house-full-2026-12-29/acceptance/OPEN-HOLD-DISPOSITIONS.json"
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "schema": "TICKET57-AC166-FORMAL-RECEIPT/1",
+  "run_id": "T57-FORMAL-166-2026-12-29",
+  "generated_at_utc": "2026-12-29T16:54:06.113074Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "watermark": "FORMAL_TICKET57_2026-12-29",
+  "execution_mode": "FORMAL_LOCAL_TRACK2_SCOPED_TEST_RUN",
+  "dryrun_reused": false,
+  "qualification_claimed": false,
+  "ac_id": "AC-SUNF-R076",
+  "requirement_id": "AMBP-SUNF-R076",
+  "test_id": "T57-PRODUCT-R076",
+  "prior_scope_class": "NOT_IN_TRACK2_SCOPE",
+  "track2_applicable_prior_freeze": false,
+  "fixture_ref": "acceptance/fixtures/AC-SUNF-R076.json",
+  "fixture_file_sha256": "a9fe6881274cdd8987ebe316d25cbb6203a1bdb7f225edc17bf55d7dcbfece4f",
+  "fixture_digest_declared": "fcd2c364b5df091c4cbdcc9ef4f55e8d590a5d12d8e14078eebddaa8a6872882",
+  "fixture_canonical_digest_recomputed": "fcd2c364b5df091c4cbdcc9ef4f55e8d590a5d12d8e14078eebddaa8a6872882",
+  "source_locator": "SUNF v4 remediation annex A10; SUNF_v4_REMEDIATION_ANNEX.md::A10",
+  "required_positive_outcome": "QF01-08 唯一映射、無 QF09、未授權治理/觀測不得越權。",
+  "oracle": "AMBP-SUNF-R076::Annex A10 executable contract check TEST-AC-SUNF-R076; verify required fields/enums/state transitions and all listed negative controls.; fixture=AC-SUNF-R076; required raw receipt digest match.; subject_statement=[A10] QF01-QF08 functional families：QF01 分解、QF02 正向、QF03 耦合、QF04 資源/飛輪、QF05 搜尋、QF06 控制/治理、QF07 觀測/重建、QF08 逆向固定；共享狀態按需調用，不是八個永久 Agent/控制器；QF09 不存在；HQMCF 維持 FAIL-CLOSED。; negatives=3",
+  "oracle_sha256": "df8d2a1e581c040c21030adefb8ba4ec1f843c80d2ec3dd2d85e486aea3b2f35",
+  "negative_controls": [
+    "QF_ID_OUT_OF_RANGE",
+    "PERMANENT_AGENT_CREATED",
+    "HQMCF_PREMATURE_PASS"
+  ],
+  "execution_method": "ADJUDICATED_PRODUCT_SCOPE_HOLD_OH-07",
+  "result": "HOLD",
+  "hold_reason": "Blocked by open typed hold OH-07: HQMCF gates / IR4 bridge / QF labels; no closure evidence supplied.",
+  "rerun_result": "NO_RERUN_HOLD_TYPED_TRIGGER",
+  "checks": [
+    {
+      "name": "fixture_integrity",
+      "ok": true,
+      "detail": {
+        "fixture_ref": "acceptance/fixtures/AC-SUNF-R076.json",
+        "file_sha256": "a9fe6881274cdd8987ebe316d25cbb6203a1bdb7f225edc17bf55d7dcbfece4f",
+        "declared_digest": "fcd2c364b5df091c4cbdcc9ef4f55e8d590a5d12d8e14078eebddaa8a6872882",
+        "canonical_digest": "fcd2c364b5df091c4cbdcc9ef4f55e8d590a5d12d8e14078eebddaa8a6872882"
+      }
+    },
+    {
+      "name": "scope_hold_adjudication",
+      "ok": true,
+      "detail": {
+        "prior_scope_class": "NOT_IN_TRACK2_SCOPE",
+        "hold_id": "OH-07",
+        "hold_reason": "Blocked by open typed hold OH-07: HQMCF gates / IR4 bridge / QF labels; no closure evidence supplied.",
+        "fixture_integrity_ok": true,
+        "counts_as_pass": false
+      }
+    }
+  ],
+  "evidence_paths": [
+    "acceptance/fixtures/AC-SUNF-R076.json",
+    "../AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/track2-house-full-2026-12-29/acceptance/OPEN-HOLD-DISPOSITIONS.json"
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "schema": "TICKET57-AC166-FORMAL-RECEIPT/1",
+  "run_id": "T57-FORMAL-166-2026-12-29",
+  "generated_at_utc": "2026-12-29T16:54:06.113074Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "watermark": "FORMAL_TICKET57_2026-12-29",
+  "execution_mode": "FORMAL_LOCAL_TRACK2_SCOPED_TEST_RUN",
+  "dryrun_reused": false,
+  "qualification_claimed": false,
+  "ac_id": "AC-SUNF-R018",
+  "requirement_id": "AMBP-SUNF-R018",
+  "test_id": "T57-AC-022",
+  "prior_scope_class": "TRACK2_APPLICABLE",
+  "track2_applicable_prior_freeze": true,
+  "fixture_ref": "acceptance/fixtures/AC-SUNF-R018.json",
+  "fixture_file_sha256": "6c236d1e718960f21345ea783744ce9e3c236dfa2cec240571ec6d628f1a32ee",
+  "fixture_digest_declared": "0122183e8ede482c67d72a9d73051107cc4a8d5f3097e0234eab42744ef0e2da",
+  "fixture_canonical_digest_recomputed": "0122183e8ede482c67d72a9d73051107cc4a8d5f3097e0234eab42744ef0e2da",
+  "source_locator": "SUNF v4 §9.2 / remediation/sunf-24-invariant-traceability.json#/invariants/INV-02",
+  "required_positive_outcome": "INV-02 有 deterministic gate、正例與反例，且遵守原狀態 PARTIAL_LOCAL_GATE 的 claim ceiling。",
+  "oracle": "AMBP-SUNF-R018::Execute deterministic invariant gate 'SourceSpan/Evidence axes + manifest recompute'; positive=accept, all negative mutations=reject; raw result must exist.; fixture=AC-SUNF-R018; required raw receipt digest match.; subject_statement=不變量 INV-02「表示不等於外部事實」必須由 SUNF-VNMCE/SUNDF + CKRS evidence 強制；gate=SourceSpan/Evidence axes + manifest recompute；原 traceability status=PARTIAL_LOCAL_GATE，不得把 local gate 當 runtime qualification。; negatives=4",
+  "oracle_sha256": "f13ee79131e45585d24ab6a9b14bb1409bc717a18911b3b0b76a124840cce0c8",
+  "negative_controls": [
+    "GATE_SKIPPED_REJECTED",
+    "HARD_CONSTRAINT_COMPENSATED",
+    "STALE_RECEIPT_REJECTED",
+    "CLAIM_UPGRADE_REJECTED"
+  ],
+  "execution_method": "FORMAL_LOCAL_TRACK2_SCOPED_TEST:T57-AC-022",
+  "result": "PASS",
+  "hold_reason": "",
+  "rerun_result": "PASS_FIRST_FORMAL_RUN:2026-12-29T16:54:06.113074Z",
+  "checks": [
+    {
+      "name": "T57-AC-022",
+      "ok": true,
+      "detail": {
+        "quote_mutations_killed": true,
+        "representation_not_fact": true,
+        "claim_ceiling": "DESIGN_ONLY"
+      }
+    }
+  ],
+  "evidence_paths": [
+    "skeleton/MUTATION-REPORT.json",
+    "skeleton/NEW-ADDITIVE-SUPPLY-MANIFEST.json"
+  ]
+}

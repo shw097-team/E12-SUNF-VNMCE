@@ -1,0 +1,60 @@
+{
+  "schema": "TICKET57-AC166-FORMAL-RECEIPT/1",
+  "run_id": "T57-FORMAL-166-2026-12-29",
+  "generated_at_utc": "2026-12-29T16:54:06.113074Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "watermark": "FORMAL_TICKET57_2026-12-29",
+  "execution_mode": "FORMAL_LOCAL_TRACK2_SCOPED_TEST_RUN",
+  "dryrun_reused": false,
+  "qualification_claimed": false,
+  "ac_id": "AC-E12-R064",
+  "requirement_id": "AMBP-E12-R064",
+  "test_id": "T57-PRODUCT-R064",
+  "prior_scope_class": "NOT_IN_TRACK2_SCOPE",
+  "track2_applicable_prior_freeze": false,
+  "fixture_ref": "acceptance/fixtures/AC-E12-R064.json",
+  "fixture_file_sha256": "f80f42666d030201eb558816da1c081c9ee28615f386a138b05ca1bff8e89d4e",
+  "fixture_digest_declared": "ee9307e7ccd72d853455827d4809b6252edf198072ea07015e5478b5f0414f9f",
+  "fixture_canonical_digest_recomputed": "ee9307e7ccd72d853455827d4809b6252edf198072ea07015e5478b5f0414f9f",
+  "source_locator": "E12 v2 remediation annex R-E12-14; E12_v2_REMEDIATION_ANNEX.md::R-E12-14",
+  "required_positive_outcome": "把 AIKD 當 ML 訓練、缺三分母/NRTV、第二蒸餾引擎或宣稱 PASS 均拒絕。",
+  "oracle": "AMBP-E12-R064::Annex R-E12-14 executable contract check TEST-AC-E12-R064; verify exact fields/enums/state transitions and all listed negative controls.; fixture=AC-E12-R064; required raw receipt digest match.; subject_statement=[R-E12-14] CKRS AIKD document-distillation：AIKD 方法層含 aikd-preview/evaluate/replacement-check、批次 4MiB/256/128、12-slot、三分母 source/intent/body 與 NRTV/Replacement Gate；只蒸餾文件知識，不改模型權重、不取代原文、不做 ML 訓練；未實跑/未證即候選 HOLD，不建第二引擎。; negatives=3",
+  "oracle_sha256": "300ceecdcbedae9d7b15f000645d94847cffb8842bd6c0aa84d84e3c7e64b917",
+  "negative_controls": [
+    "AIKD_SCOPE_VIOLATION",
+    "AIKD_DENOMINATOR_MISSING",
+    "AIKD_UNVERIFIED_PASS"
+  ],
+  "execution_method": "ADJUDICATED_PRODUCT_SCOPE_NOT_RUN",
+  "result": "NOT_RUN",
+  "hold_reason": "Prior non-Track2-scope product clause; no executable harness in this TEST_ENV_ONLY ticket; retained in 166 denominator and not counted PASS.",
+  "rerun_result": "NO_RERUN_NO_EXECUTABLE_SCOPE",
+  "checks": [
+    {
+      "name": "fixture_integrity",
+      "ok": true,
+      "detail": {
+        "fixture_ref": "acceptance/fixtures/AC-E12-R064.json",
+        "file_sha256": "f80f42666d030201eb558816da1c081c9ee28615f386a138b05ca1bff8e89d4e",
+        "declared_digest": "ee9307e7ccd72d853455827d4809b6252edf198072ea07015e5478b5f0414f9f",
+        "canonical_digest": "ee9307e7ccd72d853455827d4809b6252edf198072ea07015e5478b5f0414f9f"
+      }
+    },
+    {
+      "name": "scope_hold_adjudication",
+      "ok": true,
+      "detail": {
+        "prior_scope_class": "NOT_IN_TRACK2_SCOPE",
+        "hold_id": null,
+        "hold_reason": "Prior non-Track2-scope product clause; no executable harness in this TEST_ENV_ONLY ticket; retained in 166 denominator and not counted PASS.",
+        "fixture_integrity_ok": true,
+        "counts_as_pass": false
+      }
+    }
+  ],
+  "evidence_paths": [
+    "acceptance/fixtures/AC-E12-R064.json",
+    "../AES_CKRS_LOOP_E12_CRE_KAF_BLUEPRINT_2026-12-25/track2-house-full-2026-12-29/acceptance/OPEN-HOLD-DISPOSITIONS.json"
+  ]
+}

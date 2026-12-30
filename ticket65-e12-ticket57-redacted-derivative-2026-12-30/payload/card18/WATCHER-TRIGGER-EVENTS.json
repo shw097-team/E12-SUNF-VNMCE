@@ -1,0 +1,1567 @@
+{
+  "baseline_keys_not_compared": {
+    "baseline_keys_compared_by_compare_trigger_baselines": [
+      "ambp_docs",
+      "card5_full_enforce_enabled",
+      "deferral",
+      "formal_166_state",
+      "g4",
+      "label_state",
+      "open_holds",
+      "owner_dual_decision",
+      "request_package",
+      "review_seal_mismatch",
+      "soak_scaffold",
+      "track3_consumer_manifest"
+    ],
+    "baseline_keys_not_compared": [
+      "card5_effective_state"
+    ],
+    "method": "以 harness 原始碼的 compare_trigger_baselines 函式本文為準，逐一檢查 13 個 baseline 頂層 key 是否出現在該函式內（純字串存在檢查，不執行 harness）。",
+    "note": "card5_effective_state 存在於 baseline 但 compare_trigger_baselines 從未比較；T18-FULL-ENFORCE 只看 card5_full_enforce_enabled 的 False→True 單向轉移。"
+  },
+  "baseline_snapshot_summary": {
+    "current_state_baseline": {
+      "key_canonical_sha256": {
+        "ambp_docs": "642ed81be9b65970d49ab6ba0144b3335d0ce0cfbea779a4e387561415f7c31e",
+        "card5_effective_state": "f448c23e17e053bf24733b48945f704897bc39ff5a172fe4d8a9d1c09f218cae",
+        "card5_full_enforce_enabled": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+        "deferral": "90b6d7d6485ecf94f19f07b8560bb6f188dc6ac6bcda26a7db5bddf67012f31e",
+        "formal_166_state": "d0e1f901e21f76f42c7d2f0ada5f3999f289ab1531257719654cbe71baee99af",
+        "g4": "2d7a738a8f36883b7d6265c3e2945e302edb741516a988edd7bfe3ebe24c2ad5",
+        "label_state": "d1f13df00a243be9cccf703bc7b9f1a52ecc888fd8a9e28bdf1e9cef65002624",
+        "open_holds": "26742a694691b0240d7c358a03ae013e5ebc9e8f6046f99f6d6a2fbe0bdd33bd",
+        "owner_dual_decision": "ec53bd080b91ee9a33f70ee01ca96e3ef74734dbaa84f6345432d6949fc4d91e",
+        "request_package": "268aa6ecc98492d3dd77636a750ce08c45433cf7741122b2052ad29f72158d5d",
+        "review_seal_mismatch": "1282d399a3c242a9cdbb4f8d9ff4b400a4ffa7ce537fb132707ad0c720105d2d",
+        "soak_scaffold": "36c7f62d576eb50d801afc13bb1c84f24fcf50cb1e5e0cde64349952b2e19ae4",
+        "track3_consumer_manifest": "5e211ce81050e0b50a6b3e8ef57085e60075b386b1f6da53396f6f7a213e69c1"
+      },
+      "key_count": 13,
+      "keys": [
+        "ambp_docs",
+        "card5_effective_state",
+        "card5_full_enforce_enabled",
+        "deferral",
+        "formal_166_state",
+        "g4",
+        "label_state",
+        "open_holds",
+        "owner_dual_decision",
+        "request_package",
+        "review_seal_mismatch",
+        "soak_scaffold",
+        "track3_consumer_manifest"
+      ],
+      "matches_pinned_13_keys": true,
+      "path": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\BOARD-STANDING-AUTH-2026-12-29\\state\\card18-trigger-baseline.json",
+      "sha256": "7cfdfff1de77e18be1985bee2771fcc28afaf26d1a2478a03de720d92dae3bce",
+      "values": {
+        "ambp_docs": {
+          "AMBP-2": [],
+          "AMBP-3": []
+        },
+        "card5_effective_state": "DOWNGRADED_WAITING_MILESTONE_PETITION",
+        "card5_full_enforce_enabled": false,
+        "deferral": {
+          "sha256": "74bf78d333f358ad1ae3af3aabb60e39d58985b90308bb2d21840f01f77dff22",
+          "summary": {
+            "blocking": false,
+            "cells_total": 4,
+            "closed_by_evidence": 3,
+            "false_closure_count": 0,
+            "note": "P-D10 is deliberately not closed because full body is isolated/not acquired; this is an updated typed trigger, not a fake closure. OH-05 remains open.",
+            "typed_deferral_updated_open": 1,
+            "unprocessed": 0
+          }
+        },
+        "formal_166_state": {
+          "acceptance/AC-166-FORMAL-RECEIPTS.json": null,
+          "acceptance/AC-166-TRACEABILITY-FULL.json": "8cc7df5d4e16a9b750c8fa5c529c62ded747ec87436393716a4409bdfe7b19c5",
+          "acceptance/DRYRUN-RECEIPTS.json": "aa4c19c2f142a35d9d54f5d9e20baf04754699826d32d295267dbb2820b63ff4",
+          "acceptance/FORMAL-AC-166-RESULTS.json": null,
+          "acceptance/FORMAL-EXECUTION-RECEIPTS.json": null
+        },
+        "g4": {
+          "sha256": "f2a4bee28f79541e5d141d73c5fd9017f6067e21f1e1184e91a702e3f39d601b",
+          "summary": {
+            "all_met": null,
+            "dual_promotion_allowed_any": null,
+            "no_strong_anchor": null,
+            "strong_anchor_reference_only": null
+          }
+        },
+        "label_state": {
+          "exists": true,
+          "expires_at_utc": "2027-01-28T08:54:44.549663Z",
+          "promotion_active": true,
+          "sha256": "ad766106bdc4eb3931bc7ce3c28873cfdce88fc8524e193ed058589967c201ce",
+          "state": "REFERENCE_QUALIFIED_ACTIVE"
+        },
+        "open_holds": {
+          "closed_count": 0,
+          "count": 12,
+          "open_count": 12,
+          "sha256": "2fa4731499f21068b646cd81a2a5a1c0b577d2b19ead650cd2c7e7ac53e531fa"
+        },
+        "owner_dual_decision": {
+          "acceptance_sha256": "c3f05ad43423094d983c3bc5b9480d4103f7cd5fd2688c424409755e05b55ce0",
+          "label_state": "REFERENCE_QUALIFIED_ACTIVE",
+          "owner_acceptance": "ACCEPTED_AS_AMENDED_2026-12-29",
+          "promotion_applied": true,
+          "promotion_status": null
+        },
+        "request_package": {
+          "sha256": "4629aa48901405b5705e81d504404aa7af48d7a7aba0bdad782c08aa21190aff",
+          "status": null
+        },
+        "review_seal_mismatch": {
+          "mismatches": [],
+          "signature": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "soak_scaffold": {
+          "s3_actual_assembly_pass": false,
+          "s3_assembly_executed": false,
+          "scaffold_state_sha256": null,
+          "soak_complete": false,
+          "soak_next_checkpoint_utc": "2026-12-29T11:28:16Z",
+          "soak_sha256": "e7ea476eb53bb737c6357d1d068cbdb12359dbdf32bb52c3961d92d540e4eecc"
+        },
+        "track3_consumer_manifest": {
+          "baseline_pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+          "drift_sha256": "0706bc392151eb897f7db6eca25191b2c3c235a23af8e2b3201607e66b088dd9",
+          "external_consumer_events": 0,
+          "external_consumer_status": "NOBODY_USING_BASELINE_YET",
+          "supply_manifest_sha256": "92db40b087a211d2bd62c2fd205212c8785fd89461c58aa0290e7f739d81ed53",
+          "track3_handoff": {
+            "bytes": 2870,
+            "exists": true,
+            "path": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\TRACK3-BASELINE-V1.1-2026-12-28\\HANDOFF.md",
+            "sha256": "b095b33fa25e297dad0986bbaaf16bc947b4a07697c85074fbf6b843b22c3d5d"
+          }
+        }
+      }
+    },
+    "live_recompute_note": "本 builder 依規定不 import、不呼叫 BOARD harness（trigger_baseline() 未執行）；『此刻實況重算 vs 現行 baseline』是否會產生 trigger，未由本檔評估。",
+    "live_recompute_vs_current_baseline": "NOT_EVALUATED_BY_THIS_BUILDER",
+    "pack_baseline_snapshot": {
+      "compiled_at_utc": "2026-12-29T08:50:10Z",
+      "diff_details": {
+        "label_state": {
+          "current_state_baseline": {
+            "exists": true,
+            "expires_at_utc": "2027-01-28T08:54:44.549663Z",
+            "promotion_active": true,
+            "sha256": "ad766106bdc4eb3931bc7ce3c28873cfdce88fc8524e193ed058589967c201ce",
+            "state": "REFERENCE_QUALIFIED_ACTIVE"
+          },
+          "pack_baseline_snapshot": {
+            "exists": true,
+            "expires_at_utc": "2027-01-28T08:32:07.117574Z",
+            "promotion_active": true,
+            "sha256": "9e7ea66890431a7b8f1f51a5c515f9d658de5684f4ef7382d42af9012a3d4a11",
+            "state": "REFERENCE_QUALIFIED_ACTIVE"
+          }
+        },
+        "owner_dual_decision": {
+          "current_state_baseline": {
+            "acceptance_sha256": "c3f05ad43423094d983c3bc5b9480d4103f7cd5fd2688c424409755e05b55ce0",
+            "label_state": "REFERENCE_QUALIFIED_ACTIVE",
+            "owner_acceptance": "ACCEPTED_AS_AMENDED_2026-12-29",
+            "promotion_applied": true,
+            "promotion_status": null
+          },
+          "pack_baseline_snapshot": {
+            "acceptance_sha256": "766cbd9c14119ee32f10bb06e43597b0e6c5631f147e906e793e70d80045c842",
+            "label_state": "REFERENCE_QUALIFIED_ACTIVE",
+            "owner_acceptance": "ACCEPTED_AS_AMENDED_2026-12-29",
+            "promotion_applied": true,
+            "promotion_status": null
+          }
+        },
+        "review_seal_mismatch": {
+          "current_state_baseline": {
+            "mismatches": [],
+            "signature": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "pack_baseline_snapshot": {
+            "mismatches": [
+              {
+                "kind": "FAIL_CLOSED_RECEIPT_PRESENT",
+                "path": "state/FAIL-CLOSED-CARD5.json",
+                "sha256": "ae18cc0695fb9b0eaec9fcebdaf5b949c108d703b3d8da6aab5042a64e860e50"
+              }
+            ],
+            "signature": "04515e85a30d616ca6536c67da6e3b9f911173a3337450fba6b99a26705d9fa1"
+          }
+        },
+        "soak_scaffold": {
+          "current_state_baseline": {
+            "s3_actual_assembly_pass": false,
+            "s3_assembly_executed": false,
+            "scaffold_state_sha256": null,
+            "soak_complete": false,
+            "soak_next_checkpoint_utc": "2026-12-29T11:28:16Z",
+            "soak_sha256": "e7ea476eb53bb737c6357d1d068cbdb12359dbdf32bb52c3961d92d540e4eecc"
+          },
+          "pack_baseline_snapshot": {
+            "s3_actual_assembly_pass": false,
+            "s3_assembly_executed": false,
+            "scaffold_state_sha256": null,
+            "soak_complete": false,
+            "soak_next_checkpoint_utc": "2026-12-29T08:28:16Z",
+            "soak_sha256": "6ec3305480856144baf8ca253b3344365252db73150dc49e34299a61aae037ee"
+          }
+        }
+      },
+      "diff_keys_shared": [
+        "label_state",
+        "owner_dual_decision",
+        "review_seal_mismatch",
+        "soak_scaffold"
+      ],
+      "extra_keys_vs_current": [],
+      "key_count": 12,
+      "keys": [
+        "ambp_docs",
+        "card5_effective_state",
+        "card5_full_enforce_enabled",
+        "deferral",
+        "g4",
+        "label_state",
+        "open_holds",
+        "owner_dual_decision",
+        "request_package",
+        "review_seal_mismatch",
+        "soak_scaffold",
+        "track3_consumer_manifest"
+      ],
+      "missing_keys_vs_current": [
+        "formal_166_state"
+      ],
+      "path": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\BOARD-STANDING-AUTH-2026-12-29\\gates\\CARD18-PROPOSAL-PACK-CURRENT.json",
+      "sha256_of_pack_file": "6578472c87192161952e713c231efa55e2bda509f9b9c89c76c864b374e36603",
+      "stale_vs_current_state_baseline": true
+    },
+    "verdict": "BOARD pack 的 baseline_snapshot 是 2026-12-29T08:50:10Z 編譯當時的快照（12 keys，缺 ['formal_166_state']），在共用 key 上與現行 state/card18-trigger-baseline.json（13 keys）有 4 個不同：['label_state', 'owner_dual_decision', 'review_seal_mismatch', 'soak_scaffold']。pack 快照較舊，不得當作現行 baseline 或用來宣稱後續沒有觸發；以 state baseline 為準。"
+  },
+  "card": "CARD18",
+  "card5_scheduled_wrapper_distinction": {
+    "board_registry_binding_first_scheduled_heartbeat_observed": false,
+    "first_scheduled_heartbeat_observed": false,
+    "first_scheduled_heartbeat_observed_note": "BOARD monitoring/MONITOR-REGISTRY.json 對 W-CARD18-PROPOSAL-DAILY 的 scheduler_binding first_scheduled_heartbeat_observed=false（binding_note：automation ID registered; manual runner heartbeat verified; first scheduled tick still pending）；BOARD 自家心跳最新一筆 trigger_source=manual。CARD5 對照心跳的 trigger_source=scheduled 不能回填成 BOARD watcher 已由排程觸發的證據。",
+    "is_board_card18_trigger_recompile_watcher": false,
+    "is_evidence_of_board_recompile": false,
+    "is_evidence_of_board_trigger_detection": false,
+    "refs": [
+      {
+        "calls_detect_triggers": false,
+        "mentions_board_card18_proposal_module": false,
+        "mentions_triggers_state_jsonl": false,
+        "observed_facts": [
+          "run_card18(as_of, trigger_source, scheduler_task) 只讀 BOARD gates/CARD18-PROPOSAL-PACK-CURRENT.json 的 sha256（card18_pack_sha256）作為唯讀檢查",
+          "寫出的心跳 kind 為 CARD5_WATCHER_HEARTBEAT/1，落到 CARD5-GUARDRAIL-BINDING-2026-12-29/monitoring/heartbeats/W-CARD18-PROPOSAL-DAILY.jsonl 與 .latest.json",
+          "不 import、不呼叫 BOARD 的 card18_proposal（無 detect_triggers／compare_trigger_baselines／run_watch／build_proposal）"
+        ],
+        "path": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\CARD5-GUARDRAIL-BINDING-2026-12-29\\harness\\watcher_runner.py",
+        "sha256": "05361cb07b8e0826d656425ea2ebb0bd70d29c614d58b62a997f54cb14f4919f"
+      },
+      {
+        "invokes_board_harness": false,
+        "invokes_card5_watcher_runner": true,
+        "observed_facts": [
+          "設定環境變數 SWNF_SCHEDULER_TASK=SWNF-CARD5-W-CARD18-PROPOSAL-DAILY 後呼叫 CARD5 watcher_runner.py --watcher W-CARD18-PROPOSAL-DAILY --trigger-source scheduled",
+          "stdout/stderr 只導向 CARD5 自己的 state/scheduler-runs 日誌",
+          "呼叫的是 CARD5 watcher_runner.py，不是 BOARD harness/monitor.py"
+        ],
+        "path": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\CARD5-GUARDRAIL-BINDING-2026-12-29\\monitoring\\scheduled-wrappers\\run-W-CARD18-PROPOSAL-DAILY.ps1",
+        "sha256": "48933609534f529d4677b5cdf4851dc6ed643bd06cbfe08b84e16b07c307f524"
+      },
+      {
+        "note": "此檔即使 trigger_source=scheduled 且 checks.card18_pack_sha256 相符，仍只是 CARD5 心跳：它不含 BOARD watch/triggers 欄位，也不是 BOARD state/card18-trigger-events.jsonl 或 state/card18-proposal-state.json 的寫入來源。",
+        "observed_card18_pack_sha256": "6578472c87192161952e713c231efa55e2bda509f9b9c89c76c864b374e36603",
+        "observed_has_checks_watch": false,
+        "observed_has_triggers": false,
+        "observed_heartbeat_at_utc": "2026-12-29T10:43:57Z",
+        "observed_kind": "CARD5_WATCHER_HEARTBEAT",
+        "observed_scheduler_task": "SWNF-CARD5-W-CARD18-PROPOSAL-DAILY",
+        "observed_schema": "CARD5_WATCHER_HEARTBEAT/1",
+        "observed_trigger_source": "scheduled",
+        "observed_watcher_id": "W-CARD18-PROPOSAL-DAILY",
+        "path": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\CARD5-GUARDRAIL-BINDING-2026-12-29\\monitoring\\heartbeats\\W-CARD18-PROPOSAL-DAILY.latest.json",
+        "sha256": "e81a50d177779766c7deab9e97679f7ba8c0cbc893f21ef90d1e51b810da68e6"
+      }
+    ],
+    "role": "對照用唯讀參考：CARD5-GUARDRAIL-BINDING 的 W-CARD18-PROPOSAL-DAILY scheduled wrapper 只寫 CARD5_WATCHER_HEARTBEAT，不是 BOARD Card18 trigger/recompile watcher 的證據。",
+    "writes_board_state": false
+  },
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "digest": "sha256:f857b571256282ce34ffef75b291acb1572c19c12e33d38c3632c1a23a290ffe",
+  "digest_scope": {
+    "algorithm": "sha256",
+    "canonical_json": "json.dumps(obj, ensure_ascii=False, sort_keys=True, separators=(',', ':'))",
+    "format": "sha256:<64 lowercase hex>",
+    "input": "utf-8 bytes of canonical JSON of this document with the 'digest' key removed",
+    "recompute_recipe": "load JSON -> drop key 'digest' -> canonical JSON -> sha256 hex -> prefix with 'sha256:'"
+  },
+  "event_shapes": {
+    "heartbeat_checks_watch": {
+      "board_path": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\BOARD-STANDING-AUTH-2026-12-29\\monitoring\\heartbeats\\W-CARD18-PROPOSAL-DAILY.latest.json",
+      "observed_now": {
+        "action": "NO_TRIGGER",
+        "pack_digest": "sha256:13969bc06e95923486dfffb3277fc7bd2bb8a066043bb1ed9b8b3f7a24720382",
+        "triggers": []
+      },
+      "produced_by": "harness/monitor.py watch_card18() → record_heartbeat(... checks={'prior_freshness','lapsed_before_run','watch','proposal_state'})",
+      "watch_shape": {
+        "action": "NO_TRIGGER | RECOMPILED_ON_TRIGGER | INITIAL_BASELINE_ONLY",
+        "owner_submission_ready": "bool（僅 RECOMPILED_ON_TRIGGER 回傳時附帶）",
+        "pack_digest": "str or null（NO_TRIGGER 時取現有 pack digest；初始 baseline 時為新編 pack digest）",
+        "triggers": "list[{'trigger_id','detail'}]（RECOMPILED_ON_TRIGGER 時為 meaningful；NO_TRIGGER 時為 []）"
+      }
+    },
+    "pack_triggers_this_compile": {
+      "observed_now": {
+        "owner_submission_ready": false,
+        "triggered": false,
+        "triggers_this_compile": []
+      },
+      "shape": {
+        "owner_submission_ready": "bool = structurally_complete and triggered",
+        "triggered": "bool = bool(triggers)",
+        "triggers_this_compile": "list[{'trigger_id','detail'}]"
+      }
+    },
+    "proposal_state_last_triggers": {
+      "board_path": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\BOARD-STANDING-AUTH-2026-12-29\\state\\card18-proposal-state.json",
+      "observed_now": [],
+      "related_fields_observed": {
+        "last_compiled_at_utc": "2026-12-29T08:50:10Z",
+        "last_pack_digest": "sha256:13969bc06e95923486dfffb3277fc7bd2bb8a066043bb1ed9b8b3f7a24720382",
+        "owner_submission_ready": false,
+        "recompile_count": 4
+      },
+      "shape": {
+        "last_triggers": "list[str]（build_proposal 寫入 [t.get('trigger_id') for t in triggers]）"
+      }
+    },
+    "run_watch_actions": {
+      "INITIAL_BASELINE_ONLY": "{'action':'INITIAL_BASELINE_ONLY','triggers':[<T18-INITIAL_BASELINE>],'pack_digest':<新 digest>}（不 append 事件檔）",
+      "NO_TRIGGER": "{'action':'NO_TRIGGER','triggers':[],'pack_digest':<現有 pack digest>}（不 append 事件檔、不重編）",
+      "RECOMPILED_ON_TRIGGER": "{'action':'RECOMPILED_ON_TRIGGER','triggers':<meaningful>,'pack_digest':<新 digest>,'owner_submission_ready':bool}"
+    },
+    "trigger_element": {
+      "notes": "detail 為 harness 內固定英文字串（少數含格式化值，如 T18-DUAL-30D 的到期字串）。",
+      "produced_by": "compare_trigger_baselines / detect_triggers",
+      "shape": {
+        "detail": "str",
+        "trigger_id": "str"
+      }
+    },
+    "trigger_events_jsonl_append_line": {
+      "board_path": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\BOARD-STANDING-AUTH-2026-12-29\\state\\card18-trigger-events.jsonl",
+      "exists_now": false,
+      "notes": "本票不寫 BOARD；placeholder 範例只示形狀。目前 BOARD 尚無此檔（exists_now=false），因為歷次執行皆 NO_TRIGGER。",
+      "shape": {
+        "at_utc": "str，lib.now_utc() 的 %Y-%m-%dT%H:%M:%SZ",
+        "pack_digest": "str，本次重編呈請包的 digest（'sha256:...'）",
+        "recompiled": "true（此檔 append 必為 true）",
+        "triggers": "list[{'trigger_id': str, 'detail': str}]（meaningful，已 dedupe，保留 compare 順序，force 時 T18-FORCED_TEST 在最前）"
+      },
+      "shape_example_placeholder_only": {
+        "at_utc": "<UTC_TIMESTAMP_NOT_WRITTEN_BY_THIS_TICKET>",
+        "pack_digest": "<pack digest>",
+        "recompiled": true,
+        "triggers": [
+          {
+            "detail": "<harness detail literal>",
+            "trigger_id": "<T18-ID>"
+          }
+        ]
+      },
+      "written_when": "run_watch()：baseline 存在且 meaningful（triggers 去掉 T18-INITIAL_BASELINE 後非空）→ build_proposal → 刷新 baseline → append_jsonl 一行"
+    }
+  },
+  "generated_at_utc": "2026-12-29T08:50:10Z",
+  "generated_at_utc_semantics": "deterministic anchor = BOARD CARD18-PROPOSAL-PACK-CURRENT.json compiled_at_utc (the JSON document this writeback is keyed to). The builder never reads the wall clock, so reruns on identical inputs are byte-identical.",
+  "purpose": "票57 對 BOARD Card18 watcher（W-CARD18-PROPOSAL-DAILY）觸發事件的確定性查核：逐條列出 ledger 的 11 條 trigger_rules、實際從 harness/card18_proposal.py 讀出的偵測對應與事件形狀、操作型 trigger、以及現行 baseline 13 keys 與 BOARD pack 較舊 baseline_snapshot 的差異。本檔只讀不寫 BOARD。",
+  "schema": "TICKET57-CARD18-WATCHER-TRIGGER-EVENTS/1",
+  "sources": {
+    "board_heartbeat_latest": {
+      "checks_watch": {
+        "action": "NO_TRIGGER",
+        "pack_digest": "sha256:13969bc06e95923486dfffb3277fc7bd2bb8a066043bb1ed9b8b3f7a24720382",
+        "triggers": []
+      },
+      "heartbeat_at_utc": "2026-12-29T09:07:31Z",
+      "kind": "BOARD_WATCHER_HEARTBEAT",
+      "path": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\BOARD-STANDING-AUTH-2026-12-29\\monitoring\\heartbeats\\W-CARD18-PROPOSAL-DAILY.latest.json",
+      "sha256": "7e3634dfab26f2e3e1b53cf5bc2d99ab1c3bba6079ae5cf169255057b05b4fe9",
+      "status": "OK",
+      "trigger_source": "manual",
+      "watcher_id": "W-CARD18-PROPOSAL-DAILY"
+    },
+    "harness": {
+      "functions_inspected": [
+        "trigger_baseline",
+        "compare_trigger_baselines",
+        "detect_triggers",
+        "run_watch",
+        "build_proposal"
+      ],
+      "path": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\BOARD-STANDING-AUTH-2026-12-29\\harness\\card18_proposal.py",
+      "policy_trigger_ids_supported_count": 11,
+      "policy_trigger_ids_supported_extracted": [
+        "T18-166",
+        "T18-AMBP",
+        "T18-DEFERRAL-EXPIRY",
+        "T18-DUAL-30D",
+        "T18-FULL-ENFORCE",
+        "T18-G4",
+        "T18-LABEL-STATE",
+        "T18-OWNER-DUAL-DECISION",
+        "T18-REVIEW-OR-SEAL-MISMATCH",
+        "T18-SOAK-OR-SCAFFOLD",
+        "T18-TRACK3-CONSUMER-OR-MANIFEST"
+      ],
+      "sha256": "5dd0fd452a66c202d30f94f407846b7ee9ad5a7062ce748fff975f7a26fb807b"
+    },
+    "live_state_note": "BOARD 心跳與 monitor registry 屬 live 檔，sha256 每次心跳會變；本檔只記錄本次讀到的值。",
+    "monitor_registry": {
+      "card18_watcher_entry": {
+        "cadence": "daily",
+        "heartbeat_file": "monitoring/heartbeats/W-CARD18-PROPOSAL-DAILY.jsonl",
+        "max_heartbeat_age_seconds": 108000,
+        "rrule": "FREQ=DAILY;INTERVAL=1",
+        "runner": "harness/monitor.py --watcher W-CARD18-PROPOSAL-DAILY",
+        "scheduler_binding": {
+          "automation_id": "f3bd077c-51ed-4500-b5f9-3f976afbe4b1",
+          "binding_note": "automation ID registered; manual runner heartbeat verified; first scheduled tick still pending",
+          "binding_receipt": "state/automations.json",
+          "first_scheduled_heartbeat_observed": false,
+          "name": "BOARD W-CARD18-EXPIRY-DAILY",
+          "rrule": "FREQ=DAILY;INTERVAL=1",
+          "status": "BOUND_NATIVE_AUTOMATION"
+        },
+        "watcher_id": "W-CARD18-PROPOSAL-DAILY",
+        "watcher_name": "Board Card18 Proposal Trigger Watcher"
+      },
+      "path": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\BOARD-STANDING-AUTH-2026-12-29\\monitoring\\MONITOR-REGISTRY.json",
+      "sha256": "8cd707fcd7633fefcecceef951252fd399b6d7ea2fdcbd67c6a95217e051ecc1"
+    },
+    "pack": {
+      "compiled_at_utc": "2026-12-29T08:50:10Z",
+      "digest": "sha256:13969bc06e95923486dfffb3277fc7bd2bb8a066043bb1ed9b8b3f7a24720382",
+      "path": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\BOARD-STANDING-AUTH-2026-12-29\\gates\\CARD18-PROPOSAL-PACK-CURRENT.json",
+      "recompile_count": 4,
+      "sha256": "6578472c87192161952e713c231efa55e2bda509f9b9c89c76c864b374e36603",
+      "triggered": false,
+      "triggers_this_compile": []
+    },
+    "proposal_state": {
+      "content": {
+        "kind": "CARD18_PROPOSAL_STATE",
+        "last_compiled_at_utc": "2026-12-29T08:50:10Z",
+        "last_pack_digest": "sha256:13969bc06e95923486dfffb3277fc7bd2bb8a066043bb1ed9b8b3f7a24720382",
+        "last_triggers": [],
+        "owner_submission_ready": false,
+        "recompile_count": 4,
+        "schema_version": 1
+      },
+      "path": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\BOARD-STANDING-AUTH-2026-12-29\\state\\card18-proposal-state.json",
+      "sha256": "77c29fd4ee971c031e47e8194d3809f3f5d4a429f99b66a8089c08550f94249e"
+    },
+    "standing_authorization": {
+      "digest_field": "sha256:9f1e6ab02e2922c79f56a11debcef7a93acee68bb61be2afb775bb5f55754f0a",
+      "path": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\BOARD-STANDING-AUTH-2026-12-29\\ledger\\CARD18-SUNF-ASSEMBLY-PROPOSAL-STANDING-AUTHORIZATION.json",
+      "sha256": "54355dbde4bbd5d8e0e52a466ae3dab4ed3f10397f8d5dd24be5184b4ccecec3",
+      "trigger_rules_count": 11
+    },
+    "trigger_baseline": {
+      "key_count": 13,
+      "path": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\BOARD-STANDING-AUTH-2026-12-29\\state\\card18-trigger-baseline.json",
+      "sha256": "7cfdfff1de77e18be1985bee2771fcc28afaf26d1a2478a03de720d92dae3bce"
+    }
+  },
+  "traps_and_board_discrepancies": [
+    "BOARD pack 內 baseline_snapshot 只有 12 keys 且較舊（缺 formal_166_state），在 label_state、owner_dual_decision、review_seal_mismatch、soak_scaffold 四鍵與現行 13-key state baseline 不同；快照仍記著舊的 FAIL_CLOSED_RECEIPT_PRESENT mismatch，現行 baseline mismatches 已為空。",
+    "baseline 的 card5_effective_state 不被 compare_trigger_baselines 比較；T18-FULL-ENFORCE 只偵測 card5_full_enforce_enabled 的 False→True 單向轉移，降回 false 不觸發。",
+    "T18-DUAL-30D 只由日期門檻發射；label 檔 sha256 變更發的是 T18-LABEL-STATE，與 ledger condition 的字面描述（'or label state change'）對應到不同 trigger_id。",
+    "T18-166 與 T18-OWNER-DUAL-DECISION 各由兩個比較餵同一個 trigger_id，dedupe 後 detail 只保留先命中的那一句。",
+    "兩個日期門檻（2027-01-15T23:59:59+08:00、label_state.expires_at_utc）到期後，baseline 刷新無法阻止重複觸發：到期後每次執行都會重編並 append 一行事件。",
+    "T18-INITIAL_BASELINE 與 T18-FORCED_TEST 不在 POLICY_TRIGGER_IDS_SUPPORTED（該集合固定 11 條），且 T18-INITIAL_BASELINE 觸發時不 append state/card18-trigger-events.jsonl。",
+    "BOARD state/card18-trigger-events.jsonl 目前不存在（歷次執行皆 NO_TRIGGER）；BOARD 最新心跳 trigger_source=manual。",
+    "BOARD MONITOR-REGISTRY 對 W-CARD18-PROPOSAL-DAILY 的 scheduler_binding：name 為 'BOARD W-CARD18-EXPIRY-DAILY'（與 watcher_name 'Board Card18 Proposal Trigger Watcher' 不一致），automation_id 與 W-EXPIRY-DAILY 的 scheduler_binding 相同，first_scheduled_heartbeat_observed=false；此綁定是否確實指向 Card18 trigger watcher 屬 UNVERIFIED（registry 內部命名與 ID 重複）。",
+    "CARD5-GUARDRAIL-BINDING 的 run-W-CARD18-PROPOSAL-DAILY.ps1 → watcher_runner.py 只寫 CARD5_WATCHER_HEARTBEAT（kind=CARD5_WATCHER_HEARTBEAT/1），對 BOARD 呈請包只做唯讀 sha256 讀取，不呼叫 detect_triggers/run_watch；其 trigger_source=scheduled 不能當作 BOARD Card18 watcher 已排程觸發或已重編的證據。"
+  ],
+  "trigger_entries_ordered": [
+    {
+      "condition_verbatim": "dual promotion 30-day re-evaluation due/reached (approx. 2027-01-28; exact expiry from LABEL-STATE expires_at_utc) or label state change",
+      "description_verbatim": "dual promotion 30-day re-evaluation due/reached (approx. 2027-01-28; exact expiry from LABEL-STATE expires_at_utc) or label state change",
+      "detection": {
+        "baseline_anchor_root_keys": [
+          "label_state"
+        ],
+        "baseline_anchors": [
+          "label_state.expires_at_utc"
+        ],
+        "comparison": "date threshold only: now >= parse_dt(cur['label_state']['expires_at_utc'] or DUAL_30D_FALLBACK); DUAL_30D_FALLBACK = '2027-01-28T07:43:00Z'",
+        "current_baseline_values": {
+          "label_state.expires_at_utc": "2027-01-28T08:54:44.549663Z"
+        },
+        "date_threshold": "label_state.expires_at_utc (fallback DUAL_30D_FALLBACK=2027-01-28T07:43:00Z)",
+        "detail_literals_in_harness": [
+          "dual-promotion expiry ",
+          " reached"
+        ],
+        "detail_literals_verified_in_harness": true,
+        "harness_function": "compare_trigger_baselines",
+        "notes": "compare_trigger_baselines 只在日期到點時發 T18-DUAL-30D。policy condition 寫的『or label state change』在 harness 端由 T18-LABEL-STATE（檔 sha256 變更）承接，label 檔變更本身不會發 T18-DUAL-30D。日期觸發不依賴 baseline 差異：run_watch 每次重編後雖會刷新 baseline，但時間不會倒退，故到期後每次執行都會再次觸發並重編。",
+        "verified_from_harness": true
+      },
+      "in_policy_trigger_ids_supported": true,
+      "kind": "POLICY",
+      "order": 1,
+      "policy_source_json_pointer": "/trigger_rules/0",
+      "policy_source_path": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\BOARD-STANDING-AUTH-2026-12-29\\ledger\\CARD18-SUNF-ASSEMBLY-PROPOSAL-STANDING-AUTHORIZATION.json",
+      "policy_source_sha256": "54355dbde4bbd5d8e0e52a466ae3dab4ed3f10397f8d5dd24be5184b4ccecec3",
+      "title": null,
+      "title_note": "BOARD ledger trigger_rules 的每條只有 trigger_id 與 condition 兩個欄位，沒有 title 欄位；不以自創文字充當 title，description 逐字沿用 condition。",
+      "trigger_id": "T18-DUAL-30D",
+      "verbatim_fields_available": [
+        "condition",
+        "trigger_id"
+      ]
+    },
+    {
+      "condition_verbatim": "G4 disposition/status changes (digest change or all_met/countersign change)",
+      "description_verbatim": "G4 disposition/status changes (digest change or all_met/countersign change)",
+      "detection": {
+        "baseline_anchor_root_keys": [
+          "g4"
+        ],
+        "baseline_anchors": [
+          "g4.sha256"
+        ],
+        "comparison": "file sha256 change: cur['g4']['sha256'] != base['g4']['sha256']",
+        "current_baseline_values": {
+          "g4.sha256": "f2a4bee28f79541e5d141d73c5fd9017f6067e21f1e1184e91a702e3f39d601b"
+        },
+        "date_threshold": null,
+        "detail_literals_in_harness": [
+          "G4 disposition changed"
+        ],
+        "detail_literals_verified_in_harness": true,
+        "harness_function": "compare_trigger_baselines",
+        "notes": "只比 sha256（trigger_baseline() 即時重算 Track2 house 的 g4/G4-DISPOSITION-V4.json 檔 sha256）；summary 欄位只是快照不參與比較。本票的 g4/G4-DISPOSITION-V5.json 在票內目錄，不在 BOARD 監看路徑，故不會觸發此條。",
+        "verified_from_harness": true
+      },
+      "in_policy_trigger_ids_supported": true,
+      "kind": "POLICY",
+      "order": 2,
+      "policy_source_json_pointer": "/trigger_rules/1",
+      "policy_source_path": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\BOARD-STANDING-AUTH-2026-12-29\\ledger\\CARD18-SUNF-ASSEMBLY-PROPOSAL-STANDING-AUTHORIZATION.json",
+      "policy_source_sha256": "54355dbde4bbd5d8e0e52a466ae3dab4ed3f10397f8d5dd24be5184b4ccecec3",
+      "title": null,
+      "title_note": "BOARD ledger trigger_rules 的每條只有 trigger_id 與 condition 兩個欄位，沒有 title 欄位；不以自創文字充當 title，description 逐字沿用 condition。",
+      "trigger_id": "T18-G4",
+      "verbatim_fields_available": [
+        "condition",
+        "trigger_id"
+      ]
+    },
+    {
+      "condition_verbatim": "166 formal state or 12 HOLD disposition changes",
+      "description_verbatim": "166 formal state or 12 HOLD disposition changes",
+      "detection": {
+        "baseline_anchor_root_keys": [
+          "open_holds",
+          "formal_166_state"
+        ],
+        "baseline_anchors": [
+          "open_holds.sha256",
+          "formal_166_state"
+        ],
+        "comparison": "two comparisons share one trigger_id: (a) cur['open_holds']['sha256'] != base['open_holds']['sha256']; (b) cur['formal_166_state'] != base['formal_166_state'] (whole dict equality of 5 tracked acceptance file sha256s / nulls)",
+        "current_baseline_values": {
+          "formal_166_state": {
+            "acceptance/AC-166-FORMAL-RECEIPTS.json": null,
+            "acceptance/AC-166-TRACEABILITY-FULL.json": "8cc7df5d4e16a9b750c8fa5c529c62ded747ec87436393716a4409bdfe7b19c5",
+            "acceptance/DRYRUN-RECEIPTS.json": "aa4c19c2f142a35d9d54f5d9e20baf04754699826d32d295267dbb2820b63ff4",
+            "acceptance/FORMAL-AC-166-RESULTS.json": null,
+            "acceptance/FORMAL-EXECUTION-RECEIPTS.json": null
+          },
+          "open_holds.sha256": "2fa4731499f21068b646cd81a2a5a1c0b577d2b19ead650cd2c7e7ac53e531fa"
+        },
+        "date_threshold": null,
+        "detail_literals_in_harness": [
+          "166/HOLD summary changed",
+          "166 formal/traceability state changed"
+        ],
+        "detail_literals_verified_in_harness": true,
+        "harness_function": "compare_trigger_baselines",
+        "notes": "同一 trigger_id 由兩個比較產生，dedupe 只保留先命中的一句（open_holds 先於 formal_166_state）。formal_166_state 追蹤 Track2 house acceptance 下 5 個檔（FORMAL-EXECUTION-RECEIPTS.json、AC-166-FORMAL-RECEIPTS.json、FORMAL-AC-166-RESULTS.json、AC-166-TRACEABILITY-FULL.json、DRYRUN-RECEIPTS.json）的存在與 sha256，目前前三個為 null。本票的 acceptance/FORMAL-166-SUMMARY.json 等不在這 5 個監看路徑內，單獨落盤不會觸發 BOARD watcher。",
+        "verified_from_harness": true
+      },
+      "in_policy_trigger_ids_supported": true,
+      "kind": "POLICY",
+      "order": 3,
+      "policy_source_json_pointer": "/trigger_rules/2",
+      "policy_source_path": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\BOARD-STANDING-AUTH-2026-12-29\\ledger\\CARD18-SUNF-ASSEMBLY-PROPOSAL-STANDING-AUTHORIZATION.json",
+      "policy_source_sha256": "54355dbde4bbd5d8e0e52a466ae3dab4ed3f10397f8d5dd24be5184b4ccecec3",
+      "title": null,
+      "title_note": "BOARD ledger trigger_rules 的每條只有 trigger_id 與 condition 兩個欄位，沒有 title 欄位；不以自創文字充當 title，description 逐字沿用 condition。",
+      "trigger_id": "T18-166",
+      "verbatim_fields_available": [
+        "condition",
+        "trigger_id"
+      ]
+    },
+    {
+      "condition_verbatim": "AMBP-2/AMBP-3 issuance/acceptance state changes",
+      "description_verbatim": "AMBP-2/AMBP-3 issuance/acceptance state changes",
+      "detection": {
+        "baseline_anchor_root_keys": [
+          "ambp_docs"
+        ],
+        "baseline_anchors": [
+          "ambp_docs"
+        ],
+        "comparison": "dict equality: cur['ambp_docs'] != base['ambp_docs']; each side is {'AMBP-2': [abs paths], 'AMBP-3': [abs paths]} produced by _find_ambp_docs() scanning 4 roots for file names containing 'ambp' and '2'/'3' with suffix .md/.json/.tsv",
+        "current_baseline_values": {
+          "ambp_docs": {
+            "AMBP-2": [],
+            "AMBP-3": []
+          }
+        },
+        "date_threshold": null,
+        "detail_literals_in_harness": [
+          "AMBP-2/3 document set changed"
+        ],
+        "detail_literals_verified_in_harness": true,
+        "harness_function": "compare_trigger_baselines",
+        "notes": "偵測是檔名粗略掃描（小寫化後含 'ambp' 且含 '2' 或 '3'，且副檔名為 .md/.json/.tsv），不是內容比對；四處掃描根目前皆為空清單。",
+        "verified_from_harness": true
+      },
+      "in_policy_trigger_ids_supported": true,
+      "kind": "POLICY",
+      "order": 4,
+      "policy_source_json_pointer": "/trigger_rules/3",
+      "policy_source_path": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\BOARD-STANDING-AUTH-2026-12-29\\ledger\\CARD18-SUNF-ASSEMBLY-PROPOSAL-STANDING-AUTHORIZATION.json",
+      "policy_source_sha256": "54355dbde4bbd5d8e0e52a466ae3dab4ed3f10397f8d5dd24be5184b4ccecec3",
+      "title": null,
+      "title_note": "BOARD ledger trigger_rules 的每條只有 trigger_id 與 condition 兩個欄位，沒有 title 欄位；不以自創文字充當 title，description 逐字沿用 condition。",
+      "trigger_id": "T18-AMBP",
+      "verbatim_fields_available": [
+        "condition",
+        "trigger_id"
+      ]
+    },
+    {
+      "condition_verbatim": "deferral 2027-01-15 expiry/renewal/closure",
+      "description_verbatim": "deferral 2027-01-15 expiry/renewal/closure",
+      "detection": {
+        "baseline_anchor_root_keys": [
+          "deferral"
+        ],
+        "baseline_anchors": [
+          "deferral"
+        ],
+        "comparison": "two comparisons share one trigger_id: (a) cur['deferral'] != base['deferral'] (whole dict equality incl. sha256 + summary); (b) date threshold now >= parse_dt(DEFERRAL_DUE) with DEFERRAL_DUE = '2027-01-15T23:59:59+08:00'",
+        "current_baseline_values": {
+          "deferral": {
+            "sha256": "74bf78d333f358ad1ae3af3aabb60e39d58985b90308bb2d21840f01f77dff22",
+            "summary": {
+              "blocking": false,
+              "cells_total": 4,
+              "closed_by_evidence": 3,
+              "false_closure_count": 0,
+              "note": "P-D10 is deliberately not closed because full body is isolated/not acquired; this is an updated typed trigger, not a fake closure. OH-05 remains open.",
+              "typed_deferral_updated_open": 1,
+              "unprocessed": 0
+            }
+          }
+        },
+        "date_threshold": "DEFERRAL_DUE=2027-01-15T23:59:59+08:00 (Asia/Taipei 2027-01-15 23:59:59)",
+        "detail_literals_in_harness": [
+          "deferral disposition changed (expiry/renewal/closure)",
+          "deferral 2027-01-15 deadline reached"
+        ],
+        "detail_literals_verified_in_harness": true,
+        "harness_function": "compare_trigger_baselines",
+        "notes": "到期日規則與檔案差異共用同一個 trigger_id，dedupe 後只留一句；到期後即使檔案不變，每次執行都會再觸發。",
+        "verified_from_harness": true
+      },
+      "in_policy_trigger_ids_supported": true,
+      "kind": "POLICY",
+      "order": 5,
+      "policy_source_json_pointer": "/trigger_rules/4",
+      "policy_source_path": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\BOARD-STANDING-AUTH-2026-12-29\\ledger\\CARD18-SUNF-ASSEMBLY-PROPOSAL-STANDING-AUTHORIZATION.json",
+      "policy_source_sha256": "54355dbde4bbd5d8e0e52a466ae3dab4ed3f10397f8d5dd24be5184b4ccecec3",
+      "title": null,
+      "title_note": "BOARD ledger trigger_rules 的每條只有 trigger_id 與 condition 兩個欄位，沒有 title 欄位；不以自創文字充當 title，description 逐字沿用 condition。",
+      "trigger_id": "T18-DEFERRAL-EXPIRY",
+      "verbatim_fields_available": [
+        "condition",
+        "trigger_id"
+      ]
+    },
+    {
+      "condition_verbatim": "Card5 / canary full-enforce activation state changes",
+      "description_verbatim": "Card5 / canary full-enforce activation state changes",
+      "detection": {
+        "baseline_anchor_root_keys": [
+          "card5_full_enforce_enabled"
+        ],
+        "baseline_anchors": [
+          "card5_full_enforce_enabled"
+        ],
+        "comparison": "one-way transition: cur['card5_full_enforce_enabled'] is True and not base['card5_full_enforce_enabled']",
+        "current_baseline_values": {
+          "card5_full_enforce_enabled": false
+        },
+        "date_threshold": null,
+        "detail_literals_in_harness": [
+          "full enforce activated"
+        ],
+        "detail_literals_verified_in_harness": true,
+        "harness_function": "compare_trigger_baselines",
+        "notes": "只有 False→True 會觸發；True→False 不會觸發。baseline 另有 card5_effective_state 一鍵，但 compare_trigger_baselines 完全沒有比較它（見 baseline_keys_not_compared），故只改 card5_effective_state 不會產生任何 trigger。",
+        "verified_from_harness": true
+      },
+      "in_policy_trigger_ids_supported": true,
+      "kind": "POLICY",
+      "order": 6,
+      "policy_source_json_pointer": "/trigger_rules/5",
+      "policy_source_path": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\BOARD-STANDING-AUTH-2026-12-29\\ledger\\CARD18-SUNF-ASSEMBLY-PROPOSAL-STANDING-AUTHORIZATION.json",
+      "policy_source_sha256": "54355dbde4bbd5d8e0e52a466ae3dab4ed3f10397f8d5dd24be5184b4ccecec3",
+      "title": null,
+      "title_note": "BOARD ledger trigger_rules 的每條只有 trigger_id 與 condition 兩個欄位，沒有 title 欄位；不以自創文字充當 title，description 逐字沿用 condition。",
+      "trigger_id": "T18-FULL-ENFORCE",
+      "verbatim_fields_available": [
+        "condition",
+        "trigger_id"
+      ]
+    },
+    {
+      "condition_verbatim": "127 supply tri-label state/fingerprint changes or 30-day expiry",
+      "description_verbatim": "127 supply tri-label state/fingerprint changes or 30-day expiry",
+      "detection": {
+        "baseline_anchor_root_keys": [
+          "label_state"
+        ],
+        "baseline_anchors": [
+          "label_state.sha256"
+        ],
+        "comparison": "file sha256 change: cur['label_state']['sha256'] != base['label_state']['sha256']",
+        "current_baseline_values": {
+          "label_state.sha256": "ad766106bdc4eb3931bc7ce3c28873cfdce88fc8524e193ed058589967c201ce"
+        },
+        "date_threshold": null,
+        "detail_literals_in_harness": [
+          "label state file changed"
+        ],
+        "detail_literals_verified_in_harness": true,
+        "harness_function": "compare_trigger_baselines",
+        "notes": "policy condition 寫『127 supply tri-label state/fingerprint changes or 30-day expiry』；harness 端只比 LABEL-STATE.json 檔 sha256（指紋若寫進該檔則檔 sha 跟著變才算），30 天到期則由 T18-DUAL-30D 另行發射。",
+        "verified_from_harness": true
+      },
+      "in_policy_trigger_ids_supported": true,
+      "kind": "POLICY",
+      "order": 7,
+      "policy_source_json_pointer": "/trigger_rules/6",
+      "policy_source_path": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\BOARD-STANDING-AUTH-2026-12-29\\ledger\\CARD18-SUNF-ASSEMBLY-PROPOSAL-STANDING-AUTHORIZATION.json",
+      "policy_source_sha256": "54355dbde4bbd5d8e0e52a466ae3dab4ed3f10397f8d5dd24be5184b4ccecec3",
+      "title": null,
+      "title_note": "BOARD ledger trigger_rules 的每條只有 trigger_id 與 condition 兩個欄位，沒有 title 欄位；不以自創文字充當 title，description 逐字沿用 condition。",
+      "trigger_id": "T18-LABEL-STATE",
+      "verbatim_fields_available": [
+        "condition",
+        "trigger_id"
+      ]
+    },
+    {
+      "condition_verbatim": "Owner accepts/rejects/amends the dual-promotion request, or promotion is actually applied",
+      "description_verbatim": "Owner accepts/rejects/amends the dual-promotion request, or promotion is actually applied",
+      "detection": {
+        "baseline_anchor_root_keys": [
+          "request_package",
+          "owner_dual_decision"
+        ],
+        "baseline_anchors": [
+          "request_package",
+          "owner_dual_decision"
+        ],
+        "comparison": "two dict-equality comparisons share one trigger_id: cur['request_package'] != base['request_package'] and cur['owner_dual_decision'] != base['owner_dual_decision']",
+        "current_baseline_values": {
+          "owner_dual_decision": {
+            "acceptance_sha256": "c3f05ad43423094d983c3bc5b9480d4103f7cd5fd2688c424409755e05b55ce0",
+            "label_state": "REFERENCE_QUALIFIED_ACTIVE",
+            "owner_acceptance": "ACCEPTED_AS_AMENDED_2026-12-29",
+            "promotion_applied": true,
+            "promotion_status": null
+          },
+          "request_package": {
+            "sha256": "4629aa48901405b5705e81d504404aa7af48d7a7aba0bdad782c08aa21190aff",
+            "status": null
+          }
+        },
+        "date_threshold": null,
+        "detail_literals_in_harness": [
+          "dual-promotion request package changed",
+          "Owner dual-promotion decision/acceptance state changed"
+        ],
+        "detail_literals_verified_in_harness": true,
+        "harness_function": "compare_trigger_baselines",
+        "notes": "整包等值比較（request_package 含 sha256/status；owner_dual_decision 含 acceptance_sha256/label_state/promotion_applied/owner_acceptance/promotion_status 等），任一欄位變動即觸發；dedupe 保留先命中的 request_package 那句。",
+        "verified_from_harness": true
+      },
+      "in_policy_trigger_ids_supported": true,
+      "kind": "POLICY",
+      "order": 8,
+      "policy_source_json_pointer": "/trigger_rules/7",
+      "policy_source_path": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\BOARD-STANDING-AUTH-2026-12-29\\ledger\\CARD18-SUNF-ASSEMBLY-PROPOSAL-STANDING-AUTHORIZATION.json",
+      "policy_source_sha256": "54355dbde4bbd5d8e0e52a466ae3dab4ed3f10397f8d5dd24be5184b4ccecec3",
+      "title": null,
+      "title_note": "BOARD ledger trigger_rules 的每條只有 trigger_id 與 condition 兩個欄位，沒有 title 欄位；不以自創文字充當 title，description 逐字沿用 condition。",
+      "trigger_id": "T18-OWNER-DUAL-DECISION",
+      "verbatim_fields_available": [
+        "condition",
+        "trigger_id"
+      ]
+    },
+    {
+      "condition_verbatim": "first real external consumer event for baseline-v1.1, baseline/supply manifest digest change, or Track3 governance batch",
+      "description_verbatim": "first real external consumer event for baseline-v1.1, baseline/supply manifest digest change, or Track3 governance batch",
+      "detection": {
+        "baseline_anchor_root_keys": [
+          "track3_consumer_manifest"
+        ],
+        "baseline_anchors": [
+          "track3_consumer_manifest"
+        ],
+        "comparison": "dict equality: cur['track3_consumer_manifest'] != base['track3_consumer_manifest'] (track3_handoff pin + drift_sha256 + external_consumer_events + external_consumer_status + baseline_pack_digest + supply_manifest_sha256)",
+        "current_baseline_values": {
+          "track3_consumer_manifest": {
+            "baseline_pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+            "drift_sha256": "0706bc392151eb897f7db6eca25191b2c3c235a23af8e2b3201607e66b088dd9",
+            "external_consumer_events": 0,
+            "external_consumer_status": "NOBODY_USING_BASELINE_YET",
+            "supply_manifest_sha256": "92db40b087a211d2bd62c2fd205212c8785fd89461c58aa0290e7f739d81ed53",
+            "track3_handoff": {
+              "bytes": 2870,
+              "exists": true,
+              "path": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\TRACK3-BASELINE-V1.1-2026-12-28\\HANDOFF.md",
+              "sha256": "b095b33fa25e297dad0986bbaaf16bc947b4a07697c85074fbf6b843b22c3d5d"
+            }
+          }
+        },
+        "date_threshold": null,
+        "detail_literals_in_harness": [
+          "Track3 consumer/baseline/supply manifest evidence changed"
+        ],
+        "detail_literals_verified_in_harness": true,
+        "harness_function": "compare_trigger_baselines",
+        "notes": "本票 skeleton/ 新 additive 供件批次寫在票內目錄，未改 BOARD 監看的 TRACK2_CLOSURE/supply-v3/SUPPLY-MANIFEST.json 或 TRACK3 baseline PACK-DIGEST.json，故不觸發此條；若主線把新供件併入 BOARD 監看路徑，supply/drift sha 會變而觸發。",
+        "verified_from_harness": true
+      },
+      "in_policy_trigger_ids_supported": true,
+      "kind": "POLICY",
+      "order": 9,
+      "policy_source_json_pointer": "/trigger_rules/8",
+      "policy_source_path": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\BOARD-STANDING-AUTH-2026-12-29\\ledger\\CARD18-SUNF-ASSEMBLY-PROPOSAL-STANDING-AUTHORIZATION.json",
+      "policy_source_sha256": "54355dbde4bbd5d8e0e52a466ae3dab4ed3f10397f8d5dd24be5184b4ccecec3",
+      "title": null,
+      "title_note": "BOARD ledger trigger_rules 的每條只有 trigger_id 與 condition 兩個欄位，沒有 title 欄位；不以自創文字充當 title，description 逐字沿用 condition。",
+      "trigger_id": "T18-TRACK3-CONSUMER-OR-MANIFEST",
+      "verbatim_fields_available": [
+        "condition",
+        "trigger_id"
+      ]
+    },
+    {
+      "condition_verbatim": "soak 72h completes/fails, scaffold removal condition is met/changes, or residual deadline arrives",
+      "description_verbatim": "soak 72h completes/fails, scaffold removal condition is met/changes, or residual deadline arrives",
+      "detection": {
+        "baseline_anchor_root_keys": [
+          "soak_scaffold"
+        ],
+        "baseline_anchors": [
+          "soak_scaffold"
+        ],
+        "comparison": "dict equality: cur['soak_scaffold'] != base['soak_scaffold'] (soak_sha256 + soak_complete + soak_next_checkpoint_utc + s3_assembly_executed + s3_actual_assembly_pass + scaffold_state_sha256)",
+        "current_baseline_values": {
+          "soak_scaffold": {
+            "s3_actual_assembly_pass": false,
+            "s3_assembly_executed": false,
+            "scaffold_state_sha256": null,
+            "soak_complete": false,
+            "soak_next_checkpoint_utc": "2026-12-29T11:28:16Z",
+            "soak_sha256": "e7ea476eb53bb737c6357d1d068cbdb12359dbdf32bb52c3961d92d540e4eecc"
+          }
+        },
+        "date_threshold": null,
+        "detail_literals_in_harness": [
+          "soak/scaffold/S3 state changed"
+        ],
+        "detail_literals_verified_in_harness": true,
+        "harness_function": "compare_trigger_baselines",
+        "notes": "soak_next_checkpoint_utc 是所讀 soak 檔內容的一部分，checkpoint 更新即觸發；scaffold_state_sha256 目前為 null（BOARD assembly-evidence/SCAFFOLD-REMOVAL-STATE.json 不存在），該檔一出現即觸發。",
+        "verified_from_harness": true
+      },
+      "in_policy_trigger_ids_supported": true,
+      "kind": "POLICY",
+      "order": 10,
+      "policy_source_json_pointer": "/trigger_rules/9",
+      "policy_source_path": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\BOARD-STANDING-AUTH-2026-12-29\\ledger\\CARD18-SUNF-ASSEMBLY-PROPOSAL-STANDING-AUTHORIZATION.json",
+      "policy_source_sha256": "54355dbde4bbd5d8e0e52a466ae3dab4ed3f10397f8d5dd24be5184b4ccecec3",
+      "title": null,
+      "title_note": "BOARD ledger trigger_rules 的每條只有 trigger_id 與 condition 兩個欄位，沒有 title 欄位；不以自創文字充當 title，description 逐字沿用 condition。",
+      "trigger_id": "T18-SOAK-OR-SCAFFOLD",
+      "verbatim_fields_available": [
+        "condition",
+        "trigger_id"
+      ]
+    },
+    {
+      "condition_verbatim": "new second-seat blocking finding, seal/readback/restore mismatch, or audit resolution change",
+      "description_verbatim": "new second-seat blocking finding, seal/readback/restore mismatch, or audit resolution change",
+      "detection": {
+        "baseline_anchor_root_keys": [
+          "review_seal_mismatch"
+        ],
+        "baseline_anchors": [
+          "review_seal_mismatch.signature"
+        ],
+        "comparison": "signature-only comparison: cur['review_seal_mismatch']['signature'] != base['review_seal_mismatch']['signature']; signature = sha256_json(mismatches list) canonicalised",
+        "current_baseline_values": {
+          "review_seal_mismatch.signature": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "date_threshold": null,
+        "detail_literals_in_harness": [
+          "review/seal mismatch signature changed"
+        ],
+        "detail_literals_verified_in_harness": true,
+        "harness_function": "compare_trigger_baselines",
+        "notes": "只比 signature（mismatches 清單的 canonical sha256），不比整個 dict。BOARD pack 內較舊的 baseline_snapshot 仍帶 1 筆 FAIL_CLOSED_RECEIPT_PRESENT(state/FAIL-CLOSED-CARD5.json) 與舊 signature，而現行 state baseline 是 0 筆；把 pack 快照誤當現行 baseline 會誤判此條已漂移。",
+        "verified_from_harness": true
+      },
+      "in_policy_trigger_ids_supported": true,
+      "kind": "POLICY",
+      "order": 11,
+      "policy_source_json_pointer": "/trigger_rules/10",
+      "policy_source_path": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\BOARD-STANDING-AUTH-2026-12-29\\ledger\\CARD18-SUNF-ASSEMBLY-PROPOSAL-STANDING-AUTHORIZATION.json",
+      "policy_source_sha256": "54355dbde4bbd5d8e0e52a466ae3dab4ed3f10397f8d5dd24be5184b4ccecec3",
+      "title": null,
+      "title_note": "BOARD ledger trigger_rules 的每條只有 trigger_id 與 condition 兩個欄位，沒有 title 欄位；不以自創文字充當 title，description 逐字沿用 condition。",
+      "trigger_id": "T18-REVIEW-OR-SEAL-MISMATCH",
+      "verbatim_fields_available": [
+        "condition",
+        "trigger_id"
+      ]
+    },
+    {
+      "description_verbatim": null,
+      "in_policy_trigger_ids_supported": false,
+      "kind": "OPERATIONAL",
+      "operational": {
+        "current_baseline_file_exists": true,
+        "detail_literals": [
+          "first baseline capture"
+        ],
+        "detail_literals_verified_in_harness": true,
+        "fired_when": "detect_triggers() 讀 state/card18-trigger-baseline.json 得 None（檔案不存在）時，append {'trigger_id':'T18-INITIAL_BASELINE','detail':'first baseline capture'} 後立即 return，此次不執行 compare_trigger_baselines（若同時 force=True，T18-FORCED_TEST 會排在其前）。",
+        "run_watch_effect": "baseline 為 None 時：寫入新 baseline、build_proposal(triggers=[])、回傳 action=INITIAL_BASELINE_ONLY；『不』append state/card18-trigger-events.jsonl，proposal state 的 last_triggers=[]、pack 的 triggered=false。",
+        "source": "harness/card18_proposal.py :: detect_triggers() + run_watch()"
+      },
+      "order": 12,
+      "policy_source_path": null,
+      "policy_source_sha256": null,
+      "title": null,
+      "title_note": "操作型 trigger 由 harness 內部常數直接產生，BOARD ledger 無此條目、亦無 title。",
+      "trigger_id": "T18-INITIAL_BASELINE"
+    },
+    {
+      "description_verbatim": null,
+      "in_policy_trigger_ids_supported": false,
+      "kind": "OPERATIONAL",
+      "operational": {
+        "current_baseline_file_exists": true,
+        "detail_literals": [
+          "forced test trigger",
+          "operator forced build"
+        ],
+        "detail_literals_verified_in_harness": true,
+        "fired_when": "detect_triggers(force=True) 先 append {'trigger_id':'T18-FORCED_TEST','detail':'forced test trigger'}，再照常執行 compare_trigger_baselines；card18_proposal.py 的 --force-trigger（run_watch 路徑，含 --watch）與 monitor.py --watcher W-CARD18-PROPOSAL-DAILY --force-trigger 都走這條。CLI 的 --build --force-trigger 則直接合成 {'trigger_id':'T18-FORCED_TEST','detail':'operator forced build'} 進 build_proposal。",
+        "run_watch_effect": "T18-FORCED_TEST 不在排除名單（只有 T18-INITIAL_BASELINE 被排除），故被視為 meaningful：重編呈請包、append trigger-events 一行、刷新 baseline，回傳 action=RECOMPILED_ON_TRIGGER。",
+        "source": "harness/card18_proposal.py :: detect_triggers(force=True) / main() --force-trigger"
+      },
+      "order": 13,
+      "policy_source_path": null,
+      "policy_source_sha256": null,
+      "title": null,
+      "title_note": "操作型 trigger 由 harness 內部常數直接產生，BOARD ledger 無此條目、亦無 title。",
+      "trigger_id": "T18-FORCED_TEST"
+    }
+  ],
+  "trigger_id_checks": {
+    "harness_policy_trigger_ids_supported_sorted": [
+      "T18-166",
+      "T18-AMBP",
+      "T18-DEFERRAL-EXPIRY",
+      "T18-DUAL-30D",
+      "T18-FULL-ENFORCE",
+      "T18-G4",
+      "T18-LABEL-STATE",
+      "T18-OWNER-DUAL-DECISION",
+      "T18-REVIEW-OR-SEAL-MISMATCH",
+      "T18-SOAK-OR-SCAFFOLD",
+      "T18-TRACK3-CONSUMER-OR-MANIFEST"
+    ],
+    "ledger_equals_harness_policy_set": true,
+    "ledger_trigger_rule_ids_in_order": [
+      "T18-DUAL-30D",
+      "T18-G4",
+      "T18-166",
+      "T18-AMBP",
+      "T18-DEFERRAL-EXPIRY",
+      "T18-FULL-ENFORCE",
+      "T18-LABEL-STATE",
+      "T18-OWNER-DUAL-DECISION",
+      "T18-TRACK3-CONSUMER-OR-MANIFEST",
+      "T18-SOAK-OR-SCAFFOLD",
+      "T18-REVIEW-OR-SEAL-MISMATCH"
+    ],
+    "operational_ids": [
+      "T18-INITIAL_BASELINE",
+      "T18-FORCED_TEST"
+    ],
+    "operational_ids_in_policy_set": [],
+    "policy_count": 11
+  },
+  "trigger_rules_operational": [
+    {
+      "description_verbatim": null,
+      "in_policy_trigger_ids_supported": false,
+      "kind": "OPERATIONAL",
+      "operational": {
+        "current_baseline_file_exists": true,
+        "detail_literals": [
+          "first baseline capture"
+        ],
+        "detail_literals_verified_in_harness": true,
+        "fired_when": "detect_triggers() 讀 state/card18-trigger-baseline.json 得 None（檔案不存在）時，append {'trigger_id':'T18-INITIAL_BASELINE','detail':'first baseline capture'} 後立即 return，此次不執行 compare_trigger_baselines（若同時 force=True，T18-FORCED_TEST 會排在其前）。",
+        "run_watch_effect": "baseline 為 None 時：寫入新 baseline、build_proposal(triggers=[])、回傳 action=INITIAL_BASELINE_ONLY；『不』append state/card18-trigger-events.jsonl，proposal state 的 last_triggers=[]、pack 的 triggered=false。",
+        "source": "harness/card18_proposal.py :: detect_triggers() + run_watch()"
+      },
+      "order": 12,
+      "policy_source_path": null,
+      "policy_source_sha256": null,
+      "title": null,
+      "title_note": "操作型 trigger 由 harness 內部常數直接產生，BOARD ledger 無此條目、亦無 title。",
+      "trigger_id": "T18-INITIAL_BASELINE"
+    },
+    {
+      "description_verbatim": null,
+      "in_policy_trigger_ids_supported": false,
+      "kind": "OPERATIONAL",
+      "operational": {
+        "current_baseline_file_exists": true,
+        "detail_literals": [
+          "forced test trigger",
+          "operator forced build"
+        ],
+        "detail_literals_verified_in_harness": true,
+        "fired_when": "detect_triggers(force=True) 先 append {'trigger_id':'T18-FORCED_TEST','detail':'forced test trigger'}，再照常執行 compare_trigger_baselines；card18_proposal.py 的 --force-trigger（run_watch 路徑，含 --watch）與 monitor.py --watcher W-CARD18-PROPOSAL-DAILY --force-trigger 都走這條。CLI 的 --build --force-trigger 則直接合成 {'trigger_id':'T18-FORCED_TEST','detail':'operator forced build'} 進 build_proposal。",
+        "run_watch_effect": "T18-FORCED_TEST 不在排除名單（只有 T18-INITIAL_BASELINE 被排除），故被視為 meaningful：重編呈請包、append trigger-events 一行、刷新 baseline，回傳 action=RECOMPILED_ON_TRIGGER。",
+        "source": "harness/card18_proposal.py :: detect_triggers(force=True) / main() --force-trigger"
+      },
+      "order": 13,
+      "policy_source_path": null,
+      "policy_source_sha256": null,
+      "title": null,
+      "title_note": "操作型 trigger 由 harness 內部常數直接產生，BOARD ledger 無此條目、亦無 title。",
+      "trigger_id": "T18-FORCED_TEST"
+    }
+  ],
+  "trigger_rules_policy": [
+    {
+      "condition_verbatim": "dual promotion 30-day re-evaluation due/reached (approx. 2027-01-28; exact expiry from LABEL-STATE expires_at_utc) or label state change",
+      "description_verbatim": "dual promotion 30-day re-evaluation due/reached (approx. 2027-01-28; exact expiry from LABEL-STATE expires_at_utc) or label state change",
+      "detection": {
+        "baseline_anchor_root_keys": [
+          "label_state"
+        ],
+        "baseline_anchors": [
+          "label_state.expires_at_utc"
+        ],
+        "comparison": "date threshold only: now >= parse_dt(cur['label_state']['expires_at_utc'] or DUAL_30D_FALLBACK); DUAL_30D_FALLBACK = '2027-01-28T07:43:00Z'",
+        "current_baseline_values": {
+          "label_state.expires_at_utc": "2027-01-28T08:54:44.549663Z"
+        },
+        "date_threshold": "label_state.expires_at_utc (fallback DUAL_30D_FALLBACK=2027-01-28T07:43:00Z)",
+        "detail_literals_in_harness": [
+          "dual-promotion expiry ",
+          " reached"
+        ],
+        "detail_literals_verified_in_harness": true,
+        "harness_function": "compare_trigger_baselines",
+        "notes": "compare_trigger_baselines 只在日期到點時發 T18-DUAL-30D。policy condition 寫的『or label state change』在 harness 端由 T18-LABEL-STATE（檔 sha256 變更）承接，label 檔變更本身不會發 T18-DUAL-30D。日期觸發不依賴 baseline 差異：run_watch 每次重編後雖會刷新 baseline，但時間不會倒退，故到期後每次執行都會再次觸發並重編。",
+        "verified_from_harness": true
+      },
+      "in_policy_trigger_ids_supported": true,
+      "kind": "POLICY",
+      "order": 1,
+      "policy_source_json_pointer": "/trigger_rules/0",
+      "policy_source_path": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\BOARD-STANDING-AUTH-2026-12-29\\ledger\\CARD18-SUNF-ASSEMBLY-PROPOSAL-STANDING-AUTHORIZATION.json",
+      "policy_source_sha256": "54355dbde4bbd5d8e0e52a466ae3dab4ed3f10397f8d5dd24be5184b4ccecec3",
+      "title": null,
+      "title_note": "BOARD ledger trigger_rules 的每條只有 trigger_id 與 condition 兩個欄位，沒有 title 欄位；不以自創文字充當 title，description 逐字沿用 condition。",
+      "trigger_id": "T18-DUAL-30D",
+      "verbatim_fields_available": [
+        "condition",
+        "trigger_id"
+      ]
+    },
+    {
+      "condition_verbatim": "G4 disposition/status changes (digest change or all_met/countersign change)",
+      "description_verbatim": "G4 disposition/status changes (digest change or all_met/countersign change)",
+      "detection": {
+        "baseline_anchor_root_keys": [
+          "g4"
+        ],
+        "baseline_anchors": [
+          "g4.sha256"
+        ],
+        "comparison": "file sha256 change: cur['g4']['sha256'] != base['g4']['sha256']",
+        "current_baseline_values": {
+          "g4.sha256": "f2a4bee28f79541e5d141d73c5fd9017f6067e21f1e1184e91a702e3f39d601b"
+        },
+        "date_threshold": null,
+        "detail_literals_in_harness": [
+          "G4 disposition changed"
+        ],
+        "detail_literals_verified_in_harness": true,
+        "harness_function": "compare_trigger_baselines",
+        "notes": "只比 sha256（trigger_baseline() 即時重算 Track2 house 的 g4/G4-DISPOSITION-V4.json 檔 sha256）；summary 欄位只是快照不參與比較。本票的 g4/G4-DISPOSITION-V5.json 在票內目錄，不在 BOARD 監看路徑，故不會觸發此條。",
+        "verified_from_harness": true
+      },
+      "in_policy_trigger_ids_supported": true,
+      "kind": "POLICY",
+      "order": 2,
+      "policy_source_json_pointer": "/trigger_rules/1",
+      "policy_source_path": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\BOARD-STANDING-AUTH-2026-12-29\\ledger\\CARD18-SUNF-ASSEMBLY-PROPOSAL-STANDING-AUTHORIZATION.json",
+      "policy_source_sha256": "54355dbde4bbd5d8e0e52a466ae3dab4ed3f10397f8d5dd24be5184b4ccecec3",
+      "title": null,
+      "title_note": "BOARD ledger trigger_rules 的每條只有 trigger_id 與 condition 兩個欄位，沒有 title 欄位；不以自創文字充當 title，description 逐字沿用 condition。",
+      "trigger_id": "T18-G4",
+      "verbatim_fields_available": [
+        "condition",
+        "trigger_id"
+      ]
+    },
+    {
+      "condition_verbatim": "166 formal state or 12 HOLD disposition changes",
+      "description_verbatim": "166 formal state or 12 HOLD disposition changes",
+      "detection": {
+        "baseline_anchor_root_keys": [
+          "open_holds",
+          "formal_166_state"
+        ],
+        "baseline_anchors": [
+          "open_holds.sha256",
+          "formal_166_state"
+        ],
+        "comparison": "two comparisons share one trigger_id: (a) cur['open_holds']['sha256'] != base['open_holds']['sha256']; (b) cur['formal_166_state'] != base['formal_166_state'] (whole dict equality of 5 tracked acceptance file sha256s / nulls)",
+        "current_baseline_values": {
+          "formal_166_state": {
+            "acceptance/AC-166-FORMAL-RECEIPTS.json": null,
+            "acceptance/AC-166-TRACEABILITY-FULL.json": "8cc7df5d4e16a9b750c8fa5c529c62ded747ec87436393716a4409bdfe7b19c5",
+            "acceptance/DRYRUN-RECEIPTS.json": "aa4c19c2f142a35d9d54f5d9e20baf04754699826d32d295267dbb2820b63ff4",
+            "acceptance/FORMAL-AC-166-RESULTS.json": null,
+            "acceptance/FORMAL-EXECUTION-RECEIPTS.json": null
+          },
+          "open_holds.sha256": "2fa4731499f21068b646cd81a2a5a1c0b577d2b19ead650cd2c7e7ac53e531fa"
+        },
+        "date_threshold": null,
+        "detail_literals_in_harness": [
+          "166/HOLD summary changed",
+          "166 formal/traceability state changed"
+        ],
+        "detail_literals_verified_in_harness": true,
+        "harness_function": "compare_trigger_baselines",
+        "notes": "同一 trigger_id 由兩個比較產生，dedupe 只保留先命中的一句（open_holds 先於 formal_166_state）。formal_166_state 追蹤 Track2 house acceptance 下 5 個檔（FORMAL-EXECUTION-RECEIPTS.json、AC-166-FORMAL-RECEIPTS.json、FORMAL-AC-166-RESULTS.json、AC-166-TRACEABILITY-FULL.json、DRYRUN-RECEIPTS.json）的存在與 sha256，目前前三個為 null。本票的 acceptance/FORMAL-166-SUMMARY.json 等不在這 5 個監看路徑內，單獨落盤不會觸發 BOARD watcher。",
+        "verified_from_harness": true
+      },
+      "in_policy_trigger_ids_supported": true,
+      "kind": "POLICY",
+      "order": 3,
+      "policy_source_json_pointer": "/trigger_rules/2",
+      "policy_source_path": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\BOARD-STANDING-AUTH-2026-12-29\\ledger\\CARD18-SUNF-ASSEMBLY-PROPOSAL-STANDING-AUTHORIZATION.json",
+      "policy_source_sha256": "54355dbde4bbd5d8e0e52a466ae3dab4ed3f10397f8d5dd24be5184b4ccecec3",
+      "title": null,
+      "title_note": "BOARD ledger trigger_rules 的每條只有 trigger_id 與 condition 兩個欄位，沒有 title 欄位；不以自創文字充當 title，description 逐字沿用 condition。",
+      "trigger_id": "T18-166",
+      "verbatim_fields_available": [
+        "condition",
+        "trigger_id"
+      ]
+    },
+    {
+      "condition_verbatim": "AMBP-2/AMBP-3 issuance/acceptance state changes",
+      "description_verbatim": "AMBP-2/AMBP-3 issuance/acceptance state changes",
+      "detection": {
+        "baseline_anchor_root_keys": [
+          "ambp_docs"
+        ],
+        "baseline_anchors": [
+          "ambp_docs"
+        ],
+        "comparison": "dict equality: cur['ambp_docs'] != base['ambp_docs']; each side is {'AMBP-2': [abs paths], 'AMBP-3': [abs paths]} produced by _find_ambp_docs() scanning 4 roots for file names containing 'ambp' and '2'/'3' with suffix .md/.json/.tsv",
+        "current_baseline_values": {
+          "ambp_docs": {
+            "AMBP-2": [],
+            "AMBP-3": []
+          }
+        },
+        "date_threshold": null,
+        "detail_literals_in_harness": [
+          "AMBP-2/3 document set changed"
+        ],
+        "detail_literals_verified_in_harness": true,
+        "harness_function": "compare_trigger_baselines",
+        "notes": "偵測是檔名粗略掃描（小寫化後含 'ambp' 且含 '2' 或 '3'，且副檔名為 .md/.json/.tsv），不是內容比對；四處掃描根目前皆為空清單。",
+        "verified_from_harness": true
+      },
+      "in_policy_trigger_ids_supported": true,
+      "kind": "POLICY",
+      "order": 4,
+      "policy_source_json_pointer": "/trigger_rules/3",
+      "policy_source_path": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\BOARD-STANDING-AUTH-2026-12-29\\ledger\\CARD18-SUNF-ASSEMBLY-PROPOSAL-STANDING-AUTHORIZATION.json",
+      "policy_source_sha256": "54355dbde4bbd5d8e0e52a466ae3dab4ed3f10397f8d5dd24be5184b4ccecec3",
+      "title": null,
+      "title_note": "BOARD ledger trigger_rules 的每條只有 trigger_id 與 condition 兩個欄位，沒有 title 欄位；不以自創文字充當 title，description 逐字沿用 condition。",
+      "trigger_id": "T18-AMBP",
+      "verbatim_fields_available": [
+        "condition",
+        "trigger_id"
+      ]
+    },
+    {
+      "condition_verbatim": "deferral 2027-01-15 expiry/renewal/closure",
+      "description_verbatim": "deferral 2027-01-15 expiry/renewal/closure",
+      "detection": {
+        "baseline_anchor_root_keys": [
+          "deferral"
+        ],
+        "baseline_anchors": [
+          "deferral"
+        ],
+        "comparison": "two comparisons share one trigger_id: (a) cur['deferral'] != base['deferral'] (whole dict equality incl. sha256 + summary); (b) date threshold now >= parse_dt(DEFERRAL_DUE) with DEFERRAL_DUE = '2027-01-15T23:59:59+08:00'",
+        "current_baseline_values": {
+          "deferral": {
+            "sha256": "74bf78d333f358ad1ae3af3aabb60e39d58985b90308bb2d21840f01f77dff22",
+            "summary": {
+              "blocking": false,
+              "cells_total": 4,
+              "closed_by_evidence": 3,
+              "false_closure_count": 0,
+              "note": "P-D10 is deliberately not closed because full body is isolated/not acquired; this is an updated typed trigger, not a fake closure. OH-05 remains open.",
+              "typed_deferral_updated_open": 1,
+              "unprocessed": 0
+            }
+          }
+        },
+        "date_threshold": "DEFERRAL_DUE=2027-01-15T23:59:59+08:00 (Asia/Taipei 2027-01-15 23:59:59)",
+        "detail_literals_in_harness": [
+          "deferral disposition changed (expiry/renewal/closure)",
+          "deferral 2027-01-15 deadline reached"
+        ],
+        "detail_literals_verified_in_harness": true,
+        "harness_function": "compare_trigger_baselines",
+        "notes": "到期日規則與檔案差異共用同一個 trigger_id，dedupe 後只留一句；到期後即使檔案不變，每次執行都會再觸發。",
+        "verified_from_harness": true
+      },
+      "in_policy_trigger_ids_supported": true,
+      "kind": "POLICY",
+      "order": 5,
+      "policy_source_json_pointer": "/trigger_rules/4",
+      "policy_source_path": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\BOARD-STANDING-AUTH-2026-12-29\\ledger\\CARD18-SUNF-ASSEMBLY-PROPOSAL-STANDING-AUTHORIZATION.json",
+      "policy_source_sha256": "54355dbde4bbd5d8e0e52a466ae3dab4ed3f10397f8d5dd24be5184b4ccecec3",
+      "title": null,
+      "title_note": "BOARD ledger trigger_rules 的每條只有 trigger_id 與 condition 兩個欄位，沒有 title 欄位；不以自創文字充當 title，description 逐字沿用 condition。",
+      "trigger_id": "T18-DEFERRAL-EXPIRY",
+      "verbatim_fields_available": [
+        "condition",
+        "trigger_id"
+      ]
+    },
+    {
+      "condition_verbatim": "Card5 / canary full-enforce activation state changes",
+      "description_verbatim": "Card5 / canary full-enforce activation state changes",
+      "detection": {
+        "baseline_anchor_root_keys": [
+          "card5_full_enforce_enabled"
+        ],
+        "baseline_anchors": [
+          "card5_full_enforce_enabled"
+        ],
+        "comparison": "one-way transition: cur['card5_full_enforce_enabled'] is True and not base['card5_full_enforce_enabled']",
+        "current_baseline_values": {
+          "card5_full_enforce_enabled": false
+        },
+        "date_threshold": null,
+        "detail_literals_in_harness": [
+          "full enforce activated"
+        ],
+        "detail_literals_verified_in_harness": true,
+        "harness_function": "compare_trigger_baselines",
+        "notes": "只有 False→True 會觸發；True→False 不會觸發。baseline 另有 card5_effective_state 一鍵，但 compare_trigger_baselines 完全沒有比較它（見 baseline_keys_not_compared），故只改 card5_effective_state 不會產生任何 trigger。",
+        "verified_from_harness": true
+      },
+      "in_policy_trigger_ids_supported": true,
+      "kind": "POLICY",
+      "order": 6,
+      "policy_source_json_pointer": "/trigger_rules/5",
+      "policy_source_path": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\BOARD-STANDING-AUTH-2026-12-29\\ledger\\CARD18-SUNF-ASSEMBLY-PROPOSAL-STANDING-AUTHORIZATION.json",
+      "policy_source_sha256": "54355dbde4bbd5d8e0e52a466ae3dab4ed3f10397f8d5dd24be5184b4ccecec3",
+      "title": null,
+      "title_note": "BOARD ledger trigger_rules 的每條只有 trigger_id 與 condition 兩個欄位，沒有 title 欄位；不以自創文字充當 title，description 逐字沿用 condition。",
+      "trigger_id": "T18-FULL-ENFORCE",
+      "verbatim_fields_available": [
+        "condition",
+        "trigger_id"
+      ]
+    },
+    {
+      "condition_verbatim": "127 supply tri-label state/fingerprint changes or 30-day expiry",
+      "description_verbatim": "127 supply tri-label state/fingerprint changes or 30-day expiry",
+      "detection": {
+        "baseline_anchor_root_keys": [
+          "label_state"
+        ],
+        "baseline_anchors": [
+          "label_state.sha256"
+        ],
+        "comparison": "file sha256 change: cur['label_state']['sha256'] != base['label_state']['sha256']",
+        "current_baseline_values": {
+          "label_state.sha256": "ad766106bdc4eb3931bc7ce3c28873cfdce88fc8524e193ed058589967c201ce"
+        },
+        "date_threshold": null,
+        "detail_literals_in_harness": [
+          "label state file changed"
+        ],
+        "detail_literals_verified_in_harness": true,
+        "harness_function": "compare_trigger_baselines",
+        "notes": "policy condition 寫『127 supply tri-label state/fingerprint changes or 30-day expiry』；harness 端只比 LABEL-STATE.json 檔 sha256（指紋若寫進該檔則檔 sha 跟著變才算），30 天到期則由 T18-DUAL-30D 另行發射。",
+        "verified_from_harness": true
+      },
+      "in_policy_trigger_ids_supported": true,
+      "kind": "POLICY",
+      "order": 7,
+      "policy_source_json_pointer": "/trigger_rules/6",
+      "policy_source_path": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\BOARD-STANDING-AUTH-2026-12-29\\ledger\\CARD18-SUNF-ASSEMBLY-PROPOSAL-STANDING-AUTHORIZATION.json",
+      "policy_source_sha256": "54355dbde4bbd5d8e0e52a466ae3dab4ed3f10397f8d5dd24be5184b4ccecec3",
+      "title": null,
+      "title_note": "BOARD ledger trigger_rules 的每條只有 trigger_id 與 condition 兩個欄位，沒有 title 欄位；不以自創文字充當 title，description 逐字沿用 condition。",
+      "trigger_id": "T18-LABEL-STATE",
+      "verbatim_fields_available": [
+        "condition",
+        "trigger_id"
+      ]
+    },
+    {
+      "condition_verbatim": "Owner accepts/rejects/amends the dual-promotion request, or promotion is actually applied",
+      "description_verbatim": "Owner accepts/rejects/amends the dual-promotion request, or promotion is actually applied",
+      "detection": {
+        "baseline_anchor_root_keys": [
+          "request_package",
+          "owner_dual_decision"
+        ],
+        "baseline_anchors": [
+          "request_package",
+          "owner_dual_decision"
+        ],
+        "comparison": "two dict-equality comparisons share one trigger_id: cur['request_package'] != base['request_package'] and cur['owner_dual_decision'] != base['owner_dual_decision']",
+        "current_baseline_values": {
+          "owner_dual_decision": {
+            "acceptance_sha256": "c3f05ad43423094d983c3bc5b9480d4103f7cd5fd2688c424409755e05b55ce0",
+            "label_state": "REFERENCE_QUALIFIED_ACTIVE",
+            "owner_acceptance": "ACCEPTED_AS_AMENDED_2026-12-29",
+            "promotion_applied": true,
+            "promotion_status": null
+          },
+          "request_package": {
+            "sha256": "4629aa48901405b5705e81d504404aa7af48d7a7aba0bdad782c08aa21190aff",
+            "status": null
+          }
+        },
+        "date_threshold": null,
+        "detail_literals_in_harness": [
+          "dual-promotion request package changed",
+          "Owner dual-promotion decision/acceptance state changed"
+        ],
+        "detail_literals_verified_in_harness": true,
+        "harness_function": "compare_trigger_baselines",
+        "notes": "整包等值比較（request_package 含 sha256/status；owner_dual_decision 含 acceptance_sha256/label_state/promotion_applied/owner_acceptance/promotion_status 等），任一欄位變動即觸發；dedupe 保留先命中的 request_package 那句。",
+        "verified_from_harness": true
+      },
+      "in_policy_trigger_ids_supported": true,
+      "kind": "POLICY",
+      "order": 8,
+      "policy_source_json_pointer": "/trigger_rules/7",
+      "policy_source_path": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\BOARD-STANDING-AUTH-2026-12-29\\ledger\\CARD18-SUNF-ASSEMBLY-PROPOSAL-STANDING-AUTHORIZATION.json",
+      "policy_source_sha256": "54355dbde4bbd5d8e0e52a466ae3dab4ed3f10397f8d5dd24be5184b4ccecec3",
+      "title": null,
+      "title_note": "BOARD ledger trigger_rules 的每條只有 trigger_id 與 condition 兩個欄位，沒有 title 欄位；不以自創文字充當 title，description 逐字沿用 condition。",
+      "trigger_id": "T18-OWNER-DUAL-DECISION",
+      "verbatim_fields_available": [
+        "condition",
+        "trigger_id"
+      ]
+    },
+    {
+      "condition_verbatim": "first real external consumer event for baseline-v1.1, baseline/supply manifest digest change, or Track3 governance batch",
+      "description_verbatim": "first real external consumer event for baseline-v1.1, baseline/supply manifest digest change, or Track3 governance batch",
+      "detection": {
+        "baseline_anchor_root_keys": [
+          "track3_consumer_manifest"
+        ],
+        "baseline_anchors": [
+          "track3_consumer_manifest"
+        ],
+        "comparison": "dict equality: cur['track3_consumer_manifest'] != base['track3_consumer_manifest'] (track3_handoff pin + drift_sha256 + external_consumer_events + external_consumer_status + baseline_pack_digest + supply_manifest_sha256)",
+        "current_baseline_values": {
+          "track3_consumer_manifest": {
+            "baseline_pack_digest": "sha256:80472a081d961ea1f811ca2cc6c3e2aa1e59f8737e355a82b20b812dbc343a89",
+            "drift_sha256": "0706bc392151eb897f7db6eca25191b2c3c235a23af8e2b3201607e66b088dd9",
+            "external_consumer_events": 0,
+            "external_consumer_status": "NOBODY_USING_BASELINE_YET",
+            "supply_manifest_sha256": "92db40b087a211d2bd62c2fd205212c8785fd89461c58aa0290e7f739d81ed53",
+            "track3_handoff": {
+              "bytes": 2870,
+              "exists": true,
+              "path": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\TRACK3-BASELINE-V1.1-2026-12-28\\HANDOFF.md",
+              "sha256": "b095b33fa25e297dad0986bbaaf16bc947b4a07697c85074fbf6b843b22c3d5d"
+            }
+          }
+        },
+        "date_threshold": null,
+        "detail_literals_in_harness": [
+          "Track3 consumer/baseline/supply manifest evidence changed"
+        ],
+        "detail_literals_verified_in_harness": true,
+        "harness_function": "compare_trigger_baselines",
+        "notes": "本票 skeleton/ 新 additive 供件批次寫在票內目錄，未改 BOARD 監看的 TRACK2_CLOSURE/supply-v3/SUPPLY-MANIFEST.json 或 TRACK3 baseline PACK-DIGEST.json，故不觸發此條；若主線把新供件併入 BOARD 監看路徑，supply/drift sha 會變而觸發。",
+        "verified_from_harness": true
+      },
+      "in_policy_trigger_ids_supported": true,
+      "kind": "POLICY",
+      "order": 9,
+      "policy_source_json_pointer": "/trigger_rules/8",
+      "policy_source_path": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\BOARD-STANDING-AUTH-2026-12-29\\ledger\\CARD18-SUNF-ASSEMBLY-PROPOSAL-STANDING-AUTHORIZATION.json",
+      "policy_source_sha256": "54355dbde4bbd5d8e0e52a466ae3dab4ed3f10397f8d5dd24be5184b4ccecec3",
+      "title": null,
+      "title_note": "BOARD ledger trigger_rules 的每條只有 trigger_id 與 condition 兩個欄位，沒有 title 欄位；不以自創文字充當 title，description 逐字沿用 condition。",
+      "trigger_id": "T18-TRACK3-CONSUMER-OR-MANIFEST",
+      "verbatim_fields_available": [
+        "condition",
+        "trigger_id"
+      ]
+    },
+    {
+      "condition_verbatim": "soak 72h completes/fails, scaffold removal condition is met/changes, or residual deadline arrives",
+      "description_verbatim": "soak 72h completes/fails, scaffold removal condition is met/changes, or residual deadline arrives",
+      "detection": {
+        "baseline_anchor_root_keys": [
+          "soak_scaffold"
+        ],
+        "baseline_anchors": [
+          "soak_scaffold"
+        ],
+        "comparison": "dict equality: cur['soak_scaffold'] != base['soak_scaffold'] (soak_sha256 + soak_complete + soak_next_checkpoint_utc + s3_assembly_executed + s3_actual_assembly_pass + scaffold_state_sha256)",
+        "current_baseline_values": {
+          "soak_scaffold": {
+            "s3_actual_assembly_pass": false,
+            "s3_assembly_executed": false,
+            "scaffold_state_sha256": null,
+            "soak_complete": false,
+            "soak_next_checkpoint_utc": "2026-12-29T11:28:16Z",
+            "soak_sha256": "e7ea476eb53bb737c6357d1d068cbdb12359dbdf32bb52c3961d92d540e4eecc"
+          }
+        },
+        "date_threshold": null,
+        "detail_literals_in_harness": [
+          "soak/scaffold/S3 state changed"
+        ],
+        "detail_literals_verified_in_harness": true,
+        "harness_function": "compare_trigger_baselines",
+        "notes": "soak_next_checkpoint_utc 是所讀 soak 檔內容的一部分，checkpoint 更新即觸發；scaffold_state_sha256 目前為 null（BOARD assembly-evidence/SCAFFOLD-REMOVAL-STATE.json 不存在），該檔一出現即觸發。",
+        "verified_from_harness": true
+      },
+      "in_policy_trigger_ids_supported": true,
+      "kind": "POLICY",
+      "order": 10,
+      "policy_source_json_pointer": "/trigger_rules/9",
+      "policy_source_path": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\BOARD-STANDING-AUTH-2026-12-29\\ledger\\CARD18-SUNF-ASSEMBLY-PROPOSAL-STANDING-AUTHORIZATION.json",
+      "policy_source_sha256": "54355dbde4bbd5d8e0e52a466ae3dab4ed3f10397f8d5dd24be5184b4ccecec3",
+      "title": null,
+      "title_note": "BOARD ledger trigger_rules 的每條只有 trigger_id 與 condition 兩個欄位，沒有 title 欄位；不以自創文字充當 title，description 逐字沿用 condition。",
+      "trigger_id": "T18-SOAK-OR-SCAFFOLD",
+      "verbatim_fields_available": [
+        "condition",
+        "trigger_id"
+      ]
+    },
+    {
+      "condition_verbatim": "new second-seat blocking finding, seal/readback/restore mismatch, or audit resolution change",
+      "description_verbatim": "new second-seat blocking finding, seal/readback/restore mismatch, or audit resolution change",
+      "detection": {
+        "baseline_anchor_root_keys": [
+          "review_seal_mismatch"
+        ],
+        "baseline_anchors": [
+          "review_seal_mismatch.signature"
+        ],
+        "comparison": "signature-only comparison: cur['review_seal_mismatch']['signature'] != base['review_seal_mismatch']['signature']; signature = sha256_json(mismatches list) canonicalised",
+        "current_baseline_values": {
+          "review_seal_mismatch.signature": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "date_threshold": null,
+        "detail_literals_in_harness": [
+          "review/seal mismatch signature changed"
+        ],
+        "detail_literals_verified_in_harness": true,
+        "harness_function": "compare_trigger_baselines",
+        "notes": "只比 signature（mismatches 清單的 canonical sha256），不比整個 dict。BOARD pack 內較舊的 baseline_snapshot 仍帶 1 筆 FAIL_CLOSED_RECEIPT_PRESENT(state/FAIL-CLOSED-CARD5.json) 與舊 signature，而現行 state baseline 是 0 筆；把 pack 快照誤當現行 baseline 會誤判此條已漂移。",
+        "verified_from_harness": true
+      },
+      "in_policy_trigger_ids_supported": true,
+      "kind": "POLICY",
+      "order": 11,
+      "policy_source_json_pointer": "/trigger_rules/10",
+      "policy_source_path": "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace\\SWNF_Workspace\\BOARD-STANDING-AUTH-2026-12-29\\ledger\\CARD18-SUNF-ASSEMBLY-PROPOSAL-STANDING-AUTHORIZATION.json",
+      "policy_source_sha256": "54355dbde4bbd5d8e0e52a466ae3dab4ed3f10397f8d5dd24be5184b4ccecec3",
+      "title": null,
+      "title_note": "BOARD ledger trigger_rules 的每條只有 trigger_id 與 condition 兩個欄位，沒有 title 欄位；不以自創文字充當 title，description 逐字沿用 condition。",
+      "trigger_id": "T18-REVIEW-OR-SEAL-MISMATCH",
+      "verbatim_fields_available": [
+        "condition",
+        "trigger_id"
+      ]
+    }
+  ],
+  "watcher_does_not_accept_external_event_json": {
+    "harness_evidence": {
+      "detect_triggers_calls_compare": true,
+      "detect_triggers_reads_baseline_file": true,
+      "detect_triggers_recomputes_live_baseline": true,
+      "run_watch_appends_event_log_only_on_meaningful": true,
+      "run_watch_calls_detect_only": true
+    },
+    "implication": "要讓 BOARD watcher 觸發，唯一有效途徑是改動 trigger_baseline() 所讀真實檔案的內容/sha256（或讓 as_of 跨過日期門檻）；手寫 event JSON 不會被讀取，也不會造成重編。",
+    "is_true": true,
+    "statement": "The BOARD Card18 watcher does not accept any external event JSON. BOARD Card18 watcher 不接受任何外部事件 JSON：detect_triggers(as_of=None, force=False) 每次都 base=_read(BASELINE) 後即時重算 cur=trigger_baseline()，再 compare_trigger_baselines(base, cur, now)；run_watch(as_of=None, force=False) 只吃 as_of 與 force 兩個參數；monitor.py watch_card18(as_of, force) 也只轉傳兩者。沒有任何事件檔、stdin、佇列或 webhook 入口。"
+  }
+}

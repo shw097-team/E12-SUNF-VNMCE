@@ -1,0 +1,154 @@
+{
+  "schema": "TICKET57-G4-DISPOSITION-V5/1",
+  "generated_at_utc": "2026-12-29T16:13:49.267329Z",
+  "ticket_id": "E12-ROUND2-TICKET57-2026-12-29",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "scope": "Only permit_interception and effect_reconciliation re-evaluated; delegation_decay and evolution_eligibility are carry-forward reference-only and were not re-judged.",
+  "criteria_ref": "g4/G4-CRITERIA-FREEZE.json",
+  "criteria_sha256": "61303e4926a3c5c5186007c93f41291767a237bcad77e07a906b0d44bd71361b",
+  "evidence_package_ref": "g4/G4-EVIDENCE-PACKAGE.json",
+  "evidence_package_sha256": "307213bd9313336757ce769e4ad15e7b0ac8f4c62f5ed58b4bf803a2199c046f",
+  "second_seat_ref": "g4/G4-SECOND-SEAT-REVIEW.json",
+  "second_seat_sha256": "9629710fb18e9b9bba64ce75d4c26d65374557b5c9286ebc16ed290e34afb624",
+  "second_seat_verdict": "ACCEPT",
+  "second_seat_verdict_raw": "ACCEPT_FINAL_DOWNGRADED_DISPOSITION",
+  "second_seat_blocking_count": 0,
+  "same_model_bounded": true,
+  "cross_family_independent": false,
+  "g4_accounting": {
+    "denominator": 4,
+    "start_reference_only_active": 2,
+    "start_metric": "2/4",
+    "second_seat_accepted_new_reference_only_candidates": 0,
+    "effective_reference_only_active": 2,
+    "effective_design_only": 2,
+    "effective_metric": "2/4",
+    "implementation_proven_count": 0,
+    "runtime_consumption_allowed": false,
+    "all_met": false,
+    "exclusion_style_all_met_prohibited": true,
+    "metric_note": "G4 starts at 2/4 reference-only active (as amended) and remains 2/4 after this ticket. Neither upgraded mechanism met the frozen strong-anchor standard; exclusion-style or reference-only 4/4 must never be reported as all MET."
+  },
+  "mechanisms_rejudged": {
+    "permit_interception": {
+      "rejudged_in_ticket57": true,
+      "start_effective_status": "NO_STRONG_ANCHOR_DESIGN_ONLY",
+      "ticket_decision": "NO_STRONG_ANCHOR_DESIGN_ONLY",
+      "effective_status_after_ticket57": "NO_STRONG_ANCHOR_DESIGN_ONLY",
+      "claim_ceiling": "DESIGN_ONLY",
+      "implementation_proven": false,
+      "runtime_consumption_allowed": false,
+      "dual_promotion_allowed": false,
+      "strong_anchor_accepted": false,
+      "upgrade_claimed": false,
+      "claims": [
+        "PI-1",
+        "PI-2",
+        "PI-3",
+        "PI-4"
+      ],
+      "residuals": [
+        "No E12 implementation proof; all sources are reference-only and external.",
+        "Exact ExecutionGrant expiry/revocation/TQAEP semantics are not directly anchored.",
+        "Some evidence is a simulation study, a controlled lab study, a survey, or domain-specific official implementation docs.",
+        "Second-seat round1 rejected upgrade: partial-core support is not full coverage; no strong anchor is claimed; mechanism remains DESIGN_ONLY.",
+        "K8s EXT source was found out-of-window (2026-10-31) and removed from accepted sources."
+      ],
+      "second_seat_round1": "REJECT_UPGRADE_KEEP_DESIGN_ONLY",
+      "second_seat_round2": "ACCEPT_FINAL_DOWNGRADED_DISPOSITION",
+      "typed_trigger": {
+        "trigger_type": "G4_STRONG_ANCHOR_REMEDIATION_REQUIRED",
+        "owner": "Owner (user)",
+        "unlock_condition": "Owner countersign plus new in-window T1 primary/measurement or pinned independent implementation anchoring expired/revoked ExecutionGrant, TQAEP rejection, ONE ECP/Native PEP, LaneLease/Receiver Lease, and Owner escalation; keep DESIGN_ONLY/reference-only unless later Owner authorizes more.",
+        "rerun_evidence": "Fresh G4 search + three-layer verification + second seat on new source; rerun raw/quote hashes and claim mappings."
+      },
+      "evidence_package_ref": "g4/G4-EVIDENCE-PACKAGE.json",
+      "three_layer_ref": "g4/G4-THREE-LAYER-VERIFICATION.json"
+    },
+    "effect_reconciliation": {
+      "rejudged_in_ticket57": true,
+      "start_effective_status": "NO_STRONG_ANCHOR_DESIGN_ONLY",
+      "ticket_decision": "NO_STRONG_ANCHOR_DESIGN_ONLY",
+      "effective_status_after_ticket57": "NO_STRONG_ANCHOR_DESIGN_ONLY",
+      "claim_ceiling": "DESIGN_ONLY",
+      "implementation_proven": false,
+      "runtime_consumption_allowed": false,
+      "dual_promotion_allowed": false,
+      "strong_anchor_accepted": false,
+      "upgrade_claimed": false,
+      "claims": [
+        "ER-1",
+        "ER-2",
+        "ER-3",
+        "ER-4"
+      ],
+      "residuals": [
+        "No E12 implementation proof; all sources are reference-only and external.",
+        "No in-window T1 primary implementation/measurement anchors the exact UNKNOWN_EFFECT + NOT_APPLIED bounded retry state machine.",
+        "Key source is a peer-reviewed survey and a controlled academic study; Temporal docs are used as countercheck, not proof.",
+        "Second-seat round1 rejected upgrade: partial-core support is not full coverage; no strong anchor is claimed; mechanism remains DESIGN_ONLY.",
+        "ER-4 independence wording corrected: source describes procedural read-only separation, not different-agent/organizational independence."
+      ],
+      "second_seat_round1": "REJECT_UPGRADE_KEEP_DESIGN_ONLY",
+      "second_seat_round2": "ACCEPT_FINAL_DOWNGRADED_DISPOSITION",
+      "typed_trigger": {
+        "trigger_type": "G4_STRONG_ANCHOR_REMEDIATION_REQUIRED",
+        "owner": "Owner (user)",
+        "unlock_condition": "Owner countersign plus new in-window T1 primary study or pinned independent implementation directly anchoring UNKNOWN_EFFECT reconciliation, NOT_APPLIED bounded retry, exact Admit predicate, target readback and fence/deadline/budget/stop; make procedural vs organizational independence explicit.",
+        "rerun_evidence": "Fresh G4 search + three-layer verification + second seat; rerun raw/quote hashes and all claim mappings."
+      },
+      "evidence_package_ref": "g4/G4-EVIDENCE-PACKAGE.json",
+      "three_layer_ref": "g4/G4-THREE-LAYER-VERIFICATION.json"
+    }
+  },
+  "mechanisms_carry_forward_not_rejudged": {
+    "delegation_decay": {
+      "rejudged_in_ticket57": false,
+      "status": "STRONG_ANCHOR_REFERENCE_ONLY_CARRY_FORWARD_NOT_REJUDGED",
+      "claim_ceiling": "DESIGN_ONLY",
+      "implementation_proven": false,
+      "runtime_consumption_allowed": false,
+      "note": "Not re-judged in this ticket. Carries forward the prior reference-only status only; not promoted to implementation-proven, not used as runtime evidence."
+    },
+    "evolution_eligibility": {
+      "rejudged_in_ticket57": false,
+      "status": "STRONG_ANCHOR_REFERENCE_ONLY_CARRY_FORWARD_NOT_REJUDGED",
+      "claim_ceiling": "DESIGN_ONLY",
+      "implementation_proven": false,
+      "runtime_consumption_allowed": false,
+      "note": "Not re-judged in this ticket. Carries forward the prior reference-only status only; not promoted to implementation-proven, not used as runtime evidence."
+    }
+  },
+  "strong_anchor_standard_freeze": {
+    "criteria_file": "g4/G4-CRITERIA-FREEZE.json",
+    "criteria_sha256": "61303e4926a3c5c5186007c93f41291767a237bcad77e07a906b0d44bd71361b",
+    "name_only_prohibited": true,
+    "standard_lowered": false,
+    "name_carryover_impersonating_dynamics_prohibited": true
+  },
+  "typed_triggers": {
+    "permit_interception": {
+      "trigger_type": "G4_STRONG_ANCHOR_REMEDIATION_REQUIRED",
+      "owner": "Owner (user)",
+      "unlock_condition": "Owner countersign plus new in-window T1 primary/measurement or pinned independent implementation anchoring expired/revoked ExecutionGrant, TQAEP rejection, ONE ECP/Native PEP, LaneLease/Receiver Lease, and Owner escalation; keep DESIGN_ONLY/reference-only unless later Owner authorizes more.",
+      "rerun_evidence": "Fresh G4 search + three-layer verification + second seat on new source; rerun raw/quote hashes and claim mappings."
+    },
+    "effect_reconciliation": {
+      "trigger_type": "G4_STRONG_ANCHOR_REMEDIATION_REQUIRED",
+      "owner": "Owner (user)",
+      "unlock_condition": "Owner countersign plus new in-window T1 primary study or pinned independent implementation directly anchoring UNKNOWN_EFFECT reconciliation, NOT_APPLIED bounded retry, exact Admit predicate, target readback and fence/deadline/budget/stop; make procedural vs organizational independence explicit.",
+      "rerun_evidence": "Fresh G4 search + three-layer verification + second seat; rerun raw/quote hashes and all claim mappings."
+    },
+    "policy_note": "Typed triggers do not block closing this ticket. They block any upgrade claim for the two mechanisms until Owner countersign plus new in-window strong-anchor evidence and a fresh second seat."
+  },
+  "claims_made": {
+    "upgrade_claimed": false,
+    "implementation_proof_claimed": false,
+    "runtime_qualification_claimed": false,
+    "all_met_claimed": false,
+    "sunf_assembly_claimed": false,
+    "owner_acceptance": "PENDING_OWNER"
+  },
+  "digest": "sha256:e9b72684fd214ddcb00547e7e2536e48c8b22d2ab94dcbe4158a9c5fbee4b35c"
+}

@@ -1,0 +1,55 @@
+{
+  "schema": "TICKET57-AC166-FORMAL-RECEIPT/1",
+  "run_id": "T57-FORMAL-166-2026-12-29",
+  "generated_at_utc": "2026-12-29T16:54:06.113074Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "watermark": "FORMAL_TICKET57_2026-12-29",
+  "execution_mode": "FORMAL_LOCAL_TRACK2_SCOPED_TEST_RUN",
+  "dryrun_reused": false,
+  "qualification_claimed": false,
+  "ac_id": "AC-SUNF-R034",
+  "requirement_id": "AMBP-SUNF-R034",
+  "test_id": "T57-AC-027",
+  "prior_scope_class": "TRACK2_APPLICABLE",
+  "track2_applicable_prior_freeze": true,
+  "fixture_ref": "acceptance/fixtures/AC-SUNF-R034.json",
+  "fixture_file_sha256": "a6643ba4933fbd98eb1f57c0425d9163e9058b7b03c3bb893d6978cc7f4fe019",
+  "fixture_digest_declared": "dfbe3d1ba2644375766c309bb48aa22f0173de5412988b033df55ee17425a0d2",
+  "fixture_canonical_digest_recomputed": "dfbe3d1ba2644375766c309bb48aa22f0173de5412988b033df55ee17425a0d2",
+  "source_locator": "SUNF v4 §9.2 / remediation/sunf-24-invariant-traceability.json#/invariants/INV-18",
+  "required_positive_outcome": "INV-18 有 deterministic gate、正例與反例，且遵守原狀態 LOCAL_GATE 的 claim ceiling。",
+  "oracle": "AMBP-SUNF-R034::Execute deterministic invariant gate 'Self-issued/self-review rejection'; positive=accept, all negative mutations=reject; raw result must exist.; fixture=AC-SUNF-R034; required raw receipt digest match.; subject_statement=不變量 INV-18「RSI 不得自行驗收」必須由 AES-IAG + independent reviewer 強制；gate=Self-issued/self-review rejection；原 traceability status=LOCAL_GATE，不得把 local gate 當 runtime qualification。; negatives=4",
+  "oracle_sha256": "7678d64256c218185666a27161962754c57910146b0ce72ef618b88bd96a4a97",
+  "negative_controls": [
+    "GATE_SKIPPED_REJECTED",
+    "HARD_CONSTRAINT_COMPENSATED",
+    "STALE_RECEIPT_REJECTED",
+    "CLAIM_UPGRADE_REJECTED"
+  ],
+  "execution_method": "FORMAL_LOCAL_TRACK2_SCOPED_TEST:T57-AC-027",
+  "result": "PASS",
+  "hold_reason": "",
+  "rerun_result": "PASS_FIRST_FORMAL_RUN:2026-12-29T16:54:06.113074Z",
+  "checks": [
+    {
+      "name": "T57-AC-027",
+      "ok": true,
+      "detail": {
+        "verdict": "ACCEPT",
+        "blocking_count": 0,
+        "same_model_bounded": true,
+        "cross_family_independent": false,
+        "negative_probes": [
+          {
+            "name": "self_review_without_fresh_context",
+            "rejected": true
+          }
+        ]
+      }
+    }
+  ],
+  "evidence_paths": [
+    "g4/G4-SECOND-SEAT-REVIEW.json"
+  ]
+}

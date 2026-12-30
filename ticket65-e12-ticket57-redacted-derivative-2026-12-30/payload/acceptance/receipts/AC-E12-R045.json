@@ -1,0 +1,51 @@
+{
+  "schema": "TICKET57-AC166-FORMAL-RECEIPT/1",
+  "run_id": "T57-FORMAL-166-2026-12-29",
+  "generated_at_utc": "2026-12-29T16:54:06.113074Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "declared_claim_ceiling": "DESIGN_ONLY",
+  "watermark": "FORMAL_TICKET57_2026-12-29",
+  "execution_mode": "FORMAL_LOCAL_TRACK2_SCOPED_TEST_RUN",
+  "dryrun_reused": false,
+  "qualification_claimed": false,
+  "ac_id": "AC-E12-R045",
+  "requirement_id": "AMBP-E12-R045",
+  "test_id": "T57-AC-014",
+  "prior_scope_class": "TRACK2_APPLICABLE",
+  "track2_applicable_prior_freeze": true,
+  "fixture_ref": "acceptance/fixtures/AC-E12-R045.json",
+  "fixture_file_sha256": "6ef62331b4b1bef4dda77aa9072c096506157c377e379e6e6f26335ae861cf8b",
+  "fixture_digest_declared": "f8a6ad0c9e14bf610d72c30cf3cd7bd140c58fbc910763ada778411e0f289d00",
+  "fixture_canonical_digest_recomputed": "f8a6ad0c9e14bf610d72c30cf3cd7bd140c58fbc910763ada778411e0f289d00",
+  "source_locator": "global-integration-audit-2026-12-25/deliverables/remediation/requirements_remediated.json#/requirements/REQ-GAUD-011",
+  "required_positive_outcome": "補丁需求 REQ-GAUD-011 有 requirement→WP→acceptance→oracle→rollback 全鏈、negative test 與 regression receipt。；上游 criterion=numeric ledger recomputable and citation locators valid",
+  "oracle": "REQ-GAUD-011::requirement-WP-AC-oracle-regression; fixture=AC-E12-R045; missing link or NOT_RUN => HOLD.; subject_statement=文件數字、版本、tree digest、引用、snapshot 由 single numeric ledger／source reverse audit 重算。; negatives=4",
+  "oracle_sha256": "2ecdabfb95e631ccbb07d71e27c30a01179e98565a47a1cfeb0c03eb18703dad",
+  "negative_controls": [
+    "TRACEABILITY_LINK_MISSING",
+    "REQUIREMENT_NOT_VERBATIM",
+    "REGRESSION_NOT_RUN",
+    "CLAIM_UPGRADE_REJECTED"
+  ],
+  "execution_method": "FORMAL_LOCAL_TRACK2_SCOPED_TEST:T57-AC-014",
+  "result": "PASS",
+  "hold_reason": "",
+  "rerun_result": "PASS_FIRST_FORMAL_RUN:2026-12-29T16:54:06.113074Z",
+  "checks": [
+    {
+      "name": "T57-AC-014",
+      "ok": true,
+      "detail": {
+        "add5_manifest_entries_verified": 24,
+        "v3_raw": 115,
+        "v3_effective_n": 83,
+        "add4_count": 12,
+        "all_numeric_ledger_hashes_valid": true
+      }
+    }
+  ],
+  "evidence_paths": [
+    "skeleton/NEW-ADDITIVE-SUPPLY-MANIFEST.json",
+    "skeleton/SKELETON-DIVERSITY-REPORT-V2.json"
+  ]
+}
